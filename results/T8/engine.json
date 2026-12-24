@@ -1,0 +1,1141 @@
+{
+ "source": "github-windows",
+ "python": "3.12.10",
+ "platform": "Windows-2025Server-10.0.26100-SP0",
+ "fmm_backend": "scikit-fmm 2025.6.23",
+ "code_hash": "f05991b0cd6161c946a99d95767960185177634444febf4d4cf9a7b961f3e0c5",
+ "kn_analytic": {
+  "map": 512,
+  "backend": "scikit-fmm 2025.6.23",
+  "cases": [
+   {
+    "name": "BATES 75/22",
+    "shape": "bates",
+    "path": "fast-marching",
+    "points": 200,
+    "web_fraction": 0.98,
+    "max_rel": 0.0002529088102679006,
+    "mean_rel": 0.00010906979085071679,
+    "closure": 0.00011751312490169474,
+    "backend": "scikit-fmm 2025.6.23"
+   },
+   {
+    "name": "BATES 54/30",
+    "shape": "bates",
+    "path": "fast-marching",
+    "points": 200,
+    "web_fraction": 0.98,
+    "max_rel": 0.0005585110417646367,
+    "mean_rel": 0.00014863926730136892,
+    "closure": -7.222387451336734e-05,
+    "backend": "scikit-fmm 2025.6.23"
+   },
+   {
+    "name": "Rod and tube 75/50/30",
+    "shape": "rod_tube",
+    "path": "fast-marching",
+    "points": 193,
+    "web_fraction": 0.98,
+    "max_rel": 0.0008046210475451476,
+    "mean_rel": 4.930075686653012e-05,
+    "closure": 0.00041397019587226366,
+    "backend": "scikit-fmm 2025.6.23"
+   }
+  ]
+ },
+ "own_fmm": {
+  "map": 512,
+  "grains": 3,
+  "kn_max_rel_analytic": 0.0009532413733184833,
+  "kn_max_rel_vs_skfmm": 0.0001476040221163197
+ },
+ "convergence": {
+  "web_steps": [
+   {
+    "motor": "BATES x3",
+    "coarse": 500,
+    "fine": 1000,
+    "it_coarse_Ns": 3090.8432261264,
+    "it_fine_Ns": 3091.2441636680214,
+    "rel": 0.00012970102663955034
+   },
+   {
+    "motor": "Finocyl",
+    "coarse": 500,
+    "fine": 1000,
+    "it_coarse_Ns": 3118.8584385539334,
+    "it_fine_Ns": 3120.696360425413,
+    "rel": 0.0005889460745962869
+   },
+   {
+    "motor": "Moon",
+    "coarse": 500,
+    "fine": 1000,
+    "it_coarse_Ns": 3355.954193812845,
+    "it_fine_Ns": 3357.544344849808,
+    "rel": 0.00047360537155741975
+   },
+   {
+    "motor": "Star",
+    "coarse": 500,
+    "fine": 1000,
+    "it_coarse_Ns": 3144.865702426121,
+    "it_fine_Ns": 3146.4683871175075,
+    "rel": 0.0005093598581661529
+   }
+  ],
+  "map_size": [
+   {
+    "motor": "BATES x3",
+    "coarse": 512,
+    "fine": 1024,
+    "it_coarse_Ns": 3090.8432261264,
+    "it_fine_Ns": 3090.8432261264,
+    "rel": 0.0
+   },
+   {
+    "motor": "Finocyl",
+    "coarse": 512,
+    "fine": 1024,
+    "it_coarse_Ns": 3118.8584385539334,
+    "it_fine_Ns": 3120.8548664471173,
+    "rel": 0.0006397054584780041
+   },
+   {
+    "motor": "Moon",
+    "coarse": 512,
+    "fine": 1024,
+    "it_coarse_Ns": 3355.954193812845,
+    "it_fine_Ns": 3355.865607111019,
+    "rel": 2.6397571356336522e-05
+   },
+   {
+    "motor": "Star",
+    "coarse": 512,
+    "fine": 1024,
+    "it_coarse_Ns": 3144.865702426121,
+    "it_fine_Ns": 3147.0271857688413,
+    "rel": 0.000686833387552112
+   }
+  ]
+ },
+ "impulse": [
+  {
+   "motor": "BATES x3",
+   "transients": false,
+   "it_vac_Ns": 3489.3963697053605,
+   "cstar_m_s": 908.6311842169572,
+   "cf_vac": 1.7220680706161429,
+   "m_prop_geometry_kg": 2.2300393604179156,
+   "mass_expelled_kg": 2.2300384581763186,
+   "rel": 4.0456765090111047e-07
+  },
+  {
+   "motor": "BATES x3",
+   "transients": true,
+   "it_vac_Ns": 3485.0380854532814,
+   "cstar_m_s": 908.6311842169572,
+   "cf_vac": 1.7220680706161429,
+   "m_prop_geometry_kg": 2.2300393604179156,
+   "mass_expelled_kg": 2.227252778103365,
+   "rel": 0.0012494121400483834
+  },
+  {
+   "motor": "Rod and tube",
+   "transients": false,
+   "it_vac_Ns": 1804.9935443731226,
+   "cstar_m_s": 908.6311842169572,
+   "cf_vac": 1.7220680706161429,
+   "m_prop_geometry_kg": 1.1535533954103694,
+   "mass_expelled_kg": 1.1535533926889572,
+   "rel": 2.3408319443807634e-09
+  },
+  {
+   "motor": "Rod and tube",
+   "transients": true,
+   "it_vac_Ns": 1802.6130304819458,
+   "cstar_m_s": 908.6311842169572,
+   "cf_vac": 1.7220680706161429,
+   "m_prop_geometry_kg": 1.1535533954103694,
+   "mass_expelled_kg": 1.1520308906845962,
+   "rel": 0.0013188513156803473
+  },
+  {
+   "motor": "Tubular",
+   "transients": false,
+   "it_vac_Ns": 2138.2532147012907,
+   "cstar_m_s": 908.6311842169572,
+   "cf_vac": 1.7220680706161429,
+   "m_prop_geometry_kg": 1.3663925277798938,
+   "mass_expelled_kg": 1.3663929594074573,
+   "rel": 0.0001052408242218886
+  },
+  {
+   "motor": "Tubular",
+   "transients": true,
+   "it_vac_Ns": 2136.62098813642,
+   "cstar_m_s": 908.6311842169572,
+   "cf_vac": 1.7220680706161429,
+   "m_prop_geometry_kg": 1.3663925277798938,
+   "mass_expelled_kg": 1.365492605741593,
+   "rel": 0.000658185289447258
+  },
+  {
+   "motor": "End burner",
+   "transients": false,
+   "it_vac_Ns": 1272.6358374105534,
+   "cstar_m_s": 908.6311842169572,
+   "cf_vac": 1.7220680706161429,
+   "m_prop_geometry_kg": 0.8133288855832701,
+   "mass_expelled_kg": 0.8133288855712588,
+   "rel": 4.034223648732473e-13
+  },
+  {
+   "motor": "End burner",
+   "transients": true,
+   "it_vac_Ns": 1271.4402950547735,
+   "cstar_m_s": 908.6311842169572,
+   "cf_vac": 1.7220680706161429,
+   "m_prop_geometry_kg": 0.8133288855832701,
+   "mass_expelled_kg": 0.8125647627805359,
+   "rel": 0.0009394221985178777
+  }
+ ],
+ "hand_calc": [
+  {
+   "id": "nakka-bates-kn",
+   "citation": "R. Nakka, Experimental Rocketry Web Site, 'Rocket Motor Design Charts - Chamber Pressure', nakka-rocketry.net/design1.html, Example 2 (BATES, KNSB)",
+   "rows": [
+    {
+     "quantity": "burning area, initial, mm2",
+     "ours": 44960.903261850326,
+     "published": 44960.0,
+     "rel": 2.009034364604291e-05
+    },
+    {
+     "quantity": "burning area, maximum, mm2",
+     "ours": 49886.91893418368,
+     "published": 49890.0,
+     "rel": 6.175718212702501e-05
+    },
+    {
+     "quantity": "burning area, final, mm2",
+     "ours": 33222.34236316193,
+     "published": 33220.0,
+     "rel": 7.051063100330599e-05
+    },
+    {
+     "quantity": "regression at maximum, mm",
+     "ours": 9.328,
+     "published": 9.33,
+     "rel": 0.00021436227224015734
+    },
+    {
+     "quantity": "Kn initial",
+     "ours": 338.73372781065086,
+     "published": 338.0,
+     "rel": 0.0021707923392037336
+    },
+    {
+     "quantity": "Kn maximum",
+     "ours": 375.8461417278107,
+     "published": 375.0,
+     "rel": 0.0022563779408284667
+    },
+    {
+     "quantity": "Kn final",
+     "ours": 250.29585837578702,
+     "published": 250.0,
+     "rel": 0.0011834335031480805
+    }
+   ]
+  },
+  {
+   "id": "nakka-kn250-knsu",
+   "citation": "R. Nakka, Experimental Rocketry Web Site, 'Solid Rocket Motor Theory - Two-phase Flow', Example 2, nakka-rocketry.net/th_2phf_ex2.htm",
+   "rows": [
+    {
+     "quantity": "chamber pressure, Pa",
+     "ours": 6519203.583678822,
+     "published": 6520000.0,
+     "rel": 0.0001221497425119581
+    },
+    {
+     "quantity": "thrust, N",
+     "ours": 1202.0522171119912,
+     "published": 1202.0,
+     "rel": 4.344185689787023e-05
+    }
+   ]
+  },
+  {
+   "id": "nakka-kn350-knsb",
+   "citation": "R. Nakka, Experimental Rocketry Web Site, 'Solid Rocket Motor Theory - Chamber Pressure', Worked Example 8, nakka-rocketry.net/articles/thr_example8.pdf",
+   "rows": [
+    {
+     "quantity": "chamber pressure, Pa",
+     "ours": 5926549.230513196,
+     "published": 5951425.0,
+     "rel": 0.004179800549751289
+    }
+   ],
+   "range_used_Pa": [
+    {
+     "p_min_Pa": 3792000.0,
+     "p_max_Pa": 7033000.0,
+     "a_m_s_Pa_n": 2.4090366722728096e-06,
+     "n": 0.535,
+     "verified": true
+    }
+   ]
+  }
+ ],
+ "grains": {
+  "shapes": [
+   {
+    "shape": "bates",
+    "path": "analytic",
+    "web_m": 0.0265,
+    "area_initial_m2": 0.014986967753950108,
+    "points": 501,
+    "volume_rel": 9.050340171345371e-09,
+    "closure": 0.0,
+    "backend": null
+   },
+   {
+    "shape": "tubular",
+    "path": "analytic",
+    "web_m": 0.0225,
+    "area_initial_m2": 0.01884955592153876,
+    "points": 501,
+    "volume_rel": 1.428655238862856e-12,
+    "closure": 0.0,
+    "backend": null
+   },
+   {
+    "shape": "star",
+    "path": "fast-marching",
+    "web_m": 0.021569194337339302,
+    "area_initial_m2": 0.03411306039705378,
+    "points": 501,
+    "volume_rel": 0.0010313995538766404,
+    "closure": -0.001447897789268334,
+    "backend": "scikit-fmm 2025.6.23"
+   },
+   {
+    "shape": "finocyl",
+    "path": "fast-marching",
+    "web_m": 0.019800916279295686,
+    "area_initial_m2": 0.03884284290679839,
+    "points": 501,
+    "volume_rel": 0.0013961551791741862,
+    "closure": -0.001897114676263035,
+    "backend": "scikit-fmm 2025.6.23"
+   },
+   {
+    "shape": "moon",
+    "path": "fast-marching",
+    "web_m": 0.04252280723984295,
+    "area_initial_m2": 0.01763353394476499,
+    "points": 501,
+    "volume_rel": 4.1179037917221615e-05,
+    "closure": 9.465038412048853e-05,
+    "backend": "scikit-fmm 2025.6.23"
+   },
+   {
+    "shape": "c_slot",
+    "path": "fast-marching",
+    "web_m": 0.042426035502999344,
+    "area_initial_m2": 0.019036083956070152,
+    "points": 501,
+    "volume_rel": 3.392561064410061e-05,
+    "closure": -7.840944349496157e-05,
+    "backend": "scikit-fmm 2025.6.23"
+   },
+   {
+    "shape": "slotted",
+    "path": "fast-marching",
+    "web_m": 0.02403704252298102,
+    "area_initial_m2": 0.03777254744901908,
+    "points": 501,
+    "volume_rel": 0.0012690246588234805,
+    "closure": -0.0018677661299086024,
+    "backend": "scikit-fmm 2025.6.23"
+   },
+   {
+    "shape": "end_burner",
+    "path": "end-face",
+    "web_m": 0.1,
+    "area_initial_m2": 0.004417864669110647,
+    "points": 501,
+    "volume_rel": 1.0000586672039992e-12,
+    "closure": 0.0,
+    "backend": null
+   },
+   {
+    "shape": "rod_tube",
+    "path": "analytic",
+    "web_m": 0.012499999999999997,
+    "area_initial_m2": 0.05653138900502154,
+    "points": 501,
+    "volume_rel": 8.272724695266482e-06,
+    "closure": 0.0,
+    "backend": null
+   },
+   {
+    "shape": "custom",
+    "path": "fast-marching",
+    "web_m": 0.029426035502948603,
+    "area_initial_m2": 0.02002560602972601,
+    "points": 501,
+    "volume_rel": 9.638620003597301e-05,
+    "closure": -0.0001587343316298127,
+    "backend": "scikit-fmm 2025.6.23"
+   }
+  ],
+  "inhibited": [
+   {
+    "case": "none",
+    "area_m2": 0.014986967753950108,
+    "analytic_m2": 0.014986967753950108,
+    "rel": 0.0
+   },
+   {
+    "case": "forward",
+    "area_m2": 0.010949235795923825,
+    "analytic_m2": 0.010949235795923825,
+    "rel": 0.0
+   },
+   {
+    "case": "both",
+    "area_m2": 0.006911503837897544,
+    "analytic_m2": 0.006911503837897544,
+    "rel": 0.0
+   },
+   {
+    "case": "port",
+    "area_m2": 0.008075463916052563,
+    "analytic_m2": 0.008075463916052563,
+    "rel": 0.0
+   },
+   {
+    "case": "star, forward end",
+    "area_m2": 0.03028916147158906,
+    "analytic_m2": 0.03028916147158906,
+    "rel": 0.0
+   }
+  ]
+ },
+ "ballistics": {
+  "motor": "BATES x3 (KNSB reference values, library burn-rate law)",
+  "ignition": {
+   "criterion": 0.9,
+   "p_end_over_first_quasi_steady": 0.8999999999999999,
+   "t_ignition_s": 0.004642987101881266
+  },
+  "burn_end": {
+   "criterion": 0.02,
+   "thrust_end_over_peak": 0.02,
+   "thrust_before_end_over_peak": 0.021584286333983058,
+   "cut_fraction": 0.13107889569266576,
+   "t_tailoff_s": 0.03781132443072899
+  },
+  "ranges": {
+   "ranges": 5,
+   "ranges_used": 2,
+   "all_points_in_own_range": true,
+   "rates_match_law": true,
+   "pressures_inside_data": true
+  },
+  "channels": [
+   "burn_rate_m_s",
+   "burning_area_m2",
+   "cf_amb",
+   "free_volume_m3",
+   "kn",
+   "mass_flux_kg_m2s",
+   "mdot_kg_s",
+   "pc_Pa",
+   "pe_Pa",
+   "port_mach",
+   "port_to_throat",
+   "propellant_mass_kg",
+   "t_s",
+   "thrust_amb_N",
+   "thrust_vac_N",
+   "web_m"
+  ],
+  "thrust": {
+   "vac_minus_amb_rel": 4.555411760470032e-16
+  },
+  "separation": {
+   "overexpanded_flag": true,
+   "adapted_flag": false,
+   "overexpanded_pe_over_pa_min": 0.07448410375200283
+  },
+  "summary": {
+   "total_impulse_Ns": 3090.8432261264,
+   "burn_time_s": 3.1592352120814557,
+   "pc_max_Pa": 4935632.5425146185,
+   "isp_s": 141.33306368473436,
+   "kn_initial": 292.0714285714285,
+   "kn_max": 324.07141812244896,
+   "port_to_throat_initial": 2.4693877551020402,
+   "mass_flux_max_kg_m2s": 1702.2721855913403,
+   "lstar_mean_m": 4.2174313577920435
+  }
+ },
+ "erosive": {
+  "with_viscosity": {
+   "status": "screened",
+   "method": "Mukunda and Paul, Combustion and Flame 109 (1997) 224-236: eta = 1 + 0.023 (g^0.8 - 35^0.8) H(g - 35), g = (G / (rho_p r0)) (Re0 / 1000)^-0.125, Re0 = rho_p r0 d_h / mu",
+   "label": "ESTIMATE",
+   "viscosity_Pa_s": 8e-05,
+   "max_ratio": 1.5139935943274119,
+   "g_max": 99.1403635035196,
+   "g_threshold": 35.0,
+   "at": {
+    "segment": 3,
+    "t_s": 0.004642987101881266,
+    "mass_flux_kg_m2s": 1673.5977356496346,
+    "hydraulic_diameter_m": 0.02207034484358535
+   },
+   "erosive": true,
+   "note": "screening value at the aft end of each segment; chamber pressure is not corrected for it",
+   "formula_rel": 0.0
+  },
+  "without_viscosity": {
+   "status": "skipped",
+   "max_ratio": null,
+   "method": "Mukunda and Paul, Combustion and Flame 109 (1997) 224-236: eta = 1 + 0.023 (g^0.8 - 35^0.8) H(g - 35), g = (G / (rho_p r0)) (Re0 / 1000)^-0.125, Re0 = rho_p r0 d_h / mu",
+   "label": "ESTIMATE",
+   "reason": "no gas viscosity is available: this thermochemistry source gives no transport properties and none was entered (propellant.viscosity_Pa_s)"
+  }
+ },
+ "temperature": {
+  "T_nominal_K": 293.0,
+  "delta_K": 25.0,
+  "peak_pc_Pa": {
+   "nominal": 7490123.349011948,
+   "hot": 8060750.811298468,
+   "cold": 6959891.09411221
+  },
+  "sigma_p_per_K": 0.002,
+  "n": 0.319,
+  "expected_ratio": 1.0761839873253611,
+  "hot_ratio_rel": 2.220446049250313e-16,
+  "cold_ratio_rel": 0.0,
+  "case_check_uses": "hot",
+  "note": "sigma_p 0.002 1/K is a demonstration value (no published value for KNSB); the check is of the model, not the data"
+ },
+ "case": {
+  "hoop_rel": 0.0,
+  "pressure_from": "hot",
+  "design_pressure_Pa": 5485161.067426273,
+  "hot_peak_Pa": 5485161.067426273,
+  "sf_target": 2.0,
+  "sf_warn": 1.5,
+  "safety_factor_yield": 3.9620137307588803,
+  "states": {
+   "above_target": "ok",
+   "between": "below-target",
+   "below_warn": "warn"
+  },
+  "retention": {
+   "bolts": {
+    "type": "bolts",
+    "label": "ESTIMATE",
+    "closure_force_N": 25014.349232273762,
+    "checks": [
+     {
+      "name": "bolt shear",
+      "formula": "F / (n pi d_minor^2 / 4)",
+      "stress_Pa": 172793286.82913747,
+      "allowable_Pa": 480000000.0,
+      "allowable": "bolt shear strength",
+      "safety_factor": 2.7778856968826373,
+      "state": "ok"
+     },
+     {
+      "name": "case bearing",
+      "formula": "F / (n d t)",
+      "stress_Pa": 173710758.55745667,
+      "allowable_Pa": 414000000.0,
+      "allowable": "case bearing strength",
+      "safety_factor": 2.3832720750169605,
+      "state": "ok"
+     },
+     {
+      "name": "case tear-out",
+      "formula": "F / (n 2 e t)",
+      "stress_Pa": 43427689.63936417,
+      "allowable_Pa": 159252000.0,
+      "allowable": "case shear strength",
+      "safety_factor": 3.6670612994260967,
+      "state": "ok"
+     },
+     {
+      "name": "net section",
+      "formula": "F / ((pi D_m - n d) t)",
+      "stress_Pa": 41521560.61808479,
+      "allowable_Pa": 276000000.0,
+      "allowable": "case yield strength",
+      "safety_factor": 6.647148996605578,
+      "state": "ok"
+     }
+    ],
+    "governing": "case bearing",
+    "safety_factor": 2.3832720750169605,
+    "state": "ok",
+    "assumed": [
+     "case shear strength = 0.577 x yield",
+     "case bearing strength = 1.5 x yield"
+    ],
+    "source": "Budynas and Nisbett, Shigley's Mechanical Engineering Design, joints loaded in shear (fastener shear, bearing, tear-out, net section); written from memory of the text, not yet checked against it"
+   },
+   "snap_ring": {
+    "type": "snap_ring",
+    "label": "ESTIMATE",
+    "closure_force_N": 25014.349232273762,
+    "checks": [
+     {
+      "name": "ring shear",
+      "formula": "F / (pi D_i t_ring)",
+      "stress_Pa": 69661545.55631368,
+      "allowable_Pa": 600000000.0,
+      "allowable": "ring shear strength",
+      "safety_factor": 8.613073327736695,
+      "state": "ok"
+     },
+     {
+      "name": "groove bearing",
+      "formula": "F / (pi (D_i + h) h)",
+      "stress_Pa": 103138790.89490482,
+      "allowable_Pa": 414000000.0,
+      "allowable": "case bearing strength",
+      "safety_factor": 4.0140086616087345,
+      "state": "ok"
+     },
+     {
+      "name": "case shear-out",
+      "formula": "F / (pi (D_i + 2 h) e)",
+      "stress_Pa": 10181988.052540476,
+      "allowable_Pa": 159252000.0,
+      "allowable": "case shear strength",
+      "safety_factor": 15.640560485657371,
+      "state": "ok"
+     }
+    ],
+    "governing": "groove bearing",
+    "safety_factor": 4.0140086616087345,
+    "state": "ok",
+    "assumed": [
+     "case shear strength = 0.577 x yield",
+     "case bearing strength = 1.5 x yield"
+    ],
+    "source": "Budynas and Nisbett, Shigley's Mechanical Engineering Design, joints loaded in shear (fastener shear, bearing, tear-out, net section); written from memory of the text, not yet checked against it"
+   },
+   "force_rel": 0.0
+  }
+ },
+ "sizing": {
+  "targets": {
+   "total_impulse_Ns": 2000.0,
+   "burn_time_s": 2.0,
+   "max_pc_Pa": 6000000.0,
+   "grain_od_m": 0.07
+  },
+  "proposal": {
+   "segments": 2,
+   "segment_length_m": 0.12926163080559708,
+   "core_diameter_m": 0.03350874004069086,
+   "grain_od_m": 0.07,
+   "throat_diameter_m": 0.012757062169185497,
+   "exit_diameter_m": 0.036209000927123765,
+   "expansion_ratio": 8.056227838649303,
+   "web_m": 0.018245629979654572,
+   "propellant_length_m": 0.25852326161119416
+  },
+  "comparison": [
+   {
+    "target": "total_impulse_Ns",
+    "asked": 2000.0,
+    "result": 1999.1445624279268,
+    "deviation": -0.00042771878603664604,
+    "met": true,
+    "note": "met when within 2%"
+   },
+   {
+    "target": "burn_time_s",
+    "asked": 2.0,
+    "result": 2.0040367303883464,
+    "deviation": 0.0020183651941731995,
+    "met": true,
+    "note": "met when within 5%"
+   },
+   {
+    "target": "max_pc_Pa",
+    "asked": 6000000.0,
+    "result": 5974816.5977447685,
+    "deviation": -0.004197233709205217,
+    "met": true,
+    "note": "peak of the hot curve; met when not above the limit"
+   },
+   {
+    "target": "grain_od_m",
+    "asked": 0.07,
+    "result": 0.07,
+    "deviation": 0.0,
+    "met": true,
+    "note": "kept as given"
+   }
+  ],
+  "peak_checked_at": "hot",
+  "iterations": 4,
+  "limits": [],
+  "seconds": 0.2681364999999971,
+  "warnings": [
+   "burn-rate record KNSB (Nakka): 4 of 5 pressure ranges are not yet checked against the source table",
+   "screening estimate: chamber temperature, molar mass and gamma are the reference values at 5.95e+06 Pa; their change with chamber pressure is not modelled",
+   "screening estimate used: transport properties and species are not available",
+   "not used: NASA CEA: the propellant is defined by reference performance only (no formula)",
+   "not used: embedded table: none for a reference-performance propellant",
+   "erosive-burning screening skipped: no gas viscosity is available: this thermochemistry source gives no transport properties and none was entered (propellant.viscosity_Pa_s)",
+   "delivered performance: no condensed-phase amount given (losses.condensed_mol_per_100g), so the two-phase loss is taken as 0"
+  ]
+ },
+ "files": {
+  "eng": {
+   "roundtrip_identical": true,
+   "header_fields_equal": true,
+   "points": 32,
+   "last_thrust_zero": true,
+   "has_masses_diameter_length": true,
+   "impulse_rel": 0.0012322823410145485,
+   "text_head": [
+    "; <APP_NAME> 0.1.0 solid motor, ESTIMATE (predicted, not a certified motor)",
+    "; thermo source: Screening estimate (ideal constant-gamma rocket) from reference values: R. Nakka, Experimental Rocketry Web Site, 'Solid Rocket Motor Theory - Chamber",
+    "; total impulse 3090.8 N s, burn time 3.159 s, class L 978",
+    "; dry mass: entered",
+    "L978 82.20 340.0 P 2.2300 3.3300 <APP_NAME>",
+    "   0.0025 581.855"
+   ]
+  },
+  "rse": {
+   "well_formed": true,
+   "impulse_rel": 1.4906312947487478e-05,
+   "mass_decreasing": true,
+   "points": 101
+  },
+  "csv": {
+   "columns_si": true,
+   "rows": 303,
+   "roundtrip_rel": 0.0,
+   "columns": [
+    "burn_rate_m_s",
+    "burning_area_m2",
+    "cf_amb",
+    "free_volume_m3",
+    "kn",
+    "mass_flux_kg_m2s",
+    "mdot_kg_s",
+    "pc_Pa",
+    "pe_Pa",
+    "port_mach",
+    "port_to_throat",
+    "propellant_mass_kg",
+    "t_s",
+    "thrust_amb_N",
+    "thrust_vac_N",
+    "web_m"
+   ]
+  },
+  "dxf": {
+   "reread_max_m": 5.084866609081576e-10,
+   "entities": 14,
+   "drawings": [
+    "section",
+    "port"
+   ]
+  }
+ },
+ "ric": {
+  "files": [
+   {
+    "file": "bates_knsb.ric",
+    "imported": true,
+    "simulated": true,
+    "grain_types": [
+     "BATES",
+     "BATES",
+     "BATES"
+    ],
+    "warnings": [
+     "openMotor multiplies thrust by fixed throat-length and skin-friction factors as well as the efficiency and divergence factors; only the last two are imported, so thrust here is 1 to 3 % higher for the same motor"
+    ],
+    "it_Ns": 2916.5902558213684,
+    "pc_max_Pa": 4935473.76105055,
+    "burn_time_s": 3.163172578657563
+   },
+   {
+    "file": "bates_knsb_erosion.ric",
+    "imported": true,
+    "simulated": true,
+    "grain_types": [
+     "BATES",
+     "BATES",
+     "BATES"
+    ],
+    "warnings": [
+     "nozzle throat erosion coefficient 1e-10 m/(s Pa) imported (pressure-linked erosion, SOL-12); set the throat material on the Solid Motor page",
+     "openMotor multiplies thrust by fixed throat-length and skin-friction factors as well as the efficiency and divergence factors; only the last two are imported, so thrust here is 1 to 3 % higher for the same motor"
+    ],
+    "it_Ns": 2838.9948272504043,
+    "pc_max_Pa": 4100412.411380205,
+    "burn_time_s": 3.388737295376991
+   },
+   {
+    "file": "custom_apcp.ric",
+    "imported": true,
+    "simulated": true,
+    "grain_types": [
+     "Custom Grain"
+    ],
+    "warnings": [
+     "openMotor multiplies thrust by fixed throat-length and skin-friction factors as well as the efficiency and divergence factors; only the last two are imported, so thrust here is 1 to 3 % higher for the same motor"
+    ],
+    "it_Ns": 2653.398303491893,
+    "pc_max_Pa": 6061860.135666265,
+    "burn_time_s": 3.882580516265722
+   },
+   {
+    "file": "finocyl_apcp.ric",
+    "imported": true,
+    "simulated": true,
+    "grain_types": [
+     "Finocyl"
+    ],
+    "warnings": [
+     "openMotor multiplies thrust by fixed throat-length and skin-friction factors as well as the efficiency and divergence factors; only the last two are imported, so thrust here is 1 to 3 % higher for the same motor"
+    ],
+    "it_Ns": 4095.9559745838155,
+    "pc_max_Pa": 6101841.4486645935,
+    "burn_time_s": 2.127643459044861
+   },
+   {
+    "file": "finocyl_apcp_erosion.ric",
+    "imported": true,
+    "simulated": true,
+    "grain_types": [
+     "Finocyl"
+    ],
+    "warnings": [
+     "nozzle throat erosion coefficient 5e-11 m/(s Pa) imported (pressure-linked erosion, SOL-12); set the throat material on the Solid Motor page",
+     "openMotor multiplies thrust by fixed throat-length and skin-friction factors as well as the efficiency and divergence factors; only the last two are imported, so thrust here is 1 to 3 % higher for the same motor"
+    ],
+    "it_Ns": 4062.2588475779858,
+    "pc_max_Pa": 5573271.9070010185,
+    "burn_time_s": 2.1778497807266333
+   },
+   {
+    "file": "mixed_apcp.ric",
+    "imported": true,
+    "simulated": true,
+    "grain_types": [
+     "End Burner",
+     "X Core",
+     "C Grain",
+     "D Grain"
+    ],
+    "warnings": [
+     "grain 4: D grain read as a custom outline (flat port from x = 20.00 mm to the wall)",
+     "openMotor multiplies thrust by fixed throat-length and skin-friction factors as well as the efficiency and divergence factors; only the last two are imported, so thrust here is 1 to 3 % higher for the same motor"
+    ],
+    "it_Ns": 5441.08406027636,
+    "pc_max_Pa": 6079360.786482611,
+    "burn_time_s": 5.771153097929091
+   },
+   {
+    "file": "moon_apcp.ric",
+    "imported": true,
+    "simulated": true,
+    "grain_types": [
+     "Moon Burner"
+    ],
+    "warnings": [
+     "openMotor multiplies thrust by fixed throat-length and skin-friction factors as well as the efficiency and divergence factors; only the last two are imported, so thrust here is 1 to 3 % higher for the same motor"
+    ],
+    "it_Ns": 4241.4927379894125,
+    "pc_max_Pa": 6272467.873302476,
+    "burn_time_s": 5.3962319717779295
+   },
+   {
+    "file": "rodtube_apcp.ric",
+    "imported": true,
+    "simulated": true,
+    "grain_types": [
+     "Rod and Tube"
+    ],
+    "warnings": [
+     "openMotor multiplies thrust by fixed throat-length and skin-friction factors as well as the efficiency and divergence factors; only the last two are imported, so thrust here is 1 to 3 % higher for the same motor"
+    ],
+    "it_Ns": 1798.8674380255986,
+    "pc_max_Pa": 1745541.8072650048,
+    "burn_time_s": 2.029288482920226
+   },
+   {
+    "file": "star_apcp.ric",
+    "imported": true,
+    "simulated": true,
+    "grain_types": [
+     "Star Grain"
+    ],
+    "warnings": [
+     "grain 1: star grain read as 5 triangular points (custom outlines of the same port)",
+     "openMotor multiplies thrust by fixed throat-length and skin-friction factors as well as the efficiency and divergence factors; only the last two are imported, so thrust here is 1 to 3 % higher for the same motor"
+    ],
+    "it_Ns": 4163.532272488486,
+    "pc_max_Pa": 6135133.179116241,
+    "burn_time_s": 2.576407820313639
+   }
+  ],
+  "unsupported": {
+   "refused": true,
+   "error_code": "RIC_UNSUPPORTED_GRAIN",
+   "names_grain": true,
+   "message": "grain 1: grain type 'Conical' cannot be represented"
+  },
+  "python_tags_executed": false
+ },
+ "fuzz": {
+  "eng": {
+   "inputs": 2000,
+   "accepted": 373,
+   "typed_errors": 1627,
+   "other_exceptions": 0,
+   "timeouts": 0,
+   "codes": {
+    "ENG_BAD_NUMBER": 639,
+    "ENG_BAD_HEADER": 541,
+    "BAD_FILE": 173,
+    "ENG_NO_DATA": 34,
+    "ENG_NO_MOTOR": 16,
+    "ENG_BAD_POINT": 174,
+    "ENG_NO_END": 50
+   },
+   "slowest_s": 0.00044700000000830187,
+   "example": ""
+  },
+  "ric": {
+   "inputs": 2000,
+   "accepted": 249,
+   "typed_errors": 1751,
+   "other_exceptions": 0,
+   "timeouts": 0,
+   "codes": {
+    "RIC_BAD_VALUE": 130,
+    "RIC_NOT_YAML": 1076,
+    "RIC_UNSUPPORTED_GRAIN": 61,
+    "BAD_FILE": 169,
+    "RIC_BAD_PROPELLANT": 12,
+    "RIC_TOO_DEEP": 111,
+    "RIC_NOT_MOTOR": 57,
+    "RIC_ALIASES": 52,
+    "RIC_UNSAFE_TAG": 57,
+    "RIC_NO_NOZZLE": 4,
+    "RIC_NO_PROPELLANT": 16,
+    "RIC_NO_GRAINS": 4,
+    "RIC_BAD_GRAIN": 2
+   },
+   "slowest_s": 0.06991560000000163,
+   "example": ""
+  },
+  "dxf": {
+   "inputs": 2000,
+   "accepted": 449,
+   "typed_errors": 1551,
+   "other_exceptions": 0,
+   "timeouts": 0,
+   "codes": {
+    "DXF_BAD_CODE": 1079,
+    "DXF_BAD_NUMBER": 149,
+    "BAD_FILE": 184,
+    "DXF_EMPTY": 89,
+    "DXF_NO_ENTITIES": 50
+   },
+   "slowest_s": 0.0006270999999742344,
+   "example": ""
+  },
+  "yaml_tags": {
+   "probes": 7,
+   "refused": 7,
+   "side_effects": 0,
+   "codes": {
+    "os.system": "RIC_UNSAFE_TAG",
+    "subprocess": "RIC_UNSAFE_TAG",
+    "object/new": "RIC_UNSAFE_TAG",
+    "name": "RIC_UNSAFE_TAG",
+    "module": "RIC_UNSAFE_TAG",
+    "builtins.open": "RIC_UNSAFE_TAG",
+    "custom tag": "RIC_UNSAFE_TAG"
+   }
+  }
+ },
+ "thermo_source": {
+  "cases": [
+   {
+    "name": "library_cea",
+    "kind": "cea",
+    "label": "NASA CEA 3.3.4",
+    "badge": "ESTIMATE",
+    "thermo_badge": "VERIFIED",
+    "through_chain": true,
+    "burn_rate_source": "R. Nakka, Experimental Rocketry Web Site, 'KN-Dextrose & KN-Sorbitol Propellants - Burn rate Experimentation', nakka-rocketry.net/bntest.html (strand burner measurements): Table 2, values of a and n for various pressure regimes, KNSB. The 3.79 to 7.03 MPa range (a = 3.907, n = 0.535) is also printed in Nakka's 'Solid Rocket Motor Theory - Chamber Pressure', worked example 8 (nakka-rocketry.net/articles/thr_example8.pdf).",
+    "credibility": [
+     "solid.ballistics.quasi_steady ESTIMATE",
+     "thermo.cea.rocket.shifting VERIFIED"
+    ]
+   },
+   {
+    "name": "library_table",
+    "kind": "table",
+    "label": "Embedded table (KNSB): NASA CEA 3.3.4, shifting equilibrium, infinite-area combustor, 16 x 10 grid computed by tools/t7/make_tables.py --cea; includes the T1 nodes of V-THERMO-15",
+    "badge": "ESTIMATE",
+    "thermo_badge": "ESTIMATE",
+    "through_chain": true,
+    "burn_rate_source": "R. Nakka, Experimental Rocketry Web Site, 'KN-Dextrose & KN-Sorbitol Propellants - Burn rate Experimentation', nakka-rocketry.net/bntest.html (strand burner measurements): Table 2, values of a and n for various pressure regimes, KNSB. The 3.79 to 7.03 MPa range (a = 3.907, n = 0.535) is also printed in Nakka's 'Solid Rocket Motor Theory - Chamber Pressure', worked example 8 (nakka-rocketry.net/articles/thr_example8.pdf).",
+    "credibility": [
+     "solid.ballistics.quasi_steady ESTIMATE",
+     "thermo.table.interpolated ESTIMATE"
+    ]
+   },
+   {
+    "name": "reference_values",
+    "kind": "screening",
+    "label": "Screening estimate (ideal constant-gamma rocket) from reference values: R. Nakka, Experimental Rocketry Web Site, 'Solid Rocket Motor Theory - Chamber Pressure', Worked Example 8, nakka-rocketry.net/articles/thr_example8.pdf (KNSB: k, To, M)",
+    "badge": "ESTIMATE",
+    "thermo_badge": "ESTIMATE",
+    "through_chain": true,
+    "burn_rate_source": "R. Nakka, Experimental Rocketry Web Site, 'KN-Dextrose & KN-Sorbitol Propellants - Burn rate Experimentation', nakka-rocketry.net/bntest.html (strand burner measurements): Table 2, values of a and n for various pressure regimes, KNSB. The 3.79 to 7.03 MPa range (a = 3.907, n = 0.535) is also printed in Nakka's 'Solid Rocket Motor Theory - Chamber Pressure', worked example 8 (nakka-rocketry.net/articles/thr_example8.pdf).",
+    "credibility": [
+     "solid.ballistics.quasi_steady ESTIMATE",
+     "thermo.screening.ideal ESTIMATE"
+    ]
+   }
+  ]
+ },
+ "project": {
+  "pipeline_status": "solved",
+  "credibility_badge": "ESTIMATE",
+  "loss_inputs": {
+   "from": "project",
+   "throat_diameter_m": 0.014,
+   "half_angle_rad": 0.2617993877991494,
+   "time_s": 3.1592352120814557,
+   "lstar_m": 4.2174313577920435,
+   "throat_diameter_mean_m": 0.014,
+   "status": "solved",
+   "stale": false
+  },
+  "page_preferences_used": false,
+  "page_check": {
+   "api_test": "engine/tests/unit/test_api_t8_losses.py",
+   "api_test_passed": true,
+   "page_code_uses_project_values": true,
+   "pytest_tail": [
+    "1 passed in 1.88s"
+   ],
+   "note": "the installed-app check of the page arrives with the Motor pages (T9)"
+  },
+  "stale": {
+   "before": "solved",
+   "after_throat_change": "stale",
+   "after_undo": "solved"
+  },
+  "cli": {
+   "import-ric": {
+    "exit_code": 0,
+    "tail": []
+   },
+   "solve": {
+    "exit_code": 0,
+    "tail": []
+   },
+   "export": {
+    "exit_code": 0,
+    "tail": []
+   },
+   "simulate": {
+    "exit_code": 0,
+    "tail": []
+   },
+   "size": {
+    "exit_code": 0,
+    "tail": []
+   },
+   "bad_file": {
+    "exit_code": 2,
+    "tail": [
+     "  fix: only files saved by openMotor are read"
+    ]
+   }
+  },
+  "exported": [
+   "motor.csv",
+   "motor.eng",
+   "motor.rse",
+   "motor_port.dxf",
+   "motor_section.dxf"
+  ]
+ },
+ "cancel": {
+  "burnback": {
+   "cancel_ms": [
+    28.087799999980234,
+    24.119700000028388,
+    19.825200000013865,
+    33.04350000001932,
+    39.49649999998428,
+    17.99879999998666,
+    38.71019999996861
+   ],
+   "ended": "cancelled",
+   "result_stored": false,
+   "finished_before_cancel": 0,
+   "backend": "scikit-fmm",
+   "map_size": 512,
+   "full_run_s": 2.5875915000000305
+  },
+  "sizing": {
+   "cancel_ms": [
+    1.5611000000035347,
+    1.2945999999942615,
+    0.28930000001992084,
+    7.943099999977221,
+    0.5501999999637519,
+    0.9142999999767198,
+    1.1620999999877313
+   ],
+   "ended": "cancelled",
+   "result_stored": false,
+   "finished_before_cancel": 0,
+   "backend": null,
+   "map_size": 512,
+   "full_run_s": 0.2527292999999986
+  }
+ },
+ "errors": {},
+ "seconds": 101.06813359999998,
+ "ci": {
+  "run_id": "51601306045",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "941894766ba38743cc5e2c746d8eddce844a443f",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "Intel64 Family 6 Model 106 Stepping 6, GenuineIntel",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
