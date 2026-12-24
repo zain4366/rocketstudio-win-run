@@ -1,0 +1,30 @@
+{
+ "checked": true,
+ "runtime_imports": [
+  "CoolProp",
+  "cea",
+  "matplotlib",
+  "netCDF4",
+  "numpy",
+  "pydantic",
+  "reportlab",
+  "rocketpy",
+  "scipy",
+  "skfmm",
+  "yaml"
+ ],
+ "missing": [],
+ "not_importable_in_probe": [],
+ "ci": {
+  "run_id": "51633116328",
+  "run_attempt": "1",
+  "job": "build",
+  "commit": "bf936dcb094565fa751a566ca4444ccd54670b60",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
