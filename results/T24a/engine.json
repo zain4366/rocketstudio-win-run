@@ -1,0 +1,1077 @@
+{
+ "source": "github-windows",
+ "code_hash": "6f227b4b25accf30f1c86ba4f81220925a812c4bec9b5d50734dbbac037dc395",
+ "date": "2026-12-24T17:35:55",
+ "api": {
+  "arc_state": true,
+  "arc_eggs_one_undo": true,
+  "arc_eggs_refused": true,
+  "arc_limit_one_undo": true,
+  "arc_flights_one_undo": true,
+  "arc_flight_refused": true,
+  "arc_event": true,
+  "arc_finals_goal_refused": true,
+  "arc_score": true,
+  "arc_nothing_goes_stale": true,
+  "kept_after_reopen": true,
+  "arc_score_stale": true,
+  "arc_without_a_design": true,
+  "charges_without_a_design": true,
+  "charges_state": true,
+  "charges_set_one_undo": true,
+  "charges_own_numbers": true,
+  "charges_set_refused": true,
+  "charges_use_one_undo": true,
+  "charges_used_same_grams": true,
+  "vents_ports": true,
+  "search_finds_both": true,
+  "help_names_sources": true,
+  "older_app_file_opens": true,
+  "preview_ms": {
+   "answers": 120,
+   "median": 0.9814000000005763,
+   "p95": 1.1729999999943175
+  }
+ },
+ "score": {
+  "clauses": [
+   {
+    "id": "on_goal",
+    "section": "4.6",
+    "want": 0.0,
+    "got": 0.0,
+    "why": ""
+   },
+   {
+    "id": "one_foot_high",
+    "section": "4.6",
+    "want": 1.0,
+    "got": 1.0,
+    "why": ""
+   },
+   {
+    "id": "one_foot_low",
+    "section": "4.6",
+    "want": 1.0,
+    "got": 1.0,
+    "why": ""
+   },
+   {
+    "id": "window_low_edge",
+    "section": "4.5",
+    "want": 0.0,
+    "got": 0.0,
+    "why": ""
+   },
+   {
+    "id": "window_high_edge",
+    "section": "4.5",
+    "want": 0.0,
+    "got": 0.0,
+    "why": ""
+   },
+   {
+    "id": "just_short",
+    "section": "4.5",
+    "want": 0.04,
+    "got": 0.04,
+    "why": ""
+   },
+   {
+    "id": "just_long",
+    "section": "4.5",
+    "want": 0.04,
+    "got": 0.04,
+    "why": ""
+   },
+   {
+    "id": "both_parts_add",
+    "section": "4.5, 4.6",
+    "want": 14.0,
+    "got": 14.0,
+    "why": ""
+   },
+   {
+    "id": "two_watches_mean",
+    "section": "4.5",
+    "want": 2.0,
+    "got": 2.0,
+    "why": ""
+   },
+   {
+    "id": "half_a_hundredth_up",
+    "section": "4.5",
+    "want": 0.0800000000000125,
+    "got": 0.08,
+    "why": ""
+   },
+   {
+    "id": "one_watch_failed",
+    "section": "4.5",
+    "want": 4.0,
+    "got": 4.0,
+    "why": ""
+   },
+   {
+    "id": "no_reading",
+    "section": "4.6",
+    "want": null,
+    "got": null,
+    "why": "no altimeter reading"
+   },
+   {
+    "id": "broken_egg",
+    "section": "4.4",
+    "want": null,
+    "got": null,
+    "why": "an egg came back broken: the flight does not count"
+   },
+   {
+    "id": "best_two_of_three",
+    "section": "4.7",
+    "want": 19.0,
+    "got": 19.0,
+    "why": ""
+   },
+   {
+    "id": "two_flights_only",
+    "section": "4.7",
+    "want": 60.0,
+    "got": 60.0,
+    "why": ""
+   },
+   {
+    "id": "finals_sum",
+    "section": "4.12",
+    "want": 10.0,
+    "got": 10.0,
+    "why": ""
+   },
+   {
+    "id": "finals_goal",
+    "section": "4.12",
+    "want": 25.0,
+    "got": 25.0,
+    "why": ""
+   }
+  ],
+  "published": [
+   {
+    "source": "sealsacademy.com, guide to the 2027 scoring",
+    "reading_ft": 812,
+    "time_s": 36.5,
+    "want": 14.0,
+    "got": 14.0
+   },
+   {
+    "source": "blog.chitti.app, guide to the 2027 scoring",
+    "reading_ft": 812,
+    "time_s": 41.5,
+    "want": 18.0,
+    "got": 18.0
+   },
+   {
+    "source": "blog.chitti.app, guide to the 2027 scoring",
+    "reading_ft": 795,
+    "time_s": 38.6,
+    "want": 5.0,
+    "got": 5.0
+   },
+   {
+    "source": "blog.chitti.app, guide to the 2027 scoring",
+    "reading_ft": 842,
+    "time_s": 36.0,
+    "want": 46.0,
+    "got": 46.0
+   }
+  ],
+  "finals": [
+   {
+    "want": 11.0,
+    "got": 11.0,
+    "scores_possible": true
+   },
+   {
+    "want": 12.0,
+    "got": 12.0,
+    "scores_possible": true
+   },
+   {
+    "want": 15.2,
+    "got": 15.2,
+    "scores_possible": true
+   },
+   {
+    "want": 19.72,
+    "got": 19.72,
+    "scores_possible": true
+   },
+   {
+    "want": 21.0,
+    "got": 21.0,
+    "scores_possible": true
+   },
+   {
+    "want": 22.0,
+    "got": 22.0,
+    "scores_possible": true
+   },
+   {
+    "want": 24.0,
+    "got": 24.0,
+    "scores_possible": true
+   },
+   {
+    "want": 25.68,
+    "got": 25.68,
+    "scores_possible": true
+   },
+   {
+    "want": 27.56,
+    "got": 27.56,
+    "scores_possible": true
+   },
+   {
+    "want": 31.0,
+    "got": 31.0,
+    "scores_possible": true
+   },
+   {
+    "want": 31.48,
+    "got": 31.48,
+    "scores_possible": true
+   },
+   {
+    "want": 32.2,
+    "got": 32.2,
+    "scores_possible": true
+   },
+   {
+    "want": 34.0,
+    "got": 34.0,
+    "scores_possible": true
+   },
+   {
+    "want": 35.48,
+    "got": 35.48,
+    "scores_possible": true
+   },
+   {
+    "want": 38.88,
+    "got": 38.88,
+    "scores_possible": true
+   }
+  ],
+  "rules_hold_an_example": false
+ },
+ "reading": {
+  "sea_level": [
+   {
+    "temperature_c": 0,
+    "reading_ft": 844.0,
+    "handbook_ft": 843.9319055464031,
+    "rel": 8.068063222384769e-05
+   },
+   {
+    "temperature_c": 5,
+    "reading_ft": 829.0,
+    "handbook_ft": 828.7614596440769,
+    "rel": 0.0002877446995453294
+   },
+   {
+    "temperature_c": 10,
+    "reading_ft": 814.0,
+    "handbook_ft": 814.1267879215962,
+    "rel": 0.000155734860315709
+   },
+   {
+    "temperature_c": 15,
+    "reading_ft": 800.0,
+    "handbook_ft": 800.0,
+    "rel": 0.0
+   },
+   {
+    "temperature_c": 25,
+    "reading_ft": 773.0,
+    "handbook_ft": 773.1678685225558,
+    "rel": 0.00021711782057954582
+   },
+   {
+    "temperature_c": 35,
+    "reading_ft": 748.0,
+    "handbook_ft": 748.0772351127697,
+    "rel": 0.00010324483775803765
+   }
+  ],
+  "other_fields": [
+   {
+    "elevation_m": 0.0,
+    "temperature_c": 15.0,
+    "reading_ft": 800.0,
+    "program_ft": 800.0090709876692,
+    "off_ft": 0.009070987669247188
+   },
+   {
+    "elevation_m": 300.0,
+    "temperature_c": 28.0,
+    "reading_ft": 761.0,
+    "program_ft": 760.5492909861249,
+    "off_ft": 0.4507090138750982
+   },
+   {
+    "elevation_m": 700.0,
+    "temperature_c": 10.0,
+    "reading_ft": 801.0,
+    "program_ft": 801.2605829563588,
+    "off_ft": 0.26058295635880313
+   },
+   {
+    "elevation_m": 1500.0,
+    "temperature_c": 30.0,
+    "reading_ft": 737.0,
+    "program_ft": 736.7289195276719,
+    "off_ft": 0.2710804723280944
+   },
+   {
+    "elevation_m": 1500.0,
+    "temperature_c": -5.0,
+    "reading_ft": 830.0,
+    "program_ft": 829.5172400813476,
+    "off_ft": 0.4827599186523912
+   },
+   {
+    "elevation_m": 2200.0,
+    "temperature_c": 22.0,
+    "reading_ft": 745.0,
+    "program_ft": 744.9428285551129,
+    "off_ft": 0.05717144488710346
+   }
+  ],
+  "whole_feet": true
+ },
+ "rules": {
+  "rows": [
+   {
+    "rule": "liftoff_mass",
+    "failing_flagged": true,
+    "passing_passes": true,
+    "at_the_limit_passes": true,
+    "why_said": true
+   },
+   {
+    "rule": "overall_length",
+    "failing_flagged": true,
+    "passing_passes": true,
+    "at_the_limit_passes": true,
+    "why_said": true
+   },
+   {
+    "rule": "large_tube",
+    "failing_flagged": true,
+    "passing_passes": true,
+    "at_the_limit_passes": true,
+    "why_said": true
+   },
+   {
+    "rule": "second_tube",
+    "failing_flagged": true,
+    "passing_passes": true,
+    "at_the_limit_passes": true,
+    "why_said": true
+   },
+   {
+    "rule": "one_stage",
+    "failing_flagged": true,
+    "passing_passes": true,
+    "at_the_limit_passes": true,
+    "why_said": true
+   },
+   {
+    "rule": "motor_class",
+    "failing_flagged": true,
+    "passing_passes": true,
+    "at_the_limit_passes": true,
+    "why_said": true
+   },
+   {
+    "rule": "total_impulse",
+    "failing_flagged": true,
+    "passing_passes": true,
+    "at_the_limit_passes": true,
+    "why_said": true
+   },
+   {
+    "rule": "parachute",
+    "failing_flagged": true,
+    "passing_passes": true,
+    "at_the_limit_passes": true,
+    "why_said": true
+   },
+   {
+    "rule": "eggs",
+    "failing_flagged": true,
+    "passing_passes": true,
+    "at_the_limit_passes": true,
+    "why_said": true
+   },
+   {
+    "rule": "guidance",
+    "failing_flagged": true,
+    "passing_passes": true,
+    "at_the_limit_passes": true,
+    "why_said": true
+   }
+  ],
+  "designs_through_the_app": {
+   "liftoff_mass": "fail",
+   "overall_length": "fail",
+   "large_tube": "fail",
+   "eggs": "fail"
+  },
+  "by_hand": [
+   "tethered",
+   "approved_motor",
+   "egg_size",
+   "approved_altimeter",
+   "no_external_control"
+  ],
+  "whole_design_passes": true,
+  "without_a_motor_not_a_pass": true,
+  "without_a_design_not_a_pass": true,
+  "in_the_file": [
+   "liftoff_mass",
+   "overall_length",
+   "large_tube",
+   "second_tube",
+   "one_stage",
+   "motor_class",
+   "total_impulse",
+   "parachute",
+   "eggs",
+   "guidance",
+   "tethered",
+   "approved_motor",
+   "egg_size",
+   "approved_altimeter",
+   "no_external_control",
+   "altitude_goal",
+   "finals_goal",
+   "duration",
+   "points",
+   "flights"
+  ]
+ },
+ "year": {
+  "source": {
+   "title": "Rules of the American Rocketry Challenge (ARC-1)",
+   "year": 2027,
+   "edition": "2027 rules, revision 27",
+   "date": "2025-06-16",
+   "url": "https://www.rocketrychallenge.org/wp-content/uploads/2027-American-Rocketry-Challenge-Rules-.pdf"
+  },
+  "read": "2026-12-24",
+  "thresholds": 22,
+  "without_section": [],
+  "without_year_api": [],
+  "without_year_report": [],
+  "check_current_rules_api": true,
+  "check_current_rules_report": true,
+  "link_in_report": true,
+  "own_limit_marked": true,
+  "own_year_marked": true
+ },
+ "eggs": {
+  "count": 2,
+  "mass_rel": 0.0,
+  "undo_steps": 1,
+  "mass_in_the_rules_range": true,
+  "size_in_the_rules": true,
+  "undo_gives_the_file_back": true,
+  "rule_passes_after": true,
+  "added_once_only": true,
+  "no_place_said": true
+ },
+ "target": {
+  "rows": [
+   {
+    "id": "1.6 in",
+    "limited_by": "pressure",
+    "side_right": true,
+    "rel": 5.2461738656954067e-14
+   },
+   {
+    "id": "2.6 in",
+    "limited_by": "pressure",
+    "side_right": true,
+    "rel": 5.2461738656954067e-14
+   },
+   {
+    "id": "4.0 in",
+    "limited_by": "pressure",
+    "side_right": true,
+    "rel": 5.2461738656954067e-14
+   },
+   {
+    "id": "5.4 in",
+    "limited_by": "pressure",
+    "side_right": true,
+    "rel": 5.2461738656954067e-14
+   },
+   {
+    "id": "5.5 in",
+    "limited_by": "force",
+    "side_right": true,
+    "rel": 2.411611932908825e-16
+   },
+   {
+    "id": "7.5 in",
+    "limited_by": "force",
+    "side_right": true,
+    "rel": 0.0
+   },
+   {
+    "id": "11.5 in",
+    "limited_by": "force",
+    "side_right": true,
+    "rel": 2.635832050637951e-16
+   },
+   {
+    "id": "4.0 in, own 8.0 psi",
+    "limited_by": "own",
+    "side_right": true,
+    "rel": 0.0
+   },
+   {
+    "id": "7.5 in, own 20.0 psi",
+    "limited_by": "own",
+    "side_right": true,
+    "rel": 0.0
+   }
+  ],
+  "source_named": true,
+  "bad_values_refused": true
+ },
+ "pins": {
+  "rows": [
+   {
+    "id": "holds_and_separates",
+    "want": "ok",
+    "got": "ok",
+    "why": ""
+   },
+   {
+    "id": "too_few_pins",
+    "want": "too_few_pins",
+    "got": "too_few_pins",
+    "why": "3 pins may shear in flight: 4 hold with a factor of 2"
+   },
+   {
+    "id": "too_many_pins",
+    "want": "too_many_pins",
+    "got": "too_many_pins",
+    "why": "the charge shears 4 pins with a factor of 2, not 5"
+   },
+   {
+    "id": "no_count_works",
+    "want": "no_count_works",
+    "got": "no_count_works",
+    "why": "holding in flight takes 6 pins, the charge shears 3: raise the pressure or take another pin"
+   },
+   {
+    "id": "charge_too_small",
+    "want": "charge_too_small",
+    "got": "charge_too_small",
+    "why": "the charge does not shear 2 pins with a factor of 2: raise the pressure or take a weaker pin"
+   },
+   {
+    "id": "two_pins_at_least",
+    "want": "two_pins_at_least",
+    "got": "two_pins_at_least",
+    "why": "use 2 pins or more, evenly around the joint, so that it opens straight"
+   }
+  ],
+  "random_joints": 600,
+  "random_different": 0,
+  "first": [],
+  "random_verdicts": {
+   "two_pins_at_least": 21,
+   "charge_too_small": 131,
+   "ok": 101,
+   "no_count_works": 252,
+   "too_few_pins": 53,
+   "too_many_pins": 42
+  }
+ },
+ "vents": {
+  "manual_rule": [
+   {
+    "id": "1.6 × 6 in, 1",
+    "rel": 2.823443157514334e-16
+   },
+   {
+    "id": "2.1 × 6 in, 4",
+    "rel": 1.6390055517543528e-16
+   },
+   {
+    "id": "3.0 × 8 in, 1",
+    "rel": 2.4093381610788987e-16
+   },
+   {
+    "id": "3.0 × 12 in, 4",
+    "rel": 4.818676322157797e-16
+   },
+   {
+    "id": "3.9 × 8 in, 3",
+    "rel": 1.2346438188175207e-16
+   },
+   {
+    "id": "5.5 × 12 in, 4",
+    "rel": 0.0
+   },
+   {
+    "id": "7.5 × 12 in, 2",
+    "rel": 2.907578627192176e-16
+   }
+  ],
+  "manual_table": [
+   {
+    "id": "3.0 × 8 in, 1",
+    "printed_in": 0.113,
+    "got_in": 0.11519999999999998,
+    "rel": 0.01946902654867233
+   },
+   {
+    "id": "3.0 × 8 in, 4",
+    "printed_in": 0.057,
+    "got_in": 0.05759999999999999,
+    "rel": 0.010526315789473495
+   },
+   {
+    "id": "3.0 × 12 in, 1",
+    "printed_in": 0.17,
+    "got_in": 0.17279999999999993,
+    "rel": 0.01647058823529357
+   },
+   {
+    "id": "3.0 × 12 in, 4",
+    "printed_in": 0.085,
+    "got_in": 0.08639999999999996,
+    "rel": 0.01647058823529357
+   },
+   {
+    "id": "3.9 × 8 in, 1",
+    "printed_in": 0.202,
+    "got_in": 0.19468799999999997,
+    "rel": 0.03619801980198045
+   },
+   {
+    "id": "3.9 × 8 in, 4",
+    "printed_in": 0.101,
+    "got_in": 0.09734399999999999,
+    "rel": 0.03619801980198045
+   },
+   {
+    "id": "3.9 × 12 in, 1",
+    "printed_in": 0.302,
+    "got_in": 0.29203199999999996,
+    "rel": 0.033006622516556394
+   },
+   {
+    "id": "3.9 × 12 in, 4",
+    "printed_in": 0.151,
+    "got_in": 0.14601599999999998,
+    "rel": 0.033006622516556394
+   },
+   {
+    "id": "5.5 × 12 in, 4",
+    "printed_in": 0.286,
+    "got_in": 0.2904,
+    "rel": 0.01538461538461533
+   },
+   {
+    "id": "7.5 × 12 in, 4",
+    "printed_in": 0.5,
+    "got_in": 0.5399999999999999,
+    "rel": 0.07999999999999985
+   }
+  ],
+  "area_rule": [
+   {
+    "id": "6 × 20 in, whole area 0.282 in²",
+    "rel": 0.01566445467858807
+   },
+   {
+    "id": "6 × 20 in, 3 holes 0.34 in",
+    "rel": 0.00942275626318143
+   },
+   {
+    "id": "6 × 20 in, 4 holes 0.3 in",
+    "rel": 0.009168175598497363
+   },
+   {
+    "id": "98 × 200 mm, 3 holes: 0.004396 × D × √(L/N)",
+    "rel": 2.396339220871325e-05
+   }
+  ],
+  "ports_share_the_area": true,
+  "drill_not_smaller": true
+ },
+ "limits": {
+  "every_limit_editable": true,
+  "file_value_takes_it_out": true,
+  "used_at_once": true,
+  "nothing_stale": true,
+  "kept_in_the_project": true,
+  "one_undo_step": true,
+  "score_uses_own_limits": true,
+  "refused": {
+   "text": {
+    "refused": true,
+    "changed": false
+   },
+   "negative": {
+    "refused": true,
+    "changed": false
+   },
+   "not_finite": {
+    "refused": true,
+    "changed": false
+   },
+   "too_large": {
+    "refused": true,
+    "changed": false
+   },
+   "unknown_rule": {
+    "refused": true,
+    "changed": false
+   },
+   "unknown_field": {
+    "refused": true,
+    "changed": false
+   },
+   "min_above_max": {
+    "refused": true,
+    "changed": false
+   }
+  }
+ },
+ "charge": {
+  "examples": [
+   {
+    "id": "54 mm bore, 300 mm, 500 N",
+    "source": "ao-ejection(1), section EXAMPLE (V-REC-03)",
+    "got": 0.6847809495139575,
+    "want": 0.685,
+    "half_last_digit": 0.0005,
+    "full_digits": true
+   },
+   {
+    "id": "4 in bore, 18 in, 15 psi",
+    "source": "Albuquerque Rocket Society, Ejection charges: 15 × 226 in³ × 454/(22.16 × 12 × 3307), worked out",
+    "got": 1.7500649693745907,
+    "want": 1.7501301800469193,
+    "half_last_digit": 0.0005,
+    "full_digits": true
+   },
+   {
+    "id": "6 in bore, 22 in, 10 psi",
+    "source": "Info Central, Black Powder Sizing",
+    "got": 3.208452443853416,
+    "want": 3.2,
+    "half_last_digit": 0.05,
+    "full_digits": false
+   },
+   {
+    "id": "350 lbf, 20 in: 0.00052 × F × L",
+    "source": "V. Knowles, Ejection Charge Sizing",
+    "got": 3.610593396769496,
+    "want": 3.6399999999999997,
+    "half_last_digit": 0.035,
+    "full_digits": false
+   },
+   {
+    "id": "4 in bore, 18 in, 15 psi: 0.006 × D² × L",
+    "source": "V. Knowles, Ejection Charge Sizing",
+    "got": 1.7500649693745907,
+    "want": 1.728,
+    "half_last_digit": 0.14400000000000002,
+    "full_digits": false
+   }
+  ],
+  "same_as_recovery": true
+ },
+ "packs": {
+  "rows": [
+   {
+    "kind": "l3_package",
+    "in_the_pack": true,
+    "in_the_contents": true,
+    "source_named": true,
+    "ground_test_lines": true,
+    "numbers": 14,
+    "numbers_different": 0,
+    "first": [],
+    "pages": 25
+   },
+   {
+    "kind": "competition_pack",
+    "in_the_pack": true,
+    "in_the_contents": true,
+    "source_named": true,
+    "ground_test_lines": true,
+    "numbers": 14,
+    "numbers_different": 0,
+    "first": [],
+    "pages": 27
+   }
+  ],
+  "link_leads_to_the_tab": true,
+  "arc_checks_not_asked_of_others": true,
+  "missing_named_with_link": true,
+  "arc_checks_in_the_pack": true
+ },
+ "label": {
+  "text": "estimate: confirm with a ground test",
+  "charge_answer": true,
+  "vent_answer": true,
+  "stored_nothing_without": true,
+  "l3_package_pdf": true,
+  "competition_pack_pdf": true,
+  "html_report": true,
+  "use_in_recovery": true
+ },
+ "unchanged": {
+  "before_commit": "3482f7a7d2d99672d92f532fa5a781e2bf10eb62",
+  "rows": [
+   {
+    "case": "knsb-dual-deploy",
+    "what": "file",
+    "before": "78879b5392f888744bc14a49f7f3c1e56687a0347e4e7b0e8396ffef8afd11d3",
+    "now": "78879b5392f888744bc14a49f7f3c1e56687a0347e4e7b0e8396ffef8afd11d3"
+   },
+   {
+    "case": "knsb-dual-deploy",
+    "what": "input_hashes",
+    "before": "d6778f8752f5a4ec04c7bf2169426e856f0ff006c4994407555d6dd0800bd2c1",
+    "now": "d6778f8752f5a4ec04c7bf2169426e856f0ff006c4994407555d6dd0800bd2c1"
+   },
+   {
+    "case": "knsb-dual-deploy",
+    "what": "recovery",
+    "before": "69f36dcfdbab13f6b1b45d973cc84a93fe1ed14ca6d2a730dfe3775abbbde4ea",
+    "now": "69f36dcfdbab13f6b1b45d973cc84a93fe1ed14ca6d2a730dfe3775abbbde4ea"
+   },
+   {
+    "case": "knsb-dual-deploy",
+    "what": "flight",
+    "before": "13efd1331ee94af112a372d3d39c8549042a0748cf66969927c7edfb917924e9",
+    "now": "13efd1331ee94af112a372d3d39c8549042a0748cf66969927c7edfb917924e9"
+   },
+   {
+    "case": "l1-generic-h",
+    "what": "file",
+    "before": "6b2688f2899791ee3df834a8a6f73c082374a1be48523b9d0cfdf805c13228a6",
+    "now": "6b2688f2899791ee3df834a8a6f73c082374a1be48523b9d0cfdf805c13228a6"
+   },
+   {
+    "case": "l1-generic-h",
+    "what": "input_hashes",
+    "before": "d0a72db707a4ebe9df6b803d842e25d39ed655e7aec8fa25fc1847234ff510a5",
+    "now": "d0a72db707a4ebe9df6b803d842e25d39ed655e7aec8fa25fc1847234ff510a5"
+   },
+   {
+    "case": "l1-generic-h",
+    "what": "recovery",
+    "before": "b8f40bb5bbf26809d0d2254e5000634df25c344704957640f1ddcce542e84399",
+    "now": "b8f40bb5bbf26809d0d2254e5000634df25c344704957640f1ddcce542e84399"
+   },
+   {
+    "case": "l1-generic-h",
+    "what": "flight",
+    "before": "ef9b28d17fae77742ccbbaf229a61408c5176372a92451055c7d7f1560a7b935",
+    "now": "ef9b28d17fae77742ccbbaf229a61408c5176372a92451055c7d7f1560a7b935"
+   },
+   {
+    "case": "l2-generic-j",
+    "what": "file",
+    "before": "48ce11e060a7a369d513e2a922b49a15b36aa086f1af9bf2334a41c419c3cae5",
+    "now": "48ce11e060a7a369d513e2a922b49a15b36aa086f1af9bf2334a41c419c3cae5"
+   },
+   {
+    "case": "l2-generic-j",
+    "what": "input_hashes",
+    "before": "56b3c517fd5d34f2b3a08f1d9a060f07bc32b2d15db540977a5cfb6c4d6a98ac",
+    "now": "56b3c517fd5d34f2b3a08f1d9a060f07bc32b2d15db540977a5cfb6c4d6a98ac"
+   },
+   {
+    "case": "l2-generic-j",
+    "what": "recovery",
+    "before": "3c4c15350de9f330642be17abc616ba4e878f0d88882e550407c8767c5c704b4",
+    "now": "3c4c15350de9f330642be17abc616ba4e878f0d88882e550407c8767c5c704b4"
+   },
+   {
+    "case": "l2-generic-j",
+    "what": "flight",
+    "before": "4b7344a5a0e95099137a1671150f21ecfe48c8c1767595f141f48afc21e602a0",
+    "now": "4b7344a5a0e95099137a1671150f21ecfe48c8c1767595f141f48afc21e602a0"
+   },
+   {
+    "case": "l3-generic-m",
+    "what": "file",
+    "before": "f722e84967f605aa38f551a43144ff815737831392fbd4bb0e2716c75a3338e5",
+    "now": "f722e84967f605aa38f551a43144ff815737831392fbd4bb0e2716c75a3338e5"
+   },
+   {
+    "case": "l3-generic-m",
+    "what": "input_hashes",
+    "before": "de164b44a6ea9179af3caf8c5b6ca26f3ea133f2b11d65c169a3e8d7948546b5",
+    "now": "de164b44a6ea9179af3caf8c5b6ca26f3ea133f2b11d65c169a3e8d7948546b5"
+   },
+   {
+    "case": "l3-generic-m",
+    "what": "recovery",
+    "before": "67c14fff97b8a33e541b4418a570684532e90d9e3391b3f3db3995f0be102dc3",
+    "now": "67c14fff97b8a33e541b4418a570684532e90d9e3391b3f3db3995f0be102dc3"
+   },
+   {
+    "case": "l3-generic-m",
+    "what": "flight",
+    "before": "b7d9765ad3ae8ca1c15296b75247cac6a785ab6ad6049ceaa3a1221f82eabbac",
+    "now": "b7d9765ad3ae8ca1c15296b75247cac6a785ab6ad6049ceaa3a1221f82eabbac"
+   },
+   {
+    "case": "rocketpy-valetudo",
+    "what": "file",
+    "before": "1cc10a6d47b6e531a6bc0c7183b5f5984c6db206303c08ee2fe68577e2665635",
+    "now": "1cc10a6d47b6e531a6bc0c7183b5f5984c6db206303c08ee2fe68577e2665635"
+   },
+   {
+    "case": "rocketpy-valetudo",
+    "what": "input_hashes",
+    "before": "caa1b90bb168d49c1ca62a02d1e8133a5d9d8d34082a1a06a0f8c56ccd14f4fb",
+    "now": "caa1b90bb168d49c1ca62a02d1e8133a5d9d8d34082a1a06a0f8c56ccd14f4fb"
+   },
+   {
+    "case": "rocketpy-valetudo",
+    "what": "recovery",
+    "before": "80088d867adc41d946c4e33895017777357925d6ff21fadb5efda492178e4d03",
+    "now": "80088d867adc41d946c4e33895017777357925d6ff21fadb5efda492178e4d03"
+   },
+   {
+    "case": "rocketpy-valetudo",
+    "what": "flight",
+    "before": "8264d272163b8ac3e993eb816d2ad9ef3d6d87dee1024b81688334fa260f06f3",
+    "now": "8264d272163b8ac3e993eb816d2ad9ef3d6d87dee1024b81688334fa260f06f3"
+   },
+   {
+    "case": "three-stage-model",
+    "what": "file",
+    "before": "32285cff392f3e6bb98df6375084d4629905bb5ddbc1e163c3e18a1666685735",
+    "now": "32285cff392f3e6bb98df6375084d4629905bb5ddbc1e163c3e18a1666685735"
+   },
+   {
+    "case": "three-stage-model",
+    "what": "input_hashes",
+    "before": "47005d4ad162e1b545feeb1a37271093cf6731e65b057fe644ca183cdc5f01ff",
+    "now": "47005d4ad162e1b545feeb1a37271093cf6731e65b057fe644ca183cdc5f01ff"
+   },
+   {
+    "case": "three-stage-model",
+    "what": "recovery",
+    "before": "81ac37072b9593b4395b0036c1a2195757cb6186514f8bf3bf09ad9231662d9f",
+    "now": "81ac37072b9593b4395b0036c1a2195757cb6186514f8bf3bf09ad9231662d9f"
+   },
+   {
+    "case": "three-stage-model",
+    "what": "flight",
+    "before": "cec5528d0537909654234f3cc5e44dee80f56838f572a7d1a9264bc7a8622111",
+    "now": "cec5528d0537909654234f3cc5e44dee80f56838f572a7d1a9264bc7a8622111"
+   }
+  ]
+ },
+ "distribution": {
+  "runs": 60,
+  "workers": [
+   1,
+   3
+  ],
+  "runs_same_bits": true,
+  "scores_same_bits": true,
+  "reopened_same_bits": true,
+  "other_seed_differs": true,
+  "numbers": [
+   {
+    "id": "points.mean",
+    "rel": 1.2608708194015737e-16
+   },
+   {
+    "id": "points.sd",
+    "rel": 0.0
+   },
+   {
+    "id": "points.min",
+    "rel": 0.0
+   },
+   {
+    "id": "points.max",
+    "rel": 0.0
+   },
+   {
+    "id": "points.p5",
+    "rel": 0.0
+   },
+   {
+    "id": "points.p50",
+    "rel": 0.0
+   },
+   {
+    "id": "points.p95",
+    "rel": 0.0
+   },
+   {
+    "id": "altitude_points.mean",
+    "rel": 0.0
+   },
+   {
+    "id": "time_points.mean",
+    "rel": 1.1727708006603765e-16
+   },
+   {
+    "id": "reading.mean",
+    "rel": 0.0
+   },
+   {
+    "id": "time.mean",
+    "rel": 1.8894063173907999e-16
+   },
+   {
+    "id": "in_time",
+    "rel": 0.0
+   },
+   {
+    "id": "too_short",
+    "rel": 0.0
+   },
+   {
+    "id": "too_low",
+    "rel": 0.0
+   }
+  ],
+  "best_two_rel": 1.7007461528365883e-16,
+  "best_two_triples": 2744,
+  "median": 26.66,
+  "seed": 11
+ },
+ "ci": {
+  "run_id": "51635602330",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "008160a0f5fc2e4fc5b3eade681e2bcc8bc6533c",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "chosen by the libraries"
+ }
+}
