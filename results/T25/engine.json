@@ -1,0 +1,1358 @@
+{
+ "source": "github-windows",
+ "code_hash": "af4530d6de4453aa2c14db7bf72176f73c9339f736108953a84ecaf41d303c18",
+ "date": "2026-12-24T14:09:25",
+ "plugin_limit": {
+  "rows": [
+   {
+    "id": "python_loop",
+    "code": "PLUGIN_TIMEOUT",
+    "names_plugin": true,
+    "limit_s": 2.0,
+    "stopped_after_s": 2.01,
+    "pings": 37,
+    "slowest_answer_ms": 2.2,
+    "message": "plugin python_loop.py took more than 2 s in one call of thrust; the flight was stopped"
+   },
+   {
+    "id": "holds_interpreter",
+    "code": "PLUGIN_TIMEOUT",
+    "names_plugin": true,
+    "limit_s": 2.0,
+    "stopped_after_s": 3.068,
+    "pings": 57,
+    "slowest_answer_ms": 3.7,
+    "message": "plugin holds_interpreter.py took more than 2 s in one call of thrust; the flight was stopped"
+   },
+   {
+    "id": "sleep",
+    "code": "PLUGIN_TIMEOUT",
+    "names_plugin": true,
+    "limit_s": 2.0,
+    "stopped_after_s": 2.053,
+    "pings": 37,
+    "slowest_answer_ms": 1.9,
+    "message": "plugin sleep.py took more than 2 s in one call of thrust; the flight was stopped"
+   }
+  ],
+  "next_flight_equal": true
+ },
+ "autosave": {
+  "interval_s": 60.0,
+  "killed_hard": true,
+  "edits": 60,
+  "offered": true,
+  "damaged_copy_skipped": true,
+  "recovered_equals_autosave": true,
+  "file_untouched": true,
+  "last_edit_kept": 51,
+  "oldest_lost_edit_s": 9.09,
+  "other_window_not_offered": true,
+  "discard_removes": true,
+  "none_after_save": true,
+  "none_after_clean_exit": true
+ },
+ "plugin_trust": {
+  "refused": {
+   "off": {
+    "refused": true,
+    "code": "PLUGINS_OFF",
+    "ran": false
+   },
+   "not_trusted": {
+    "refused": true,
+    "code": "PLUGIN_NOT_TRUSTED",
+    "ran": false
+   },
+   "project_names_untrusted": {
+    "refused": true,
+    "code": "PLUGIN_NOT_TRUSTED",
+    "ran": false
+   },
+   "changed_byte": {
+    "refused": true,
+    "code": "PLUGIN_CHANGED",
+    "ran": false
+   },
+   "not_py": {
+    "refused": true,
+    "code": "PLUGIN_NOT_PY",
+    "ran": false
+   },
+   "outside_folder": {
+    "refused": true,
+    "code": "PLUGIN_NOT_PY",
+    "ran": false
+   },
+   "link_outside": {
+    "refused": true,
+    "code": "PLUGIN_LINK",
+    "ran": false
+   }
+  },
+  "off_by_default": true,
+  "trusted_runs": true,
+  "trust_survives_restart": true
+ },
+ "plugin_marks": {
+  "reports": [
+   {
+    "kind": "flight",
+    "pdf_first_page": true,
+    "pdf_every_page": true,
+    "html": true,
+    "pages": 3
+   },
+   {
+    "kind": "design_review",
+    "pdf_first_page": true,
+    "pdf_every_page": true,
+    "html": true,
+    "pages": 4
+   },
+   {
+    "kind": "flight_card",
+    "pdf_first_page": true,
+    "pdf_every_page": true,
+    "html": true,
+    "pages": 1
+   },
+   {
+    "kind": "full_review",
+    "pdf_first_page": true,
+    "pdf_every_page": true,
+    "html": true,
+    "pages": 11
+   },
+   {
+    "kind": "l3_package",
+    "pdf_first_page": true,
+    "pdf_every_page": true,
+    "html": true,
+    "pages": 23
+   },
+   {
+    "kind": "competition_pack",
+    "pdf_first_page": true,
+    "pdf_every_page": true,
+    "html": true,
+    "pages": 23
+   },
+   {
+    "kind": "fmea",
+    "pdf_first_page": true,
+    "pdf_every_page": true,
+    "html": true,
+    "pages": 3
+   }
+  ],
+  "clean_flight_unmarked": true,
+  "cards": true,
+  "badge": true,
+  "csv_export": true,
+  "monte_carlo_refused": true,
+  "monte_carlo_code": "PLUGINS_NOT_IN_MC",
+  "project_reopened_still_marked": true
+ },
+ "mcp_access": {
+  "refused": {
+   "no_token": {
+    "refused": true,
+    "status": 401,
+    "tool_ran": false
+   },
+   "wrong_token": {
+    "refused": true,
+    "status": 401,
+    "tool_ran": false
+   },
+   "foreign_origin": {
+    "refused": true,
+    "status": 403,
+    "tool_ran": false
+   },
+   "foreign_host": {
+    "refused": true,
+    "status": 403,
+    "tool_ran": false
+   },
+   "off": {
+    "refused": true,
+    "tool_ran": false
+   }
+  },
+  "off_by_default": true,
+  "listening": [
+   "127.0.0.1:47625"
+  ],
+  "loopback_only": true,
+  "own_addresses_tried": 2,
+  "own_addresses_reached": 0,
+  "current_protocol": true,
+  "older_protocol": true,
+  "stops_with_the_switch": true
+ },
+ "plugin_guard": {
+  "kinds": {
+   "connect": {
+    "failed": true,
+    "logged": true,
+    "log": [
+     "connect to anything"
+    ]
+   },
+   "dns": {
+    "failed": true,
+    "logged": true,
+    "log": [
+     "connect to anything"
+    ]
+   },
+   "udp": {
+    "failed": true,
+    "logged": true,
+    "log": [
+     "connect to anything"
+    ]
+   },
+   "process": {
+    "failed": true,
+    "logged": true,
+    "log": [
+     "start a program"
+    ]
+   },
+   "write_outside": {
+    "failed": true,
+    "logged": true,
+    "log": [
+     "write outside its own folder"
+    ]
+   }
+  },
+  "packets": 0,
+  "capture_sees_a_control_packet": true,
+  "own_folder_written": true
+ },
+ "mcp_writes": {
+  "rows": [
+   {
+    "tool": "set_inputs",
+    "asked": true,
+    "refused_changes_nothing": true,
+    "unanswered_changes_nothing": true,
+    "allowed_does_it": true,
+    "question_names_it": true
+   },
+   {
+    "tool": "save_project",
+    "asked": true,
+    "refused_changes_nothing": true,
+    "unanswered_changes_nothing": true,
+    "allowed_does_it": true,
+    "question_names_it": true
+   },
+   {
+    "tool": "show_in_app",
+    "asked": true,
+    "refused_changes_nothing": true,
+    "unanswered_changes_nothing": true,
+    "allowed_does_it": true,
+    "question_names_it": true
+   },
+   {
+    "tool": "save_report",
+    "asked": true,
+    "refused_changes_nothing": true,
+    "unanswered_changes_nothing": true,
+    "allowed_does_it": true,
+    "question_names_it": true
+   }
+  ],
+  "write_tools_without_a_question": []
+ },
+ "plugin_hooks": {
+  "rows": [
+   {
+    "hook": "air_brakes",
+    "example": true,
+    "documented": true,
+    "flown": true,
+    "effect_as_described": true
+   },
+   {
+    "hook": "drag",
+    "example": true,
+    "documented": true,
+    "flown": true,
+    "effect_as_described": true
+   },
+   {
+    "hook": "thrust",
+    "example": true,
+    "documented": true,
+    "flown": true,
+    "effect_as_described": true
+   },
+   {
+    "hook": "wind",
+    "example": true,
+    "documented": true,
+    "flown": true,
+    "effect_as_described": true
+   },
+   {
+    "hook": "results",
+    "example": true,
+    "documented": true,
+    "flown": true,
+    "effect_as_described": true
+   }
+  ],
+  "undocumented_hooks": []
+ },
+ "static_csv": {
+  "rows": [
+   {
+    "id": "si",
+    "header": "Time (sec),Pressure (pascals),Thrust (newtons)",
+    "samples": 240,
+    "samples_in": 240,
+    "time_rel": 0.0,
+    "pressure_rel": 0.0,
+    "thrust_rel": 0.0
+   },
+   {
+    "id": "imperial",
+    "header": "Time (sec),Pressure (pascals),Thrust (newtons)",
+    "samples": 240,
+    "samples_in": 240,
+    "time_rel": 0.0,
+    "pressure_rel": 2.1257156389933449e-16,
+    "thrust_rel": 2.21430773526623e-16
+   },
+   {
+    "id": "bar_ms",
+    "header": "Time (sec),Pressure (pascals),Thrust (newtons)",
+    "samples": 240,
+    "samples_in": 240,
+    "time_rel": 2.0417894705750003e-16,
+    "pressure_rel": 0.0,
+    "thrust_rel": 0.0
+   }
+  ]
+ },
+ "plugin_parity": {
+  "rows": [
+   {
+    "law": "deploy_at",
+    "summary_rel": 0.0,
+    "series_rel": 0.0,
+    "deployment_rel": 0.0,
+    "numbers": 29,
+    "curves": 42,
+    "track_numbers": 164,
+    "max_deployment": 0.6
+   },
+   {
+    "law": "target_apogee",
+    "summary_rel": 0.0,
+    "series_rel": 0.0,
+    "deployment_rel": 0.0,
+    "numbers": 29,
+    "curves": 42,
+    "track_numbers": 170,
+    "max_deployment": 1.0
+   },
+   {
+    "law": "expression",
+    "summary_rel": 0.0,
+    "series_rel": 0.0,
+    "deployment_rel": 0.0,
+    "numbers": 29,
+    "curves": 42,
+    "track_numbers": 174,
+    "max_deployment": 0.34636230274375523
+   }
+  ]
+ },
+ "mcp_same": {
+  "rows": [
+   {
+    "example": "knsb-dual-deploy",
+    "numbers": 2122,
+    "different": 0,
+    "first": null
+   },
+   {
+    "example": "l1-generic-h",
+    "numbers": 2000,
+    "different": 0,
+    "first": null
+   },
+   {
+    "example": "l2-generic-j",
+    "numbers": 2188,
+    "different": 0,
+    "first": null
+   },
+   {
+    "example": "l3-generic-m",
+    "numbers": 2188,
+    "different": 0,
+    "first": null
+   },
+   {
+    "example": "rocketpy-valetudo",
+    "numbers": 1937,
+    "different": 0,
+    "first": null
+   },
+   {
+    "example": "three-stage-model",
+    "numbers": 2223,
+    "different": 0,
+    "first": null
+   }
+  ],
+  "formulation_fields": [],
+  "planted_formulation_found": true
+ },
+ "packs": {
+  "rows": [
+   {
+    "pack": "l1",
+    "example": "knsb-dual-deploy, everything solved",
+    "documents": 8,
+    "in_the_pack": 7,
+    "missing": [
+     "requirements"
+    ],
+    "unaccounted": [],
+    "missing_without_link": [],
+    "contents_lines": 8,
+    "contents_wrong": 0,
+    "first": [],
+    "pages": 11,
+    "page_numbers_right": true
+   },
+   {
+    "pack": "l2",
+    "example": "knsb-dual-deploy, everything solved",
+    "documents": 10,
+    "in_the_pack": 9,
+    "missing": [
+     "requirements"
+    ],
+    "unaccounted": [],
+    "missing_without_link": [],
+    "contents_lines": 10,
+    "contents_wrong": 0,
+    "first": [],
+    "pages": 13,
+    "page_numbers_right": true
+   },
+   {
+    "pack": "l3",
+    "example": "knsb-dual-deploy, everything solved",
+    "documents": 16,
+    "in_the_pack": 15,
+    "missing": [
+     "requirements"
+    ],
+    "unaccounted": [],
+    "missing_without_link": [],
+    "contents_lines": 16,
+    "contents_wrong": 0,
+    "first": [],
+    "pages": 28,
+    "page_numbers_right": true
+   },
+   {
+    "pack": "competition",
+    "example": "knsb-dual-deploy, everything solved",
+    "documents": 17,
+    "in_the_pack": 17,
+    "missing": [],
+    "unaccounted": [],
+    "missing_without_link": [],
+    "contents_lines": 17,
+    "contents_wrong": 0,
+    "first": [],
+    "pages": 31,
+    "page_numbers_right": true
+   },
+   {
+    "pack": "l3",
+    "example": "knsb-dual-deploy with a text of its own",
+    "documents": 16,
+    "in_the_pack": 15,
+    "missing": [
+     "requirements"
+    ],
+    "unaccounted": [],
+    "missing_without_link": [],
+    "contents_lines": 16,
+    "contents_wrong": 0,
+    "first": [],
+    "pages": 28,
+    "page_numbers_right": true
+   },
+   {
+    "pack": "l1",
+    "example": "l1-generic-h",
+    "documents": 8,
+    "in_the_pack": 7,
+    "missing": [
+     "requirements"
+    ],
+    "unaccounted": [],
+    "missing_without_link": [],
+    "contents_lines": 8,
+    "contents_wrong": 0,
+    "first": [],
+    "pages": 11,
+    "page_numbers_right": true
+   },
+   {
+    "pack": "l2",
+    "example": "l2-generic-j",
+    "documents": 10,
+    "in_the_pack": 9,
+    "missing": [
+     "requirements"
+    ],
+    "unaccounted": [],
+    "missing_without_link": [],
+    "contents_lines": 10,
+    "contents_wrong": 0,
+    "first": [],
+    "pages": 13,
+    "page_numbers_right": true
+   },
+   {
+    "pack": "l3",
+    "example": "l3-generic-m",
+    "documents": 16,
+    "in_the_pack": 14,
+    "missing": [
+     "requirements",
+     "dispersion"
+    ],
+    "unaccounted": [],
+    "missing_without_link": [],
+    "contents_lines": 15,
+    "contents_wrong": 0,
+    "first": [],
+    "pages": 23,
+    "page_numbers_right": true
+   },
+   {
+    "pack": "competition",
+    "example": "rocketpy-valetudo",
+    "documents": 17,
+    "in_the_pack": 14,
+    "missing": [
+     "dispersion"
+    ],
+    "unaccounted": [],
+    "missing_without_link": [],
+    "contents_lines": 15,
+    "contents_wrong": 0,
+    "first": [],
+    "pages": 22,
+    "page_numbers_right": true
+   },
+   {
+    "pack": "l3",
+    "example": "an empty project",
+    "documents": 16,
+    "in_the_pack": 3,
+    "missing": [
+     "requirements",
+     "design_summary",
+     "motor",
+     "construction",
+     "build_record",
+     "recovery",
+     "electronics",
+     "structures",
+     "simulation",
+     "dispersion",
+     "fmea",
+     "flight_card",
+     "sources"
+    ],
+    "unaccounted": [],
+    "missing_without_link": [],
+    "contents_lines": 4,
+    "contents_wrong": 0,
+    "first": [],
+    "pages": 4,
+    "page_numbers_right": true
+   },
+   {
+    "pack": "competition",
+    "example": "an empty project",
+    "documents": 17,
+    "in_the_pack": 3,
+    "missing": [
+     "irec_checks",
+     "design_summary",
+     "motor",
+     "simulation",
+     "dispersion",
+     "stability_flight",
+     "recovery",
+     "electronics",
+     "structures",
+     "construction",
+     "fmea",
+     "sources"
+    ],
+    "unaccounted": [],
+    "missing_without_link": [],
+    "contents_lines": 4,
+    "contents_wrong": 0,
+    "first": [],
+    "pages": 4,
+    "page_numbers_right": true
+   }
+  ],
+  "template_text_in_pdf": true,
+  "template_edit_kept": true
+ },
+ "irec": {
+  "rows": [
+   {
+    "rule": "stability_min_subsonic",
+    "failing_flagged": true,
+    "passing_passes": true,
+    "failing_value": 5.394209434040434,
+    "passing_value": 14.26704632611739,
+    "limits": [
+     7.5
+    ],
+    "near_miss": true
+   },
+   {
+    "rule": "stability_min_supersonic",
+    "failing_flagged": true,
+    "passing_passes": true,
+    "failing_value": 8.972214501629706,
+    "passing_value": 11.265416274635333,
+    "limits": [
+     10.0
+    ],
+    "near_miss": true
+   },
+   {
+    "rule": "stability_max_launch",
+    "failing_flagged": true,
+    "passing_passes": true,
+    "failing_value": 26.804514435012283,
+    "passing_value": 14.266945443762406,
+    "limits": [
+     18.0
+    ],
+    "near_miss": true
+   },
+   {
+    "rule": "stability_max_flight",
+    "failing_flagged": true,
+    "passing_passes": true,
+    "failing_value": 32.31663588054625,
+    "passing_value": 20.059541394598458,
+    "limits": [
+     25.0
+    ],
+    "near_miss": true
+   },
+   {
+    "rule": "rail_departure",
+    "failing_flagged": true,
+    "passing_passes": true,
+    "failing_value": 15.385855572472106,
+    "passing_value": 27.098429736723002,
+    "limits": [
+     25.0
+    ],
+    "near_miss": true
+   },
+   {
+    "rule": "drogue_descent",
+    "failing_flagged": true,
+    "passing_passes": true,
+    "failing_value": 10.839884424073553,
+    "passing_value": 20.338982774463588,
+    "limits": [
+     20.0,
+     40.0
+    ],
+    "near_miss": true
+   },
+   {
+    "rule": "landing_descent",
+    "failing_flagged": true,
+    "passing_passes": true,
+    "failing_value": 14.486343574920786,
+    "passing_value": 5.892302033157088,
+    "limits": [
+     11.0
+    ],
+    "near_miss": true
+   },
+   {
+    "rule": "main_altitude",
+    "failing_flagged": true,
+    "passing_passes": true,
+    "failing_value": 499.809528921694,
+    "passing_value": 199.85277882659125,
+    "limits": [
+     457.2
+    ],
+    "near_miss": true
+   },
+   {
+    "rule": "dual_deployment",
+    "failing_flagged": true,
+    "passing_passes": true,
+    "failing_value": 1,
+    "passing_value": 2,
+    "limits": [
+     457.2
+    ],
+    "near_miss": true
+   },
+   {
+    "rule": "fin_span",
+    "failing_flagged": true,
+    "passing_passes": true,
+    "failing_value": 0.6493506493506493,
+    "passing_value": 1.4285714285714286,
+    "limits": [
+     0.8
+    ],
+    "near_miss": true
+   },
+   {
+    "rule": "ascent_graph",
+    "failing_flagged": true,
+    "passing_passes": true
+   },
+   {
+    "rule": "static_fire_csv",
+    "failing_flagged": true,
+    "passing_passes": true
+   }
+  ],
+  "source": {
+   "edition": "2027, revision P1",
+   "date": "2026-10-15",
+   "url": "https://www.esrarocket.org/s/2027-IREC-DTEG-REV-P1.pdf"
+  },
+  "edited_limit_used": true,
+  "check_current_rules_shown": true
+ },
+ "settings": {
+  "refused": {
+   "not_json": {
+    "refused": true,
+    "code": "SETTINGS_NOT_JSON",
+    "changed": false
+   },
+   "other_format": {
+    "refused": true,
+    "code": "SETTINGS_OTHER_FORMAT",
+    "changed": false
+   },
+   "newer_version": {
+    "refused": true,
+    "code": "SETTINGS_NEWER",
+    "changed": false
+   },
+   "unknown_key": {
+    "refused": true,
+    "code": "UNKNOWN_SETTING",
+    "changed": false
+   },
+   "bad_value": {
+    "refused": true,
+    "code": "BAD_SETTING",
+    "changed": false
+   },
+   "too_large": {
+    "refused": true,
+    "code": "BODY_TOO_LARGE",
+    "changed": false
+   }
+  },
+  "settings": 41,
+  "not_changed_before": [],
+  "different": [],
+  "never_imported": {
+   "online_data": true,
+   "plugins_on": true,
+   "plugin_trust": true,
+   "mcp_on": true
+  }
+ },
+ "fmea": {
+  "rows": [
+   {
+    "example": "knsb-dual-deploy",
+    "modes": 28,
+    "from_the_app": 9,
+    "not_seeded": [],
+    "rpn_wrong": 0
+   },
+   {
+    "example": "l1-generic-h",
+    "modes": 20,
+    "from_the_app": 2,
+    "not_seeded": [],
+    "rpn_wrong": 0
+   },
+   {
+    "example": "l2-generic-j",
+    "modes": 22,
+    "from_the_app": 3,
+    "not_seeded": [],
+    "rpn_wrong": 0
+   },
+   {
+    "example": "l3-generic-m",
+    "modes": 23,
+    "from_the_app": 5,
+    "not_seeded": [],
+    "rpn_wrong": 0
+   },
+   {
+    "example": "rocketpy-valetudo",
+    "modes": 27,
+    "from_the_app": 11,
+    "not_seeded": [],
+    "rpn_wrong": 0
+   },
+   {
+    "example": "three-stage-model",
+    "modes": 29,
+    "from_the_app": 10,
+    "not_seeded": [],
+    "rpn_wrong": 0
+   }
+  ],
+  "planted_warning_seeds_a_row": true,
+  "edits_kept": true,
+  "note_printed": true
+ },
+ "defaults": {
+  "rows": [
+   {
+    "setting": "thermo_model",
+    "in_new_project": true,
+    "old_project_unchanged": true
+   },
+   {
+    "setting": "flight_tolerance",
+    "in_new_project": true,
+    "old_project_unchanged": true
+   },
+   {
+    "setting": "flight_time_step",
+    "in_new_project": true,
+    "old_project_unchanged": true
+   },
+   {
+    "setting": "mc_runs",
+    "in_new_project": true,
+    "old_project_unchanged": true
+   },
+   {
+    "setting": "mc_seed",
+    "in_new_project": true,
+    "old_project_unchanged": true
+   },
+   {
+    "setting": "launch_site",
+    "in_new_project": true,
+    "old_project_unchanged": true
+   },
+   {
+    "setting": "atmosphere",
+    "in_new_project": true,
+    "old_project_unchanged": true
+   },
+   {
+    "setting": "report",
+    "in_new_project": true,
+    "old_project_unchanged": true
+   }
+  ],
+  "untouched_user_gets_nothing": true
+ },
+ "html": {
+  "rows": [
+   {
+    "kind": "solid_motor",
+    "files": 1,
+    "addresses": [],
+    "scripts": 0,
+    "policy": true,
+    "numbers": 67,
+    "numbers_missing": 0,
+    "mb": 0.026
+   },
+   {
+    "kind": "flight",
+    "files": 1,
+    "addresses": [],
+    "scripts": 0,
+    "policy": true,
+    "numbers": 110,
+    "numbers_missing": 0,
+    "mb": 0.032
+   },
+   {
+    "kind": "design_review",
+    "files": 1,
+    "addresses": [],
+    "scripts": 0,
+    "policy": true,
+    "numbers": 128,
+    "numbers_missing": 0,
+    "mb": 0.036
+   },
+   {
+    "kind": "flight_card",
+    "files": 1,
+    "addresses": [],
+    "scripts": 0,
+    "policy": true,
+    "numbers": 29,
+    "numbers_missing": 0,
+    "mb": 0.006
+   },
+   {
+    "kind": "design_diff",
+    "files": 1,
+    "addresses": [],
+    "scripts": 0,
+    "policy": true,
+    "numbers": 57,
+    "numbers_missing": 0,
+    "mb": 0.021
+   },
+   {
+    "kind": "full_review",
+    "files": 1,
+    "addresses": [],
+    "scripts": 0,
+    "policy": true,
+    "numbers": 645,
+    "numbers_missing": 0,
+    "mb": 0.175
+   },
+   {
+    "kind": "l3_package",
+    "files": 1,
+    "addresses": [],
+    "scripts": 0,
+    "policy": true,
+    "numbers": 646,
+    "numbers_missing": 0,
+    "mb": 0.14
+   },
+   {
+    "kind": "competition_pack",
+    "files": 1,
+    "addresses": [],
+    "scripts": 0,
+    "policy": true,
+    "numbers": 761,
+    "numbers_missing": 0,
+    "mb": 0.192
+   },
+   {
+    "kind": "fmea",
+    "files": 1,
+    "addresses": [],
+    "scripts": 0,
+    "policy": true,
+    "numbers": 130,
+    "numbers_missing": 0,
+    "mb": 0.017
+   }
+  ],
+  "hostile_text_escaped": true
+ },
+ "search": {
+  "counts": {
+   "action": 20,
+   "page": 114,
+   "setting": 35,
+   "component": 11,
+   "term": 32,
+   "feature": 179
+  },
+  "tried": 35,
+  "not_found": [],
+  "features_not_listed": [],
+  "features": 178,
+  "slowest_ms": 30.8
+ },
+ "full_review": {
+  "rows": [
+   {
+    "example": "knsb-dual-deploy",
+    "solved_modules": 8,
+    "modules_without_section": [],
+    "numbers": 515,
+    "numbers_not_on_page": 0,
+    "first": [],
+    "title_block": true,
+    "page_numbers": true,
+    "input_sources": true,
+    "assumptions": true,
+    "pages": 14
+   },
+   {
+    "example": "l1-generic-h",
+    "solved_modules": 7,
+    "modules_without_section": [],
+    "numbers": 352,
+    "numbers_not_on_page": 0,
+    "first": [],
+    "title_block": true,
+    "page_numbers": true,
+    "input_sources": true,
+    "assumptions": true,
+    "pages": 11
+   },
+   {
+    "example": "l2-generic-j",
+    "solved_modules": 7,
+    "modules_without_section": [],
+    "numbers": 387,
+    "numbers_not_on_page": 0,
+    "first": [],
+    "title_block": true,
+    "page_numbers": true,
+    "input_sources": true,
+    "assumptions": true,
+    "pages": 11
+   },
+   {
+    "example": "l3-generic-m",
+    "solved_modules": 7,
+    "modules_without_section": [],
+    "numbers": 393,
+    "numbers_not_on_page": 0,
+    "first": [],
+    "title_block": true,
+    "page_numbers": true,
+    "input_sources": true,
+    "assumptions": true,
+    "pages": 11
+   },
+   {
+    "example": "rocketpy-valetudo",
+    "solved_modules": 7,
+    "modules_without_section": [],
+    "numbers": 348,
+    "numbers_not_on_page": 0,
+    "first": [],
+    "title_block": true,
+    "page_numbers": true,
+    "input_sources": true,
+    "assumptions": true,
+    "pages": 10
+   },
+   {
+    "example": "three-stage-model",
+    "solved_modules": 7,
+    "modules_without_section": [],
+    "numbers": 489,
+    "numbers_not_on_page": 0,
+    "first": [],
+    "title_block": true,
+    "page_numbers": true,
+    "input_sources": true,
+    "assumptions": true,
+    "pages": 13
+   }
+  ]
+ },
+ "notebook": {
+  "notebooks": [
+   {
+    "name": "01_first_flight.ipynb",
+    "ran": true,
+    "cells": 8,
+    "error": ""
+   },
+   {
+    "name": "02_parameter_study.ipynb",
+    "ran": true,
+    "cells": 4,
+    "error": ""
+   },
+   {
+    "name": "03_own_motor.ipynb",
+    "ran": true,
+    "cells": 5,
+    "error": ""
+   }
+  ],
+  "table_values": 45338,
+  "table_values_different": 0
+ },
+ "api": {
+  "section_view": true,
+  "home": true,
+  "thumbnail": true,
+  "prefs_new_keys": true,
+  "settings_export": true,
+  "settings_reset_section": true,
+  "settings_import": true,
+  "search_index": true,
+  "autosave_status": true,
+  "recovery_offer": true,
+  "recovery_discard": true,
+  "recovery_open": true,
+  "plugins_list": true,
+  "plugins_examples": true,
+  "plugins_trust": true,
+  "plugins_untrust": true,
+  "plugins_limit": true,
+  "mcp_state": true,
+  "mcp_answer": true,
+  "mcp_start_stop": true,
+  "report_html": true,
+  "report_full_review": true,
+  "packs_list": true,
+  "packs_missing_linked": true,
+  "packs_build": true,
+  "fmea_edit_undo": true,
+  "irec_checks": true,
+  "irec_limits_editable": true,
+  "static_fire_csv": true,
+  "multi_edit_one_undo": true,
+  "folders": true,
+  "gpu_list": true
+ },
+ "unchanged": {
+  "before_commit": "77b4ed18109d452ca8b949374103a3eddb924f59",
+  "rows": [
+   {
+    "case": "knsb-dual-deploy",
+    "what": "file",
+    "before": "78879b5392f888744bc14a49f7f3c1e56687a0347e4e7b0e8396ffef8afd11d3",
+    "now": "78879b5392f888744bc14a49f7f3c1e56687a0347e4e7b0e8396ffef8afd11d3"
+   },
+   {
+    "case": "knsb-dual-deploy",
+    "what": "input_hashes",
+    "before": "d6778f8752f5a4ec04c7bf2169426e856f0ff006c4994407555d6dd0800bd2c1",
+    "now": "d6778f8752f5a4ec04c7bf2169426e856f0ff006c4994407555d6dd0800bd2c1"
+   },
+   {
+    "case": "knsb-dual-deploy",
+    "what": "flight",
+    "before": "13efd1331ee94af112a372d3d39c8549042a0748cf66969927c7edfb917924e9",
+    "now": "13efd1331ee94af112a372d3d39c8549042a0748cf66969927c7edfb917924e9"
+   },
+   {
+    "case": "l1-generic-h",
+    "what": "file",
+    "before": "6b2688f2899791ee3df834a8a6f73c082374a1be48523b9d0cfdf805c13228a6",
+    "now": "6b2688f2899791ee3df834a8a6f73c082374a1be48523b9d0cfdf805c13228a6"
+   },
+   {
+    "case": "l1-generic-h",
+    "what": "input_hashes",
+    "before": "d0a72db707a4ebe9df6b803d842e25d39ed655e7aec8fa25fc1847234ff510a5",
+    "now": "d0a72db707a4ebe9df6b803d842e25d39ed655e7aec8fa25fc1847234ff510a5"
+   },
+   {
+    "case": "l1-generic-h",
+    "what": "flight",
+    "before": "ef9b28d17fae77742ccbbaf229a61408c5176372a92451055c7d7f1560a7b935",
+    "now": "ef9b28d17fae77742ccbbaf229a61408c5176372a92451055c7d7f1560a7b935"
+   },
+   {
+    "case": "l2-generic-j",
+    "what": "file",
+    "before": "48ce11e060a7a369d513e2a922b49a15b36aa086f1af9bf2334a41c419c3cae5",
+    "now": "48ce11e060a7a369d513e2a922b49a15b36aa086f1af9bf2334a41c419c3cae5"
+   },
+   {
+    "case": "l2-generic-j",
+    "what": "input_hashes",
+    "before": "56b3c517fd5d34f2b3a08f1d9a060f07bc32b2d15db540977a5cfb6c4d6a98ac",
+    "now": "56b3c517fd5d34f2b3a08f1d9a060f07bc32b2d15db540977a5cfb6c4d6a98ac"
+   },
+   {
+    "case": "l2-generic-j",
+    "what": "flight",
+    "before": "4b7344a5a0e95099137a1671150f21ecfe48c8c1767595f141f48afc21e602a0",
+    "now": "4b7344a5a0e95099137a1671150f21ecfe48c8c1767595f141f48afc21e602a0"
+   },
+   {
+    "case": "l3-generic-m",
+    "what": "file",
+    "before": "f722e84967f605aa38f551a43144ff815737831392fbd4bb0e2716c75a3338e5",
+    "now": "f722e84967f605aa38f551a43144ff815737831392fbd4bb0e2716c75a3338e5"
+   },
+   {
+    "case": "l3-generic-m",
+    "what": "input_hashes",
+    "before": "de164b44a6ea9179af3caf8c5b6ca26f3ea133f2b11d65c169a3e8d7948546b5",
+    "now": "de164b44a6ea9179af3caf8c5b6ca26f3ea133f2b11d65c169a3e8d7948546b5"
+   },
+   {
+    "case": "l3-generic-m",
+    "what": "flight",
+    "before": "b7d9765ad3ae8ca1c15296b75247cac6a785ab6ad6049ceaa3a1221f82eabbac",
+    "now": "b7d9765ad3ae8ca1c15296b75247cac6a785ab6ad6049ceaa3a1221f82eabbac"
+   },
+   {
+    "case": "rocketpy-valetudo",
+    "what": "file",
+    "before": "1cc10a6d47b6e531a6bc0c7183b5f5984c6db206303c08ee2fe68577e2665635",
+    "now": "1cc10a6d47b6e531a6bc0c7183b5f5984c6db206303c08ee2fe68577e2665635"
+   },
+   {
+    "case": "rocketpy-valetudo",
+    "what": "input_hashes",
+    "before": "caa1b90bb168d49c1ca62a02d1e8133a5d9d8d34082a1a06a0f8c56ccd14f4fb",
+    "now": "caa1b90bb168d49c1ca62a02d1e8133a5d9d8d34082a1a06a0f8c56ccd14f4fb"
+   },
+   {
+    "case": "rocketpy-valetudo",
+    "what": "flight",
+    "before": "8264d272163b8ac3e993eb816d2ad9ef3d6d87dee1024b81688334fa260f06f3",
+    "now": "8264d272163b8ac3e993eb816d2ad9ef3d6d87dee1024b81688334fa260f06f3"
+   },
+   {
+    "case": "three-stage-model",
+    "what": "file",
+    "before": "32285cff392f3e6bb98df6375084d4629905bb5ddbc1e163c3e18a1666685735",
+    "now": "32285cff392f3e6bb98df6375084d4629905bb5ddbc1e163c3e18a1666685735"
+   },
+   {
+    "case": "three-stage-model",
+    "what": "input_hashes",
+    "before": "47005d4ad162e1b545feeb1a37271093cf6731e65b057fe644ca183cdc5f01ff",
+    "now": "47005d4ad162e1b545feeb1a37271093cf6731e65b057fe644ca183cdc5f01ff"
+   },
+   {
+    "case": "three-stage-model",
+    "what": "flight",
+    "before": "cec5528d0537909654234f3cc5e44dee80f56838f572a7d1a9264bc7a8622111",
+    "now": "cec5528d0537909654234f3cc5e44dee80f56838f572a7d1a9264bc7a8622111"
+   }
+  ]
+ },
+ "batch": {
+  "rows": [
+   {
+    "row": 1,
+    "equal": true,
+    "numbers": 28,
+    "first": null
+   },
+   {
+    "row": 2,
+    "equal": true,
+    "numbers": 28,
+    "first": null
+   },
+   {
+    "row": 3,
+    "equal": true,
+    "numbers": 28,
+    "first": null
+   },
+   {
+    "row": 4,
+    "equal": true,
+    "numbers": 28,
+    "first": null
+   },
+   {
+    "row": 6,
+    "equal": true,
+    "numbers": 28,
+    "first": null
+   },
+   {
+    "row": 7,
+    "equal": true,
+    "numbers": 28,
+    "first": null
+   },
+   {
+    "row": 8,
+    "equal": true,
+    "numbers": 28,
+    "first": null
+   },
+   {
+    "row": 9,
+    "equal": true,
+    "numbers": 28,
+    "first": null
+   },
+   {
+    "row": 10,
+    "equal": true,
+    "numbers": 28,
+    "first": null
+   },
+   {
+    "row": 11,
+    "equal": true,
+    "numbers": 28,
+    "first": null
+   },
+   {
+    "row": 12,
+    "equal": true,
+    "numbers": 28,
+    "first": null
+   },
+   {
+    "row": 13,
+    "equal": true,
+    "numbers": 28,
+    "first": null
+   },
+   {
+    "row": 14,
+    "equal": true,
+    "numbers": 28,
+    "first": null
+   }
+  ],
+  "failing_row_reported": true,
+  "rows_after_it_run": true,
+  "units_in_header": true,
+  "unknown_column_refused": true,
+  "same_order": true,
+  "project_unchanged": true,
+  "two_at_a_time_equal": true
+ },
+ "ci": {
+  "run_id": "51601306045",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "941894766ba38743cc5e2c746d8eddce844a443f",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "chosen by the libraries"
+ }
+}
