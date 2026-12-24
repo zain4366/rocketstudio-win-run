@@ -1,0 +1,95 @@
+{
+  "id": "V-THERMO-15",
+  "title": "KNSB: NASA CEA vs independent Cantera equilibrium + isentropic expansion",
+  "kind": "cantera_rocket",
+  "pair": "KNSB",
+  "grid": {
+    "of": [
+      1.5,
+      1.8571428571428572,
+      2.3333333333333335
+    ],
+    "pc_Pa": [
+      1000000.0,
+      3000000.0,
+      6000000.0
+    ],
+    "eps": 8.0,
+    "models": [
+      "shifting",
+      "frozen_chamber"
+    ]
+  },
+  "cea": {
+    "propellants": {
+      "fuel": [
+        [
+          "sorbitol",
+          1.0,
+          298.15
+        ]
+      ],
+      "oxidizer": [
+        [
+          "KNO3",
+          1.0,
+          298.15
+        ]
+      ]
+    }
+  },
+  "cantera": {
+    "reactants": [
+      {
+        "role": "fuel",
+        "fraction": 1.0,
+        "cea_name": "sorbitol",
+        "formula": {
+          "C": 6,
+          "H": 14,
+          "O": 6
+        },
+        "h_J_per_mol": -1353690.0,
+        "T_K": 298.15,
+        "source": "data/propellants/ingredients.json: NIST Chemistry WebBook, Sorbitol (CAS 50-70-4), condensed-phase thermochemistry: dfH(solid) = -323.54 +/- 0.33 kcal/mol (combustion calorimetry, Gerasimov, Blokh et al., 1985); converted with 4.184 kJ/kcal."
+      },
+      {
+        "role": "oxidizer",
+        "fraction": 1.0,
+        "cea_name": "KNO3",
+        "formula": {
+          "K": 1,
+          "N": 1,
+          "O": 3
+        },
+        "h_J_per_mol": -494000.0,
+        "T_K": 298.15,
+        "source": "data/propellants/ingredients.json: NASA Glenn thermo.inp (McBride, Zehe, Gordon, NASA/TP-2002-211556, as shipped with NASA CEA 3.3.4), species KNO3(a): dHf(298.15) = -494000.000 J/mol, from Gurvich 1982 pt1 p407."
+      }
+    ],
+    "condensed": [
+      "K2CO3(s)",
+      "K2CO3(L)",
+      "KOH(a)",
+      "KOH(b)",
+      "KOH(L)",
+      "C(gr)"
+    ],
+    "multiphase": "always"
+  },
+  "scope": {
+    "frozen_chamber": {
+      "rule": "refused",
+      "expected_code": "FROZEN_CONDENSED_UNSUPPORTED",
+      "decision": "FR-T1-02 option A, 2026-11-06: frozen models are not offered when the chamber contains condensed products; V4 checks that every point is refused with this code and that no numbers are returned"
+    }
+  },
+  "tolerance": {
+    "Tc_K": 0.005,
+    "M_kg_mol": 0.005,
+    "gamma_s": 0.01,
+    "cstar_m_s": 0.005,
+    "Isp_vac_s": 0.01
+  },
+  "tolerance_source": "PLAN 8.3 'VERIFIED vs Cantera (independent)', proposed, frozen at G1"
+}

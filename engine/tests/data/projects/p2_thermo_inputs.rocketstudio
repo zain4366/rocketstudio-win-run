@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "project": {
+    "name": "LOX/RP-1 at 7 MPa",
+    "created_utc": "2026-11-10T09:15:30.250Z",
+    "description": "PRP-01 point used by T2's first button"
+  },
+  "settings": {
+    "mode": "full",
+    "solver": {}
+  },
+  "modules": {
+    "thermo": {
+      "inputs": {
+        "propellants": {
+          "fuel": [
+            {
+              "name": "RP-1",
+              "fraction": 1.0,
+              "T_K": 298.15
+            }
+          ],
+          "oxidizer": [
+            {
+              "name": "O2(L)",
+              "fraction": 1.0,
+              "T_K": 90.17
+            }
+          ]
+        },
+        "of": 2.6,
+        "pc_Pa": 7000000.0,
+        "eps": 20.0,
+        "pe_Pa": null,
+        "model": "shifting",
+        "ambient_p_Pa": 101325.0,
+        "options": {
+          "only": null,
+          "omit": null,
+          "insert": null,
+          "ions": false,
+          "transport": true
+        }
+      }
+    }
+  },
+  "results": {}
+}

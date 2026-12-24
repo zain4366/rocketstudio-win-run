@@ -1,0 +1,85 @@
+# The checks of tasks 1 to 23 that need Windows. Runs for pushes to the branches t23/run-*. "[ci: tests-1 build]" in the pushed commit's
+# message runs only the jobs it names; without it, all of them run. pages-*, capture-* and clean need build in the same run.
+# Each job's records go to the branch t23/results-<job>.
+name: Windows check
+on:
+  push:
+    branches: ['t23/run-*']
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      alone: ${{ steps.plan.outputs.alone }}
+      build: ${{ steps.plan.outputs.build }}
+      installed: ${{ steps.plan.outputs.installed }}
+    steps:
+      - id: plan
+        shell: python
+        env:
+          MSG: ${{ github.event.head_commit.message }}
+        run: |
+          import json, os, re
+          alone = [{"id": f"tests-{k}", "args": f"tests --part {k}/3", "minutes": 75} for k in (1, 2, 3)]
+          alone += [{"id": "measure", "args": "measure", "minutes": 115}, {"id": "openmotor", "args": "openmotor", "minutes": 45}]
+          installed = [{"id": "pages-a", "args": "pages --tasks 6,7,9,10,12,13", "minutes": 120},
+                       {"id": "pages-b", "args": "pages --tasks 14,15,16,17,18", "minutes": 120},
+                       {"id": "pages-c", "args": "pages --tasks 20,21,22,23", "minutes": 120},
+                       {"id": "capture-a", "args": "capture --tasks 2,3,6,10,14", "minutes": 90},
+                       {"id": "capture-b", "args": "capture --tasks 15,16,17,18,23", "minutes": 90},
+                       {"id": "clean", "args": "clean", "minutes": 60}]
+          m = re.search(r"\[ci:([^\]]*)\]", os.environ["MSG"])
+          want = m.group(1).split() if m else None
+          pick = lambda js: [j for j in js if want is None or j["id"] in want]
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"alone={json.dumps(pick(alone))}\ninstalled={json.dumps(pick(installed))}\n")
+              f.write(f"build={'yes' if want is None or 'build' in want else 'no'}\n")
+  alone:
+    needs: plan
+    if: needs.plan.outputs.alone != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.alone) }}
+    name: ${{ matrix.id }}
+    runs-on: windows-2025
+    timeout-minutes: ${{ matrix.minutes }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/check
+        with: {id: "${{ matrix.id }}", args: "${{ matrix.args }}"}
+  build:
+    needs: plan
+    if: needs.plan.outputs.build == 'yes'
+    runs-on: windows-2025
+    timeout-minutes: 130
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/check
+        with: {id: build, args: build}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installer
+          path: ${{ runner.temp }}/w/carry
+          retention-days: 3
+          if-no-files-found: error
+  installed:
+    needs: [plan, build]
+    if: needs.plan.outputs.installed != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.installed) }}
+    name: ${{ matrix.id }}
+    runs-on: windows-2025
+    timeout-minutes: ${{ matrix.minutes }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with:
+          name: installer
+          path: ${{ runner.temp }}/carry
+      - uses: ./.github/actions/check
+        with: {id: "${{ matrix.id }}", args: "${{ matrix.args }}"}
