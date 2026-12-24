@@ -5,6 +5,21 @@ All notable changes to the app are recorded here, newest first. Format: one sect
 ## Unreleased (v0.5)
 
 ### Added
+- [T23a] Motor finder (MOT-05, UX-ML4): every motor of the library that fits your rocket, flown in it and ranked by apogee, rail-exit speed, thrust-to-weight, Mach number or delay, with filters for class, certification, availability, maker and "passes the safety checks". One click puts a motor into the rocket.
+- [T23a] Recommended ejection delay on the Flight page and the flight card (MOT-06, UX-F9): burnout to apogee less the parachute's lag, rounded down to a delay the motor is sold with, with ± from the Monte Carlo and a warning when no delay on sale is short enough.
+- [T23a] Flight logbook (FLT-23, UX-LB1 to LB3): real flights beside what was predicted for them, with the altimeter log and photos kept in the project. A drag correction from a measured apogee, dated, and used only after you apply it; every result flown with it says so.
+- [T23a] Go / No-go (FLT-24, UX-GN1): the weather you already downloaded or the wind at the pad, the ceiling, the rocket's safety checks and the landing area against your field in one answer. Guidance only; the page never downloads anything.
+- [T23a] `tools/run_T23a.py`, `tools/run_T23a.ps1`, `tools/verify_T23a.py`, `tools/t23a/`, routes under `/v1/flier`.
+- [T25] Home (HOME-01 to 03, UX-H1 to H4): the open project with a drawing of its rocket and motor and its five leading numbers, lanes to the next step, recent projects and examples with their pictures.
+- [T25] Settings in thirteen sections with their own search (SET-01 to 09, UX-SE1): five accent colours beside the four themes (UI-02), text size, decimal places, a unit for each quantity, defaults for new projects (solvers, launch site, reports), the data folder and its move to another drive, the graphics card, keyboard shortcuts you can change, and all of it as a file to take to another computer. A settings file never switches on Online data, plugins, a plugin's trust or the agent server.
+- [T25] One search (Ctrl+K; SH-07) for actions, pages, settings, the parts of the open rocket, glossary terms and features. Right-click menus in the Rocket Designer, and one change for several selected parts as one undo step.
+- [T25] Autosave (SH-08): a copy of unsaved work in the app's own folder at most 60 s after a change, never over your file. After a crash the next start offers it.
+- [T25] Reports: the combined review of every solved module with title block, sources of the inputs, assumptions and page numbers (RPT-01), and every report as one HTML file that opens without the app and without a network (RPT-05).
+- [T25] Certification & Competition: document packs for levels 1 to 3 and for competitions, with each missing document named and linked to the page that makes it (CERT-02, CERT-03, UX-CE3); checks against the 2027 IREC guide with editable limits, and its static-fire table (CERT-09); a failure table with risk numbers (CERT-10).
+- [T25] Python plugins (FLT-16): your own air-brake law, drag, thrust, wind or extra numbers for a flight. Off by default; each file runs only after you trusted its exact text, in a process of its own without network and with a time limit; every result says "modified by plugin". Five examples and `docs/plugins.md`.
+- [T25] A server for AI agents on this computer (API-04): off by default, 127.0.0.1 only, with a key; an agent works on copies and asks you before every change (`docs/agents.md`).
+- [T25] `python -m rocketstudio batch` for parameter studies from a CSV file (API-03), `rocketstudio.notebook` with three notebooks (API-02; `docs/batch_and_notebooks.md`).
+- [T25] `tools/run_T25.py`, `tools/run_T25.ps1`, `tools/verify_T25.py`, `tools/t25/`, routes under `/v1/home`, `/search`, `/settings`, `/folders`, `/gpus`, `/autosave`, `/plugins`, `/agent`, `/packs`, `/fmea` and `/irec`.
 - [T24] Rocket Designer, 3D view (UX-RD4, DES-08): turn, move and zoom the rocket, wireframe, solid and realistic looks, exploded view, section cuts, see-through body; a click selects the part. Surface patterns, words and pictures as decals, and a separate look for each side of a fin.
 - [T24] Motor clusters (DES-07): ready-made patterns or your own tube places, with spacing, turn and position; the motors follow the number of tubes.
 - [T24] Design aids (DES-11): fins for a stability margin, a rocket around a motor, a rocket for a target apogee. Each shows its live numbers first and is one undo step.
@@ -30,6 +45,10 @@ All notable changes to the app are recorded here, newest first. Format: one sect
 - [T19] `tools/run_T19.ps1`, `tools/run_T19.py`, `tools/verify_T19.py`, `tools/t19/make_grids.py`, `/v1/hybrid/*` routes, validation cases V-HYB-01..07.
 
 ### Fixed
+- [T12] Fin lift above Mach 0.9 (AER-01, FR-T12-01): it counted one side of the fin and was about half of linear theory above Mach 1.5. Both sides count now, with the loss behind the tip's Mach line, as in Barrowman's NASA report; roll damping above Mach 1 too (AER-03). Above Mach 0.9 the fin lift, the centre of pressure and the stability margin on the Aerodynamics page and in Mach sweeps come out higher or further aft. Nothing changes at or below Mach 0.9, in drag, or in flights. New reference case V-AERO-05 on Help > Validation (ADR-012 decision 15). The Loads tab no longer warns about it, and fin loads and bending above Mach 0.9 come out higher (STR-01).
+- [T25] The launch site set in Settings now reaches new projects from the wizard too, and the Structures page no longer fails on a rocket whose fins have no thickness yet.
+- [T25] Long tables count their rows right at every zoom and text size; a report no longer leaves a heading alone at the foot of a page; Home no longer builds its content again every 1.5 seconds.
+- [T25] A job cancelled in the instant it starts ends as cancelled, not as "failed" (also in v0.1.0; found by T24).
 - [T23] A rocket whose motor burns for less than about 0.6 s stayed on the rail in the 6-DOF flight (also in v0.1.0): the integrator stepped over the whole burn.
 - [T23] The 3-DOF curves of a long, slow descent stopped in the air, at the 4000th sample of the descent (also in v0.1.0). They now reach the ground; the numbers were right before.
 - [T23] The Designer's drawing is fitted again when an added part no longer fits in the picture, and counts how far pods and boosters sit from the axis.
@@ -41,7 +60,6 @@ All notable changes to the app are recorded here, newest first. Format: one sect
 - [T19] The hybrid solver takes about a third of the processor time or less: grid lookup with precomputed weights, repeated N2O states reused. Results unchanged (1.6e-15 at most).
 
 ### Known issues
-- **Supersonic fin lift (T12, found by T22):** above Mach 0.9 the fins' lift comes out too small, about half of linear theory from Mach 1.5. The centre of pressure and the stability margin are then too far forward (the safe side), fin and bending loads too small (not the safe side); the Loads tab warns. Not changed yet (ADR-022).
 - [T23] A stage set to drop off at a height (an OpenRocket option) is not flown that way; it drops off when the next stage lights, and the app says so. Blue Raven phone files are read by naming their columns.
 - **FR-T19-02 (open):** the N2O blowdown's tank pressure differs from Zilliac and Karabeyoglu's published test 1 by more than the 10 % check (verify_T19 B1) in the early pressure dip and in the vapour phase, which an equilibrium tank model does not capture (ADR-019). A non-equilibrium tank model is in the backlog.
 

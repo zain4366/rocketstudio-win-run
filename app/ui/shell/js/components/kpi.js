@@ -6,10 +6,11 @@
 // (numOpts), so they read in the value's unit (T17 carry-over: the Flight page's Max-Q showed its sigma in MPa under kPa).
 import { h, icon } from "../dom.js";
 import { num, setNum, fmt } from "../format.js";
-import { verifyBadge } from "./badge.js";
+import { verifyBadge, pluginMarks } from "./badge.js";
 import { openCredibility } from "./credibility.js";
 import { showCalculation, showCalculationFor } from "./modal.js";
 import { tooltip } from "./overlay.js";
+import { contextMenu } from "./context_menu.js";
 
 function histogram(samples, bins = 20) {
   const lo = Math.min(...samples), hi = Math.max(...samples);
@@ -35,7 +36,7 @@ function histogram(samples, bins = 20) {
   return svg;
 }
 
-export function kpi({ label, value, kind, delta, credibility, calc, mc, stale = false, id, numOpts, calcContext } = {}) {
+export function kpi({ label, value, kind, delta, credibility, calc, mc, stale = false, id, numOpts, calcContext, marks } = {}) {
   const valueEl = num(value, kind, numOpts || {});
   // T17 (HLP-02, UX-HE1 core): every KPI card opens Show calculation. A card with an id asks the sidecar for its calculation
   // (POST /v1/help/calc: the module's own result, the inputs it used, the formula and its references); a card may bring its own.
@@ -47,10 +48,17 @@ export function kpi({ label, value, kind, delta, credibility, calc, mc, stale = 
   const deltaEl = h("div.kpi-delta");
   const sigmaEl = h("div.kpi-sigma");
   const badgeWrap = h("div.kpi-badge");
+  const markEl = h("div.kpi-marks");                                  // T25 (UX-C20): under the title, "modified by plugin <name> <hash>"
   const el = h("div.kpi", { role: "group", "aria-label": label, id: id || null, dataset: { kind } },
-    h("div.kpi-label", label), numBtn, deltaEl, sigmaEl, badgeWrap);
+    h("div.kpi-label", label), markEl, numBtn, deltaEl, sigmaEl, badgeWrap);
 
-  const state = { value, delta, credibility, mc, stale, calcContext: calcContext || null };
+  const state = { value, delta, credibility, mc, stale, marks, calcContext: calcContext || null };
+  contextMenu(el, () => (Number.isFinite(state.value) ? [
+    { label: "Copy the value", onSelect: () => navigator.clipboard.writeText(valueEl.textContent).catch(() => {}) },
+    { label: "Copy with every digit (SI)", onSelect: () => navigator.clipboard.writeText(String(state.value)).catch(() => {}) },
+    ...(calc || auto ? ["-", { label: "Show calculation", onSelect: () => numBtn.click() }] : []),
+    ...(state.credibility ? [{ label: "What it stands on", onSelect: () => openCredibility(el, state.credibility) }] : []),
+  ] : null), label);
   if (auto) numBtn.addEventListener("click", () => showCalculationFor(id, { value: state.value, kind, opts: numOpts || null, context: state.calcContext }));
   function render() {
     el.classList.toggle("stale", !!state.stale);
@@ -80,6 +88,7 @@ export function kpi({ label, value, kind, delta, credibility, calc, mc, stale = 
       if (m.samples && m.samples.length) tooltip(lab, () => h("div", h("div.tip-title", `Monte Carlo, ${m.samples.length} runs`), histogram(m.samples)), "bottom");
       sigmaEl.append(lab);
     }
+    markEl.replaceChildren(...[pluginMarks(state.marks || (state.credibility && state.credibility.marks), true)].filter(Boolean));
     badgeWrap.replaceChildren();
     if (state.credibility) badgeWrap.append(verifyBadge(state.credibility.badge, (anchor) => openCredibility(anchor, state.credibility)));
   }

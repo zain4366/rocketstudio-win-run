@@ -1,0 +1,58 @@
+{
+  "id": "V-AERO-05",
+  "name": "Fin lift at supersonic speed: NACA wind-tunnel wing at Mach 1.53, exact shock-expansion and linear theory",
+  "kind": "validation",
+  "method": "rocketstudio.aero.barrowman, normal force slope of one fin at Mach 1.5 and above (Barrowman, FIN, X-721-66-162, 1966)",
+  "tolerance": {
+    "wind_tunnel_rel": 0.05,
+    "shock_expansion_rel": 0.01,
+    "exact_linear_rel": 1e-4,
+    "swept_linear_rel": 0.10,
+    "basis": "set for this case (T12 correction, 2026-12-23) before the code was changed, after a prototype outside the repository had been compared with the same references; the swept fins are judged from Mach 2, their Mach 1.5 values are reported"
+  },
+  "units": "slopes per radian on the fin's own area (one side) unless the name says per degree; lengths of the wind-tunnel wing in inches as printed",
+  "fin_rule": "a wing is two fins joined at their roots: aspect ratio = 2 span^2 / area with the fin's span and area, no body",
+  "wind_tunnel": {
+    "report": "NACA RM A8E05",
+    "wing": "U-2",
+    "page": "Tables I and II",
+    "mach": 1.53,
+    "reynolds_mean_chord": 750000.0,
+    "span_in": 6.0,
+    "root_chord_in": 2.0,
+    "tip_chord_in": 1.0,
+    "midchord_sweep_deg": 0.0,
+    "aspect_ratio": 4.0,
+    "lift_slope_per_deg_measured": 0.0560,
+    "lift_slope_per_deg_linear_theory": 0.0562
+  },
+  "shock_expansion": {
+    "what": "flat plate at angle of attack: oblique shock on the lower side, Prandtl-Meyer expansion on the upper side (NACA Report 1135); normal force / alpha per radian, computed by tools/t12/linear_fin_theory.py",
+    "gamma": 1.4,
+    "points": [
+      {"mach": 1.5, "alpha_deg": 2.0},
+      {"mach": 1.5, "alpha_deg": 5.0},
+      {"mach": 2.0, "alpha_deg": 2.0},
+      {"mach": 2.0, "alpha_deg": 5.0},
+      {"mach": 3.0, "alpha_deg": 2.0},
+      {"mach": 3.0, "alpha_deg": 5.0}
+    ]
+  },
+  "exact_linear": {
+    "what": "closed forms of linear supersonic theory: rectangular wing 4/beta (1 - 1/(2 A beta)) for A beta >= 1; triangular wing with a supersonic leading edge 4/beta",
+    "rectangular_aspect_ratios": [2.0, 3.0, 4.0],
+    "triangular_sweep_deg": 45.0,
+    "machs": [1.5, 2.0, 3.0]
+  },
+  "swept_linear": {
+    "what": "linear supersonic theory solved numerically for the fin's plan form (tools/t12/linear_fin_theory.py): beta x slope / 4, 1 for an infinite unswept fin",
+    "fins": [
+      {"name": "T12 sample fin", "root_chord": 0.08, "tip_chord": 0.04, "span": 0.06, "sweep": 0.04},
+      {"name": "ARCAS sounding rocket fin (NASA TN D-4013)", "root_chord": 3.38, "tip_chord": 2.165, "span": 2.103, "sweep": 1.2142},
+      {"name": "clipped delta", "root_chord": 1.0, "tip_chord": 0.4, "span": 0.7, "sweep": 0.6},
+      {"name": "swept 50 deg", "root_chord": 1.0, "tip_chord": 0.6, "span": 0.8, "sweep": 0.95}
+    ],
+    "machs_judged": [2.0, 2.5, 3.0],
+    "machs_reported": [1.5]
+  }
+}
