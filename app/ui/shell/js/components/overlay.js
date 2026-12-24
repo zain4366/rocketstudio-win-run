@@ -71,7 +71,7 @@ export function popover(anchor, content, { side = "bottom", label = "", role = "
 export function closePopover() { if (openPop) openPop.close(false); }
 
 /** Menu (role=menu) with arrow-key navigation. items: [{label, icon?, onSelect, disabled?}] */
-export function menu(anchor, items, { label = "Menu", side = "bottom" } = {}) {
+export function menu(anchor, items, { label = "Menu", side = "bottom", onClose } = {}) {
   const list = h("div.menu", { role: "menu", "aria-label": label });
   let pop;
   const buttons = items.map((it) => {
@@ -95,7 +95,7 @@ export function menu(anchor, items, { label = "Menu", side = "bottom" } = {}) {
     else if (e.key === "Tab") { e.preventDefault(); pop.close(); }
     void i;
   });
-  pop = popover(anchor, list, { side, label, role: "menu", cls: "menu-pop" });
+  pop = popover(anchor, list, { side, label, role: "menu", cls: "menu-pop", onClose });
   anchor.setAttribute("aria-haspopup", "menu");
   return pop;
 }

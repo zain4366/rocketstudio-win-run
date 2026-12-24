@@ -87,7 +87,7 @@ export function propellantsPage(id, p) {
     const ld = S.lib.liquid_defaults;
     const comp = Object.fromEntries(S.lib.liquids.map((l) => [l.id, l.components]));
     return { propellants: { fuel: clone(comp["RP-1"]), oxidizer: clone(comp.LOX) }, of: ld.pairs["LOX|RP-1"].of_default,
-      pc_Pa: ld.pc_default_Pa, eps: ld.eps_default, pe_Pa: null, model: "shifting", ambient_p_Pa: SEA_LEVEL, options: {} };
+      pc_Pa: ld.pc_default_Pa, eps: ld.eps_default, pe_Pa: null, model: S.lib.model_default || "shifting", ambient_p_Pa: SEA_LEVEL, options: {} };
   }
 
   function identify() {

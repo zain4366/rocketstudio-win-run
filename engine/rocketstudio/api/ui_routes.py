@@ -35,8 +35,12 @@ DEFAULT_PREFS: dict[str, Any] = {
     "theme": "dark", "accent": "blue", "zoom": 1.0, "density": "comfortable", "reduce_motion": False,
     "unit_system": "SI", "unit_overrides": {}, "sci_notation": True, "sidebar_collapsed": False,
     "layout": {}, "recent": [],
+    # T25 (SET-01..SET-08; core/settings_file.py lists them): groups are dictionaries, an entry that is absent has its default
+    "decimals": -1, "font_size": "normal", "shortcuts": {}, "plot_style": {}, "solver_defaults": {}, "atmosphere_default": None, "gpu": {}, "report_defaults": {},
+    "launch_site": None,                            # T25: was missing here, so the default site (SET-04, T15) was lost at every restart
 }
-EXPORT_EXT = (".csv", ".tsv", ".png", ".svg", ".json", ".txt", ".pdf", ".eng", ".rse", ".dxf", ".kml", ".obj", ".stl", ".zip", ".rkt", ".cdx1")
+PREF_GROUPS = ("plot_style", "solver_defaults", "gpu", "report_defaults")
+EXPORT_EXT = (".html", ".csv", ".tsv", ".png", ".svg", ".json", ".txt", ".pdf", ".eng", ".rse", ".dxf", ".kml", ".obj", ".stl", ".zip", ".rkt", ".cdx1")
 CRASH_LOG_MAX = 1 << 20
 MAX_ITEMS = 5000
 
@@ -89,13 +93,19 @@ def units_table() -> dict[str, Any]:
     return {"systems": list(units.SYSTEMS), "quantities": qs, "kinds": kinds, "set_01": list(units.SET_01)}
 
 
+def _decimals(it: dict) -> int | None:
+    """SET-01 (T25): the decimals the user asked for, or None for the rule of the quantity."""
+    d = it.get("decimals")
+    return d if isinstance(d, int) and not isinstance(d, bool) and 0 <= d <= 6 else None
+
+
 def _format_one(it: dict, system: str, overrides: dict | None, sci: bool) -> dict[str, Any]:
     from .. import units
     from ..units.format import KIND_QUANTITY
     fmt = it.get("format", "quantity")
     if fmt == "number":
         sig = it.get("sig", units.DEFAULT_SIG)
-        return {"text": units.format_number(_num(it.get("value"), "value"), int(sig), sci=bool(it.get("sci", sci)))}
+        return {"text": units.format_number(_num(it.get("value"), "value"), int(sig), sci=bool(it.get("sci", sci)), decimals=_decimals(it))}
     if fmt == "duration":
         return {"text": units.format_duration(_num(it.get("value"), "value"), str(it.get("style", "burn")))}
     if fmt == "motor":
@@ -109,7 +119,7 @@ def _format_one(it: dict, system: str, overrides: dict | None, sci: bool) -> dic
     if sys_ == "Custom":
         sys_ = "SI"
     ov = it.get("overrides", overrides)
-    text = units.format_quantity(v, kind, sys_, it.get("unit"), it.get("sig"), bool(it.get("sci", sci)), ov)
+    text = units.format_quantity(v, kind, sys_, it.get("unit"), it.get("sig"), bool(it.get("sci", sci)), ov, decimals=_decimals(it))
     quantity = KIND_QUANTITY.get(kind, kind)
     unit = it.get("unit") or units.display_unit(quantity, sys_, ov)
     return {"text": text, "unit": unit, "unit_text": units.display_text(unit), "quantity": quantity,
@@ -156,7 +166,7 @@ class Prefs:
     def __init__(self, folder: Path | None):
         self.path = (Path(folder) / "ui_prefs.json") if folder else None
         self._lock = threading.Lock()
-        self._data = dict(DEFAULT_PREFS)
+        self._data = json.loads(json.dumps(DEFAULT_PREFS))
         if self.path and self.path.is_file():
             try:
                 saved = json.loads(self.path.read_text(encoding="utf-8"))
@@ -179,9 +189,19 @@ class Prefs:
             "sidebar_collapsed": lambda v: isinstance(v, bool),
             "unit_overrides": lambda v: isinstance(v, dict) and all(isinstance(x, str) for x in v.values()),
             "layout": lambda v: isinstance(v, dict), "recent": lambda v: isinstance(v, list) and len(v) <= 20,
-            "launch_site": _launch_site_ok,                                           # SET-04 (T15)
+            "launch_site": lambda v: v is None or _launch_site_ok(v),                 # SET-04 (T15)
         }
+        from ..core import settings_file as S
         for k, v in patch.items():
+            if k in PREF_GROUPS or k in ("decimals", "font_size", "atmosphere_default", "shortcuts"):      # T25
+                if k in PREF_GROUPS and not isinstance(v, dict):
+                    raise RouteError("BAD_PREF", f"{k} must be an object", field=k)
+                try:
+                    for key, x in ({f"{k}.{e}": y for e, y in v.items() if y is not None} if k in PREF_GROUPS else {k: v}).items():
+                        S.check(key, x)
+                except S.SettingsError as exc:
+                    raise RouteError("BAD_PREF", exc.message, exc.why, exc.fix, exc.field) from None
+                continue
             if k not in checks:
                 raise RouteError("UNKNOWN_PREF", f"unknown preference {k!r}", field=k)
             if not checks[k](v):
@@ -205,6 +225,9 @@ class Prefs:
                 lay = dict(self._data.get("layout") or {})
                 lay.update(patch["layout"])
                 patch = dict(patch, layout=lay)
+            for g in PREF_GROUPS:                                                     # T25: one entry at a time; null takes it back to its default
+                if g in patch:
+                    patch = dict(patch, **{g: {k: v for k, v in {**(self._data.get(g) or {}), **patch[g]}.items() if v is not None}})
             self._data.update(patch)
             if self.path:
                 self.path.parent.mkdir(parents=True, exist_ok=True)
@@ -409,7 +432,9 @@ def make_solve_job(sc: Any) -> Callable:
             return t16.run_job(sc, ctx)
         engine = ENGINE_FOR_MODULE.get(module, "thermo")
         doc = sc.session.document()
-        if engine in ("thermo", "flight"):
+        from ..plugins import process as plugin_process
+        with_plugins = plugin_process.needed(sc.session.document_copy(), module)                      # T25 (FLT-16): in a process of its own, never here
+        if engine in ("thermo", "flight") and not with_plugins:
             # T7, PRP-06: when the thermochemistry engine cannot start, the embedded tables and the
             # screening estimate answer in this process, and the result names its source. NASA CEA
             # itself only ever runs in the engine worker (ADR-002 finding 6). T8: the same for the
@@ -432,7 +457,8 @@ def make_solve_job(sc: Any) -> Callable:
                 ctx.progress(1.0, "results merged")
                 return {"outcomes": outs, "states": res.get("states"), "fallback": True}
         ctx.progress(0.02, f"sending {module} to the {engine} engine")
-        ctx.on_cancel(lambda: getattr(sc.engines, "interrupt", lambda n: None)(engine))
+        if not with_plugins:
+            ctx.on_cancel(lambda: getattr(sc.engines, "interrupt", lambda n: None)(engine))
 
         def on_progress(msg: dict) -> None:
             try:
@@ -440,11 +466,10 @@ def make_solve_job(sc: Any) -> Callable:
             except Exception:  # noqa: BLE001
                 pass
 
+        args = {"document": doc, "module": module, "use_cache": bool(use_cache), "force": bool(force), "store": "default"}
         try:
-            res = sc.engines.request(engine, "pipeline_solve",
-                                     {"document": doc, "module": module, "use_cache": bool(use_cache),
-                                      "force": bool(force), "store": "default"},
-                                     timeout=1800.0, on_progress=on_progress)
+            res = (plugin_process.request(sc, ctx, args, on_progress) if with_plugins
+                   else sc.engines.request(engine, "pipeline_solve", args, timeout=1800.0, on_progress=on_progress))
         except EngineError:
             if ctx.cancelled:
                 raise JobCancelled(ctx.job_id) from None
@@ -454,4 +479,40 @@ def make_solve_job(sc: Any) -> Callable:
         sc.session.merge_solved(res["document"], [o["module"] for o in outs] or [module])
         ctx.progress(1.0, "results merged")
         return {"outcomes": outs, "states": res.get("states")}
-    return job_project_solve
+
+    def job(ctx, module: str, use_cache: bool = True, force: bool = False) -> dict:
+        return solve_everything(sc, ctx, job_project_solve) if module == ALL else job_project_solve(ctx, module, use_cache, force)
+    return job
+
+
+ALL = "all"              # T25 (SH-07): "Solve everything that needs it"
+
+
+class _Share:
+    """The part of a job's progress that one of its solves fills."""
+
+    def __init__(self, ctx: Any, k: int, n: int) -> None:
+        self._ctx, self._k, self._n = ctx, k, n
+
+    def progress(self, fraction: float, message: str = "") -> None:
+        self._ctx.progress((self._k + max(0.0, min(1.0, fraction))) / self._n, message)
+
+    def __getattr__(self, name: str) -> Any:
+        return getattr(self._ctx, name)
+
+
+def solve_everything(sc: Any, ctx: Any, solve: Callable) -> dict:
+    """Every module that has a solver and is unsolved or stale, in the order of the graph. A solve takes what it stands on with it, so a module is
+    asked again when its turn comes; one that fails does not stop the others."""
+    from ..core.modules import Registry
+    reg = Registry.default()
+    todo = [m for m in reg.topo_order(sc.session.document_copy()) if m in reg and reg.get(m).solver is not None]
+    needs = lambda m: ((sc.session.status()["modules"].get(m) or {}).get("status")) in ("unsolved", "stale")  # noqa: E731
+    todo = [m for m in todo if needs(m)]
+    out: list[dict] = []
+    for k, m in enumerate(todo):
+        ctx.check_cancelled()
+        if needs(m):
+            out += solve(_Share(ctx, k, len(todo)), m).get("outcomes") or []
+    ctx.progress(1.0, "results merged")
+    return {"outcomes": out, "states": {k: v["status"] for k, v in sc.session.status()["modules"].items()}}

@@ -81,6 +81,8 @@ def library_get(sc: Any) -> dict:
     cat["custom_file"] = str(_custom_path(sc))
     cat["custom_problem"] = problem
     cat["engine"] = thermo_state(sc)
+    from ..core import settings_file
+    cat["model_default"] = settings_file.get(sc.prefs.get(), "solver_defaults.thermo_model")          # T25 (SET-03): what a new point starts with
     return cat
 
 

@@ -1,7 +1,7 @@
 {
- "source": "laptop",
- "date": "2026-12-23T21:12:52",
- "code_hash": "0be0075d37ee9fa461ffb36e368bf9167eb08902da4943b50b1382b049ebaf4f",
+ "source": "github-windows",
+ "date": "2026-12-24T11:35:54",
+ "code_hash": "9818b5b0ba3f12e9b0747dbc52586b486185d2dccc9d304335367e05b6ebc289",
  "analytic": {
   "cone": {
    "volume_rel": 1.3804490804963178e-16,
@@ -169,7 +169,7 @@
   "typed_errors": 446,
   "other_exceptions": 0,
   "timeouts": 0,
-  "slowest_s": 0.06792959999802406,
+  "slowest_s": 0.056831700000032015,
   "example": "",
   "hostile": {
    "entity_expansion": {
@@ -3162,43 +3162,43 @@
     "count_in_examples": 0
    },
    "parallelstage/separationaltitude": {
-    "status": "read-only",
-    "why": "separation altitude: T23",
+    "status": "ignored",
+    "why": "separation altitude: a stage that drops off at a height is not flown (T23)",
     "count_in_examples": 1
    },
    "parallelstage/separationconfiguration": {
-    "status": "read-only",
-    "why": "separation per configuration: T23",
+    "status": "used",
+    "why": "separation per configuration (T23)",
     "count_in_examples": 1
    },
    "parallelstage/separationconfiguration/separationaltitude": {
-    "status": "read-only",
-    "why": "separation altitude per configuration",
+    "status": "ignored",
+    "why": "separation altitude per configuration: not flown (T23)",
     "count_in_examples": 1
    },
    "parallelstage/separationconfiguration/separationdelay": {
-    "status": "read-only",
-    "why": "separation delay per configuration",
+    "status": "used",
+    "why": "separation delay per configuration (T23)",
     "count_in_examples": 1
    },
    "parallelstage/separationconfiguration/separationevent": {
-    "status": "read-only",
-    "why": "separation event per configuration",
+    "status": "used",
+    "why": "separation event per configuration (T23)",
     "count_in_examples": 1
    },
    "parallelstage/separationconfiguration@configid": {
-    "status": "read-only",
+    "status": "used",
     "why": "configuration id",
     "count_in_examples": 1
    },
    "parallelstage/separationdelay": {
-    "status": "read-only",
-    "why": "separation delay: T23",
+    "status": "used",
+    "why": "separation delay (T23)",
     "count_in_examples": 1
    },
    "parallelstage/separationevent": {
-    "status": "read-only",
-    "why": "separation event: T23",
+    "status": "used",
+    "why": "separation event (T23)",
     "count_in_examples": 1
    },
    "parallelstage/thickness": {
@@ -4297,43 +4297,43 @@
     "count_in_examples": 0
    },
    "stage/separationaltitude": {
-    "status": "read-only",
-    "why": "separation altitude: T23",
+    "status": "ignored",
+    "why": "separation altitude: a stage that drops off at a height is not flown (T23)",
     "count_in_examples": 6
    },
    "stage/separationconfiguration": {
-    "status": "read-only",
-    "why": "separation per configuration: T23",
+    "status": "used",
+    "why": "separation per configuration (T23)",
     "count_in_examples": 7
    },
    "stage/separationconfiguration/separationaltitude": {
-    "status": "read-only",
-    "why": "separation altitude per configuration",
+    "status": "ignored",
+    "why": "separation altitude per configuration: not flown (T23)",
     "count_in_examples": 7
    },
    "stage/separationconfiguration/separationdelay": {
-    "status": "read-only",
-    "why": "separation delay per configuration",
+    "status": "used",
+    "why": "separation delay per configuration (T23)",
     "count_in_examples": 7
    },
    "stage/separationconfiguration/separationevent": {
-    "status": "read-only",
-    "why": "separation event per configuration",
+    "status": "used",
+    "why": "separation event per configuration (T23)",
     "count_in_examples": 7
    },
    "stage/separationconfiguration@configid": {
-    "status": "read-only",
+    "status": "used",
     "why": "configuration id",
     "count_in_examples": 7
    },
    "stage/separationdelay": {
-    "status": "read-only",
-    "why": "separation delay: T23",
+    "status": "used",
+    "why": "separation delay (T23)",
     "count_in_examples": 6
    },
    "stage/separationevent": {
-    "status": "read-only",
-    "why": "separation event: T23",
+    "status": "used",
+    "why": "separation event (T23)",
     "count_in_examples": 6
    },
    "stage/thickness": {
@@ -6957,5 +6957,17 @@
   "Three stage low power rocket.ork",
   "Tube fin rocket.ork",
   "Two stage high power rocket.ork"
- ]
+ ],
+ "ci": {
+  "run_id": "51576226827",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "68e41e517d118cf5abd92bb5254eb07bdc60ce72",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "Intel64 Family 6 Model 207 Stepping 2, GenuineIntel",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
 }
