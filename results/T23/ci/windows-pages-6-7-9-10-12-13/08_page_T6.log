@@ -1,0 +1,53 @@
+node: C:\Program Files\nodejs\node.exe; playwright-core: D:\a\_temp\node\node_modules\playwright-core
+== e2e_e2e_T6 ==  (powershell -NoProfile -ExecutionPolicy Bypass -File D:\a\rocketstudio-win-run\rocketstudio-win-run\tools\t6\launch_T6.ps1 -Mode e2e -Port 9333 -Script D:\a\rocketstudio-win-run\rocketstudio-win-run\tools\t6\e2e_T6.cjs -OutDir D:\a\rocketstudio-win-run\rocketstudio-win-run\results\T6)
+launch_T6 e2e: app pid 8816, CDP port 9333
+14:42:22 playwright-core 1.58.2 from D:\a\_temp\node\node_modules\playwright-core
+14:42:43 page switch: 65 switches, max 74.0 ms
+14:42:44 stale: ok {"solid":"stale","flight":"stale","mc":"stale","structures":"stale","design":"solved","aero":"solved"}
+14:42:47 shot gallery_dark_1280x720.png: sidebar 64 px, overflow false, kpi 28 px, errors 0
+14:42:49 shot gallery_dark_1536x864.png: sidebar 240 px, overflow false, kpi 28 px, errors 0
+14:42:51 shot gallery_dark_1920x1080.png: sidebar 240 px, overflow false, kpi 28 px, errors 0
+14:42:53 shot gallery_light_1280x720.png: sidebar 64 px, overflow false, kpi 28 px, errors 0
+14:42:54 shot gallery_light_1536x864.png: sidebar 240 px, overflow false, kpi 28 px, errors 0
+14:42:56 shot gallery_light_1920x1080.png: sidebar 240 px, overflow false, kpi 28 px, errors 0
+14:42:58 shot gallery_hc-dark_1280x720.png: sidebar 64 px, overflow false, kpi 28 px, errors 0
+14:43:00 shot gallery_hc-dark_1536x864.png: sidebar 240 px, overflow false, kpi 28 px, errors 0
+14:43:02 shot gallery_hc-dark_1920x1080.png: sidebar 240 px, overflow false, kpi 28 px, errors 0
+14:43:03 shot gallery_hc-light_1280x720.png: sidebar 64 px, overflow false, kpi 28 px, errors 0
+14:43:05 shot gallery_hc-light_1536x864.png: sidebar 240 px, overflow false, kpi 28 px, errors 0
+14:43:07 shot gallery_hc-light_1920x1080.png: sidebar 240 px, overflow false, kpi 28 px, errors 0
+14:43:16 jobs: {"job_id":"2469ce7fd6b64309b59290cce7d61c03","events":["queued","started","progress","progress","progress","progress","progress","progress","cancelled"],"events_in_order":true,"server_in_order":true,"
+14:43:18 keyboard: reached 101/101, no ring 0, order violations 0
+14:43:18   task ok   skip link moves focus to the content
+14:43:18   task ok   typed unit converts: '300 psi' -> 2.068 MPa
+14:43:18   task ok   arrow keys step the value (Up +0.1, Shift+Up +1.0 MPa)
+14:43:18   task ok   Escape reverts an unsaved edit
+14:43:18   task ok   out-of-range value is refused with a message
+14:43:19   task ok   slider moves with arrow keys and updates its box
+14:43:19   task ok   segmented control: arrow selects the next mode
+14:43:19   task ok   combobox: search and pick with the keyboard
+14:43:19   task ok   card collapses and expands from its chevron
+14:43:19   task ok   card menu opens, arrows move, Esc closes and returns focus
+14:43:20   task ok   KPI number opens Show calculation; Esc closes
+14:43:20   task ok   verification badge opens the credibility popover (Enter); Esc closes
+14:43:20   task ok   plot: arrows move the cursor, + zooms, 0 resets
+14:43:21   task ok   plot menu: View as table opens the data table
+14:43:22   task ok   data table: arrows select, Shift extends, header sorts
+14:43:22   task ok   editable table: Alt+Down moves a row; paste from Excel adds rows
+14:43:27   task ok   toasts: error stays, success leaves after 4 s (A15)
+14:43:27   task ok   confirm modal traps focus; Esc closes and returns focus
+14:43:28   task ok   progress: Ctrl+Enter runs the page's primary action, Esc cancels it
+14:43:28   task ok   empty state's primary button is reachable and labelled
+14:43:28   task ok   inspector drawer opens and closes from the keyboard
+14:43:29   task ok   tooltip appears on focus after 400 ms, not over its field
+14:43:29   task ok   warnings panel: 'Go to' jumps to the input
+14:43:30   task ok   ± 1σ hides (not dims) when the Monte Carlo result is stale
+14:43:30   task ok   colormap picker: choose a map and reverse it from the keyboard
+14:43:30   task ok   units: Imperial shows psi, SI shows MPa (UX-X5)
+14:43:30   task ok   ? opens the shortcut cheat sheet; Esc closes
+14:43:31   task ok   Ctrl+K palette navigates to Settings and back to the gallery
+14:43:32   task ok   Ctrl+B collapses and expands the sidebar
+14:43:33   task ok   Alt+2 goes to the second module
+14:43:33 e2e done: 12 screenshots, 30/30 keyboard tasks, requests 539 (0 external), coverage missing 0: 
+launch_T6 e2e: node exit 0, 18 app processes seen
+run_T6 e2e: done

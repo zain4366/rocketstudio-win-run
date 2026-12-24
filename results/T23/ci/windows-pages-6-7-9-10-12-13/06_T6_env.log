@@ -1,0 +1,33 @@
+node: C:\Program Files\nodejs\node.exe; playwright-core: D:\a\_temp\node\node_modules\playwright-core
+== env ==  (D:\a\_temp\w\venv\Scripts\python.exe -u tools\run_T6.py env)
+{
+ "date": "2026-12-24T14:42:19",
+ "python": "3.12.10",
+ "platform": "Windows-2025Server-10.0.26100-SP0",
+ "packages": {
+  "pydantic": "2.14.3",
+  "cea": "3.3.4",
+  "rocketpy": "?",
+  "numpy": "2.5.4",
+  "pytest": "9.1.1"
+ },
+ "github_machine": {
+  "date": "2026-12-24T14:42:15",
+  "node": "v22.24.0",
+  "playwright_core": "1.58.2",
+  "playwright_core_path": "D:\\a\\_temp\\node\\node_modules\\playwright-core",
+  "webview2_runtime": "158.0.4370.61",
+  "gpus": [
+   {
+    "name": "Microsoft Hyper-V Video",
+    "driver": "10.0.26100.1150"
+   }
+  ],
+  "os": "Microsoft Windows Server 2025 Datacenter 10.0.26100",
+  "applied_dpi": 96,
+  "admin": true,
+  "default_routes": 1
+ },
+ "code_hash": "6a8183579b3390168e2c29ce09f746b402a501798b0a15a7828dc3f85e82a464"
+}
+run_T6 env: done

@@ -1,0 +1,770 @@
+{
+ "source": "github-windows-webview2",
+ "date": "2026-12-24T14:48:38.953Z",
+ "screenshots": [
+  {
+   "page": "designer",
+   "name": "wizard",
+   "theme": "dark",
+   "file": "T13_designer_wizard_dark_1536x864.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "designer",
+   "name": "simple_next_step",
+   "theme": "dark",
+   "file": "T13_designer_simple_next_step_dark_1536x864.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "designer",
+   "name": "back_view",
+   "theme": "dark",
+   "file": "T13_designer_back_view_dark_1536x864.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "designer",
+   "name": "fin_selected",
+   "theme": "dark",
+   "file": "T13_designer_fin_selected_dark_1536x864.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "designer",
+   "name": "fin_selected",
+   "theme": "light",
+   "file": "T13_designer_fin_selected_light_1536x864.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "designer",
+   "name": "freeform_fin_editor",
+   "theme": "dark",
+   "file": "T13_designer_freeform_fin_editor_dark_1536x864.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "designer",
+   "name": "quick_mode",
+   "theme": "dark",
+   "file": "T13_designer_quick_mode_dark_1536x864.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "designer",
+   "name": "big_rocket_200",
+   "theme": "dark",
+   "file": "T13_designer_big_rocket_200_dark_1536x864.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "designer",
+   "name": "example",
+   "theme": "dark",
+   "file": "T13_designer_example_dark_1280x720.png",
+   "w": 1280,
+   "h": 720,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "designer",
+   "name": "example",
+   "theme": "light",
+   "file": "T13_designer_example_light_1280x720.png",
+   "w": 1280,
+   "h": 720,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "designer",
+   "name": "example",
+   "theme": "dark",
+   "file": "T13_designer_example_dark_1920x1080.png",
+   "w": 1920,
+   "h": 1080,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "designer",
+   "name": "example",
+   "theme": "light",
+   "file": "T13_designer_example_light_1920x1080.png",
+   "w": 1920,
+   "h": 1080,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  }
+ ],
+ "coverage": {
+  "UX-NW1": [
+   {
+    "name": "the wizard has the six UI_SPEC choices",
+    "ok": true,
+    "detail": [
+     "nw-simple",
+     "nw-solid",
+     "nw-hybrid",
+     "nw-liquid",
+     "nw-ork",
+     "nw-example"
+    ]
+   },
+   {
+    "name": "unavailable modules are disabled with the reason (liquid T26-T27; hybrid available from T20)",
+    "ok": true
+   },
+   {
+    "name": "it lands on a page with the next step highlighted (choose a motor)",
+    "ok": true,
+    "detail": {
+     "mode": "simple",
+     "solidShown": false,
+     "next": true,
+     "banner": "Next step: choose a motor for the motor mount (Choose motor… in the editor on the right)."
+    }
+   }
+  ],
+  "CERT-07": [
+   {
+    "name": "Simple path: the wizard's first card opens Simple mode on the Designer with a starter rocket",
+    "ok": true,
+    "detail": {
+     "mode": "simple",
+     "solidShown": false,
+     "next": true,
+     "banner": "Next step: choose a motor for the motor mount (Choose motor… in the editor on the right)."
+    }
+   },
+   {
+    "name": "the motor chooser lists motors that fit the mount first (38 mm)",
+    "ok": true,
+    "detail": {
+     "fit": true,
+     "count": "1 motor",
+     "dias": [
+      "38 mm"
+     ]
+    }
+   },
+   {
+    "name": "a library motor in the mount: lift-off margin and apogee shown",
+    "ok": true,
+    "detail": {
+     "length": {
+      "text": "1,170 mm"
+     },
+     "diameter": {
+      "text": "55.00 mm"
+     },
+     "mass": {
+      "text": "0.6607 kg"
+     },
+     "mass0": {
+      "text": "0.2580 kg"
+     },
+     "cg": {
+      "text": "912.8 mm"
+     },
+     "cp": {
+      "text": "989.9 mm"
+     },
+     "margin": {
+      "text": "1.40 cal · 6.6 %",
+      "raw": "1.4016933948168306"
+     },
+     "apogee": {
+      "text": "778.4 m",
+      "raw": "778.3735946998477"
+     },
+     "motor": {
+      "text": "H 149"
+     },
+     "warnings": {
+      "text": "0"
+     }
+    }
+   }
+  ],
+  "DES-08": [
+   {
+    "name": "side view to scale: the scene length is the rocket length",
+    "ok": true,
+    "detail": {
+     "V": {
+      "scale": 374.35897435897436,
+      "items": 6,
+      "len": 1.17,
+      "back": false
+     },
+     "len": 1.17
+    }
+   },
+   {
+    "name": "back view",
+    "ok": true
+   }
+  ],
+  "UX-RD3": [
+   {
+    "name": "the view draws the rocket, rulers and markers (many colours on the canvas)",
+    "ok": true,
+    "detail": 31
+   },
+   {
+    "name": "hover shows the part's name and mass",
+    "ok": true,
+    "detail": "Body tube · Body tube · 0.1110 kg"
+   },
+   {
+    "name": "click a part in the view selects it (tree and editor follow)",
+    "ok": true
+   },
+   {
+    "name": "wheel zooms at the pointer",
+    "ok": true
+   },
+   {
+    "name": "the dial rotates the view about the axis",
+    "ok": true
+   },
+   {
+    "name": "rulers in the current length unit",
+    "ok": true,
+    "detail": "mm"
+   }
+  ],
+  "DES-09": [
+   {
+    "name": "CG and CP markers from the live numbers",
+    "ok": true,
+    "detail": {
+     "cg": 0.9128284772076589,
+     "cp": 0.9899216139225846
+    }
+   },
+   {
+    "name": "stability bar in calibers and % of length, coloured against the guideline",
+    "ok": true,
+    "detail": {
+     "status": "green",
+     "text": "1.40 cal · 6.6 % of length · within the guideline"
+    }
+   },
+   {
+    "name": "dragging a fin changes margin and apogee on screen; the drag is one undo step",
+    "ok": true,
+    "detail": {
+     "dragUndo": 1
+    }
+   }
+  ],
+  "UX-RD1": [
+   {
+    "name": "multi-select with Ctrl+click",
+    "ok": true,
+    "detail": [
+     "dd1ef712-af84-496c-a088-c99d866f06f4",
+     "edd4c248-9a48-4998-ab6e-d3540e055ed5"
+    ]
+   },
+   {
+    "name": "a multi-selection edits the fields its parts share",
+    "ok": true,
+    "detail": [
+     "Wall thickness",
+     "Material (bulk)",
+     "Surface finish",
+     "Override mass value",
+     "Override CG (from the part's front) value",
+     "Override drag coefficient value",
+     "Opacity",
+     "Surface pattern"
+    ]
+   },
+   {
+    "name": "right-click menu: add child, duplicate, delete, copy/paste, save as preset",
+    "ok": true,
+    "detail": [
+     "Edit 2 parts together",
+     "Add child…",
+     "Duplicate (Ctrl+D)",
+     "Copy (Ctrl+C)",
+     "Cut (Ctrl+X)",
+     "Paste into (Ctrl+V)",
+     "Delete (Delete)",
+     "Hide in the views",
+     "Lock",
+     "Rename (F2)",
+     "Select every trapezoidal fins (1)",
+     "Save as preset"
+    ]
+   },
+   {
+    "name": "drag a part onto another to move it between parents",
+    "ok": true,
+    "detail": "6391d270-793e-4140-8cc7-6049c7146edd"
+   },
+   {
+    "name": "eye icon hides the part in the views",
+    "ok": true
+   },
+   {
+    "name": "lock icon: a locked part refuses edits and says how to fix it",
+    "ok": true,
+    "detail": {
+     "code": "LOCKED",
+     "message": "Body tube 'Body tube' is locked",
+     "why": "locked parts cannot be edited",
+     "fix": "unlock it first (lock icon in the tree)",
+     "field": "locked"
+    }
+   },
+   {
+    "name": "the tree follows the WAI-ARIA tree pattern (roles, levels, keyboard reorder)",
+    "ok": true,
+    "detail": [
+     "6391d270-793e-4140-8cc7-6049c7146edd",
+     "46ca8887-a490-4d55-b0c0-13409b5f2062",
+     "dd1ef712-af84-496c-a088-c99d866f06f4"
+    ]
+   }
+  ],
+  "UX-RD2": [
+   {
+    "name": "a disabled button explains why (parachute with the rocket selected)",
+    "ok": true,
+    "detail": {
+     "dis": "true",
+     "label": "Add Parachute: select a body tube, inner tube, coupler, nose cone or transition first"
+    }
+   },
+   {
+    "name": "an enabled button adds the part to the selection",
+    "ok": true
+   },
+   {
+    "name": "the palette groups Body, Internal, Fins, Recovery, Other",
+    "ok": true,
+    "detail": [
+     "Body",
+     "Internal",
+     "Fins",
+     "Recovery",
+     "Other"
+    ]
+   }
+  ],
+  "UX-RD6": [
+   {
+    "name": "editor tabs: Shape, Material & finish, Mass & CG, Appearance, Comment",
+    "ok": true,
+    "detail": [
+     "Shape",
+     "Material & finish",
+     "Mass & CG",
+     "Appearance",
+     "Comment"
+    ]
+   },
+   {
+    "name": "live numbers at the top: mass, length, CG",
+    "ok": true,
+    "detail": [
+     "0.1110 kg",
+     "950.0 mm",
+     "695.0 mm"
+    ]
+   },
+   {
+    "name": "typing a length with its unit sets the exact SI value",
+    "ok": true,
+    "detail": 0.8
+   },
+   {
+    "name": "Material tab: a material from the list, with its source",
+    "ok": true,
+    "detail": {
+     "name": "Birch, bulk",
+     "type": "bulk",
+     "density": 680.8,
+     "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    }
+   },
+   {
+    "name": "Mass & CG tab: the override toggle sets a mass override",
+    "ok": true
+   },
+   {
+    "name": "Appearance tab: colour",
+    "ok": true
+   },
+   {
+    "name": "Comment tab",
+    "ok": true
+   }
+  ],
+  "UX-RD7": [
+   {
+    "name": "the strip shows length, diameter, mass with and without motor, CG, CP, margin, apogee, motor, warnings",
+    "ok": true,
+    "detail": {
+     "length": {
+      "text": "1,020 mm"
+     },
+     "diameter": {
+      "text": "55.00 mm"
+     },
+     "mass": {
+      "text": "0.7124 kg"
+     },
+     "mass0": {
+      "text": "0.3097 kg"
+     },
+     "cg": {
+      "text": "818.3 mm"
+     },
+     "cp": {
+      "text": "930.4 mm"
+     },
+     "margin": {
+      "text": "2.04 cal · 11 %",
+      "raw": "2.036957987009227"
+     },
+     "apogee": {
+      "text": "594.1 m",
+      "raw": "594.0830611550441"
+     },
+     "motor": {
+      "text": "H 149"
+     },
+     "warnings": {
+      "text": "0"
+     }
+    }
+   }
+  ],
+  "UX-RD8": [
+   {
+    "name": "convert to freeform fins (one undo step)",
+    "ok": true
+   },
+   {
+    "name": "point table: typing a value moves the point",
+    "ok": true,
+    "detail": [
+     0.144643,
+     0.214286
+    ]
+   },
+   {
+    "name": "draggable points on a grid (snap on)",
+    "ok": true,
+    "detail": [
+     0.22,
+     0.22
+    ]
+   },
+   {
+    "name": "import CSV",
+    "ok": true,
+    "detail": [
+     [
+      0,
+      0
+     ],
+     [
+      0.03,
+      0.06
+     ],
+     [
+      0.08,
+      0.06
+     ],
+     [
+      0.11,
+      0
+     ]
+    ]
+   },
+   {
+    "name": "import SVG",
+    "ok": true,
+    "detail": [
+     [
+      0,
+      0
+     ],
+     [
+      0.02,
+      0.05
+     ],
+     [
+      0.07,
+      0.05
+     ],
+     [
+      0.09,
+      0
+     ]
+    ]
+   },
+   {
+    "name": "scale to fit a root chord",
+    "ok": true,
+    "detail": [
+     [
+      0,
+      0
+     ],
+     [
+      0.026666666666666665,
+      0.06666666666666667
+     ],
+     [
+      0.09333333333333335,
+      0.06666666666666667
+     ],
+     [
+      0.12,
+      0
+     ]
+    ]
+   },
+   {
+    "name": "an image to trace over (placed under the outline in the window, never sent)",
+    "ok": true,
+    "detail": [
+     "Fin outline importedt13_fin.csv: 4 points (file units read as mm)",
+     "Fin outline importedt13_fin.svg: 4 points (file units read as mm)",
+     "Image placed under the outlineDrag the points onto the fin's corners; the image stays in this window only."
+    ]
+   }
+  ],
+  "DES-10": [
+   {
+    "name": "quick mode: stability n/a, apogee from mass + diameter + Cd",
+    "ok": true,
+    "detail": {
+     "m": "n/a (quick mode)",
+     "mode": "quick"
+    }
+   },
+   {
+    "name": "quick mass changes the apogee",
+    "ok": true,
+    "detail": {
+     "before": 686.4504646363157,
+     "after": 429.3150421347175
+    }
+   }
+  ]
+ },
+ "perf": {
+  "page_switch": {
+   "first_ms": 31.20000000006985,
+   "later_ms": [
+    11,
+    27.099999999976717,
+    25.699999999953434,
+    26.099999999976717
+   ]
+  },
+  "live": {
+   "fin_drag": {
+    "latencies_ms": [
+     35.199999999953434,
+     29.900000000023283,
+     39.89999999990687,
+     31.800000000046566,
+     31.800000000046566,
+     31.899999999906868,
+     29,
+     32.39999999990687,
+     31.20000000006985,
+     32.59999999997672,
+     32.70000000006985,
+     31.300000000046566,
+     42.40000000002328,
+     38.800000000046566,
+     32.90000000002328,
+     32.59999999997672,
+     29.900000000023283,
+     31.300000000046566,
+     30.199999999953434,
+     33.89999999990687,
+     28.5,
+     33.39999999990687,
+     31.899999999906868,
+     28.699999999953434,
+     31.900000000023283,
+     31.699999999953434,
+     50,
+     31.900000000023283,
+     32.60000000009313,
+     32.40000000002328,
+     30.399999999906868,
+     36.5,
+     44.29999999993015,
+     33,
+     31.70000000006985,
+     29.300000000046566,
+     31.400000000023283,
+     31.79999999993015,
+     36.10000000009313,
+     30.5
+    ],
+    "margin_changed": true,
+    "apogee_changed": true,
+    "margin_rel_err": 0,
+    "apogee_rel_err": 0,
+    "undo_steps": 1
+   },
+   "mass_edit": {
+    "latencies_ms": [
+     35.39999999990687,
+     38.40000000002328,
+     37,
+     33.59999999997672,
+     38.89999999990687,
+     32.199999999953434,
+     39.300000000046566,
+     36.5,
+     36.79999999993015,
+     36.40000000002328,
+     33.5,
+     34.800000000046566
+    ],
+    "margin_changed": true,
+    "apogee_changed": true,
+    "margin_rel_err": 0,
+    "apogee_rel_err": 0
+   },
+   "engine_ms_worst": 18.896700000027522
+  },
+  "view": {
+   "runs": [
+    {
+     "seconds": 3.2020999999999766,
+     "fps": 537.1474969551272,
+     "frames": 1720
+    },
+    {
+     "seconds": 3.2023000000000468,
+     "fps": 512.444180745082,
+     "frames": 1641
+    },
+    {
+     "seconds": 3.2019000000000233,
+     "fps": 474.7181361066832,
+     "frames": 1520
+    }
+   ],
+   "gpu_renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "components": 203,
+   "items": 203,
+   "frames_differ": true,
+   "readback_each_frame": true,
+   "raf_fps": 64.21289553819774
+  }
+ },
+ "notes": [],
+ "keyboard": {
+  "pointer_events": 0,
+  "types": [
+   "rocket",
+   "stage",
+   "nose_cone",
+   "body_tube",
+   "trapezoid_fins",
+   "parachute"
+  ],
+  "inside_body_tube": [
+   "trapezoid_fins",
+   "parachute"
+  ],
+  "numbers_shown": true,
+  "reached_all_buttons": true
+ },
+ "undo": {
+  "steps": 100,
+  "kinds": [
+   "add",
+   "set",
+   "drag",
+   "move",
+   "reorder",
+   "duplicate",
+   "paste",
+   "hide",
+   "lock",
+   "quick",
+   "delete"
+  ],
+  "b_differs": true,
+  "a_equals_c": true,
+  "b_equals_d": true,
+  "bytes": {
+   "A": 15478,
+   "B": 49806
+  }
+ },
+ "all_console_errors": [],
+ "console_errors": 0,
+ "requests": {
+  "total": 2484,
+  "external": 0,
+  "external_urls": []
+ },
+ "ci": {
+  "run_id": "51601306045",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "941894766ba38743cc5e2c746d8eddce844a443f",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "Intel64 Family 6 Model 207 Stepping 2, GenuineIntel",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
