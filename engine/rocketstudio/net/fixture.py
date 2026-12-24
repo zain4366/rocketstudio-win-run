@@ -17,7 +17,7 @@ import base64
 import json
 import random
 from typing import Any
-from urllib.parse import urlsplit
+from urllib.parse import parse_qsl, urlsplit
 
 HOST = "www.thrustcurve.org"
 LABEL = "generated fixture, not ThrustCurve data"
@@ -141,6 +141,11 @@ class FixtureTransport:
     def request(self, method: str, url: str, headers: dict, data: bytes, timeout: float, max_bytes: int):
         if self.latency:
             self._sleep(self.latency)
+        if method == "GET":                               # T23: weather and terrain, generated files in the sources' own formats
+            from ..weather.fixture import answer
+            u = urlsplit(url)
+            self.calls.append({"path": u.path, "body": {}, "headers": dict(headers)})
+            return (*answer(u.path, dict(parse_qsl(u.query)), headers), url)
         body = json.loads(data.decode("utf-8")) if data else {}
         path = urlsplit(url).path
         self.calls.append({"path": path, "body": body, "headers": dict(headers)})
