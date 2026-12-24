@@ -1,0 +1,180 @@
+{
+ "written_ms": 1798119627506.9373,
+ "app": {
+  "name_status": "codename; product name chosen at G1 (ADR-005)",
+  "version": "0.1.0"
+ },
+ "sidecar": {
+  "pid": 8780,
+  "started_ms": 1798119625153.8613,
+  "frozen": true,
+  "executable": "D:\\rocket\\install\\T2\\sidecar\\rocketstudio-sidecar.exe",
+  "parent_pid": 7184,
+  "in_job": true,
+  "shell_t0_ms": 1798119624742.0,
+  "log_dir": "C:\\Users\\runneradmin\\AppData\\Local\\dev.rocketstudio.desktop\\logs"
+ },
+ "marks": {
+  "shell_visible": 1798119625525.0
+ },
+ "engines": {
+  "thermo": {
+   "state": "ready",
+   "spawned_ms": 1798119625262.0852,
+   "ready_ms": 1798119625774.8923,
+   "info": {
+    "engine": "thermo",
+    "source": "NASA CEA 3.3.4",
+    "cea_version": "3.3.4",
+    "cea_data_dir": "D:\\rocket\\install\\T2\\sidecar\\_internal\\cea\\data",
+    "numpy": "2.5.4",
+    "import_s": 0.06522630000000618,
+    "warm_s": 0.08742469999998548
+   },
+   "error": null,
+   "pid": 9612,
+   "restarts": 0,
+   "ready_after_spawn_s": 0.51280712890625
+  },
+  "flight": {
+   "state": "ready",
+   "spawned_ms": 1798119625266.888,
+   "ready_ms": 1798119626936.9758,
+   "info": {
+    "rocketpy": "1.13.0",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "netCDF4": "1.7.5.1",
+    "matplotlib": "3.11.2",
+    "matplotlib_backend": "Agg",
+    "engine": "flight",
+    "netcdf_selftest": {
+     "ok": true,
+     "netcdf": "4.10.1",
+     "hdf5": "2.2.0"
+    },
+    "warm_s": 1.2558864000000085
+   },
+   "error": null,
+   "pid": 10128,
+   "restarts": 0,
+   "ready_after_spawn_s": 1.670087890625
+  }
+ },
+ "ui_results": {
+  "thermo": {
+   "ok": true,
+   "summary": {
+    "Tc_K": 3672.331578907021,
+    "M_kg_mol": 0.023490351825894547,
+    "gamma": 1.1372249523625526,
+    "gamma_eq": 1.1372249523625526,
+    "gamma_fr": 1.2106373185662094,
+    "Cp_J_kgK": 6358.366548915888,
+    "mu_Pa_s": 0.00011278550832414078,
+    "k_W_mK": 1.435132718376567,
+    "Pr": 0.4996970622632839,
+    "cstar_m_s": 1793.631995410762,
+    "Cf_vac": 1.8771793756350528,
+    "Cf_amb": 1.587679375572923,
+    "Isp_vac_s": 343.33528669466415,
+    "Isp_amb_s": 290.3858633153396,
+    "pe_Pa": 41760.16016612151,
+    "Me": 3.5138269015013748,
+    "Te_K": 2065.5241823479023,
+    "eps": 20.00000000429221,
+    "source": "NASA CEA 3.3.4"
+   },
+   "request_s": 0.003276400000004287,
+   "cea_data_dir": "D:\\rocket\\install\\T2\\sidecar\\_internal\\cea\\data",
+   "warnings": []
+  },
+  "flight": {
+   "ok": true,
+   "result": {
+    "apogee_m": 3365.045732098724,
+    "apogee_asl_m": 3478.045732098724,
+    "apogee_time_s": 25.711444254319463,
+    "max_speed_m_s": 299.96550917632663,
+    "max_mach": 0.8894566667107228,
+    "out_of_rail_velocity_m_s": 27.443494390690823,
+    "total_impulse_Ns": 6401.5,
+    "build_s": 0.032811699999967914,
+    "flight_s": 0.3130871000000184,
+    "label": "ESTIMATE: Calisto geometry, generic motor and drag table (packaging test)",
+    "versions": {
+     "rocketpy": "1.13.0",
+     "numpy": "2.5.4",
+     "scipy": "1.18.1",
+     "netCDF4": "1.7.5.1",
+     "matplotlib": "3.11.2",
+     "matplotlib_backend": "Agg"
+    },
+    "request_s": 0.36323360000000093
+   },
+   "request_s": 0.36323360000000093
+  }
+ },
+ "ui_timing": {
+  "time_origin_epoch_ms": 1798119625265.2,
+  "shell_visible_epoch_ms": 1798119625525,
+  "engines_settled_epoch_ms": 1798119627122,
+  "phases_ms": {
+   "main_start": 142,
+   "prefs": 146.3,
+   "frame": 152.9,
+   "route": 212.3,
+   "visible": 259.9,
+   "redirectEnd": 9.4,
+   "responseStart": 12.2,
+   "responseEnd": 12.7,
+   "domInteractive": 72.7,
+   "domContentLoadedEventEnd": 142.7,
+   "loadEventEnd": 143.1,
+   "redirect_count": 1,
+   "first-paint": 228,
+   "first-contentful-paint": 228,
+   "resources": 54,
+   "resources_last_end": 1805
+  },
+  "done_epoch_ms": 1798119627505
+ },
+ "cea_reference": {
+  "summary": {
+   "Tc_K": 3672.331578907021,
+   "M_kg_mol": 0.023490351825894547,
+   "gamma": 1.1372249523625526,
+   "gamma_eq": 1.1372249523625526,
+   "gamma_fr": 1.2106373185662094,
+   "Cp_J_kgK": 6358.366548915888,
+   "mu_Pa_s": 0.00011278550832414078,
+   "k_W_mK": 1.435132718376567,
+   "Pr": 0.4996970622632839,
+   "cstar_m_s": 1793.631995410762,
+   "Cf_vac": 1.8771793756350528,
+   "Cf_amb": 1.587679375572923,
+   "Isp_vac_s": 343.33528669466415,
+   "Isp_amb_s": 290.3858633153396,
+   "pe_Pa": 41760.16016612151,
+   "Me": 3.5138269015013748,
+   "Te_K": 2065.5241823479023,
+   "eps": 20.00000000429221,
+   "source": "NASA CEA 3.3.4"
+  },
+  "cea_data_dir": "D:\\rocket\\install\\T2\\sidecar\\_internal\\cea\\data",
+  "fresh": true
+ },
+ "ui_errors": [],
+ "ci": {
+  "run_id": "51591369673",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "603dee52db481ea8f4eb1ee468c82411f3f14b02",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}

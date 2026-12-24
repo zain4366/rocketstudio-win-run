@@ -1,0 +1,8 @@
+Online data OFF (firstrun (fresh user data))
+machine: before firstrun launch, waited 10 s, settled below 10 %, power no battery, mode balanced (no overlay set), CPU 2 % at 2596/2596 MHz; busiest over 5 s: WindowsTerminal 0.27 s
+NOTE: power mode is balanced (no overlay set); the timing checks want Settings > System > Power > Power mode: Best performance.
+== firstrun_launch ==  (powershell -NoProfile -ExecutionPolicy Bypass -File D:\a\rocketstudio-win-run\rocketstudio-win-run\tools\packaging\launch_T2.ps1 -Exe D:\a\_temp\w\fresh\rocketstudio.exe -Out D:\a\rocketstudio-win-run\rocketstudio-win-run\results\T18\logs\firstrun\launch.json -AppLogDir C:\Users\runneradmin\AppData\Local\dev.rocketstudio.desktop\logs -Run 1 -FirstAfterInstall)
+run 1: report yes, default routes 1, 13 processes, orphans after kill 0
+== firstrun ==  (D:\a\_temp\w\venv\Scripts\python.exe -u tools\run_T18.py firstrun D:\a\rocketstudio-win-run\rocketstudio-win-run\results\T18\logs\firstrun)
+13:39:43 firstrun: warm-up 4.698 s at install, font cache ['fontlist-v3.11.0.json']; engines ready {'thermo': 0.729950927734375, 'flight': 1.86744189453125}
+run_T18 firstrun: done
