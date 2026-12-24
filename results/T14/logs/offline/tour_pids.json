@@ -1,0 +1,88 @@
+{
+ "root_pid": 7672,
+ "start_epoch_ms": 1798099749481,
+ "pids": [
+  {
+   "pid": 1960,
+   "name": "msedgewebview2.exe",
+   "type": "gpu-process"
+  },
+  {
+   "pid": 4128,
+   "name": "msedgewebview2.exe",
+   "type": "utility:storage.mojom.StorageService"
+  },
+  {
+   "pid": 4620,
+   "name": "msedgewebview2.exe",
+   "type": "utility:network.mojom.NetworkService"
+  },
+  {
+   "pid": 3176,
+   "name": "msedgewebview2.exe",
+   "type": "renderer"
+  },
+  {
+   "pid": 5136,
+   "name": "conhost.exe",
+   "type": ""
+  },
+  {
+   "pid": 4432,
+   "name": "msedgewebview2.exe",
+   "type": "crashpad-handler"
+  },
+  {
+   "pid": 3168,
+   "name": "conhost.exe",
+   "type": ""
+  },
+  {
+   "pid": 9012,
+   "name": "msedgewebview2.exe",
+   "type": "browser"
+  },
+  {
+   "pid": 7084,
+   "name": "conhost.exe",
+   "type": ""
+  },
+  {
+   "pid": 7672,
+   "name": "rocketstudio.exe",
+   "type": ""
+  },
+  {
+   "pid": 9740,
+   "name": "rocketstudio-sidecar.exe",
+   "type": ""
+  },
+  {
+   "pid": 9600,
+   "name": "msedgewebview2.exe",
+   "type": "renderer"
+  },
+  {
+   "pid": 8660,
+   "name": "rocketstudio-sidecar.exe",
+   "type": ""
+  },
+  {
+   "pid": 1308,
+   "name": "rocketstudio-sidecar.exe",
+   "type": ""
+  }
+ ],
+ "ci": {
+  "run_id": "51535368614",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "a77c6a3ff89f2ea3d24a6ffda1e6e6356291ee38",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
