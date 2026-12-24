@@ -1,0 +1,296 @@
+{
+ "timing": {
+  "case": "V-FLT-21",
+  "n_flights": 100,
+  "one_flight_s": 0.8084268000000066,
+  "one_flight_first_s": 2.188060799999988,
+  "serial_s": 80.82692610000001,
+  "pools": {
+   "2": {
+    "workers": 2,
+    "workers_started_before_batch": 2,
+    "s": 44.414699299999995,
+    "startup_s": 1.630170899999996,
+    "run_s": 42.58430499999997,
+    "identical": true,
+    "errors": [],
+    "extrapolated_1000_s": 427.4732208999997,
+    "timeout_s": 300.0,
+    "attempt": 1,
+    "speedup": 1.8198237829789836
+   },
+   "4": {
+    "workers": 4,
+    "workers_started_before_batch": 4,
+    "s": 36.75367440000002,
+    "startup_s": 2.394509599999992,
+    "run_s": 34.05008140000001,
+    "identical": true,
+    "errors": [],
+    "extrapolated_1000_s": 342.8953236000001,
+    "timeout_s": 300.0,
+    "attempt": 1,
+    "speedup": 2.1991522594540904
+   },
+   "6": {
+    "workers": 6,
+    "workers_started_before_batch": 6,
+    "s": 38.267787699999985,
+    "startup_s": 3.6966603999999847,
+    "run_s": 34.08060280000001,
+    "identical": true,
+    "errors": [],
+    "extrapolated_1000_s": 344.50268840000007,
+    "timeout_s": 300.0,
+    "attempt": 1,
+    "speedup": 2.112140025800343
+   },
+   "8": {
+    "workers": 8,
+    "workers_started_before_batch": 8,
+    "s": 39.8006158,
+    "startup_s": 4.996547200000009,
+    "run_s": 34.18133750000004,
+    "identical": true,
+    "errors": [],
+    "extrapolated_1000_s": 346.8099222000004,
+    "timeout_s": 300.0,
+    "attempt": 1,
+    "speedup": 2.030795867736298
+   }
+  },
+  "extrapolated_1000_s": {
+   "serial": 808.2692610000001,
+   "pool_2": 427.4732208999997,
+   "pool_4": 342.8953236000001,
+   "pool_6": 344.50268840000007,
+   "pool_8": 346.8099222000004
+  },
+  "machine_load": [
+   {
+    "label": "before single flights",
+    "time": "07:43:37",
+    "total_mb": 16379,
+    "free_mb": 13560,
+    "battery_status": null,
+    "top": [
+     {
+      "name": "windowsterminal",
+      "cpu_pct": 1.6
+     },
+     {
+      "name": "svchost",
+      "cpu_pct": 0
+     },
+     {
+      "name": "svchost",
+      "cpu_pct": 0
+     },
+     {
+      "name": "taskhostw",
+      "cpu_pct": 0
+     },
+     {
+      "name": "defendersessionhelper",
+      "cpu_pct": 0
+     },
+     {
+      "name": "winlogon",
+      "cpu_pct": 0
+     }
+    ],
+    "cpu_load_pct": 3
+   },
+   {
+    "label": "before pool 2",
+    "time": "07:45:06",
+    "total_mb": 16379,
+    "free_mb": 13474,
+    "battery_status": null,
+    "top": [
+     {
+      "name": "windowsterminal",
+      "cpu_pct": 1.2
+     },
+     {
+      "name": "system",
+      "cpu_pct": 0.8
+     },
+     {
+      "name": "runner.worker",
+      "cpu_pct": 0.4
+     },
+     {
+      "name": "dwm",
+      "cpu_pct": 0
+     },
+     {
+      "name": "fontdrvhost",
+      "cpu_pct": 0
+     },
+     {
+      "name": "defendersessionhelper",
+      "cpu_pct": 0
+     }
+    ],
+    "cpu_load_pct": 1
+   },
+   {
+    "label": "before pool 4",
+    "time": "07:45:53",
+    "total_mb": 16379,
+    "free_mb": 13510,
+    "battery_status": null,
+    "top": [
+     {
+      "name": "windowsterminal",
+      "cpu_pct": 1.9
+     },
+     {
+      "name": "dwm",
+      "cpu_pct": 0.4
+     },
+     {
+      "name": "fontdrvhost",
+      "cpu_pct": 0
+     },
+     {
+      "name": "svchost",
+      "cpu_pct": 0
+     },
+     {
+      "name": "defendersessionhelper",
+      "cpu_pct": 0
+     },
+     {
+      "name": "svchost",
+      "cpu_pct": 0
+     }
+    ],
+    "cpu_load_pct": 1
+   },
+   {
+    "label": "before pool 6",
+    "time": "07:46:33",
+    "total_mb": 16379,
+    "free_mb": 13524,
+    "battery_status": null,
+    "top": [
+     {
+      "name": "windowsterminal",
+      "cpu_pct": 1.6
+     },
+     {
+      "name": "svchost",
+      "cpu_pct": 0.4
+     },
+     {
+      "name": "svchost",
+      "cpu_pct": 0.4
+     },
+     {
+      "name": "system",
+      "cpu_pct": 0.4
+     },
+     {
+      "name": "fontdrvhost",
+      "cpu_pct": 0
+     },
+     {
+      "name": "dwm",
+      "cpu_pct": 0
+     }
+    ],
+    "cpu_load_pct": 4
+   },
+   {
+    "label": "before pool 8",
+    "time": "07:47:14",
+    "total_mb": 16379,
+    "free_mb": 13541,
+    "battery_status": null,
+    "top": [
+     {
+      "name": "windowsterminal",
+      "cpu_pct": 1.6
+     },
+     {
+      "name": "system",
+      "cpu_pct": 0.4
+     },
+     {
+      "name": "registry",
+      "cpu_pct": 0.4
+     },
+     {
+      "name": "dwm",
+      "cpu_pct": 0
+     },
+     {
+      "name": "svchost",
+      "cpu_pct": 0
+     },
+     {
+      "name": "defendersessionhelper",
+      "cpu_pct": 0
+     }
+    ],
+    "cpu_load_pct": 1
+   },
+   {
+    "label": "after timing",
+    "time": "07:47:57",
+    "total_mb": 16379,
+    "free_mb": 13596,
+    "battery_status": null,
+    "top": [
+     {
+      "name": "windowsterminal",
+      "cpu_pct": 1.6
+     },
+     {
+      "name": "svchost",
+      "cpu_pct": 0.4
+     },
+     {
+      "name": "dwm",
+      "cpu_pct": 0
+     },
+     {
+      "name": "svchost",
+      "cpu_pct": 0
+     },
+     {
+      "name": "defendersessionhelper",
+      "cpu_pct": 0
+     },
+     {
+      "name": "fontdrvhost",
+      "cpu_pct": 0
+     }
+    ],
+    "cpu_load_pct": 1
+   }
+  ],
+  "dispersions": "mass x N(1, 0.5 %), inclination +N(0, 1 deg), heading +N(0, 3 deg), wind speeds x N(1, 15 %); per-run seed SeedSequence([42, i])",
+  "flight": "full flight to landing, two parachutes, LSODA rtol 1e-6",
+  "pool": "ProcessPoolExecutor, spawn context, workers warmed (RocketPy imported) before timing the batch, one flight per task, watchdog 3 x serial (min 300 s)"
+ },
+ "guard": {
+  "flights": 504,
+  "attempts": 0,
+  "examples": []
+ },
+ "ci": {
+  "run_id": "51538251819",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "0a2b90d613e10734b97d1638a3c259abe4e9365d",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
