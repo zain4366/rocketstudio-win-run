@@ -74,7 +74,7 @@ def build(design: dict, motors: dict | None = None) -> dict[str, Any]:
     s = structure({"rocket": rocket})
     rows = {r["id"]: r for r in s["rows"]}
     side, back = [], []
-    length, rmax = 0.0, 0.0
+    length, rmax, reach = 0.0, 0.0, 0.0                       # reach: the farthest a drawn body part is from the axis (pods and boosters sit beside it)
     for c, parent in model.walk(rocket):
         t = c["type"]
         pl = places.get(c["id"])
@@ -98,6 +98,7 @@ def build(design: dict, motors: dict | None = None) -> dict[str, Any]:
             bk["circles"] = [[ly, lz, r, ri] for ly, lz in inst]
             length = max(length, x0 + c["length_m"])
             rmax = max(rmax, r)
+            reach = max([reach, *(r + math.hypot(ly, lz) for ly, lz in inst)])
         elif t in ("trapezoid_fins", "elliptical_fins", "freeform_fins"):
             pf = fin_planform(c)
             outline = [[float(a), float(b)] for a, b in pf.outline]
@@ -172,7 +173,7 @@ def build(design: dict, motors: dict | None = None) -> dict[str, Any]:
                              "shapes": [{"poly": _rect(aft - m["length_m"], aft, -r, r), "inst": [[float(y), float(z)]]}], "fins": [],
                              "x0": aft - m["length_m"], "x1": aft})
     side.sort(key=lambda it: it["depth"])
-    fins_r = [f["r"] + max(p[1] for p in f["outline"]) for it in side for f in it["fins"] if f["outline"]]
-    return {"length_m": length, "max_radius_m": rmax, "span_radius_m": max([rmax, *fins_r]) if fins_r else rmax,
+    fins_r = [math.hypot(f["ly"], f["lz"]) + f["r"] + max(p[1] for p in f["outline"]) for it in side for f in it["fins"] if f["outline"]]
+    return {"length_m": length, "max_radius_m": rmax, "span_radius_m": max([rmax, reach, *fins_r]),
             "components": sum(1 for c, _ in model.walk(rocket) if c["type"] not in ("rocket", "stage")),
             "side": side, "back": back}

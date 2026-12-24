@@ -21,15 +21,18 @@ Schema (keys marked ? are optional):
                  max_expected_height_m?,
                  atmosphere: {model: "standard"}
                            | {model: "layered", levels: [{z_m, wind_speed_m_s, wind_from_deg}]}
-                           | {model: "reanalysis", file, dictionary} },
+                           | {model: "reanalysis", file, dictionary}
+                           | {model: "custom_uv", wind_u_asl_m: [[z, u], ...], wind_v_asl_m: [[z, v], ...]} (T23) },
   launch: { rail_length_m, inclination_deg, heading_deg },
   rocket: { radius_m, mass_kg, cg_m, inertia_kg_m2: [I11, I22, I33],
             drag: { power_off: D, power_on: D }   D = {constant} | {mach_cd: [[M, Cd], ...]} | {file},
             nose?: {length_m, kind}, fins?: [{n, span_m, root_chord_m, tip_chord_m, le_root_m,
-            sweep_deg?, body_radius_m?, cant_deg?}], tails?: [{top_radius_m, bottom_radius_m,
+            sweep_deg?, body_radius_m?, cant_deg?, airfoil?: {file, unit} (T23)}], tails?: [{top_radius_m, bottom_radius_m,
             length_m, top_m}], rail_buttons?: {upper_m, lower_m, angle_deg},
             parachutes?: [{name, cd_s_m2, trigger: "apogee"|altitude_m, sampling_rate_hz, lag_s,
-            noise?: [mean, sd, corr]}] },
+            noise?: [mean, sd, corr]}],
+            air_brakes?: {cd_file, sampling_rate_hz, clamp, override_rocket_drag, controller: {kind: "rocketpy_example",
+            deploy_above_agl_m, gain_vz, gain_prev_vz2, max_rate_per_s}} (T23, V-FLT-30) },
   motor: { kind: "solid"|"generic", thrust: {file} | {constant_N}, burn_time_s, nozzle_m,
            dry_mass_kg, dry_inertia_kg_m2, dry_cg_fwd_of_nozzle_m, nozzle_radius_m,
            interpolation?: "linear",
@@ -81,7 +84,7 @@ def validate(case: dict) -> None:
     if m["kind"] not in ("solid", "generic"):
         raise CaseError(f"{case['id']}: motor kind {m['kind']!r}")
     atm = case["environment"]["atmosphere"]["model"]
-    if atm not in ("standard", "layered", "reanalysis"):
+    if atm not in ("standard", "layered", "reanalysis", "custom_uv"):
         raise CaseError(f"{case['id']}: atmosphere model {atm!r}")
 
 

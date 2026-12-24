@@ -240,6 +240,11 @@ class FlightHandler:
         """T15: the pipeline in the flight worker (RocketPy is warm here); FLT-01 runs."""
         return pipeline_solve(args, getattr(self, "_emit", None))
 
+    def op_avionics(self, args):
+        """T23 FLT-21: the sensors' readings along the project's flight, as CSV text."""
+        from rocketstudio.flight import avionics
+        return avionics.export(str(args["document"]), args.get("config"), str(args.get("title") or ""))
+
     def op_mc_warm(self, args):
         """T16 (PLAN 8.9 warm pool): one short flight, so the first Monte Carlo run is not the slow first flight."""
         from rocketstudio.mc import runner

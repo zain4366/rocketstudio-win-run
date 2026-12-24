@@ -1,0 +1,138 @@
+{
+ "what": "real altimeter logs for FLT-22 (RQ16)",
+ "checked": "2026-12-23",
+ "files": [
+  {
+   "id": "altus-telemetrum",
+   "maker": "Altus Metrum",
+   "model": "TeleMetrum",
+   "file": "altus-telemetrum.csv.gz",
+   "sha256": "9fe8d17a25e7944267b34a45ed955303afd5818b3f18479a5f7ffb31a574cecf",
+   "bytes": 2641687,
+   "url": "https://github.com/RocketPy-Team/RocketPy/blob/9bd6ad3/data/rockets/prometheus/2022-06-24-serial-5115-flight-0001-TeleMetrum.csv",
+   "licence": "MIT",
+   "in_repository": true,
+   "note": "vendor export: '#version,serial,flight,call,time,...' header of AltosUI's CSV version 6"
+  },
+  {
+   "id": "altus-telemega",
+   "maker": "Altus Metrum",
+   "model": "TeleMega",
+   "file": "altus-telemega.csv.gz",
+   "sha256": "befe40714e6b88b3bd5af8cd51b569a94544c486ced299878f66ab264f9105a6",
+   "bytes": 2936810,
+   "url": "https://github.com/RocketPy-Team/RocketPy/blob/9bd6ad3/data/rockets/prometheus/2022-06-24-serial-6583-flight-0003-TeleMega.csv",
+   "licence": "MIT",
+   "in_repository": true,
+   "note": "vendor export, as above with the IMU and igniter columns"
+  },
+  {
+   "id": "raven-ndrt",
+   "maker": "Featherweight",
+   "model": "Raven",
+   "file": "raven-ndrt.csv",
+   "sha256": "5e64b446199988ac183b2f3965d76da27e57496bb2a33f78df73aa23fd18d7b8",
+   "bytes": 72472,
+   "url": "https://github.com/RocketPy-Team/RocketPy/blob/9bd6ad3/data/rockets/NDRT_2020/ndrt_2020_flight_data.csv",
+   "licence": "MIT",
+   "in_repository": true,
+   "note": "Raven export with two channels, each with its own time column and the bILBA event bits; RocketPy does not name the altimeter, the layout and channel names are the Raven's"
+  },
+  {
+   "id": "rrc3-juno3",
+   "maker": "Missile Works",
+   "model": "RRC3",
+   "file": "rrc3-juno3.csv",
+   "sha256": "eef81b3bcc4c285667727c1e2c9ca502a67cb374f5e31bc4f87ed76b8a04c1ee",
+   "bytes": 28537,
+   "url": "https://github.com/RocketPy-Team/RocketPy/blob/9bd6ad3/data/rockets/juno3/cots_altimeter.csv",
+   "licence": "MIT",
+   "in_repository": true,
+   "note": "the seven RRC3 columns with lower-case names; RocketPy does not name the altimeter, the columns are the RRC3's (compare rrc3-carl2)"
+  },
+  {
+   "id": "cats-camoes",
+   "maker": "CATS",
+   "model": "Vega",
+   "file": "cats-camoes.csv.gz",
+   "sha256": "8ceb1a196901569e32a6e9f09067feebb5ca1406d686e402f726e715a1be1dcc",
+   "bytes": 436836,
+   "url": "https://github.com/RocketPy-Team/RocketPy/blob/9bd6ad3/data/rockets/camoes/flight_data.csv",
+   "licence": "MIT",
+   "in_repository": true,
+   "note": "CATS configurator export (ts, filtered_altitude_AGL, filtered_acceleration); not one of the plan's five makers"
+  },
+  {
+   "id": "rrc3-carl2",
+   "maker": "Missile Works",
+   "model": "RRC3",
+   "file": "sta-carl2-rrc3.csv",
+   "sha256": "bc062b34affee518447e4006a23916664dfb2b3cf6f13785e0dc8c8b4f7981c4",
+   "bytes": 132323,
+   "url": "https://raw.githubusercontent.com/catsystems/euroc21-team-data/ef54912ce0be05ad5be56a12fee00bd9498b8e16/STA-CARL2/sta-carl2-rrc3/sta-carl2-rrc3.csv",
+   "licence": "GPL-3.0",
+   "in_repository": false,
+   "note": "named RRC3 by the team; semicolons, decimal commas, metric"
+  },
+  {
+   "id": "eggtimer-euler",
+   "maker": "Eggtimer",
+   "model": "TRS",
+   "file": "Eggtimer data.csv",
+   "sha256": "cda3fcdb9d634cd0afd0c17974ec0a48c1be633e1fa3e7d9c2d7c06657df4fc1",
+   "bytes": 50402,
+   "url": "https://raw.githubusercontent.com/catsystems/euroc21-team-data/ef54912ce0be05ad5be56a12fee00bd9498b8e16/Aris-Euler/Eggtimer/Eggtimer%20data.csv",
+   "licence": "GPL-3.0",
+   "in_repository": false,
+   "note": "semicolons, decimal points, time in ms, feet; the unit's own summary states 976 ft at 1.000 s"
+  },
+  {
+   "id": "eggtimer-lynx",
+   "maker": "Eggtimer",
+   "model": "Eggtimer",
+   "file": "log.csv",
+   "sha256": "862b7e934dbbc78bbf34c4116cc1d438db177f7db5b1e45e3ba660bfc9d24233",
+   "bytes": 85891,
+   "url": "https://raw.githubusercontent.com/catsystems/euroc21-team-data/ef54912ce0be05ad5be56a12fee00bd9498b8e16/SkywardER-Lynx/eggtimer/log.csv",
+   "licence": "GPL-3.0",
+   "in_repository": false,
+   "note": "commas, time in ms, feet"
+  },
+  {
+   "id": "altus-telemega-2021",
+   "maker": "Altus Metrum",
+   "model": "TeleMega",
+   "file": "2021-10-15-COTSFC-PICCARD.csv",
+   "sha256": "a6bcdb0a61d5b644c33933f7e840c1434a92475fcabf79ce771a4ec3ace623b1",
+   "bytes": 2040154,
+   "url": "https://raw.githubusercontent.com/catsystems/euroc21-team-data/ef54912ce0be05ad5be56a12fee00bd9498b8e16/Aris-Piccard/TeleMega%20(Main%20Body%20COTS%20FC)/2021-10-15-COTSFC-PICCARD.csv",
+   "licence": "GPL-3.0",
+   "in_repository": false,
+   "note": "vendor export"
+  },
+  {
+   "id": "perfectflite-slcf",
+   "maker": "PerfectFlite",
+   "model": "StratoLoggerCF",
+   "file": "20210417_Adventurer_J510W_1.pf2",
+   "sha256": "adc711b0653c3d30e0956bea6b665a006ab5ba451e78318b142772889090d3ec",
+   "bytes": 151659,
+   "url": "https://pages.hmc.edu/spjut/AdvRoc/FlightData/Adventurer/20210417_Adventurer_J510W_1.pf2",
+   "licence": "none stated",
+   "in_repository": false,
+   "note": "vendor .pf2; its own header states the apogee, 10458 ft AGL"
+  },
+  {
+   "id": "raven-adventurer",
+   "maker": "Featherweight",
+   "model": "Raven",
+   "file": "20210417_Adventurer_J510W_1_Raven.csv",
+   "sha256": "3b04634b092fdde87b2a67f8394a4b869f3fa6938f5f5394f292d7c92529c0c0",
+   "bytes": 7161276,
+   "url": "https://pages.hmc.edu/spjut/AdvRoc/FlightData/Adventurer/20210417_Adventurer_J510W_1_Raven.csv",
+   "licence": "none stated",
+   "in_repository": false,
+   "note": "Raven export with all sixteen channels, same flight as perfectflite-slcf"
+  }
+ ]
+}
