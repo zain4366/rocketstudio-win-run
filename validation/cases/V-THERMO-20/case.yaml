@@ -1,0 +1,110 @@
+{
+  "id": "V-THERMO-20",
+  "title": "NASA SP-125 Table 1-9: LOX/RP-1, 1000 psia to 14.7 psia, shifting",
+  "pair": "LOX/RP-1",
+  "kind": "published_rocket",
+  "tolerance": 0.015,
+  "tolerance_source": "PLAN 8.3 'VERIFIED vs published tables', proposed",
+  "decision": "FR-T1-01 option B (free NASA table instead of Sutton & Biblarz), 2026-11-06; FR-T1-03 option B at G1 (2026-11-10): Tc at rw 2.00 not used",
+  "citation": {
+    "book": "Huzel, D.K., Huang, D.H., Design of Liquid Propellant Rocket Engines, 2nd ed., NASA SP-125, 1967 (public domain; NTRS 19710019929)",
+    "page": "27",
+    "verified": true,
+    "transcription": "Transcribed in T1 (2026-11-06) from the OCR text layer of the SP-125 PDF (rrs.org mirror of NTRS 19710019929; the NTRS download failed from the session). Checks applied: (1) Is = c*\u00b7Ct/g0 holds for every row used (within the printed rounding, e.g. 5920 x 1.632 / 32.174 = 300.3 vs 300); (2) the volume mixture ratio matches rw x rho_fuel/rho_ox; (3) the notes state Tc in deg F, c* in ft/s, Is in lb-sec/lb. The scanned page image itself was not viewed; a visual check of p.27 would close the last doubt.",
+    "conditions": "Notes for Tables 1-7 to 1-10: pc = 1000 psia; exit = ambient = 14.7 psia (optimum sea-level expansion); infinite contraction ratio; adiabatic; isentropic expansion with shifting equilibrium; cryogens at their boiling point",
+    "table": "Table 1-9, Theoretical Performance of Some High-Energy Cryogenic Liquid Rocket Bipropellant Combinations"
+  },
+  "cea": {
+    "propellants": {
+      "fuel": [
+        [
+          "RP-1",
+          1.0,
+          298.15
+        ]
+      ],
+      "oxidizer": [
+        [
+          "O2(L)",
+          1.0,
+          90.17
+        ]
+      ]
+    },
+    "pc_Pa": 6894757.293168,
+    "pe_Pa": 101325.35318039692,
+    "model": "shifting"
+  },
+  "rows": [
+    {
+      "of": 2.0,
+      "Tc_K": null,
+      "M_kg_mol": 0.0211,
+      "cstar_m_s": 1797.7104000000002,
+      "Cf_amb": 1.605,
+      "Isp_amb_s": 294,
+      "printed": {
+        "rw": 2.0,
+        "Tc_F": 5760,
+        "M": 21.1,
+        "cstar_ft_s": 5898,
+        "Ct": 1.605,
+        "Is_s": 294
+      },
+      "omitted": {
+        "Tc_F": "FR-T1-03 decision B (G1, 2026-11-10): not used. Printed 5760 F is 3.43 % above our CEA value while the row's other quantities agree within 1.4 %; either an OCR digit error (5560 F would agree to 0.2 %) or 1967-era RP-1 data. The page image was not viewable from the session; if a look at SP-125 p. 27 shows 5560 F, restore the value with that reading. Threshold unchanged (1.5 %)."
+      }
+    },
+    {
+      "of": 2.4,
+      "Tc_K": 3644.261111111111,
+      "M_kg_mol": 0.0228,
+      "cstar_m_s": 1814.4744,
+      "Cf_amb": 1.62,
+      "Isp_amb_s": 300,
+      "printed": {
+        "rw": 2.4,
+        "Tc_F": 6100,
+        "M": 22.8,
+        "cstar_ft_s": 5953,
+        "Ct": 1.62,
+        "Is_s": 300
+      }
+    },
+    {
+      "of": 2.56,
+      "Tc_K": 3672.038888888889,
+      "M_kg_mol": 0.0233,
+      "cstar_m_s": 1804.4160000000002,
+      "Cf_amb": 1.632,
+      "Isp_amb_s": 300,
+      "printed": {
+        "rw": 2.56,
+        "Tc_F": 6150,
+        "M": 23.3,
+        "cstar_ft_s": 5920,
+        "Ct": 1.632,
+        "Is_s": 300
+      }
+    },
+    {
+      "of": 2.73,
+      "Tc_K": 3699.8166666666666,
+      "M_kg_mol": null,
+      "cstar_m_s": 1787.652,
+      "Cf_amb": 1.642,
+      "Isp_amb_s": 299,
+      "printed": {
+        "rw": 2.73,
+        "Tc_F": 6200,
+        "M": 23.9,
+        "cstar_ft_s": 5865,
+        "Ct": 1.642,
+        "Is_s": 299
+      },
+      "omitted": {
+        "M": "OCR of this value flagged as partly garbled; not used"
+      }
+    }
+  ]
+}

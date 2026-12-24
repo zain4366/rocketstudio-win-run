@@ -1,0 +1,56 @@
+{
+ "case": "V-NOZ-02",
+ "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-11-13T18:31:39.709Z",
+ "tolerance_rel": 1e-09,
+ "engines": {},
+ "points": [
+  {
+   "key": "80% eps 10",
+   "values": {
+    "length_over_rt": 6.455784070255635,
+    "theta_n_deg": 24.999999999999204,
+    "theta_e_deg": 10.000000000001345
+   }
+  },
+  {
+   "key": "80% eps 25",
+   "values": {
+    "length_over_rt": 11.94256258422041,
+    "theta_n_deg": 29.999999999999794,
+    "theta_e_deg": 8.000000000001217
+   }
+  },
+  {
+   "key": "80% eps 50",
+   "values": {
+    "length_over_rt": 18.12602682406237,
+    "theta_n_deg": 32.00000000000002,
+    "theta_e_deg": 7.5000000000014335
+   }
+  },
+  {
+   "key": "60% eps 10",
+   "values": {
+    "length_over_rt": 4.841838052691726,
+    "theta_n_deg": 32.499999999996625,
+    "theta_e_deg": 17.00000000000034
+   }
+  },
+  {
+   "key": "60% eps 25",
+   "values": {
+    "length_over_rt": 8.956921938165307,
+    "theta_n_deg": 35.99999999999986,
+    "theta_e_deg": 14.000000000004585
+   }
+  },
+  {
+   "key": "60% eps 50",
+   "values": {
+    "length_over_rt": 13.594520118046777,
+    "theta_n_deg": 38.999999999999986,
+    "theta_e_deg": 18.00000000000039
+   }
+  }
+ ]
+}

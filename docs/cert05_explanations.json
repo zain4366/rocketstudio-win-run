@@ -1,0 +1,19 @@
+{
+  "description": "CERT-05 (PLAN 8.6): an example whose mass or CG (T11), CP or stability margin (T12) or Cd at Mach 0.3 (T12) differs from OpenRocket 24.12 by more than the tolerance passes verify_T11 C1 / verify_T12 C1, D1 only with an entry here. Each entry: file, quantity (structure_mass, structure_cg, launch_mass, launch_cg; cp, margin, cd), cause (method: a different published method; reference: OpenRocket's own value is inconsistent; unsupported: a feature the model does not represent, listed in results/T11/ork_coverage.md), why (the measured cause, at least one sentence), and the STATUS entry that recorded it.",
+  "entries": [
+    {
+      "file": "Tube fin rocket.ork",
+      "quantity": "cp",
+      "cause": "method",
+      "why": "Tube fins: OpenRocket 24.12 computes them with its own tube-fin method (TubeFinSetCalc, added in OpenRocket 23.09), which neither its technical documentation nor any other published source describes, so it cannot be reimplemented from a published method (PLAN 4.1). rocketstudio uses a slender-body estimate of the tube section (aero.barrowman.tube_fin_rows) and badges tube-fin results ESTIMATE with a warning. Measured in the cloud against T11's OpenRocket reference: CN_alpha 17.3 vs 39.8, CP -5.3 % of the length, margin -1.23 cal (ours the more conservative); every other part of this rocket (nose 2.000 at the same CP) agrees. No measurement of tube-fin normal force is available to decide between the two.",
+      "status": "STATUS 2026-11-15 T12 session 1 (cloud)"
+    },
+    {
+      "file": "Tube fin rocket.ork",
+      "quantity": "margin",
+      "cause": "method",
+      "why": "Tube fins: OpenRocket 24.12 computes them with its own tube-fin method (TubeFinSetCalc, added in OpenRocket 23.09), which neither its technical documentation nor any other published source describes, so it cannot be reimplemented from a published method (PLAN 4.1). rocketstudio uses a slender-body estimate of the tube section (aero.barrowman.tube_fin_rows) and badges tube-fin results ESTIMATE with a warning. Measured in the cloud against T11's OpenRocket reference: CN_alpha 17.3 vs 39.8, CP -5.3 % of the length, margin -1.23 cal (ours the more conservative); every other part of this rocket (nose 2.000 at the same CP) agrees. No measurement of tube-fin normal force is available to decide between the two.",
+      "status": "STATUS 2026-11-15 T12 session 1 (cloud)"
+    }
+  ]
+}

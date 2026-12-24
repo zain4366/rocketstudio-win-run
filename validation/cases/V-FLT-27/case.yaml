@@ -1,0 +1,206 @@
+{
+  "id": "V-FLT-27",
+  "name": "Dart-75 MD (high altitude, Mach > 2)",
+  "kind": "set",
+  "source": "tools/flight_ref/make_set_cases.py (our design; motor curve from RocketPy data); see source.md",
+  "environment": {
+    "latitude_deg": 32.99,
+    "longitude_deg": -106.97,
+    "elevation_m": 1400.0,
+    "gravity_m_s2": null,
+    "atmosphere": {
+      "model": "layered",
+      "levels": [
+        {
+          "z_m": 0,
+          "wind_speed_m_s": 5.0,
+          "wind_from_deg": 300.0
+        },
+        {
+          "z_m": 3000,
+          "wind_speed_m_s": 15.0,
+          "wind_from_deg": 290.0
+        },
+        {
+          "z_m": 10000,
+          "wind_speed_m_s": 30.0,
+          "wind_from_deg": 280.0
+        }
+      ]
+    }
+  },
+  "launch": {
+    "rail_length_m": 6.0,
+    "inclination_deg": 88.0,
+    "heading_deg": 120.0
+  },
+  "rocket": {
+    "radius_m": 0.0405,
+    "mass_kg": 3.0,
+    "cg_m": 1.248,
+    "inertia_kg_m2": [
+      1.44,
+      1.44,
+      0.00246
+    ],
+    "drag": {
+      "power_off": {
+        "mach_cd": [
+          [
+            0.0,
+            0.55
+          ],
+          [
+            0.3,
+            0.48
+          ],
+          [
+            0.6,
+            0.47
+          ],
+          [
+            0.8,
+            0.5
+          ],
+          [
+            0.95,
+            0.62
+          ],
+          [
+            1.05,
+            0.75
+          ],
+          [
+            1.2,
+            0.72
+          ],
+          [
+            1.5,
+            0.62
+          ],
+          [
+            2.0,
+            0.52
+          ],
+          [
+            2.5,
+            0.46
+          ],
+          [
+            3.0,
+            0.42
+          ],
+          [
+            4.0,
+            0.38
+          ]
+        ]
+      },
+      "power_on": {
+        "mach_cd": [
+          [
+            0.0,
+            0.495
+          ],
+          [
+            0.3,
+            0.432
+          ],
+          [
+            0.6,
+            0.423
+          ],
+          [
+            0.8,
+            0.45
+          ],
+          [
+            0.95,
+            0.558
+          ],
+          [
+            1.05,
+            0.675
+          ],
+          [
+            1.2,
+            0.648
+          ],
+          [
+            1.5,
+            0.558
+          ],
+          [
+            2.0,
+            0.468
+          ],
+          [
+            2.5,
+            0.414
+          ],
+          [
+            3.0,
+            0.378
+          ],
+          [
+            4.0,
+            0.342
+          ]
+        ]
+      }
+    },
+    "nose": {
+      "length_m": 0.45,
+      "kind": "von karman"
+    },
+    "fins": [
+      {
+        "n": 3,
+        "span_m": 0.1,
+        "root_chord_m": 0.18,
+        "tip_chord_m": 0.06,
+        "le_root_m": 2.21
+      }
+    ],
+    "rail_buttons": {
+      "upper_m": 1.32,
+      "lower_m": 2.35,
+      "angle_deg": 45.0
+    },
+    "parachutes": [
+      {
+        "name": "Drogue",
+        "cd_s_m2": 0.8,
+        "trigger": "apogee",
+        "sampling_rate_hz": 100,
+        "lag_s": 1.0,
+        "noise": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "motor": {
+    "kind": "generic",
+    "thrust": {
+      "file": "Cesaroni_9977M2245-P.eng"
+    },
+    "burn_time_s": 4.371,
+    "nozzle_m": 2.4,
+    "interpolation": "linear",
+    "dry_mass_kg": 2.873,
+    "dry_inertia_kg_m2": [
+      0,
+      0,
+      0
+    ],
+    "dry_cg_fwd_of_nozzle_m": 0.5125,
+    "propellant_mass_kg": 5.309,
+    "chamber_radius_m": 0.0338,
+    "chamber_height_m": 0.9225,
+    "chamber_cg_fwd_of_nozzle_m": 0.5125,
+    "nozzle_radius_m": 0.0225
+  }
+}

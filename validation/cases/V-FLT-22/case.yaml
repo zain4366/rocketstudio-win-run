@@ -1,0 +1,206 @@
+{
+  "id": "V-FLT-22",
+  "name": "Dart-98 (short burn, supersonic)",
+  "kind": "set",
+  "source": "tools/flight_ref/make_set_cases.py (our design; motor curve from RocketPy data); see source.md",
+  "environment": {
+    "latitude_deg": 30.0,
+    "longitude_deg": -106.97,
+    "elevation_m": 0.0,
+    "gravity_m_s2": null,
+    "atmosphere": {
+      "model": "layered",
+      "levels": [
+        {
+          "z_m": 0,
+          "wind_speed_m_s": 4.0,
+          "wind_from_deg": 270.0
+        },
+        {
+          "z_m": 1000,
+          "wind_speed_m_s": 10.0,
+          "wind_from_deg": 270.0
+        },
+        {
+          "z_m": 5000,
+          "wind_speed_m_s": 18.0,
+          "wind_from_deg": 280.0
+        }
+      ]
+    }
+  },
+  "launch": {
+    "rail_length_m": 6.0,
+    "inclination_deg": 87.0,
+    "heading_deg": 90.0
+  },
+  "rocket": {
+    "radius_m": 0.0525,
+    "mass_kg": 8.0,
+    "cg_m": 1.248,
+    "inertia_kg_m2": [
+      3.84,
+      3.84,
+      0.01102
+    ],
+    "drag": {
+      "power_off": {
+        "mach_cd": [
+          [
+            0.0,
+            0.55
+          ],
+          [
+            0.3,
+            0.48
+          ],
+          [
+            0.6,
+            0.47
+          ],
+          [
+            0.8,
+            0.5
+          ],
+          [
+            0.95,
+            0.62
+          ],
+          [
+            1.05,
+            0.75
+          ],
+          [
+            1.2,
+            0.72
+          ],
+          [
+            1.5,
+            0.62
+          ],
+          [
+            2.0,
+            0.52
+          ],
+          [
+            2.5,
+            0.46
+          ],
+          [
+            3.0,
+            0.42
+          ],
+          [
+            4.0,
+            0.38
+          ]
+        ]
+      },
+      "power_on": {
+        "mach_cd": [
+          [
+            0.0,
+            0.495
+          ],
+          [
+            0.3,
+            0.432
+          ],
+          [
+            0.6,
+            0.423
+          ],
+          [
+            0.8,
+            0.45
+          ],
+          [
+            0.95,
+            0.558
+          ],
+          [
+            1.05,
+            0.675
+          ],
+          [
+            1.2,
+            0.648
+          ],
+          [
+            1.5,
+            0.558
+          ],
+          [
+            2.0,
+            0.468
+          ],
+          [
+            2.5,
+            0.414
+          ],
+          [
+            3.0,
+            0.378
+          ],
+          [
+            4.0,
+            0.342
+          ]
+        ]
+      }
+    },
+    "nose": {
+      "length_m": 0.5,
+      "kind": "von karman"
+    },
+    "fins": [
+      {
+        "n": 4,
+        "span_m": 0.12,
+        "root_chord_m": 0.2,
+        "tip_chord_m": 0.08,
+        "le_root_m": 2.19
+      }
+    ],
+    "rail_buttons": {
+      "upper_m": 1.32,
+      "lower_m": 2.35,
+      "angle_deg": 45.0
+    },
+    "parachutes": [
+      {
+        "name": "Drogue",
+        "cd_s_m2": 0.8,
+        "trigger": "apogee",
+        "sampling_rate_hz": 100,
+        "lag_s": 1.0,
+        "noise": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "motor": {
+    "kind": "generic",
+    "thrust": {
+      "file": "Cesaroni_8634M6400-P.eng"
+    },
+    "burn_time_s": 1.383,
+    "nozzle_m": 2.4,
+    "interpolation": "linear",
+    "dry_mass_kg": 3.611,
+    "dry_inertia_kg_m2": [
+      0,
+      0,
+      0
+    ],
+    "dry_cg_fwd_of_nozzle_m": 0.351,
+    "propellant_mass_kg": 4.308,
+    "chamber_radius_m": 0.0441,
+    "chamber_height_m": 0.6318,
+    "chamber_cg_fwd_of_nozzle_m": 0.351,
+    "nozzle_radius_m": 0.0294
+  }
+}

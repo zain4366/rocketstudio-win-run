@@ -1,0 +1,36 @@
+{
+ "case": "V-THERMO-21",
+ "seeded_from": "T1 laptop measurements: results/T1/cea_grid.json (tools/run_T1.py grid, NASA CEA 3.3.4); seeded into golden files by tools/seed_golden_T1.py in T5",
+ "tolerance_rel": 1e-09,
+ "engines": {
+  "NASA CEA": "3.3.4"
+ },
+ "points": [
+  {
+   "key": "of=4.02",
+   "values": {
+    "Tc_K": 2954.32835259065,
+    "M_kg_mol": 0.010039903914850054,
+    "gamma": 1.1873973941259635,
+    "gamma_eq": 1.1873973941259635,
+    "gamma_fr": 1.2171721942775622,
+    "Cp_J_kgK": 5962.1213470643315,
+    "mu_Pa_s": 8.71002832589126e-05,
+    "k_W_mK": 0.9854096608675619,
+    "Pr": 0.5269914420121629,
+    "cstar_m_s": 2416.6838390064495,
+    "Cf_vac": 1.699606577315874,
+    "Cf_amb": 1.579192551989722,
+    "Isp_vac_s": 418.83943528812983,
+    "Isp_amb_s": 389.1654254075463,
+    "pe_Pa": 101325.35004882813,
+    "Me": 3.2095662049691165,
+    "Te_K": 1351.7085912398693,
+    "eps": 8.193659861605322,
+    "source": "NASA CEA 3.3.4",
+    "c_e_m_s": 3816.4092037707924,
+    "c_vac_m_s": 4107.411748068338
+   }
+  }
+ ]
+}
