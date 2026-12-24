@@ -1,0 +1,41 @@
+........................................................................ [ 14%]
+........................................................................ [ 28%]
+........................................................................ [ 42%]
+........................................................................ [ 56%]
+........................................................................ [ 71%]
+........................................................................ [ 85%]
+........................................................................ [ 99%]
+...                                                                      [100%]
+============================== warnings summary ===============================
+engine/tests/unit/test_flight_rocketpy_adapter.py::test_nose_tip_axis_reproduces_notebook_mass_and_margin
+  D:\a\_temp\w\venv\Lib\site-packages\rocketpy\environment\environment.py:687: UserWarning: Provided weather mapping does not match dataset variables. Falling back to built-in mapping 'ECMWF_v0'.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================ slowest 25 durations =============================
+7.36s call     engine/tests/unit/test_hybrid_motor.py::test_time_step_convergence_constant_and_gox
+4.40s call     engine/tests/unit/test_hybrid_motor.py::test_HYB_02_every_feed_runs_and_conserves_mass[n2o_blowdown]
+3.07s setup    engine/tests/unit/test_t17_diff.py::test_changed_equals_independent_comparison
+2.91s call     engine/tests/unit/test_hybrid_motor.py::test_HYB_05_outputs_and_peak_instant_and_export
+2.77s call     engine/tests/unit/test_hybrid_motor.py::test_HYB_02_blowdown_vapour_phase_after_runout
+1.94s call     engine/tests/unit/test_t20_api_export.py::test_module_pipeline_cli_apply_meet_m1
+1.66s call     engine/tests/unit/test_hybrid_motor.py::test_HYB_02_pressurant_ends_at_runout_and_regulated_holds_pressure
+1.57s call     engine/tests/unit/test_t17_simple.py::test_numbers_are_the_modules_numbers
+1.48s call     engine/tests/unit/test_t18_packaging.py::test_warmup_writes_its_record
+1.43s call     engine/tests/unit/test_hybrid_motor.py::test_HYB_02_every_feed_runs_and_conserves_mass[n2o_pressurant]
+1.34s call     engine/tests/unit/test_t18_packaging.py::test_runtime_imports_scan_and_check
+1.26s call     engine/tests/unit/test_t20_api_export.py::test_the_burn_stores_the_tank_level_the_route_would_compute[n2o_blowdown]
+1.25s call     engine/tests/unit/test_hybrid_motor.py::test_pressurant_bottle_is_isolated_after_dropout
+1.14s call     engine/tests/unit/test_hybrid_motor.py::test_HYB_02_every_feed_runs_and_conserves_mass[gox_regulated]
+0.95s call     tools/t18/test_verify_T18.py::test_e1_positive_and_negatives
+0.73s call     engine/tests/unit/test_hybrid_motor.py::test_HYB_04_of_shift_and_pc_from_flow_and_throat
+0.72s call     engine/tests/unit/test_hybrid_motor.py::test_HYB_02_every_feed_runs_and_conserves_mass[constant]
+0.69s call     engine/tests/unit/test_solid_files.py::test_ric_import_and_simulate[mixed_apcp]
+0.68s call     engine/tests/unit/test_hybrid_motor.py::test_web_burnout_ends_the_burn
+0.63s call     tools/t18/test_verify_T18.py::test_runtime_imports_scan_finds_the_engines
+0.61s call     engine/tests/unit/test_hybrid_motor.py::test_no_ignition_is_refused
+0.58s call     engine/tests/unit/test_mc_variant.py::test_neutral_variant_is_the_t15_flight
+0.56s call     engine/tests/unit/test_t20_api_export.py::test_testdata_routes
+0.56s call     engine/tests/unit/test_hybrid_grid.py::test_HYB_04_blocks_are_exact_up_to_a_moving_limit
+0.55s call     engine/tests/unit/test_hybrid_grid.py::test_HYB_04_outside_the_grid_is_clamped_and_flagged
+507 passed, 2 deselected, 1 warning in 57.75s
