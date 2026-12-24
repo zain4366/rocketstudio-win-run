@@ -44,8 +44,6 @@ Routes (T2, T6)
   -- T18: examples, recent projects, validation page, tutorials, About licences, walkthrough recorder (t18.py): /v1/examples[/open|/values],
      /v1/recent[/open], /v1/help/validation, /v1/help/tutorials, /v1/help/licences, /v1/walkthrough/report
   -- T20: Test Data module and hybrid pages (t20.py): /v1/testdata/*, GET /v1/hybrid/drawings, POST /v1/hybrid/export, apply-proposal
-  -- T22: aero tables, high angle, roll and wind (t22.py): POST /v1/aero/import, /v1/aero/import/clear, /v1/aero/high-alpha,
-         /v1/aero/roll-wind; structures: GET /v1/structures/state; POST /v1/structures/inputs, /solve, /instant
   -- T21: Monte Carlo advanced and the erosion fit (t21.py): GET /v1/mc/advanced; POST /v1/mc/correlation/check,
      /v1/testdata/erosion, /v1/testdata/apply-erosion
   -- T19: hybrid motor engine (t19.py): GET /v1/hybrid/defaults, laws, review; POST /v1/hybrid/law_curve, law_check, injector, n2o,
@@ -578,10 +576,6 @@ class Handler(BaseHTTPRequestHandler):
         if path.startswith(("/v1/motors/", "/v1/online/")):
             from . import t10
             t10.handle(self, method, path)
-            return None
-        if path.startswith(("/v1/aero/import", "/v1/aero/high-alpha", "/v1/aero/roll-wind", "/v1/structures/")):
-            from . import t22                    # T22: imported tables, high angle, roll and wind; loads, flutter, heating
-            t22.handle(self, method, path)
             return None
         if path.startswith("/v1/aero/"):
             from . import t12
