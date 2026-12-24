@@ -6,8 +6,15 @@
 import { h, icon, uid, announce } from "../dom.js";
 import { format } from "../format.js";
 import { toast } from "./toast.js";
+import { csvHead } from "../project.js";
+import { contextMenu } from "./context_menu.js";
 
-const ROW_PX = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--row-h")) || 32;
+// T25: the token reads back as "calc(32px * 1.2 * max(1, 1.12))"; a row is as tall as that comes to (it was taken as 32 px at every zoom)
+const ROW_PX = () => {
+  const cs = getComputedStyle(document.documentElement);
+  const n = (k, d) => parseFloat(cs.getPropertyValue(k)) || d;
+  return (document.documentElement.dataset.density === "compact" ? 26 : 32) * n("--zoom", 1) * Math.max(1, n("--fs-k", 1));
+};
 const OVERSCAN = 20;
 
 function csvCell(v) {
@@ -210,13 +217,16 @@ export function dataTable({ columns, rows, label = "Table", height = 320, filena
   }
   async function exportCsv() {
     const head = columns.map((c) => csvCell(c.unit ? `${c.key}_${c.unit.replace(/[^A-Za-z0-9]+/g, "")}` : c.key)).join(",");
-    const text = [head, ...view.map((i) => columns.map((c) => csvCell(rows[i][c.key])).join(","))].join("\n") + "\n";
+    const text = csvHead() + [head, ...view.map((i) => columns.map((c) => csvCell(rows[i][c.key])).join(","))].join("\n") + "\n";
     try {
       const { api } = await import("../api.js");
       const r = await api.post("/v1/export/save", { filename, text });
       toast("success", "CSV exported", { message: r.path });
     } catch (e) { toast("error", "Export failed", e.info || { message: String(e) }); }
   }
+
+  contextMenu(el, () => [{ label: selected.size ? `Copy ${selected.size} rows (Ctrl+C)` : "Copy every row", onSelect: copySelection },
+    { label: "Select every row (Ctrl+A)", onSelect: () => { view.forEach((i) => selected.add(i)); render(true); } }, "-", { label: "Export CSV", onSelect: exportCsv }], "Table menu");
 
   // linked hover (UX-X2): highlight the row and keep it in view (virtual scrolling renders it)
   el.highlight = (i) => {

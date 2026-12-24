@@ -46,5 +46,8 @@ def record(solid_module: dict | None) -> dict[str, Any] | None:
 
 
 def _propellant(m: dict) -> str:
+    by = ((m.get("result") or {}).get("values") or {}).get("by_segment") or {}
+    if by.get("mixed"):                                          # SOL-14 (T21a)
+        return " + ".join(str(p["name"]) for p in by["propellants"])[:64]
     p = ((m.get("inputs") or {}).get("propellant") or {}) if isinstance(m.get("inputs"), dict) else {}
     return str(p.get("name") or p.get("library_id") or "this project's propellant")[:64]

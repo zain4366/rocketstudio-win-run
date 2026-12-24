@@ -13,6 +13,7 @@ the physical range by a truncated draw (min_delta / max_delta). The rate row is 
 X_ref^(-d_n) with n + d_n on every pressure range of the motor's law (on the calibrated single-range law: the rate at X_ref
 changes by d_rate, n by d_n). Rows from one calibration carry its correlation (TST-07, transformed to (ln r_ref, n, ...) by the
 delta method), turned into the rank correlation of the design ((6/pi) asin(r/2)).
+A motor whose segments hold several propellants (SOL-14, T21a) gets the same draw for each of them.
 
 A run with motor draws re-solves the project's solid motor (the ballistics only: the burnback tables and the combustion properties
 of the nominal solve are reused, cached per process; the propellant mass does not change) and flies every configuration mount of
@@ -68,6 +69,8 @@ def motor_nominal(solid_inputs: dict) -> dict[str, float | None]:
     rng = br.get("ranges") or []
     te = nz.get("throat_erosion") or {}
     gt = solid_inputs.get("grain_temperature") or {}
+    if any(g.get("propellant_key") for g in solid_inputs.get("segments") or []):         # SOL-14 (T21a): several laws, no single a and n
+        rng = []
     return {"motor_a": float(rng[0]["a_m_s_Pa_n"]) if len(rng) == 1 else None, "motor_n": float(rng[0]["n"]) if len(rng) == 1 else None,
             "motor_eta_cstar": float(prop.get("combustion_efficiency", 1.0)), "motor_eta_cf": float(nz.get("efficiency", 1.0)),
             "motor_erosion": float(te.get("rate") or 0.0) if te.get("model") == "pressure" else None,
@@ -137,7 +140,7 @@ def rows(test_data: dict | None, solid_inputs: dict | None, solid_values: dict |
             row["note"] = "applied to every pressure range of the motor's law (the rate as a factor, n as a shift)"
         out.append(row)
     law = (solid_values or {}).get("burn_rate") or {}
-    if law.get("sigma_p_per_K") is not None:
+    if law.get("sigma_p_per_K") is not None or ((solid_values or {}).get("temperature") or {}).get("sigma_p_per_K") is not None:
         dK = nom["grain_delta_K"]
         out.append({"id": "motor_grain_temperature", "label": "Grain temperature", "kind": "delta", "unit": "K", "items": None,
                     "help": "the grain's temperature at launch (SOL-11): normal around the motor's nominal, sd = delta_K / 2 by default",
@@ -233,8 +236,12 @@ def case_block(solid_inputs: dict, solid_values: dict) -> dict:
                 "separation_ratio": (nom.get("separation") or {}).get("criterion_pe_over_pa")}
     if contours:
         settings["contour_levels"] = contours
-    return {"kind": "solid", "inputs": solid_inputs, "settings": {k: v for k, v in settings.items() if v is not None},
-            "thermo": solid_values.get("thermo")}
+    out = {"kind": "solid", "inputs": solid_inputs, "settings": {k: v for k, v in settings.items() if v is not None},
+           "thermo": solid_values.get("thermo")}
+    by = solid_values.get("by_segment") or {}
+    if by.get("mixed"):
+        out["thermo_by_propellant"] = [p["thermo"] for p in by["propellants"]]       # SOL-14 (T21a)
+    return out
 
 
 # ----------------------------------------------------------------------------- a run's motor
@@ -266,21 +273,23 @@ def _geometry(d: dict, s: dict):
 
 def solved_curve(block: dict, draws: dict) -> list[list[float]]:
     """The project motor's thrust curve (as stored: solid.motor._curves) with this run's motor draws."""
-    from ..solid import ballistics, motor as M
+    from ..solid import ballistics, motor as M, stack
     from ..solid import module as smod
     inp = smod.SolidInputs.model_validate(block["inputs"])
     d = inp.model_dump(mode="python")
     d["segments"] = [seg.geometry() for seg in inp.segments]
     s = M.settings_in_force(block.get("settings"))
     geo = _geometry(d, s)
-    prop = d["propellant"]
-    law = M.make_law(prop)
+    props, of_segment = M.propellant_groups(d)
+    prop = props[0]
+    laws = [M.make_law(p) for p in props]
     dr, dn = draws.get("motor_rate"), draws.get("motor_n")
     if dr is not None or dn is not None:
         sh = float(dn) if dn is not None else 0.0
         xref = float(block.get("x_ref_Pa") or 1.0)
         k = (1.0 + (float(dr) if dr is not None else 0.0)) * (xref ** (-sh) if sh else 1.0)
-        law = dataclasses.replace(law, ranges=tuple(dataclasses.replace(r, a=r.a * k, n=r.n + sh) for r in law.ranges))
+        laws = [dataclasses.replace(law, ranges=tuple(dataclasses.replace(r, a=r.a * k, n=r.n + sh) for r in law.ranges)) for law in laws]
+    law = laws[0]
     eta_c = float(prop.get("combustion_efficiency", 1.0)) + float(draws.get("motor_eta_cstar") or 0.0)
     nz = dict(d["nozzle"])
     nz["efficiency"] = float(nz.get("efficiency", 1.0)) + float(draws.get("motor_eta_cf") or 0.0)
@@ -299,7 +308,13 @@ def solved_curve(block: dict, draws: dict) -> list[list[float]]:
         if draws.get("motor_erosion") is not None and te.get("model") == "pressure":
             te["rate"] = float(te.get("rate") or 0.0) + float(draws["motor_erosion"])
         kw["erosion"] = te
-    res = ballistics.simulate(geo, law, gas, float(prop["density_kg_m3"]), nozzle, grain_T=T, **kw)
+    if len(props) > 1:                                             # SOL-14 (T21a): one draw for every propellant
+        kw.pop("combustion_efficiency")
+        streams = [stack.Stream(x, _gas(th), float(p["density_kg_m3"]), float(p.get("combustion_efficiency", 1.0)) + float(draws.get("motor_eta_cstar") or 0.0), p.get("key"))
+                   for p, x, th in zip(props, laws, block["thermo_by_propellant"])]
+        res = stack.simulate(geo, streams, of_segment, nozzle, grain_T=T, **kw)
+    else:
+        res = ballistics.simulate(geo, law, gas, float(prop["density_kg_m3"]), nozzle, grain_T=T, **kw)
     cur = M._curves(res, ("t_s", "thrust_amb_N"))
     return [[float(t), float(f)] for t, f in zip(cur["t_s"], cur["thrust_amb_N"])]
 

@@ -22,6 +22,13 @@ KINDS = {
     "design_review": {"title": "Design review", "quotes": ("design", "aero", "environment", "recovery", "flight"), "page": "designer"},
     "flight_card": {"title": "Flight card", "quotes": ("design", "aero", "environment", "recovery", "flight"), "page": "flight-card"},
     "design_diff": {"title": "Design diff", "quotes": (), "page": "explorer"},
+    # T25: the combined review, the failure table and the document packs (rocketstudio.reports.full, cert.fmea, cert.packs)
+    "full_review": {"title": "Combined design review", "quotes": (), "page": "home"},
+    "fmea": {"title": "Failure modes and effects", "quotes": ("design", "aero", "environment", "recovery", "flight"), "page": "certification"},
+    "l1_package": {"title": "Level 1 pack", "quotes": (), "page": "certification"},
+    "l2_package": {"title": "Level 2 pack", "quotes": (), "page": "certification"},
+    "l3_package": {"title": "Level 3 documentation package", "quotes": (), "page": "certification"},
+    "competition_pack": {"title": "Competition report pack", "quotes": (), "page": "certification"},
 }
 SECTIONS = {   # UX-RP1: the checklist of sections per kind (id, title); all on by default
     "solid_motor": [("summary", "Summary"), ("inputs", "Inputs and sources"), ("performance", "Solved values and targets"),
@@ -366,6 +373,19 @@ def _provenance(ctx: Ctx, sec: Section, modules: list[str], extra: dict) -> None
 
 # ----------------------------------------------------------------------------- solid motor
 
+def _segments(sec: Section, fmt: Formatter, v: dict) -> None:
+    """SOL-14, SOL-15 (T21a): what each segment gives, and the core Mach number against the project's limits."""
+    by, core = v.get("by_segment") or {}, v.get("core_mach") or {}
+    segs = by.get("segments") or []
+    if len(segs) > 1:
+        sec.table(["Segment", "Propellant mass", "Share of impulse", "Burnout", "Highest core Mach"],
+                  [[fmt.label(f"{r['segment']}" + (f" ({r['propellant']})" if by.get("mixed") else ""), f"solid.by{i}.seg"), fmt.q(r["propellant_mass_kg"], "mass", f"solid.by{i}.m"),
+                    fmt.n(r["impulse_fraction"], f"solid.by{i}.it", 3), fmt.q(r["t_burnout_s"], "time", f"solid.by{i}.tb"), fmt.n(r["core_mach_max"], f"solid.by{i}.mach", 2)]
+                   for i, r in enumerate(segs)], [0.28, 0.18, 0.18, 0.18, 0.18])
+    if core.get("text"):
+        sec.para(T(fmt, core["text"], "solid.core.text"), *([" ", T(fmt, f"Limits: {core['source']}; {core['guidance']}.", "solid.core.source")] if core.get("mach") is not None else []))
+
+
 def build_solid(ctx: Ctx, doc: Document, sel: set[str], opts: dict) -> None:
     from . import plots
     fmt = doc.fmt
@@ -388,7 +408,10 @@ def build_solid(ctx: Ctx, doc: Document, sel: set[str], opts: dict) -> None:
         inp = ctx.inputs("solid") or {}
         prop = inp.get("propellant") or {}
         noz = inp.get("nozzle") or {}
-        sec.kv([("Propellant", T(fmt, prop.get("library_id") or prop.get("name") or "reference values", "solid.in.prop")),
+        by = v.get("by_segment") or {}
+        mixed = bool(by.get("mixed"))                                  # SOL-14 (T21a)
+        what = " + ".join(p["name"] for p in by["propellants"]) if mixed else prop.get("library_id") or prop.get("name") or "reference values"
+        sec.kv([("Propellants" if mixed else "Propellant", T(fmt, what, "solid.in.prop")),
                 ("Throat diameter", fmt.q(noz.get("throat_diameter_m"), "length", "solid.in.dt")),
                 ("Exit diameter", fmt.q(noz.get("exit_diameter_m"), "length", "solid.in.de")),
                 ("Combustion source", T(fmt, v.get("thermo_source") or "—", "solid.in.src")),
@@ -401,7 +424,11 @@ def build_solid(ctx: Ctx, doc: Document, sel: set[str], opts: dict) -> None:
                              fmt.q(sgm.get("outer_diameter_m") or sgm.get("diameter_m"), "length", f"solid.seg{i}.od"),
                              fmt.q(sgm.get("core_diameter_m") or sgm.get("core_m"), "length", f"solid.seg{i}.core"),
                              fmt.q(sgm.get("length_m"), "length", f"solid.seg{i}.len")])
-            sec.table(["Grain segment", "Outer diameter", "Core", "Length"], rows, [0.34, 0.22, 0.22, 0.22])
+            if mixed:
+                rows = [[r[0], T(fmt, b["propellant"], f"solid.seg{i}.prop"), *r[1:]] for i, (r, b) in enumerate(zip(rows, by["segments"]))]
+                sec.table(["Grain segment", "Propellant", "Outer diameter", "Core", "Length"], rows, [0.2, 0.26, 0.18, 0.18, 0.18])
+            else:
+                sec.table(["Grain segment", "Outer diameter", "Core", "Length"], rows, [0.34, 0.22, 0.22, 0.22])
     if "performance" in sel:
         sec = doc.section("performance", "Solved values and targets")
         pk, s = v.get("peak") or {}, v.get("summary") or {}
@@ -414,6 +441,7 @@ def build_solid(ctx: Ctx, doc: Document, sel: set[str], opts: dict) -> None:
                 ("Expansion ratio", fmt.n(s.get("expansion_ratio"), "solid.sum.eps", 4)),
                 ("Volumetric loading", fmt.n(s.get("volumetric_loading"), "solid.sum.vl", 3)),
                 ("Mean chamber pressure", fmt.q(s.get("pc_average_Pa"), "pressure", "solid.sum.pcavg"))], cols=2)
+        _segments(sec, fmt, v)
         tg = v.get("targets")
         if tg:
             rows = []
@@ -553,10 +581,16 @@ def build_review(ctx: Ctx, doc: Document, sel: set[str], opts: dict) -> None:
 BUILDERS = {"solid_motor": build_solid, "flight": build_flight, "design_review": build_review}
 
 
+SUBTITLES = {"solid_motor": "Grains, ballistics and performance of the solid motor", "flight": "Six-degree-of-freedom flight from rail to landing",
+             "design_review": "Vehicle, stability, motor, recovery and flight in one review", "flight_card": "Pre-launch card for the range safety officer",
+             "design_diff": "What changed between two versions and how the key results moved", "full_review": "Every solved module in one document, with its inputs, sources and warnings",
+             "fmea": "A template, not a safety analysis", "l1_package": "The documents for a first high-power certification flight",
+             "l2_package": "The documents for a second-level certification flight", "l3_package": "Design, construction, recovery, electronics, simulations and checklists for the reviewers",
+             "competition_pack": "Flight with its spread, stability, recovery, motor data and tests"}
+
+
 def subtitle(kind: str) -> str:
-    return {"solid_motor": "Grains, ballistics and performance of the solid motor", "flight": "Six-degree-of-freedom flight from rail to landing",
-            "design_review": "Vehicle, stability, motor, recovery and flight in one review", "flight_card": "Pre-launch card for the range safety officer",
-            "design_diff": "What changed between two versions and how the key results moved"}[kind]
+    return SUBTITLES[kind]
 
 
 def now_text() -> str:
