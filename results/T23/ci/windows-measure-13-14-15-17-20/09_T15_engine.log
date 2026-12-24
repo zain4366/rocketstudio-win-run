@@ -1,0 +1,6 @@
+Matplotlib is building the font cache; this may take a moment.
+D:\a\_temp\w\venv\Lib\site-packages\rocketpy\environment\environment.py:687: UserWarning: Provided weather mapping does not match dataset variables. Falling back to built-in mapping 'ECMWF_v0'.
+  warnings.warn(
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+engine: 0 errors []; 39 flights, 0 network attempts; timing {'rebuilt': 2.458, 'margin': 1.875, 'ballistic': 5.524, 'events': 2.952, 'failure': 2.295, 'ceiling': 0.467, 'warnings': 1.803, 'variables': 0.006, 'environment': 0.479, 'stale': 0.556, 'carry': 0.485, 'byte_identity': 0.01}
