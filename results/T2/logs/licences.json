@@ -1,0 +1,552 @@
+{
+ "distributions": 32,
+ "without_licence_file": [],
+ "rows": [
+  {
+   "name": "annotated-types",
+   "version": "0.8.0",
+   "kind": "python",
+   "licence": "MIT",
+   "files": [
+    "python/annotated-types/LICENSE"
+   ],
+   "modules": [
+    "annotated_types"
+   ],
+   "family": "pydantic"
+  },
+  {
+   "name": "cea",
+   "version": "3.3.4",
+   "kind": "python",
+   "licence": "Apache-2.0",
+   "files": [
+    "python/cea/LICENSE.txt",
+    "python/cea/NOTICE.txt"
+   ],
+   "modules": [
+    "cea"
+   ],
+   "family": ""
+  },
+  {
+   "name": "certifi",
+   "version": "2026.11.20",
+   "kind": "python",
+   "licence": "MPL-2.0",
+   "files": [
+    "python/certifi/LICENSE"
+   ],
+   "modules": [
+    "certifi"
+   ],
+   "family": "requests"
+  },
+  {
+   "name": "cftime",
+   "version": "1.6.6.1",
+   "kind": "python",
+   "licence": "MIT",
+   "files": [
+    "python/cftime/LICENSE"
+   ],
+   "modules": [
+    "cftime"
+   ],
+   "family": ""
+  },
+  {
+   "name": "charset-normalizer",
+   "version": "3.5.3",
+   "kind": "python",
+   "licence": "MIT",
+   "files": [
+    "python/charset-normalizer/LICENSE"
+   ],
+   "modules": [
+    "charset_normalizer"
+   ],
+   "family": "requests"
+  },
+  {
+   "name": "CoolProp",
+   "version": "8.0.0",
+   "kind": "python",
+   "licence": "MIT",
+   "files": [
+    "python/CoolProp/LICENSE"
+   ],
+   "modules": [
+    "CoolProp"
+   ],
+   "family": "",
+   "extra_files": [
+    "python/CoolProp/CoolProp-8.0.0-LICENSE.txt",
+    "python/CoolProp/header-only-NOTICES.txt",
+    "python/CoolProp/incbin-UNLICENSE.txt",
+    "python/CoolProp/miniz-3.1.1-LICENSE.txt",
+    "standard/MPL-2.0.txt"
+   ],
+   "use": "N2O properties for the hybrid motor (Lemmon and Span 2006); compiled with miniz 3.1.1 (MIT), incbin (Unlicense) and the header-only libraries in header-only-NOTICES.txt"
+  },
+  {
+   "name": "cycler",
+   "version": "0.12.1",
+   "kind": "python",
+   "licence": "BSD License",
+   "files": [
+    "python/cycler/LICENSE"
+   ],
+   "modules": [
+    "cycler"
+   ],
+   "family": "matplotlib"
+  },
+  {
+   "name": "dill",
+   "version": "0.4.1",
+   "kind": "python",
+   "licence": "BSD-3-Clause",
+   "files": [
+    "python/dill/LICENSE"
+   ],
+   "modules": [
+    "dill"
+   ],
+   "family": ""
+  },
+  {
+   "name": "fonttools",
+   "version": "4.69.1",
+   "kind": "python",
+   "licence": "MIT",
+   "files": [
+    "python/fonttools/LICENSE",
+    "python/fonttools/LICENSE.external"
+   ],
+   "modules": [
+    "fontTools"
+   ],
+   "family": "matplotlib"
+  },
+  {
+   "name": "idna",
+   "version": "3.22",
+   "kind": "python",
+   "licence": "BSD-3-Clause",
+   "files": [
+    "python/idna/LICENSE.md"
+   ],
+   "modules": [
+    "idna"
+   ],
+   "family": "requests"
+  },
+  {
+   "name": "kiwisolver",
+   "version": "1.5.1",
+   "kind": "python",
+   "licence": "BSD License",
+   "files": [
+    "python/kiwisolver/LICENSE"
+   ],
+   "modules": [
+    "kiwisolver"
+   ],
+   "family": "matplotlib"
+  },
+  {
+   "name": "matplotlib",
+   "version": "3.11.2",
+   "kind": "python",
+   "licence": "Python Software Foundation License",
+   "files": [
+    "python/matplotlib/LICENSE",
+    "python/matplotlib/LICENSE_DEJAVU",
+    "python/matplotlib/LICENSE_STIX"
+   ],
+   "modules": [
+    "matplotlib",
+    "mpl_toolkits"
+   ],
+   "family": ""
+  },
+  {
+   "name": "netCDF4",
+   "version": "1.7.5.1",
+   "kind": "python",
+   "licence": "MIT",
+   "files": [
+    "python/netCDF4/LICENSE"
+   ],
+   "modules": [
+    "netCDF4"
+   ],
+   "family": ""
+  },
+  {
+   "name": "numpy",
+   "version": "2.5.4",
+   "kind": "python",
+   "licence": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+   "files": [
+    "python/numpy/COPYING",
+    "python/numpy/LICENSE",
+    "python/numpy/LICENSE.md",
+    "python/numpy/LICENSE.txt",
+    "python/numpy/dragon4_LICENSE.txt"
+   ],
+   "modules": [
+    "numpy"
+   ],
+   "family": ""
+  },
+  {
+   "name": "packaging",
+   "version": "26.4",
+   "kind": "python",
+   "licence": "Apache-2.0 OR BSD-2-Clause",
+   "files": [
+    "python/packaging/LICENSE",
+    "python/packaging/LICENSE.APACHE",
+    "python/packaging/LICENSE.BSD"
+   ],
+   "modules": [
+    "packaging"
+   ],
+   "family": "matplotlib"
+  },
+  {
+   "name": "pillow",
+   "version": "13.0.0",
+   "kind": "python",
+   "licence": "MIT-CMU",
+   "files": [
+    "python/pillow/LICENSE"
+   ],
+   "modules": [
+    "PIL"
+   ],
+   "family": ""
+  },
+  {
+   "name": "pydantic",
+   "version": "2.14.3",
+   "kind": "python",
+   "licence": "MIT",
+   "files": [
+    "python/pydantic/LICENSE"
+   ],
+   "modules": [
+    "pydantic"
+   ],
+   "family": ""
+  },
+  {
+   "name": "pydantic_core",
+   "version": "2.50.4",
+   "kind": "python",
+   "licence": "MIT",
+   "files": [
+    "python/pydantic_core/LICENSE"
+   ],
+   "modules": [
+    "pydantic_core"
+   ],
+   "family": "pydantic"
+  },
+  {
+   "name": "pyparsing",
+   "version": "3.3.4",
+   "kind": "python",
+   "licence": "MIT",
+   "files": [
+    "python/pyparsing/LICENSE"
+   ],
+   "modules": [
+    "pyparsing"
+   ],
+   "family": "matplotlib"
+  },
+  {
+   "name": "python-dateutil",
+   "version": "4.0.0",
+   "kind": "python",
+   "licence": "BSD-3-Clause",
+   "files": [
+    "python/python-dateutil/AUTHORS.md",
+    "python/python-dateutil/LICENSE"
+   ],
+   "modules": [
+    "dateutil"
+   ],
+   "family": "matplotlib"
+  },
+  {
+   "name": "pytz",
+   "version": "2026.6",
+   "kind": "python",
+   "licence": "MIT",
+   "files": [
+    "python/pytz/LICENSE.txt"
+   ],
+   "modules": [
+    "pytz"
+   ],
+   "family": ""
+  },
+  {
+   "name": "PyYAML",
+   "version": "6.0.3",
+   "kind": "python",
+   "licence": "MIT",
+   "files": [
+    "python/PyYAML/LICENSE"
+   ],
+   "modules": [
+    "yaml"
+   ],
+   "family": ""
+  },
+  {
+   "name": "reportlab",
+   "version": "5.0.1",
+   "kind": "python",
+   "licence": "BSD License",
+   "files": [
+    "python/reportlab/DarkGarden-copying-gpl.txt",
+    "python/reportlab/DarkGarden-copying.txt",
+    "python/reportlab/LICENSE",
+    "python/reportlab/bitstream-vera-license.txt"
+   ],
+   "modules": [
+    "reportlab"
+   ],
+   "family": ""
+  },
+  {
+   "name": "requests",
+   "version": "2.34.2",
+   "kind": "python",
+   "licence": "Apache-2.0",
+   "files": [
+    "python/requests/LICENSE",
+    "python/requests/NOTICE"
+   ],
+   "modules": [
+    "requests"
+   ],
+   "family": ""
+  },
+  {
+   "name": "rocketpy",
+   "version": "1.13.0",
+   "kind": "python",
+   "licence": "MIT License",
+   "files": [
+    "python/rocketpy/LICENSE"
+   ],
+   "modules": [
+    "rocketpy"
+   ],
+   "family": ""
+  },
+  {
+   "name": "scikit-fmm",
+   "version": "2025.6.23",
+   "kind": "python",
+   "licence": "BSD License",
+   "files": [
+    "python/scikit-fmm/LICENSE.txt"
+   ],
+   "modules": [
+    "skfmm"
+   ],
+   "family": ""
+  },
+  {
+   "name": "scipy",
+   "version": "1.18.1",
+   "kind": "python",
+   "licence": "BSD License",
+   "files": [
+    "python/scipy/COPYING_QHULL.txt",
+    "python/scipy/LICENSE",
+    "python/scipy/LICENSE.md",
+    "python/scipy/LICENSE.txt",
+    "python/scipy/LICENSE_DOP"
+   ],
+   "modules": [
+    "scipy"
+   ],
+   "family": ""
+  },
+  {
+   "name": "setuptools",
+   "version": "84.2.1",
+   "kind": "python",
+   "licence": "MIT",
+   "files": [
+    "python/setuptools/LICENSE",
+    "python/setuptools/LICENSE.APACHE",
+    "python/setuptools/LICENSE.BSD",
+    "python/setuptools/LICENSE.txt",
+    "python/setuptools/NOTICE"
+   ],
+   "modules": [
+    "_distutils_hack"
+   ],
+   "family": "PyInstaller"
+  },
+  {
+   "name": "simplekml",
+   "version": "1.3.5",
+   "kind": "python",
+   "licence": "GNU Lesser General Public License v3+",
+   "files": [
+    "python/simplekml/LICENSE.txt"
+   ],
+   "modules": [
+    "simplekml"
+   ],
+   "family": "",
+   "source_offer": "simplekml 1.3.5 is licensed under the GNU Lesser General Public License version 3 or later (LGPL-3.0-or-later). The app does not modify it. Its complete source, the same files the app runs, is in this app's folder under licenses\\python\\simplekml\\source, and the app loads it from the separately replaceable files in sidecar\\_internal\\simplekml, so you may replace them with a modified version. The source is also published on PyPI (pypi.org/project/simplekml, version 1.3.5). For three years from this release we will also send the same source on request to anyone who asks through the project's issue tracker. The LGPL-3.0 text and the GPL-3.0 text it refers to are shown here and shipped in licenses\\python\\simplekml and licenses\\standard.",
+   "extra_files": [
+    "standard/LGPL-3.0.txt",
+    "standard/GPL-3.0.txt"
+   ],
+   "source_dir": "python/simplekml/source"
+  },
+  {
+   "name": "typing-inspection",
+   "version": "0.4.5",
+   "kind": "python",
+   "licence": "MIT",
+   "files": [
+    "python/typing-inspection/LICENSE"
+   ],
+   "modules": [
+    "typing_inspection"
+   ],
+   "family": "pydantic"
+  },
+  {
+   "name": "typing_extensions",
+   "version": "4.16.0",
+   "kind": "python",
+   "licence": "PSF-2.0",
+   "files": [
+    "python/typing_extensions/LICENSE"
+   ],
+   "modules": [
+    "typing_extensions"
+   ],
+   "family": "pydantic"
+  },
+  {
+   "name": "urllib3",
+   "version": "2.8.1",
+   "kind": "python",
+   "licence": "MIT",
+   "files": [
+    "python/urllib3/LICENSE.txt"
+   ],
+   "modules": [
+    "urllib3"
+   ],
+   "family": "requests"
+  }
+ ],
+ "ui_fonts_data": [
+  {
+   "name": "uPlot",
+   "version": "1.6.32",
+   "kind": "ui",
+   "licence": "MIT",
+   "files": [
+    "ui/uPlot/LICENSE"
+   ]
+  },
+  {
+   "name": "Plotly.js",
+   "version": "4.2.0",
+   "kind": "ui",
+   "licence": "MIT",
+   "files": [
+    "ui/Plotly.js/LICENSE"
+   ]
+  },
+  {
+   "name": "Inter",
+   "version": "v4.1",
+   "kind": "font",
+   "licence": "OFL-1.1",
+   "files": [
+    "ui/Inter/OFL.txt",
+    "fonts/Inter/OFL-Inter.txt"
+   ]
+  },
+  {
+   "name": "JetBrains Mono",
+   "version": "v2.304",
+   "kind": "font",
+   "licence": "OFL-1.1",
+   "files": [
+    "ui/JetBrains Mono/OFL.txt",
+    "fonts/JetBrains Mono/OFL-JetBrainsMono.txt"
+   ]
+  },
+  {
+   "name": "Lucide icons",
+   "version": "1.69.0",
+   "kind": "ui",
+   "licence": "ISC (+ MIT for Feather-derived icons)",
+   "files": [
+    "ui/Lucide icons/LICENSE"
+   ]
+  },
+  {
+   "name": "KaTeX",
+   "version": "0.19.1",
+   "kind": "ui",
+   "licence": "MIT",
+   "files": [
+    "ui/KaTeX/LICENSE",
+    "ui/KaTeX/SOURCE.md"
+   ]
+  },
+  {
+   "name": "openrocket-database",
+   "version": "commit c2e7c29",
+   "kind": "data",
+   "licence": "Apache-2.0",
+   "files": [
+    "data/openrocket-database/LICENSE"
+   ]
+  }
+ ],
+ "standard": [
+  "standard/Apache-2.0.txt",
+  "standard/BSD-2-Clause.txt",
+  "standard/BSD-3-Clause.txt",
+  "standard/CC0-1.0.txt",
+  "standard/GPL-3.0.txt",
+  "standard/ISC.txt",
+  "standard/LGPL-3.0.txt",
+  "standard/MIT.txt",
+  "standard/MPL-2.0.txt",
+  "standard/Zlib.txt"
+ ],
+ "ci": {
+  "run_id": "51587437539",
+  "run_attempt": "1",
+  "job": "build",
+  "commit": "a0c81ef1cefc6620f6f370e9aa11632028768470",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
