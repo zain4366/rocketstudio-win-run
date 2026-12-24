@@ -40,6 +40,7 @@ from typing import Any
 
 import numpy as np
 
+from .. import plugins
 from ..design import model as design_model
 
 SEPARATION_EVENTS = design_model.SEPARATION_EVENTS
@@ -235,7 +236,10 @@ def schedule(design: dict, ml_values: dict | None, config_id: str | None, varian
         curve = [(float(t), float(f)) for t, f in m["thrust_curve"]]
         if curve[0][0] > 0.0:
             curve.insert(0, (0.0, 0.0))
-        c = np.array(pa.dispersed_thrust(curve, var), float)
+        curve = pa.dispersed_thrust(curve, var)
+        if plugins.active() is not None:                                     # T25 (FLT-16)
+            curve = plugins.active().thrust(curve)
+        c = np.array(curve, float)
         n = len(pl.instances)
         ej = m.get("ejection_delay")
         b = Burn(mid, m.get("designation") or m.get("class_designation") or "motor", own[mid], si, c,

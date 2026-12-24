@@ -1,7 +1,7 @@
 {
- "source": "laptop",
- "date": "2026-12-23T21:12:52",
- "code_hash": "0be0075d37ee9fa461ffb36e368bf9167eb08902da4943b50b1382b049ebaf4f",
+ "source": "github-windows",
+ "date": "2026-12-24T14:11:02",
+ "code_hash": "f45c033c79fe464648a62df703d69cbb73ff78f903412af32cc629e827de4316",
  "analytic": {
   "cone": {
    "volume_rel": 1.3804490804963178e-16,
@@ -169,7 +169,7 @@
   "typed_errors": 446,
   "other_exceptions": 0,
   "timeouts": 0,
-  "slowest_s": 0.06792959999802406,
+  "slowest_s": 0.0501320999999848,
   "example": "",
   "hostile": {
    "entity_expansion": {
@@ -232,8 +232,8 @@
     "count_in_examples": 0
    },
    "bodytube/appearance": {
-    "status": "ignored",
-    "why": "appearance and decals: T24 (3-D view)",
+    "status": "read-only",
+    "why": "paint colour and opacity, for the views (T24)",
     "count_in_examples": 42
    },
    "bodytube/axialoffset": {
@@ -268,7 +268,7 @@
    },
    "bodytube/insideappearance": {
     "status": "ignored",
-    "why": "appearance: T24",
+    "why": "only the outside's colour is kept",
     "count_in_examples": 4
    },
    "bodytube/instancecount": {
@@ -517,8 +517,8 @@
     "count_in_examples": 0
    },
    "bulkhead/appearance": {
-    "status": "ignored",
-    "why": "appearance and decals: T24 (3-D view)",
+    "status": "read-only",
+    "why": "paint colour and opacity, for the views (T24)",
     "count_in_examples": 0
    },
    "bulkhead/axialoffset": {
@@ -553,7 +553,7 @@
    },
    "bulkhead/insideappearance": {
     "status": "ignored",
-    "why": "appearance: T24",
+    "why": "only the outside's colour is kept",
     "count_in_examples": 0
    },
    "bulkhead/instancecount": {
@@ -717,8 +717,8 @@
     "count_in_examples": 0
    },
    "centeringring/appearance": {
-    "status": "ignored",
-    "why": "appearance and decals: T24 (3-D view)",
+    "status": "read-only",
+    "why": "paint colour and opacity, for the views (T24)",
     "count_in_examples": 17
    },
    "centeringring/axialoffset": {
@@ -758,7 +758,7 @@
    },
    "centeringring/insideappearance": {
     "status": "ignored",
-    "why": "appearance: T24",
+    "why": "only the outside's colour is kept",
     "count_in_examples": 0
    },
    "centeringring/instancecount": {
@@ -922,8 +922,8 @@
     "count_in_examples": 1
    },
    "ellipticalfinset/appearance": {
-    "status": "ignored",
-    "why": "appearance and decals: T24 (3-D view)",
+    "status": "read-only",
+    "why": "paint colour and opacity, for the views (T24)",
     "count_in_examples": 1
    },
    "ellipticalfinset/axialoffset": {
@@ -1023,7 +1023,7 @@
    },
    "ellipticalfinset/insideappearance": {
     "status": "ignored",
-    "why": "appearance: T24",
+    "why": "only the outside's colour is kept",
     "count_in_examples": 0
    },
    "ellipticalfinset/instancecount": {
@@ -1227,8 +1227,8 @@
     "count_in_examples": 0
    },
    "engineblock/appearance": {
-    "status": "ignored",
-    "why": "appearance and decals: T24 (3-D view)",
+    "status": "read-only",
+    "why": "paint colour and opacity, for the views (T24)",
     "count_in_examples": 2
    },
    "engineblock/axialoffset": {
@@ -1263,7 +1263,7 @@
    },
    "engineblock/insideappearance": {
     "status": "ignored",
-    "why": "appearance: T24",
+    "why": "only the outside's colour is kept",
     "count_in_examples": 0
    },
    "engineblock/instancecount": {
@@ -1427,8 +1427,8 @@
     "count_in_examples": 7
    },
    "freeformfinset/appearance": {
-    "status": "ignored",
-    "why": "appearance and decals: T24 (3-D view)",
+    "status": "read-only",
+    "why": "paint colour and opacity, for the views (T24)",
     "count_in_examples": 6
    },
    "freeformfinset/axialoffset": {
@@ -1528,7 +1528,7 @@
    },
    "freeformfinset/insideappearance": {
     "status": "ignored",
-    "why": "appearance: T24",
+    "why": "only the outside's colour is kept",
     "count_in_examples": 0
    },
    "freeformfinset/instancecount": {
@@ -1732,8 +1732,8 @@
     "count_in_examples": 0
    },
    "innertube/appearance": {
-    "status": "ignored",
-    "why": "appearance and decals: T24 (3-D view)",
+    "status": "read-only",
+    "why": "paint colour and opacity, for the views (T24)",
     "count_in_examples": 10
    },
    "innertube/axialoffset": {
@@ -1783,7 +1783,7 @@
    },
    "innertube/insideappearance": {
     "status": "ignored",
-    "why": "appearance: T24",
+    "why": "only the outside's colour is kept",
     "count_in_examples": 0
    },
    "innertube/instancecount": {
@@ -2032,8 +2032,8 @@
     "count_in_examples": 10
    },
    "launchlug/appearance": {
-    "status": "ignored",
-    "why": "appearance and decals: T24 (3-D view)",
+    "status": "read-only",
+    "why": "paint colour and opacity, for the views (T24)",
     "count_in_examples": 4
    },
    "launchlug/axialoffset": {
@@ -2068,7 +2068,7 @@
    },
    "launchlug/insideappearance": {
     "status": "ignored",
-    "why": "appearance: T24",
+    "why": "only the outside's colour is kept",
     "count_in_examples": 0
    },
    "launchlug/instancecount": {
@@ -2232,8 +2232,8 @@
     "count_in_examples": 0
    },
    "masscomponent/appearance": {
-    "status": "ignored",
-    "why": "appearance and decals: T24 (3-D view)",
+    "status": "read-only",
+    "why": "paint colour and opacity, for the views (T24)",
     "count_in_examples": 1
    },
    "masscomponent/axialoffset": {
@@ -2268,7 +2268,7 @@
    },
    "masscomponent/insideappearance": {
     "status": "ignored",
-    "why": "appearance: T24",
+    "why": "only the outside's colour is kept",
     "count_in_examples": 0
    },
    "masscomponent/instancecount": {
@@ -2462,8 +2462,8 @@
     "count_in_examples": 0
    },
    "nosecone/appearance": {
-    "status": "ignored",
-    "why": "appearance and decals: T24 (3-D view)",
+    "status": "read-only",
+    "why": "paint colour and opacity, for the views (T24)",
     "count_in_examples": 20
    },
    "nosecone/axialoffset": {
@@ -2523,7 +2523,7 @@
    },
    "nosecone/insideappearance": {
     "status": "ignored",
-    "why": "appearance: T24",
+    "why": "only the outside's colour is kept",
     "count_in_examples": 2
    },
    "nosecone/instancecount": {
@@ -2702,8 +2702,8 @@
     "count_in_examples": 0
    },
    "parachute/appearance": {
-    "status": "ignored",
-    "why": "appearance and decals: T24 (3-D view)",
+    "status": "read-only",
+    "why": "paint colour and opacity, for the views (T24)",
     "count_in_examples": 1
    },
    "parachute/axialoffset": {
@@ -2788,7 +2788,7 @@
    },
    "parachute/insideappearance": {
     "status": "ignored",
-    "why": "appearance: T24",
+    "why": "only the outside's colour is kept",
     "count_in_examples": 0
    },
    "parachute/instancecount": {
@@ -2982,8 +2982,8 @@
     "count_in_examples": 1
    },
    "parallelstage/appearance": {
-    "status": "ignored",
-    "why": "appearance and decals: T24 (3-D view)",
+    "status": "read-only",
+    "why": "paint colour and opacity, for the views (T24)",
     "count_in_examples": 0
    },
    "parallelstage/axialoffset": {
@@ -3018,7 +3018,7 @@
    },
    "parallelstage/insideappearance": {
     "status": "ignored",
-    "why": "appearance: T24",
+    "why": "only the outside's colour is kept",
     "count_in_examples": 0
    },
    "parallelstage/instancecount": {
@@ -3162,43 +3162,43 @@
     "count_in_examples": 0
    },
    "parallelstage/separationaltitude": {
-    "status": "read-only",
-    "why": "separation altitude: T23",
+    "status": "ignored",
+    "why": "separation altitude: a stage that drops off at a height is not flown (T23)",
     "count_in_examples": 1
    },
    "parallelstage/separationconfiguration": {
-    "status": "read-only",
-    "why": "separation per configuration: T23",
+    "status": "used",
+    "why": "separation per configuration (T23)",
     "count_in_examples": 1
    },
    "parallelstage/separationconfiguration/separationaltitude": {
-    "status": "read-only",
-    "why": "separation altitude per configuration",
+    "status": "ignored",
+    "why": "separation altitude per configuration: not flown (T23)",
     "count_in_examples": 1
    },
    "parallelstage/separationconfiguration/separationdelay": {
-    "status": "read-only",
-    "why": "separation delay per configuration",
+    "status": "used",
+    "why": "separation delay per configuration (T23)",
     "count_in_examples": 1
    },
    "parallelstage/separationconfiguration/separationevent": {
-    "status": "read-only",
-    "why": "separation event per configuration",
+    "status": "used",
+    "why": "separation event per configuration (T23)",
     "count_in_examples": 1
    },
    "parallelstage/separationconfiguration@configid": {
-    "status": "read-only",
+    "status": "used",
     "why": "configuration id",
     "count_in_examples": 1
    },
    "parallelstage/separationdelay": {
-    "status": "read-only",
-    "why": "separation delay: T23",
+    "status": "used",
+    "why": "separation delay (T23)",
     "count_in_examples": 1
    },
    "parallelstage/separationevent": {
-    "status": "read-only",
-    "why": "separation event: T23",
+    "status": "used",
+    "why": "separation event (T23)",
     "count_in_examples": 1
    },
    "parallelstage/thickness": {
@@ -3217,8 +3217,8 @@
     "count_in_examples": 5
    },
    "podset/appearance": {
-    "status": "ignored",
-    "why": "appearance and decals: T24 (3-D view)",
+    "status": "read-only",
+    "why": "paint colour and opacity, for the views (T24)",
     "count_in_examples": 0
    },
    "podset/axialoffset": {
@@ -3253,7 +3253,7 @@
    },
    "podset/insideappearance": {
     "status": "ignored",
-    "why": "appearance: T24",
+    "why": "only the outside's colour is kept",
     "count_in_examples": 0
    },
    "podset/instancecount": {
@@ -3412,8 +3412,8 @@
     "count_in_examples": 7
    },
    "railbutton/appearance": {
-    "status": "ignored",
-    "why": "appearance and decals: T24 (3-D view)",
+    "status": "read-only",
+    "why": "paint colour and opacity, for the views (T24)",
     "count_in_examples": 1
    },
    "railbutton/axialoffset": {
@@ -3468,7 +3468,7 @@
    },
    "railbutton/insideappearance": {
     "status": "ignored",
-    "why": "appearance: T24",
+    "why": "only the outside's colour is kept",
     "count_in_examples": 0
    },
    "railbutton/instancecount": {
@@ -3647,8 +3647,8 @@
     "count_in_examples": 0
    },
    "rocket/appearance": {
-    "status": "ignored",
-    "why": "appearance and decals: T24 (3-D view)",
+    "status": "read-only",
+    "why": "paint colour and opacity, for the views (T24)",
     "count_in_examples": 0
    },
    "rocket/axialoffset": {
@@ -3703,7 +3703,7 @@
    },
    "rocket/insideappearance": {
     "status": "ignored",
-    "why": "appearance: T24",
+    "why": "only the outside's colour is kept",
     "count_in_examples": 0
    },
    "rocket/instancecount": {
@@ -3917,8 +3917,8 @@
     "count_in_examples": 0
    },
    "shockcord/appearance": {
-    "status": "ignored",
-    "why": "appearance and decals: T24 (3-D view)",
+    "status": "read-only",
+    "why": "paint colour and opacity, for the views (T24)",
     "count_in_examples": 1
    },
    "shockcord/axialoffset": {
@@ -3958,7 +3958,7 @@
    },
    "shockcord/insideappearance": {
     "status": "ignored",
-    "why": "appearance: T24",
+    "why": "only the outside's colour is kept",
     "count_in_examples": 0
    },
    "shockcord/instancecount": {
@@ -4117,8 +4117,8 @@
     "count_in_examples": 0
    },
    "stage/appearance": {
-    "status": "ignored",
-    "why": "appearance and decals: T24 (3-D view)",
+    "status": "read-only",
+    "why": "paint colour and opacity, for the views (T24)",
     "count_in_examples": 0
    },
    "stage/axialoffset": {
@@ -4153,7 +4153,7 @@
    },
    "stage/insideappearance": {
     "status": "ignored",
-    "why": "appearance: T24",
+    "why": "only the outside's colour is kept",
     "count_in_examples": 0
    },
    "stage/instancecount": {
@@ -4297,43 +4297,43 @@
     "count_in_examples": 0
    },
    "stage/separationaltitude": {
-    "status": "read-only",
-    "why": "separation altitude: T23",
+    "status": "ignored",
+    "why": "separation altitude: a stage that drops off at a height is not flown (T23)",
     "count_in_examples": 6
    },
    "stage/separationconfiguration": {
-    "status": "read-only",
-    "why": "separation per configuration: T23",
+    "status": "used",
+    "why": "separation per configuration (T23)",
     "count_in_examples": 7
    },
    "stage/separationconfiguration/separationaltitude": {
-    "status": "read-only",
-    "why": "separation altitude per configuration",
+    "status": "ignored",
+    "why": "separation altitude per configuration: not flown (T23)",
     "count_in_examples": 7
    },
    "stage/separationconfiguration/separationdelay": {
-    "status": "read-only",
-    "why": "separation delay per configuration",
+    "status": "used",
+    "why": "separation delay per configuration (T23)",
     "count_in_examples": 7
    },
    "stage/separationconfiguration/separationevent": {
-    "status": "read-only",
-    "why": "separation event per configuration",
+    "status": "used",
+    "why": "separation event per configuration (T23)",
     "count_in_examples": 7
    },
    "stage/separationconfiguration@configid": {
-    "status": "read-only",
+    "status": "used",
     "why": "configuration id",
     "count_in_examples": 7
    },
    "stage/separationdelay": {
-    "status": "read-only",
-    "why": "separation delay: T23",
+    "status": "used",
+    "why": "separation delay (T23)",
     "count_in_examples": 6
    },
    "stage/separationevent": {
-    "status": "read-only",
-    "why": "separation event: T23",
+    "status": "used",
+    "why": "separation event (T23)",
     "count_in_examples": 6
    },
    "stage/thickness": {
@@ -4352,8 +4352,8 @@
     "count_in_examples": 0
    },
    "streamer/appearance": {
-    "status": "ignored",
-    "why": "appearance and decals: T24 (3-D view)",
+    "status": "read-only",
+    "why": "paint colour and opacity, for the views (T24)",
     "count_in_examples": 0
    },
    "streamer/axialoffset": {
@@ -4433,7 +4433,7 @@
    },
    "streamer/insideappearance": {
     "status": "ignored",
-    "why": "appearance: T24",
+    "why": "only the outside's colour is kept",
     "count_in_examples": 0
    },
    "streamer/instancecount": {
@@ -4627,8 +4627,8 @@
     "count_in_examples": 0
    },
    "transition/appearance": {
-    "status": "ignored",
-    "why": "appearance and decals: T24 (3-D view)",
+    "status": "read-only",
+    "why": "paint colour and opacity, for the views (T24)",
     "count_in_examples": 2
    },
    "transition/axialoffset": {
@@ -4688,7 +4688,7 @@
    },
    "transition/insideappearance": {
     "status": "ignored",
-    "why": "appearance: T24",
+    "why": "only the outside's colour is kept",
     "count_in_examples": 0
    },
    "transition/instancecount": {
@@ -4862,8 +4862,8 @@
     "count_in_examples": 36
    },
    "trapezoidfinset/appearance": {
-    "status": "ignored",
-    "why": "appearance and decals: T24 (3-D view)",
+    "status": "read-only",
+    "why": "paint colour and opacity, for the views (T24)",
     "count_in_examples": 35
    },
    "trapezoidfinset/axialoffset": {
@@ -4963,7 +4963,7 @@
    },
    "trapezoidfinset/insideappearance": {
     "status": "ignored",
-    "why": "appearance: T24",
+    "why": "only the outside's colour is kept",
     "count_in_examples": 7
    },
    "trapezoidfinset/instancecount": {
@@ -5167,8 +5167,8 @@
     "count_in_examples": 0
    },
    "tubecoupler/appearance": {
-    "status": "ignored",
-    "why": "appearance and decals: T24 (3-D view)",
+    "status": "read-only",
+    "why": "paint colour and opacity, for the views (T24)",
     "count_in_examples": 0
    },
    "tubecoupler/axialoffset": {
@@ -5203,7 +5203,7 @@
    },
    "tubecoupler/insideappearance": {
     "status": "ignored",
-    "why": "appearance: T24",
+    "why": "only the outside's colour is kept",
     "count_in_examples": 0
    },
    "tubecoupler/instancecount": {
@@ -5367,8 +5367,8 @@
     "count_in_examples": 1
    },
    "tubefinset/appearance": {
-    "status": "ignored",
-    "why": "appearance and decals: T24 (3-D view)",
+    "status": "read-only",
+    "why": "paint colour and opacity, for the views (T24)",
     "count_in_examples": 1
    },
    "tubefinset/axialoffset": {
@@ -5408,7 +5408,7 @@
    },
    "tubefinset/insideappearance": {
     "status": "ignored",
-    "why": "appearance: T24",
+    "why": "only the outside's colour is kept",
     "count_in_examples": 1
    },
    "tubefinset/instancecount": {
@@ -6957,5 +6957,17 @@
   "Three stage low power rocket.ork",
   "Tube fin rocket.ork",
   "Two stage high power rocket.ork"
- ]
+ ],
+ "ci": {
+  "run_id": "51601306045",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "941894766ba38743cc5e2c746d8eddce844a443f",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "Intel64 Family 6 Model 106 Stepping 6, GenuineIntel",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
 }

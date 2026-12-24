@@ -17,7 +17,8 @@ import { colormapPicker } from "../components/colormap.js";
 import { openCredibility, loadMethods } from "../components/credibility.js";
 import { num, fmt } from "../format.js";
 import { openDrawer, setLastAction, renderTopbar, shell } from "../shell.js";
-import { cheatSheet, palette } from "../shortcuts.js";
+import { cheatSheet } from "../shortcuts.js";
+import { openPalette } from "../search.js";
 import * as jobs from "../jobs.js";
 import { project, onProject, openDemo, setInput, pageState, STATE_TEXT } from "../project.js";
 import { prefs, set as setPrefs, THEMES } from "../prefs.js";
@@ -59,7 +60,7 @@ export function galleryPage() {
     h("p.muted", "Every shared component in the current theme. Hidden page: open it from Diagnostics or the command palette (Ctrl+K). Data here is illustrative."),
     h("div.gallery-row", themeSel,
       h("button.btn", { type: "button", onclick: () => cheatSheet() }, icon("keyboard"), "Shortcuts (?)"),
-      h("button.btn", { type: "button", onclick: () => palette() }, icon("search"), "Command palette (Ctrl+K)"))));
+      h("button.btn", { type: "button", onclick: () => openPalette() }, icon("search"), "Command palette (Ctrl+K)"))));
 
   // ---- UX-C1 number inputs + state demo (UI_SPEC 11.6 UI side)
   const throat = numberInput({ label: "Throat diameter (demo project: solid)", quantity: "length", value: 0.0125, id: "g-throat",

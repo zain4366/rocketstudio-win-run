@@ -93,3 +93,62 @@ def test_job_listener_receives_events(jm):
     jm.add_listener(lambda job_id, ev: seen.append(ev["type"]))
     jm.wait(jm.submit("t", steps, n=2), timeout=5)
     assert seen[0] == "queued" and seen[-1] == "done"
+
+
+def test_a_sealed_job_refuses_a_cancel_and_ends_done(jm):
+    sealed, go = threading.Event(), threading.Event()
+
+    def store(ctx):
+        ctx.seal()
+        sealed.set()
+        assert go.wait(5)
+        return "stored"
+    jid = jm.submit("store", store)
+    assert sealed.wait(5)
+    assert jm.cancel(jid) is False
+    go.set()
+    job = jm.wait(jid, 5)
+    assert job.state == "done" and job.result == "stored" and not job.cancel_requested
+
+
+def test_seal_after_a_cancel_raises(jm):
+    started, go = threading.Event(), threading.Event()
+
+    def store(ctx):
+        started.set()
+        assert go.wait(5)
+        ctx.seal()
+        return "stored"
+    jid = jm.submit("store", store)
+    assert started.wait(5)
+    assert jm.cancel(jid) is True
+    go.set()
+    job = jm.wait(jid, 5)
+    assert job.state == "cancelled" and job.result is None
+
+
+@pytest.mark.parametrize("end", ["done", "failed", "cancelled"])
+def test_the_end_time_and_the_event_are_there_as_soon_as_the_state_is(end):
+    """Found by T24a: the state was set a moment before the end time, so a reader could see a finished job without one."""
+    def fn(ctx):
+        if end == "failed":
+            raise RuntimeError("x")
+        if end == "cancelled":
+            raise jobs.JobCancelled("x")
+    m, job, seen = jobs.JobManager(max_workers=1), jobs.Job(id="w", kind="t"), []
+
+    class Lock:
+        """The queue's own lock; it notes what a reader could see each time it is let go."""
+        real = m._lock
+
+        def __enter__(self):
+            return self.real.__enter__()
+
+        def __exit__(self, *a):
+            seen.append((job.state, job.finished is not None, bool(job.events) and job.events[-1]["type"]))
+            return self.real.__exit__(*a)
+    m._lock, m._jobs["w"] = Lock(), job
+    m._run(job, fn, {})
+    ended = [s for s in seen if s[0] in jobs.TERMINAL]
+    assert job.state == end and ended and all(s == (end, True, end) for s in ended), seen
+    m.shutdown()

@@ -78,6 +78,15 @@ def _limits(sc: Any) -> tuple[dict | None, dict]:
         return stored, limits.resolve(None)
 
 
+def solid_limits(sc: Any) -> dict:
+    """The solid motor's limits in force (SOL-15, T21a); the defaults when the stored ones cannot be used, as _limits."""
+    from ..recovery import limits
+    try:
+        return limits.resolve_solid(sc.session.safety_stored())
+    except limits.LimitError:
+        return limits.resolve_solid(None)
+
+
 def _active_config(sc: Any, rec_inputs: dict | None) -> tuple[str | None, list[dict]]:
     ml = sc.session.inputs_of("motor_library") or {}
     cfgs = [{"id": c.get("id"), "name": c.get("name") or c.get("id")} for c in ml.get("configurations") or [] if isinstance(c, dict)]
@@ -133,11 +142,12 @@ def state(sc: Any) -> dict:
 
 def solve(sc: Any, body: dict) -> dict:
     """POST /v1/recovery/solve: create missing inputs (one undo step), then the pipeline job."""
+    from ..core.settings_file import module_defaults
     from .session import SessionError
     if _design(sc) is None:
         raise RouteError("NO_ROCKET", "the project has no rocket yet", "recovery flies the project's rocket",
                          "build or import a rocket first", "design", status=409)
-    missing = {m: {} for m in ("aero", "environment", "recovery") if sc.session.inputs_of(m) is None}
+    missing = {m: module_defaults(sc.prefs.get() or {}, m) for m in ("aero", "environment", "recovery") if sc.session.inputs_of(m) is None}      # T25 (SET-03, SET-04)
     try:
         if missing:
             sc.session.set_many(missing)
@@ -246,7 +256,8 @@ def limits_get(sc: Any) -> dict:
     """GET /v1/safety/limits."""
     from ..recovery import limits, safety
     stored, lim = _limits(sc)
-    return _clean({"defaults": limits.DEFAULTS, "stored": stored, "resolved": lim, "titles": limits.TITLES, "levels": list(limits.LEVELS),
+    lim = {**lim, **solid_limits(sc)}
+    return _clean({"defaults": limits.all_defaults(), "stored": stored, "resolved": lim, "titles": limits.all_titles(), "levels": list(limits.LEVELS),
                    "classes": limits.CLASSES, "guidance": safety.GUIDANCE})
 
 
