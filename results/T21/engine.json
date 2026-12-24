@@ -1,0 +1,304 @@
+{
+ "source": "github-windows",
+ "code_hash": "0dc5a79f2f3876e47a3a197ce400d37416bf08ec060c2945ab76aa950626e30e",
+ "date": "2026-12-24T06:54:35",
+ "mc06": {
+  "N": 1000,
+  "engine": "6dof",
+  "workers": 2,
+  "only_motor_on": true,
+  "motor_rows": [
+   {
+    "id": "motor_rate",
+    "from": "test_data",
+    "sd": 0.03205835812440631,
+    "nominal": 0.0,
+    "on": true
+   },
+   {
+    "id": "motor_n",
+    "from": "test_data",
+    "sd": 0.04855068385049664,
+    "nominal": 0.26844838435741347,
+    "on": true
+   },
+   {
+    "id": "motor_eta_cstar",
+    "from": "test_data",
+    "sd": 0.02816599352900709,
+    "nominal": 0.9341047308223053,
+    "on": true
+   },
+   {
+    "id": "motor_eta_cf",
+    "from": "test_data",
+    "sd": 0.0001652920202195809,
+    "nominal": 0.9696084946953004,
+    "on": true
+   },
+   {
+    "id": "motor_grain_temperature",
+    "from": "grain_temperature",
+    "sd": 12.5,
+    "nominal": 293.0,
+    "on": true
+   }
+  ],
+  "correlation": {
+   "ids": [
+    "motor_rate",
+    "motor_n",
+    "motor_eta_cstar",
+    "motor_eta_cf"
+   ],
+   "matrix": [
+    [
+     0.9999999999999998,
+     -0.9993070443495023,
+     -0.9999956351580042,
+     0.0006771714615869791
+    ],
+    [
+     -0.9993070443495023,
+     1.0,
+     0.9992897108859,
+     -5.11692268949927e-08
+    ],
+    [
+     -0.9999956351580042,
+     0.999289710885901,
+     1.0000000000000002,
+     -0.002681789782703983
+    ],
+    [
+     0.0006771714615869791,
+     -5.1169179383293513e-08,
+     -0.0026817897826564366,
+     1.0000000000000002
+    ]
+   ]
+  },
+  "outputs": {
+   "apogee_agl_m": {
+    "sigma_mc": 44.7491431199401,
+    "sigma_lin": 44.62229228782416,
+    "gradient": [
+     251.07653357945054,
+     -8.591771805918778,
+     1869.0965968722994,
+     1717.1698788662047,
+     0.5018716248413694
+    ],
+    "nominal": 1432.1294697969881
+   },
+   "max_speed_m_s": {
+    "sigma_mc": 6.351571347822565,
+    "sigma_lin": 6.298574026745949,
+    "gradient": [
+     84.10507556871454,
+     -1.0275217293154093,
+     308.3422037295787,
+     279.59076509076914,
+     0.1678894191090899
+    ],
+    "nominal": 236.458290161018
+   },
+   "landing_distance_m": {
+    "sigma_mc": 16.151012216842265,
+    "sigma_lin": 16.00280668124912,
+    "gradient": [
+     267.06146388611296,
+     -11.355353072745539,
+     839.7113345393415,
+     738.6502440788744,
+     0.5349180002668641
+    ],
+    "nominal": 435.7407045793596
+   }
+  },
+  "split_motor_only": {
+   "apogee_agl_m": {
+    "shares": {
+     "motor": 0.9999102451755371,
+     "rocket": 0.0,
+     "launch": 0.0,
+     "weather": 0.0,
+     "recovery": 0.0,
+     "other": 8.975482446302278e-05
+    },
+    "text": "apogee 1,431 ± 44.75 m, of which ± 44.75 m from the motor",
+    "sd": 44.7491431199401
+   },
+   "landing_distance_m": {
+    "shares": {
+     "motor": 0.9981554387321563,
+     "rocket": 0.0,
+     "launch": 0.0,
+     "weather": 0.0,
+     "recovery": 0.0,
+     "other": 0.0018445612678432539
+    },
+    "text": "landing distance 435.6 ± 16.15 m, of which ± 16.14 m from the motor",
+    "sd": 16.151012216842265
+   },
+   "max_speed_m_s": {
+    "shares": {
+     "motor": 0.9986174897512049,
+     "rocket": 0.0,
+     "launch": 0.0,
+     "weather": 0.0,
+     "recovery": 0.0,
+     "other": 0.0013825102487951687
+    },
+    "text": "max speed 236.4 ± 6.352 m/s, of which ± 6.347 m/s from the motor",
+    "sd": 6.351571347822565
+   },
+   "max_mach": {
+    "shares": {
+     "motor": 0.9986687788083676,
+     "rocket": 0.0,
+     "launch": 0.0,
+     "weather": 0.0,
+     "recovery": 0.0,
+     "other": 0.0013312211916326755
+    },
+    "text": "max Mach 0.7006 ± 0.01889 , of which ± 0.01888  from the motor",
+    "sd": 0.0188942788506971
+   },
+   "rail_exit_speed_m_s": {
+    "shares": {
+     "motor": 0.9948420901847161,
+     "rocket": 0.0,
+     "launch": 0.0,
+     "weather": 0.0,
+     "recovery": 0.0,
+     "other": 0.005157909815284226
+    },
+    "text": "rail-exit speed 24.39 ± 0.5456 m/s, of which ± 0.5442 m/s from the motor",
+    "sd": 0.5456154137243266
+   },
+   "flight_time_s": {
+    "shares": {
+     "motor": 0.9999404898666815,
+     "rocket": 0.0,
+     "launch": 0.0,
+     "weather": 0.0,
+     "recovery": 0.0,
+     "other": 5.9510133318411904e-05
+    },
+    "text": "flight time 110.8 ± 2.325 s, of which ± 2.325 s from the motor",
+    "sd": 2.3248455136816744
+   }
+  },
+  "split_all": {
+   "apogee_agl_m": {
+    "shares": {
+     "motor": 0.6915352396203768,
+     "rocket": 0.3031080241303128,
+     "launch": 0.00047400427944951126,
+     "weather": 0.0038090510007699253,
+     "recovery": -0.00014977666144016404,
+     "other": 0.0012234576305313332
+    },
+    "text": "apogee 1,431 ± 65.15 m, of which ± 54.18 m from the motor",
+    "sd": 65.1514497396735
+   },
+   "landing_distance_m": {
+    "shares": {
+     "motor": 0.06440881984262994,
+     "rocket": 0.024071031892059495,
+     "launch": 0.01971230977703978,
+     "weather": 0.8769321934168469,
+     "recovery": 0.009058997506603371,
+     "other": 0.005816647564820528
+    },
+    "text": "landing distance 437.1 ± 82.66 m, of which ± 20.98 m from the motor",
+    "sd": 82.65705045296463
+   },
+   "max_speed_m_s": {
+    "shares": {
+     "motor": 0.858937267739975,
+     "rocket": 0.1399475603180848,
+     "launch": -0.00014908460026041024,
+     "weather": 8.983656175024896e-05,
+     "recovery": 2.5224245716623387e-05,
+     "other": 0.0011491957347335162
+    },
+    "text": "max speed 236.3 ± 8.589 m/s, of which ± 7.960 m/s from the motor",
+    "sd": 8.58899445943425
+   },
+   "max_mach": {
+    "shares": {
+     "motor": 0.8594537810623403,
+     "rocket": 0.13939510916385178,
+     "launch": -0.00010190135788014304,
+     "weather": 0.00010408329305010942,
+     "recovery": 2.0779449197251267e-05,
+     "other": 0.0011281483894404524
+    },
+    "text": "max Mach 0.7003 ± 0.02551 , of which ± 0.02365  from the motor",
+    "sd": 0.025513733828912578
+   },
+   "rail_exit_speed_m_s": {
+    "shares": {
+     "motor": 0.9422130848158654,
+     "rocket": 0.05536452226702495,
+     "launch": -0.00017252260527686464,
+     "weather": -6.459626264761084e-05,
+     "recovery": 2.6050733289862462e-05,
+     "other": 0.002633461051744515
+    },
+    "text": "rail-exit speed 24.36 ± 0.7504 m/s, of which ± 0.7284 m/s from the motor",
+    "sd": 0.7503571425584593
+   },
+   "flight_time_s": {
+    "shares": {
+     "motor": 0.4971219352194397,
+     "rocket": 0.31664803974287375,
+     "launch": 0.0003518572329795558,
+     "weather": 0.0030960933764419304,
+     "recovery": 0.18159957660391401,
+     "other": 0.0011824978243510735
+    },
+    "text": "flight time 110.7 ± 3.916 s, of which ± 2.761 s from the motor",
+    "sd": 3.9155626011309868
+   }
+  },
+  "calibration": [
+   {
+    "id": "a",
+    "value": 0.00013002872491301478,
+    "std_error": 9.897815094555227e-05
+   },
+   {
+    "id": "n",
+    "value": 0.26844838435741347,
+    "std_error": 0.04855068385049664
+   },
+   {
+    "id": "eta_cstar",
+    "value": 0.9341047308223053,
+    "std_error": 0.02816599352900709
+   },
+   {
+    "id": "eta_cf",
+    "value": 0.9696084946953004,
+    "std_error": 0.0001652920202195809
+   }
+  ],
+  "runs_ok": 1000,
+  "runs_ok_all": 1000
+ },
+ "ci": {
+  "run_id": "51528659154",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "d60ab6d009b4ab04475f0e1b47a32591d2fd1dc7",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "chosen by the libraries"
+ }
+}
