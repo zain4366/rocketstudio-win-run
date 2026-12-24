@@ -1,0 +1,751 @@
+{
+ "source": "github-windows-webview2",
+ "date": "2026-12-24T13:25:13.539Z",
+ "screenshots": [
+  {
+   "page": "mc",
+   "name": "inputs",
+   "theme": "dark",
+   "file": "T16_mc_inputs_dark_1536x864.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "mc",
+   "name": "inputs",
+   "theme": "light",
+   "file": "T16_mc_inputs_light_1536x864.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "mc",
+   "name": "running",
+   "theme": "dark",
+   "file": "T16_mc_running_dark_1536x864.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "mc",
+   "name": "cancelled",
+   "theme": "dark",
+   "file": "T16_mc_cancelled_dark_1536x864.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "mc",
+   "name": "landing",
+   "theme": "dark",
+   "file": "T16_mc_landing_dark_1536x864.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "mc",
+   "name": "landing",
+   "theme": "light",
+   "file": "T16_mc_landing_light_1536x864.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "mc",
+   "name": "landing_zoom",
+   "theme": "dark",
+   "file": "T16_mc_landing_zoom_dark_1536x864.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "mc",
+   "name": "distributions",
+   "theme": "dark",
+   "file": "T16_mc_distributions_dark_1536x864.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "mc",
+   "name": "distributions",
+   "theme": "light",
+   "file": "T16_mc_distributions_light_1536x864.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "mc",
+   "name": "convergence",
+   "theme": "dark",
+   "file": "T16_mc_convergence_dark_1536x864.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "mc",
+   "name": "convergence",
+   "theme": "light",
+   "file": "T16_mc_convergence_light_1536x864.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "mc",
+   "name": "runs",
+   "theme": "dark",
+   "file": "T16_mc_runs_dark_1536x864.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "mc",
+   "name": "field",
+   "theme": "dark",
+   "file": "T16_mc_field_dark_1536x864.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "mc",
+   "name": "field",
+   "theme": "light",
+   "file": "T16_mc_field_light_1536x864.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "flight",
+   "name": "summary_sigma",
+   "theme": "dark",
+   "file": "T16_flight_summary_sigma_dark_1536x864.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "flight",
+   "name": "summary_sigma",
+   "theme": "light",
+   "file": "T16_flight_summary_sigma_light_1536x864.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "mc",
+   "name": "landing",
+   "theme": "dark",
+   "file": "T16_mc_landing_dark_1280x720.png",
+   "w": 1280,
+   "h": 720,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  }
+ ],
+ "coverage": {
+  "UX-MC1": [
+   {
+    "name": "empty state without a rocket says what to do",
+    "ok": true
+   },
+   {
+    "name": "left cards: Runs, Stochastic inputs, Launch field",
+    "ok": true
+   },
+   {
+    "name": "table: on/off, distribution and spread for each parameter (defaults on)",
+    "ok": true,
+    "detail": [
+     {
+      "id": "wind_speed",
+      "on": "1",
+      "dist": "normal",
+      "nominal": "every wind layer's speed times a factor: one factor for all layers (scale) or one per layer"
+     },
+     {
+      "id": "wind_direction",
+      "on": "1",
+      "dist": "normal",
+      "nominal": "degrees added to every layer's direction: one offset for all layers (scale) or one per layer"
+     },
+     {
+      "id": "thrust_scale",
+      "on": "1",
+      "dist": "normal",
+      "nominal": "the thrust curve times a factor: total impulse times the factor, the same propellant"
+     }
+    ]
+   },
+   {
+    "name": "the table shows each parameter's nominal value from the solved project",
+    "ok": true,
+    "detail": [
+     {
+      "id": "wind_speed",
+      "nominal": "nominal: 3 m/s at 0 m; 6 m/s at 300 m; 10 m/s at 1000 m"
+     },
+     {
+      "id": "wind_direction",
+      "nominal": "nominal: 270 deg at 0 m; 260 deg at 300 m; 250 deg at 1000 m"
+     },
+     {
+      "id": "thrust_scale",
+      "nominal": "nominal: 193.58 N s"
+     },
+     {
+      "id": "burn_time",
+      "nominal": "nominal: 1.296 s"
+     },
+     {
+      "id": "drag_scale",
+      "nominal": "nominal: aerodynamics' Cd(Mach)"
+     },
+     {
+      "id": "structure_mass",
+      "nominal": "nominal: 0.2648 kg · default σ 2 % of the structure mass"
+     }
+    ]
+   },
+   {
+    "name": "Sensitivity before its run: what to do, how many flights, and the button",
+    "ok": true,
+    "detail": {
+     "button": true,
+     "cost": "12 inputs → 1792 flights after the Monte Carlo's own",
+     "says": "Run the sensitivity to see which inputs drive apogee and the landing spread (tornado chart, ranked table, scatter)."
+    }
+   }
+  ],
+  "MC-01": [
+   {
+    "name": "every parameter of MC-01 in the table (wind speed and direction, thrust, burn time, drag, mass, CG, rail inclination and heading, fin cant, parachute Cd and delay)",
+    "ok": true,
+    "detail": [
+     "wind_speed",
+     "wind_direction",
+     "thrust_scale",
+     "burn_time",
+     "drag_scale",
+     "structure_mass",
+     "structure_cg",
+     "rail_inclination",
+     "rail_heading",
+     "fin_cant",
+     "chute_cd",
+     "chute_delay"
+    ]
+   },
+   {
+    "name": "normal, uniform and custom distributions set from the table (stored as given)",
+    "ok": true,
+    "detail": {
+     "drag_scale": {
+      "sd": 0.08
+     },
+     "wind_speed": {
+      "mode": "per_layer"
+     },
+     "fin_cant": {
+      "on": true
+     },
+     "burn_time": {
+      "dist": "uniform"
+     },
+     "thrust_scale": {
+      "dist": "custom",
+      "values": [
+       0.97,
+       1,
+       1.03
+      ],
+      "weights": [
+       1,
+       2,
+       1
+      ]
+     }
+    }
+   }
+  ],
+  "MC-02": [
+   {
+    "name": "run-count presets: quick 100, default 500, full 1000 (PLAN 8.9); seed 42 by default",
+    "ok": true,
+    "detail": {
+     "presets": {
+      "quick": 100,
+      "default": 500,
+      "full": 1000
+     },
+     "seed": 42
+    }
+   },
+   {
+    "name": "the pool defaults to the physical cores' number of workers",
+    "ok": true,
+    "detail": {
+     "state": "warm",
+     "workers": 2,
+     "ready": 2,
+     "physical_cores": 2,
+     "warm_s": 1.6648523000000068,
+     "error": null,
+     "pids": [
+      7832,
+      9420
+     ]
+    }
+   },
+   {
+    "name": "Cancel keeps the finished runs and says the result is incomplete",
+    "ok": true,
+    "detail": {
+     "kept": 20,
+     "complete": false
+    }
+   },
+   {
+    "name": "Resume flies only the missing runs; the result is complete",
+    "ok": true,
+    "detail": {
+     "wall_s": 14.429555300000004,
+     "workers": 2,
+     "per_run_median_s": 0.33596959999999854,
+     "lost": [],
+     "reused_runs": 20,
+     "watchdog_stops": 0
+    }
+   }
+  ],
+  "UX-MC2": [
+   {
+    "name": "while running: progress with runs done and total, ETA, live landing points on the map",
+    "ok": true,
+    "detail": {
+     "job_id": "962d16ff770c4794b5afea3c9995548a",
+     "state": "running",
+     "done": 15,
+     "total": 100,
+     "ok": 15,
+     "failed": 0,
+     "elapsed_s": 2.913410699999986,
+     "eta_s": 16.50932729999992,
+     "workers": 2,
+     "points": [
+      [
+       11,
+       544.3192605928734,
+       159.61238643812095
+      ],
+      [
+       12,
+       397.7291096002877,
+       208.78712465757326
+      ],
+      [
+       13,
+       420.2296333787437,
+       134.3944190668043
+      ],
+      [
+       14,
+       342.9273082372759,
+       212.54109394694424
+      ]
+     ],
+     "next": 15,
+     "message": ""
+    }
+   },
+   {
+    "name": "after Cancel: no progress bar; a banner says how many runs are kept, with Resume",
+    "ok": true,
+    "detail": "Cancelled: 20 of 100 runs are kept. Resume flies the other 80.Resume"
+   },
+   {
+    "name": "the status bar counts the page header's warnings (an incomplete result has one)",
+    "ok": true,
+    "detail": {
+     "header": 1,
+     "bar": 1
+    }
+   }
+  ],
+  "UX-MC3": [
+   {
+    "name": "landing map: the runs' landing points, ellipses, nominal track on the offline grid",
+    "ok": true,
+    "detail": "Landing map, North up: 100 landing points; 3σ ellipse 255 by 193 m; 5 failure-mode impact points; range rings every 500 m"
+   },
+   {
+    "name": "map extent 'Landing points' sizes the grid to the runs' cluster",
+    "ok": true,
+    "detail": {
+     "ringsAll": 500,
+     "ringsZoom": 200
+    }
+   },
+   {
+    "name": "the Monte Carlo page says Stale and why",
+    "ok": true,
+    "detail": [
+     "upstream flight changed"
+    ]
+   },
+   {
+    "name": "no request left the sidecar's origin during the page run (no tiles, no fonts, no CDNs)",
+    "ok": true,
+    "detail": {
+     "total": 341,
+     "external": 0,
+     "external_urls": []
+    }
+   }
+  ],
+  "FLT-17": [
+   {
+    "name": "failure-mode impact points on the same map",
+    "ok": true,
+    "detail": [
+     "No parachute (ballistic)",
+     "Drogue only",
+     "Main at apogee",
+     "Motor failure",
+     "Early deployment"
+    ]
+   }
+  ],
+  "MC-03": [
+   {
+    "name": "1σ, 2σ, 95 % and 3σ ellipses (PLAN 8.9 radii 1, 2, 2.4477, 3)",
+    "ok": true,
+    "detail": 4
+   },
+   {
+    "name": "histograms of apogee, max Mach and rail-exit speed (and landing distance) with mean and percentiles",
+    "ok": true,
+    "detail": [
+     "Apogee: 100 runs; mean 756.4 m, 5th to 95th percentile 690.7 to 833.7 m",
+     "Max Mach: 100 runs; mean 0.741 1, 5th to 95th percentile 0.7123 to 0.7697 1",
+     "Rail-exit speed: 100 runs; mean 27.82 m/s, 5th to 95th percentile 26.99 to 28.71 m/s",
+     "Landing distance: 100 runs; mean 464.5 m, 5th to 95th percentile 369.5 to 572.2 m"
+    ]
+   },
+   {
+    "name": "statistics table: every output with mean, σ, min, max, p5, p50, p95",
+    "ok": true,
+    "detail": 17
+   },
+   {
+    "name": "runs table: every run with its seed, status, outputs and draws (CSV export)",
+    "ok": true,
+    "detail": 100
+   },
+   {
+    "name": "numbers on the page equal the result (runs, apogee mean and σ, 95 % ellipse, landing distance, statistics rows, card sigmas)",
+    "ok": true,
+    "detail": {
+     "equal": true,
+     "checked": {
+      "runs": true,
+      "apogee": true,
+      "apogee_sd": true,
+      "e95": true,
+      "landing": true,
+      "stats_rows": true,
+      "card_sigmas": true
+     },
+     "mismatch": []
+    }
+   }
+  ],
+  "MC-08": [
+   {
+    "name": "every convergence plot has a finite y-range (lines drawn)",
+    "ok": true,
+    "detail": [
+     [
+      715,
+      785
+     ],
+     [
+      11,
+      112
+     ],
+     [
+      300,
+      510
+     ]
+    ]
+   },
+   {
+    "name": "convergence: mean (with standard error) and σ of apogee and landing distance against N",
+    "ok": true,
+    "detail": {
+     "n": 100
+    }
+   }
+  ],
+  "MC-05": [
+   {
+    "name": "field drawn by clicking its corners on the map; the 3σ ellipse fits: pass",
+    "ok": true,
+    "detail": {
+     "verdict": "pass",
+     "why": "the 3σ ellipse fits inside the field (787 m to the nearest edge)",
+     "require": "3sigma",
+     "ellipses": [
+      {
+       "key": "1sigma",
+       "label": "1σ",
+       "fits": true,
+       "center_inside": true,
+       "margin_sigma": 11.38256109410972,
+       "margin_m": 954.6992681414549
+      },
+      {
+       "key": "2sigma",
+       "label": "2σ",
+       "fits": true,
+       "center_inside": true,
+       "margin_sigma": 10.38256109410972,
+       "margin_m": 870.8255778106827
+      },
+      {
+       "key": "3sigma",
+       "label": "3σ",
+       "fits": true,
+       "center_inside": true,
+       "margin_sigma": 9.38256109410972,
+       "margin_m": 786.9518874799105
+      },
+      {
+       "key": "95",
+       "label": "95 %",
+       "fits": true,
+       "center_inside": true,
+       "margin_sigma": 9.93486109410972,
+       "margin_m": 833.275326649596
+      }
+     ],
+     "landed_inside": 100,
+     "landed": 100,
+     "landed_inside_share": 1
+    }
+   },
+   {
+    "name": "changing the field stales nothing (checked when read)",
+    "ok": true,
+    "detail": "solved"
+   },
+   {
+    "name": "a field smaller than the 3σ ellipse: warn, with how far it crosses",
+    "ok": true,
+    "detail": "the 3σ ellipse does not fit inside the field (it crosses the boundary by 66 m)"
+   },
+   {
+    "name": "a crossing boundary is refused with why",
+    "ok": true,
+    "detail": {
+     "code": "BAD_FIELD",
+     "message": "the field boundary is not a simple polygon: edges 1 and 3 cross",
+     "why": "corners in order around the field, edges that do not cross",
+     "fix": "draw the corners in order around the field",
+     "field": "boundary"
+    }
+   }
+  ],
+  "FLT-18": [
+   {
+    "name": "Monte Carlo 3σ apogee (mean + 3σ) checked against the ceiling: warn above it, the nominal still passes, no new solve",
+    "ok": true,
+    "detail": {
+     "ceiling_m": 822,
+     "source": "site",
+     "apogee_m": 750.0566120621716,
+     "verdict": "warn",
+     "why": "nominal apogee 750 m is within the site ceiling 822 m, but the Monte Carlo 3-sigma apogee 894 m is above it",
+     "mc_3sigma": "894 m (mean 756 m + 3 x 45.8 m, 100 runs): above the site ceiling 822 m",
+     "mc_3sigma_m": 893.7424780972663,
+     "mc_verdict": "warn",
+     "nominal_verdict": "pass",
+     "guidance": "guidance — follow your club's safety code"
+    }
+   },
+   {
+    "name": "the Flight page shows the 3σ line with its verdict (no longer n/a)",
+    "ok": true,
+    "detail": "Warn 894 m (mean 756 m + 3 x 45.8 m, 100 runs): above the site ceiling 822 m"
+   }
+  ],
+  "UX-C19": [
+   {
+    "name": "Flight cards show ± 1σ equal to the Monte Carlo's σ when its result is fresh",
+    "ok": true,
+    "detail": {
+     "apogee": {
+      "shown": true,
+      "sigma": 45.792137284745664,
+      "text": "± 45.79 m 1σ"
+     },
+     "vmax": {
+      "shown": true,
+      "sigma": 6.634121849409218,
+      "text": "± 6.634 m/s 1σ"
+     },
+     "accel": {
+      "shown": true,
+      "sigma": 8.634336510063623,
+      "text": "± 8.634 m/s² 1σ"
+     },
+     "rail": {
+      "shown": true,
+      "sigma": 0.5345130082530168,
+      "text": "± 0.5345 m/s 1σ"
+     },
+     "margin": {
+      "shown": true,
+      "sigma": 0.06693268430579151,
+      "text": "± 0.0669 cal 1σ"
+     },
+     "maxq": {
+      "shown": true,
+      "sigma": 1940.488736485959,
+      "text": "± 1.940 kPa 1σ"
+     },
+     "landing": {
+      "shown": true,
+      "sigma": 65.73055214282127,
+      "text": "± 65.73 m 1σ"
+     },
+     "descent": {
+      "shown": true,
+      "sigma": 0.10580691419700702,
+      "text": "± 0.1058 m/s 1σ"
+     },
+     "time": {
+      "shown": true,
+      "sigma": 4.250772955579184,
+      "text": "± 4.25 s 1σ"
+     }
+    }
+   },
+   {
+    "name": "a tiny histogram of the runs on hover",
+    "ok": true,
+    "detail": "Monte Carlo histogram, 100 runs"
+   },
+   {
+    "name": "a flight input change stales the Monte Carlo: the ± 1σ are hidden (not dimmed)",
+    "ok": true,
+    "detail": {
+     "fresh": false,
+     "hidden": true
+    }
+   },
+   {
+    "name": "undo: the Monte Carlo is fresh again and the ± 1σ return",
+    "ok": true,
+    "detail": true
+   },
+   {
+    "name": "the Flight card's hover histogram does not outlive its card (page switch, re-render)",
+    "ok": true,
+    "detail": null
+   }
+  ]
+ },
+ "perf": {
+  "page_switch": {
+   "first_ms": 25,
+   "later_ms": [
+    33.399999999965075,
+    32.5,
+    30,
+    27.79999999998836
+   ]
+  }
+ },
+ "notes": [],
+ "runs": 100,
+ "numbers": {
+  "equal": true,
+  "checked": {
+   "runs": true,
+   "apogee": true,
+   "apogee_sd": true,
+   "e95": true,
+   "landing": true,
+   "stats_rows": true,
+   "card_sigmas": true
+  },
+  "mismatch": []
+ },
+ "all_console_errors": [],
+ "console_errors": 0,
+ "requests": {
+  "total": 341,
+  "external": 0,
+  "external_urls": []
+ },
+ "ci": {
+  "run_id": "51587437539",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "a0c81ef1cefc6620f6f370e9aa11632028768470",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 26 Model 2 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
