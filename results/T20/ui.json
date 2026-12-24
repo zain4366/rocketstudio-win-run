@@ -1,0 +1,616 @@
+{
+ "source": "github-windows-webview2",
+ "date": "2026-12-24T13:23:45.743Z",
+ "ids": {
+  "SH-09": [
+   {
+    "name": "two hybrid examples listed (N2O blowdown, regulated GOX)",
+    "ok": true,
+    "detail": [
+     "hybrid-n2o-htpb-blowdown",
+     "hybrid-gox-htpb-regulated"
+    ]
+   },
+   {
+    "name": "hybrid-n2o-htpb-blowdown solves end to end",
+    "ok": true,
+    "detail": {
+     "job": "done",
+     "st": {
+      "status": "solved",
+      "why": [],
+      "title": "Hybrid motor",
+      "has_solver": true
+     }
+    }
+   },
+   {
+    "name": "hybrid-gox-htpb-regulated solves end to end",
+    "ok": true,
+    "detail": {
+     "job": "done",
+     "st": {
+      "status": "solved",
+      "why": [],
+      "title": "Hybrid motor",
+      "has_solver": true
+     }
+    }
+   }
+  ],
+  "UX-HY1": [
+   {
+    "name": "Define: law picker, flux range and source, law plot with the run's flux band",
+    "ok": true
+   },
+   {
+    "name": "Define: feed type picker with schematic diagrams, grain and nozzle cards, motor section",
+    "ok": true
+   },
+   {
+    "name": "Define: the run's lowest and highest flux lie on the law plot's axis",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "hybrid_define: no empty value is written out as a word",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "hybrid_define: no panel lies over another or is shorter than what it holds",
+    "ok": true,
+    "detail": []
+   }
+  ],
+  "UX-HY2": [
+   {
+    "name": "Review: stacked time-linked plots (thrust; Pc and tank pressure; O/F; regression rate; port diameter)",
+    "ok": true
+   },
+   {
+    "name": "Review: burn summary, peak-Pc card, O/F shift, events, hazard flags labelled guidance",
+    "ok": true
+   },
+   {
+    "name": "Review: the law and this run are unbroken curves over the oxidizer flux",
+    "ok": true,
+    "detail": [
+     0,
+     0
+    ]
+   },
+   {
+    "name": "hybrid_review: no empty value is written out as a word",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "hybrid_review: no panel lies over another or is shorter than what it holds",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "sizing: targets table and the proposal applied as one undo step",
+    "ok": true
+   }
+  ],
+  "HYB-06": [
+   {
+    "name": ".eng, .rse and the section DXF exported; their texts say hybrid and not solid",
+    "ok": true,
+    "detail": [
+     {
+      "status": 200,
+      "head": "; <APP_NAME> 0.1.0 hybrid motor, ESTIMATE (predicted, not a certified motor)\n; thermo source: NASA CEA grid for N2O/HT"
+     },
+     {
+      "status": 200,
+      "head": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<engine-database>\n <engine-list>\n  <engine mfg=\"<APP_NAME>\" code=\"M940\" Type=\"r"
+     },
+     {
+      "status": 200,
+      "head": "999\n<APP_NAME> 0.1.0 hybrid motor drawing, longitudinal section\n0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1009\n9\n$INSUNITS\n70\n"
+     }
+    ]
+   }
+  ],
+  "UX-HY4": [
+   {
+    "name": "Drawings: section and grain drawings with title blocks, DXF and motor-file exports enabled",
+    "ok": true
+   },
+   {
+    "name": "hybrid_drawings: no empty value is written out as a word",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "hybrid_drawings: no panel lies over another or is shorter than what it holds",
+    "ok": true,
+    "detail": []
+   }
+  ],
+  "UX-HY3": [
+   {
+    "name": "Tank: schematic with the liquid level following the time slider; temperature and pressure readouts",
+    "ok": true
+   },
+   {
+    "name": "hybrid_tank: no empty value is written out as a word",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "hybrid_tank: no panel lies over another or is shorter than what it holds",
+    "ok": true,
+    "detail": []
+   }
+  ],
+  "UX-TD1": [
+   {
+    "name": "td_import: no empty value is written out as a word",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "td_import: no panel lies over another or is shorter than what it holds",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "drop -> preview -> map with units -> tare and time zero -> confirm",
+    "ok": true
+   }
+  ],
+  "TST-01": [
+   {
+    "name": "import wizard: preview of 20 rows, mapping with units (bar), record in the project",
+    "ok": true,
+    "detail": {
+     "prevRows": 20,
+     "n": 1
+    }
+   }
+  ],
+  "TST-03": [
+   {
+    "name": "reduced to It, burn time, class, Isp, c*, Cf, O/F with residuals",
+    "ok": true
+   }
+  ],
+  "TST-02": [
+   {
+    "name": "tare (offset removed), filter and burn detection shown with handles",
+    "ok": true
+   }
+  ],
+  "UX-TD2": [
+   {
+    "name": "arrow keys pressed while the chart is redrawn all count, and the handle keeps the focus",
+    "ok": true,
+    "detail": {
+     "e1": 5.294931264779454,
+     "e2": 5.288931264779452,
+     "steps": 6.000000000001998,
+     "stored": 5.288931264779452,
+     "focus": "td-handle-end"
+    }
+   },
+   {
+    "name": "after quick key moves the cards show the stored reduction, dimmed, as the banner says",
+    "ok": true,
+    "detail": {
+     "before": {
+      "text": "5.01 s",
+      "stale": false
+     },
+     "after": {
+      "text": "5.01 s",
+      "stale": true
+     },
+     "banner": true
+    }
+   },
+   {
+    "name": "raw vs filtered with burn handles you drag (pointer and keys); KPIs with residuals",
+    "ok": true
+   },
+   {
+    "name": "td_results: no empty value is written out as a word",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "td_results: no panel lies over another or is shorter than what it holds",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "with time zero at the burn start a moved end handle leaves the start where it was and moves the end by a sample",
+    "ok": true,
+    "detail": {
+     "before": {
+      "start_s": 0.6368553180229374,
+      "end_s": 5.288931264779452
+     },
+     "after": {
+      "start_s": 0.6368553180229374,
+      "end_s": 5.287931264779452
+     }
+    }
+   },
+   {
+    "name": "Use the detected start and end takes the moved handles back",
+    "ok": true,
+    "detail": {
+     "before": {
+      "start_s": 0.6368553180229374,
+      "end_s": 5.288931264779452
+     },
+     "after": {}
+    }
+   }
+  ],
+  "TST-06": [
+   {
+    "name": "cold-flow Cd with its standard error and 95 % interval",
+    "ok": true
+   }
+  ],
+  "TST-04": [
+   {
+    "name": "the model selector changes the set-up between the solid and the hybrid model",
+    "ok": true,
+    "detail": {
+     "hy0": true,
+     "so1": true
+    }
+   },
+   {
+    "name": "calibration of a, n and the efficiencies; before/after overlay",
+    "ok": true
+   },
+   {
+    "name": "the calibration finds the a, n, c* and Cf efficiency the made-up firing was built with, each inside its 95 % interval",
+    "ok": true,
+    "detail": [
+     {
+      "id": "a",
+      "truth": 0.000198,
+      "value": 0.0001977905917219274,
+      "ci": [
+       0.00019658231810928763,
+       0.0001989988653345672
+      ],
+      "in": true
+     },
+     {
+      "id": "n",
+      "truth": 0.325,
+      "value": 0.3249261905969225,
+      "ci": [
+       0.32323554904032126,
+       0.3266168321535238
+      ],
+      "in": true
+     },
+     {
+      "id": "eta_cstar",
+      "truth": 0.93,
+      "value": 0.9302286200294907,
+      "ci": [
+       0.9295085035445199,
+       0.9309487365144615
+      ],
+      "in": true
+     },
+     {
+      "id": "eta_cf",
+      "truth": 0.96,
+      "value": 0.9600124031587334,
+      "ci": [
+       0.9599569448583071,
+       0.9600678614591597
+      ],
+      "in": true
+     }
+    ]
+   }
+  ],
+  "TST-07": [
+   {
+    "name": "every calibrated parameter stored with its standard error and 95 % interval (MC-06 form)",
+    "ok": true
+   }
+  ],
+  "TST-05": [
+   {
+    "name": "the measured curve exported as .eng and .rse (comment: measured thrust curve)",
+    "ok": true
+   }
+  ],
+  "UX-TD3": [
+   {
+    "name": "overlay, fitted parameters table, Apply to design (one undo step), Export .eng/.rse",
+    "ok": true
+   },
+   {
+    "name": "td_calibration: no empty value is written out as a word",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "td_calibration: no panel lies over another or is shorter than what it holds",
+    "ok": true,
+    "detail": []
+   }
+  ],
+  "TST-09": [
+   {
+    "name": "trim rule and point budget on the Calibration tab; the reduced curve keeps impulse and peak; .eng/.rse hold its points and the CG curve",
+    "ok": true
+   }
+  ]
+ },
+ "features": {
+  "law_curve_flux_span": true,
+  "dyer_spi_hem": true,
+  "of_shift": true,
+  "peak_pc_instant": true,
+  "events": true,
+  "hazard_flags_label": true,
+  "show_calculation": true,
+  "credibility_popover": true,
+  "units": true,
+  "drawings_export": true,
+  "tank_level_slider": true,
+  "stale_badge": true,
+  "apply_proposal_one_undo": true,
+  "import_preview_20_rows": true,
+  "column_mapping_units": true,
+  "tare_time_zero": true,
+  "reduced_kpis_residuals": true,
+  "burn_handles_drag": true,
+  "coldflow_cd": true,
+  "calibration_overlay": true,
+  "parameters_with_ci": true,
+  "apply_to_design_one_undo": true,
+  "export_eng_rse": true,
+  "trim_reduce_curve": true
+ },
+ "page_switch": {
+  "hybrid/Define": {
+   "first_ms": 26.599999999976717,
+   "later_ms": [
+    13.200000000011642,
+    13.799999999988358,
+    13.700000000011642,
+    13.099999999976717,
+    14.299999999988358,
+    13.799999999988358,
+    13.900000000023283,
+    14.100000000034925
+   ]
+  },
+  "hybrid/Review": {
+   "first_ms": 25.20000000001164,
+   "later_ms": [
+    46.09999999997672,
+    15.900000000023283,
+    16.099999999976717,
+    16.20000000001164,
+    16,
+    14.799999999988358,
+    16,
+    14.5
+   ]
+  },
+  "hybrid/Tank": {
+   "first_ms": 26.70000000001164,
+   "later_ms": [
+    15.900000000023283,
+    13.799999999988358,
+    14.799999999988358,
+    14.900000000023283,
+    12.799999999988358,
+    13.300000000046566,
+    13.899999999965075,
+    14.700000000011642
+   ]
+  },
+  "hybrid/Drawings": {
+   "first_ms": 16.5,
+   "later_ms": [
+    14.200000000011642,
+    14,
+    12.799999999988358,
+    12.899999999965075,
+    13.700000000011642,
+    13.099999999976717,
+    12.799999999988358,
+    11
+   ]
+  },
+  "test-data/Import": {
+   "first_ms": 29.599999999976717,
+   "later_ms": [
+    14.299999999988358,
+    13.700000000011642,
+    12.599999999976717,
+    10.400000000023283,
+    13.700000000011642,
+    12.700000000011642,
+    13.700000000011642,
+    13.799999999988358
+   ]
+  },
+  "test-data/Results": {
+   "first_ms": 43.399999999965075,
+   "later_ms": [
+    17.5,
+    17.20000000001164,
+    17.5,
+    18.399999999965075,
+    21.199999999953434,
+    18.099999999976717,
+    17.5,
+    16.79999999998836
+   ]
+  },
+  "test-data/Calibration": {
+   "first_ms": 39.79999999998836,
+   "later_ms": [
+    17,
+    16.899999999965075,
+    17.599999999976717,
+    22.5,
+    17.600000000034925,
+    18.800000000046566,
+    17.400000000023283,
+    17.5
+   ]
+  }
+ },
+ "contrast": {
+  "dark": {
+   "samples": 922,
+   "lines": 42,
+   "worst_text": 5.214736118699698,
+   "worst_line": 3.1737362257104644,
+   "worst_text_where": "hybrid/Define: button.seg \"Full\"",
+   "worst_line_where": "test-data/Results: input.filter-input \"\"",
+   "tabs": [
+    "hybrid/Define",
+    "hybrid/Review",
+    "hybrid/Tank",
+    "hybrid/Drawings",
+    "test-data/Import",
+    "test-data/Results",
+    "test-data/Calibration"
+   ],
+   "fails": []
+  },
+  "light": {
+   "samples": 922,
+   "lines": 42,
+   "worst_text": 5.168555560022562,
+   "worst_line": 3.179905398260312,
+   "worst_text_where": "hybrid/Define: button.seg \"Full\"",
+   "worst_line_where": "test-data/Results: input.filter-input \"\"",
+   "tabs": [
+    "hybrid/Define",
+    "hybrid/Review",
+    "hybrid/Tank",
+    "hybrid/Drawings",
+    "test-data/Import",
+    "test-data/Results",
+    "test-data/Calibration"
+   ],
+   "fails": []
+  },
+  "hc-dark": {
+   "samples": 922,
+   "lines": 42,
+   "worst_text": 7.998433220198195,
+   "worst_line": 18.422536070011546,
+   "worst_text_where": "hybrid/Define: button.seg \"Full\"",
+   "worst_line_where": "test-data/Results: input.filter-input \"\"",
+   "tabs": [
+    "hybrid/Define",
+    "hybrid/Review",
+    "hybrid/Tank",
+    "hybrid/Drawings",
+    "test-data/Import",
+    "test-data/Results",
+    "test-data/Calibration"
+   ],
+   "fails": []
+  },
+  "hc-light": {
+   "samples": 922,
+   "lines": 42,
+   "worst_text": 6.628103938980884,
+   "worst_line": 18.758462357639324,
+   "worst_text_where": "hybrid/Define: span \"Solved\"",
+   "worst_line_where": "test-data/Results: input.filter-input \"\"",
+   "tabs": [
+    "hybrid/Define",
+    "hybrid/Review",
+    "hybrid/Tank",
+    "hybrid/Drawings",
+    "test-data/Import",
+    "test-data/Results",
+    "test-data/Calibration"
+   ],
+   "fails": []
+  }
+ },
+ "keyboard": {
+  "tabs": {
+   "hybrid/Define": {
+    "focusable": 42,
+    "reached": 42,
+    "missed": []
+   },
+   "hybrid/Review": {
+    "focusable": 75,
+    "reached": 75,
+    "missed": []
+   },
+   "hybrid/Tank": {
+    "focusable": 41,
+    "reached": 41,
+    "missed": []
+   },
+   "hybrid/Drawings": {
+    "focusable": 44,
+    "reached": 44,
+    "missed": []
+   },
+   "test-data/Import": {
+    "focusable": 45,
+    "reached": 45,
+    "missed": []
+   },
+   "test-data/Results": {
+    "focusable": 95,
+    "reached": 95,
+    "missed": []
+   },
+   "test-data/Calibration": {
+    "focusable": 105,
+    "reached": 105,
+    "missed": []
+   }
+  },
+  "burn_handles_arrow_keys": true
+ },
+ "screenshots": [
+  "T20_hybrid_define.png",
+  "T20_hybrid_review.png",
+  "T20_hybrid_drawings.png",
+  "T20_hybrid_tank.png",
+  "T20_td_import.png",
+  "T20_td_results.png",
+  "T20_td_calibration.png"
+ ],
+ "notes": [],
+ "hazard_label": "guidance — not a safety analysis",
+ "all_console_errors": [],
+ "console_errors": 0,
+ "external_requests": 0,
+ "external_urls": [],
+ "ci": {
+  "run_id": "51587437539",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "a0c81ef1cefc6620f6f370e9aa11632028768470",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
