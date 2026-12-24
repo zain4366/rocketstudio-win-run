@@ -1,0 +1,1288 @@
+{
+ "source": "github-windows-cea",
+ "date": "2026-12-24 07:24:27",
+ "cpu_count": 4,
+ "errors": {},
+ "cea": "NASA CEA 3.3.4",
+ "library": {
+  "records": [
+   {
+    "id": "N2O/HTPB",
+    "cea": true,
+    "of": 7.0,
+    "pc_Pa": 3000000.0,
+    "eps": 8.0,
+    "solved": true,
+    "kind": "cea",
+    "source_tag": "NASA CEA 3.3.4",
+    "Tc_K": 3377.466867359552,
+    "cstar_m_s": 1605.6619245398463,
+    "Isp_vac_s": 284.08296506380407,
+    "warnings": 0,
+    "seconds": 0.0199
+   },
+   {
+    "id": "N2O/paraffin",
+    "cea": true,
+    "of": 8.0,
+    "pc_Pa": 3000000.0,
+    "eps": 8.0,
+    "solved": true,
+    "kind": "cea",
+    "source_tag": "NASA CEA 3.3.4",
+    "Tc_K": 3320.255093391595,
+    "cstar_m_s": 1606.361425360471,
+    "Isp_vac_s": 283.74852638628005,
+    "warnings": 0,
+    "seconds": 0.0058
+   },
+   {
+    "id": "N2O/ABS",
+    "cea": true,
+    "of": 6.0,
+    "pc_Pa": 3000000.0,
+    "eps": 8.0,
+    "solved": true,
+    "kind": "cea",
+    "source_tag": "NASA CEA 3.3.4",
+    "Tc_K": 3411.4067162516635,
+    "cstar_m_s": 1610.749219208064,
+    "Isp_vac_s": 282.4041266966252,
+    "warnings": 0,
+    "seconds": 0.0057
+   },
+   {
+    "id": "GOX/HTPB",
+    "cea": true,
+    "of": 2.3,
+    "pc_Pa": 3000000.0,
+    "eps": 8.0,
+    "solved": true,
+    "kind": "cea",
+    "source_tag": "NASA CEA 3.3.4",
+    "Tc_K": 3655.156155221176,
+    "cstar_m_s": 1781.3471485702566,
+    "Isp_vac_s": 319.1683670649586,
+    "warnings": 0,
+    "seconds": 0.0056
+   },
+   {
+    "id": "GOX/PMMA",
+    "cea": false,
+    "of": 1.6,
+    "pc_Pa": 3000000.0,
+    "eps": 8.0,
+    "status": "unavailable",
+    "reason": "PMMA's enthalpy of formation is unresolved (ingredients.json lists two candidates that differ by 450 kJ/mol); the pair is listed but refuses to solve until a value with a primary source is set",
+    "solved": false
+   },
+   {
+    "id": "KNSB",
+    "cea": true,
+    "of": 1.8571428571428572,
+    "pc_Pa": 6894757.293168,
+    "eps": 8.0,
+    "solved": true,
+    "kind": "cea",
+    "source_tag": "NASA CEA 3.3.4",
+    "Tc_K": 1601.356809310112,
+    "cstar_m_s": 911.2783379669605,
+    "Isp_vac_s": 163.5425697126895,
+    "warnings": 0,
+    "seconds": 0.007
+   },
+   {
+    "id": "KNDX",
+    "cea": true,
+    "of": 1.8571428571428572,
+    "pc_Pa": 6894757.293168,
+    "eps": 8.0,
+    "solved": true,
+    "kind": "cea",
+    "source_tag": "NASA CEA 3.3.4",
+    "Tc_K": 1711.2259689493706,
+    "cstar_m_s": 915.3296245660343,
+    "Isp_vac_s": 164.10256980557855,
+    "warnings": 0,
+    "seconds": 0.0066
+   },
+   {
+    "id": "KNER",
+    "cea": true,
+    "of": 1.8571428571428572,
+    "pc_Pa": 6894757.293168,
+    "eps": 8.0,
+    "solved": true,
+    "kind": "cea",
+    "source_tag": "NASA CEA 3.3.4",
+    "Tc_K": 1573.4717940797152,
+    "cstar_m_s": 916.6348370870886,
+    "Isp_vac_s": 164.49133446327482,
+    "warnings": 0,
+    "seconds": 0.0068
+   },
+   {
+    "id": "APCP generic",
+    "cea": true,
+    "of": 4.0,
+    "pc_Pa": 6894757.293168,
+    "eps": 10.0,
+    "solved": true,
+    "kind": "cea",
+    "source_tag": "NASA CEA 3.3.4",
+    "Tc_K": 2369.9895976491803,
+    "cstar_m_s": 1438.731283633696,
+    "Isp_vac_s": 251.09612372737146,
+    "warnings": 0,
+    "seconds": 0.0062
+   },
+   {
+    "id": "LOX/RP-1",
+    "cea": true,
+    "of": 2.6,
+    "pc_Pa": 7000000.0,
+    "eps": 20.0,
+    "solved": true,
+    "kind": "cea",
+    "source_tag": "NASA CEA 3.3.4",
+    "Tc_K": 3672.331578907021,
+    "cstar_m_s": 1793.631995410762,
+    "Isp_vac_s": 343.33528669466415,
+    "warnings": 0,
+    "seconds": 0.0037
+   },
+   {
+    "id": "LOX/LH2",
+    "cea": true,
+    "of": 6.0,
+    "pc_Pa": 7000000.0,
+    "eps": 20.0,
+    "solved": true,
+    "kind": "cea",
+    "source_tag": "NASA CEA 3.3.4",
+    "Tc_K": 3485.023295680118,
+    "cstar_m_s": 2304.5783474716827,
+    "Isp_vac_s": 435.8136970776359,
+    "warnings": 1,
+    "seconds": 0.0012
+   },
+   {
+    "id": "LOX/methane",
+    "cea": true,
+    "of": 3.4,
+    "pc_Pa": 7000000.0,
+    "eps": 20.0,
+    "solved": true,
+    "kind": "cea",
+    "source_tag": "NASA CEA 3.3.4",
+    "Tc_K": 3551.1980073781156,
+    "cstar_m_s": 1840.0484028499434,
+    "Isp_vac_s": 353.91732228076944,
+    "warnings": 0,
+    "seconds": 0.0038
+   },
+   {
+    "id": "LOX/ethanol",
+    "cea": true,
+    "of": 1.5,
+    "pc_Pa": 7000000.0,
+    "eps": 20.0,
+    "solved": true,
+    "kind": "cea",
+    "source_tag": "NASA CEA 3.3.4",
+    "Tc_K": 3300.746141345692,
+    "cstar_m_s": 1734.8784542619035,
+    "Isp_vac_s": 325.2760109080451,
+    "warnings": 1,
+    "seconds": 0.0035
+   },
+   {
+    "id": "LOX/IPA",
+    "cea": true,
+    "of": 1.6,
+    "pc_Pa": 7000000.0,
+    "eps": 20.0,
+    "solved": true,
+    "kind": "cea",
+    "source_tag": "NASA CEA 3.3.4",
+    "Tc_K": 3274.878661519042,
+    "cstar_m_s": 1742.2462374891213,
+    "Isp_vac_s": 324.2195730537234,
+    "warnings": 1,
+    "seconds": 0.0035
+   },
+   {
+    "id": "N2O/ethanol",
+    "cea": true,
+    "of": 4.0,
+    "pc_Pa": 7000000.0,
+    "eps": 20.0,
+    "solved": true,
+    "kind": "cea",
+    "source_tag": "NASA CEA 3.3.4",
+    "Tc_K": 3113.6711963150287,
+    "cstar_m_s": 1582.6819827998313,
+    "Isp_vac_s": 289.2934544504309,
+    "warnings": 1,
+    "seconds": 0.0057
+   },
+   {
+    "id": "N2O/IPA",
+    "cea": true,
+    "of": 4.5,
+    "pc_Pa": 7000000.0,
+    "eps": 20.0,
+    "solved": true,
+    "kind": "cea",
+    "source_tag": "NASA CEA 3.3.4",
+    "Tc_K": 3148.8000761396193,
+    "cstar_m_s": 1588.056349848318,
+    "Isp_vac_s": 289.8625372617,
+    "warnings": 1,
+    "seconds": 0.0059
+   },
+   {
+    "id": "H2O2/RP-1",
+    "cea": true,
+    "of": 7.0,
+    "pc_Pa": 7000000.0,
+    "eps": 20.0,
+    "solved": true,
+    "kind": "cea",
+    "source_tag": "NASA CEA 3.3.4",
+    "Tc_K": 2986.058600597218,
+    "cstar_m_s": 1666.2619244806808,
+    "Isp_vac_s": 317.45528003253764,
+    "warnings": 1,
+    "seconds": 0.0036
+   },
+   {
+    "id": "H2O2/ethanol",
+    "cea": true,
+    "of": 4.0,
+    "pc_Pa": 7000000.0,
+    "eps": 20.0,
+    "solved": true,
+    "kind": "cea",
+    "source_tag": "NASA CEA 3.3.4",
+    "Tc_K": 2871.3067592568073,
+    "cstar_m_s": 1647.0801561427838,
+    "Isp_vac_s": 309.5515639259026,
+    "warnings": 1,
+    "seconds": 0.0037
+   },
+   {
+    "id": "NTO/MMH",
+    "cea": true,
+    "of": 2.0,
+    "pc_Pa": 7000000.0,
+    "eps": 20.0,
+    "solved": true,
+    "kind": "cea",
+    "source_tag": "NASA CEA 3.3.4",
+    "Tc_K": 3363.601973851648,
+    "cstar_m_s": 1756.0310745294726,
+    "Isp_vac_s": 327.94213570483544,
+    "warnings": 1,
+    "seconds": 0.0055
+   },
+   {
+    "id": "NTO/UDMH",
+    "cea": true,
+    "of": 2.6,
+    "pc_Pa": 7000000.0,
+    "eps": 20.0,
+    "solved": true,
+    "kind": "cea",
+    "source_tag": "NASA CEA 3.3.4",
+    "Tc_K": 3429.0698158592827,
+    "cstar_m_s": 1726.7804822327316,
+    "Isp_vac_s": 326.8235618313356,
+    "warnings": 1,
+    "seconds": 0.0053
+   },
+   {
+    "id": "NTO/Aerozine-50",
+    "cea": true,
+    "of": 2.0,
+    "pc_Pa": 7000000.0,
+    "eps": 20.0,
+    "solved": true,
+    "kind": "cea",
+    "source_tag": "NASA CEA 3.3.4",
+    "Tc_K": 3363.5255154996744,
+    "cstar_m_s": 1746.838324327554,
+    "Isp_vac_s": 329.5294138739776,
+    "warnings": 1,
+    "seconds": 0.0051
+   }
+  ],
+  "liquids_solved_in_a_pair": {
+   "LOX": true,
+   "GOX": true,
+   "N2O": true,
+   "H2O2": true,
+   "NTO": true,
+   "RP-1": true,
+   "LH2": true,
+   "methane": true,
+   "ethanol": true,
+   "IPA": true,
+   "MMH": true,
+   "UDMH": true,
+   "Aerozine-50": true
+  },
+  "note": "liquids are solved as the default pairs of library.json liquid_defaults; GOX through GOX/HTPB"
+ },
+ "seconds": {
+  "library": 0.25,
+  "optimum": 0.2,
+  "published_solids": 0.01,
+  "fallback": 0.65,
+  "sweep": 1.77,
+  "cancel": 4.15
+ },
+ "optimum": [
+  {
+   "pair": "LOX/RP-1",
+   "of_opt": 2.56948413914969,
+   "isp_opt_s": 299.62144493557736,
+   "refined": true,
+   "at_edge": false,
+   "band": [
+    2.434962504308089,
+    2.712058520678856
+   ],
+   "band_rel": 0.0016666666666666668,
+   "swept": [
+    1.8,
+    3.2
+   ],
+   "points": 72,
+   "failed_points": 0,
+   "sources": [
+    {
+     "kind": "cea",
+     "points": 72,
+     "label": "NASA CEA 3.3.4",
+     "badge": null
+    }
+   ],
+   "seconds": 0.149,
+   "ref": {
+    "of": 2.56,
+    "isp_s": 300,
+    "case_id": "V-THERMO-20",
+    "citation": "Huzel, D.K., Huang, D.H., Design of Liquid Propellant Rocket Engines, 2nd ed., NASA SP-125, 1967 (public domain; NTRS 19710019929), Table 1-9, Theoretical Performance of Some High-Energy Cryogenic Liquid Rocket Bipropellant Combinations, p. 27",
+    "conditions": "Notes for Tables 1-7 to 1-10: pc = 1000 psia; exit = ambient = 14.7 psia (optimum sea-level expansion); infinite contraction ratio; adiabatic; isentropic expansion with shifting equilibrium; cryogens at their boiling point",
+    "tied_rows_of": [
+     2.4,
+     2.56
+    ],
+    "table_rows": [
+     [
+      2.0,
+      294
+     ],
+     [
+      2.4,
+      300
+     ],
+     [
+      2.56,
+      300
+     ],
+     [
+      2.73,
+      299
+     ]
+    ]
+   },
+   "t1_points": {
+    "n": 4,
+    "max_rel": 0.0,
+    "quantities": [
+     "Isp_amb_s",
+     "Isp_vac_s",
+     "cstar_m_s",
+     "Tc_K",
+     "gamma",
+     "M_kg_mol"
+    ],
+    "points": [
+     {
+      "of": 2.0,
+      "Isp_amb_s": 289.9369558733717,
+      "t1_Isp_amb_s": 289.9369558733717
+     },
+     {
+      "of": 2.4,
+      "Isp_amb_s": 298.8251372270944,
+      "t1_Isp_amb_s": 298.8251372270944
+     },
+     {
+      "of": 2.56,
+      "Isp_amb_s": 299.61905396848846,
+      "t1_Isp_amb_s": 299.61905396848846
+     },
+     {
+      "of": 2.73,
+      "Isp_amb_s": 298.9980890693843,
+      "t1_Isp_amb_s": 298.9980890693843
+     }
+    ],
+    "from": "engine/tests/golden/V-THERMO-20.json (T1 laptop NASA CEA values)"
+   },
+   "curve": {
+    "of": [
+     1.8,
+     1.82,
+     1.84,
+     1.86,
+     1.88,
+     1.9,
+     1.92,
+     1.94,
+     1.96,
+     1.98,
+     2.0,
+     2.02,
+     2.04,
+     2.06,
+     2.08,
+     2.1,
+     2.12,
+     2.14,
+     2.16,
+     2.18,
+     2.2,
+     2.22,
+     2.24,
+     2.26,
+     2.28,
+     2.3,
+     2.32,
+     2.34,
+     2.36,
+     2.38,
+     2.4,
+     2.42,
+     2.44,
+     2.46,
+     2.48,
+     2.5,
+     2.52,
+     2.54,
+     2.56,
+     2.58,
+     2.6,
+     2.62,
+     2.64,
+     2.66,
+     2.68,
+     2.7,
+     2.72,
+     2.73,
+     2.74,
+     2.76,
+     2.78,
+     2.8,
+     2.82,
+     2.84,
+     2.86,
+     2.88,
+     2.9,
+     2.92,
+     2.94,
+     2.96,
+     2.98,
+     3.0,
+     3.02,
+     3.04,
+     3.06,
+     3.08,
+     3.1,
+     3.12,
+     3.14,
+     3.16,
+     3.18,
+     3.2
+    ],
+    "Isp_amb_s": [
+     281.24366125420534,
+     282.2622117730243,
+     283.24555664146624,
+     284.19456010610145,
+     285.110026075754,
+     285.9927069814537,
+     286.84330642522553,
+     287.6624864012891,
+     288.45085027037834,
+     289.2089765286341,
+     289.9369558733717,
+     290.63619626797265,
+     291.3066815090763,
+     291.9488268374422,
+     292.5630452974918,
+     293.1496902364228,
+     293.70909873601846,
+     294.241589195454,
+     294.7474457808186,
+     295.2269349073809,
+     295.68030715414227,
+     296.1078091646769,
+     296.50965814270825,
+     296.88606565171625,
+     297.23724232588773,
+     297.5633707626019,
+     297.86464987821415,
+     298.1412709221053,
+     298.3934264574047,
+     298.6213157574474,
+     298.8251372270944,
+     299.0051079359377,
+     299.16145599417524,
+     299.2944272480021,
+     299.40429204378086,
+     299.49134084775125,
+     299.5559016508553,
+     299.5983373447878,
+     299.61905396848846,
+     299.61850547645423,
+     299.59720184902346,
+     299.5557105641241,
+     299.49466210884407,
+     299.4147545495906,
+     299.31674879766047,
+     299.2014679442886,
+     299.06978996202486,
+     298.9980890693843,
+     298.92263790602533,
+     298.7609673868476,
+     298.5857522907073,
+     298.397969837713,
+     298.1985861302811,
+     297.98854317763863,
+     297.76874807260316,
+     297.54006192218077,
+     297.30330509043864,
+     297.05923746207316,
+     296.808567779861,
+     296.5519512517152,
+     296.28999096571283,
+     296.0232400921769,
+     295.7522047611925,
+     295.4773471400854,
+     295.19908867651037,
+     294.9178133257376,
+     294.633870683959,
+     294.34757896773397,
+     294.0592243577138,
+     293.76907738556866,
+     293.4773745945727,
+     293.1843345849865
+    ]
+   }
+  },
+  {
+   "pair": "LOX/LH2",
+   "of_opt": 4.0527107606337225,
+   "isp_opt_s": 389.1682357264459,
+   "refined": true,
+   "at_edge": false,
+   "band": [
+    3.635497013346957,
+    4.503965108775266
+   ],
+   "band_rel": 0.0012787723785166241,
+   "swept": [
+    3.0,
+    6.0
+   ],
+   "points": 62,
+   "failed_points": 0,
+   "sources": [
+    {
+     "kind": "cea",
+     "points": 62,
+     "label": "NASA CEA 3.3.4",
+     "badge": null
+    }
+   ],
+   "seconds": 0.043,
+   "ref": {
+    "of": 4.02,
+    "isp_s": 391,
+    "case_id": "V-THERMO-21",
+    "citation": "Huzel, D.K., Huang, D.H., Design of Liquid Propellant Rocket Engines, 2nd ed., NASA SP-125, 1967 (public domain; NTRS 19710019929), Table 1-10, Theoretical Performance of Some Very-High-Energy Cryogenic Liquid Rocket Bipropellant Combinations, p. 27",
+    "conditions": "Notes for Tables 1-7 to 1-10: pc = 1000 psia; exit = ambient = 14.7 psia (optimum sea-level expansion); infinite contraction ratio; adiabatic; isentropic expansion with shifting equilibrium; cryogens at their boiling point",
+    "tied_rows_of": [
+     4.02
+    ],
+    "table_rows": [
+     [
+      4.02,
+      391
+     ]
+    ]
+   },
+   "t1_points": {
+    "n": 1,
+    "max_rel": 0.0,
+    "quantities": [
+     "Isp_amb_s",
+     "Isp_vac_s",
+     "cstar_m_s",
+     "Tc_K",
+     "gamma",
+     "M_kg_mol"
+    ],
+    "points": [
+     {
+      "of": 4.02,
+      "Isp_amb_s": 389.1654254075463,
+      "t1_Isp_amb_s": 389.1654254075463
+     }
+    ],
+    "from": "engine/tests/golden/V-THERMO-21.json (T1 laptop NASA CEA values)"
+   },
+   "curve": {
+    "of": [
+     3.0,
+     3.05,
+     3.1,
+     3.15,
+     3.2,
+     3.25,
+     3.3,
+     3.35,
+     3.4,
+     3.45,
+     3.5,
+     3.55,
+     3.6,
+     3.65,
+     3.7,
+     3.75,
+     3.8,
+     3.85,
+     3.9,
+     3.95,
+     4.0,
+     4.02,
+     4.05,
+     4.1,
+     4.15,
+     4.2,
+     4.25,
+     4.3,
+     4.35,
+     4.4,
+     4.45,
+     4.5,
+     4.55,
+     4.6,
+     4.65,
+     4.7,
+     4.75,
+     4.8,
+     4.85,
+     4.9,
+     4.95,
+     5.0,
+     5.05,
+     5.1,
+     5.15,
+     5.2,
+     5.25,
+     5.3,
+     5.35,
+     5.4,
+     5.45,
+     5.5,
+     5.55,
+     5.6,
+     5.65,
+     5.7,
+     5.75,
+     5.8,
+     5.85,
+     5.9,
+     5.95,
+     6.0
+    ],
+    "Isp_amb_s": [
+     385.52217888435956,
+     385.9010354793393,
+     386.2545070932737,
+     386.583522278926,
+     386.8889983393685,
+     387.1718059778859,
+     387.43274649506884,
+     387.67261224227514,
+     387.8921176074056,
+     388.09196699786145,
+     388.27282347093336,
+     388.435315790289,
+     388.5800413843489,
+     388.70756866498107,
+     388.8184363182151,
+     388.9131584872945,
+     388.9922236957227,
+     389.05609683934205,
+     389.1052237167024,
+     389.1400203756259,
+     389.16089052582134,
+     389.1654254075463,
+     389.1682164264748,
+     389.1623621993696,
+     389.1436746234002,
+     389.1124845178274,
+     389.0691060932454,
+     389.0138394422723,
+     388.9469708152398,
+     388.8687707856827,
+     388.7794996315494,
+     388.6794017946587,
+     388.56813550720113,
+     388.44711109961173,
+     388.31592708872535,
+     388.17478615092017,
+     388.0238753111667,
+     387.86337546191993,
+     387.6934580461983,
+     387.5142800702716,
+     387.32599593098655,
+     387.12874399493234,
+     386.9226591727182,
+     386.70786811450176,
+     386.4844828705166,
+     386.25261560157554,
+     386.0123616894202,
+     385.76382453687245,
+     385.5070757604086,
+     385.2421936821916,
+     384.9692524436489,
+     384.68830847650764,
+     384.3994186142209,
+     384.1026326957293,
+     383.79798479397044,
+     383.485513266051,
+     383.1652375520085,
+     382.83717887804346,
+     382.5013516716885,
+     382.15775363252175,
+     381.80638834172555,
+     381.44723904728556
+    ]
+   }
+  }
+ ],
+ "published_solids": [
+  {
+   "id": "KNSB",
+   "ref": {
+    "Tc_K": 1600.0,
+    "cstar_m_s": 911.0,
+    "pc_Pa": 6895000.0,
+    "of": 1.8571428571428572,
+    "citation": "Delft Aerospace Rocket Engineering (DARE), 'MSc thesis on KNO3 sugar propellants', dare.tudelft.nl/msc-thesis-on-kno3-sugar-propellants/, summarising M. C. Olde, MSc thesis, TU Delft, 2019: KNSB theoretical adiabatic flame temperature 1600 K, characteristic velocity 911 m/s at 6.895 MPa (oxidizer/fuel 65/35 by mass)."
+   },
+   "source_tag": "NASA CEA 3.3.4",
+   "kind": "cea",
+   "ours": {
+    "Tc_K": 1601.3572546886667,
+    "cstar_m_s": 911.2783689680113
+   },
+   "rel": {
+    "Tc_K": 0.0008482841804166696,
+    "cstar_m_s": 0.0003055641800343032
+   }
+  },
+  {
+   "id": "KNDX",
+   "ref": {
+    "Tc_K": 1710.0,
+    "cstar_m_s": 912.0,
+    "pc_Pa": 6894757.293168,
+    "of": 1.8571428571428572,
+    "citation": "R. Nakka, Experimental Rocketry Web Site, 'KN-Dextrose (KNDX) propellant chemistry and performance characteristics', nakka-rocketry.net/dexchem.html, properties table: combustion temperature, theoretical at 1000 psia, 1710 K; characteristic exhaust velocity, theoretical, 912 m/s (PROPEP results, oxidizer/fuel 65/35, anhydrous dextrose)."
+   },
+   "source_tag": "NASA CEA 3.3.4",
+   "kind": "cea",
+   "ours": {
+    "Tc_K": 1711.2259689493706,
+    "cstar_m_s": 915.3296245660343
+   },
+   "rel": {
+    "Tc_K": 0.0007169409060646513,
+    "cstar_m_s": 0.0036509041294236185
+   }
+  }
+ ],
+ "fallback": {
+  "cases": [
+   {
+    "name": "cea_available",
+    "kind": "cea",
+    "label": "NASA CEA 3.3.4",
+    "badge": null,
+    "badge_shown": "VERIFIED",
+    "method_id": "thermo.cea.rocket.shifting",
+    "Isp_vac_s": 343.33528669466415,
+    "cstar_m_s": 1793.631995410762,
+    "Tc_K": 3672.331578907021,
+    "warnings": []
+   },
+   {
+    "name": "physics_refusal",
+    "kind": null,
+    "error_code": "FROZEN_CONDENSED_UNSUPPORTED",
+    "error": "frozen flow is not available for propellants with condensed products"
+   },
+   {
+    "name": "cea_removed_table",
+    "kind": "table",
+    "label": "Embedded table (LOX/RP-1): NASA CEA 3.3.4, shifting equilibrium, infinite-area combustor, 15 x 9 grid computed by tools/t7/make_tables.py --cea; includes the T1 nodes of V-THERMO-10",
+    "badge": "ESTIMATE",
+    "badge_shown": "ESTIMATE",
+    "method_id": "thermo.table.interpolated",
+    "Isp_vac_s": 343.33528669466415,
+    "cstar_m_s": 1793.631995410762,
+    "Tc_K": 3672.331578907021,
+    "warnings": [
+     "embedded table used instead of NASA CEA: transport properties and species are not available",
+     "not used: NASA CEA: NASA CEA (pip package 'cea') is not installed"
+    ]
+   },
+   {
+    "name": "no_table_screening",
+    "kind": "screening",
+    "label": "Screening estimate (ideal constant-gamma rocket) from reference values: run_T7 probe record: reference values typed in for the screening tier (not a real propellant)",
+    "badge": "ESTIMATE",
+    "badge_shown": "ESTIMATE",
+    "method_id": "thermo.screening.ideal",
+    "Isp_vac_s": 265.6511043463539,
+    "cstar_m_s": 1525.135890654068,
+    "Tc_K": 2900.0,
+    "warnings": [
+     "screening estimate: chamber temperature, molar mass and gamma are the reference values at 6.9e+06 Pa; their change with chamber pressure is not modelled",
+     "screening estimate used: transport properties and species are not available",
+     "not used: NASA CEA: the propellant is defined by reference performance only (no formula)",
+     "not used: embedded table: none for a reference-performance propellant"
+    ]
+   }
+  ],
+  "estimate_badges": {
+   "n": 15,
+   "with_estimate": 15,
+   "not_fallback": []
+  },
+  "cea_import_in_child": "CEA_MISSING",
+  "extra": [
+   {
+    "name": "table 2.2 2e+06",
+    "kind": "table",
+    "label": "Embedded table (LOX/RP-1): NASA CEA 3.3.4, shifting equilibrium, infinite-area combustor, 15 x 9 grid computed by tools/t7/make_tables.py --cea; includes the T1 nodes of V-THERMO-10",
+    "badge": "ESTIMATE",
+    "badge_shown": "ESTIMATE",
+    "method_id": "thermo.table.interpolated",
+    "Isp_vac_s": 335.75402672928897,
+    "cstar_m_s": 1788.4001480180643,
+    "Tc_K": 3378.2683599098023,
+    "warnings": [
+     "embedded table used instead of NASA CEA: transport properties and species are not available",
+     "not used: NASA CEA: NASA CEA (pip package 'cea') is not installed"
+    ]
+   },
+   {
+    "name": "table 2.2 7e+06",
+    "kind": "table",
+    "label": "Embedded table (LOX/RP-1): NASA CEA 3.3.4, shifting equilibrium, infinite-area combustor, 15 x 9 grid computed by tools/t7/make_tables.py --cea; includes the T1 nodes of V-THERMO-10",
+    "badge": "ESTIMATE",
+    "badge_shown": "ESTIMATE",
+    "method_id": "thermo.table.interpolated",
+    "Isp_vac_s": 336.9199535830453,
+    "cstar_m_s": 1806.099957728545,
+    "Tc_K": 3514.105692100067,
+    "warnings": [
+     "embedded table used instead of NASA CEA: transport properties and species are not available",
+     "not used: NASA CEA: NASA CEA (pip package 'cea') is not installed"
+    ]
+   },
+   {
+    "name": "table 2.2 1.5e+07",
+    "kind": "table",
+    "label": "Embedded table (LOX/RP-1): NASA CEA 3.3.4, shifting equilibrium, infinite-area combustor, 15 x 9 grid computed by tools/t7/make_tables.py --cea; includes the T1 nodes of V-THERMO-10",
+    "badge": "ESTIMATE",
+    "badge_shown": "ESTIMATE",
+    "method_id": "thermo.table.interpolated",
+    "Isp_vac_s": 337.4596156142797,
+    "cstar_m_s": 1814.7707136083209,
+    "Tc_K": 3589.0760060682273,
+    "warnings": [
+     "embedded table used instead of NASA CEA: transport properties and species are not available",
+     "not used: NASA CEA: NASA CEA (pip package 'cea') is not installed"
+    ]
+   },
+   {
+    "name": "table 2.6 2e+06",
+    "kind": "table",
+    "label": "Embedded table (LOX/RP-1): NASA CEA 3.3.4, shifting equilibrium, infinite-area combustor, 15 x 9 grid computed by tools/t7/make_tables.py --cea; includes the T1 nodes of V-THERMO-10",
+    "badge": "ESTIMATE",
+    "badge_shown": "ESTIMATE",
+    "method_id": "thermo.table.interpolated",
+    "Isp_vac_s": 340.4575239826113,
+    "cstar_m_s": 1767.8421570788896,
+    "Tc_K": 3492.832260736416,
+    "warnings": [
+     "embedded table used instead of NASA CEA: transport properties and species are not available",
+     "not used: NASA CEA: NASA CEA (pip package 'cea') is not installed"
+    ]
+   },
+   {
+    "name": "table 2.6 7e+06",
+    "kind": "table",
+    "label": "Embedded table (LOX/RP-1): NASA CEA 3.3.4, shifting equilibrium, infinite-area combustor, 15 x 9 grid computed by tools/t7/make_tables.py --cea; includes the T1 nodes of V-THERMO-10",
+    "badge": "ESTIMATE",
+    "badge_shown": "ESTIMATE",
+    "method_id": "thermo.table.interpolated",
+    "Isp_vac_s": 343.33528669466415,
+    "cstar_m_s": 1793.631995410762,
+    "Tc_K": 3672.331578907021,
+    "warnings": [
+     "embedded table used instead of NASA CEA: transport properties and species are not available",
+     "not used: NASA CEA: NASA CEA (pip package 'cea') is not installed"
+    ]
+   },
+   {
+    "name": "table 2.6 1.5e+07",
+    "kind": "table",
+    "label": "Embedded table (LOX/RP-1): NASA CEA 3.3.4, shifting equilibrium, infinite-area combustor, 15 x 9 grid computed by tools/t7/make_tables.py --cea; includes the T1 nodes of V-THERMO-10",
+    "badge": "ESTIMATE",
+    "badge_shown": "ESTIMATE",
+    "method_id": "thermo.table.interpolated",
+    "Isp_vac_s": 344.80030886074957,
+    "cstar_m_s": 1808.3042544416649,
+    "Tc_K": 3781.7419385650355,
+    "warnings": [
+     "embedded table used instead of NASA CEA: transport properties and species are not available",
+     "not used: NASA CEA: NASA CEA (pip package 'cea') is not installed"
+    ]
+   },
+   {
+    "name": "table 3.0 2e+06",
+    "kind": "table",
+    "label": "Embedded table (LOX/RP-1): NASA CEA 3.3.4, shifting equilibrium, infinite-area combustor, 15 x 9 grid computed by tools/t7/make_tables.py --cea; includes the T1 nodes of V-THERMO-10",
+    "badge": "ESTIMATE",
+    "badge_shown": "ESTIMATE",
+    "method_id": "thermo.table.interpolated",
+    "Isp_vac_s": 336.3164073754479,
+    "cstar_m_s": 1731.7186885583164,
+    "Tc_K": 3511.5283350929,
+    "warnings": [
+     "embedded table used instead of NASA CEA: transport properties and species are not available",
+     "not used: NASA CEA: NASA CEA (pip package 'cea') is not installed"
+    ]
+   },
+   {
+    "name": "table 3.0 7e+06",
+    "kind": "table",
+    "label": "Embedded table (LOX/RP-1): NASA CEA 3.3.4, shifting equilibrium, infinite-area combustor, 15 x 9 grid computed by tools/t7/make_tables.py --cea; includes the T1 nodes of V-THERMO-10",
+    "badge": "ESTIMATE",
+    "badge_shown": "ESTIMATE",
+    "method_id": "thermo.table.interpolated",
+    "Isp_vac_s": 340.54302419659615,
+    "cstar_m_s": 1759.0257844844002,
+    "Tc_K": 3702.222051423947,
+    "warnings": [
+     "embedded table used instead of NASA CEA: transport properties and species are not available",
+     "not used: NASA CEA: NASA CEA (pip package 'cea') is not installed"
+    ]
+   },
+   {
+    "name": "table 3.0 1.5e+07",
+    "kind": "table",
+    "label": "Embedded table (LOX/RP-1): NASA CEA 3.3.4, shifting equilibrium, infinite-area combustor, 15 x 9 grid computed by tools/t7/make_tables.py --cea; includes the T1 nodes of V-THERMO-10",
+    "badge": "ESTIMATE",
+    "badge_shown": "ESTIMATE",
+    "method_id": "thermo.table.interpolated",
+    "Isp_vac_s": 342.9598207624349,
+    "cstar_m_s": 1775.1312807235947,
+    "Tc_K": 3821.6639478037077,
+    "warnings": [
+     "embedded table used instead of NASA CEA: transport properties and species are not available",
+     "not used: NASA CEA: NASA CEA (pip package 'cea') is not installed"
+    ]
+   },
+   {
+    "name": "table KNSB 2e+06",
+    "kind": "table",
+    "label": "Embedded table (KNSB): NASA CEA 3.3.4, shifting equilibrium, infinite-area combustor, 16 x 10 grid computed by tools/t7/make_tables.py --cea; includes the T1 nodes of V-THERMO-15",
+    "badge": "ESTIMATE",
+    "badge_shown": "ESTIMATE",
+    "method_id": "thermo.table.interpolated",
+    "Isp_vac_s": 163.35449178421771,
+    "cstar_m_s": 909.3245060768465,
+    "Tc_K": 1576.8146440410671,
+    "warnings": [
+     "embedded table used instead of NASA CEA: transport properties and species are not available",
+     "not used: NASA CEA: NASA CEA (pip package 'cea') is not installed"
+    ]
+   },
+   {
+    "name": "table KNSB 6e+06",
+    "kind": "table",
+    "label": "Embedded table (KNSB): NASA CEA 3.3.4, shifting equilibrium, infinite-area combustor, 16 x 10 grid computed by tools/t7/make_tables.py --cea; includes the T1 nodes of V-THERMO-15",
+    "badge": "ESTIMATE",
+    "badge_shown": "ESTIMATE",
+    "method_id": "thermo.table.interpolated",
+    "Isp_vac_s": 163.52868605295723,
+    "cstar_m_s": 911.140846014312,
+    "Tc_K": 1599.4147524496213,
+    "warnings": [
+     "embedded table used instead of NASA CEA: transport properties and species are not available",
+     "not used: NASA CEA: NASA CEA (pip package 'cea') is not installed"
+    ]
+   },
+   {
+    "name": "screening 2e+06",
+    "kind": "screening",
+    "label": "Screening estimate (ideal constant-gamma rocket) from reference values: run_T7 probe record: reference values typed in for the screening tier (not a real propellant)",
+    "badge": "ESTIMATE",
+    "badge_shown": "ESTIMATE",
+    "method_id": "thermo.screening.ideal",
+    "Isp_vac_s": 265.6511043463539,
+    "cstar_m_s": 1525.135890654068,
+    "Tc_K": 2900.0,
+    "warnings": [
+     "screening estimate: chamber temperature, molar mass and gamma are the reference values at 6.9e+06 Pa; their change with chamber pressure is not modelled",
+     "screening estimate used: transport properties and species are not available",
+     "not used: NASA CEA: the propellant is defined by reference performance only (no formula)",
+     "not used: embedded table: none for a reference-performance propellant"
+    ]
+   },
+   {
+    "name": "screening 8e+06",
+    "kind": "screening",
+    "label": "Screening estimate (ideal constant-gamma rocket) from reference values: run_T7 probe record: reference values typed in for the screening tier (not a real propellant)",
+    "badge": "ESTIMATE",
+    "badge_shown": "ESTIMATE",
+    "method_id": "thermo.screening.ideal",
+    "Isp_vac_s": 265.6511043463539,
+    "cstar_m_s": 1525.135890654068,
+    "Tc_K": 2900.0,
+    "warnings": [
+     "screening estimate: chamber temperature, molar mass and gamma are the reference values at 6.9e+06 Pa; their change with chamber pressure is not modelled",
+     "screening estimate used: transport properties and species are not available",
+     "not used: NASA CEA: the propellant is defined by reference performance only (no formula)",
+     "not used: embedded table: none for a reference-performance propellant"
+    ]
+   }
+  ],
+  "how": "cea_removed_table and no_table_screening ran in a child process where `import cea` fails (sys.modules['cea'] = None before any import); every case went through core.pipeline.solve"
+ },
+ "sweep": {
+  "points": 400,
+  "workers": 4,
+  "pool_vs_serial_max_rel": 0.0,
+  "values_compared": 2800,
+  "serial_s": 0.8804615999999896,
+  "pool_s": 0.8927622999999869,
+  "failed_points": 0,
+  "failed_examples": [],
+  "sources": [
+   {
+    "kind": "cea",
+    "points": 400,
+    "label": "NASA CEA 3.3.4",
+    "badge": null
+   }
+  ],
+  "heat_map": {
+   "cells": 400,
+   "finite": 400,
+   "of": [
+    1.8,
+    3.4,
+    25
+   ],
+   "pc_Pa": [
+    1000000.0,
+    20000000.0,
+    16
+   ],
+   "isp_vac_min_s": 318.5992574772398,
+   "isp_vac_max_s": 345.73688459963114
+  },
+  "optimum_of_by_pc": [
+   [
+    1000000.0,
+    2.53086331733195,
+    338.77089665471914,
+    false
+   ],
+   [
+    1221055.3000675682,
+    2.5432941028601572,
+    339.26824383441686,
+    false
+   ],
+   [
+    1490976.0458230989,
+    2.5556609368647485,
+    339.76177722044235,
+    false
+   ],
+   [
+    1820564.2030260803,
+    2.5680629084001123,
+    340.24809486696176,
+    false
+   ],
+   [
+    2223009.5692182835,
+    2.581356548148743,
+    340.7339603533826,
+    false
+   ],
+   [
+    2714417.6165949064,
+    2.594184170400876,
+    341.2136962755043,
+    false
+   ],
+   [
+    3314454.017339987,
+    2.606877293250462,
+    341.6894815616075,
+    false
+   ],
+   [
+    4047131.644703234,
+    2.619812035860758,
+    342.1604844410231,
+    false
+   ],
+   [
+    4941771.544836058,
+    2.6324856418894855,
+    342.6262403125497,
+    false
+   ],
+   [
+    6034176.336545163,
+    2.6458283771826747,
+    343.0853719560771,
+    false
+   ],
+   [
+    7368062.997280773,
+    2.659010163245356,
+    343.54146585711624,
+    false
+   ],
+   [
+    8996812.374061419,
+    2.6722581790900732,
+    343.9922754004099,
+    false
+   ],
+   [
+    10985605.433061179,
+    2.685189778670195,
+    344.43755545287047,
+    false
+   ],
+   [
+    13414031.738490423,
+    2.698204618581548,
+    344.87722961404586,
+    false
+   ],
+   [
+    16379274.549558306,
+    2.7116547910193627,
+    345.3101123511101,
+    false
+   ],
+   [
+    20000000.0,
+    2.7250082746244555,
+    345.7388064979483,
+    false
+   ]
+  ]
+ },
+ "cancel": {
+  "cancel_ms": [
+   36.713400000024876,
+   15.961700000019619,
+   26.49470000000065,
+   13.546500000018113,
+   26.45069999999805
+  ],
+  "progress_after_cancel": 0,
+  "workers_alive_after": 0,
+  "runs": [
+   {
+    "cancel_ms": 36.713400000024876,
+    "final_event": "cancelled",
+    "events_before_cancel": 6,
+    "events_after_cancelled": 0,
+    "worker_processes": 2,
+    "alive_after": 0,
+    "progress_at_cancel": null
+   },
+   {
+    "cancel_ms": 15.961700000019619,
+    "final_event": "cancelled",
+    "events_before_cancel": 6,
+    "events_after_cancelled": 0,
+    "worker_processes": 2,
+    "alive_after": 0,
+    "progress_at_cancel": null
+   },
+   {
+    "cancel_ms": 26.49470000000065,
+    "final_event": "cancelled",
+    "events_before_cancel": 6,
+    "events_after_cancelled": 0,
+    "worker_processes": 2,
+    "alive_after": 0,
+    "progress_at_cancel": null
+   },
+   {
+    "cancel_ms": 13.546500000018113,
+    "final_event": "cancelled",
+    "events_before_cancel": 6,
+    "events_after_cancelled": 0,
+    "worker_processes": 2,
+    "alive_after": 0,
+    "progress_at_cancel": null
+   },
+   {
+    "cancel_ms": 26.45069999999805,
+    "final_event": "cancelled",
+    "events_before_cancel": 6,
+    "events_after_cancelled": 0,
+    "worker_processes": 2,
+    "alive_after": 0,
+    "progress_at_cancel": null
+   }
+  ],
+  "sweep_after_cancels": "done"
+ },
+ "ci": {
+  "run_id": "51535368614",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "a77c6a3ff89f2ea3d24a6ffda1e6e6356291ee38",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
