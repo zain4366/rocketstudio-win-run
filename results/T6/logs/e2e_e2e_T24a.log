@@ -1,0 +1,13 @@
+launch_T6 e2e: app pid 6880, CDP port 9333
+17:38:55 -- switch
+17:39:04 -- rules
+17:39:15 -- score
+17:39:47 -- charges
+17:40:19 -- contrast
+17:40:33 contrast dark: 210 texts, worst text 5.21 (certification/Rocketry Challenge: button.seg "Full"), worst line 3.41 (structures/Charge & vents: select#ch-pin-2b120797-bf68-4952-884c-3654fa60b331.text-field "#4-40 nylon 6/6 screw#6-32 nyl")
+17:40:36 contrast light: 210 texts, worst text 5.17 (certification/Rocketry Challenge: button.seg "Full"), worst line 3.47 (structures/Charge & vents: button#ch-to-pack.btn "In the level 3 package")
+17:40:39 contrast hc-dark: 210 texts, worst text 8.00 (certification/Rocketry Challenge: button.seg "Full"), worst line 19.80 (structures/Charge & vents: select#ch-pin-2b120797-bf68-4952-884c-3654fa60b331.text-field "#4-40 nylon 6/6 screw#6-32 nyl")
+17:40:42 contrast hc-light: 210 texts, worst text 6.63 (structures/Charge & vents: span "Solved"), worst line 21.00 (structures/Charge & vents: select#ch-pin-2b120797-bf68-4952-884c-3654fa60b331.text-field "#4-40 nylon 6/6 screw#6-32 nyl")
+17:40:42 -- keyboard
+17:40:57 e2e_T24a: 64 assertions, 0 failed; features failed: none; 0 console errors, 0 stray words, 0 external requests
+launch_T6 e2e: node exit 0, 18 app processes seen
