@@ -1,0 +1,60 @@
+........................................................................ [  5%]
+........................................................................ [ 11%]
+........................................................................ [ 17%]
+........................................................................ [ 23%]
+........................................................................ [ 29%]
+........................................................................ [ 35%]
+........................................................................ [ 41%]
+........................................................................ [ 47%]
+........................................................................ [ 53%]
+........................................................................ [ 59%]
+........................................................................ [ 65%]
+........................................................................ [ 71%]
+........................................................................ [ 77%]
+........................................................................ [ 83%]
+........................................................................ [ 89%]
+........................................................................ [ 95%]
+.........................................................                [100%]
+============================== warnings summary ===============================
+engine/tests/unit/test_t23_staging.py::test_solved_flight_reports_the_stages
+  D:\a\_temp\w\venv\Lib\site-packages\rocketpy\simulation\flight.py:610: UnstableRocketWarning: The rocket has a negative static margin (-0.09 cal) at motor ignition (t=0), indicating an aerodynamically unstable configuration. Check the placement of fins and nose cone relative to the center of mass.
+    self.rocket.warn_if_unstable()
+
+engine/tests/unit/test_t25_api.py::test_the_competition_checks_over_http
+  D:\a\_temp\w\venv\Lib\site-packages\rocketpy\mathutils\_calc\polation_1d.py:119: RuntimeWarning: divide by zero encountered in divide
+    self._slopes = np.diff(self._y) / np.diff(self._x)
+
+engine/tests/unit/test_t25_api.py::test_the_competition_checks_over_http
+engine/tests/unit/test_t25_cert.py::test_a_flown_rocket_is_read_right
+engine/tests/unit/test_t25_reports.py::test_numbers_are_the_formatters_on_their_page[full_review]
+  D:\a\_temp\w\venv\Lib\site-packages\rocketpy\mathutils\_calc\polation_1d.py:119: RuntimeWarning: invalid value encountered in divide
+    self._slopes = np.diff(self._y) / np.diff(self._x)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================ slowest 25 durations =============================
+33.92s call     engine/tests/unit/test_t21_mc.py::test_autostop_stops_where_the_rule_says_and_repeats
+13.11s call     engine/tests/unit/test_t21_mc.py::test_split_adds_up
+12.17s call     engine/tests/unit/test_api_mc_t16.py::test_cancel_keeps_runs_and_resume
+11.86s call     engine/tests/unit/test_t21_mc.py::test_sensitivity_small_run
+7.70s setup    engine/tests/unit/test_t25_cert.py::test_a_flown_rocket_is_read_right
+7.44s setup    engine/tests/unit/test_t25_reports.py::test_numbers_are_the_formatters_on_their_page[full_review]
+5.41s call     engine/tests/unit/test_t25_reports.py::test_a_plugin_marks_every_page[flight]
+5.03s call     engine/tests/unit/test_api_mc_t16.py::test_run_live_runs_field_cards_ceiling
+4.36s call     engine/tests/unit/test_t25_api.py::test_a_flight_with_a_plugin_is_marked_everywhere
+3.47s call     engine/tests/unit/test_t23_staging.py::test_6dof_equals_the_closed_form_and_the_books_balance[two_boosters]
+3.45s call     engine/tests/unit/test_t23_staging.py::test_6dof_equals_the_closed_form_and_the_books_balance[coast_then_air_start]
+3.20s call     engine/tests/unit/test_t21_propulsion_api.py::test_motor_only_monte_carlo_and_linearised
+3.00s call     engine/tests/unit/test_t23_staging.py::test_short_burns_are_not_stepped_over
+2.84s call     engine/tests/unit/test_hybrid_pipeline_api.py::test_cli_solves_hybrid
+2.37s call     engine/tests/unit/test_t25_api.py::test_the_competition_checks_over_http
+2.28s call     engine/tests/unit/test_t25_cert.py::test_a_fin_without_a_thickness_says_so
+2.25s call     engine/tests/unit/test_t25_api.py::test_the_agent_server_over_http
+1.88s setup    engine/tests/unit/test_t17_reports.py::test_numbers_are_the_formatters_on_their_page[solid_motor]
+1.80s call     engine/tests/unit/test_t17_flycard.py::test_complete_card
+1.73s call     engine/tests/unit/test_nozzle_module.py::test_summerfield_on_the_nozzle_page_equals_the_motor_flag[Finocyl]
+1.68s call     engine/tests/unit/test_t17_flycard.py::test_stale_named_on_the_report[flight_card]
+1.65s call     engine/tests/unit/test_solid_contours.py::test_map_shapes_store_polylines_and_the_view_makes_no_fast_marching_call[Star]
+1.65s call     engine/tests/unit/test_t17_flycard.py::test_card_fields_stale_nothing_and_unset_is_byte_identical
+1.65s call     engine/tests/unit/test_t17_flycard.py::test_stale_named_on_the_report[flight]
+1.62s call     engine/tests/unit/test_hybrid_pipeline_api.py::test_pipeline_solve_and_stale_on_throat_and_thermo
+1209 passed, 2 deselected, 5 warnings in 233.60s (0:03:53)
