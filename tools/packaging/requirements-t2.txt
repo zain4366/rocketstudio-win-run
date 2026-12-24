@@ -1,0 +1,7 @@
+# T2 build venv only (D:\rocket\venv-t2), on top of engine\requirements.txt. Exact pins.
+# RocketPy: TEMPORARY pin for the packaging spike (latest on PyPI, 2026-07-22); T3 chooses and
+# records the real pin in ADR-006 and moves it to engine\requirements.txt (verify_T0 C3 keeps
+# rocketpy a TODO there until then). MIT licence (docs/licences.md).
+rocketpy==1.13.0
+# PyInstaller: build tool, GPL-2.0-or-later with the Bootloader Exception (docs/licences.md).
+pyinstaller==6.22.3
