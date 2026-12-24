@@ -1,0 +1,25 @@
+installing D:\a\rocketstudio-win-run\rocketstudio-win-run\build\T2\installer\RocketStudio_0.1.0_x64-setup.exe into C:\Users\runneradmin\AppData\Local\Programs\rocketstudio-T18-clean (the post-install warm-up runs now)
+first launch after the install (about 20 s; do not touch the window)
+run 1: report yes, default routes 1, 13 processes, orphans after kill 0
+engines ready after the first launch: thermo 0.546 s, flight 1.338 s (verify_T18 I3: <= 8 s)
+checking the examples in the installed app (a few minutes; do not touch the window)
+l1-generic-h: {"flight":"done","recovery":"done"} 214 values, max rel 0.00e+0, equal true
+l2-generic-j: {"flight":"done","recovery":"done"} 218 values, max rel 0.00e+0, equal true
+l3-generic-m: {"flight":"done","recovery":"done"} 218 values, max rel 0.00e+0, equal true
+knsb-dual-deploy: {"solid":"done","flight":"done","recovery":"done"} 325 values, max rel 0.00e+0, equal true
+rocketpy-valetudo: {"flight":"done","recovery":"done"} 214 values, max rel 0.00e+0, equal true
+bundled motors: no snapshot in this build, listed 0, ok undefined
+clean_check: 5 of 5 examples equal their goldens; PDF yes; errors 0
+
+NOW THE KEYBOARD-ONLY WALKTHROUGH. The script puts the mouse pointer on the taskbar; do not touch the mouse or the touchpad
+  until the walkthrough ends (a pointer resting over the window gets pointer events whenever the page under it changes).
+  1. On Home, press Tab until the card "KNSB motor with dual deployment" is focused, then Enter.
+  2. On Solid Motor, press Ctrl+Enter (Solve) and wait for the results.
+  3. Press Ctrl+K, type Rocket Designer, press Enter.
+  4. Press Ctrl+K, type Go to Flight, press Enter, then Ctrl+Enter (Run flight); wait for the apogee.
+  5. Press Ctrl+K, type Reports, press Enter, then Ctrl+Enter (Export PDF).
+The banner at the bottom counts the steps. When it says 5 of 5, close the app with Alt+F4.
+
+walkthrough: 0 pointer events, steps open_example -> solve_motor -> design -> flight -> pdf; examples equal to their goldens: 5 of 5; PDF yes
+Written: D:\a\rocketstudio-win-run\rocketstudio-win-run\results\T18\owner\clean_install.json, keyboard_walkthrough.json, keyboard_walkthrough.pdf
+Done. Sign back in to your own account and run, from D:\rocket\rocketstudio:  tools\run_T18.ps1 -Stage verify   then   tools\run_T18.ps1 -Stage push

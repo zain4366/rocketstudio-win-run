@@ -1,0 +1,61 @@
+{
+ "pointer_events": 0,
+ "key_events": 97,
+ "steps_done": [
+  "open_example",
+  "solve_motor",
+  "design",
+  "flight",
+  "pdf"
+ ],
+ "events": [
+  {
+   "t_ms": 16070,
+   "step": "open_example",
+   "note": "knsb-dual-deploy"
+  },
+  {
+   "t_ms": 20010,
+   "step": "solve_motor",
+   "note": "solid"
+  },
+  {
+   "t_ms": 22166,
+   "step": "design",
+   "note": "Rocket Designer shown with the solved motor"
+  },
+  {
+   "t_ms": 30013,
+   "step": "flight",
+   "note": "flight solved"
+  },
+  {
+   "t_ms": 34750,
+   "step": "pdf",
+   "note": "KNSB_motor_with_dual_deployment_flight.pdf"
+  }
+ ],
+ "pages": [
+  "solid",
+  "designer",
+  "flight",
+  "reports"
+ ],
+ "pdf": "KNSB_motor_with_dual_deployment_flight.pdf",
+ "pdf_path": "C:\\Users\\runneradmin\\Downloads\\KNSB_motor_with_dual_deployment_flight.pdf",
+ "started_ms": 1798118637707,
+ "ended_ms": 1798118672458,
+ "pointer_detail": {},
+ "ci": {
+  "run_id": "51587437539",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "a0c81ef1cefc6620f6f370e9aa11632028768470",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 26 Model 2 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
