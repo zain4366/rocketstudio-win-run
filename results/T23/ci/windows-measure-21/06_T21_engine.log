@@ -1,0 +1,28 @@
+-- sobol_ishigami
+   54.1 s
+-- lhs
+   1.2 s
+-- correlation
+   7.7 s
+-- tst08
+   0.3 s
+-- sol12_constant
+   0.1 s
+-- sol12_zero
+   9.8 s
+-- old_projects
+   45.4 s
+-- autostop
+   band 0.005 workers 1: stop k 883 (run 883), repeat 883
+   band 0.005 workers 2: stop k 883 (run 883), repeat 883
+   band 0.01 workers 1: stop k 799 (run 799), repeat 799
+   band 0.01 workers 2: stop k 799 (run 799), repeat 799
+   292.1 s
+-- sensitivity
+   360.4 s
+-- mc06
+D:\a\_temp\w\venv\Lib\site-packages\rocketpy\mathutils\_calc\polation_1d.py:119: RuntimeWarning: invalid value encountered in divide
+  self._slopes = np.diff(self._y) / np.diff(self._x)
+   528.1 s
+-- module
+   2.4 s
