@@ -1,0 +1,7 @@
+launch_T6 e2e: app pid 3360, CDP port 9333
+12:08:45 contrast dark: 922 texts, worst text 5.21 (hybrid/Define: button.seg "Full"), worst line 3.17
+12:08:52 contrast light: 922 texts, worst text 5.17 (hybrid/Define: button.seg "Full"), worst line 3.18
+12:08:59 contrast hc-dark: 922 texts, worst text 8.00 (hybrid/Define: button.seg "Full"), worst line 18.42
+12:09:06 contrast hc-light: 922 texts, worst text 6.63 (hybrid/Define: span "Solved"), worst line 18.76
+12:09:41 e2e_T20: 44 assertions, 0 failed; features failed: none; 0 console errors
+launch_T6 e2e: node exit 0, 15 app processes seen
