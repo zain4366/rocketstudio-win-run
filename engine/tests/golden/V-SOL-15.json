@@ -1,0 +1,36 @@
+{
+ "case": "V-SOL-15",
+ "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-24T17:06:03.682Z",
+ "tolerance_rel": 1e-09,
+ "engines": {},
+ "points": [
+  {
+   "key": "hand gamma 1.4 Mach 0.5",
+   "values": {
+    "mach": 0.5000000000000002
+   }
+  },
+  {
+   "key": "hand gamma 1.4 Mach 0.7",
+   "values": {
+    "mach": 0.7000000000000002
+   }
+  },
+  {
+   "key": "hand gamma 1.2 Mach 0.5",
+   "values": {
+    "mach": 0.5000000251231429
+   }
+  },
+  {
+   "key": "three BATES segments",
+   "values": {
+    "mach_at_ignition": [
+     0.05551844452146895,
+     0.11159204275447884,
+     0.16882273032158998
+    ]
+   }
+  }
+ ]
+}

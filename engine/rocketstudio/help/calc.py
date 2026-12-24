@@ -287,8 +287,18 @@ entry("solid-kpi-pc_max", "Peak chamber pressure", "p_c = \\left(K_n\\, a\\, \\r
 entry("solid-kpi-isp", "Specific impulse", "I_{sp} = \\frac{I_t}{m_p\\, g_0}", ("sutton9_ch2",),
       lambda s, c: [I("I_t", "Total impulse", _sk(s, "total_impulse"), "impulse"), I("m_p", "Propellant mass", _sk(s, "propellant_mass"), "mass")],
       lambda s, c: (_sk(s, "isp"), "isp", None), G0)
+
+
+def _grain_density(s: Src):
+    """The motor's propellant density; of several propellants (SOL-14, T21a) mass over volume of the whole grain."""
+    by = s.solid().get("by_segment") or {}
+    if by.get("mixed"):
+        return sum(p["propellant_mass_kg"] for p in by["propellants"]) / sum(p["propellant_mass_kg"] / p["density_kg_m3"] for p in by["propellants"])
+    return (s.inputs("solid").get("propellant") or {}).get("density_kg_m3")
+
+
 entry("solid-kpi-propellant_mass", "Propellant mass", "m_p = \\rho_p\\, V_{grain}", ("sutton9_ch12",),
-      lambda s, c: [I("\\rho_p", "Propellant density", ((s.inputs("solid").get("propellant") or {}).get("density_kg_m3")), "density"),
+      lambda s, c: [I("\\rho_p", "Propellant density", _grain_density(s), "density"),
                     I("L^*", "Mean L*", (s.solid().get("summary") or {}).get("lstar_mean_m"), "length")],
       lambda s, c: (_sk(s, "propellant_mass"), "mass", None))
 

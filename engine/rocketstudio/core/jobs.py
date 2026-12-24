@@ -2,8 +2,10 @@
 
 A job runs a function `fn(ctx, **params)` on a worker thread. The JobContext gives it
 `progress(fraction, message)`, `check_cancelled()` (raises JobCancelled once cancel was asked)
-and `on_cancel(callback)` (e.g. kill an engine worker process for a hard stop). Every state change
-and progress report is an event with a per-manager increasing sequence number:
+and `on_cancel(callback)` (e.g. kill an engine worker process for a hard stop). A job that stores
+something calls `seal()` once it is stored: from then on a cancel is refused, as for a finished job,
+so a job never says "cancelled" about a change that stays. Every state change and progress report is
+an event with a per-manager increasing sequence number:
 
     queued -> started -> progress* -> done | failed | cancelled
 
@@ -55,6 +57,7 @@ class Job:
     finished: float | None = None
     events: list[dict] = field(default_factory=list)
     cancel_requested: bool = False
+    sealed: bool = False
     cancel_hooks: list[Callable[[], None]] = field(default_factory=list)
 
     def as_dict(self) -> dict[str, Any]:
@@ -78,6 +81,14 @@ class JobContext:
     def check_cancelled(self) -> None:
         if self._job.cancel_requested:
             raise JobCancelled(self._job.id)
+
+    def seal(self) -> None:
+        """What the job stored now stays: a cancel that comes later is refused. One that came first raises JobCancelled here, and its
+        hooks have run or are running, so the change can still be taken back (motors.library.commit)."""
+        with self._m._lock:
+            if self._job.cancel_requested:
+                raise JobCancelled(self._job.id)
+            self._job.sealed = True
 
     def progress(self, fraction: float, message: str = "") -> None:
         f = min(1.0, max(0.0, float(fraction)))
@@ -156,24 +167,20 @@ class JobManager:
             ev = self._emit_locked(job, "started")
         self._notify(job.id, ev)
         ctx = JobContext(self, job)
+        result, err, state = None, None, "done"
         try:
             result = fn(ctx, **params)
-            with self._lock:
-                if job.cancel_requested:
-                    job.state, etype, data = "cancelled", "cancelled", {}
-                else:
-                    job.state, job.result, job.progress = "done", result, 1.0
-                    etype, data = "done", {}
         except JobCancelled:
-            with self._lock:
-                job.state, etype, data = "cancelled", "cancelled", {}
+            state = "cancelled"
         except BaseException as exc:  # noqa: BLE001 - every failure becomes a job error
-            err = _error_dict(exc)
-            with self._lock:
-                job.state, job.error, etype, data = "failed", err, "failed", {"error": err}
-        with self._lock:
-            job.finished = time.time()
-            ev = self._emit_locked(job, etype, data)
+            state, err = "failed", _error_dict(exc)
+        with self._lock:                                 # the state, the end time and the event in one step: nobody sees one without the others
+            if state == "done" and job.cancel_requested:
+                state = "cancelled"
+            if state == "done":
+                job.result, job.progress = result, 1.0
+            job.state, job.error, job.finished = state, err, time.time()
+            ev = self._emit_locked(job, state, {"error": err} if err else {})
         self._notify(job.id, ev)
 
     def get(self, job_id: str) -> Job:
@@ -184,10 +191,10 @@ class JobManager:
         return job
 
     def cancel(self, job_id: str) -> bool:
-        """Request cancel. True if the job was queued or running; False if already finished."""
+        """Request cancel. True if the job was queued or running; False if it has finished or stored its change (seal)."""
         job = self.get(job_id)
         with self._lock:
-            if job.state in TERMINAL or job.cancel_requested:
+            if job.state in TERMINAL or job.cancel_requested or job.sealed:
                 return False
             job.cancel_requested = True
             hooks = list(job.cancel_hooks)

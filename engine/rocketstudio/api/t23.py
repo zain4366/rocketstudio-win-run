@@ -317,6 +317,9 @@ def simulations_job(sc: Any, ctx: Any, ids: list[str]) -> dict:
     from ..core.appinfo import utc_now
     from ..flight import simtable
     from ..io import project_file
+    from ..plugins import PluginError
+    from ..plugins import process as plugin_process
+    from .engines import EngineError
     from .worker import pipeline_solve
     ctx.on_cancel(lambda: getattr(sc.engines, "interrupt", lambda n: None)("flight"))
     done = []
@@ -335,10 +338,17 @@ def simulations_job(sc: Any, ctx: Any, ids: list[str]) -> dict:
             sc.session.put_simulation_run(rid, simtable.record(row, h, None, no, utc_now()))
             done.append({"id": rid, "status": "aborted"})
             continue
-        args = {"document": project_file.dumps(simtable.project_of(p, row)), "module": "flight", "use_cache": True, "force": False, "store": "default"}
+        rp = simtable.project_of(p, row)
+        args = {"document": project_file.dumps(rp), "module": "flight", "use_cache": True, "force": False, "store": "default"}
         try:
             ctx.check_cancelled()
-            res = _worker(sc, ctx, "pipeline_solve", args, lambda: pipeline_solve({**args, "store": None}, None, ctx), step)
+            if plugin_process.needed(rp, "flight"):                # T25 (FLT-16): a plugin that is stopped ends its row, not the table
+                try:
+                    res = plugin_process.request(sc, ctx, args, lambda m: step(float(m.get("fraction", 0.0) or 0.0), str(m.get("message", ""))))
+                except (EngineError, PluginError) as exc:
+                    res = {"outcomes": [{"module": "flight", "status": "failed", "error": exc.as_dict()}]}
+            else:
+                res = _worker(sc, ctx, "pipeline_solve", args, lambda: pipeline_solve({**args, "store": None}, None, ctx), step)
             ctx.check_cancelled()
         except JobCancelled:
             sc.session.put_simulation_run(rid, simtable.record(row, h, None, None, utc_now()))

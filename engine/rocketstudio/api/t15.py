@@ -71,6 +71,9 @@ def _view(values: dict | None, status: str | None) -> dict:
     if not values or "summary" not in values:
         return {}
     out = {k: copy.deepcopy(v) for k, v in values.items() if k not in ("series",)}
+    from ..plugins import marks_of
+    if marks_of(values):
+        out["marks"] = marks_of(values)                                               # T25 (FLT-16)
     s = values.get("series") or {}
     V = s.get("vars") or {}
     cols = {k: V[k] for k in ("altitude", "x_east", "y_north", "range") if k in V}
@@ -96,7 +99,7 @@ def _credibility(view: dict | None) -> dict | None:
     m = view.get("method") or {}
     return {"badge": view.get("badge"), "method_id": f"flight.{view.get('engine') or '6dof'}", "method_title": m.get("name"),
             "reference": ref_text("rocketpy2021"), "error": {}, "tolerance": {}, "validated_range": {}, "out_of_range": [],
-            "verification": [], "input_sources": {}}
+            "verification": [], "input_sources": {}, **({"marks": view["marks"]} if view.get("marks") else {})}                         # T25 (FLT-16)
 
 
 def state(sc: Any) -> dict:
@@ -161,22 +164,26 @@ def _full(model) -> dict:
         out = {}
         for k in type(m).model_fields:
             v = getattr(m, k)
-            out[k] = walk(v) if isinstance(v, BaseModel) else copy.deepcopy(v)
+            out[k] = walk(v) if isinstance(v, BaseModel) else [walk(x) if isinstance(x, BaseModel) else copy.deepcopy(x) for x in v] if isinstance(v, list) else copy.deepcopy(v)
         return out
     return walk(model)
 
 
 def solve(sc: Any, body: dict) -> dict:
     """POST /v1/flight/solve: create missing inputs (one undo step; the environment from the SET-04 default), then the job."""
-    from ..flight import environment
+    from ..core.settings_file import module_defaults
     from .session import SessionError
     if _design(sc) is None:
         raise RouteError("NO_ROCKET", "the project has no rocket yet", "the flight flies the project's rocket", "build or import a rocket first",
                          "design", status=409)
     missing = {m: {} for m in ("aero", "recovery", "flight") if sc.session.inputs_of(m) is None}
+    prefs = sc.prefs.get() or {}
+    for m in ("flight", "mc"):
+        if m in missing:
+            missing[m] = module_defaults(prefs, m)                                          # T25 (SET-03): {} unless the user set defaults of their own
     if sc.session.inputs_of("environment") is None:
         try:
-            missing["environment"] = environment.from_site_default((sc.prefs.get() or {}).get("launch_site"))
+            missing["environment"] = module_defaults(prefs, "environment")
         except Exception:  # noqa: BLE001 - a bad stored default never blocks a flight: ISA defaults
             missing["environment"] = {}
     try:
