@@ -9,7 +9,11 @@ import * as jobs from "./jobs.js";
 import { buildFrame, route, registerPage, pollEngines, detectGpu, bindShellKeys, shell, renderSidebar, renderTopbar } from "./shell.js";
 import { install as installKeys } from "./shortcuts.js";
 import { modulePage } from "./pages/module.js";
-import { homePage, settingsPage, diagnosticsPage } from "./pages/misc.js";
+import { homePage } from "./pages/home.js";
+import { diagnosticsPage } from "./pages/misc.js";
+import { installContextMenus } from "./components/context_menu.js";
+import * as recovery from "./recovery.js";
+import * as agent from "./agent.js";
 
 // QA-03: every uncaught error goes to the local crash log (never off the machine)
 window.addEventListener("error", (e) => reportCrash(e.error || e.message, "window error"));
@@ -17,7 +21,7 @@ window.addEventListener("unhandledrejection", (e) => reportCrash(e.reason, "unha
 
 registerPage("module", modulePage);
 registerPage("home", homePage);
-registerPage("settings", settingsPage);
+registerPage("settings", (id, p) => import("./pages/settings.js").then((m) => m.settingsPage(id, p)));         // T25
 registerPage("diagnostics", diagnosticsPage);
 registerPage("gallery", () => import("./pages/gallery.js").then((m) => m.galleryPage()));
 // T7: the Propellants page loads when it is first opened (its code never slows the first paint)
@@ -53,6 +57,8 @@ async function start() {
   T.frame = performance.now();
   installKeys();
   bindShellKeys();
+  installContextMenus();                 // T25 (SH-07)
+  renderTopbar();                        // the buttons name their shortcuts, which exist only now
   window.addEventListener("hashchange", () => { route(); });
   await route();
   T.route = performance.now();
@@ -66,6 +72,8 @@ async function start() {
   prefs.load().then(() => { renderSidebar(); renderTopbar(); }).catch(() => {});
   project.refresh().catch(() => {});
   pollEngines();
+  recovery.start();                      // T25 (SH-08): the copy of an earlier run, if one is left
+  agent.start();                         // T25 (API-04): the question of an AI agent
   setTimeout(detectGpu, 400);           // WebGPU adapter query after first paint (never blocks start-up)
   // The Solid Motor, Nozzle and Aerodynamics page code is fetched once the shell is idle, so their first
   // visit (often during a running job) only builds the page (UX-PF1 page switch < 150 ms; T12 laptop round 1:
@@ -73,7 +81,7 @@ async function start() {
   // T13: the Rocket Designer and its wizard too (UX-PF1 first visit, verify_T13 S1)
   // T14: Structures & Recovery too (verify_T14 P1)
   setTimeout(() => { for (const m of ["./pages/solid.js", "./pages/nozzle.js", "./pages/aero.js", "./pages/designer.js", "./pages/wizard.js", "./pages/structures.js", "./pages/flight.js", "./pages/mc.js",
-    "./pages/reports.js", "./pages/report_view.js", "./pages/simple.js", "./pages/flyday.js", "./pages/explorer.js", "./pages/help.js", "./katex.js", "./walkthrough.js"]) import(m).catch(() => {});
+    "./pages/reports.js", "./pages/report_view.js", "./pages/simple.js", "./pages/flyday.js", "./pages/explorer.js", "./pages/help.js", "./pages/settings.js", "./pages/settings_more.js", "./pages/packs.js", "./katex.js", "./walkthrough.js"]) import(m).catch(() => {});
     // T18: KaTeX and its fonts too, so the first equation drawn (a methods page, Show calculation) does not load them on a click
     setTimeout(() => { import("./katex.js").then((k) => k.warm()).catch(() => {}); }, 1500); }, 2500);
   api.get("/v1/status").then((s) => {

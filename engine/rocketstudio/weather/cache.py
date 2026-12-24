@@ -97,6 +97,20 @@ class Cache:
                 n += 1
         return n
 
+    def summary(self) -> dict[str, dict[str, Any]]:
+        """{source: {files, bytes, last_download_utc}} of what lies here (Settings, Online data; T25, SET-06)."""
+        out: dict[str, dict[str, Any]] = {}
+        if self.root is None:
+            return out
+        tiles = [p for p in (self.root / "terrain").glob("*.*") if p.suffix in (".head", ".tile")] if (self.root / "terrain").is_dir() else []
+        for e in self.entries():
+            src = str(e.get("source") or str(e["id"]).split("_")[0])
+            r = out.setdefault(src, {"files": 0, "bytes": sum(p.stat().st_size for p in tiles) if src == "terrain" else 0, "last_download_utc": None})
+            r["files"] += 1
+            r["bytes"] += (self.root / "weather" / f"{e['id']}.json").stat().st_size
+            r["last_download_utc"] = max(filter(None, (r["last_download_utc"], e.get("downloaded_utc"))), default=None)
+        return out
+
     def elevation(self, lat: float, lon: float) -> float | None:
         """The terrain height from a tile that is already on this computer; None when it is not."""
         if self.root is None:

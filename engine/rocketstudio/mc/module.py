@@ -36,6 +36,7 @@ from typing import Any, Literal
 
 from pydantic import ConfigDict, Field, field_validator, model_validator
 
+from .. import plugins
 from ..design.inputs import AsGiven
 from . import params as P
 from . import runner, stats
@@ -179,6 +180,13 @@ def nominal_of(design: dict, ml: dict | None, env: dict, flight_values: dict) ->
             "device_ids": [d["id"] for d in devs], "configuration": cfg}
 
 
+def refuse_plugins(rows: Any) -> None:
+    """T25 (FLT-16): a thousand flights would run somebody's program a thousand times, in processes without the plugins' guard."""
+    if rows:
+        raise plugins.PluginError("PLUGINS_NOT_IN_MC", "the Monte Carlo does not fly plugins", "its flights run many at a time in processes that load no plugin, and without the plugin "
+                                  "they would be other flights than the nominal one", "take the plugins out of the flight, then run the Monte Carlo", "flight.plugins")
+
+
 def build_case(upstream: dict, inputs: McInputs) -> dict:
     """MC-02: everything a run needs (rocketstudio.mc.runner), from the solved upstream modules."""
     from ..core.modules import ModuleError
@@ -186,6 +194,7 @@ def build_case(upstream: dict, inputs: McInputs) -> dict:
     if not isinstance(fv.get("flown_inputs"), dict):
         raise ModuleError("FLIGHT_BEFORE_T16", "the flight result does not say which inputs it was flown with",
                           "it was solved before the Monte Carlo existed", "run the flight again", "flight")
+    refuse_plugins(fv.get("plugins") or fv["flown_inputs"].get("plugins"))
     design = (upstream.get("design") or {}).get("design")
     if not isinstance(design, dict):
         raise ModuleError("NO_DESIGN_RESULT", "the design result carries no rocket", fix="solve the design again", field="design")
