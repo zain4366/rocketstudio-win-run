@@ -1,0 +1,1816 @@
+{
+ "source": "github-windows-webview2",
+ "date": "2026-12-24T14:42:42.609Z",
+ "ids": {
+  "HOME-01": [
+   {
+    "name": "hero: the app, its version and the versions of the engines",
+    "ok": true,
+    "detail": [
+     "App 0.1.0",
+     "Thermochemistry NASA CEA 3.3.4",
+     "Flight RocketPy 1.13.0",
+     "Own solvers 0.1.0"
+    ]
+   },
+   {
+    "name": "the 'Offline ready' badge",
+    "ok": true
+   }
+  ],
+  "UX-H1": [
+   {
+    "name": "hero: the app, its version and the versions of the engines",
+    "ok": true,
+    "detail": [
+     "App 0.1.0",
+     "Thermochemistry NASA CEA 3.3.4",
+     "Flight RocketPy 1.13.0",
+     "Own solvers 0.1.0"
+    ]
+   },
+   {
+    "name": "the 'Offline ready' badge",
+    "ok": true
+   },
+   {
+    "name": "nothing on a page of T25 is wider than its box",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "every new page is walked with Tab",
+    "ok": true
+   },
+   {
+    "name": "no page shows a bare 'null', 'undefined' or 'NaN'",
+    "ok": true,
+    "detail": []
+   }
+  ],
+  "HOME-03": [
+   {
+    "name": "project strip: rocket, motor and flight, each with its solve state",
+    "ok": true,
+    "detail": [
+     {
+      "cls": "home-cur-item cur-rocket",
+      "state": "solved",
+      "shapes": 12,
+      "label": "Side view of KNSB motor with dual deployment",
+      "name": "KNSB motor with dual deployment"
+     },
+     {
+      "cls": "home-cur-item cur-motor",
+      "state": "solved",
+      "shapes": 13,
+      "label": "Motor section of KNSB-54-4G",
+      "name": "KNSB-54-4G"
+     },
+     {
+      "cls": "home-cur-item cur-flight",
+      "state": "solved",
+      "shapes": 0,
+      "label": null,
+      "name": "flight set up"
+     }
+    ]
+   },
+   {
+    "name": "the rocket from the side, drawn to scale",
+    "ok": true,
+    "detail": {
+     "cls": "home-cur-item cur-rocket",
+     "state": "solved",
+     "shapes": 12,
+     "label": "Side view of KNSB motor with dual deployment",
+     "name": "KNSB motor with dual deployment"
+    }
+   },
+   {
+    "name": "the motor in section",
+    "ok": true,
+    "detail": {
+     "cls": "home-cur-item cur-motor",
+     "state": "solved",
+     "shapes": 13,
+     "label": "Motor section of KNSB-54-4G",
+     "name": "KNSB-54-4G"
+    }
+   }
+  ],
+  "UX-H2": [
+   {
+    "name": "project strip: rocket, motor and flight, each with its solve state",
+    "ok": true,
+    "detail": [
+     {
+      "cls": "home-cur-item cur-rocket",
+      "state": "solved",
+      "shapes": 12,
+      "label": "Side view of KNSB motor with dual deployment",
+      "name": "KNSB motor with dual deployment"
+     },
+     {
+      "cls": "home-cur-item cur-motor",
+      "state": "solved",
+      "shapes": 13,
+      "label": "Motor section of KNSB-54-4G",
+      "name": "KNSB-54-4G"
+     },
+     {
+      "cls": "home-cur-item cur-flight",
+      "state": "solved",
+      "shapes": 0,
+      "label": null,
+      "name": "flight set up"
+     }
+    ]
+   },
+   {
+    "name": "the rocket from the side, drawn to scale",
+    "ok": true,
+    "detail": {
+     "cls": "home-cur-item cur-rocket",
+     "state": "solved",
+     "shapes": 12,
+     "label": "Side view of KNSB motor with dual deployment",
+     "name": "KNSB motor with dual deployment"
+    }
+   },
+   {
+    "name": "the motor in section",
+    "ok": true,
+    "detail": {
+     "cls": "home-cur-item cur-motor",
+     "state": "solved",
+     "shapes": 13,
+     "label": "Motor section of KNSB-54-4G",
+     "name": "KNSB-54-4G"
+    }
+   },
+   {
+    "name": "five headline numbers, equal to the solved results",
+    "ok": true,
+    "detail": {
+     "k": {
+      "impulse": "1,012 N·s",
+      "isp": "141.6 s",
+      "apogee": "1,612 m",
+      "margin": "3.11 cal",
+      "landing": "523.1 m"
+     },
+     "want": {
+      "impulse": "1,012 N·s",
+      "isp": "141.6 s",
+      "apogee": "1,612 m",
+      "margin": "3.11 cal",
+      "landing": "523.1 m"
+     }
+    }
+   }
+  ],
+  "UX-H3": [
+   {
+    "name": "workflow lanes with states and when each page was last used",
+    "ok": true,
+    "detail": [
+     {
+      "id": "propellants",
+      "state": "not started",
+      "used": ""
+     },
+     {
+      "id": "solid",
+      "state": "solved",
+      "used": ""
+     },
+     {
+      "id": "hybrid",
+      "state": "not started",
+      "used": ""
+     },
+     {
+      "id": "liquid",
+      "state": "not started",
+      "used": ""
+     },
+     {
+      "id": "nozzle",
+      "state": "not started",
+      "used": ""
+     },
+     {
+      "id": "test-data",
+      "state": "not started",
+      "used": ""
+     },
+     {
+      "id": "motor-library",
+      "state": "solved",
+      "used": ""
+     },
+     {
+      "id": "designer",
+      "state": "solved",
+      "used": "used just now"
+     },
+     {
+      "id": "aero",
+      "state": "solved",
+      "used": ""
+     },
+     {
+      "id": "structures",
+      "state": "not started",
+      "used": ""
+     },
+     {
+      "id": "flight",
+      "state": "solved",
+      "used": "used just now"
+     },
+     {
+      "id": "monte-carlo",
+      "state": "not started",
+      "used": ""
+     },
+     {
+      "id": "optimize",
+      "state": "not started",
+      "used": ""
+     },
+     {
+      "id": "certification",
+      "state": "no solver",
+      "used": "used just now"
+     },
+     {
+      "id": "flight-card",
+      "state": "no solver",
+      "used": ""
+     }
+    ]
+   }
+  ],
+  "HOME-02": [
+   {
+    "name": "recent projects with a picture",
+    "ok": true,
+    "detail": {
+     "saved": 200,
+     "recent": "KNSB motor with dual deployment\nD:\\a\\_temp\\w\\user_T25\\e2e_T25_recent.rocketstudio\n2026-12-24 14:43:21 UTC"
+    }
+   },
+   {
+    "name": "a recent project opens with one click",
+    "ok": true,
+    "detail": "D:\\a\\_temp\\w\\user_T25\\e2e_T25_recent.rocketstudio"
+   },
+   {
+    "name": "every example has its picture",
+    "ok": true,
+    "detail": [
+     [
+      "l1-generic-h",
+      8
+     ],
+     [
+      "l2-generic-j",
+      11
+     ],
+     [
+      "l3-generic-m",
+      11
+     ],
+     [
+      "knsb-dual-deploy",
+      11
+     ],
+     [
+      "rocketpy-valetudo",
+      9
+     ],
+     [
+      "hybrid-n2o-htpb-blowdown",
+      9
+     ],
+     [
+      "hybrid-gox-htpb-regulated",
+      7
+     ],
+     [
+      "three-stage-model",
+      17
+     ]
+    ]
+   },
+   {
+    "name": "quick launch: new project, open, demo",
+    "ok": true
+   }
+  ],
+  "UX-H4": [
+   {
+    "name": "recent projects with a picture",
+    "ok": true,
+    "detail": {
+     "saved": 200,
+     "recent": "KNSB motor with dual deployment\nD:\\a\\_temp\\w\\user_T25\\e2e_T25_recent.rocketstudio\n2026-12-24 14:43:21 UTC"
+    }
+   },
+   {
+    "name": "a recent project opens with one click",
+    "ok": true,
+    "detail": "D:\\a\\_temp\\w\\user_T25\\e2e_T25_recent.rocketstudio"
+   },
+   {
+    "name": "every example has its picture",
+    "ok": true,
+    "detail": [
+     [
+      "l1-generic-h",
+      8
+     ],
+     [
+      "l2-generic-j",
+      11
+     ],
+     [
+      "l3-generic-m",
+      11
+     ],
+     [
+      "knsb-dual-deploy",
+      11
+     ],
+     [
+      "rocketpy-valetudo",
+      9
+     ],
+     [
+      "hybrid-n2o-htpb-blowdown",
+      9
+     ],
+     [
+      "hybrid-gox-htpb-regulated",
+      7
+     ],
+     [
+      "three-stage-model",
+      17
+     ]
+    ]
+   },
+   {
+    "name": "quick launch: new project, open, demo",
+    "ok": true
+   }
+  ],
+  "UX-SE1": [
+   {
+    "name": "the sections stand in a list on the left",
+    "ok": true,
+    "detail": [
+     "Appearance",
+     "Units",
+     "Solvers",
+     "Launch site defaults",
+     "Libraries & data folder",
+     "Online data",
+     "GPU",
+     "Reports",
+     "Safety checks",
+     "Plugins",
+     "AI agents",
+     "Shortcuts",
+     "Advanced"
+    ]
+   },
+   {
+    "name": "search finds a setting by its words, opens its section and puts the focus on it",
+    "ok": true,
+    "detail": {
+     "hits": [
+      "Launch site of a new project · Settings, Launch site defaults"
+     ],
+     "at": {
+      "section": "Launch site defaults",
+      "found": "launch_site",
+      "focus": "set-site-elevation_m"
+     }
+    }
+   },
+   {
+    "name": "the preview card shows the theme at once",
+    "ok": true,
+    "detail": {
+     "a0": {
+      "accent": "rgb(59, 130, 246)",
+      "card": "rgb(17, 24, 39)",
+      "curves": 2,
+      "width": "1.6",
+      "points": 0,
+      "grid": 5
+     },
+     "a1": {
+      "accent": "rgb(37, 99, 235)",
+      "card": "rgb(255, 255, 255)",
+      "curves": 2,
+      "width": "1.6",
+      "points": 0,
+      "grid": 5
+     }
+    }
+   },
+   {
+    "name": "the settings go into one file",
+    "ok": true,
+    "detail": {
+     "exp": "Settings exported\nC:\\Users\\runneradmin\\Downloads\\settings.json",
+     "n": 41
+    }
+   },
+   {
+    "name": "a settings file is read back, and online data, plugins and the agents' server stay as they were",
+    "ok": true,
+    "detail": [
+     "41 settings read, 2 changed | Left as they are, for your safety: Online data (off), Plugins (off), Trusted plugins (off), AI agents (off)."
+    ]
+   },
+   {
+    "name": "'Reset section' brings the defaults back",
+    "ok": true
+   },
+   {
+    "name": "nothing on a page of T25 is wider than its box",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "every new page is walked with Tab",
+    "ok": true
+   }
+  ],
+  "SET-02": [
+   {
+    "name": "the preview card shows the theme at once",
+    "ok": true,
+    "detail": {
+     "a0": {
+      "accent": "rgb(59, 130, 246)",
+      "card": "rgb(17, 24, 39)",
+      "curves": 2,
+      "width": "1.6",
+      "points": 0,
+      "grid": 5
+     },
+     "a1": {
+      "accent": "rgb(37, 99, 235)",
+      "card": "rgb(255, 255, 255)",
+      "curves": 2,
+      "width": "1.6",
+      "points": 0,
+      "grid": 5
+     }
+    }
+   },
+   {
+    "name": "five accents, each with its own colour, stored",
+    "ok": true,
+    "detail": [
+     "rgb(59, 130, 246)",
+     "rgb(20, 184, 166)",
+     "rgb(139, 92, 246)",
+     "rgb(249, 115, 22)",
+     "rgb(34, 197, 94)"
+    ]
+   },
+   {
+    "name": "text size changes every text and is stored",
+    "ok": true,
+    "detail": {
+     "fs0": 13,
+     "fs1": 16.25
+    }
+   },
+   {
+    "name": "plot style: thicker lines, points and no grid in the preview and stored",
+    "ok": true,
+    "detail": {
+     "st": {
+      "accent": "rgb(59, 130, 246)",
+      "card": "rgb(17, 24, 39)",
+      "curves": 2,
+      "width": "2.6",
+      "points": 26,
+      "grid": 5
+     },
+     "st2": {
+      "accent": "rgb(59, 130, 246)",
+      "card": "rgb(17, 24, 39)",
+      "curves": 2,
+      "width": "2.6",
+      "points": 26,
+      "grid": 0
+     },
+     "uplot": 1
+    }
+   }
+  ],
+  "UI-02": [
+   {
+    "name": "five accents, each with its own colour, stored",
+    "ok": true,
+    "detail": [
+     "rgb(59, 130, 246)",
+     "rgb(20, 184, 166)",
+     "rgb(139, 92, 246)",
+     "rgb(249, 115, 22)",
+     "rgb(34, 197, 94)"
+    ]
+   },
+   {
+    "name": "text size changes every text and is stored",
+    "ok": true,
+    "detail": {
+     "fs0": 13,
+     "fs1": 16.25
+    }
+   }
+  ],
+  "SET-01": [
+   {
+    "name": "decimal places: every number shows as many as chosen",
+    "ok": true,
+    "detail": {
+     "ex0": "For example: 1,235 m · 12.35 mm · 1.235e-4",
+     "ex1": "For example: 1,234.6 m · 12.3 mm · 1.235e-4"
+    }
+   },
+   {
+    "name": "unit system and a unit for each quantity",
+    "ok": true,
+    "detail": {
+     "imp": "For example: 4,050.4 ft · 0.49 in · 1.235e-4",
+     "opts": 9
+    }
+   }
+  ],
+  "SET-08": [
+   {
+    "name": "a new project's reports start with the name, the paper and the sections chosen in Settings",
+    "ok": true,
+    "detail": {
+     "author": "E. Tester",
+     "size": "Letter",
+     "prov": false,
+     "summary": true
+    }
+   }
+  ],
+  "SET-04": [
+   {
+    "name": "a new project flies from the launch site chosen in Settings",
+    "ok": true,
+    "detail": {
+     "site": {
+      "elevation_m": 321,
+      "latitude_deg": null,
+      "longitude_deg": null
+     },
+     "rail": {
+      "length_m": 4.5,
+      "inclination_deg": 90,
+      "heading_deg": 0
+     }
+    }
+   }
+  ],
+  "SET-03": [
+   {
+    "name": "a new project's solvers start with the chosen settings",
+    "ok": true,
+    "detail": {
+     "seed": true,
+     "integ": "\"integrator\":{\"max_step_s\":0.02}"
+    }
+   }
+  ],
+  "SET-05": [
+   {
+    "name": "the data folder and every library with its place",
+    "ok": true,
+    "detail": 7
+   },
+   {
+    "name": "the settings go into one file",
+    "ok": true,
+    "detail": {
+     "exp": "Settings exported\nC:\\Users\\runneradmin\\Downloads\\settings.json",
+     "n": 41
+    }
+   },
+   {
+    "name": "a settings file is read back, and online data, plugins and the agents' server stay as they were",
+    "ok": true,
+    "detail": [
+     "41 settings read, 2 changed | Left as they are, for your safety: Online data (off), Plugins (off), Trusted plugins (off), AI agents (off)."
+    ]
+   }
+  ],
+  "SET-07": [
+   {
+    "name": "the graphics card to ask Windows for, and the one in use",
+    "ok": true,
+    "detail": "In use now: no WebGPU adapter"
+   }
+  ],
+  "SET-06": [
+   {
+    "name": "online data: off, every source with its host, size and last download, and the log of what was sent",
+    "ok": true
+   }
+  ],
+  "SET-09": [
+   {
+    "name": "the limits of the safety checks",
+    "ok": true,
+    "detail": 25
+   }
+  ],
+  "SH-07": [
+   {
+    "name": "the palette finds actions",
+    "ok": true,
+    "detail": [
+     {
+      "kind": "action",
+      "id": "solve_all",
+      "title": "Solve everything that needs it",
+      "active": true
+     }
+    ]
+   },
+   {
+    "name": "… pages",
+    "ok": true,
+    "detail": [
+     {
+      "kind": "page",
+      "id": "monte-carlo",
+      "title": "Monte Carlo",
+      "active": true
+     },
+     {
+      "kind": "term",
+      "id": "Monte Carlo",
+      "title": "Monte Carlo",
+      "active": false
+     },
+     {
+      "kind": "setting",
+      "id": "solver.mc",
+      "title": "Monte Carlo runs and seed",
+      "active": false
+     },
+     {
+      "kind": "feature",
+      "id": "MC-08",
+      "title": "Convergence of the Monte Carlo",
+      "active": false
+     }
+    ]
+   },
+   {
+    "name": "… settings",
+    "ok": true,
+    "detail": [
+     {
+      "kind": "setting",
+      "id": "accent",
+      "title": "Accent colour",
+      "active": true
+     },
+     {
+      "kind": "feature",
+      "id": "UI-02",
+      "title": "Accent colour, font size and zoom",
+      "active": false
+     },
+     {
+      "kind": "feature",
+      "id": "SET-02",
+      "title": "Theme, accent, font size, spacing, plot style",
+      "active": false
+     }
+    ]
+   },
+   {
+    "name": "… parts of the rocket, and opens them in the designer",
+    "ok": true,
+    "detail": {
+     "r": [
+      {
+       "kind": "component",
+       "id": "63772c85-89aa-4d4c-8eb6-f0995bf60461",
+       "title": "Fins",
+       "active": true
+      },
+      {
+       "kind": "feature",
+       "id": "DES-03",
+       "title": "Fins and their sections",
+       "active": false
+      },
+      {
+       "kind": "feature",
+       "id": "AER-10",
+       "title": "Roll from crooked fins",
+       "active": false
+      },
+      {
+       "kind": "feature",
+       "id": "DES-11",
+       "title": "Design aids: sizing fins and motor",
+       "active": false
+      }
+     ],
+     "sel": [
+      "63772c85-89aa-4d4c-8eb6-f0995bf60461"
+     ]
+    }
+   },
+   {
+    "name": "… terms of the glossary",
+    "ok": true,
+    "detail": [
+     {
+      "kind": "term",
+      "id": "Static margin guideline",
+      "title": "Static margin guideline",
+      "active": true
+     },
+     {
+      "kind": "term",
+      "id": "Stability margin",
+      "title": "Stability margin",
+      "active": false
+     }
+    ]
+   },
+   {
+    "name": "… features by their number",
+    "ok": true,
+    "detail": [
+     {
+      "kind": "feature",
+      "id": "FLT-16",
+      "title": "Python plugins",
+      "active": true
+     }
+    ]
+   },
+   {
+    "name": "the list of shortcuts opens with ?, and an action can have other keys (never one that is taken)",
+    "ok": true,
+    "detail": {
+     "sheet": 22,
+     "own": {
+      "save_as": "Ctrl+Shift+E"
+     },
+     "row": "Save as Ctrl+Shift+E Change None Reset",
+     "no": "Ctrl+K is already \"Search everything (command palette)\""
+    }
+   },
+   {
+    "name": "a card's menu opens under the pointer and from the keyboard, and Esc gives the focus back",
+    "ok": true,
+    "detail": {
+     "m1": [
+      "Copy the value",
+      "Copy with every digit (SI)",
+      "Show calculation",
+      "What it stands on"
+     ],
+     "shut": true
+    }
+   },
+   {
+    "name": "Ctrl+click and Shift+arrows select several parts",
+    "ok": true,
+    "detail": {
+     "ext": 3
+    }
+   },
+   {
+    "name": "the tree's menu opens at the pointer and holds what can be done",
+    "ok": true,
+    "detail": {
+     "items": [
+      "Edit 2 parts together",
+      "Add child…",
+      "Duplicate (Ctrl+D)",
+      "Copy (Ctrl+C)",
+      "Cut (Ctrl+X)",
+      "Paste into (Ctrl+V)",
+      "Delete (Delete)",
+      "Hide in the views",
+      "Lock",
+      "Rename (F2)",
+      "Select every body tube (3)",
+      "Save as preset"
+     ],
+     "place": [
+      346,
+      358
+     ],
+     "q": [
+      346,
+      754.453125
+     ]
+    }
+   },
+   {
+    "name": "one change goes to every selected part and one undo takes it back",
+    "ok": true,
+    "detail": {
+     "all": 3,
+     "title": "3 parts selected",
+     "now": [
+      "mirror",
+      "mirror",
+      "mirror"
+     ],
+     "undo0": 0,
+     "undo1": 1
+    }
+   }
+  ],
+  "SH-08": [
+   {
+    "name": "the status bar says when the last copy was made, within a minute of a change",
+    "ok": true,
+    "detail": "Copy made 14:44"
+   },
+   {
+    "name": "after a crash the start asks: open the copy, discard it or decide later",
+    "ok": true,
+    "detail": {
+     "title": "The app closed without saving",
+     "text": "Unsaved work was kept. Opening the copy never changes the project file: save it when you have looked at it.\n\nWork before the crash\nCopy made 24 Dec, 14:42. The project was never saved to a file.\nOpen the copy\nDiscard",
+     "offers": 1
+    }
+   },
+   {
+    "name": "the copy opens as unsaved work with the last edit in it",
+    "ok": true,
+    "detail": {
+     "name": "Work before the crash",
+     "dirty": true,
+     "rail": 3.125
+    }
+   },
+   {
+    "name": "an opened copy is not offered again",
+    "ok": true
+   }
+  ],
+  "UX-CE3": [
+   {
+    "name": "the builder: a pack, and which documents go into it",
+    "ok": true,
+    "detail": {
+     "off": {
+      "status": "template",
+      "on": false,
+      "text": " About the project What the flight is for Texts not edited yet About the project"
+     },
+     "on": {
+      "status": "template",
+      "on": true,
+      "text": " About the project What the flight is for Texts not edited yet About the project"
+     }
+    }
+   },
+   {
+    "name": "what is missing is listed with a link to where it is made",
+    "ok": true,
+    "detail": {
+     "miss": [
+      [
+       "requirements",
+       true,
+       " What the level asks for The organisation's list with the state of each point Missing Choose your organisation and level. Go and make it"
+      ],
+      [
+       "structures",
+       true,
+       " Structures and loads Loads, margins, fin flutter Missing Solve the loads. Go and make it"
+      ],
+      [
+       "dispersion",
+       true,
+       " Apogee and landing with their spread Monte Carlo: spread of the apogee and the landing area Missing Run the Monte Carlo. Go and make it"
+      ]
+     ],
+     "went": "#/certificationLevel"
+    }
+   },
+   {
+    "name": "the pack is one PDF",
+    "ok": true,
+    "detail": "Level 3 documentation package exported\n~\\Downloads\\KNSB_motor_with_dual_deployment_l3_package.pdf"
+   },
+   {
+    "name": "nothing on a page of T25 is wider than its box",
+    "ok": true,
+    "detail": []
+   }
+  ],
+  "CERT-02": [
+   {
+    "name": "the builder: a pack, and which documents go into it",
+    "ok": true,
+    "detail": {
+     "off": {
+      "status": "template",
+      "on": false,
+      "text": " About the project What the flight is for Texts not edited yet About the project"
+     },
+     "on": {
+      "status": "template",
+      "on": true,
+      "text": " About the project What the flight is for Texts not edited yet About the project"
+     }
+    }
+   },
+   {
+    "name": "what is missing is listed with a link to where it is made",
+    "ok": true,
+    "detail": {
+     "miss": [
+      [
+       "requirements",
+       true,
+       " What the level asks for The organisation's list with the state of each point Missing Choose your organisation and level. Go and make it"
+      ],
+      [
+       "structures",
+       true,
+       " Structures and loads Loads, margins, fin flutter Missing Solve the loads. Go and make it"
+      ],
+      [
+       "dispersion",
+       true,
+       " Apogee and landing with their spread Monte Carlo: spread of the apogee and the landing area Missing Run the Monte Carlo. Go and make it"
+      ]
+     ],
+     "went": "#/certificationLevel"
+    }
+   },
+   {
+    "name": "a template's text can be edited and is kept",
+    "ok": true,
+    "detail": "The fin can is bonded with aerospace epoxy.\nChecked by E. Tester."
+   },
+   {
+    "name": "the pack is one PDF",
+    "ok": true,
+    "detail": "Level 3 documentation package exported\n~\\Downloads\\KNSB_motor_with_dual_deployment_l3_package.pdf"
+   }
+  ],
+  "CERT-03": [
+   {
+    "name": "the competition pack holds the technical report, the checks, the test data and the dispersion",
+    "ok": true,
+    "detail": [
+     "overview ready",
+     "irec_checks ready",
+     "design_summary ready",
+     "motor ready",
+     "own_motor template",
+     "motor_tests missing",
+     "simulation ready",
+     "dispersion missing",
+     "stability_flight ready",
+     "recovery template",
+     "electronics template",
+     "structures missing",
+     "construction template",
+     "fmea ready",
+     "checklists template",
+     "earlier_flights template",
+     "sources ready"
+    ]
+   }
+  ],
+  "CERT-09": [
+   {
+    "name": "every point of the guide with its limit, this rocket's value and a verdict; the edition is named",
+    "ok": true,
+    "detail": {
+     "v0": {
+      "stability_min_subsonic": "pass",
+      "stability_min_supersonic": "na",
+      "stability_max_launch": "pass",
+      "stability_max_flight": "pass",
+      "rail_departure": "pass",
+      "drogue_descent": "pass",
+      "landing_descent": "pass",
+      "main_altitude": "pass",
+      "dual_deployment": "pass",
+      "fin_span": "pass",
+      "ascent_graph": "pass",
+      "static_fire_csv": "fail"
+     },
+     "plots": 3
+    }
+   },
+   {
+    "name": "a limit can be changed and given back",
+    "ok": true,
+    "detail": {
+     "v1": "fail",
+     "v2": "pass"
+    }
+   },
+   {
+    "name": "the static fire goes out as the guide's CSV",
+    "ok": true,
+    "detail": {
+     "import": 200,
+     "cw": "303 samples exported\n~\\Downloads\\Static_fire_1_static_fire.csv"
+    }
+   }
+  ],
+  "CERT-10": [
+   {
+    "name": "failure modes with severity, occurrence, detection and their product, seeded by the app's own findings",
+    "ok": true,
+    "detail": {
+     "n": 26,
+     "seeds": 2
+    }
+   },
+   {
+    "name": "a score, a row of your own, and undo",
+    "ok": true,
+    "detail": {
+     "p1": 135,
+     "added": "—\tThe key switch is out of reach on the pad\t—\t—\t—\t\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n\t\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n\t\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n\t75\t"
+    }
+   }
+  ],
+  "RPT-01": [
+   {
+    "name": "the combined design review: every solved module, the drawings and the contents",
+    "ok": true,
+    "detail": {
+     "pages": 13,
+     "sections": 15,
+     "quoted": 7,
+     "pictures": 10,
+     "toc": 13,
+     "shown": 13
+    }
+   }
+  ],
+  "RPT-05": [
+   {
+    "name": "one HTML file without a script or an address",
+    "ok": true,
+    "detail": {
+     "bytes": 113658,
+     "w": "HTML report exported\n~\\Downloads\\KNSB_motor_with_dual_deployment_full_review.html"
+    }
+   }
+  ],
+  "FLT-16": [
+   {
+    "name": "plugins are off until the user switches them on",
+    "ok": true,
+    "detail": false
+   },
+   {
+    "name": "a file is trusted only after its text and its SHA-256 were shown",
+    "ok": true,
+    "detail": {
+     "c0": {
+      "state": "not_trusted",
+      "text": "sea_breeze.py Not trusted ee4b39c59703 A sea breeze under the wind of the launch site. Takes part in: wind Look at it and trust it"
+     },
+     "c1": {
+      "state": "trusted",
+      "text": "sea_breeze.py Trusted ee4b39c59703 A sea breeze under the wind of the launch site. Takes part in: wind Look at it Stop trusting"
+     }
+    }
+   },
+   {
+    "name": "every number of a flight with a plugin says so",
+    "ok": true,
+    "detail": {
+     "r1": {
+      "state": "done",
+      "error": null
+     },
+     "marks": {
+      "cards": [
+       "modified by plugin sea_breeze.py ee4b39c59703",
+       "modified by plugin sea_breeze.py ee4b39c59703",
+       "modified by plugin sea_breeze.py ee4b39c59703",
+       "modified by plugin sea_breeze.py ee4b39c59703",
+       "modified by plugin sea_breeze.py ee4b39c59703",
+       "modified by plugin sea_breeze.py ee4b39c59703",
+       "modified by plugin sea_breeze.py ee4b39c59703",
+       "modified by plugin sea_breeze.py ee4b39c59703",
+       "modified by plugin sea_breeze.py ee4b39c59703"
+      ],
+      "page": "modified by plugin sea_breeze.py ee4b39c59703",
+      "out": "sea_breeze.py ee4b39c59703 wind: 109 calls"
+     }
+    }
+   },
+   {
+    "name": "the mark stands beside the page's badges, here and on the reports",
+    "ok": true,
+    "detail": "modified by plugin sea_breeze.py ee4b39c59703"
+   },
+   {
+    "name": "the mark follows the numbers to Home",
+    "ok": true
+   },
+   {
+    "name": "the mark stands on every page of the report",
+    "ok": true
+   },
+   {
+    "name": "a file that changed since it was trusted does not run, and the page says why",
+    "ok": true,
+    "detail": {
+     "warn": "sea_breeze.py has changed since you trusted it, or is missing. The flight does not run until you trust the new text or take it out.\nTake sea_breeze.py out\n\nYou ",
+     "r2": "failed",
+     "t2": "sea_breeze.py has changed since you trusted it, or is missing. The flight does not run until you trust the new text or take it out.",
+     "bar": "The flight failed\n0 warnings\nno WebGPU adapter\nUnits SI\nCopy made 14:45\nOffline"
+    }
+   },
+   {
+    "name": "a plugin that never returns is stopped at its limit, and the message names it",
+    "ok": true,
+    "detail": {
+     "r3": {
+      "state": "failed",
+      "error": {
+       "code": "PLUGIN_TIMEOUT",
+       "message": "plugin hangs_here.py took more than 0.5 s in one call of wind; the flight was stopped",
+       "why": "a plugin that never returns would hold the flight for ever, so each call has a time limit",
+       "fix": "correct hangs_here.py, take it out of the flight, or raise the limit in Settings > Plugins",
+       "field": "plugins"
+      }
+     },
+     "t3": "The flight failed | plugin hangs_here.py took more than 0.5 s in one call of wind; the flight was stopped | Why: a plugin that never returns would hold the flight for ever, so each call has a time limit | Fix: correct hangs_here.py, take it out of the flight, or raise the limit in Settings > Plugins",
+     "took": 2792
+    }
+   }
+  ],
+  "API-04": [
+   {
+    "name": "the server for AI agents is off until the user switches it on",
+    "ok": true,
+    "detail": false
+   },
+   {
+    "name": "it listens on this computer only",
+    "ok": true,
+    "detail": "http://127.0.0.1:47625/mcp"
+   },
+   {
+    "name": "a change asks in the window; 'Don't allow' has the focus and changes nothing",
+    "ok": true,
+    "detail": {
+     "no": {
+      "q": {
+       "text": "Page test agent wants to do this:\n\nChange 1 input in its copy of \"KNSB motor with dual deployment\"\n\nenvironment.rail.length_m: 2.44 to 3.75 m\n\n Without an answer it is refused in 2:00.",
+       "focus": "Don't allow"
+      },
+      "focus": "Don't allow",
+      "r": {
+       "resultType": "complete",
+       "content": [
+        {
+         "type": "text",
+         "text": "the user did not allow it; nothing was changed"
+        }
+       ],
+       "isError": true
+      },
+      "open": false
+     },
+     "before": 2.44,
+     "mid": 2.44
+    }
+   },
+   {
+    "name": "'Allow' lets that one change through, on the agent's copy only",
+    "ok": true,
+    "detail": {
+     "r": {
+      "resultType": "complete",
+      "content": [
+       {
+        "type": "text",
+        "text": "{\"project\": \"p1\", \"changed\": [\"environment.rail.length_m: 2.44 to 3.75 m\"], \"name\": \"KNSB motor with dual deployment\", \"modules\": {\"solid\": {\"title\": \"Solid motor\", \"state\": \"unsolved\"}, \"motor_library\": {\"title\": \"Motor library: motor configurations\", \"state\": \"unsolved\"}, \"design\": {\"title\": \"Rocket design\", \"state\": \"unsolved\"}, \"aero\": {\"title\": \"Aerodynamics\", \"state\": \"unsolved\"}, \"environment\": {\"title\": \"Launch site, rail, atmosphere and wind\", \"state\": \"unsolved\"}, \"recovery\": {\"title\": \"Structures and recovery: recovery\", \"state\": \"unsolved\"}, \"flight\": {\"title\": \"Flight\", \"state\": \"unsolved\"}}}"
+       }
+      ],
+      "structuredContent": {
+       "project": "p1",
+       "changed": [
+        "environment.rail.length_m: 2.44 to 3.75 m"
+       ],
+       "name": "KNSB motor with dual deployment",
+       "modules": {
+        "solid": {
+         "title": "Solid motor",
+         "state": "unsolved"
+        },
+        "motor_library": {
+         "title": "Motor library: motor configurations",
+         "state": "unsolved"
+        },
+        "design": {
+         "title": "Rocket design",
+         "state": "unsolved"
+        },
+        "aero": {
+         "title": "Aerodynamics",
+         "state": "unsolved"
+        },
+        "environment": {
+         "title": "Launch site, rail, atmosphere and wind",
+         "state": "unsolved"
+        },
+        "recovery": {
+         "title": "Structures and recovery: recovery",
+         "state": "unsolved"
+        },
+        "flight": {
+         "title": "Flight",
+         "state": "unsolved"
+        }
+       }
+      },
+      "isError": false
+     },
+     "after": 3.75
+    }
+   },
+   {
+    "name": "the page lists what the agent did",
+    "ok": true,
+    "detail": "Time\tTool\tTook\tResult\n14:46:00\tget_inputs\t0 s\tdone\n14:45:59\tset_inputs\t0.58 s\tdone\n14:45:59\tget_inputs\t0 s\tdone\n14:45:58\tset_inputs\t0.58 s\tthe user did not allow it; nothing was changed\n14:45:58\tget_inputs\t0 s\tdone\n14:45:58\topen_project\t0.01 s\tdone"
+   },
+   {
+    "name": "switched off, the address no longer answers, also to a program that was connected",
+    "ok": true,
+    "detail": "no answer"
+   }
+  ]
+ },
+ "features": {
+  "home_hero": true,
+  "home_offline_badge": true,
+  "home_project_strip": true,
+  "home_rocket_view": true,
+  "home_motor_view": true,
+  "home_kpis": true,
+  "home_lanes": true,
+  "home_recent": true,
+  "home_examples_pictures": true,
+  "settings_search": true,
+  "settings_preview": true,
+  "accents": true,
+  "font_size": true,
+  "plot_style": true,
+  "decimals": true,
+  "units": true,
+  "report_defaults_used": true,
+  "solver_defaults_new_project": true,
+  "folders_shown": true,
+  "settings_export": true,
+  "settings_import": true,
+  "settings_reset_section": true,
+  "gpu_choice": true,
+  "palette_actions": true,
+  "palette_pages": true,
+  "palette_settings": true,
+  "palette_components": true,
+  "palette_terms": true,
+  "palette_features": true,
+  "shortcuts_list": true,
+  "tree_multi_select": true,
+  "tree_context_menu": true,
+  "tree_multi_edit_one_undo": true,
+  "autosave_status": true,
+  "recovery_prompt": true,
+  "recovery_opens": true,
+  "pack_choose": true,
+  "pack_missing_links": true,
+  "l3_template_edit": true,
+  "pack_pdf": true,
+  "irec_flags": true,
+  "irec_limit_edit": true,
+  "irec_csv": true,
+  "fmea_rows": true,
+  "fmea_edit": true,
+  "report_full_review": true,
+  "report_html": true,
+  "plugin_off_by_default": true,
+  "plugin_trust": true,
+  "plugin_flight_marked_cards": true,
+  "plugin_flight_marked_badges": true,
+  "plugin_changed_refused": true,
+  "plugin_timeout_message": true,
+  "mcp_off_by_default": true,
+  "mcp_confirm_refuse": true,
+  "mcp_confirm_allow": true
+ },
+ "page_switch": {
+  "home": {
+   "first_ms": 28.60000000000582,
+   "later_ms": [
+    27.5,
+    30.89999999999418,
+    26.300000000017462,
+    25.699999999982538,
+    25.79999999998836,
+    25.5
+   ]
+  },
+  "certification/Document packs": {
+   "first_ms": 10,
+   "later_ms": [
+    13.39999999999418,
+    20.099999999976717,
+    13.89999999999418,
+    19.5,
+    12.39999999999418,
+    21.89999999999418
+   ]
+  },
+  "certification/FMEA": {
+   "first_ms": 13.799999999988358,
+   "later_ms": [
+    18.699999999982538,
+    21.29999999998836,
+    22.800000000017462,
+    18.70000000001164,
+    24.5,
+    18.79999999998836
+   ]
+  },
+  "certification/IREC checks": {
+   "first_ms": 11,
+   "later_ms": [
+    13.299999999988358,
+    16.900000000023283,
+    18.70000000001164,
+    18.29999999998836,
+    18.10000000000582,
+    13.900000000023283
+   ]
+  },
+  "settings/Appearance": {
+   "first_ms": 10.900000000023283,
+   "later_ms": [
+    15.5,
+    15.599999999976717,
+    14.89999999999418,
+    10.200000000011642,
+    11,
+    14.299999999988358
+   ]
+  },
+  "settings/Units": {
+   "first_ms": 16.199999999982538,
+   "later_ms": [
+    14.800000000017462,
+    14.799999999988358,
+    14.799999999988358,
+    14.60000000000582,
+    14.300000000017462,
+    13.299999999988358
+   ]
+  },
+  "settings/Solvers": {
+   "first_ms": 13.89999999999418,
+   "later_ms": [
+    13.89999999999418,
+    13,
+    13.89999999999418,
+    13.89999999999418,
+    11.5,
+    11.10000000000582
+   ]
+  },
+  "settings/Launch site defaults": {
+   "first_ms": 13.89999999999418,
+   "later_ms": [
+    14.800000000017462,
+    12.799999999988358,
+    14.099999999976717,
+    17,
+    13.299999999988358,
+    17.20000000001164
+   ]
+  },
+  "settings/Libraries & data folder": {
+   "first_ms": 14.5,
+   "later_ms": [
+    11.799999999988358,
+    13.5,
+    12.700000000011642,
+    13.5,
+    13.400000000023283,
+    13.200000000011642
+   ]
+  },
+  "settings/Online data": {
+   "first_ms": 11.200000000011642,
+   "later_ms": [
+    13.700000000011642,
+    13.5,
+    9.89999999999418,
+    12.5,
+    12.10000000000582,
+    16.79999999998836
+   ]
+  },
+  "settings/GPU": {
+   "first_ms": 11.900000000023283,
+   "later_ms": [
+    15.200000000011642,
+    13.299999999988358,
+    13.599999999976717,
+    13.5,
+    13.200000000011642,
+    13.199999999982538
+   ]
+  },
+  "settings/Reports": {
+   "first_ms": 9,
+   "later_ms": [
+    14.599999999976717,
+    13.60000000000582,
+    13,
+    13.799999999988358,
+    14.099999999976717,
+    14.39999999999418
+   ]
+  },
+  "settings/Safety checks": {
+   "first_ms": 14.299999999988358,
+   "later_ms": [
+    13.699999999982538,
+    14,
+    14.89999999999418,
+    15.299999999988358,
+    13.89999999999418,
+    14.300000000017462
+   ]
+  },
+  "settings/Plugins": {
+   "first_ms": 11,
+   "later_ms": [
+    14.60000000000582,
+    14.800000000017462,
+    13.60000000000582,
+    10,
+    5.100000000005821,
+    9.39999999999418
+   ]
+  },
+  "settings/AI agents": {
+   "first_ms": 11.099999999976717,
+   "later_ms": [
+    14.39999999999418,
+    14.799999999988358,
+    12.200000000011642,
+    12.10000000000582,
+    11.800000000017462,
+    12.5
+   ]
+  },
+  "settings/Shortcuts": {
+   "first_ms": 14.60000000000582,
+   "later_ms": [
+    12.89999999999418,
+    15.200000000011642,
+    12.39999999999418,
+    13.39999999999418,
+    12.89999999999418,
+    14.199999999982538
+   ]
+  },
+  "settings/Advanced": {
+   "first_ms": 11,
+   "later_ms": [
+    13.200000000011642,
+    14.39999999999418,
+    13.5,
+    12.89999999999418,
+    14.799999999988358,
+    14.5
+   ]
+  }
+ },
+ "contrast": {
+  "dark": {
+   "samples": 3426,
+   "lines": 171,
+   "worst_text": 4.529430993832885,
+   "worst_line": 3.412359123981078,
+   "worst_text_where": "home, violet: button.seg \"Full\"",
+   "worst_line_where": "home: button#home-new.btn \"New project…\"",
+   "tabs": [
+    "home",
+    "certification/Document packs",
+    "certification/FMEA",
+    "certification/IREC checks",
+    "settings/Appearance",
+    "settings/Units",
+    "settings/Solvers",
+    "settings/Launch site defaults",
+    "settings/Libraries & data folder",
+    "settings/Online data",
+    "settings/GPU",
+    "settings/Reports",
+    "settings/Safety checks",
+    "settings/Plugins",
+    "settings/AI agents",
+    "settings/Shortcuts",
+    "settings/Advanced"
+   ],
+   "accents": {
+    "blue": 5.214736118699698,
+    "teal": 5.729369105915206,
+    "violet": 4.529430993832885,
+    "orange": 5.729369105915206,
+    "green": 5.729369105915206
+   },
+   "fails": []
+  },
+  "light": {
+   "samples": 3426,
+   "lines": 171,
+   "worst_text": 5.0155974781114745,
+   "worst_line": 3.329562845734628,
+   "worst_text_where": "home, green: button.seg \"Full\"",
+   "worst_line_where": "settings/Appearance: input#set-search.text-field \"\"",
+   "tabs": [
+    "home",
+    "certification/Document packs",
+    "certification/FMEA",
+    "certification/IREC checks",
+    "settings/Appearance",
+    "settings/Units",
+    "settings/Solvers",
+    "settings/Launch site defaults",
+    "settings/Libraries & data folder",
+    "settings/Online data",
+    "settings/GPU",
+    "settings/Reports",
+    "settings/Safety checks",
+    "settings/Plugins",
+    "settings/AI agents",
+    "settings/Shortcuts",
+    "settings/Advanced"
+   ],
+   "accents": {
+    "blue": 5.168555560022562,
+    "teal": 5.473250081210842,
+    "violet": 5.5772171640636365,
+    "orange": 5.178415705888697,
+    "green": 5.0155974781114745
+   },
+   "fails": []
+  },
+  "hc-dark": {
+   "samples": 3426,
+   "lines": 171,
+   "worst_text": 7.1342951740206235,
+   "worst_line": 7.1342951740206235,
+   "worst_text_where": "certification/Document packs: span \"Missing\"",
+   "worst_line_where": "settings/Advanced: button#set-reset-all.btn.danger \"Reset all settings\"",
+   "tabs": [
+    "home",
+    "certification/Document packs",
+    "certification/FMEA",
+    "certification/IREC checks",
+    "settings/Appearance",
+    "settings/Units",
+    "settings/Solvers",
+    "settings/Launch site defaults",
+    "settings/Libraries & data folder",
+    "settings/Online data",
+    "settings/GPU",
+    "settings/Reports",
+    "settings/Safety checks",
+    "settings/Plugins",
+    "settings/AI agents",
+    "settings/Shortcuts",
+    "settings/Advanced"
+   ],
+   "accents": {
+    "blue": 7.1342951740206235,
+    "teal": 7.1342951740206235,
+    "violet": 7.1342951740206235,
+    "orange": 7.1342951740206235,
+    "green": 7.1342951740206235
+   },
+   "fails": []
+  },
+  "hc-light": {
+   "samples": 3426,
+   "lines": 171,
+   "worst_text": 5.9206208686616115,
+   "worst_line": 7.3787221085306856,
+   "worst_text_where": "home: span#home-offline.pill.success \"Offline ready\"",
+   "worst_line_where": "settings/Advanced: button#set-reset-all.btn.danger \"Reset all settings\"",
+   "tabs": [
+    "home",
+    "certification/Document packs",
+    "certification/FMEA",
+    "certification/IREC checks",
+    "settings/Appearance",
+    "settings/Units",
+    "settings/Solvers",
+    "settings/Launch site defaults",
+    "settings/Libraries & data folder",
+    "settings/Online data",
+    "settings/GPU",
+    "settings/Reports",
+    "settings/Safety checks",
+    "settings/Plugins",
+    "settings/AI agents",
+    "settings/Shortcuts",
+    "settings/Advanced"
+   ],
+   "accents": {
+    "blue": 5.9206208686616115,
+    "teal": 5.9206208686616115,
+    "violet": 5.9206208686616115,
+    "orange": 5.9206208686616115,
+    "green": 5.9206208686616115
+   },
+   "fails": []
+  }
+ },
+ "keyboard": {
+  "tabs": {
+   "home": {
+    "focusable": 33,
+    "reached": 33,
+    "missed": []
+   },
+   "certification/Document packs": {
+    "focusable": 26,
+    "reached": 26,
+    "missed": []
+   },
+   "certification/FMEA": {
+    "focusable": 144,
+    "reached": 144,
+    "missed": []
+   },
+   "certification/IREC checks": {
+    "focusable": 49,
+    "reached": 49,
+    "missed": []
+   },
+   "settings/Appearance": {
+    "focusable": 27,
+    "reached": 27,
+    "missed": []
+   },
+   "settings/Units": {
+    "focusable": 29,
+    "reached": 29,
+    "missed": []
+   },
+   "settings/Solvers": {
+    "focusable": 28,
+    "reached": 28,
+    "missed": []
+   },
+   "settings/Launch site defaults": {
+    "focusable": 24,
+    "reached": 24,
+    "missed": []
+   },
+   "settings/Libraries & data folder": {
+    "focusable": 28,
+    "reached": 28,
+    "missed": []
+   },
+   "settings/Online data": {
+    "focusable": 19,
+    "reached": 19,
+    "missed": []
+   },
+   "settings/GPU": {
+    "focusable": 19,
+    "reached": 19,
+    "missed": []
+   },
+   "settings/Reports": {
+    "focusable": 71,
+    "reached": 71,
+    "missed": []
+   },
+   "settings/Safety checks": {
+    "focusable": 44,
+    "reached": 44,
+    "missed": []
+   },
+   "settings/Plugins": {
+    "focusable": 27,
+    "reached": 27,
+    "missed": []
+   },
+   "settings/AI agents": {
+    "focusable": 18,
+    "reached": 18,
+    "missed": []
+   },
+   "settings/Shortcuts": {
+    "focusable": 52,
+    "reached": 52,
+    "missed": []
+   },
+   "settings/Advanced": {
+    "focusable": 19,
+    "reached": 19,
+    "missed": []
+   }
+  },
+  "palette_opens": true,
+  "palette_arrows": true,
+  "palette_runs": true,
+  "menu_opens": true,
+  "menu_arrows": true,
+  "menu_closes": true,
+  "tree_extends_selection": true
+ },
+ "screenshots": [
+  "T25_home.png",
+  "T25_settings_appearance_larger.png",
+  "T25_plot_style.png",
+  "T25_settings_reports.png",
+  "T25_settings_safety.png",
+  "T25_palette.png",
+  "T25_tree_menu.png",
+  "T25_recovery.png",
+  "T25_pack_text.png",
+  "T25_packs.png",
+  "T25_irec.png",
+  "T25_fmea.png",
+  "T25_full_review.png",
+  "T25_settings_plugins.png",
+  "T25_plugin_flight.png",
+  "T25_plugin_timeout.png",
+  "T25_agent_refuse.png",
+  "T25_agent_allow.png",
+  "T25_settings_agents.png",
+  "T25_light_home.png",
+  "T25_light_certification_IREC_checks.png",
+  "T25_light_settings_Plugins.png"
+ ],
+ "notes": [],
+ "inputs": {
+  "file": "e2e_inputs.json",
+  "code_hash": "af4530d6de4453aa2c14db7bf72176f73c9339f736108953a84ecaf41d303c18",
+  "example": "knsb-dual-deploy"
+ },
+ "fresh": {
+  "plugins_on": false,
+  "agent_on": false
+ },
+ "stray_words": 0,
+ "strays": [],
+ "all_console_errors": [],
+ "console_errors": 0,
+ "external_requests": 0,
+ "external_urls": [],
+ "ci": {
+  "run_id": "51601306045",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "941894766ba38743cc5e2c746d8eddce844a443f",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "Intel64 Family 6 Model 207 Stepping 2, GenuineIntel",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
