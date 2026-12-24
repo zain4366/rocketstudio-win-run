@@ -1,0 +1,33 @@
+{
+ "source": "github-actions",
+ "run": "51577380634",
+ "commit": "fd3d8e174866b859d900e31a7decc3a1cbcb9a0e",
+ "job": "clean",
+ "system": "Windows-2025Server-10.0.26100-SP0",
+ "cpu": "Intel64 Family 6 Model 207 Stepping 2, GenuineIntel",
+ "logical_cpus": 4,
+ "steps": [
+  {
+   "name": "clear_screen",
+   "exit": 0,
+   "seconds": 9.4
+  },
+  {
+   "name": "clean_install",
+   "exit": 0,
+   "seconds": 144.3
+  }
+ ],
+ "ci": {
+  "run_id": "51577380634",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "fd3d8e174866b859d900e31a7decc3a1cbcb9a0e",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "Intel64 Family 6 Model 207 Stepping 2, GenuineIntel",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
