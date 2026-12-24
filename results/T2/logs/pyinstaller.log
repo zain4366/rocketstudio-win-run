@@ -1,0 +1,85 @@
+109 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.11
+109 INFO: Python: 3.12.10
+136 INFO: Platform: Windows-2025Server-10.0.26100-SP0
+136 INFO: Python environment: D:\a\_temp\w\venv
+rocketstudio spec: 11 runtime imports, all in the probe
+rocketstudio spec: LGPL modules left out (not imported at run time): none; kept: ['simplekml']
+rocketstudio spec: scikit-fmm bundled ; PyYAML bundled
+rocketstudio spec: reportlab bundled
+rocketstudio spec: CoolProp bundled; 4 hybrid grids
+35932 ERROR: Hidden import '__mp_main__' not found
+35932 ERROR: Hidden import '_csparsetools' not found
+35932 ERROR: Hidden import '_cython_3_0_9' not found
+35932 ERROR: Hidden import '_cython_3_1_4' not found
+35934 ERROR: Hidden import '_cython_3_2_6limited_fastcallnofinalize' not found
+35934 ERROR: Hidden import '_cython_3_2_9' not found
+35934 ERROR: Hidden import '_cython_3_3_0' not found
+35936 ERROR: Hidden import '_cython_3_3_0limitednofinalize' not found
+35936 ERROR: Hidden import '_cython_3_3_1' not found
+35936 ERROR: Hidden import '_cyutility' not found
+35936 ERROR: Hidden import '_moduleTNC' not found
+35936 ERROR: Hidden import '_nanobind.State' not found
+35938 ERROR: Hidden import '_ni_label' not found
+36052 ERROR: Hidden import 'cython_runtime' not found
+36054 ERROR: Hidden import 'libcea' not found
+36085 ERROR: Hidden import 'pyexpat.errors' not found
+36085 ERROR: Hidden import 'pyexpat.model' not found
+37892 ERROR: Hidden import 'requests.packages.chardet' not found
+37894 ERROR: Hidden import 'requests.packages.chardet.api' not found
+37894 ERROR: Hidden import 'requests.packages.chardet.cd' not found
+37894 ERROR: Hidden import 'requests.packages.chardet.constant' not found
+37894 ERROR: Hidden import 'requests.packages.chardet.legacy' not found
+37894 ERROR: Hidden import 'requests.packages.chardet.md' not found
+37894 ERROR: Hidden import 'requests.packages.chardet.models' not found
+37894 ERROR: Hidden import 'requests.packages.chardet.utils' not found
+37894 ERROR: Hidden import 'requests.packages.chardet.version' not found
+37894 ERROR: Hidden import 'requests.packages.charset_normalizer' not found
+37894 ERROR: Hidden import 'requests.packages.charset_normalizer.api' not found
+37894 ERROR: Hidden import 'requests.packages.charset_normalizer.cd' not found
+37894 ERROR: Hidden import 'requests.packages.charset_normalizer.constant' not found
+37894 ERROR: Hidden import 'requests.packages.charset_normalizer.legacy' not found
+37894 ERROR: Hidden import 'requests.packages.charset_normalizer.md' not found
+37894 ERROR: Hidden import 'requests.packages.charset_normalizer.models' not found
+37894 ERROR: Hidden import 'requests.packages.charset_normalizer.utils' not found
+37894 ERROR: Hidden import 'requests.packages.charset_normalizer.version' not found
+37894 ERROR: Hidden import 'requests.packages.idna' not found
+37894 ERROR: Hidden import 'requests.packages.idna.core' not found
+37894 ERROR: Hidden import 'requests.packages.idna.idnadata' not found
+37894 ERROR: Hidden import 'requests.packages.idna.intranges' not found
+37894 ERROR: Hidden import 'requests.packages.idna.package_data' not found
+37894 ERROR: Hidden import 'requests.packages.urllib3' not found
+37894 ERROR: Hidden import 'requests.packages.urllib3._base_connection' not found
+37894 ERROR: Hidden import 'requests.packages.urllib3._collections' not found
+37894 ERROR: Hidden import 'requests.packages.urllib3._request_methods' not found
+37894 ERROR: Hidden import 'requests.packages.urllib3._version' not found
+37894 ERROR: Hidden import 'requests.packages.urllib3.connection' not found
+37894 ERROR: Hidden import 'requests.packages.urllib3.connectionpool' not found
+37894 ERROR: Hidden import 'requests.packages.urllib3.exceptions' not found
+37894 ERROR: Hidden import 'requests.packages.urllib3.fields' not found
+37894 ERROR: Hidden import 'requests.packages.urllib3.filepost' not found
+37896 ERROR: Hidden import 'requests.packages.urllib3.http2' not found
+37896 ERROR: Hidden import 'requests.packages.urllib3.http2.probe' not found
+37896 ERROR: Hidden import 'requests.packages.urllib3.poolmanager' not found
+37896 ERROR: Hidden import 'requests.packages.urllib3.response' not found
+37896 ERROR: Hidden import 'requests.packages.urllib3.util' not found
+37896 ERROR: Hidden import 'requests.packages.urllib3.util.connection' not found
+37896 ERROR: Hidden import 'requests.packages.urllib3.util.proxy' not found
+37896 ERROR: Hidden import 'requests.packages.urllib3.util.request' not found
+37896 ERROR: Hidden import 'requests.packages.urllib3.util.response' not found
+37896 ERROR: Hidden import 'requests.packages.urllib3.util.retry' not found
+37896 ERROR: Hidden import 'requests.packages.urllib3.util.ssl_' not found
+37896 ERROR: Hidden import 'requests.packages.urllib3.util.ssl_match_hostname' not found
+37896 ERROR: Hidden import 'requests.packages.urllib3.util.ssltransport' not found
+37896 ERROR: Hidden import 'requests.packages.urllib3.util.timeout' not found
+37896 ERROR: Hidden import 'requests.packages.urllib3.util.url' not found
+37896 ERROR: Hidden import 'requests.packages.urllib3.util.util' not found
+37896 ERROR: Hidden import 'requests.packages.urllib3.util.wait' not found
+37998 ERROR: Hidden import 'scipy.optimize._highspy._core.cb' not found
+37998 ERROR: Hidden import 'scipy.optimize._highspy._core.simplex_constants' not found
+38023 ERROR: Hidden import 'typing.io' not found
+38023 ERROR: Hidden import 'typing.re' not found
+38023 ERROR: Hidden import 'xml.parsers.expat.errors' not found
+38023 ERROR: Hidden import 'xml.parsers.expat.model' not found
+40950 WARNING: Hidden import "scipy.special._cdflib" not found!
+47731 WARNING: Library not found: could not resolve 'zlib.dll', dependency of 'D:\\a\\_temp\\w\\venv\\Lib\\site-packages\\netCDF4.libs\\blosc.dll'.
+47731 WARNING: Library not found: could not resolve 'snappy.dll', dependency of 'D:\\a\\_temp\\w\\venv\\Lib\\site-packages\\netCDF4.libs\\blosc.dll'.
