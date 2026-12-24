@@ -1,0 +1,64 @@
+{
+  "id": "V-THERMO-04",
+  "title": "RP-1311 Example 13: N2H4/Be/H2O2 tripropellant, BeO(L) inserted",
+  "kind": "rp1311_rocket",
+  "reference_table": "rocket_equilibrium",
+  "model": "shifting",
+  "inputs": {
+    "propellants": {
+      "fuel": [
+        [
+          "N2H4(L)",
+          0.8,
+          298.15
+        ],
+        [
+          "Be(a)",
+          0.2,
+          298.15
+        ]
+      ],
+      "oxidizer": [
+        [
+          "H2O2(L)",
+          1.0,
+          298.15
+        ]
+      ]
+    },
+    "of_from_reference": true,
+    "pc_from_reference": true,
+    "insert": [
+      "BeO(L)"
+    ],
+    "transport": false
+  },
+  "columns": [
+    {
+      "col": 2,
+      "pe_ratio": 3.0
+    },
+    {
+      "col": 3,
+      "pe_ratio": 10.0
+    },
+    {
+      "col": 4,
+      "pe_ratio": 30.0
+    },
+    {
+      "col": 5,
+      "pe_ratio": 300.0
+    }
+  ],
+  "exclude": {
+    "reason": "cp and gamma_s are undefined where BeO(L) is at its melting point (CEA prints cp = 0, gamma_s < 1 at the throat and first exit); compared quantities exclude cp and gamma_s where reference cp == 0",
+    "rule": "cp_zero"
+  },
+  "tolerance": {
+    "thermo": 0.0005,
+    "transport": 0.0005,
+    "mole_fraction": 0.001,
+    "mole_fraction_floor": 0.001
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-17",
+  "description": "Nylon 6/6 screws used as shear pins: single-shear strength, dry, as molded, room temperature (73 F / 23 C), and the environmental factors that bracket it. STR-09 sizing uses the lowest strength to check that the joint holds and the highest to check that the charge separates it. Ground-test every joint.",
+  "source": "Nakka, R., Appendix G: Sizing of Nylon Screws for Recovery Deployment System, and its Example 1 (Richard Nakka's Experimental Rocketry Web Site, updated 5 November 2024): single-shear strengths PSS of the candidate screws and the environmental factors f_ENV = 0.74 (30 C, half-damp) and 1.38 (-25 C, dry)",
+  "env_factor": {"min": 0.74, "max": 1.38, "source": "Nakka, Appendix G Example 1: 30 C half-damp 0.74; -25 C dry 1.38"},
+  "pins": [
+    {"id": "nylon-4-40", "label": "#4-40 nylon 6/6 screw", "single_shear_lbf": 25.0, "single_shear_N": 111.2056,
+     "source": "Nakka, Appendix G Example 1: #4-40 PSS = 25 lbf (0.74 x 25 = 18.5 lbf at 30 C half-damp)"},
+    {"id": "nylon-6-32", "label": "#6-32 nylon 6/6 screw", "single_shear_lbf": 49.0, "single_shear_N": 217.9629,
+     "source": "Nakka, Appendix G Example 1: #6-32 PSS = 49 lbf (0.74 x 49 = 36.3 lbf)"},
+    {"id": "nylon-8-32", "label": "#8-32 nylon 6/6 screw", "single_shear_lbf": 82.0, "single_shear_N": 364.7542,
+     "source": "Nakka, Appendix G Example 1: #8-32 PSS = 82 lbf (0.74 x 82 = 60.7 lbf)"}
+  ],
+  "note": "Other sizes (#2-56 among them) have no sourced value here: enter the strength you measured or the supplier's single-shear rating as a custom pin."
+}

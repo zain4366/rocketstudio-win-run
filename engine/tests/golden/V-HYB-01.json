@@ -1,0 +1,32 @@
+{
+ "case": "V-HYB-01",
+ "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-23T11:03:00.488Z",
+ "tolerance_rel": 1e-09,
+ "engines": {},
+ "points": [
+  {
+   "key": "HDPE/GOX law, n 0.498",
+   "values": {
+    "closed_form_R_end_m": 0.010740798422104457,
+    "a_si": 4.1934737732576975e-05,
+    "n": 0.498
+   }
+  },
+  {
+   "key": "Paraffin SP1A/GOX law, n 0.62",
+   "values": {
+    "closed_form_R_end_m": 0.02643873607473076,
+    "a_si": 0.00011706304644815113,
+    "n": 0.62
+   }
+  },
+  {
+   "key": "PE wax Marcus 200/GOX law, n 0.781",
+   "values": {
+    "closed_form_R_end_m": 0.015329456490389566,
+    "a_si": 3.112847531322713e-05,
+    "n": 0.781
+   }
+  }
+ ]
+}

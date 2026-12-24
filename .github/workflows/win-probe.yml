@@ -1,0 +1,26 @@
+name: Windows probe
+on:
+  push:
+    branches: ['t23/diag-*']
+permissions: {contents: read}
+jobs:
+  diag:
+    strategy: {fail-fast: false, matrix: {mode: [replay-free-1, replay-free-2, replay-free-3, replay-free-4, replay-free-5, replay-free-6, replay-zen-1, replay-zen-2, replay-zen-3]}}
+    name: ${{ matrix.mode }}
+    runs-on: windows-2025
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.12.10', cache: pip, cache-dependency-path: 'engine/requirements*.txt'}
+      - run: pip install -q --only-binary=":all:" -r engine/requirements.txt
+      - name: Windows keeps a memory image of a crashed Python
+        shell: pwsh
+        run: |
+          New-Item -Force -ItemType Directory C:\dumps | Out-Null
+          $k = 'HKLM:\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps\python.exe'
+          New-Item -Force -Path $k | Out-Null
+          New-ItemProperty -Force -Path $k -Name DumpFolder -PropertyType ExpandString -Value 'C:\dumps' | Out-Null
+          New-ItemProperty -Force -Path $k -Name DumpType -PropertyType DWord -Value 2 | Out-Null
+          Test-Path 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\cdb.exe'
+      - run: python diag6.py ${{ matrix.mode }}
