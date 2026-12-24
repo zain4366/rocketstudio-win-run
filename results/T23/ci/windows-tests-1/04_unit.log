@@ -1,0 +1,57 @@
+........................................................................ [  5%]
+........................................................................ [ 11%]
+........................................................................ [ 17%]
+........................................................................ [ 23%]
+........................................................................ [ 29%]
+........................................................................ [ 35%]
+........................................................................ [ 41%]
+........................................................................ [ 47%]
+........................................................................ [ 52%]
+........................................................................ [ 58%]
+........................................................................ [ 64%]
+........................................................................ [ 70%]
+........................................................................ [ 76%]
+........................................................................ [ 82%]
+........................................................................ [ 88%]
+........................................................................ [ 94%]
+.......................................................................  [100%]
+============================== warnings summary ===============================
+engine/tests/unit/test_t23_control.py::test_target_apogee_is_held
+engine/tests/unit/test_t23_control.py::test_sensors_equal_rocketpys_own
+engine/tests/unit/test_t25_mcp.py::test_no_answer_holds_a_formulation[knsb-dual-deploy]
+engine/tests/unit/test_t25_mcp.py::test_no_answer_holds_a_formulation[l3-generic-m]
+  D:\a\_temp\w\venv\Lib\site-packages\rocketpy\mathutils\_calc\polation_1d.py:119: RuntimeWarning: invalid value encountered in divide
+    self._slopes = np.diff(self._y) / np.diff(self._x)
+
+engine/tests/unit/test_t23_control.py::test_sensors_equal_rocketpys_own
+  D:\a\_temp\w\venv\Lib\site-packages\rocketpy\sensors\sensor.py:129: UserWarning: The Sensor class (and all its subclasses) is still under experimental development. Some features may be changed in future versions, although we will try to keep the changes to a minimum.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================ slowest 25 durations =============================
+22.95s call     engine/tests/unit/test_mc_module.py::test_solve_cancel_resume_extend
+6.16s call     engine/tests/unit/test_t23_control.py::test_sensors_equal_rocketpys_own
+5.00s call     engine/tests/unit/test_t23_control.py::test_target_apogee_is_held
+4.52s call     engine/tests/unit/test_mc_module.py::test_read_time_checks
+3.38s call     engine/tests/unit/test_mc_module.py::test_field_on_a_project_without_a_site_stales_nothing
+3.35s call     engine/tests/unit/test_mc_module.py::test_project_files_stay_byte_identical
+3.27s call     engine/tests/unit/test_mc_module.py::test_stale_propagation
+3.02s call     engine/tests/unit/test_mc_module.py::test_failed_run_is_reported_and_left_out
+3.01s call     engine/tests/unit/test_hybrid_hazards_sizing.py::test_HYB_01_sizing_round_trip[n2o_pressurant]
+2.98s call     engine/tests/unit/test_t24_aids.py::test_motor_and_vehicle_for_an_apogee[2500.0]
+2.78s call     engine/tests/unit/test_t24_aids.py::test_motor_and_vehicle_for_an_apogee[250.0]
+2.54s call     engine/tests/unit/test_api_t9_routes.py::test_cancel_within_200_ms_and_nothing_stored[solid.simulate-inputs0]
+2.30s call     engine/tests/unit/test_t25_mcp.py::test_no_answer_holds_a_formulation[knsb-dual-deploy]
+2.29s call     engine/tests/unit/test_t25_mcp.py::test_the_study_changes_nothing
+2.29s call     engine/tests/unit/test_t25_mcp.py::test_no_answer_holds_a_formulation[l3-generic-m]
+2.29s call     engine/tests/unit/test_t25_search.py::test_solve_everything_solves_what_needs_it_and_only_that
+2.27s call     engine/tests/unit/test_api_t9_routes.py::test_solid_simulate_runs_in_the_engine_worker_and_stores_the_result
+2.11s call     engine/tests/unit/test_t25_mcp.py::test_a_connected_agent_is_shut_out_when_the_server_stops
+2.00s call     engine/tests/unit/test_t25_mcp.py::test_stop_closes_the_port
+1.87s call     engine/tests/unit/test_t17_help.py::test_calc_from_the_solved_result
+1.79s call     engine/tests/unit/test_api_t9_routes.py::test_fallback_in_the_sidecar_when_the_engine_is_down_is_cancellable
+1.55s call     engine/tests/unit/test_t23_control.py::test_avionics_file
+1.50s call     engine/tests/unit/test_hybrid_hazards_sizing.py::test_HYB_09_fill_ullage
+1.48s call     engine/tests/unit/test_t23_logs.py::test_real_file_and_every_resaved_form[altus-telemega]
+1.44s call     engine/tests/unit/test_motors_library.py::test_cancel_ends_within_200_ms_whatever_the_job_was_doing[0.8]
+1223 passed, 3 deselected, 5 warnings in 167.79s (0:02:47)
