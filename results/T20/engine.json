@@ -1,0 +1,829 @@
+{
+ "source": "github-windows",
+ "code_hash": "ebd4e962f96ea4eeb764c4b6a0009f3fb3c9ade66ddf377216d7327a0295d45f",
+ "date": "2026-12-24T14:10:13",
+ "calibration": {
+  "level": 0.95,
+  "noise_rel": 0.005,
+  "models": {
+   "solid_bates": {
+    "realisations": 100,
+    "level": 0.95,
+    "noise_free": {
+     "a": 2.020605904817785e-14,
+     "n": 4.551914400963142e-15,
+     "eta_cstar": 4.440892098500626e-15,
+     "eta_cf": 0.0
+    },
+    "coverage": {
+     "a": 0.98,
+     "n": 0.98,
+     "eta_cstar": 0.97,
+     "eta_cf": 0.98
+    },
+    "median_half_width_rel": {
+     "a": 0.08427043507974884,
+     "n": 0.01796382864298166,
+     "eta_cstar": 0.01114603399504693,
+     "eta_cf": 0.0002424467662568248
+    },
+    "record": [
+     {
+      "id": "a",
+      "value": 5.898349438673126e-05,
+      "std_error": 2.529201370605887e-06,
+      "ci_low": 5.402535804747767e-05,
+      "ci_high": 6.394163072598486e-05,
+      "level": 0.95,
+      "unit": "m/(s Pa^n)",
+      "method": "weighted least squares (trust region), covariance s^2 (J^T J)^-1, Student t interval",
+      "points": 6050,
+      "dof": 6045,
+      "initial": 3.723342667454825e-05,
+      "model": "solid_bates"
+     },
+     {
+      "id": "n",
+      "value": 0.3212841995748412,
+      "std_error": 0.002919453997947676,
+      "ci_low": 0.3155610289620814,
+      "ci_high": 0.32700737018760107,
+      "level": 0.95,
+      "unit": "1",
+      "method": "weighted least squares (trust region), covariance s^2 (J^T J)^-1, Student t interval",
+      "points": 6050,
+      "dof": 6045,
+      "initial": 0.35,
+      "model": "solid_bates"
+     },
+     {
+      "id": "eta_cstar",
+      "value": 0.9455936405210962,
+      "std_error": 0.0053011501856694105,
+      "ci_low": 0.9352014963127004,
+      "ci_high": 0.9559857847294919,
+      "level": 0.95,
+      "unit": "1",
+      "method": "weighted least squares (trust region), covariance s^2 (J^T J)^-1, Student t interval",
+      "points": 6050,
+      "dof": 6045,
+      "initial": 1.0,
+      "model": "solid_bates"
+     },
+     {
+      "id": "eta_cf",
+      "value": 0.9699376248266721,
+      "std_error": 0.00012001885249768513,
+      "ci_low": 0.969702345089408,
+      "ci_high": 0.9701729045639362,
+      "level": 0.95,
+      "unit": "1",
+      "method": "weighted least squares (trust region), covariance s^2 (J^T J)^-1, Student t interval",
+      "points": 6050,
+      "dof": 6045,
+      "initial": 1.0,
+      "model": "solid_bates"
+     }
+    ],
+    "converged": 100,
+    "truth": {
+     "a": 6e-05,
+     "n": 0.32,
+     "eta_cstar": 0.95,
+     "eta_cf": 0.97
+    },
+    "seconds_per_fit": 0.0486593529999999
+   },
+   "hybrid_single_port": {
+    "realisations": 100,
+    "level": 0.95,
+    "noise_free": {
+     "a": 7.734723972419033e-10,
+     "n": 1.0822034379742718e-09,
+     "eta_cstar": 1.9125290240395998e-10,
+     "eta_cf": 0.0
+    },
+    "coverage": {
+     "a": 0.94,
+     "n": 0.92,
+     "eta_cstar": 0.93,
+     "eta_cf": 0.95
+    },
+    "median_half_width_rel": {
+     "a": 0.019152077275540434,
+     "n": 0.012577555904403855,
+     "eta_cstar": 0.0014070659446558825,
+     "eta_cf": 0.00020203234119662927
+    },
+    "record": [
+     {
+      "id": "a",
+      "value": 0.00019461717469152672,
+      "std_error": 1.8739749617378986e-06,
+      "ci_low": 0.00019094377821468245,
+      "ci_high": 0.00019829057116837098,
+      "level": 0.95,
+      "unit": "m/s per (kg/(m2 s))^n",
+      "method": "weighted least squares (trust region), covariance s^2 (J^T J)^-1, Student t interval",
+      "points": 9403,
+      "dof": 9399,
+      "initial": 5.770057805054932e-05,
+      "model": "hybrid_single_port"
+     },
+     {
+      "id": "n",
+      "value": 0.3292674540007853,
+      "std_error": 0.002049246903764792,
+      "ci_low": 0.3252504865865075,
+      "ci_high": 0.33328442141506304,
+      "level": 0.95,
+      "unit": "1",
+      "method": "weighted least squares (trust region), covariance s^2 (J^T J)^-1, Student t interval",
+      "points": 9403,
+      "dof": 9399,
+      "initial": 0.5,
+      "model": "hybrid_single_port"
+     },
+     {
+      "id": "eta_cstar",
+      "value": 0.9289030453969478,
+      "std_error": 0.0006689362414904061,
+      "ci_low": 0.9275917855973795,
+      "ci_high": 0.930214305196516,
+      "level": 0.95,
+      "unit": "1",
+      "method": "weighted least squares (trust region), covariance s^2 (J^T J)^-1, Student t interval",
+      "points": 9403,
+      "dof": 9399,
+      "initial": 1.0,
+      "model": "hybrid_single_port"
+     },
+     {
+      "id": "eta_cf",
+      "value": 0.9599505463718767,
+      "std_error": 9.92920663198967e-05,
+      "ci_low": 0.9597559124338332,
+      "ci_high": 0.9601451803099202,
+      "level": 0.95,
+      "unit": "1",
+      "method": "weighted least squares (trust region), covariance s^2 (J^T J)^-1, Student t interval",
+      "points": 9403,
+      "dof": 9399,
+      "initial": 1.0,
+      "model": "hybrid_single_port"
+     }
+    ],
+    "converged": 100,
+    "truth": {
+     "a": 0.000198,
+     "n": 0.325,
+     "eta_cstar": 0.93,
+     "eta_cf": 0.96
+    },
+    "seconds_per_fit": 0.024882509000000254
+   }
+  }
+ },
+ "coldflow": {
+  "realisations": 100,
+  "level": 0.95,
+  "noise_free": {
+   "cd": 2.220446049250313e-16
+  },
+  "coverage": {
+   "cd": 0.95
+  },
+  "median_half_width_rel": {
+   "cd": 0.004431381810664843
+  },
+  "record": [
+   {
+    "id": "cd",
+    "value": 0.6602474158920055,
+    "std_error": 0.0008739148709073845,
+    "ci_low": 0.6584182910456913,
+    "ci_high": 0.6620765407383198,
+    "level": 0.95,
+    "unit": "1",
+    "method": "mean of the per-point Cd = mdot / (A sqrt(2 rho dp)), standard error s/sqrt(N); Student t interval",
+    "points": 20,
+    "dof": 19,
+    "model": "cd_orifice"
+   }
+  ]
+ },
+ "reduction_published": {
+  "case": "V-TST-01",
+  "firing": "A",
+  "primary": true,
+  "total_impulse_Ns": 724.9849756979042,
+  "average_thrust_N": 240.24556555416711,
+  "burn_time_s": 3.017683069510996,
+  "isp_s": 182.53800836655859,
+  "class_letter": "J",
+  "sample_interval_s": 0.13200000000000012,
+  "peak_thrust_N": 453.238,
+  "reference_status": "doubtful",
+  "other_firings": [
+   {
+    "case": "V-TST-01",
+    "firing": "B",
+    "primary": false,
+    "total_impulse_Ns": 652.972076325773,
+    "average_thrust_N": 234.17791685245737,
+    "burn_time_s": 2.7883588901218843,
+    "isp_s": 164.4064723089511,
+    "class_letter": "J",
+    "sample_interval_s": 0.11400000000000032,
+    "peak_thrust_N": 357.597,
+    "reference_status": "doubtful"
+   }
+  ]
+ },
+ "reduction_planted": {
+  "records": [
+   {
+    "name": "hybrid, clean",
+    "rel": {
+     "total_impulse_Ns": 4.300667775236633e-07,
+     "average_thrust_N": 1.2361082616263452e-05,
+     "isp_s": 0.0,
+     "cstar_m_s": 1.1102230246251565e-16,
+     "cf": 0.0,
+     "cd": 2.220446049250313e-16,
+     "of": 2.220446049250313e-16
+    },
+    "burn_samples_off": 0,
+    "burn_samples_off_exact": 0.037960370263601106,
+    "class_equal": true,
+    "residuals": {
+     "signal": {
+      "thrust": {
+       "rms": 0.0,
+       "max_abs": 0.0,
+       "noise_sigma": 0.07789348789867592,
+       "despiked": 0
+      },
+      "pc": {
+       "rms": 0.0,
+       "max_abs": 0.0,
+       "noise_sigma": 170.9949466725268,
+       "despiked": 0
+      },
+      "p_tank": {
+       "rms": 0.0,
+       "max_abs": 0.0,
+       "noise_sigma": 255.07047763443856,
+       "despiked": 0
+      },
+      "mdot_ox": {
+       "rms": 0.0,
+       "max_abs": 0.0,
+       "noise_sigma": 3.062962319062552e-05,
+       "despiked": 0
+      },
+      "mdot_fuel": {
+       "rms": 0.0,
+       "max_abs": 0.0,
+       "noise_sigma": 4.7122497216296595e-06,
+       "despiked": 0
+      }
+     },
+     "impulse_raw_vs_processed": 0.0
+    },
+    "values": {
+     "total_impulse_Ns": 3221.6918371604843,
+     "burn_time_s": 2.9677072341405255,
+     "average_thrust_N": 1085.5827691148636,
+     "peak_thrust_N": 1706.066017177982,
+     "propellant_mass_kg": 1.4617476575138317,
+     "of": 6.500000000000001,
+     "isp_s": 224.74545334033533,
+     "pc_average_Pa": 2383115.363310597,
+     "pc_max_Pa": 3745225.3775859075,
+     "cstar_m_s": 1519.9999999999998,
+     "cf": 1.45,
+     "cd": 0.6800000000000002
+    },
+    "truth": {
+     "total_impulse_Ns": 3221.6904516184536,
+     "average_thrust_N": 1085.5961882590345,
+     "isp_s": 224.74545334033533,
+     "cstar_m_s": 1520.0,
+     "cf": 1.45,
+     "cd": 0.68,
+     "of": 6.5
+    }
+   },
+   {
+    "name": "hybrid, noise 0.5 %, default processing",
+    "rel": {
+     "total_impulse_Ns": 0.0001884314479095872,
+     "average_thrust_N": 0.00027246480802056716,
+     "isp_s": 0.00019239204518928243,
+     "cstar_m_s": 0.0,
+     "cf": 0.00019239204518972652,
+     "cd": 1.1785096884153745e-05,
+     "of": 2.220446049250313e-16
+    },
+    "burn_samples_off": 0,
+    "burn_samples_off_exact": 0.24945118744312822,
+    "class_equal": true,
+    "residuals": {
+     "signal": {
+      "thrust": {
+       "rms": 4.601124504586473,
+       "max_abs": 17.08211624299247,
+       "noise_sigma": 5.193627060642587,
+       "despiked": 0
+      },
+      "pc": {
+       "rms": 513.398516792293,
+       "max_abs": 6922.555114559364,
+       "noise_sigma": 170.9949466725268,
+       "despiked": 0
+      },
+      "p_tank": {
+       "rms": 842.4928012533949,
+       "max_abs": 10346.490603447892,
+       "noise_sigma": 255.07047763443856,
+       "despiked": 0
+      },
+      "mdot_ox": {
+       "rms": 9.196296979535876e-05,
+       "max_abs": 0.0012400088938407383,
+       "noise_sigma": 3.062962319062552e-05,
+       "despiked": 0
+      },
+      "mdot_fuel": {
+       "rms": 1.4148149199282898e-05,
+       "max_abs": 0.0001907705990524325,
+       "noise_sigma": 4.7122497216296595e-06,
+       "despiked": 0
+      }
+     },
+     "impulse_raw_vs_processed": -1.3995319997609478e-06
+    },
+    "values": {
+     "total_impulse_Ns": 3221.0833838219387,
+     "burn_time_s": 2.967918724957705,
+     "average_thrust_N": 1085.3004015020126,
+     "peak_thrust_N": 1705.8995924267367,
+     "propellant_mass_kg": 1.461752819370351,
+     "of": 6.500000000000001,
+     "isp_s": 224.70221410292018,
+     "pc_average_Pa": 2382953.959850259,
+     "pc_max_Pa": 3741318.3126277043,
+     "cstar_m_s": 1520.0,
+     "cf": 1.4497210315344748,
+     "cd": 0.6799919861341188
+    },
+    "truth": {
+     "total_impulse_Ns": 3221.6904516184536,
+     "average_thrust_N": 1085.5961882590345,
+     "isp_s": 224.74545334033533,
+     "cstar_m_s": 1520.0,
+     "cf": 1.45,
+     "cd": 0.68,
+     "of": 6.5
+    }
+   },
+   {
+    "name": "solid, offset load cell, tared",
+    "rel": {
+     "total_impulse_Ns": 4.300667775236633e-07,
+     "average_thrust_N": 1.2361082616263452e-05,
+     "isp_s": 4.300667775236633e-07,
+     "cstar_m_s": 4.300667775236633e-07,
+     "cf": 0.0
+    },
+    "burn_samples_off": 0,
+    "burn_samples_off_exact": 0.037960370263601106,
+    "class_equal": true,
+    "residuals": {
+     "signal": {
+      "thrust": {
+       "rms": 0.0,
+       "max_abs": 0.0,
+       "noise_sigma": 0.07789348789867592,
+       "despiked": 0
+      },
+      "pc": {
+       "rms": 0.0,
+       "max_abs": 0.0,
+       "noise_sigma": 170.9949466725268,
+       "despiked": 0
+      }
+     },
+     "impulse_raw_vs_processed": 0.0
+    },
+    "values": {
+     "total_impulse_Ns": 3221.6918371604843,
+     "burn_time_s": 2.9677072341405255,
+     "average_thrust_N": 1085.5827691148636,
+     "peak_thrust_N": 1706.066017177982,
+     "propellant_mass_kg": 1.4617470288649974,
+     "isp_s": 224.7455499958882,
+     "pc_average_Pa": 2383115.363310597,
+     "pc_max_Pa": 3745225.3775859075,
+     "cstar_m_s": 1520.0006537015017,
+     "cf": 1.45
+    },
+    "truth": {
+     "total_impulse_Ns": 3221.6904516184536,
+     "average_thrust_N": 1085.5961882590345,
+     "isp_s": 224.74545334033533,
+     "cstar_m_s": 1520.0,
+     "cf": 1.45
+    }
+   }
+  ]
+ },
+ "burn": {
+  "cases": [
+   {
+    "name": "clean",
+    "start_samples_off": -0.05198991263888342,
+    "end_samples_off": 0.03701186036986215,
+    "tare_err_frac_peak": 0.0,
+    "noise_sigma": 0.0,
+    "despiked": 0
+   },
+   {
+    "name": "noise 1 %",
+    "start_samples_off": -0.012495622435770848,
+    "end_samples_off": -0.11588311430532627,
+    "tare_err_frac_peak": 0.00027924029383989945,
+    "noise_sigma": 10.0,
+    "despiked": 0,
+    "filter_rms_over_sigma": 0.2992071408251967,
+    "filter_impulse_rel": 0.00034106558961410904,
+    "filter_peak_shift_samples": 1
+   },
+   {
+    "name": "spikes on noise",
+    "start_samples_off": -0.050093170954279564,
+    "end_samples_off": 0.06697117260978658,
+    "tare_err_frac_peak": 0.00015466246802440457,
+    "noise_sigma": 5.0,
+    "despiked": 11,
+    "filter_rms_over_sigma": 0.2939459151178293,
+    "filter_impulse_rel": 8.132720213316347e-05,
+    "filter_peak_shift_samples": 0
+   },
+   {
+    "name": "load-cell offset",
+    "start_samples_off": -0.08307857792855255,
+    "end_samples_off": 0.10537318261416573,
+    "tare_err_frac_peak": 8.085091176501508e-05,
+    "noise_sigma": 3.0,
+    "despiked": 0,
+    "filter_rms_over_sigma": 0.29850411638207264,
+    "filter_impulse_rel": 7.497897178243562e-05,
+    "filter_peak_shift_samples": 0
+   },
+   {
+    "name": "slow drift",
+    "start_samples_off": -0.011740986116448582,
+    "end_samples_off": 0.10215490261966664,
+    "tare_err_frac_peak": 5.921539304424738e-05,
+    "noise_sigma": 3.0,
+    "despiked": 0,
+    "filter_rms_over_sigma": 0.30256317370815083,
+    "filter_impulse_rel": 4.229904177432964e-05,
+    "filter_peak_shift_samples": 0
+   },
+   {
+    "name": "slow ignition",
+    "start_samples_off": 0.08875254718032632,
+    "end_samples_off": 0.029648817891470003,
+    "tare_err_frac_peak": 9.504556335463851e-05,
+    "noise_sigma": 3.0,
+    "despiked": 0,
+    "filter_rms_over_sigma": 0.30466044604095627,
+    "filter_impulse_rel": 6.92207619661378e-05,
+    "filter_peak_shift_samples": 0
+   },
+   {
+    "name": "long tail-off",
+    "start_samples_off": -0.034945712551692765,
+    "end_samples_off": 0.704210071245992,
+    "tare_err_frac_peak": 0.00016726861313503313,
+    "noise_sigma": 3.0,
+    "despiked": 0,
+    "filter_rms_over_sigma": 0.3232354400941786,
+    "filter_impulse_rel": 0.00012652313303518348,
+    "filter_peak_shift_samples": 0
+   },
+   {
+    "name": "dead channel beside",
+    "start_samples_off": -0.08727094211369302,
+    "end_samples_off": 0.19361622723756966,
+    "tare_err_frac_peak": 8.399646801030973e-05,
+    "noise_sigma": 3.0,
+    "despiked": 0,
+    "filter_rms_over_sigma": 0.3035572742174936,
+    "filter_impulse_rel": 9.606234135750569e-05,
+    "filter_peak_shift_samples": 0
+   }
+  ],
+  "manual_handles_exact": true
+ },
+ "fuzz": {
+  "inputs": 2500,
+  "crashes": [],
+  "max_seconds": 0.002153599999985545,
+  "counts": {
+   "ok": 174,
+   "refused": 2326
+  },
+  "named": [
+   {
+    "name": "empty file",
+    "code": "EMPTY",
+    "expected": "EMPTY"
+   },
+   {
+    "name": "only spaces",
+    "code": "EMPTY",
+    "expected": "EMPTY"
+   },
+   {
+    "name": "binary (NUL bytes)",
+    "code": "NOT_TEXT",
+    "expected": "NOT_TEXT"
+   },
+   {
+    "name": "header only",
+    "code": "TOO_FEW_ROWS",
+    "expected": "TOO_FEW_ROWS"
+   },
+   {
+    "name": "one column",
+    "code": "ONE_COLUMN",
+    "expected": "ONE_COLUMN"
+   },
+   {
+    "name": "ragged row",
+    "code": "RAGGED_ROW",
+    "expected": "RAGGED_ROW"
+   },
+   {
+    "name": "text in a number cell",
+    "code": "NOT_A_NUMBER",
+    "expected": "NOT_A_NUMBER"
+   },
+   {
+    "name": "NaN value",
+    "code": "NOT_FINITE",
+    "expected": "NOT_FINITE"
+   },
+   {
+    "name": "time going back",
+    "code": "TIME_NOT_INCREASING",
+    "expected": "TIME_NOT_INCREASING"
+   },
+   {
+    "name": "no time mapped",
+    "code": "NO_TIME",
+    "expected": "NO_TIME"
+   },
+   {
+    "name": "no measured channel",
+    "code": "NO_CHANNEL",
+    "expected": "NO_CHANNEL"
+   },
+   {
+    "name": "unknown column",
+    "code": "UNKNOWN_COLUMN",
+    "expected": "UNKNOWN_COLUMN"
+   },
+   {
+    "name": "unit of the wrong kind",
+    "code": "UNIT",
+    "expected": "UNIT"
+   },
+   {
+    "name": "column mapped twice",
+    "code": "DUPLICATE_COLUMN",
+    "expected": "DUPLICATE_COLUMN"
+   },
+   {
+    "name": "unknown quantity",
+    "code": "UNKNOWN_QUANTITY",
+    "expected": "UNKNOWN_QUANTITY"
+   },
+   {
+    "name": "mapping not an object",
+    "code": "BAD_MAPPING",
+    "expected": "BAD_MAPPING"
+   },
+   {
+    "name": "huge value (wrong unit)",
+    "code": "OUT_OF_RANGE",
+    "expected": "OUT_OF_RANGE"
+   }
+  ],
+  "variants": [
+   {
+    "name": "comma",
+    "max_abs_diff": 0.0
+   },
+   {
+    "name": "semicolon, decimal comma",
+    "max_abs_diff": 0.0
+   },
+   {
+    "name": "tab",
+    "max_abs_diff": 0.0
+   },
+   {
+    "name": "spaces, units as suffixes",
+    "max_abs_diff": 0.0
+   },
+   {
+    "name": "BOM and CRLF",
+    "max_abs_diff": 0.0
+   },
+   {
+    "name": "comment lines",
+    "max_abs_diff": 0.0
+   },
+   {
+    "name": "time column in ms (a unit per column)",
+    "max_abs_diff": 0.0
+   },
+   {
+    "name": "no header",
+    "max_abs_diff": 0.0
+   }
+  ]
+ },
+ "hybrid_export": {
+  "eng": {
+   "roundtrip_identical": true,
+   "header_fields_equal": true,
+   "points": 32,
+   "last_thrust_zero": true,
+   "has_masses_diameter_length": true,
+   "impulse_rel": 0.0002045465082044544
+  },
+  "rse": {
+   "well_formed": true,
+   "impulse_rel": 0.00019703985336527426,
+   "mass_decreasing": true,
+   "points": 101
+  },
+  "csv": {
+   "columns_si": true,
+   "rows": 1705,
+   "roundtrip_rel": 0.0,
+   "columns": [
+    "T_tank_K",
+    "cstar_m_s",
+    "gox_kg_m2s",
+    "injector_dp_Pa",
+    "liquid_fraction",
+    "m_oxidizer_kg",
+    "mdot_dyer_kg_s",
+    "mdot_fuel_kg_s",
+    "mdot_hem_kg_s",
+    "mdot_ox_kg_s",
+    "mdot_spi_kg_s",
+    "of",
+    "p_tank_Pa",
+    "pc_Pa",
+    "port_diameter_m",
+    "propellant_mass_kg",
+    "quality",
+    "regression_rate_m_s",
+    "t_s",
+    "thrust_amb_N",
+    "thrust_vac_N"
+   ]
+  },
+  "dxf": {
+   "reread_max_m": 3.0596436495500257e-10,
+   "entities": 13,
+   "drawings": [
+    "section",
+    "port"
+   ]
+  },
+  "texts": {
+   "all_say_hybrid": true,
+   "none_say_solid": true,
+   "heads": [
+    "; rocketstudio 0.1.0 hybrid motor, estimate (predicted, not a certified motor)",
+    "<?xml version=\"1.0\" encoding=\"utf-8\"?>",
+    "# rocketstudio 0.1.0 hybrid motor, estimate (predicted, not a certified motor)",
+    "999",
+    "999"
+   ]
+  }
+ },
+ "testdata_export": {
+  "eng": {
+   "roundtrip_identical": true,
+   "header_fields_equal": true,
+   "points": 32,
+   "last_thrust_zero": true,
+   "has_masses_diameter_length": true,
+   "impulse_rel": 1.4301054643086494e-05
+  },
+  "rse": {
+   "well_formed": true,
+   "impulse_rel": 1.4301054643086494e-05,
+   "mass_decreasing": true,
+   "points": 33
+  },
+  "head": [
+   "; <APP_NAME> 0.1.0 measured thrust curve (static fire, reduced: TST-05); MEASURED, not a prediction",
+   "; record: static fire planted",
+   "; total impulse 3221.7 N s, burn time 2.968 s, class L 1086"
+  ]
+ },
+ "trim_reduction": {
+  "error": "build/thrustcurve_bundle/manifest.json missing: the MOT-07 snapshot (run_T18 tcbundle) is needed"
+ },
+ "module": {
+  "pipeline_solved": true,
+  "result_has_reduction": true,
+  "result_has_residuals": true,
+  "result_has_calibration": true,
+  "calibration_with_uncertainty": true,
+  "stale_on_record_change": true,
+  "stale_on_mapping_change": true,
+  "cli_solved": true,
+  "cli_tail": " \"outcomes\": [\n  {\n   \"module\": \"test_data\",\n   \"status\": \"solved\",\n   \"cache_hit\": false,\n   \"run_id\": null,\n   \"error\": null,\n   \"duration_s\": 0.9230105000000322\n  }\n ],\n \"states\": {\n  \"test_data\": \"solved\"\n },\n \"written\": \"C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\tmpd5ljow4m\\\\t.rocketstudio\"\n}\n",
+  "apply_status": 200,
+  "apply_body": {
+   "target": "hybrid",
+   "changed": [
+    "combustion (c*) efficiency",
+    "nozzle (Cf) efficiency",
+    "regression law a and n (custom law)"
+   ],
+   "skipped": [],
+   "code": null,
+   "message": null
+  },
+  "apply_one_undo_step": true,
+  "undo_restores": true
+ },
+ "examples": {
+  "hybrid": [
+   {
+    "id": "hybrid-n2o-htpb-blowdown",
+    "feed": "n2o_blowdown",
+    "sources": [
+     "Zilliac, G. and Karabeyoglu, M. A., 'Hybrid rocket fuel regression rate data and modeling', AIAA 2006-4504, Table 2 (law ZK06-02, GOX/HTPB), as shipped in data/regression_laws.json (V-HYB-06)",
+     "N2O properties: CoolProp 8.0.0 (Lemmon, E. W. and Span, R., J. Chem. Eng. Data 51(3), 785-850, 2006), checked against the NIST Chemistry WebBook (V-HYB-03)"
+    ],
+    "own_data": true,
+    "solved": true,
+    "error": null,
+    "stale": false,
+    "values": {
+     "total_impulse_Ns": 9591.222927109151,
+     "burn_time_s": 10.206681274413846,
+     "average_thrust_N": 939.7004441740012,
+     "pc_max_Pa": 2467053.5000538635,
+     "of_average": 4.665964129349811
+    },
+    "class": "M 940"
+   },
+   {
+    "id": "hybrid-gox-htpb-regulated",
+    "feed": "gox_regulated",
+    "sources": [
+     "Zilliac, G. and Karabeyoglu, M. A., 'Hybrid rocket fuel regression rate data and modeling', AIAA 2006-4504, Table 2 (law ZK06-02, GOX/HTPB), as shipped in data/regression_laws.json (V-HYB-06)"
+    ],
+    "own_data": true,
+    "solved": true,
+    "error": null,
+    "stale": false,
+    "values": {
+     "total_impulse_Ns": 8852.888999989244,
+     "burn_time_s": 10.172891235351365,
+     "average_thrust_N": 870.2431585255684,
+     "pc_max_Pa": 3099469.6871010945,
+     "of_average": 4.61223869043109
+    },
+    "class": "M 870"
+   }
+  ]
+ },
+ "ci": {
+  "run_id": "51601306045",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "941894766ba38743cc5e2c746d8eddce844a443f",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "Intel64 Family 6 Model 207 Stepping 2, GenuineIntel",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}

@@ -1,0 +1,278 @@
+{
+ "source": "github-windows",
+ "date": "2026-12-24T14:09:10",
+ "code_hash": "0496d6bdafad5d1da21905e9114a061411af30233689cafe2afd2fe2407e8ed5",
+ "live": {
+  "cases": [
+   {
+    "name": "starter (generic H)",
+    "components": 5,
+    "with_motors": true,
+    "rel_err": {
+     "mass_kg": 0.0,
+     "cg_x_m": 0.0,
+     "cp_x_m": 0.0,
+     "cna": 0.0,
+     "margin_cal": 0.0,
+     "margin_pct_length": 0.0,
+     "apogee_m": 0.0
+    },
+    "attitude": "velocity",
+    "ms": 10.221099999995431,
+    "timing_ms": {
+     "mass": 1.6253000000006068,
+     "stability": 2.6322999999877084,
+     "drag": 4.388699999992696,
+     "apogee": 10.151199999995697
+    },
+    "live": {
+     "mass_kg": 0.6607309665148065,
+     "cg_x_m": 0.9128284772076589,
+     "cp_x_m": 0.9899216139225846,
+     "cna": 20.39820377054547,
+     "margin_cal": 1.4016933948168306,
+     "margin_pct_length": 6.589156984181682,
+     "apogee_m": 778.3735946998477
+    },
+    "ref": {
+     "mass_kg": 0.6607309665148065,
+     "cg_x_m": 0.9128284772076589,
+     "cp_x_m": 0.9899216139225846,
+     "cna": 20.39820377054547,
+     "margin_cal": 1.4016933948168306,
+     "margin_pct_length": 6.589156984181682,
+     "apogee_m": 778.3735946998477
+    }
+   },
+   {
+    "name": "two stage, no motor",
+    "components": 8,
+    "with_motors": false,
+    "rel_err": {
+     "mass_kg": 0.0,
+     "cg_x_m": 0.0,
+     "cp_x_m": 0.0,
+     "cna": 0.0,
+     "margin_cal": 0.0,
+     "margin_pct_length": 0.0,
+     "apogee_m": 0.0
+    },
+    "attitude": "velocity",
+    "ms": 2.8437999999937347,
+    "timing_ms": {
+     "mass": 1.6116999999837844,
+     "stability": 2.8149999999982356
+    },
+    "live": {
+     "mass_kg": 0.2580309665148064,
+     "cg_x_m": 0.667536320675571,
+     "cp_x_m": 1.2516629749826178,
+     "cna": 40.760675458893495,
+     "margin_cal": 10.620484623764487,
+     "margin_pct_length": 36.507915894190425,
+     "apogee_m": null
+    },
+    "ref": {
+     "mass_kg": 0.2580309665148064,
+     "cg_x_m": 0.667536320675571,
+     "cp_x_m": 1.2516629749826178,
+     "cna": 40.760675458893495,
+     "margin_cal": 10.620484623764487,
+     "margin_pct_length": 36.507915894190425,
+     "apogee_m": null
+    }
+   },
+   {
+    "name": "200 components (generic H + J)",
+    "components": 203,
+    "with_motors": true,
+    "rel_err": {
+     "mass_kg": 0.0,
+     "cg_x_m": 0.0,
+     "cp_x_m": 0.0,
+     "cna": 0.0,
+     "margin_cal": 0.0,
+     "margin_pct_length": 0.0,
+     "apogee_m": 0.0
+    },
+    "attitude": "velocity",
+    "ms": 36.29739999999515,
+    "timing_ms": {
+     "mass": 10.528900000025487,
+     "stability": 15.025000000008504,
+     "drag": 29.153800000017327,
+     "apogee": 36.109100000004446
+    },
+    "live": {
+     "mass_kg": 2.9850000000000003,
+     "cg_x_m": 3.074162479061976,
+     "cp_x_m": 2.8070187681348497,
+     "cna": 29.187306302883286,
+     "margin_cal": -2.7259562339502694,
+     "margin_pct_length": -6.515700266515278,
+     "apogee_m": 822.2959468731397
+    },
+    "ref": {
+     "mass_kg": 2.9850000000000003,
+     "cg_x_m": 3.074162479061976,
+     "cp_x_m": 2.8070187681348497,
+     "cna": 29.187306302883286,
+     "margin_cal": -2.7259562339502694,
+     "margin_pct_length": -6.515700266515278,
+     "apogee_m": 822.2959468731397
+    }
+   }
+  ],
+  "quick": {
+   "stability": null,
+   "apogee_rel_err": 0.0,
+   "mode": "quick"
+  }
+ },
+ "scene": {
+  "cases": [
+   {
+    "name": "starter",
+    "checked": 20,
+    "max_err_m": 1.9539925233402755e-13,
+    "items": {
+     "side": 5,
+     "back": 5
+    }
+   },
+   {
+    "name": "two stage",
+    "checked": 36,
+    "max_err_m": 1.9539925233402755e-13,
+    "items": {
+     "side": 8,
+     "back": 8
+    }
+   },
+   {
+    "name": "200 components",
+    "checked": 355,
+    "max_err_m": 1.9539925233402755e-13,
+    "items": {
+     "side": 203,
+     "back": 203
+    }
+   }
+  ]
+ },
+ "edits": {
+  "roundtrip_ok": [
+   "add",
+   "delete",
+   "move",
+   "reorder",
+   "duplicate",
+   "paste",
+   "set",
+   "set_multi",
+   "hide",
+   "lock"
+  ],
+  "roundtrip_failures": [],
+  "refusals_ok": true,
+  "locked_refused": true,
+  "drag_steps": 40,
+  "drag_undo_steps": 1,
+  "palette": {
+   "checked": 184,
+   "disabled_without_reason": []
+  }
+ },
+ "undo_file": {
+  "steps": 100,
+  "kinds": [
+   "add",
+   "delete",
+   "drag",
+   "duplicate",
+   "hide",
+   "lock",
+   "move",
+   "paste",
+   "quick",
+   "reorder",
+   "set",
+   "set_multi"
+  ],
+  "b_differs": true,
+  "a_equals_c": true,
+  "b_equals_d": true,
+  "bytes": {
+   "A": 15410,
+   "B": 48002
+  }
+ },
+ "carry": {
+  "providers": {
+   "rocketstudio.design.module": {
+    "in_providers": true,
+    "input_model": "DesignInputs",
+    "input_model_is_pydantic": true
+   },
+   "rocketstudio.aero.module": {
+    "in_providers": true,
+    "input_model": "AeroInputs",
+    "input_model_is_pydantic": true
+   }
+  },
+  "pipeline_solved": [
+   "aero",
+   "design"
+  ],
+  "cli": {
+   "import_rc": 0,
+   "mass_rc": 0,
+   "import_stderr": "",
+   "mass_stderr": "",
+   "mass_rel_err": 0.0,
+   "with_motor": true
+  },
+  "routes_ok": [
+   "/v1/design/edit",
+   "/v1/design/import",
+   "/v1/design/live",
+   "/v1/design/new",
+   "/v1/design/palette",
+   "/v1/design/scene",
+   "/v1/design/state"
+  ],
+  "routes": {
+   "/v1/design/new": 200,
+   "/v1/design/state": 200,
+   "/v1/design/edit": 200,
+   "/v1/design/live": 200,
+   "/v1/design/scene": 200,
+   "/v1/design/palette": 200,
+   "/v1/design/import": 200
+  },
+  "mount_link": {
+   "linked": true,
+   "unknown_warned": true
+  },
+  "ork_motors": {
+   "expected": 1,
+   "resolved": 1,
+   "unresolved": [
+    "Estes B6"
+   ]
+  }
+ },
+ "seconds": 3.514688399999983,
+ "ci": {
+  "run_id": "51601306045",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "941894766ba38743cc5e2c746d8eddce844a443f",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "Intel64 Family 6 Model 207 Stepping 2, GenuineIntel",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
