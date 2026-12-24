@@ -1,0 +1,20 @@
+-- mc06
+D:\a\_temp\w\venv\Lib\site-packages\rocketpy\mathutils\_calc\polation_1d.py:119: RuntimeWarning: invalid value encountered in divide
+  self._slopes = np.diff(self._y) / np.diff(self._x)
+Windows fatal exception: access violation
+
+Thread 0x00001948 (most recent call first):
+  File "D:\a\rocketstudio-win-run\rocketstudio-win-run\engine\rocketstudio\api\engines.py", line 144 in _reader
+  File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\threading.py", line 1012 in run
+  File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\threading.py", line 1075 in _bootstrap_inner
+  File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\threading.py", line 1032 in _bootstrap
+
+Thread 0x00001154 (most recent call first):
+  File "D:\a\rocketstudio-win-run\rocketstudio-win-run\engine\rocketstudio\api\engines.py", line 144 in _reader
+  File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\threading.py", line 1012 in run
+  File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\threading.py", line 1075 in _bootstrap_inner
+  File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\threading.py", line 1032 in _bootstrap
+
+Current thread 0x0000209c (most recent call first):
+Windows fatal exception: access violation
+
