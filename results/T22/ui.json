@@ -1,0 +1,467 @@
+{
+ "source": "github-windows-webview2",
+ "date": "2026-12-24T17:28:49.751Z",
+ "ids": {
+  "UX-SR1": [
+   {
+    "name": "before the first solve the Loads tab says what Solve does and offers it",
+    "ok": true
+   },
+   {
+    "name": "structures_loads: no empty value is written out as a word",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "structures_loads: no panel lies over another or is shorter than what it holds",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "the rocket's outline above the shear, bending-moment and axial diagrams on one x axis; the instant picked from the list and with the keys; stress and margin table",
+    "ok": true,
+    "detail": {
+     "v0": 0,
+     "v1": 3
+    }
+   }
+  ],
+  "STR-01": [
+   {
+    "name": "loads at the worst instant: diagrams in equilibrium, tube stress and fin root loads with their margins",
+    "ok": true,
+    "detail": {
+     "shear": 1.787856495290587e-15,
+     "moment": 1.0396157041410835e-14
+    }
+   },
+   {
+    "name": "a changed gust makes the loads stale; one undo makes them current again",
+    "ok": true,
+    "detail": {
+     "back": "solved"
+    }
+   }
+  ],
+  "STR-10": [
+   {
+    "name": "joint and coupler loads, tube buckling under thrust, drag and bending",
+    "ok": true
+   }
+  ],
+  "UX-SR2": [
+   {
+    "name": "flutter speed and flight speed against altitude on one plot, the margin shaded, a pass or warn badge",
+    "ok": true
+   },
+   {
+    "name": "structures_flutter: no empty value is written out as a word",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "structures_flutter: no panel lies over another or is shorter than what it holds",
+    "ok": true,
+    "detail": []
+   }
+  ],
+  "STR-02": [
+   {
+    "name": "fin flutter along the trajectory after NACA TN 4197 with its smallest margin, its calculation and its validation case",
+    "ok": true,
+    "detail": {
+     "p": "Estimate\n\nScreening correlation, interpolation, or a method without a passing validation case.\n\nMethod\nFin flutter (NACA TN 4197) (structures.flutter)\nReference\nMartin, NACA TN 4197 (1958)\nValidation "
+    }
+   }
+  ],
+  "AER-12": [
+   {
+    "name": "stagnation and recovery temperature along the ascent against the materials' service temperatures, labelled screening",
+    "ok": true,
+    "detail": {
+     "rows": [
+      [
+       "Nose cone",
+       "tip",
+       "Fiberglass, G12, filament wound generic, bulk",
+       "294.4",
+       "397.0",
+       "103",
+       "Pass"
+      ],
+      [
+       "Airframe",
+       "surface",
+       "Fiberglass, G12, filament wound generic, bulk",
+       "293.4",
+       "397.0",
+       "104",
+       "Pass"
+      ],
+      [
+       "Fins",
+       "leading edge",
+       "Fiberglass, G10, bulk",
+       "294.4",
+       "413.1",
+       "119",
+       "Pass"
+      ]
+     ]
+    }
+   },
+   {
+    "name": "structures_heating: no empty value is written out as a word",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "structures_heating: no panel lies over another or is shorter than what it holds",
+    "ok": true,
+    "detail": []
+   }
+  ],
+  "AER-04": [
+   {
+    "name": "aero_sweep_sources: no empty value is written out as a word",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "aero_sweep_sources: no panel lies over another or is shorter than what it holds",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "a table is imported, a bad file is refused by name, and the flight flies the chosen curve (20 % more drag flies lower)",
+    "ok": true,
+    "detail": {
+     "a0": 625.74720553014,
+     "a1": 581.6928541363469,
+     "source": "imported table cd_up_20.csv (Aerodynamics)"
+    }
+   },
+   {
+    "name": "back on the built-in estimate the flight is the first one again",
+    "ok": true,
+    "detail": {
+     "a0": 625.74720553014,
+     "a2": 625.74720553014
+    }
+   },
+   {
+    "name": "help_validation_rasaero: no empty value is written out as a word",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "help_validation_rasaero: no panel lies over another or is shorter than what it holds",
+    "ok": true,
+    "detail": []
+   }
+  ],
+  "AER-09": [
+   {
+    "name": "CP and normal force against the angle of attack with nonlinear body lift, beside the linear method",
+    "ok": true,
+    "detail": {
+     "to": 20
+    }
+   },
+   {
+    "name": "aero_high_angle: no empty value is written out as a word",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "aero_high_angle: no panel lies over another or is shorter than what it holds",
+    "ok": true,
+    "detail": []
+   }
+  ],
+  "AER-10": [
+   {
+    "name": "roll rate from a fin misalignment, proportional to the angle, with the roll-pitch resonance judged",
+    "ok": true
+   },
+   {
+    "name": "aero_roll_wind: no empty value is written out as a word",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "aero_roll_wind: no panel lies over another or is shorter than what it holds",
+    "ok": true,
+    "detail": []
+   }
+  ],
+  "AER-11": [
+   {
+    "name": "weathercocking against rail-exit speed and wind, with this rocket's own point after a flight",
+    "ok": true,
+    "detail": {
+     "own": {
+      "wind_m_s": 3,
+      "speed_m_s": 18.80794866303638,
+      "angle_deg": 9.062734636278334
+     }
+    }
+   }
+  ],
+  "AER-13": [
+   {
+    "name": "designer_addon: no empty value is written out as a word",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "designer_addon: no panel lies over another or is shorter than what it holds",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "an add-on part placed in the Rocket Designer changes the live apogee, has its own drag row with what it is valid for, and one undo removes it",
+    "ok": true,
+    "detail": {
+     "same": true
+    }
+   }
+  ]
+ },
+ "features": {
+  "shear_moment_diagrams": true,
+  "rocket_outline_same_axis": true,
+  "stress_margin_table": true,
+  "joint_table": true,
+  "buckling_table": true,
+  "instant_picker": true,
+  "units": true,
+  "show_calculation": true,
+  "credibility_popover": true,
+  "flutter_plot": true,
+  "flutter_margin_shaded": true,
+  "flutter_badge": true,
+  "heating_screening_label": true,
+  "stale_badge": true,
+  "import_error_named": true,
+  "import_table": true,
+  "source_per_curve": true,
+  "sweep_overlay": true,
+  "cp_vs_alpha": true,
+  "misalignment_roll": true,
+  "weathercock_plot": true,
+  "addon_in_designer": true,
+  "addon_in_drag_table": true,
+  "rasaero_on_validation_page": true
+ },
+ "page_switch": {
+  "structures/Loads": {
+   "first_ms": 53.20000000001164,
+   "later_ms": [
+    20.899999999965075,
+    19.20000000001164,
+    19.900000000023283,
+    18.599999999976717,
+    19.099999999976717,
+    18.900000000023283,
+    19,
+    18
+   ]
+  },
+  "structures/Fin flutter": {
+   "first_ms": 30.600000000034925,
+   "later_ms": [
+    15.099999999976717,
+    14.799999999988358,
+    11.399999999965075,
+    11.100000000034925,
+    13.299999999988358,
+    14.599999999976717,
+    14.799999999988358,
+    13.399999999965075
+   ]
+  },
+  "structures/Heating": {
+   "first_ms": 17.5,
+   "later_ms": [
+    14.5,
+    14.299999999988358,
+    13.399999999965075,
+    15.400000000023283,
+    14.799999999988358,
+    13.299999999988358,
+    14.5,
+    13.599999999976717
+   ]
+  },
+  "aero/High angle": {
+   "first_ms": 29.5,
+   "later_ms": [
+    13.900000000023283,
+    14.700000000011642,
+    11.600000000034925,
+    14.099999999976717,
+    5.400000000023283,
+    14.400000000023283,
+    14.700000000011642,
+    15.200000000011642
+   ]
+  },
+  "aero/Roll and wind": {
+   "first_ms": 5.7999999999883585,
+   "later_ms": [
+    14.700000000011642,
+    5.400000000023283,
+    14.299999999988358,
+    13.700000000011642,
+    18.600000000034925,
+    13.900000000023283,
+    14.400000000023283,
+    11
+   ]
+  }
+ },
+ "contrast": {
+  "dark": {
+   "samples": 447,
+   "lines": 18,
+   "worst_text": 5.214736118699698,
+   "worst_line": 3.412359123981078,
+   "worst_text_where": "structures/Loads: button.seg \"Full\"",
+   "worst_line_where": "structures/Loads: select#st-mat.text-field \"Fiberglass, G12, filament woun\"",
+   "tabs": [
+    "structures/Loads",
+    "structures/Fin flutter",
+    "structures/Heating",
+    "aero/High angle",
+    "aero/Roll and wind"
+   ],
+   "fails": []
+  },
+  "light": {
+   "samples": 447,
+   "lines": 18,
+   "worst_text": 5.168555560022562,
+   "worst_line": 3.329562845734628,
+   "worst_text_where": "structures/Loads: button.seg \"Full\"",
+   "worst_line_where": "aero/High angle: input#aero-high-max.num-field \"\"",
+   "tabs": [
+    "structures/Loads",
+    "structures/Fin flutter",
+    "structures/Heating",
+    "aero/High angle",
+    "aero/Roll and wind"
+   ],
+   "fails": []
+  },
+  "hc-dark": {
+   "samples": 447,
+   "lines": 18,
+   "worst_text": 7.998433220198195,
+   "worst_line": 19.79814571052481,
+   "worst_text_where": "structures/Loads: button.seg \"Full\"",
+   "worst_line_where": "structures/Loads: select#st-mat.text-field \"Fiberglass, G12, filament woun\"",
+   "tabs": [
+    "structures/Loads",
+    "structures/Fin flutter",
+    "structures/Heating",
+    "aero/High angle",
+    "aero/Roll and wind"
+   ],
+   "fails": []
+  },
+  "hc-light": {
+   "samples": 447,
+   "lines": 18,
+   "worst_text": 6.628103938980884,
+   "worst_line": 21,
+   "worst_text_where": "structures/Fin flutter: span \"Pass\"",
+   "worst_line_where": "structures/Loads: select#st-mat.text-field \"Fiberglass, G12, filament woun\"",
+   "tabs": [
+    "structures/Loads",
+    "structures/Fin flutter",
+    "structures/Heating",
+    "aero/High angle",
+    "aero/Roll and wind"
+   ],
+   "fails": []
+  }
+ },
+ "keyboard": {
+  "tabs": {
+   "structures/Loads": {
+    "focusable": 118,
+    "reached": 118,
+    "missed": [],
+    "by_arrow_keys": {}
+   },
+   "structures/Fin flutter": {
+    "focusable": 29,
+    "reached": 29,
+    "missed": [],
+    "by_arrow_keys": {}
+   },
+   "structures/Heating": {
+    "focusable": 48,
+    "reached": 48,
+    "missed": [],
+    "by_arrow_keys": {}
+   },
+   "aero/High angle": {
+    "focusable": 30,
+    "reached": 30,
+    "missed": [],
+    "by_arrow_keys": {
+     "aero-src-cd-imported": true,
+     "aero-src-cna-imported": true
+    }
+   },
+   "aero/Roll and wind": {
+    "focusable": 29,
+    "reached": 29,
+    "missed": [],
+    "by_arrow_keys": {
+     "aero-src-cd-imported": true,
+     "aero-src-cna-imported": true
+    }
+   }
+  },
+  "instant_picker_keyboard": true
+ },
+ "screenshots": [
+  "T22_structures_loads.png",
+  "T22_structures_flutter.png",
+  "T22_structures_heating.png",
+  "T22_aero_sweep_sources.png",
+  "T22_aero_high_angle.png",
+  "T22_aero_roll_wind.png",
+  "T22_designer_addon.png",
+  "T22_help_validation_rasaero.png"
+ ],
+ "notes": [],
+ "inputs": {
+  "file": "e2e_inputs.json",
+  "code_hash": "fb4b675ae21c0d3fb8b3893a35e0902a682c7ee91d725a005f0617630e75dbd8",
+  "example": "l1-generic-h"
+ },
+ "setup": {
+  "open": 200,
+  "design": 200
+ },
+ "all_console_errors": [],
+ "console_errors": 0,
+ "external_requests": 0,
+ "external_urls": [],
+ "ci": {
+  "run_id": "51633116328",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "bf936dcb094565fa751a566ca4444ccd54670b60",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 26 Model 2 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
