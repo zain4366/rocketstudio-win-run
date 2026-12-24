@@ -1,0 +1,16 @@
+name: Windows probe
+on:
+  push:
+    branches: ['t23/run-*']
+permissions: {contents: read}
+jobs:
+  probe:
+    strategy: {fail-fast: false, matrix: {k: [1, 2, 3]}}
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.12.10'}
+      - run: 'pip install --only-binary=:all: numpy==2.5.4'
+      - run: python probe_blas.py
