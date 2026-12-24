@@ -51,7 +51,8 @@ def test_SH_06_declared_motor_chain(reg):
     assert set(reg.deps_of(project(), "flight")) == {"design", "motor_library", "aero", "environment", "recovery", "solid"}
     # T16: Monte Carlo reads the flight and what the flight reads (ADR-016 decision 1); intent unchanged
     assert set(reg.deps_of(project(), "mc")) == {"design", "motor_library", "aero", "environment", "recovery", "flight"}
-    assert reg.deps_of(project(), "structures") == ["flight"]
+    # T22: the loads read the flown rocket, its aerodynamics and the air beside the flight (ADR-022); intent unchanged
+    assert set(reg.deps_of(project(), "structures")) == {"design", "motor_library", "aero", "environment", "flight"}
     assert set(reg.dependents(project(), "solid")) == {"flight", "mc", "structures"}
 
 

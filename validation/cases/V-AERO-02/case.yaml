@@ -1,0 +1,30 @@
+{
+  "id": "V-AERO-02",
+  "title": "RASAero II published comparison: ARCAS Short sounding rocket, CD and CP against Mach, with the NASA wind-tunnel drag",
+  "name": "RASAero II vs rocketstudio, ARCAS Short",
+  "kind": "aero_cross_tool",
+  "reference_status": "digitised",
+  "method": "rocketstudio.aero.barrowman and rocketstudio.aero.drag at the Reynolds numbers of the published case",
+  "tolerance": {"cd": null, "cp": null, "basis": "T22 prompt: the case is shown beside our values on the validation page; no accuracy threshold is set, and none is claimed"},
+  "units": "inches as printed (converted to metres by the run)",
+  "geometry": {
+    "nose": {"shape": "ogive", "shape_param": 1.0, "length_in": 10.6},
+    "body_diameter_in": 2.25,
+    "tube_length_in": 28.54,
+    "boattail": {"length_in": 1.81, "aft_diameter_in": 1.308},
+    "length_in": 40.95,
+    "fins": {"n": 4, "root_chord_in": 3.38, "tip_chord_in": 2.165, "span_in": 2.103, "sweep_in": 1.2142, "root_le_in": 37.3, "thickness_in": 0.123, "cross_section": "airfoil"},
+    "finish": "smooth",
+    "moment_centre_in": 25.95
+  },
+  "mach_altitude_ft": [[0.42, 1], [0.9, 25000], [1.05, 30500], [1.2, 33000], [1.5, 37000], [2.0, 44000], [4.0, 59000], [5.0, 63000]],
+  "rasaero": {
+    "cd_power_off": [[0.6, 0.296], [0.7, 0.3], [0.8, 0.302], [0.9, 0.315], [0.95, 0.375], [1.0, 0.464], [1.05, 0.547], [1.1, 0.567], [1.15, 0.574], [1.2, 0.556]],
+    "cp_percent_length": [[0.6, 78.2], [0.7, 78.2], [0.8, 78.2], [0.9, 78.2], [0.95, 78.5], [1.0, 79.3], [1.05, 80.0], [1.1, 80.2], [1.15, 80.3], [1.2, 80.2], [1.5, 79.3], [2.0, 75.6], [2.5, 72.0], [3.0, 68.6], [3.5, 65.9], [4.0, 63.6], [4.5, 61.6]],
+    "cp_mach0_in": 32.05
+  },
+  "wind_tunnel": {
+    "cd": [[1.19, 0.594], [1.49, 0.531], [1.8, 0.47], [2.29, 0.375], [2.96, 0.299], [3.95, 0.224], [4.66, 0.199]],
+    "reynolds_per_ft": 3000000.0
+  }
+}

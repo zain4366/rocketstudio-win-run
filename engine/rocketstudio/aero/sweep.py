@@ -59,11 +59,11 @@ def table(m: geo.AeroModel, mach: float = 0.3, alpha_deg: float = 0.0, roll_rate
                      "roll_forcing": dy.roll_forcing(f, mach, m.ref_area, m.ref_length) if f else 0.0,
                      "roll_damping": dy.roll_damping(f, mach, m.ref_area, m.ref_length, roll_rate, v0) if f else 0.0,
                      "badge": a["badge"] if r["type"] != "tube_fins" else "ESTIMATE", "note": r.get("note", "")})
-    for dr in d["rows"]:                                  # drag-only parts (lugs, buttons)
+    for dr in d["rows"]:                                  # drag-only parts (lugs, buttons, add-ons)
         if dr["id"] not in {x["id"] for x in rows}:
             rows.append({"id": dr["id"], "name": dr["name"], "type": dr["type"], "count": 1, "cna": 0.0, "cp_x_m": None,
                          "cd": dr["total"], "cd_friction": dr["friction"], "cd_pressure": dr["pressure"], "cd_base": dr["base"],
-                         "roll_forcing": 0.0, "roll_damping": 0.0, "badge": d["badge"], "note": ""})
+                         "roll_forcing": 0.0, "roll_damping": 0.0, "badge": dr.get("badge", d["badge"]), "note": ". ".join(dr.get("notes") or [])})
     tot = point(m, mach, alpha_deg, roll_rate, air, motor_area)
     return {"rows": rows, "total": tot, "regime": a["regime"], "badge": a["badge"], "approximate": a["approximate"],
             "warnings": a["warnings"], "ref_length_m": m.ref_length, "ref_area_m2": m.ref_area, "reynolds": d["reynolds"]}

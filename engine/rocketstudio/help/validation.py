@@ -19,7 +19,7 @@ from typing import Any
 from ..core.appinfo import _bundle
 
 RESULT_FILES = ("results/T5/logs/golden_verify.json", "results/T3/metrics.json", "results/T12/engine.json", "results/T14/engine.json",
-                "results/T11/cert05.json", "results/T12/cert05.json", "results/T15/engine.json")
+                "results/T11/cert05.json", "results/T12/cert05.json", "results/T15/engine.json", "results/T22/engine.json")
 CERT05_TOL = {"mass": 0.01, "cg": 0.005, "cp": 0.01, "margin": 0.1}     # PLAN 8.6 CERT-05 (mass 1 %, CG and CP of length, cal)
 FR_T15_01_TOL = 0.05                                                     # T15 prompt: ballistic impact vs our 3-DOF <= 5 %
 QUANTITY = {"apogee_agl_m": "apogee", "max_speed_m_s": "maximum speed", "apogee_time_s": "apogee time", "burnout_altitude_m": "burnout altitude",
@@ -220,6 +220,57 @@ def rows() -> list[dict]:
                         f"{_g(r.get('distance_6dof_m'), 4)} m from the pad (6-DOF)", f"{_g(r.get('point_error_m'), 4)} m apart",
                         _abs(r.get("rel")), FR_T15_01_TOL, status="known failure",
                         note="RocketPy 1.13.0 uses a burn-phase moment reference; see FR-T15-01 (open)"))
+
+    # T22: the published RASAero II case and its wind-tunnel drag beside ours; reported, no threshold is set
+    t22 = _load("results/T22/engine.json")
+    ra = t22.get("rasaero") or {}
+    m = metas.get("V-AERO-02", {})
+    for key, col, what, who, unit in (("cd", "rasaero", "CD, power off", "RASAero II", ""), ("cp", "rasaero", "CP from the nose tip", "RASAero II", " %"),
+                                      ("tunnel", "tunnel", "CD, power off", "NASA wind tunnel", "")):
+        for r in ra.get(key) or []:
+            ref, ours = _num(r.get(col)), _num(r.get("ours"))
+            d = None if ref is None or ours is None else abs(ours - ref) / (100.0 if key == "cp" else abs(ref) or 1.0)
+            out.append(_row(f"V-AERO-02|{key}|{r.get('mach')}", "V-AERO-02", m, f"{what} at Mach {r.get('mach')}", f"{_g(ref, 4)}{unit} ({who})",
+                            f"{_g(ours, 4)}{unit}", d, None, note="error as a share of the rocket length" if key == "cp" else
+                            "reported beside the published value; no threshold is set"))
+            covered.add("V-AERO-02")
+
+    # T22: add-on drag (AER-13), the recovery factor (AER-12) and fin flutter (STR-02) against their published numbers
+    def rel(ours: float | None, ref: float | None) -> float | None:
+        return None if ours is None or not ref else abs(ours / ref - 1.0)
+
+    ad, m = t22.get("addons") or {}, metas.get("V-AERO-03", {})
+    tol = m.get("tolerance") or {}
+    for r in ad.get("rows") or []:
+        ours, ref = _num(r.get("c_w")), _num(r.get("reference"))
+        out.append(_row(f"V-AERO-03|{r.get('kind')}|{r.get('item')}", "V-AERO-03", m, f"drag coefficient, {r.get('item')} ({str(r.get('kind')).replace('_', ' ')})",
+                        f"{_g(ref, 3)} (NACA TM 1299)", f"{_g(ours, 3)}", rel(ours, ref), _num(tol.get("cw_free_rel")), note="on the item's own frontal area"))
+        covered.add("V-AERO-03")
+    for r in ad.get("q_rows") or []:
+        ours, ref = _num(r.get("q_ratio")), _num(r.get("reference"))
+        out.append(_row(f"V-AERO-03|q|{r.get('item')}|{r.get('delta_mm')}", "V-AERO-03", m,
+                        f"mean dynamic pressure over the item, {r.get('item')}, boundary layer {_g(_num(r.get('delta_mm')), 3)} mm", f"{_g(ref, 3)} (printed)",
+                        f"{_g(ours, 3)}", rel(ours, ref), _num(tol.get("q_ratio_rel"))))
+        covered.add("V-AERO-03")
+
+    m = metas.get("V-AERO-04", {})
+    groups: dict[tuple, list] = {}
+    for r in (t22.get("heating") or {}).get("table") or []:
+        groups.setdefault((r.get("prandtl"), r.get("N")), []).append(r)
+    for (pr, n), rr in groups.items():
+        errs = [rel(_num(r.get("r")), _num(r.get("reference"))) for r in rr]
+        machs = ", ".join(str(r.get("mach")) for r in rr)
+        out.append(_row(f"V-AERO-04|{pr}|{n}", "V-AERO-04", m, f"turbulent recovery factor, Pr {pr}, N {n}, at Mach {machs}",
+                        ", ".join(f"{_num(r.get('reference')) or 0:.3f}" for r in rr) + " (NACA TN 2296)", ", ".join(f"{_num(r.get('r')) or 0:.3f}" for r in rr),
+                        None if None in errs else max(errs), _num((m.get("tolerance") or {}).get("recovery_factor_rel")), note="the largest error of the row"))
+        covered.add("V-AERO-04")
+
+    m = metas.get("V-STR-01", {})
+    for r in (t22.get("flutter_example") or {}).get("rows") or []:
+        ours, ref = _num(r.get("flutter_ft_s")), _num(r.get("reference"))
+        out.append(_row(f"V-STR-01|{r.get('thickness_in')}", "V-STR-01", m, f"fin flutter speed, thickness {r.get('thickness_in')} in", f"{_g(ref, 5)} ft/s (printed)",
+                        f"{_g(ours, 5)} ft/s", rel(ours, ref), _num((m.get("tolerance") or {}).get("flutter_speed_rel"))))
+        covered.add("V-STR-01")
 
     for cid in case_ids():
         if cid not in covered:

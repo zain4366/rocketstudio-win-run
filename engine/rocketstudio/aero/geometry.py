@@ -122,7 +122,7 @@ class TubeFinSet:
 class Protuberance:
     id: str
     name: str
-    type: str                     # launch_lug | rail_button
+    type: str                     # launch_lug | rail_button | add_on
     stage: int
     instances: list
     length: float
@@ -135,6 +135,7 @@ class Protuberance:
     cd_override: float | None = None
     base_height: float = 0.0      # rail buttons: base and flange heights (the waist between has the inner diameter)
     flange_height: float = 0.0
+    addon: dict | None = None     # AER-13 (T22): kind, height, nose_length, base_fraction, angle_deg
 
 
 @dataclass
@@ -431,6 +432,14 @@ def build(design: dict, active_stages=None) -> AeroModel:
                 hb, hf = c.get("base_height_m", 0.0), c.get("flange_height_m", 0.0)
             prot.append(Protuberance(c["id"], c["name"], t, stage.get(c["id"], 0), list(pl.instances), L, ro, ri, frontal, wet,
                                      rough, str(c.get("finish", "normal")), cd_ov, hb, hf))
+        elif t == "add_on":                                    # AER-13 (T22)
+            from .addons import frontal_area
+            kind = c["addon_kind"]
+            f = frontal_area(kind, c["width_m"], c["height_m"], c["frontal_area_m2"])
+            prot.append(Protuberance(c["id"], c["name"], t, stage.get(c["id"], 0), list(pl.instances), c["length_m"], 0.0, 0.0, f, 0.0,
+                                     rough, str(c.get("finish", "normal")), cd_ov,
+                                     addon={"kind": kind, "height": c["height_m"], "nose_length": c["nose_length_m"],
+                                            "base_fraction": c["base_fraction"], "angle_deg": math.degrees(c["plate_angle_rad"])}))
     # fin-fin interference count (Niskanen 2013 eq. 3.54: parallel fins of sets on the same body that overlap axially)
     for f in fins:
         n = f.fin_count

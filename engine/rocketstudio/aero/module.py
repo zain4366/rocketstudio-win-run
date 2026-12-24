@@ -32,7 +32,7 @@ METHOD = {
                    "Box, Bishop and Hunt, Estimating the dynamic and aerodynamic parameters of passively controlled high power "
                    "rockets for flight simulation (2009)"],
     "effects_left_out": ["fin-tip vortices and fin-body interference drag (Niskanen 3.4)", "nonlinear body lift beyond "
-                         "Galejs' sin^2 term (AER-09, T22)", "transonic and supersonic body CN_alpha changes (assumed equal to "
+                         "Galejs' sin^2 term (AER-09: on the High angle tab only)", "transonic and supersonic body CN_alpha changes (assumed equal to "
                          "subsonic, Niskanen p. 22)", "Mach above 0.8: interpolations and correlations, ESTIMATE"],
 }
 
@@ -163,13 +163,13 @@ def clone(design: dict) -> dict:
 # result (values["design"]: the normalized rocket that result is for) and the motors from its link to the motor
 # configurations, so the aero result is always for the rocket and motors the design result is for.
 
-from pydantic import ConfigDict, Field  # noqa: E402
+from pydantic import ConfigDict, Field, model_validator  # noqa: E402
 
 from ..design.inputs import AsGiven  # noqa: E402
 
 
 class FlightSource(AsGiven):
-    """UX-AE2: where each curve the flight uses comes from (built-in until T22 imported tables and T29 CFD)."""
+    """UX-AE2: where each curve the flight uses comes from (built-in, an imported table (T22), CFD from T29)."""
     model_config = ConfigDict(extra="forbid")
     cd: str = Field("builtin", pattern="^(builtin|imported|cfd)$")
     cna: str = Field("builtin", pattern="^(builtin|imported|cfd)$")
@@ -183,11 +183,39 @@ class Condition(AsGiven):
     altitude_m: float = Field(0.0, ge=-500.0, le=20000.0)
 
 
+class ImportedTable(AsGiven):
+    """AER-04 (T22): the external table as aero.imported.parse read it (one is stored; importing again replaces it)."""
+    model_config = ConfigDict(extra="forbid")
+    name: str = Field("", max_length=120)
+    mach: list[float] = Field(default_factory=list, max_length=6000)
+    cd_off: list[float] | None = None
+    cd_on: list[float] | None = None
+    cna_per_rad: list[float] | None = None
+    cp_m: list[float] | None = None
+    cp_percent: list[float] | None = None
+    rows: int = 0
+    alpha_deg: float | None = None
+    columns: dict[str, str] = Field(default_factory=dict)
+    notes: list[str] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def _lengths(self):
+        n = len(self.mach)
+        if n < 2 or any(b <= a for a, b in zip(self.mach, self.mach[1:])):
+            raise ValueError("an imported table needs at least two rising Mach numbers")
+        for k in ("cd_off", "cd_on", "cna_per_rad", "cp_m", "cp_percent"):
+            v = getattr(self, k)
+            if v is not None and len(v) != n:
+                raise ValueError(f"{k} has {len(v)} values for {n} Mach numbers")
+        return self
+
+
 class AeroInputs(AsGiven):
-    """modules.aero.inputs: the flight's curve sources (T12 /v1/aero/source) and the solved condition."""
+    """modules.aero.inputs: the flight's curve sources (T12 /v1/aero/source), the solved condition and the imported table."""
     model_config = ConfigDict(extra="forbid")
     flight_source: FlightSource = Field(default_factory=FlightSource)
     condition: Condition = Field(default_factory=Condition)
+    imported: ImportedTable | None = None                     # AER-04 (T22)
 
 
 def solve(inputs, upstream: dict, settings: dict, ctx):
@@ -202,6 +230,15 @@ def solve(inputs, upstream: dict, settings: dict, ctx):
     c = inp.condition
     r = analyze(design, None, motors, c.mach, c.alpha_deg, c.roll_rate, 0.0, None, c.altitude_m)
     r["flight_source"] = {"cd": inp.flight_source.cd, "cna": inp.flight_source.cna}
+    if "imported" in r["flight_source"].values():             # AER-04 (T22): built-in results stay as they were
+        from .imported import AeroTableError, flight_curves
+        try:
+            curves, warns = flight_curves(geo.build(design, configuration(design, None)[0]),
+                                          inp.imported.model_dump() if inp.imported else None, r["flight_source"])
+        except AeroTableError as exc:
+            raise ModuleError(exc.code, exc.message, exc.why, fix=exc.fix, field=exc.field) from None
+        r["flight_curves"] = curves
+        r["warnings"] += warns
     return SolverOutput(values=r, warnings=[w["message"] for w in r.get("warnings") or []])
 
 

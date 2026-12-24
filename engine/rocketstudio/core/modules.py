@@ -126,7 +126,9 @@ DECLARED: tuple[ModuleSpec, ...] = (
     # whose solved values every run flies (ADR-016 decision 1); any change upstream of the flight marks it Stale (UX-X1)
     ModuleSpec("mc", "Monte Carlo", "T16", ("design", "motor_library", "aero", "environment", "recovery", "flight"), _mc_sources,
                reads_inputs=_mc_sources),
-    ModuleSpec("structures", "Structures and loads", "T22", ("flight",)),
+    # T22: the loads read the flown rocket (design, motor_library), its aerodynamics, the air (environment) and the flight
+    # (ADR-022); any change upstream of the flight marks them Stale (UX-X1)
+    ModuleSpec("structures", "Structures and loads", "T22", ("design", "motor_library", "aero", "environment", "flight")),
     ModuleSpec("opt", "Optimise", "T30", ("flight",)),
     ModuleSpec("cfd", "Flowfield Studio", "T28", (), _cfd_sources),
 )
@@ -136,7 +138,7 @@ PROVIDERS: tuple[str, ...] = ("rocketstudio.propellants.module", "rocketstudio.s
                               "rocketstudio.motors.module", "rocketstudio.design.module", "rocketstudio.aero.module",
                               "rocketstudio.flight.environment", "rocketstudio.recovery.module", "rocketstudio.flight.module",
                               "rocketstudio.mc.module", "rocketstudio.hybrid.module",
-                              "rocketstudio.testdata.module")
+                              "rocketstudio.testdata.module", "rocketstudio.structures.module")
 
 
 class Registry:

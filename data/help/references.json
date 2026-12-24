@@ -20,6 +20,14 @@
     "nfpa1127": {"source": "NFPA 1127, Code for High Power Rocketry, National Fire Protection Association, 2018 edition", "section": "Chapter 3, Definitions: motor impulse classes by total impulse (each letter twice the one before)"},
     "nasa_std_7009": {"source": "NASA-STD-7009A, Standard for Models and Simulations, NASA, 2016", "section": "Section 4.7 and Appendix A: credibility assessment (verification, validation, input pedigree, use within the validated range)"},
     "nakka_srm": {"source": "R. Nakka, Solid Rocket Motor Theory, Experimental Rocketry Web Site (nakka-rocketry.net)", "section": "Chamber pressure, burn rate and Kn; KNSB and KNDX propellant data"},
+    "martin1958": {"source": "D. J. Martin, Summary of Flutter Experiences as a Guide to the Preliminary Design of Lifting Surfaces on Missiles, NACA TN 4197, 1958", "section": "Equations 16 and 18: the flutter criterion for a thin fin clamped at its root"},
+    "bennett2023": {"source": "J. K. Bennett, Fin Flutter Analysis Revisited (Again), Peak of Flight newsletter 615, Apogee Components, 2023", "section": "Pages 2 to 8: the criterion with the fin's own centre of mass, a worked example, and advice on margins"},
+    "sp8007": {"source": "Buckling of Thin-Walled Circular Cylinders, NASA SP-8007, revised 1968", "section": "Section 4.2: axial compression, bending and the two together"},
+    "hibbeler_mom": {"source": "R. C. Hibbeler, Mechanics of Materials, Prentice Hall", "section": "Shear and bending-moment diagrams; combined axial load and bending; buckling of columns"},
+    "tucker_maslen1951": {"source": "M. Tucker and S. H. Maslen, Turbulent Boundary-Layer Temperature Recovery Factors in Two-Dimensional Supersonic Flow, NACA TN 2296, 1951", "section": "Table I and equation 19: the turbulent recovery factor"},
+    "tillmann1951": {"source": "W. Tillmann, Additional Measurements of the Drag of Surface Irregularities in Turbulent Boundary Layers, NACA TM 1299, 1951", "section": "Drag of small items on a wall on the mean dynamic pressure over their height"},
+    "jorgensen1977": {"source": "L. H. Jorgensen, Prediction of Static Aerodynamic Characteristics for Slender Bodies Alone and with Lifting Surfaces to Very High Angles of Attack, NASA TR R-474, 1977", "section": "Equations 2.12 and 2.22, Figures 4 and 5: slender-body and crossflow normal force"},
+    "nasa_weathercock": {"source": "Beginner's Guide to Rockets, NASA Glenn Research Center", "section": "Rocket Weather Cocking: the flight path's angle from the wind and the speed off the rail"},
     "app_methods": {"source": "This application's methods note (Help > Methods), with the validation cases listed on the Validation page", "section": "The page that produces the number: method, effects left out and validated range"}
   }
 }

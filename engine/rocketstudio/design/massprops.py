@@ -332,7 +332,7 @@ def _place_child(c: dict, parent: dict, out: dict) -> None:
         if t == "inner_tube":
             lat = [(rp * math.cos(rd) + a, rp * math.sin(rd) + b)
                    for a, b in cluster_offsets(c["cluster"], c["outer_radius_m"], c["cluster_scale"], c["cluster_rotation_rad"])]
-        if t in ("launch_lug", "rail_button"):
+        if t in ("launch_lug", "rail_button", "add_on"):
             rpar = outer_radius_at(parent, base[0][0] - pp.instances[0][0]) if base else 0.0
             extra = c["outer_radius_m"] if t == "launch_lug" else 0.0
             ang = c["angle_offset_rad"]
@@ -427,6 +427,15 @@ def _one(c: dict, at, ang: float, parent, pl: Place, info: dict) -> Rigid:
         cpos = np.array([x, at[1] + u[0] * h / 2, at[2] + u[1] * h / 2])
         i_loc = m * (3 * ro * ro + h * h) / 12.0
         return Rigid(m, cpos, np.diag([i_loc, i_loc, m * ro * ro / 2]))
+    if t == "add_on":                                      # AER-13: a box on the surface with the given mass
+        m, L, w, h = c["mass_kg"], c["length_m"], c["width_m"], c["height_m"]
+        rr = math.hypot(at[1], at[2])
+        u = (at[1] / rr, at[2] / rr) if rr > 0 else (1.0, 0.0)
+        i_r, i_t = m * (L * L + w * w) / 12.0, m * (L * L + h * h) / 12.0             # about the radial and tangential axes
+        yy, zz = i_r * u[0] ** 2 + i_t * u[1] ** 2, i_r * u[1] ** 2 + i_t * u[0] ** 2
+        yz = (i_r - i_t) * u[0] * u[1]
+        return Rigid(m, np.array([at[0] + L / 2.0, at[1] + u[0] * h / 2.0, at[2] + u[1] * h / 2.0]),
+                     np.array([[m * (w * w + h * h) / 12.0, 0.0, 0.0], [0.0, yy, yz], [0.0, yz, zz]]))
     if t in ("trapezoid_fins", "elliptical_fins", "freeform_fins"):
         return _fin(c, at, ang, parent, pl, info)
     if t == "tube_fins":

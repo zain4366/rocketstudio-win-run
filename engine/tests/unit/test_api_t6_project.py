@@ -118,6 +118,7 @@ def test_solve_needs_a_solver(srv):
     port, _, _ = srv
     req(port, "POST", "/v1/project/demo")
     # T15: flight has a solver now; Monte Carlo (T16) was the demo's module without one. T16: Monte Carlo has one too;
-    # structures (T22) is the demo's module without one. Intent unchanged
-    st, body = req(port, "POST", "/v1/project/solve", {"module": "structures"})
+    # structures (T22) is the demo's module without one. T22: structures has one; the module without one is Optimise (T30).
+    # Intent unchanged
+    st, body = req(port, "POST", "/v1/project/solve", {"module": "opt"})
     assert st == 409 and body["code"] == "NO_SOLVER"

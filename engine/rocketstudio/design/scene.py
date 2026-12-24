@@ -33,6 +33,7 @@ BODY_SAMPLES = 48            # points along a nose cone or transition outline
 KIND = {"nose_cone": "body", "body_tube": "body", "transition": "body", "inner_tube": "internal", "tube_coupler": "internal",
         "centering_ring": "internal", "bulkhead": "internal", "engine_block": "internal", "parachute": "recovery",
         "streamer": "recovery", "shock_cord": "recovery", "mass_component": "mass", "launch_lug": "lug", "rail_button": "lug",
+        "add_on": "lug",
         "trapezoid_fins": "fin", "elliptical_fins": "fin", "freeform_fins": "fin", "tube_fins": "fin"}
 DEPTH = {"internal": 1, "recovery": 2, "mass": 2, "motor": 1, "body": 3, "fin": 4, "lug": 4}
 
@@ -126,6 +127,17 @@ def build(design: dict, motors: dict | None = None) -> dict[str, Any]:
                 L_poly = _rect(x0, x0 + L, -r, r)
             item["shapes"].append({"poly": L_poly, "inst": inst})
             bk["circles"] = [[ly, lz, r, ri] for ly, lz in inst]
+        elif t == "add_on":                                        # AER-13: its side profile on the surface, turned by its angle
+            L, hh = c["length_m"], c["height_m"]
+            rb = outer_radius_at(parent, max(x0 - pl.parent_x, 0.0)) if parent is not None else 0.0
+            nose = min(c["nose_length_m"], L) if c["addon_kind"] in ("camera_shroud", "raceway", "fairing") else 0.0
+            tail = min(nose, L - nose) * (1.0 - c["base_fraction"] if c["addon_kind"] == "camera_shroud" else 1.0) if nose > 0 else 0.0
+            outline = [[0.0, 0.0], [nose, hh], [L - tail, hh], [L, 0.0]]
+            for (x, y, z, ang) in pl.instances:
+                item["fins"].append({"x0": float(x), "r": float(rb), "ang": float(ang), "ly": float(y - rb * math.cos(ang)),
+                                     "lz": float(z - rb * math.sin(ang)), "outline": outline})
+                bk["fins"].append({"ang": float(ang), "r": float(rb), "span": float(hh), "thickness": c["width_m"],
+                                   "ly": float(y - rb * math.cos(ang)), "lz": float(z - rb * math.sin(ang))})
         else:
             L = c.get("length_m", 0.0) if t not in model.PACKED_TYPES else c["packed_length_m"]
             if t in ("inner_tube", "tube_coupler"):

@@ -151,6 +151,63 @@ entry("sr-kpi-deploy", "Speed at main deployment", "v_{deploy} = \\lVert \\mathb
       lambda s, c: [I("z_{deploy}", "Deployment altitude", _device_main(s).get("altitude_m"), "apogee"), I("m", "Descent mass", s.recovery().get("descent_mass_kg"), "mass")],
       lambda s, c: (((s.recovery().get("measures") or {}).get("main_deploy_m_s")), "speed", None))
 
+# ---- Structures: loads, flutter, heating (STR-01, STR-02, STR-10, AER-12; T22). The page sends the instant or the fin set the card shows.
+MPA = {"overrides": {"pressure": "MPa"}}
+GPA = {"overrides": {"pressure": "GPa"}}
+
+
+def _instant(c: dict) -> list:
+    return [I("t", "Time of the instant", C(c, "t_s"), "time"), I("q", "Dynamic pressure", C(c, "q_Pa"), "pressure", KPA), I("\\alpha", "Angle of attack, gust included", C(c, "alpha_rad"), "angle")]
+
+
+entry("st-kpi-moment", "Largest bending moment", "M(x) = \\int_0^x V\\,ds, \\qquad V(x) = \\int_0^x \\left[p - m'\\left(a + \\dot\\omega\\,(x_{CG}-s)\\right)\\right] ds", ("hibbeler_mom", "niskanen2013_ch3"),
+      lambda s, c: _instant(c) + [I("F", "Side force of the air on the whole rocket", C(c, "side_force_N"), "force"), I("m", "Mass", C(c, "mass_kg"), "mass"), I("x", "Distance of the largest moment from the nose tip", C(c, "x_m"), "length")],
+      None, "The rocket is a free body: its own inertia balances the air's force, so the moment is zero at both ends.")
+entry("st-kpi-shear", "Largest shear force", "V(x) = \\int_0^x \\left[p - m'\\left(a + \\dot\\omega\\,(x_{CG}-s)\\right)\\right] ds, \\quad a = \\frac{F}{m}", ("hibbeler_mom", "niskanen2013_ch3"),
+      lambda s, c: _instant(c) + [I("F", "Side force of the air on the whole rocket", C(c, "side_force_N"), "force"), I("m", "Mass", C(c, "mass_kg"), "mass")], None)
+entry("st-kpi-axial", "Largest axial compression", "N(x) = D(x) + m(x)\\,\\frac{T - D}{m} - T\\,[x \\ge x_{mount}]", ("hibbeler_mom", "niskanen2013_ch3"),
+      lambda s, c: [I("t", "Time of the instant", C(c, "t_s"), "time"), I("T", "Thrust", C(c, "thrust_N"), "force"), I("D", "Drag", C(c, "drag_N"), "force"), I("m", "Mass", C(c, "mass_kg"), "mass")],
+      None, "D(x) and m(x) are the drag and the mass ahead of x.")
+entry("st-kpi-margin", "Smallest strength margin", "\\mathrm{margin} = \\frac{\\sigma_{strength}}{\\mathrm{FoS}\\;\\sigma} - 1, \\qquad \\sigma = \\frac{N}{A} \\pm \\frac{M r}{I}", ("hibbeler_mom",),
+      lambda s, c: [I("\\mathrm{FoS}", "Factor of safety", C(c, "fos")), I("t", "Time of the instant", C(c, "t_s"), "time")],
+      None, "Each part is checked at its own worst instant and section; parts whose material has no strength on file have no margin.")
+
+
+def _fin(c: dict) -> list:
+    return [I("G", "Shear modulus of the fin's material", C(c, "shear_modulus_Pa"), "pressure", GPA), I("A", "Aspect ratio of one fin", C(c, "aspect_ratio")), I("\\lambda", "Taper ratio", C(c, "taper_ratio")),
+            I("t/c", "Thickness over root chord", C(c, "thickness_ratio")), I("\\varepsilon", "Centre of mass behind the quarter chord, in root chords", C(c, "epsilon"))]
+
+
+FINS_MAX = 8                                       # one group of cards per fin set; the page numbers the further ones -1, -2, ...
+for _i in range(FINS_MAX):
+    _s = f"-{_i}" if _i else ""
+    entry("st-kpi-flutter" + _s, "Smallest flutter margin", "\\mathrm{margin} = \\min_t \\frac{V_f(t)}{V(t)} - 1", ("martin1958", "bennett2023"),
+          lambda s, c: [I("V_f", "Flutter speed there", C(c, "flutter_m_s"), "speed"), I("V", "Flight speed there", C(c, "airspeed_m_s"), "speed"), I("t", "Time of the smallest margin", C(c, "t_s"), "time")] + _fin(c), None,
+          "Below 25 % is poor and below 20 % unsafe (Bennett 2023); both limits can be changed on the page.")
+    entry("st-kpi-vf" + _s, "Flutter speed at the smallest margin",
+          "\\left(\\frac{V_f}{a}\\right)^2 = \\frac{G}{\\dfrac{24\\,\\varepsilon\\,\\kappa\\,p_0}{\\pi}\\,\\dfrac{A^3}{(t/c)^3 (A+2)}\\,\\dfrac{\\lambda+1}{2}\\,\\dfrac{p}{p_0}}", ("martin1958", "bennett2023"),
+          lambda s, c: _fin(c) + [I("t", "Time of the smallest margin", C(c, "t_s"), "time")], None, "a and p are the speed of sound and the air pressure at the rocket's altitude.")
+    entry("st-kpi-v" + _s, "Flight speed at the smallest margin", "V = \\lVert \\mathbf v(t) - \\mathbf w \\rVert", ("rocketpy2021",),
+          lambda s, c: [I("t", "Time of the smallest margin", C(c, "t_s"), "time"), I("M", "Mach number there", C(c, "mach"), "mach")], None, "The speed through the air, from the flight.")
+entry("st-kpi-total", "Largest total temperature", "T_0 = T\\left(1 + \\tfrac{\\kappa-1}{2} M^2\\right)", ("anderson_mcf", "tucker_maslen1951"),
+      lambda s, c: [I("t", "Time of the maximum", C(c, "t_s"), "time"), I("M", "Mach number there", C(c, "mach"), "mach")], None, "Screening: the air's temperature at the nose tip, not the skin's.")
+entry("st-kpi-recovery", "Largest recovery temperature", "T_{aw} = T\\left(1 + r\\,\\tfrac{\\kappa-1}{2} M^2\\right), \\quad r = Pr^{\\frac{N+1+0.528 M^2}{3N+1+M^2}}", ("tucker_maslen1951",),
+      lambda s, c: [I("M", "Mach number there", C(c, "mach"), "mach"), I("Pr", "Prandtl number of air", 0.72), I("N", "Velocity-profile exponent", 7)], None, "Screening: the temperature a skin tends to after a long time.")
+
+# ---- Aerodynamics: high angle, roll and wind (AER-09, AER-10, AER-11; T22)
+_CN_HIGH = "C_N = \\frac{A_b}{A_r}\\sin 2\\alpha\\cos\\frac{\\alpha}{2} + \\eta C_{dn}\\frac{A_p}{A_r}\\sin^2\\alpha + C_{N,fins}"
+entry("aero-kpi-cp-high", "Centre of pressure at a high angle of attack", "x_{CP} = \\frac{\\sum_i C_{N,i}\\, x_{CP,i}}{\\sum_i C_{N,i}}, \\quad " + _CN_HIGH, ("jorgensen1977", "niskanen2013_ch3"),
+      lambda s, c: [I("\\alpha", "Angle of attack", math.radians(C(c, "alpha_deg") or 0.0), "angle"), I("M", "Mach number", C(c, "mach"), "mach"), I("\\eta", "Finite-length factor of the crossflow drag", C(c, "eta")), I("C_N", "Normal force there", C(c, "cn"))], None)
+entry("aero-kpi-cp-small", "Centre of pressure at small angles", "x_{CP} = \\frac{\\sum_i C_{N\\alpha,i}\\, x_{CP,i}}{\\sum_i C_{N\\alpha,i}}", ("barrowman1967", "niskanen2013_ch3"),
+      lambda s, c: [I("M", "Mach number", C(c, "mach"), "mach"), I("C_{N\\alpha}", "Normal-force slope", C(c, "cna_linear"))], None)
+entry("aero-kpi-cn-high", "Normal-force coefficient at a high angle of attack", _CN_HIGH, ("jorgensen1977", "niskanen2013_ch3"),
+      lambda s, c: [I("\\alpha", "Angle of attack", math.radians(C(c, "alpha_deg") or 0.0), "angle"), I("M", "Mach number", C(c, "mach"), "mach"), I("\\eta", "Finite-length factor of the crossflow drag", C(c, "eta"))], None)
+entry("aero-kpi-roll", "Roll rate from a fin misalignment", "\\omega:\\ C_{l,forcing}(\\delta) = C_{l,damping}(\\omega)", ("niskanen2013_ch3",),
+      lambda s, c: [I("\\delta", "Misalignment of every fin", math.radians(C(c, "angle_deg") or 0.0), "angle"), I("v_0", "Airspeed", C(c, "speed_m_s"), "speed"), I("M", "Mach number", C(c, "mach"), "mach")], None,
+      "The worst case: every fin turned the same way. One fin of n gives 1/n of it.")
+entry("aero-kpi-weathercock", "Weathercocking angle", "\\beta = \\arctan\\frac{w}{v_{rail}}", ("nasa_weathercock",),
+      lambda s, c: [I("w", "Wind across the rail", C(c, "wind_m_s"), "speed"), I("v_{rail}", "Rail-exit speed", C(c, "speed_m_s"), "speed")], None, "The largest turn into the wind; a small stability margin turns the rocket less.")
+
 # ---- Aerodynamics
 entry("aero-kpi-cna", "Normal-force slope", "C_{N\\alpha} = \\sum_i C_{N\\alpha,i}", ("barrowman1967", "niskanen2013_ch3"),
       lambda s, c: [I(f"C_{{N\\alpha}}\\ \\text{{{r.get('name', '')}}}", f"{r.get('name')}", r.get("cna")) for r in ((s.aero().get("table") or {}).get("rows") or [])][:8],

@@ -13,8 +13,8 @@ Routes (all SI; angles in degrees where named _deg; errors {code, message, why, 
                            vs Mach (AE3, AER-07), warnings (AER-06) and badges
   POST /v1/aero/sweep      {variable: mach|alpha|roll_rate, start, stop, points (<= 401), configuration?, mach,
                            alpha_deg, roll_rate}: every coefficient against the variable, and its CSV (AE2)
-  POST /v1/aero/source     {cd, cna}: the source each curve used by the flight comes from (AE2 radio); "builtin"
-                           is the only source until imported tables (T22, AER-04) and CFD (T29) exist; stored in
+  POST /v1/aero/source     {cd, cna}: the source each curve used by the flight comes from (AE2 radio); "builtin",
+                           or "imported" when the project's table holds the curve (AER-04, T22; api/t22.py); stored in
                            modules.aero.inputs.flight_source (one undo step)
 """
 
@@ -25,7 +25,7 @@ from typing import Any
 
 from .ui_routes import RouteError
 
-SOURCES = ("builtin",)                       # T22 adds "imported", T29 "cfd" (AER-04)
+SOURCES = ("builtin", "imported")           # T29 adds "cfd" (AER-04)
 SWEEP_POINTS_MAX = 401
 VARIABLES = {"mach": (0.01, 5.0), "alpha": (-30.0, 30.0), "roll_rate": (-2000.0, 2000.0)}
 
@@ -91,14 +91,35 @@ def state(sc: Any) -> dict:
         return {"has_design": False, "why": exc.message, "fix": exc.fix}
     aero = sc.session.module("aero")
     src = ((aero.get("inputs") or {}).get("flight_source") or {}) if isinstance(aero.get("inputs"), dict) else {}
+    from ..aero.imported import has_curve
+    table = _imported(sc)
+    has = {k: has_curve(table, k) for k in ("cd", "cna")}
     cfgs = [{"id": c.get("id"), "name": c.get("name") or c.get("id"), "default": bool(c.get("default")),
              "stages_active": c.get("stages_active")} for c in d.get("configurations") or []]
     return {"has_design": True, "name": d["rocket"].get("name", ""), "configurations": cfgs,
             "flight_source": {"cd": src.get("cd", "builtin"), "cna": src.get("cna", "builtin")},
             "sources": [{"id": "builtin", "label": "Built-in estimate (extended Barrowman, Niskanen drag build-up)", "available": True},
-                        {"id": "imported", "label": "Imported table (RASAero, CSV): T22", "available": False},
+                        {"id": "imported", "label": f"Imported table: {table['name']}" if table else "Imported table (RASAero, CSV): none yet",
+                         "available": any(has.values()), "curves": has},
                         {"id": "cfd", "label": "CFD (Flowfield Studio): T29", "available": False}],
-            "status": aero.get("status")}
+            "imported": _clean(_imported_view(table, d)) if table else None, "status": aero.get("status")}
+
+
+def _imported(sc: Any) -> dict | None:
+    """AER-04: the project's imported table, None without one."""
+    inputs = sc.session.module("aero").get("inputs")
+    t = inputs.get("imported") if isinstance(inputs, dict) else None
+    return t if isinstance(t, dict) and t.get("mach") else None
+
+
+def _imported_view(table: dict, design: dict) -> dict:
+    """The table as the page draws it: the CP in metres also when the file gave it in % of the length."""
+    from ..aero import geometry as geo
+    m = geo.build(design, None)
+    cp = table.get("cp_m") or ([m.x_front + p / 100.0 * m.length for p in table["cp_percent"]] if table.get("cp_percent") else None)
+    return {"name": table.get("name") or "table", "rows": len(table["mach"]), "mach": table["mach"], "cd": table.get("cd_off"),
+            "cd_power_on": table.get("cd_on"), "cna": table.get("cna_per_rad"), "cp_x_m": cp, "columns": table.get("columns") or {},
+            "notes": table.get("notes") or [], "alpha_deg": table.get("alpha_deg")}
 
 
 def analyze(sc: Any, body: dict) -> dict:
@@ -132,17 +153,33 @@ def sweep(sc: Any, body: dict) -> dict:
     r = am.sweep(d, var, vals, body.get("configuration"), _num(body, "mach", 0.3, 0.01, 5.0),
                  _num(body, "alpha_deg", 0.0, -30.0, 30.0), _num(body, "roll_rate", 0.0, -2000.0, 2000.0),
                  _num(body, "altitude_m", 0.0, -500.0, 20000.0), _motors(body))
+    table = _imported(sc)
+    if table and var == "mach":                                  # UX-AE2 (T22): the imported curves at the sweep's Mach numbers
+        t = _imported_view(table, d)
+        r["overlays"] = [{"id": "imported", "label": f"Imported table: {t['name']}",
+                          **{k: _at(vals, t["mach"], t[k]) for k in ("cd", "cd_power_on", "cna", "cp_x_m") if t.get(k)}}]
     return _clean(r)
+
+
+def _at(x: list, xs: list, ys: list) -> list:
+    """The table at x, linear between its rows, None outside it."""
+    import numpy as np
+    return [float(np.interp(v, xs, ys)) if xs[0] <= v <= xs[-1] else None for v in x]
 
 
 def source(sc: Any, body: dict) -> dict:
     """POST /v1/aero/source: the source the flight uses for each curve (AE2)."""
+    from ..aero.imported import has_curve
     choice = {}
     for k in ("cd", "cna"):
         v = body.get(k, "builtin")
         if v not in SOURCES:
-            raise RouteError("SOURCE_UNAVAILABLE", f"{k}: source {v!r} is not available", "only the built-in estimate exists until "
-                             "imported tables (T22) and CFD (T29)", "choose the built-in estimate", k, status=422)
+            raise RouteError("SOURCE_UNAVAILABLE", f"{k}: source {v!r} is not available", "the built-in estimate and an imported table "
+                             "exist; CFD arrives with T29", "choose one of the two", k, status=422)
+        if v == "imported" and not has_curve(_imported(sc), k):
+            what = "drag (Cd)" if k == "cd" else "normal force (CN_alpha)"
+            raise RouteError("SOURCE_UNAVAILABLE", f"{k}: the project has no imported {what} curve", "the flight needs the whole curve",
+                             "import a table that has it, or choose the built-in estimate", k, status=422)
         choice[k] = v
     aero = sc.session.module("aero")
     inputs = dict(aero.get("inputs") or {}) if isinstance(aero.get("inputs"), dict) else {}

@@ -269,6 +269,10 @@ def _drag_tables(aero_values: dict, inputs: Any) -> tuple[list, list, str]:
         off = [(float(m), float(c)) for m, c in d.power_off]
         on = [(float(m), float(c)) for m, c in (d.power_on or d.power_off)]
         return off, on, "drag table (flight inputs)"
+    imp = (aero_values.get("flight_curves") or {}).get("cd")          # AER-04 (T22): the source chosen on the Aerodynamics page
+    if imp:
+        off, on = ([(float(m), float(c)) for m, c in zip(imp["mach"], imp[k])] for k in ("power_off", "power_on"))
+        return off, on, f"imported table {imp['name']} (Aerodynamics)"
     dr = aero_values["drag"]
     off = list(zip((float(x) for x in dr["power_off"]["mach"]), (float(x) for x in dr["power_off"]["cd"])))
     on = list(zip((float(x) for x in dr["power_on"]["mach"]), (float(x) for x in dr["power_on"]["cd"])))
@@ -340,6 +344,13 @@ def _rail_buttons(places: dict) -> tuple[float, float, float] | None:
             for (x, _, _, _) in pl.instances:
                 xs.append(float(x) + 0.5 * float(c.get("outer_diameter_m") or 0.0))
                 ang = math.degrees(float(c.get("angle_offset_rad") or 0.0)) % 360.0 or 45.0
+    if len(xs) < 2:                                       # AER-13 (T22): rail guides ride the rail as buttons do
+        for pl in places.values():
+            c = pl.comp
+            if c["type"] == "add_on" and c.get("addon_kind") == "rail_guide":
+                for (x, _, _, _) in pl.instances:
+                    xs.append(float(x) + 0.5 * float(c.get("length_m") or 0.0))
+                    ang = math.degrees(float(c.get("angle_offset_rad") or 0.0)) % 360.0 or 45.0
     if len(xs) >= 2:
         return min(xs), max(xs), ang
     for pl in places.values():
@@ -521,6 +532,9 @@ def build(design: dict, ml_values: dict | None, aero_values: dict, env_values: d
             surfaces.append({"type": t, "name": nm, "x_m": x0, "n": n})
         elif t == "tube_fins":
             warns.append(f"{nm}: tube fins are not flown by the 6-DOF (no lift model in it); their drag is in the drag table")
+    if (aero_values.get("flight_curves") or {}).get("cna"):              # AER-04 (T22): imported CN_alpha on the fins
+        from ..aero.imported import apply_to_rocket
+        apply_to_rocket(rocket, aero_values)
     rb_ = _rail_buttons(places)
     if rb_:
         rocket.set_rail_buttons(rb_[0], rb_[1], rb_[2])

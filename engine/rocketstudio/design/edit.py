@@ -52,6 +52,7 @@ LABELS = {"nose_cone": "Nose cone", "body_tube": "Body tube", "transition": "Tra
           "engine_block": "Engine block", "mass_component": "Mass", "trapezoid_fins": "Trapezoidal fins",
           "elliptical_fins": "Elliptical fins", "freeform_fins": "Freeform fins", "tube_fins": "Tube fins", "parachute": "Parachute",
           "streamer": "Streamer", "shock_cord": "Shock cord", "launch_lug": "Launch lug", "rail_button": "Rail button",
+          "add_on": "Add-on part",
           "pod_set": "Pod", "booster": "Booster", "stage": "Stage", "rocket": "Rocket"}
 
 # UX-RD2 groups, in UI_SPEC order; "tail_cone" is a transition that narrows aft
@@ -59,7 +60,7 @@ PALETTE = (("Body", ("nose_cone", "body_tube", "transition", "tail_cone")),
            ("Internal", ("inner_tube", "tube_coupler", "centering_ring", "bulkhead", "engine_block", "mass_component")),
            ("Fins", ("trapezoid_fins", "elliptical_fins", "freeform_fins", "tube_fins")),
            ("Recovery", ("parachute", "streamer", "shock_cord")),
-           ("Other", ("launch_lug", "rail_button", "pod_set", "booster", "stage")))
+           ("Other", ("launch_lug", "rail_button", "add_on", "pod_set", "booster", "stage")))
 
 
 # ----------------------------------------------------------------------------- tree helpers
@@ -196,6 +197,9 @@ def _sized(t: str, variant: str | None, parent: dict, index: int, rocket: dict, 
             f["diameter_m"] = round(ro * 30, 4)
     elif t == "launch_lug":
         f = {"outer_radius_m": round(max(ro * 0.12, 0.002), 6), "length_m": round(ro * 3, 6)}
+    elif t == "add_on":                                   # a camera shroud in proportion to the tube
+        h = round(max(ro * 0.3, 0.004), 6)
+        f = {"height_m": h, "width_m": round(h * 1.5, 6), "length_m": round(h * 5, 6), "nose_length_m": round(h * 2, 6)}
     elif t in ("pod_set", "booster"):
         f = {}
     return f
