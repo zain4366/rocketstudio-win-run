@@ -1,0 +1,8 @@
+Running tour: tools\t15\tour_T15.ps1
+tour_T15 (flight): app pid 3596
+tour_T15 (flight): report yes after 76 s, 14 app processes seen
+Whole machine (pktmon): 2183 non-loopback packets of 2196
+App (13 processes): 0 non-loopback events, 0 non-local DNS queries, 2115 loopback events (control)
+  process number 3108 of the ended msedgewebview2.exe renderer went to wsl.exe: from then on not counted as the app
+Details: D:\a\rocketstudio-win-run\rocketstudio-win-run\results\T15\logs\offline\offline_check_app.json
+offline_check: PASS
