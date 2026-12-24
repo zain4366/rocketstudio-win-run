@@ -1,0 +1,84 @@
+{
+ "schema_version": 1,
+ "date": "2026-12-24",
+ "read": "2026-12-24",
+ "label": "estimate: confirm with a ground test",
+ "charge": {
+  "pressure_psi": 15.0,
+  "force_lbf": 350.0,
+  "pins_at_least": 2,
+  "what": "15 psi in small tubes; in a tube so wide that 15 psi would push with more than 350 lbf, the pressure that gives 350 lbf",
+  "source": {
+   "title": "Ejection Charge Sizing",
+   "author": "V. Knowles",
+   "url": "https://www.vernk.com/EjectionChargeSizing.htm"
+  },
+  "pins_source": {
+   "title": "Black Powder Sizing",
+   "author": "Info Central (D. A. Roth, J. Jannuzzo, D. McDonald, T. Apke)",
+   "url": "https://info-central.rocketlabdelta.com/recovery/black-powder-sizing/"
+  },
+  "constants": "black powder gas: 22.16 ft·lbf/(lbm·°R) at 3307 °R"
+ },
+ "ground_tests": {
+  "what": "charges one builder calculated this way, and what the ground tests then asked for",
+  "pairs_g": [
+   [
+    4.3,
+    4.5
+   ],
+   [
+    4.0,
+    4.5
+   ],
+   [
+    1.8,
+    4.0
+   ],
+   [
+    1.6,
+    3.5
+   ],
+   [
+    1.2,
+    1.5
+   ]
+  ],
+  "source": {
+   "title": "Ejection Charge Sizing",
+   "author": "V. Knowles",
+   "url": "https://www.vernk.com/EjectionChargeSizing.htm"
+  }
+ },
+ "vents": {
+  "methods": [
+   {
+    "id": "manual",
+    "title": "Altimeter maker's rule",
+    "k": 0.0016,
+    "what": "one hole of 0.0016 × diameter² × length (inches); several holes share its area",
+    "source": {
+     "title": "StratoLogger SL100 manual, page 9",
+     "author": "PerfectFlite",
+     "url": "https://www.perfectflite.com/Downloads/StratoLogger%20manual.pdf"
+    }
+   },
+   {
+    "id": "area",
+    "title": "Quarter-inch rule",
+    "hole_in": 0.25,
+    "per_in3": 100.0,
+    "what": "the area of a 1/4 in hole for every 100 in³ of the bay",
+    "source": {
+     "title": "Rocket Vent Hole Size Calculator, after V. Knowles, \"Altimeter Port Sizing\"",
+     "author": "FreeCAD documentation",
+     "url": "https://wiki.freecad.org/Rocket_Vent_Hole_Size_Calculator/en"
+    }
+   }
+  ],
+  "ports": 4,
+  "ports_note": "Three holes or more, so that a gust on one side counts for less.",
+  "min_hole_in": 0.03125,
+  "place": "Space the holes evenly around the tube, at least 4 to 5 tube diameters behind the nose cone's joint, away from anything that sticks out in front of them, and sand their edges smooth."
+ }
+}

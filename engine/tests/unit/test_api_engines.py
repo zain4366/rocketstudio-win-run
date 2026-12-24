@@ -133,3 +133,42 @@ def test_dev_paths_find_repo_ui_and_constants():
     assert (paths.ui_dir() / "index.html").is_file()
     c = paths.constants()
     assert c["PACKAGE_NAME"] == "rocketstudio" and c["APP_NAME"]
+
+
+class _Pipe:
+    """The worker's input, with something that happens just before the first write."""
+
+    def __init__(self, real, first):
+        self.real, self.first = real, first
+
+    def write(self, data):
+        first, self.first = self.first, None
+        if first:
+            first()
+        return self.real.write(data)
+
+    def __getattr__(self, name):
+        return getattr(self.real, name)
+
+
+def test_a_cancel_between_taking_the_worker_and_writing_to_it(echo):
+    """T25: interrupt() closes the pipe, and writing to a closed pipe is a ValueError: the request ends as every cancelled one does."""
+    echo._proc.stdin = _Pipe(echo._proc.stdin, echo.interrupt)
+    with pytest.raises(EngineError) as ei:
+        echo.request("echo", {"k": 1})
+    assert ei.value.as_dict()["code"] == "ENGINE_CRASHED"
+    assert echo.request("echo", {"still": "alive"}) == {"still": "alive"}
+
+
+def test_a_worker_stopped_between_ready_and_the_request(echo):
+    """T25: a cancelled flight with plugins stops its worker for good."""
+    ready = echo.wait_ready
+
+    def then_stopped(timeout=None):
+        ok = ready(timeout)
+        echo.stop()
+        return ok
+    echo.wait_ready = then_stopped
+    with pytest.raises(EngineError) as ei:
+        echo.request("echo", {"k": 1})
+    assert ei.value.as_dict()["code"] == "ENGINE_UNAVAILABLE"

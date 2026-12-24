@@ -41,6 +41,8 @@ export const api = {
 
 // ------------------------------------------------------------------ WebSocket event stream
 const listeners = new Set();
+const pushes = new Map();          // kind -> [fn]
+export function onPush(kind, fn) { pushes.set(kind, [...(pushes.get(kind) || []), fn]); connect(); }
 let ws = null;
 let lastSeq = 0;
 let retry = 250;
@@ -66,6 +68,8 @@ function connect() {
         try { fn(msg.event); } catch (e) { reportCrash(e, "job event listener"); }
       }
     }
+    // T25: something the page must know now that is no job (the question of an AI agent); it is not sent again after a reconnect
+    if (msg.type === "push") for (const fn of pushes.get(msg.kind) || []) { try { fn(msg.data || {}); } catch (e) { reportCrash(e, "push listener"); } }
   };
   ws.onclose = () => {
     wsState.connected = false;

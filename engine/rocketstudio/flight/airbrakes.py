@@ -22,6 +22,7 @@ from typing import Any, Callable, Literal
 import numpy as np
 from pydantic import Field, model_validator
 
+from .. import plugins
 from ..design.inputs import AsGiven
 
 NAMES = ("t", "altitude", "altitude_asl", "vz", "speed", "mach", "dynamic_pressure", "deployment", "apogee", "m", "s", "Pa")
@@ -103,6 +104,7 @@ class Controller:
         self.level = 0.0
         self.log: list[tuple[float, float]] = []
         self.error: str | None = None
+        self.plugin: str | None = None                                     # T25 (FLT-16): the plugin whose law moves them
         self._z = np.linspace(elev, elev + 1.0, 2)
 
     # ------------------------------------------------------------ the predicted coast
@@ -162,15 +164,25 @@ class Controller:
             return self.level
         return x
 
+    def _state(self, t: float, z: float, v: tuple, mach: float, q: float):
+        """What a plugin's `air_brakes` sees (rocketstudio.plugins.api.State): the same numbers the built-in laws use."""
+        from ..plugins.api import State
+        vh = math.hypot(v[0], v[1])
+        az = (v[0] / vh, v[1] / vh) if vh > 0 else (1.0, 0.0)
+        return State(t, z - self.elev, z, v[2], math.sqrt(v[0] ** 2 + v[1] ** 2 + v[2] ** 2), mach, q, self.level,
+                     lambda dep: self.predicted_apogee(z, vh, v[2], dep, az=az))
+
     def __call__(self, time, sampling_rate, state, state_history, observed_variables, brakes, sensors, environment):
         t, z, v = float(time), float(state[2]), (float(state[3]), float(state[4]), float(state[5]))
         _, _, rho, a = self.prof.at(z)
         wu, wv = self.prof.wind(z)
         s = math.sqrt((v[0] - wu) ** 2 + (v[1] - wv) ** 2 + v[2] ** 2)
         mach = s / a if a > 0 else 0.0
-        want = 0.0
+        want, host = 0.0, plugins.active()
         if v[2] > 0 and not (self.ab.after_burnout and t < self.t_burnout) and not (self.ab.max_mach is not None and mach > self.ab.max_mach):
-            want = min(1.0, max(0.0, self.wanted(t, z, v, mach, 0.5 * rho * s * s)))
+            q = 0.5 * rho * s * s
+            law = host.air_brakes(self._state(t, z, v, mach, q)) if host is not None else None                # T25 (FLT-16): a plugin's law
+            want = min(1.0, max(0.0, self.wanted(t, z, v, mach, q) if law is None else law))
         step = float(self.ab.max_rate_per_s) / float(self.ab.rate_hz)
         self.level = min(1.0, max(0.0, min(max(want, self.level - step), self.level + step)))
         brakes.deployment_level = self.level
@@ -182,16 +194,19 @@ def attach(rocket: Any, ab: AirBrakes, *, t_burnout: float, env_values: dict, ma
     """Put the brakes on a RocketPy rocket. `drag_off`: the rocket's own power-off (Mach, Cd) table."""
     from . import environment as envm
     from .project_adapter import AdapterError
-    if ab.law.kind == "target_apogee" and ab.law.target_agl_m is None:
+    host = plugins.active()
+    own = host is None or not host.with_hook("air_brakes")                 # T25 (FLT-16): a plugin's law needs no target and no expression
+    if own and ab.law.kind == "target_apogee" and ab.law.target_agl_m is None:
         raise AdapterError("NO_TARGET", "the air brakes have no target apogee", "the law holds a target height above the ground", "enter the target apogee, or choose another law",
                            "air_brakes.law.target_agl_m")
-    if ab.law.kind == "expression" and not ab.law.expression.strip():
+    if own and ab.law.kind == "expression" and not ab.law.expression.strip():
         raise AdapterError("NO_LAW", "the air brakes' control law is empty", "the law is an expression for the wanted deployment", "write the expression, or choose another law",
                            "air_brakes.law.expression")
     tab = np.array(drag_off, float)
     site = env_values["site"]
     c = Controller(ab, t_burnout=t_burnout, elev=float(site["elevation_m"]), prof=envm.profile_of(env_values), mass_kg=mass_kg, area_m2=area_m2,
                    rocket_cda=lambda m: area_m2 * float(np.interp(m, tab[:, 0], tab[:, 1])), gravity=float(site.get("gravity_m_s2") or 9.80665))
+    c.plugin = None if own else host.with_hook("air_brakes")[0].name
     rocket.add_air_brakes(drag_coefficient_curve=c.cd, controller_function=c.__call__, sampling_rate=float(ab.rate_hz), clamp=True, reference_area=c.area,
                           initial_observed_variables=[(0.0, 0.0)], override_rocket_drag=bool(ab.replaces_rocket_drag), name="Air brakes", controller_name="Air-brake law")
     return c
@@ -202,7 +217,7 @@ def report(c: Controller, t_apogee: float) -> dict:
     up = [(t, d) for t, d in c.log if t <= t_apogee + 1e-9]
     steps = [abs(b[1] - a[1]) for a, b in zip(up, up[1:])]
     opened = next((t for t, d in up if d > 0), None)
-    return {"law": c.ab.law.kind, "target_agl_m": c.ab.law.target_agl_m, "rate_hz": c.ab.rate_hz, "max_rate_per_s": c.ab.max_rate_per_s,
+    return {**({"plugin": c.plugin} if c.plugin else {}), "law": c.ab.law.kind if not c.plugin else "plugin", "target_agl_m": c.ab.law.target_agl_m if not c.plugin else None, "rate_hz": c.ab.rate_hz, "max_rate_per_s": c.ab.max_rate_per_s,
             "max_deployment": max((d for _, d in up), default=0.0), "min_deployment": min((d for _, d in up), default=0.0), "max_step": max(steps, default=0.0),
             "step_limit": c.ab.max_rate_per_s / c.ab.rate_hz, "first_open_t_s": opened, "track": {"t_s": [t for t, _ in up], "deployment": [d for _, d in up]},
             "warning": c.error}

@@ -22,6 +22,13 @@ KINDS = {
     "design_review": {"title": "Design review", "quotes": ("design", "aero", "environment", "recovery", "flight"), "page": "designer"},
     "flight_card": {"title": "Flight card", "quotes": ("design", "aero", "environment", "recovery", "flight"), "page": "flight-card"},
     "design_diff": {"title": "Design diff", "quotes": (), "page": "explorer"},
+    # T25: the combined review, the failure table and the document packs (rocketstudio.reports.full, cert.fmea, cert.packs)
+    "full_review": {"title": "Combined design review", "quotes": (), "page": "home"},
+    "fmea": {"title": "Failure modes and effects", "quotes": ("design", "aero", "environment", "recovery", "flight"), "page": "certification"},
+    "l1_package": {"title": "Level 1 pack", "quotes": (), "page": "certification"},
+    "l2_package": {"title": "Level 2 pack", "quotes": (), "page": "certification"},
+    "l3_package": {"title": "Level 3 documentation package", "quotes": (), "page": "certification"},
+    "competition_pack": {"title": "Competition report pack", "quotes": (), "page": "certification"},
 }
 SECTIONS = {   # UX-RP1: the checklist of sections per kind (id, title); all on by default
     "solid_motor": [("summary", "Summary"), ("inputs", "Inputs and sources"), ("performance", "Solved values and targets"),
@@ -553,10 +560,16 @@ def build_review(ctx: Ctx, doc: Document, sel: set[str], opts: dict) -> None:
 BUILDERS = {"solid_motor": build_solid, "flight": build_flight, "design_review": build_review}
 
 
+SUBTITLES = {"solid_motor": "Grains, ballistics and performance of the solid motor", "flight": "Six-degree-of-freedom flight from rail to landing",
+             "design_review": "Vehicle, stability, motor, recovery and flight in one review", "flight_card": "Pre-launch card for the range safety officer",
+             "design_diff": "What changed between two versions and how the key results moved", "full_review": "Every solved module in one document, with its inputs, sources and warnings",
+             "fmea": "A template, not a safety analysis", "l1_package": "The documents for a first high-power certification flight",
+             "l2_package": "The documents for a second-level certification flight", "l3_package": "Design, construction, recovery, electronics, simulations and checklists for the reviewers",
+             "competition_pack": "Flight with its spread, stability, recovery, motor data and tests"}
+
+
 def subtitle(kind: str) -> str:
-    return {"solid_motor": "Grains, ballistics and performance of the solid motor", "flight": "Six-degree-of-freedom flight from rail to landing",
-            "design_review": "Vehicle, stability, motor, recovery and flight in one review", "flight_card": "Pre-launch card for the range safety officer",
-            "design_diff": "What changed between two versions and how the key results moved"}[kind]
+    return SUBTITLES[kind]
 
 
 def now_text() -> str:
