@@ -20,6 +20,8 @@ import io
 import json
 from typing import Any
 
+from .. import plugins
+
 ROWS_MAX, POINTS, LOGS_MAX = 200, 300, 20
 MODULES = ("flight", "environment")
 TRACE_VARS = ("altitude", "vz", "speed", "acceleration", "mach")
@@ -130,7 +132,8 @@ def record(row: dict, h: str, values: dict | None, error: dict | None, finished_
     sm = values["summary"]
     return {"hash": h, "status": "solved", "digest": digest(values), "summary": {a: sm.get(b) for a, b in COLUMNS}, "engine": values.get("engine"),
             "configuration": (values.get("configuration") or {}).get("name"), "designations": (values.get("configuration") or {}).get("designations") or [],
-            "warnings": len(values.get("warnings") or []), "trace": _thin(values), "finished_utc": finished_utc}
+            "warnings": len(values.get("warnings") or []), "trace": _thin(values), "finished_utc": finished_utc,
+            **({"plugins": plugins.marks_of(values)} if values.get("plugins") else {})}                                  # T25 (FLT-16)
 
 
 def status_of(run: dict | None, now: str) -> str:
@@ -156,14 +159,16 @@ def to_csv(rows: list[dict]) -> str:
     """One line per row: name, status, the configuration, the results in SI (15 significant digits, so that they read back equal)."""
     f = io.StringIO()
     w = csv.writer(f, lineterminator="\n")
-    w.writerow(["name", "status", "configuration", "motors", *(a for a, _ in COLUMNS), "error"])
+    marked = any((r.get("result") or {}).get("plugins") for r in rows)                     # T25 (FLT-16): the column is there only when a plugin flew
+    w.writerow(["name", "status", "configuration", "motors", *(a for a, _ in COLUMNS), "error", *(["plugins"] if marked else [])])
     for r in rows:
         x = r.get("result") or {}
         sm = x.get("summary") or {}
         name = r["name"]
         name = "'" + name if name[:1] in "=+-@\t" else name             # a spreadsheet must not run a row's name as a formula
         w.writerow([name, r["status"], x.get("configuration") or "", " + ".join(x.get("designations") or []),
-                    *("" if sm.get(a) is None else repr(float(sm[a])) for a, _ in COLUMNS), (x.get("error") or {}).get("message", "")])
+                    *("" if sm.get(a) is None else repr(float(sm[a])) for a, _ in COLUMNS), (x.get("error") or {}).get("message", ""),
+                    *(["; ".join(x.get("plugins") or [])] if marked else [])])
     return f.getvalue()
 
 

@@ -30,7 +30,7 @@ const OUT = path.resolve(args.out || "results/T23");
 const INPUTS = path.resolve(args.inputs || path.join(OUT, "logs", "e2e_inputs.json"));
 const SOURCE = args.source || "unknown";
 const QUICK = !!args.quick;
-const W = 1536, H = 864;
+const W = 1440, H = 860;                         // the inside of the installed app's own window
 const THEMES = ["dark", "light", "hc-dark", "hc-light"];
 // the tabs T23 added (verify_T23 NEW_TABS)
 const NEW_PAGES = { flight: ["Summary", "Trajectory", "Simulations", "Compare"], designer: ["Side view"] };
@@ -70,7 +70,7 @@ async function getPage(pw) {
     }
     throw new Error("the app window never reached the sidecar page");
   }
-  const browser = await chromium.launch({ executablePath: args.chrome || undefined, headless: true, args: ["--no-sandbox", "--disable-background-networking", "--no-first-run"] });
+  const browser = await chromium.launch({ executablePath: args.chrome || undefined, headless: true, ignoreDefaultArgs: ["--hide-scrollbars"], args: ["--no-sandbox", "--disable-background-networking", "--no-first-run"] });      // scroll bars take room in the app too
   const page = await browser.newPage({ viewport: { width: W, height: H } });
   await page.goto(args.url);
   return { page, close: () => browser.close() };

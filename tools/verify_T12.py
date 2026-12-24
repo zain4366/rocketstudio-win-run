@@ -28,8 +28,12 @@ Validation (T12 prompt "Checks first", PLAN 8.6)
       VERIFIED; outside that OUTSIDE VALIDATED RANGE
 Methods (closed forms, Niskanen 2013)
   K1  compressibility (AER-01, AER-02): subsonic fin CN_alpha equals eq. 3.40 with beta = sqrt(1 - M^2)
-      (<= 1e-9 relative, Mach 0.05..0.9); supersonic equals eq. 3.49 (Mach 1.5..3); CN_alpha, CP and every
-      drag component continuous over Mach 0.01..3 (no step > 2 % between samples 0.001 apart)
+      (<= 1e-9 relative, Mach 0.05..0.9); supersonic equals Barrowman's FIN for a flat fin (Mach 1.5..3; until
+      2026-12-23 this compared with Niskanen's eq. 3.49, which counts one side of the fin: FR-T12-01, same limit);
+      CN_alpha, CP and every drag component continuous over Mach 0.01..3 (no step > 2 % between samples 0.001 apart)
+  K2  supersonic fin lift against independent references (V-AERO-05, FR-T12-01): a wind-tunnel wing at Mach 1.53
+      (NACA RM A8E05) within 5 %, the exact flat plate (shock and expansion, 2 and 5 deg) within 1 %, closed forms of
+      linear theory within 1e-4, linear theory of four swept fins within 10 % from Mach 2 (Mach 1.5 reported)
   F1  drag build-up (AER-02, AER-07): skin friction (eqs. 3.78-3.85, roughness from data/aero/roughness.json,
       Table 3.2 cited), nose and transition pressure (3.86-3.88, B.1-B.9), fins (3.89-3.93), base power-off
       and power-on (3.94; motor area removed while thrusting, p. 50-51: base equal to the motor gives 0),
@@ -98,6 +102,8 @@ EXPLAIN_QTY = ("cp", "margin", "cd")
 TRANSONIC = (0.8, 1.2)          # PLAN 8.6
 CLOSED_TOL = 1e-9
 STRIP_TOL = 1e-4
+FIN_LIFT_TOL = {"wind_tunnel": 0.05, "shock_expansion": 0.01, "exact_linear": 1e-4, "swept_linear": 0.10}   # V-AERO-05
+FIN_LIFT_MIN = {"wind_tunnel": 1, "shock_expansion": 6, "exact_linear": 12, "swept_linear": 12}               # judged rows
 STEP_TOL = 0.02                 # continuity: no step > 2 % between Mach samples 0.001 apart
 SET_WORST = 0.0307              # T3: worst +3.07 % (Sport-102, wind); must not grow
 SM_TOL = 0.1                    # PLAN 8.7: static margin ours vs RocketPy <= 0.1 cal
@@ -383,14 +389,37 @@ def k1(eng):
     if not _le(k.get("subsonic_fin_rel_max"), CLOSED_TOL) or int(_num(k.get("subsonic_samples")) or 0) < 10:
         probs.append(f"subsonic fin CN_alpha vs eq. 3.40: {k.get('subsonic_fin_rel_max')} over {k.get('subsonic_samples')}")
     if not _le(k.get("supersonic_fin_rel_max"), CLOSED_TOL) or int(_num(k.get("supersonic_samples")) or 0) < 10:
-        probs.append(f"supersonic fin CN_alpha vs eq. 3.49: {k.get('supersonic_fin_rel_max')}")
+        probs.append(f"supersonic fin CN_alpha vs Barrowman's FIN: {k.get('supersonic_fin_rel_max')}")
     steps = k.get("max_step") or {}
     for q in ("cna", "cp", "cd_total", "cd_friction", "cd_pressure", "cd_base"):
         if not _le(steps.get(q), STEP_TOL):
             probs.append(f"{q} step {steps.get(q)} > {STEP_TOL}")
-    return (True, f"fin CN_alpha vs eq. 3.40 worst {_num(k['subsonic_fin_rel_max']):.1e}, vs eq. 3.49 worst "
+    return (True, f"fin CN_alpha vs eq. 3.40 worst {_num(k['subsonic_fin_rel_max']):.1e}, vs Barrowman's FIN worst "
                   f"{_num(k['supersonic_fin_rel_max']):.1e}; largest step over Mach 0.01..3: "
                   + ", ".join(f"{q} {_num(v) * 100:.2f} %" for q, v in steps.items())) if not probs else _fail(probs)
+
+
+def k2(eng):
+    ok, msg = need(eng, "engine.json")
+    if not ok:
+        return ok, msg
+    rows = (eng.get("fin_lift") or {}).get("rows") or []
+    probs, worst = [], dict.fromkeys(FIN_LIFT_TOL, 0.0)
+    for kind, tol in FIN_LIFT_TOL.items():
+        mine = [r for r in rows if r.get("kind") == kind and r.get("judged")]
+        if len(mine) < FIN_LIFT_MIN[kind]:
+            probs.append(f"{kind}: {len(mine)} judged values (>= {FIN_LIFT_MIN[kind]})")
+        for r in mine:
+            ref = _num(r.get("reference"))
+            e = abs(_num(r.get("ours")) / ref - 1.0) if ref else math.nan
+            if not e <= tol:
+                probs.append(f"{r.get('name')} at Mach {r.get('mach')}: {r.get('ours')} vs {r.get('reference')} (> {tol * 100:g} %)")
+            else:
+                worst[kind] = max(worst[kind], e)
+    rep = [abs(_num(r.get("rel"))) for r in rows if not r.get("judged")]
+    return (True, f"wind-tunnel wing {worst['wind_tunnel'] * 100:.1f} % (<= 5), exact flat plate {worst['shock_expansion'] * 100:.2f} % (<= 1), "
+                  f"linear theory closed forms {worst['exact_linear']:.1e} (<= 1e-4), swept fins from Mach 2 {worst['swept_linear'] * 100:.1f} % "
+                  f"(<= 10); reported at Mach 1.5: up to {max(rep, default=0.0) * 100:.0f} %") if not probs else _fail(probs)
 
 
 def f1(eng, root: Path = ROOT):
@@ -641,6 +670,7 @@ def main() -> int:
         ("R1 OpenRocket 24.12 aero reference provenance", lambda: r1(aref, ref)),
         ("E1 transonic values carry ESTIMATE", lambda: e1(eng)),
         ("K1 compressibility corrections and continuity", lambda: k1(eng)),
+        ("K2 supersonic fin lift vs wind tunnel, exact flat plate and linear theory", lambda: k2(eng)),
         ("F1 drag build-up vs Niskanen 2013, power-on and power-off base drag", lambda: f1(eng)),
         ("L1 roll forcing and damping", lambda: l1(eng)),
         ("Y1 pitch damping and dynamic stability, resonance warning", lambda: y1(eng)),

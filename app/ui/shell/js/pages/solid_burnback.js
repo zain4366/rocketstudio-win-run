@@ -154,7 +154,7 @@ export function burnbackTab(ctx) {
     if (v.sets.length < 2) return;
     const owners = v.sets.map((s, k) => {
       const segs = v.segments.filter((g) => g.contour_set === k).map((g) => g.index + 1);
-      return [String(k), `Segment${segs.length > 1 ? "s" : ""} ${segs.join(", ")}`];
+      return [String(k), `Segment${segs.length > 1 ? "s" : ""} ${segs.join(", ")}${s.propellant ? ` · ${s.propellant}` : ""}`];
     });
     pickHost.append(segmented({ label: "Segment shown", options: owners, value: String(B.set), small: true,
       onChange: (k) => { stop(); B.set = +k; B.level = 0; B.lastDrawn = -1; setupSet(); } }));
@@ -186,7 +186,7 @@ export function burnbackTab(ctx) {
     draw();
     const segs = B.view.segments.filter((g) => g.contour_set === B.set).map((g) => g.index + 1);
     formatLevels().catch(() => {});
-    note.textContent = `${B.view.note} Segment${segs.length > 1 ? "s" : ""} ${segs.join(", ")}: ${set.method}${set.map_size ? ` (${set.map_size} x ${set.map_size} map, ${set.backend})` : ""}.`;
+    note.textContent = `${B.view.note} Segment${segs.length > 1 ? "s" : ""} ${segs.join(", ")}${set.propellant ? ` (${set.propellant})` : ""}: ${set.method}${set.map_size ? ` (${set.map_size} x ${set.map_size} map, ${set.backend})` : ""}.`;
   }
 
   function render() {
@@ -218,15 +218,23 @@ export function burnbackTab(ctx) {
   const ro = new ResizeObserver(() => { if (B.view && B.view.sets.length && !sheet.hidden) { buildPaths(); B.lastDrawn = -1; draw(); } });
   ro.observe(fronts.body);
   onPrefs((pp, changed) => { if (changed.includes("theme") && B.view && B.view.sets.length) { buildPaths(); draw(); } });
-  onUnits(() => { if (B.view && B.view.sets.length && !sheet.hidden) { renderPlots(); renderLegend(); formatLevels().catch(() => {}); B.lastDrawn = -1; draw(); } });
+  const restate = () => { renderPlots(); renderLegend(); formatLevels().catch(() => {}); B.lastDrawn = -1; draw(); };
+  onUnits(() => { if (!B.view || !B.view.sets.length) return; if (sheet.hidden) B.redraw = true; else restate(); });
 
   return {
     dirty: true,
     async load() {
       B.view = await api.get("/v1/solid/burnback");
+      B.redraw = false;
       render();
     },
-    onShow() { if (B.view && B.view.sets.length) { buildPaths(); B.lastDrawn = -1; draw(); } },
+    onShow() {
+      if (!B.view || !B.view.sets.length) return;
+      buildPaths();
+      if (B.redraw) { B.redraw = false; restate(); }                                // the units changed while another tab was open
+      B.lastDrawn = -1;
+      draw();
+    },
     onHide() { stop(); },
     get view() { return B.view; },
     /** e2e: play for `seconds` and count drawn frames (each frame redraws every stored front up to now). */

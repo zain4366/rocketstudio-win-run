@@ -54,6 +54,10 @@ class ProjectSettings(_M):
     # T24 (DES-14, DES-15, DES-16): the Designer's budgets, costs, build checklist, design log and recorded iterations (rocketstudio.design.build).
     # Not module inputs (they stale nothing) and written only when set, as the three above.
     build: dict[str, Any] | None = None
+    # T23a (FLT-23, FLT-24): the rocket's logbook (flights of record with their kept predictions and photos, dated drag corrections;
+    # rocketstudio.flight.logbook) and what the go/no-go page was set to (rocketstudio.flight.fieldday). As the four above.
+    logbook: dict[str, Any] | None = None
+    field_day: dict[str, Any] | None = None
 
     @model_serializer(mode="wrap")
     def _omit_unset(self, handler):
@@ -66,6 +70,9 @@ class ProjectSettings(_M):
             d.pop("simulations", None)
         if d.get("build") is None:
             d.pop("build", None)
+        for k in ("logbook", "field_day"):
+            if d.get(k) is None:
+                d.pop(k, None)
         return d
 
 

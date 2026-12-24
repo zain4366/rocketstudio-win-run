@@ -69,7 +69,7 @@ export function designerPage(id, p) {
   const tree = createTree({
     onSelect: (ids) => setSelection(ids, "tree"),
     onCommand: (c) => command(c),
-    onContext: (action, ids, cid) => { if (action === "add-child") { setSelection([cid], "tree"); const b = palHost.querySelector(".rd-pbtn:not([aria-disabled=true])"); if (b) b.focus(); announce("Choose what to add from the Add component palette"); } },
+    onContext: (action, ids, cid) => { if (action === "edit") { const f = document.querySelector("#rd-editor input, #rd-editor select"); if (f) f.focus(); announce(`${ids.length} parts are selected: a change in the editor goes to all of them`); return; } if (action === "add-child") { setSelection([cid], "tree"); const b = palHost.querySelector(".rd-pbtn:not([aria-disabled=true])"); if (b) b.focus(); announce("Choose what to add from the Add component palette"); } },
     canHold, onCopy: (ids) => copy(ids), onPaste: (pid) => paste(pid),
   });
   const treeTools = h("div.rd-tree-tools",
@@ -387,7 +387,7 @@ export function designerPage(id, p) {
   // the page's unit system: the live answer comes back with its numbers formatted (no second round trip, QA-04)
   function fmtSpec() {
     return { system: prefs.unit_system === "Imperial" ? "Imperial" : "SI", overrides: prefs.unit_system === "Custom" ? (prefs.unit_overrides || {}) : {},
-      sci: prefs.sci_notation !== false };
+      sci: prefs.sci_notation !== false, ...(prefs.decimals >= 0 ? { decimals: prefs.decimals } : {}) };
   }
 
   function requestLive() {
@@ -649,7 +649,7 @@ export function designerPage(id, p) {
   onUnits(() => { loadUnit(); if (S.design) requestLive(); });
   onPrefs(() => { view.readColors(); if (view3) view3.readColors(); loadUnit(); });
 
-  const pg = { el: frame.el, frame, tab: p.tabs[0], state: S, reload: load,
+  const pg = { el: frame.el, frame, tab: p.tabs[0], state: S, reload: load, open: ctx.open,
     onState: (st) => { if (st && st.revision !== S.revision && !S.inflight && !S.busyEdits) { S.revision = st.revision; load(); } },
     onVisible: (v) => { seen(v); if (v) freshen(); if (v && window.__rsNext && window.__rsNext.page === "designer") load(); } };
 

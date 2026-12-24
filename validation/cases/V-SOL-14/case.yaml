@@ -1,0 +1,508 @@
+{
+  "id": "V-SOL-14",
+  "title": "A propellant per grain segment (SOL-14): five BATES stacks of two and three propellants against the segment-sum solution worked out outside the engine",
+  "kind": "solid_segment_stack",
+  "reference_status": "accepted",
+  "what": "classic quasi-steady motor (no ignition fill, no tail-off): p At / c*(mixture) = sum over segments of density x burning area x own burn rate at the common pressure; the mixture by mass flow, ideal gases, no reaction between the streams",
+  "settings": {
+    "transients": false
+  },
+  "tolerance": {
+    "rel": 0.005,
+    "source": "PLAN 8.4 SOL-14, written in 'T21a: checks' before any engine code; never loosened"
+  },
+  "motors": [
+    {
+      "name": "equal_exponent",
+      "inputs": {
+        "mode": "grain",
+        "propellant": {
+          "name": "Test propellant 1",
+          "density_kg_m3": 1840.0,
+          "combustion_efficiency": 1.0,
+          "reference": {
+            "Tc_K": 1600.0,
+            "M_kg_mol": 0.04,
+            "gamma": 1.13,
+            "source": "made-up values of tools/t21a/segment_sum.py"
+          },
+          "burn_rate": {
+            "ranges": [
+              {
+                "p_min_Pa": 0.0,
+                "p_max_Pa": 50000000.0,
+                "a_m_s_Pa_n": 2.9395026437583275e-05,
+                "n": 0.35
+              }
+            ],
+            "source": "made-up values of tools/t21a/segment_sum.py"
+          }
+        },
+        "more_propellants": [
+          {
+            "name": "Test propellant 2",
+            "density_kg_m3": 1840.0,
+            "combustion_efficiency": 1.0,
+            "reference": {
+              "Tc_K": 1600.0,
+              "M_kg_mol": 0.04,
+              "gamma": 1.13,
+              "source": "made-up values of tools/t21a/segment_sum.py"
+            },
+            "burn_rate": {
+              "ranges": [
+                {
+                  "p_min_Pa": 0.0,
+                  "p_max_Pa": 50000000.0,
+                  "a_m_s_Pa_n": 4.5223117596281966e-05,
+                  "n": 0.35
+                }
+              ],
+              "source": "made-up values of tools/t21a/segment_sum.py"
+            },
+            "key": "p2"
+          }
+        ],
+        "segments": [
+          {
+            "shape": "bates",
+            "outer_diameter_m": 0.05,
+            "length_m": 0.085,
+            "core_diameter_m": 0.018
+          },
+          {
+            "shape": "bates",
+            "outer_diameter_m": 0.05,
+            "length_m": 0.085,
+            "core_diameter_m": 0.018
+          },
+          {
+            "shape": "bates",
+            "outer_diameter_m": 0.05,
+            "length_m": 0.085,
+            "core_diameter_m": 0.018,
+            "propellant_key": "p2"
+          }
+        ],
+        "nozzle": {
+          "throat_diameter_m": 0.0092,
+          "exit_diameter_m": 0.023,
+          "half_angle_rad": 0.2617993877991494,
+          "efficiency": 1.0
+        },
+        "ambient_p_Pa": 101325.0
+      },
+      "expected": {
+        "pc_max_Pa": 5714114.2,
+        "total_impulse_vac_Ns": 1228.1425,
+        "burn_time_s": 2.705124,
+        "burnout_s": [
+          2.705124,
+          2.705124,
+          1.5553827
+        ]
+      }
+    },
+    {
+      "name": "different_exponents",
+      "inputs": {
+        "mode": "grain",
+        "propellant": {
+          "name": "Test propellant 1",
+          "density_kg_m3": 1840.0,
+          "combustion_efficiency": 1.0,
+          "reference": {
+            "Tc_K": 1600.0,
+            "M_kg_mol": 0.04,
+            "gamma": 1.13,
+            "source": "made-up values of tools/t21a/segment_sum.py"
+          },
+          "burn_rate": {
+            "ranges": [
+              {
+                "p_min_Pa": 0.0,
+                "p_max_Pa": 50000000.0,
+                "a_m_s_Pa_n": 2.9395026437583275e-05,
+                "n": 0.35
+              }
+            ],
+            "source": "made-up values of tools/t21a/segment_sum.py"
+          }
+        },
+        "more_propellants": [
+          {
+            "name": "Test propellant 2",
+            "density_kg_m3": 1760.0,
+            "combustion_efficiency": 1.0,
+            "reference": {
+              "Tc_K": 1600.0,
+              "M_kg_mol": 0.04,
+              "gamma": 1.13,
+              "source": "made-up values of tools/t21a/segment_sum.py"
+            },
+            "burn_rate": {
+              "ranges": [
+                {
+                  "p_min_Pa": 0.0,
+                  "p_max_Pa": 50000000.0,
+                  "a_m_s_Pa_n": 1.7578646119580794e-06,
+                  "n": 0.55
+                }
+              ],
+              "source": "made-up values of tools/t21a/segment_sum.py"
+            },
+            "key": "p2"
+          }
+        ],
+        "segments": [
+          {
+            "shape": "bates",
+            "outer_diameter_m": 0.05,
+            "length_m": 0.085,
+            "core_diameter_m": 0.018
+          },
+          {
+            "shape": "bates",
+            "outer_diameter_m": 0.05,
+            "length_m": 0.085,
+            "core_diameter_m": 0.018,
+            "propellant_key": "p2"
+          },
+          {
+            "shape": "bates",
+            "outer_diameter_m": 0.05,
+            "length_m": 0.085,
+            "core_diameter_m": 0.018
+          }
+        ],
+        "nozzle": {
+          "throat_diameter_m": 0.0095,
+          "exit_diameter_m": 0.024,
+          "half_angle_rad": 0.2617993877991494,
+          "efficiency": 1.0
+        },
+        "ambient_p_Pa": 101325.0
+      },
+      "expected": {
+        "pc_max_Pa": 4519227.3,
+        "total_impulse_vac_Ns": 1212.8846,
+        "burn_time_s": 2.7831373,
+        "burnout_s": [
+          2.7831373,
+          2.0610498,
+          2.7831373
+        ]
+      }
+    },
+    {
+      "name": "different_gas",
+      "inputs": {
+        "mode": "grain",
+        "propellant": {
+          "name": "Test propellant 1",
+          "density_kg_m3": 1840.0,
+          "combustion_efficiency": 1.0,
+          "reference": {
+            "Tc_K": 1600.0,
+            "M_kg_mol": 0.04,
+            "gamma": 1.13,
+            "source": "made-up values of tools/t21a/segment_sum.py"
+          },
+          "burn_rate": {
+            "ranges": [
+              {
+                "p_min_Pa": 0.0,
+                "p_max_Pa": 50000000.0,
+                "a_m_s_Pa_n": 2.9395026437583275e-05,
+                "n": 0.35
+              }
+            ],
+            "source": "made-up values of tools/t21a/segment_sum.py"
+          }
+        },
+        "more_propellants": [
+          {
+            "name": "Test propellant 2",
+            "density_kg_m3": 1840.0,
+            "combustion_efficiency": 1.0,
+            "reference": {
+              "Tc_K": 2800.0,
+              "M_kg_mol": 0.024,
+              "gamma": 1.21,
+              "source": "made-up values of tools/t21a/segment_sum.py"
+            },
+            "burn_rate": {
+              "ranges": [
+                {
+                  "p_min_Pa": 0.0,
+                  "p_max_Pa": 50000000.0,
+                  "a_m_s_Pa_n": 2.9395026437583275e-05,
+                  "n": 0.35
+                }
+              ],
+              "source": "made-up values of tools/t21a/segment_sum.py"
+            },
+            "key": "p2"
+          }
+        ],
+        "segments": [
+          {
+            "shape": "bates",
+            "outer_diameter_m": 0.05,
+            "length_m": 0.085,
+            "core_diameter_m": 0.018
+          },
+          {
+            "shape": "bates",
+            "outer_diameter_m": 0.05,
+            "length_m": 0.085,
+            "core_diameter_m": 0.018
+          },
+          {
+            "shape": "bates",
+            "outer_diameter_m": 0.05,
+            "length_m": 0.085,
+            "core_diameter_m": 0.018,
+            "propellant_key": "p2"
+          }
+        ],
+        "nozzle": {
+          "throat_diameter_m": 0.0105,
+          "exit_diameter_m": 0.028,
+          "half_angle_rad": 0.2617993877991494,
+          "efficiency": 1.0
+        },
+        "ambient_p_Pa": 101325.0
+      },
+      "expected": {
+        "pc_max_Pa": 4114192.3,
+        "total_impulse_vac_Ns": 1521.0805,
+        "burn_time_s": 2.6995106,
+        "burnout_s": [
+          2.6995106,
+          2.6995106,
+          2.6995106
+        ]
+      }
+    },
+    {
+      "name": "three_propellants",
+      "inputs": {
+        "mode": "grain",
+        "propellant": {
+          "name": "Test propellant 1",
+          "density_kg_m3": 1840.0,
+          "combustion_efficiency": 1.0,
+          "reference": {
+            "Tc_K": 1600.0,
+            "M_kg_mol": 0.04,
+            "gamma": 1.13,
+            "source": "made-up values of tools/t21a/segment_sum.py"
+          },
+          "burn_rate": {
+            "ranges": [
+              {
+                "p_min_Pa": 0.0,
+                "p_max_Pa": 50000000.0,
+                "a_m_s_Pa_n": 2.9395026437583275e-05,
+                "n": 0.35
+              }
+            ],
+            "source": "made-up values of tools/t21a/segment_sum.py"
+          }
+        },
+        "more_propellants": [
+          {
+            "name": "Test propellant 2",
+            "density_kg_m3": 1760.0,
+            "combustion_efficiency": 1.0,
+            "reference": {
+              "Tc_K": 1600.0,
+              "M_kg_mol": 0.04,
+              "gamma": 1.13,
+              "source": "made-up values of tools/t21a/segment_sum.py"
+            },
+            "burn_rate": {
+              "ranges": [
+                {
+                  "p_min_Pa": 0.0,
+                  "p_max_Pa": 50000000.0,
+                  "a_m_s_Pa_n": 1.7578646119580794e-06,
+                  "n": 0.55
+                }
+              ],
+              "source": "made-up values of tools/t21a/segment_sum.py"
+            },
+            "key": "p2"
+          },
+          {
+            "name": "Test propellant 3",
+            "density_kg_m3": 1700.0,
+            "combustion_efficiency": 0.95,
+            "reference": {
+              "Tc_K": 2900.0,
+              "M_kg_mol": 0.0245,
+              "gamma": 1.2,
+              "source": "made-up values of tools/t21a/segment_sum.py"
+            },
+            "burn_rate": {
+              "ranges": [
+                {
+                  "p_min_Pa": 0.0,
+                  "p_max_Pa": 50000000.0,
+                  "a_m_s_Pa_n": 8.703741969614695e-06,
+                  "n": 0.45
+                }
+              ],
+              "source": "made-up values of tools/t21a/segment_sum.py"
+            },
+            "key": "p3"
+          }
+        ],
+        "segments": [
+          {
+            "shape": "bates",
+            "outer_diameter_m": 0.05,
+            "length_m": 0.085,
+            "core_diameter_m": 0.018
+          },
+          {
+            "shape": "bates",
+            "outer_diameter_m": 0.05,
+            "length_m": 0.085,
+            "core_diameter_m": 0.018,
+            "propellant_key": "p2"
+          },
+          {
+            "shape": "bates",
+            "outer_diameter_m": 0.05,
+            "length_m": 0.085,
+            "core_diameter_m": 0.018,
+            "propellant_key": "p3"
+          },
+          {
+            "shape": "bates",
+            "outer_diameter_m": 0.05,
+            "length_m": 0.085,
+            "core_diameter_m": 0.018
+          }
+        ],
+        "nozzle": {
+          "throat_diameter_m": 0.012,
+          "exit_diameter_m": 0.031,
+          "half_angle_rad": 0.2617993877991494,
+          "efficiency": 1.0
+        },
+        "ambient_p_Pa": 101325.0
+      },
+      "expected": {
+        "pc_max_Pa": 4814980.0,
+        "total_impulse_vac_Ns": 1843.1853,
+        "burn_time_s": 3.0031533,
+        "burnout_s": [
+          3.0031533,
+          2.0766456,
+          1.8629308,
+          3.0031533
+        ]
+      }
+    },
+    {
+      "name": "pressure_ranges",
+      "inputs": {
+        "mode": "grain",
+        "propellant": {
+          "name": "Test propellant 1",
+          "density_kg_m3": 1840.0,
+          "combustion_efficiency": 1.0,
+          "reference": {
+            "Tc_K": 1600.0,
+            "M_kg_mol": 0.04,
+            "gamma": 1.13,
+            "source": "made-up values of tools/t21a/segment_sum.py"
+          },
+          "burn_rate": {
+            "ranges": [
+              {
+                "p_min_Pa": 0.0,
+                "p_max_Pa": 3500000.0,
+                "a_m_s_Pa_n": 7.650819998320299e-07,
+                "n": 0.6
+              },
+              {
+                "p_min_Pa": 3500000.0,
+                "p_max_Pa": 50000000.0,
+                "a_m_s_Pa_n": 0.0014313373580796469,
+                "n": 0.1
+              }
+            ],
+            "source": "made-up values of tools/t21a/segment_sum.py"
+          }
+        },
+        "more_propellants": [
+          {
+            "name": "Test propellant 2",
+            "density_kg_m3": 1840.0,
+            "combustion_efficiency": 1.0,
+            "reference": {
+              "Tc_K": 1600.0,
+              "M_kg_mol": 0.04,
+              "gamma": 1.13,
+              "source": "made-up values of tools/t21a/segment_sum.py"
+            },
+            "burn_rate": {
+              "ranges": [
+                {
+                  "p_min_Pa": 0.0,
+                  "p_max_Pa": 50000000.0,
+                  "a_m_s_Pa_n": 2.9395026437583275e-05,
+                  "n": 0.35
+                }
+              ],
+              "source": "made-up values of tools/t21a/segment_sum.py"
+            },
+            "key": "p2"
+          }
+        ],
+        "segments": [
+          {
+            "shape": "bates",
+            "outer_diameter_m": 0.05,
+            "length_m": 0.085,
+            "core_diameter_m": 0.018
+          },
+          {
+            "shape": "bates",
+            "outer_diameter_m": 0.05,
+            "length_m": 0.085,
+            "core_diameter_m": 0.018,
+            "propellant_key": "p2"
+          },
+          {
+            "shape": "bates",
+            "outer_diameter_m": 0.05,
+            "length_m": 0.085,
+            "core_diameter_m": 0.018
+          }
+        ],
+        "nozzle": {
+          "throat_diameter_m": 0.0098,
+          "exit_diameter_m": 0.024,
+          "half_angle_rad": 0.2617993877991494,
+          "efficiency": 1.0
+        },
+        "ambient_p_Pa": 101325.0
+      },
+      "expected": {
+        "pc_max_Pa": 4017518.3,
+        "total_impulse_vac_Ns": 1223.018,
+        "burn_time_s": 2.9383524,
+        "burnout_s": [
+          2.4580121,
+          2.9383524,
+          2.4580121
+        ]
+      }
+    }
+  ]
+}

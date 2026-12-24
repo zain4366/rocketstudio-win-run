@@ -71,6 +71,21 @@ def test_no_loose_digits(box, kind):
         assert not re.search(r"\d", rest), (kind, i, re.findall(r".{0,20}\d.{0,20}", rest)[:3])
 
 
+def test_a_paragraph_that_runs_onto_the_next_page_keeps_its_numbers():
+    from rocketstudio.reports import pdf
+    from rocketstudio.reports.doc import Document, Formatter
+    fmt = Formatter()
+    doc = Document("test", "Long text", "", fmt)
+    sec = doc.section("long", "Long text")
+    for i in range(4):
+        sec.para(*(run for k in range(150) for run in ("a length of ", fmt.q(1.0 + i + k / 1000.0, "length", f"n.{i}.{k}"), ", then ")))
+    data, n = pdf.write(doc)
+    pages = _pages(data)
+    assert len(pages) == n >= 2 and len({m.page for m in fmt.nums}) == n
+    for m in fmt.nums:
+        assert _norm(m.text) in pages[m.page - 1], (m.key, m.text, m.page)
+
+
 def test_fonts_embedded_and_plots_vector(box):
     from pypdf import PdfReader
     from rocketstudio import reports

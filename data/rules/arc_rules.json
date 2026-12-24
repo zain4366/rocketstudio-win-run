@@ -1,0 +1,419 @@
+{
+ "schema_version": 1,
+ "id": "arc",
+ "date": "2025-06-16",
+ "read": "2026-12-24",
+ "source": {
+  "title": "Rules of the American Rocketry Challenge (ARC-1)",
+  "publisher": "Aerospace Industries Association (AIA)",
+  "edition": "2027 rules, revision 27",
+  "year": 2027,
+  "date": "2025-06-16",
+  "url": "https://www.rocketrychallenge.org/wp-content/uploads/2027-American-Rocketry-Challenge-Rules-.pdf",
+  "list": "https://www.rocketrychallenge.org/resource/"
+ },
+ "guidance": "Check the current rules: these limits were read from the 2027 rules, revision 27, on 24 December 2026, and can be changed here.",
+ "note": "Only the numbers and section numbers come from the rules; the wording is this app's own. The rules ask for more than these points. Their document prints 16 June 2025 as its date.",
+ "season": {
+  "qualification_from": "2026-07-15",
+  "qualification_to": "2027-04-05",
+  "finals": "2027-05-15"
+ },
+ "eggs": {
+  "mass_kg": 0.059,
+  "diameter_m": 0.045,
+  "length_m": 0.06,
+  "note": "59 g is the middle of the rules' range and 45 mm their largest diameter; the length of 60 mm is this app's own estimate of a large egg."
+ },
+ "rules": [
+  {
+   "id": "liftoff_mass",
+   "group": "design",
+   "title": "Mass at lift-off",
+   "section": "4.3",
+   "what": "with the motor and the eggs",
+   "limits": [
+    {
+     "field": "max_kg",
+     "value": 0.65,
+     "kind": "mass",
+     "side": "max",
+     "label": "at most"
+    }
+   ],
+   "page": "designer",
+   "tab": "Side view",
+   "how": "The rocket with the motors of the active configuration, as the Rocket Designer weighs it."
+  },
+  {
+   "id": "overall_length",
+   "group": "design",
+   "title": "Overall length",
+   "section": "4.3",
+   "what": "from the lowest to the highest point, fins included",
+   "limits": [
+    {
+     "field": "min_m",
+     "value": 0.65,
+     "kind": "length",
+     "side": "min",
+     "label": "at least"
+    }
+   ],
+   "page": "designer",
+   "tab": "Side view",
+   "how": "From the tip of the nose to the last point of the body, the fins or a tube."
+  },
+  {
+   "id": "large_tube",
+   "group": "design",
+   "title": "The large body tube",
+   "section": "4.3",
+   "what": "one body tube this wide outside and this long",
+   "limits": [
+    {
+     "field": "min_diameter_m",
+     "value": 0.066,
+     "kind": "length",
+     "side": "min",
+     "label": "diameter at least"
+    },
+    {
+     "field": "min_length_m",
+     "value": 0.3,
+     "kind": "length",
+     "side": "min",
+     "label": "length at least"
+    }
+   ],
+   "page": "designer",
+   "tab": "Side view",
+   "how": "Looks for one body tube that has both. Two tubes joined end to end are two tubes here: enter them as one if they count as one."
+  },
+  {
+   "id": "second_tube",
+   "group": "design",
+   "title": "A second tube diameter",
+   "section": "4.3",
+   "what": "another body tube whose outside diameter differs from the large one by this much",
+   "limits": [
+    {
+     "field": "min_step_m",
+     "value": 0.009,
+     "kind": "length",
+     "side": "min",
+     "label": "differs by at least"
+    }
+   ],
+   "page": "designer",
+   "tab": "Side view",
+   "how": "The largest difference between the large tube and any other body tube."
+  },
+  {
+   "id": "one_stage",
+   "group": "design",
+   "title": "One stage",
+   "section": "4.3",
+   "what": "no second stage and no boosters that drop off",
+   "limits": [
+    {
+     "field": "max_count",
+     "value": 1,
+     "kind": "count",
+     "side": "max",
+     "label": "at most"
+    }
+   ],
+   "page": "designer",
+   "tab": "Side view",
+   "how": "Counts the stages and boosters of the rocket."
+  },
+  {
+   "id": "motor_class",
+   "group": "design",
+   "title": "Class of each motor",
+   "section": "4.3",
+   "what": "class F or lower, by the total impulse of one motor",
+   "limits": [
+    {
+     "field": "max_Ns",
+     "value": 80.0,
+     "kind": "impulse",
+     "side": "max",
+     "label": "at most"
+    }
+   ],
+   "page": "motor-library",
+   "tab": "Configurations",
+   "how": "The strongest single motor of the active configuration. Class F ends at 80 N·s."
+  },
+  {
+   "id": "total_impulse",
+   "group": "design",
+   "title": "Total impulse of all motors",
+   "section": "4.3",
+   "what": "all motors of the flight together",
+   "limits": [
+    {
+     "field": "max_Ns",
+     "value": 80.0,
+     "kind": "impulse",
+     "side": "max",
+     "label": "at most"
+    }
+   ],
+   "page": "motor-library",
+   "tab": "Configurations",
+   "how": "The sum of the active configuration."
+  },
+  {
+   "id": "parachute",
+   "group": "design",
+   "title": "A parachute",
+   "section": "4.3",
+   "what": "the rocket comes down under at least one parachute",
+   "limits": [
+    {
+     "field": "min_count",
+     "value": 1,
+     "kind": "count",
+     "side": "min",
+     "label": "at least"
+    }
+   ],
+   "page": "designer",
+   "tab": "Side view",
+   "how": "Counts the parachutes that are set to open."
+  },
+  {
+   "id": "eggs",
+   "group": "design",
+   "title": "The eggs on board",
+   "section": "4.4",
+   "what": "raw hen's eggs, each with a mass in this range",
+   "limits": [
+    {
+     "field": "count",
+     "value": 2,
+     "kind": "count",
+     "side": "min",
+     "label": "number"
+    },
+    {
+     "field": "min_kg",
+     "value": 0.055,
+     "kind": "mass",
+     "side": "min",
+     "label": "each at least"
+    },
+    {
+     "field": "max_kg",
+     "value": 0.063,
+     "kind": "mass",
+     "side": "max",
+     "label": "each at most"
+    }
+   ],
+   "page": "designer",
+   "tab": "Side view",
+   "how": "Counts the payload parts whose mass lies in the range. \"Add the eggs\" puts them in."
+  },
+  {
+   "id": "guidance",
+   "group": "design",
+   "title": "Launch guidance",
+   "section": "4.10",
+   "what": "length of the rail or rod that guides the rocket",
+   "limits": [
+    {
+     "field": "min_m",
+     "value": 1.8288,
+     "kind": "length",
+     "side": "min",
+     "label": "at least"
+    }
+   ],
+   "page": "flight",
+   "tab": "Summary",
+   "how": "The rail length of the Flight page. 6 ft."
+  },
+  {
+   "id": "tethered",
+   "group": "hand",
+   "title": "Everything comes down together",
+   "section": "4.3",
+   "what": "all parts stay tied to each other",
+   "limits": [],
+   "page": null,
+   "tab": null,
+   "how": "The simulation takes the parts as tied; look at the knots."
+  },
+  {
+   "id": "approved_motor",
+   "group": "hand",
+   "title": "A motor on the approved list",
+   "section": "4.3",
+   "what": "commercially made and on the competition's own list",
+   "limits": [],
+   "page": null,
+   "tab": null,
+   "how": "The list changes during the season: compare the motor's exact name."
+  },
+  {
+   "id": "egg_size",
+   "group": "hand",
+   "title": "Size of the eggs",
+   "section": "4.4",
+   "what": "diameter at most 45 mm; both must come back without a crack",
+   "limits": [],
+   "page": null,
+   "tab": null,
+   "how": "Measure the eggs you bought."
+  },
+  {
+   "id": "approved_altimeter",
+   "group": "hand",
+   "title": "An approved altimeter",
+   "section": "4.6",
+   "what": "one of the altimeters the rules name, and nothing else that fires or reports",
+   "limits": [],
+   "page": null,
+   "tab": null,
+   "how": "The rules list them by name; its reading is the official height."
+  },
+  {
+   "id": "no_external_control",
+   "group": "hand",
+   "title": "No control from outside",
+   "section": "4.11",
+   "what": "nothing steers the rocket from the ground during the flight",
+   "limits": [],
+   "page": null,
+   "tab": null,
+   "how": "A timer or an altimeter on board is another matter: read the section."
+  },
+  {
+   "id": "altitude_goal",
+   "group": "score",
+   "title": "Height goal, qualification flights",
+   "section": "4.6",
+   "what": "the altimeter's reading, in feet",
+   "limits": [
+    {
+     "field": "goal_ft",
+     "value": 800,
+     "kind": "feet",
+     "side": "goal",
+     "label": "goal"
+    }
+   ],
+   "page": null,
+   "tab": null,
+   "how": ""
+  },
+  {
+   "id": "finals_goal",
+   "group": "score",
+   "title": "Height goal, national finals",
+   "section": "4.6",
+   "what": "announced at the finals inside this range, another one for each of the two flights",
+   "limits": [
+    {
+     "field": "min_ft",
+     "value": 775,
+     "kind": "feet",
+     "side": "min",
+     "label": "from"
+    },
+    {
+     "field": "max_ft",
+     "value": 825,
+     "kind": "feet",
+     "side": "max",
+     "label": "to"
+    }
+   ],
+   "page": null,
+   "tab": null,
+   "how": ""
+  },
+  {
+   "id": "duration",
+   "group": "score",
+   "title": "Time goal",
+   "section": "4.5",
+   "what": "from lift-off until the first part touches the ground",
+   "limits": [
+    {
+     "field": "min_s",
+     "value": 37.0,
+     "kind": "seconds",
+     "side": "min",
+     "label": "from"
+    },
+    {
+     "field": "max_s",
+     "value": 40.0,
+     "kind": "seconds",
+     "side": "max",
+     "label": "to"
+    }
+   ],
+   "page": null,
+   "tab": null,
+   "how": ""
+  },
+  {
+   "id": "points",
+   "group": "score",
+   "title": "Points",
+   "section": "4.5, 4.6",
+   "what": "for every foot off the height goal and every second outside the time goal; fewer is better",
+   "limits": [
+    {
+     "field": "per_ft",
+     "value": 1.0,
+     "kind": "points",
+     "side": "goal",
+     "label": "per foot"
+    },
+    {
+     "field": "per_s",
+     "value": 4.0,
+     "kind": "points",
+     "side": "goal",
+     "label": "per second"
+    }
+   ],
+   "page": null,
+   "tab": null,
+   "how": ""
+  },
+  {
+   "id": "flights",
+   "group": "score",
+   "title": "Flights that count",
+   "section": "4.7",
+   "what": "the best ones of the qualification flights are added",
+   "limits": [
+    {
+     "field": "flown",
+     "value": 3,
+     "kind": "count",
+     "side": "max",
+     "label": "flights at most"
+    },
+    {
+     "field": "counted",
+     "value": 2,
+     "kind": "count",
+     "side": "goal",
+     "label": "best ones added"
+    }
+   ],
+   "page": null,
+   "tab": null,
+   "how": ""
+  }
+ ]
+}
