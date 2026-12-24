@@ -1,0 +1,630 @@
+{
+ "source": "github-windows",
+ "python": "3.12.10",
+ "platform": "Windows-2025Server-10.0.26100-SP0",
+ "fmm_backend": "scikit-fmm 2025.6.23",
+ "code_hash": "5641da8e8006fd34865100f9d01bbc48cbd57650fac68a15cb566b139397a226",
+ "rao": {
+  "table": "Nozzle: Rao parabolic bell, length and wall angles against Sutton and Biblarz Table 3-4",
+  "rows": [
+   {
+    "fraction": 0.8,
+    "eps": 10,
+    "length_over_rt": 6.455784070255635,
+    "theta_n_deg": 24.999999999999204,
+    "theta_e_deg": 10.000000000001345,
+    "lambda": 0.985,
+    "angles_measured_on": "contour",
+    "joints": {
+     "position_m": 0.0,
+     "slope_rad": 5.551115123125783e-17
+    }
+   },
+   {
+    "fraction": 0.8,
+    "eps": 25,
+    "length_over_rt": 11.94256258422041,
+    "theta_n_deg": 29.999999999999794,
+    "theta_e_deg": 8.000000000001217,
+    "lambda": 0.987,
+    "angles_measured_on": "contour",
+    "joints": {
+     "position_m": 0.0,
+     "slope_rad": 0.0
+    }
+   },
+   {
+    "fraction": 0.8,
+    "eps": 50,
+    "length_over_rt": 18.12602682406237,
+    "theta_n_deg": 32.00000000000002,
+    "theta_e_deg": 7.5000000000014335,
+    "lambda": 0.988,
+    "angles_measured_on": "contour",
+    "joints": {
+     "position_m": 0.0,
+     "slope_rad": 1.1102230246251565e-16
+    }
+   },
+   {
+    "fraction": 0.6,
+    "eps": 10,
+    "length_over_rt": 4.841838052691726,
+    "theta_n_deg": 32.499999999996625,
+    "theta_e_deg": 17.00000000000034,
+    "lambda": 0.961,
+    "angles_measured_on": "contour",
+    "joints": {
+     "position_m": 0.0,
+     "slope_rad": 1.1102230246251565e-16
+    }
+   },
+   {
+    "fraction": 0.6,
+    "eps": 25,
+    "length_over_rt": 8.956921938165307,
+    "theta_n_deg": 35.99999999999986,
+    "theta_e_deg": 14.000000000004585,
+    "lambda": 0.968,
+    "angles_measured_on": "contour",
+    "joints": {
+     "position_m": 0.0,
+     "slope_rad": 0.0
+    }
+   },
+   {
+    "fraction": 0.6,
+    "eps": 50,
+    "length_over_rt": 13.594520118046777,
+    "theta_n_deg": 38.999999999999986,
+    "theta_e_deg": 18.00000000000039,
+    "lambda": 0.974,
+    "angles_measured_on": "contour",
+    "joints": {
+     "position_m": 0.0,
+     "slope_rad": 1.1102230246251565e-16
+    }
+   }
+  ],
+  "cone": [
+   {
+    "eps": 10,
+    "length_over_rt": 8.069730087819543,
+    "note": "length of the 15 degree reference cone from the throat plane, as the table defines it"
+   },
+   {
+    "eps": 25,
+    "length_over_rt": 14.92820323027551,
+    "note": "length of the 15 degree reference cone from the throat plane, as the table defines it"
+   },
+   {
+    "eps": 50,
+    "length_over_rt": 22.657533530077963,
+    "note": "length of the 15 degree reference cone from the throat plane, as the table defines it"
+   }
+  ],
+  "not_counted": [
+   {
+    "fraction": 0.6,
+    "eps": 25,
+    "quantity": "length_over_rt",
+    "printed": 9.96,
+    "reason": "inconsistent with the same table: 60 % of its cone length 14.93 is 8.96 (decided in T9 before any contour code)"
+   }
+  ]
+ },
+ "conical": {
+  "lambda_15deg": 0.9829629131445341,
+  "rows": [
+   {
+    "half_angle_deg": 10.0,
+    "length_m": 0.10402946180535855,
+    "formula_m": 0.10402946180535855,
+    "length_rel": 0.0,
+    "joint_position_m": 0.0,
+    "joint_slope_rad": 0.0,
+    "lambda": 0.9924038765061041
+   },
+   {
+    "half_angle_deg": 15.0,
+    "length_m": 0.06874074181568246,
+    "formula_m": 0.06874074181568246,
+    "length_rel": 0.0,
+    "joint_position_m": 0.0,
+    "joint_slope_rad": 0.0,
+    "lambda": 0.9829629131445341
+   },
+   {
+    "half_angle_deg": 20.0,
+    "length_m": 0.05090919144989132,
+    "formula_m": 0.05090919144989131,
+    "length_rel": 1.3629943250497337e-16,
+    "joint_position_m": 0.0,
+    "joint_slope_rad": 0.0,
+    "lambda": 0.9698463103929542
+   },
+   {
+    "half_angle_deg": 25.0,
+    "length_m": 0.04005761983795202,
+    "formula_m": 0.040057619837952016,
+    "length_rel": 1.7322282082604102e-16,
+    "joint_position_m": 0.0,
+    "joint_slope_rad": 0.0,
+    "lambda": 0.953153893518325
+   }
+  ],
+  "bell_joints": {
+   "joint_position_m": 0.0,
+   "joint_slope_rad": 0.0
+  },
+  "dimensions": {
+   "throat_diameter_m": 0.02,
+   "exit_diameter_m": 0.05656854249492381,
+   "length_m": 0.06874074181568246,
+   "area_ratio": 8.000000000000002,
+   "upstream_radius_m": 0.015,
+   "downstream_radius_m": 0.00382,
+   "convergent_length_m": 0.02121320343559643,
+   "total_length_m": 0.0899539452512789
+  }
+ },
+ "quasi1d": {
+  "gamma": 1.4,
+  "rows": [
+   {
+    "quantity": "area",
+    "mach": 1.5,
+    "ours": 1.1761670524691357
+   },
+   {
+    "quantity": "area",
+    "mach": 2.0,
+    "ours": 1.6875000000000002
+   },
+   {
+    "quantity": "area",
+    "mach": 3.0,
+    "ours": 4.23456790123457
+   },
+   {
+    "quantity": "area",
+    "mach": 4.0,
+    "ours": 10.718750000000002
+   },
+   {
+    "quantity": "pressure",
+    "mach": 2.0,
+    "ours": 0.12780452546295096
+   },
+   {
+    "quantity": "pressure",
+    "mach": 3.0,
+    "ours": 0.027223683703862824
+   }
+  ],
+  "inverse": {
+   "subsonic": 3.885780586188048e-15,
+   "supersonic": 4.263256414560601e-14
+  },
+  "profile": {
+   "throat_mach": 1.0,
+   "throat_mach_is_one": true,
+   "points": 321
+  }
+ },
+ "separation": {
+  "same_function": true,
+  "function": "rocketstudio.nozzle.separation.summerfield_separates",
+  "motors": [
+   {
+    "name": "BATES x3",
+    "ambient_p_Pa": 101325.0,
+    "motor_flag": false,
+    "nozzle_flag": false,
+    "pe_over_pa_min": 0.5510775603349968
+   },
+   {
+    "name": "Finocyl",
+    "ambient_p_Pa": 101325.0,
+    "motor_flag": true,
+    "nozzle_flag": true,
+    "pe_over_pa_min": 0.13704291712557493
+   },
+   {
+    "name": "Moon",
+    "ambient_p_Pa": 101325.0,
+    "motor_flag": true,
+    "nozzle_flag": true,
+    "pe_over_pa_min": 0.15873674898909543
+   },
+   {
+    "name": "Rod and tube",
+    "ambient_p_Pa": 101325.0,
+    "motor_flag": true,
+    "nozzle_flag": true,
+    "pe_over_pa_min": 0.37037589403232724
+   },
+   {
+    "name": "End burner",
+    "ambient_p_Pa": 101325.0,
+    "motor_flag": false,
+    "nozzle_flag": false,
+    "pe_over_pa_min": 0.6300055473090707
+   },
+   {
+    "name": "BATES x3 at 20000 Pa",
+    "ambient_p_Pa": 20000.0,
+    "motor_flag": false,
+    "nozzle_flag": false,
+    "pe_over_pa_min": 2.7918966900471776
+   },
+   {
+    "name": "Finocyl at 25000 Pa",
+    "ambient_p_Pa": 25000.0,
+    "motor_flag": true,
+    "nozzle_flag": true,
+    "pe_over_pa_min": 0.27912129044640305
+   }
+  ],
+  "schmucker": [
+   {
+    "mach": 1.5,
+    "ours": 0.6816388132972675
+   },
+   {
+    "mach": 2.0,
+    "ours": 0.5221775394550283
+   },
+   {
+    "mach": 3.0,
+    "ours": 0.3744798830116788
+   },
+   {
+    "mach": 4.0,
+    "ours": 0.301218428719414
+   }
+  ],
+  "labels": {
+   "summerfield": {
+    "badge": "ESTIMATE",
+    "label": "Screening"
+   },
+   "schmucker": {
+    "badge": "ESTIMATE",
+    "label": "Screening"
+   }
+  }
+ },
+ "altitude": {
+  "rows": [
+   {
+    "altitude_m": 0.0,
+    "pa_Pa": 101325.0,
+    "thrust_N": 978.3449588556573,
+    "isp_s": 141.50891072220026
+   },
+   {
+    "altitude_m": 5000.0,
+    "pa_Pa": 54048.28588358662,
+    "thrust_N": 1036.566436535221,
+    "isp_s": 149.93013046938302
+   },
+   {
+    "altitude_m": 11000.0,
+    "pa_Pa": 22699.96047712398,
+    "thrust_N": 1075.172034704541,
+    "isp_s": 155.5140874318734
+   },
+   {
+    "altitude_m": 20000.0,
+    "pa_Pa": 5529.311768179555,
+    "thrust_N": 1096.3177627703662,
+    "isp_s": 158.57262922527397
+   }
+  ],
+  "thrust_vac_N": 1103.1271341006518,
+  "exit_area_m2": 0.001231504320207199,
+  "mdot_kg_s": 0.7049974530500196,
+  "isp_identity_rel": 0.0,
+  "screening_altitudes_m": [
+   0.0,
+   1500.0,
+   3000.0,
+   10000.0
+  ],
+  "chosen_altitudes_m": [
+   1500.0,
+   3000.0,
+   10000.0
+  ],
+  "curve_points": 61
+ },
+ "dxf": {
+  "nozzle": [
+   {
+    "type": "conical",
+    "points": 471,
+    "points_reread": 471,
+    "max_deviation_m": 7.757919228897728e-18,
+    "units": "mm",
+    "preview_hash": "4385cbbdeeaeecc2d1fdcebf33d3daf8849894af85abb4e0e417eea6dc8fab8e",
+    "file_hash": "4385cbbdeeaeecc2d1fdcebf33d3daf8849894af85abb4e0e417eea6dc8fab8e",
+    "entities": 4,
+    "bytes": 21412
+   },
+   {
+    "type": "bell",
+    "points": 481,
+    "points_reread": 481,
+    "max_deviation_m": 7.757919228897728e-18,
+    "units": "mm",
+    "preview_hash": "7db4deeae65f6997a81d06e78e6d1dde7f7bee7e7f06c04ce9ec9c2825d3810c",
+    "file_hash": "7db4deeae65f6997a81d06e78e6d1dde7f7bee7e7f06c04ce9ec9c2825d3810c",
+    "entities": 4,
+    "bytes": 21862
+   }
+  ],
+  "motor": {
+   "section_max_deviation_m": 5.025352366853237e-10,
+   "port_max_deviation_m": 5.401921384225487e-10,
+   "title_block": {
+    "project": "T9 check",
+    "drawing": "Motor section",
+    "scale": "1:1 in the file (shown to fit)",
+    "units": "mm",
+    "date": "2026-12-24",
+    "revision": "1",
+    "state": "Solved",
+    "app": "<APP_NAME> 0.1.0",
+    "badge": "ESTIMATE"
+   },
+   "drawings": [
+    "section",
+    "port"
+   ]
+  }
+ },
+ "contours": {
+  "motors": [
+   {
+    "name": "BATES x3",
+    "stored_in_result": true,
+    "levels": 32,
+    "segments_with_port": 3,
+    "segments_with_contours": 3,
+    "sets": 1,
+    "methods": [
+     "closed form"
+    ],
+    "view_fmm_calls": 0
+   },
+   {
+    "name": "Finocyl",
+    "stored_in_result": true,
+    "levels": 32,
+    "segments_with_port": 1,
+    "segments_with_contours": 1,
+    "sets": 1,
+    "methods": [
+     "fast-marching map"
+    ],
+    "view_fmm_calls": 0
+   },
+   {
+    "name": "Moon",
+    "stored_in_result": true,
+    "levels": 32,
+    "segments_with_port": 1,
+    "segments_with_contours": 1,
+    "sets": 1,
+    "methods": [
+     "fast-marching map"
+    ],
+    "view_fmm_calls": 0
+   },
+   {
+    "name": "Star",
+    "stored_in_result": true,
+    "levels": 32,
+    "segments_with_port": 1,
+    "segments_with_contours": 1,
+    "sets": 1,
+    "methods": [
+     "fast-marching map"
+    ],
+    "view_fmm_calls": 0
+   },
+   {
+    "name": "Rod and tube",
+    "stored_in_result": true,
+    "levels": 32,
+    "segments_with_port": 1,
+    "segments_with_contours": 1,
+    "sets": 1,
+    "methods": [
+     "closed form"
+    ],
+    "view_fmm_calls": 0
+   }
+  ],
+  "end_burner": [
+   {
+    "name": "End burner",
+    "stored_in_result": true,
+    "levels": 32,
+    "segments_with_port": 0,
+    "segments_with_contours": 0,
+    "sets": 0,
+    "methods": [],
+    "view_fmm_calls": 0
+   }
+  ],
+  "bates_circle_error_m": 0.0,
+  "map_front_error_cells": 0.10691316760975111,
+  "map_size": 512,
+  "map_backend": "scikit-fmm",
+  "map_backend_label": "scikit-fmm 2025.6.23",
+  "fmm_calls_in_view": 0
+ },
+ "engine_state": {
+  "thermo": {
+   "state": "ready",
+   "spawned_ms": 1798117901176.8833,
+   "ready_ms": 1798117901311.5205,
+   "info": {
+    "engine": "thermo",
+    "source": "NASA CEA 3.3.4",
+    "cea_version": "3.3.4",
+    "cea_data_dir": "D:\\a\\_temp\\w\\venv\\Lib\\site-packages\\cea\\data",
+    "numpy": "2.5.4",
+    "import_s": 0.05132579999997233,
+    "warm_s": 0.07310449999999946
+   },
+   "error": null,
+   "pid": 5916,
+   "restarts": 0,
+   "ready_after_spawn_s": 0.13463720703125
+  }
+ },
+ "jobs": {
+  "through": "sidecar job system",
+  "solid.simulate": {
+   "cancel_ms": [
+    16.32599999999229,
+    4.906400000038502,
+    4.870499999981348,
+    4.474200000004203,
+    4.745000000013988,
+    6.000099999994291
+   ],
+   "ended": "cancelled",
+   "status_after_cancels": "unsolved",
+   "result_stored": false,
+   "runs_added": 0,
+   "finished": {
+    "state": "done",
+    "result_stored": true,
+    "progress_events": 10,
+    "where": "engine worker",
+    "runs_added": 1
+   }
+  },
+  "solid.size": {
+   "cancel_ms": [
+    5.959599999982856,
+    4.613400000039292,
+    4.81310000003532,
+    4.579700000022058,
+    15.909499999963828,
+    17.56710000000794
+   ],
+   "ended": "cancelled",
+   "status_after_cancels": "unsolved",
+   "result_stored": false,
+   "runs_added": 0,
+   "finished": {
+    "state": "done",
+    "result_stored": true,
+    "progress_events": 10,
+    "where": "engine worker",
+    "runs_added": 1
+   }
+  }
+ },
+ "view": {
+  "review": {
+   "badge": "ESTIMATE",
+   "thermo_source": "Screening estimate (ideal constant-gamma rocket) from reference values: R. Nakka, Experimental Rocketry Web Site, 'Solid Rocket Motor Theory - Chamber Pressure', Worked Example 8, nakka-rocketry.net/articles/thr_example8.pdf (KNSB: k, To, M)",
+   "source_kind": "screening"
+  },
+  "burnback": {
+   "badge": "ESTIMATE",
+   "thermo_source": "Screening estimate (ideal constant-gamma rocket) from reference values: R. Nakka, Experimental Rocketry Web Site, 'Solid Rocket Motor Theory - Chamber Pressure', Worked Example 8, nakka-rocketry.net/articles/thr_example8.pdf (KNSB: k, To, M)",
+   "fmm_calls": 0
+  },
+  "nozzle": {
+   "badge": "ESTIMATE",
+   "thermo_source": "Screening estimate (ideal constant-gamma rocket) from reference values: R. Nakka, Experimental Rocketry Web Site, 'Solid Rocket Motor Theory - Chamber Pressure', Worked Example 8, nakka-rocketry.net/articles/thr_example8.pdf (KNSB: k, To, M)"
+  },
+  "unverified": [
+   {
+    "item": "burn-rate ranges",
+    "verified": false,
+    "shown_as_verified": false,
+    "note": "4 of 5 pressure ranges of the record KNSB (Nakka) were written from memory of the source table and have not been compared with it. Compare them with the source before relying on the result.",
+    "title": "Burn-rate ranges not checked at source"
+   },
+   {
+    "item": "erosive screening",
+    "verified": false,
+    "shown_as_verified": false,
+    "note": "The Mukunda and Paul correlation was written from memory of the paper and has not been compared with it. It is a screening value; chamber pressure is not corrected for it.",
+    "title": "Erosive screening formula not checked at source"
+   },
+   {
+    "item": "retention screening",
+    "verified": false,
+    "shown_as_verified": false,
+    "note": "The bolt and snap-ring formulas were written from memory of Shigley's Mechanical Engineering Design and have not been compared with the text. Hand formulas without stress concentration.",
+    "title": "Retention formulas not checked at source"
+   }
+  ]
+ },
+ "exports": {
+  "eng": true,
+  "rse": true,
+  "csv": true,
+  "dxf_section": true,
+  "dxf_port": true,
+  "nozzle_dxf": true,
+  "nozzle_csv": true
+ },
+ "stale": {
+  "before": {
+   "solid": "solved",
+   "nozzle": "solved",
+   "loss_inputs_stale": false,
+   "loss_inputs_throat_m": 0.014
+  },
+  "one_input": true,
+  "after_throat_on_solid": {
+   "solid": "stale",
+   "nozzle": "stale",
+   "loss_inputs_stale": true,
+   "loss_inputs_throat_m": 0.0145
+  },
+  "after_undo": {
+   "solid": "solved",
+   "nozzle": "solved",
+   "loss_inputs_stale": false,
+   "loss_inputs_throat_m": 0.014
+  },
+  "after_throat_on_nozzle_page": {
+   "solid": "stale",
+   "nozzle": "stale",
+   "loss_inputs_stale": true,
+   "loss_inputs_throat_m": 0.0135,
+   "motor_throat_m": 0.0135
+  },
+  "after_second_undo": {
+   "solid": "solved",
+   "nozzle": "solved",
+   "loss_inputs_stale": false,
+   "loss_inputs_throat_m": 0.014
+  }
+ },
+ "errors": {},
+ "seconds": 13.412051899999994,
+ "ci": {
+  "run_id": "51591369673",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "603dee52db481ea8f4eb1ee468c82411f3f14b02",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "Intel64 Family 6 Model 173 Stepping 1, GenuineIntel",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}

@@ -1,0 +1,296 @@
+{
+ "timing": {
+  "case": "V-FLT-21",
+  "n_flights": 100,
+  "one_flight_s": 0.4448069000000032,
+  "one_flight_first_s": 1.3848754999999926,
+  "serial_s": 44.3127599,
+  "pools": {
+   "2": {
+    "workers": 2,
+    "workers_started_before_batch": 2,
+    "s": 24.6555434,
+    "startup_s": 1.1077421999999615,
+    "run_s": 23.39908059999999,
+    "identical": true,
+    "errors": [],
+    "extrapolated_1000_s": 235.09854819999987,
+    "timeout_s": 300.0,
+    "attempt": 1,
+    "speedup": 1.7972737076239012
+   },
+   "4": {
+    "workers": 4,
+    "workers_started_before_batch": 4,
+    "s": 20.07921120000003,
+    "startup_s": 1.5297391000000289,
+    "run_s": 18.34106049999997,
+    "identical": true,
+    "errors": [],
+    "extrapolated_1000_s": 184.94034409999972,
+    "timeout_s": 300.0,
+    "attempt": 1,
+    "speedup": 2.2068974452542207
+   },
+   "6": {
+    "workers": 6,
+    "workers_started_before_batch": 6,
+    "s": 21.368205199999977,
+    "startup_s": 2.333947299999977,
+    "run_s": 18.644479200000035,
+    "identical": true,
+    "errors": [],
+    "extrapolated_1000_s": 188.77873930000032,
+    "timeout_s": 300.0,
+    "attempt": 1,
+    "speedup": 2.0737707956866704
+   },
+   "8": {
+    "workers": 8,
+    "workers_started_before_batch": 8,
+    "s": 22.393534199999976,
+    "startup_s": 3.2601894000000016,
+    "run_s": 18.606967699999984,
+    "identical": true,
+    "errors": [],
+    "extrapolated_1000_s": 189.32986639999984,
+    "timeout_s": 300.0,
+    "attempt": 1,
+    "speedup": 1.978819399574724
+   }
+  },
+  "extrapolated_1000_s": {
+   "serial": 443.12759900000003,
+   "pool_2": 235.09854819999987,
+   "pool_4": 184.94034409999972,
+   "pool_6": 188.77873930000032,
+   "pool_8": 189.32986639999984
+  },
+  "machine_load": [
+   {
+    "label": "before single flights",
+    "time": "13:08:55",
+    "total_mb": 16379,
+    "free_mb": 13578,
+    "battery_status": null,
+    "top": [
+     {
+      "name": "windowsterminal",
+      "cpu_pct": 1.5
+     },
+     {
+      "name": "system",
+      "cpu_pct": 0.8
+     },
+     {
+      "name": "sihost",
+      "cpu_pct": 0
+     },
+     {
+      "name": "svchost",
+      "cpu_pct": 0
+     },
+     {
+      "name": "svchost",
+      "cpu_pct": 0
+     },
+     {
+      "name": "svchost",
+      "cpu_pct": 0
+     }
+    ],
+    "cpu_load_pct": 6
+   },
+   {
+    "label": "before pool 2",
+    "time": "13:09:45",
+    "total_mb": 16379,
+    "free_mb": 13472,
+    "battery_status": null,
+    "top": [
+     {
+      "name": "windowsterminal",
+      "cpu_pct": 1.2
+     },
+     {
+      "name": "dwm",
+      "cpu_pct": 0.4
+     },
+     {
+      "name": "svchost",
+      "cpu_pct": 0
+     },
+     {
+      "name": "sihost",
+      "cpu_pct": 0
+     },
+     {
+      "name": "svchost",
+      "cpu_pct": 0
+     },
+     {
+      "name": "svchost",
+      "cpu_pct": 0
+     }
+    ],
+    "cpu_load_pct": 0
+   },
+   {
+    "label": "before pool 4",
+    "time": "13:10:12",
+    "total_mb": 16379,
+    "free_mb": 13489,
+    "battery_status": null,
+    "top": [
+     {
+      "name": "windowsterminal",
+      "cpu_pct": 1.2
+     },
+     {
+      "name": "provjobd.exe2254622328",
+      "cpu_pct": 0.4
+     },
+     {
+      "name": "svchost",
+      "cpu_pct": 0
+     },
+     {
+      "name": "taskhostw",
+      "cpu_pct": 0
+     },
+     {
+      "name": "svchost",
+      "cpu_pct": 0
+     },
+     {
+      "name": "sihost",
+      "cpu_pct": 0
+     }
+    ],
+    "cpu_load_pct": 4
+   },
+   {
+    "label": "before pool 6",
+    "time": "13:10:35",
+    "total_mb": 16379,
+    "free_mb": 13505,
+    "battery_status": null,
+    "top": [
+     {
+      "name": "windowsterminal",
+      "cpu_pct": 1.5
+     },
+     {
+      "name": "sihost",
+      "cpu_pct": 0
+     },
+     {
+      "name": "svchost",
+      "cpu_pct": 0
+     },
+     {
+      "name": "svchost",
+      "cpu_pct": 0
+     },
+     {
+      "name": "svchost",
+      "cpu_pct": 0
+     },
+     {
+      "name": "svchost",
+      "cpu_pct": 0
+     }
+    ],
+    "cpu_load_pct": 3
+   },
+   {
+    "label": "before pool 8",
+    "time": "13:10:59",
+    "total_mb": 16379,
+    "free_mb": 13519,
+    "battery_status": null,
+    "top": [
+     {
+      "name": "windowsterminal",
+      "cpu_pct": 0.8
+     },
+     {
+      "name": "powershell",
+      "cpu_pct": 0.4
+     },
+     {
+      "name": "svchost",
+      "cpu_pct": 0
+     },
+     {
+      "name": "sihost",
+      "cpu_pct": 0
+     },
+     {
+      "name": "taskhostw",
+      "cpu_pct": 0
+     },
+     {
+      "name": "svchost",
+      "cpu_pct": 0
+     }
+    ],
+    "cpu_load_pct": 2
+   },
+   {
+    "label": "after timing",
+    "time": "13:11:24",
+    "total_mb": 16379,
+    "free_mb": 13537,
+    "battery_status": null,
+    "top": [
+     {
+      "name": "windowsterminal",
+      "cpu_pct": 0.4
+     },
+     {
+      "name": "sihost",
+      "cpu_pct": 0
+     },
+     {
+      "name": "svchost",
+      "cpu_pct": 0
+     },
+     {
+      "name": "svchost",
+      "cpu_pct": 0
+     },
+     {
+      "name": "svchost",
+      "cpu_pct": 0
+     },
+     {
+      "name": "svchost",
+      "cpu_pct": 0
+     }
+    ],
+    "cpu_load_pct": 4
+   }
+  ],
+  "dispersions": "mass x N(1, 0.5 %), inclination +N(0, 1 deg), heading +N(0, 3 deg), wind speeds x N(1, 15 %); per-run seed SeedSequence([42, i])",
+  "flight": "full flight to landing, two parachutes, LSODA rtol 1e-6",
+  "pool": "ProcessPoolExecutor, spawn context, workers warmed (RocketPy imported) before timing the batch, one flight per task, watchdog 3 x serial (min 300 s)"
+ },
+ "guard": {
+  "flights": 504,
+  "attempts": 0,
+  "examples": []
+ },
+ "ci": {
+  "run_id": "51591369673",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "603dee52db481ea8f4eb1ee468c82411f3f14b02",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "Intel64 Family 6 Model 173 Stepping 1, GenuineIntel",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}

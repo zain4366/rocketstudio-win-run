@@ -1,0 +1,13 @@
+== timing ==
+[load before single flights] cpu 6 %  free 13578 of 16379 MB  battery_status None  top: windowsterminal 1.5 %, system 0.8 %, sihost 0 %, svchost 0 %, svchost 0 %, svchost 0 %
+one flight: first 1.385 s, then median 0.445 s
+100 flights serial: 44.31 s
+[load before pool 2] cpu 0 %  free 13472 of 16379 MB  battery_status None  top: windowsterminal 1.2 %, dwm 0.4 %, svchost 0 %, sihost 0 %, svchost 0 %, svchost 0 %
+pool 2: total 24.66 s (start 1.11, run 23.40) x1.80 identical True
+[load before pool 4] cpu 4 %  free 13489 of 16379 MB  battery_status None  top: windowsterminal 1.2 %, provjobd.exe2254622328 0.4 %, svchost 0 %, taskhostw 0 %, svchost 0 %, sihost 0 %
+pool 4: total 20.08 s (start 1.53, run 18.34) x2.21 identical True
+[load before pool 6] cpu 3 %  free 13505 of 16379 MB  battery_status None  top: windowsterminal 1.5 %, sihost 0 %, svchost 0 %, svchost 0 %, svchost 0 %, svchost 0 %
+pool 6: total 21.37 s (start 2.33, run 18.64) x2.07 identical True
+[load before pool 8] cpu 2 %  free 13519 of 16379 MB  battery_status None  top: windowsterminal 0.8 %, powershell 0.4 %, svchost 0 %, sihost 0 %, taskhostw 0 %, svchost 0 %
+pool 8: total 22.39 s (start 3.26, run 18.61) x1.98 identical True
+[load after timing] cpu 4 %  free 13537 of 16379 MB  battery_status None  top: windowsterminal 0.4 %, sihost 0 %, svchost 0 %, svchost 0 %, svchost 0 %, svchost 0 %

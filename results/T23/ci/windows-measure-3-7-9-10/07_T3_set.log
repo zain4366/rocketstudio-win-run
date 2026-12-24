@@ -1,0 +1,15 @@
+== set ==
+[load before set] cpu 3 %  free 13562 of 16379 MB  battery_status None  top: windowsterminal 0.8 %, sihost 0 %, svchost 0 %, taskhostw 0 %, svchost 0 %, defendersessionhelper 0 %
+D:\a\_temp\w\venv\Lib\site-packages\rocketpy\environment\environment.py:687: UserWarning: Provided weather mapping does not match dataset variables. Falling back to built-in mapping 'ECMWF_v0'.
+  warnings.warn(
+V-FLT-01 Bella Lui (EPFL Rocket Team, 2020) RocketPy     460.6  3-DOF pitch     460.4 (-0.03 %, gravity turn +0.05 %)  margin ours 2.78 vs RocketPy 2.78 cal  Mach 0.25  burn 2.43 s  3-DOF 4.8 ms (pitch 13.8)  RocketPy 0.13 s
+V-FLT-02 NDRT 2020 (Notre Dame Rocketry Tea RocketPy    1293.3  3-DOF pitch    1297.6 (+0.33 %, gravity turn +1.96 %)  margin ours 4.02 vs RocketPy 4.02 cal  Mach 0.52  burn 3.43 s  3-DOF 7.2 ms (pitch 18.9)  RocketPy 0.16 s
+V-FLT-03 Valetudo (Projeto Jupiter, LASC 20 RocketPy     815.1  3-DOF pitch     814.4 (-0.09 %, gravity turn -0.28 %)  margin ours 2.95 vs RocketPy 2.95 cal  Mach 0.37  burn 5.27 s  3-DOF 9.5 ms (pitch 24.4)  RocketPy 0.12 s
+V-FLT-21 Calisto (RocketPy example rocket)  RocketPy    3316.9  3-DOF pitch    3316.8 (-0.00 %, gravity turn -0.46 %)  margin ours 2.19 vs RocketPy 2.19 cal  Mach 0.86  burn 3.90 s  3-DOF 11.5 ms (pitch 26.5)  RocketPy 0.39 s
+V-FLT-22 Dart-98 (short burn, supersonic)   RocketPy    5295.9  3-DOF pitch    5276.1 (-0.37 %, gravity turn -0.52 %)  margin ours 3.14 vs RocketPy 3.14 cal  Mach 1.71  burn 1.38 s  3-DOF 8.8 ms (pitch 23.3)  RocketPy 0.32 s
+V-FLT-23 Lazy-75 (long burn, low thrust)    RocketPy    6116.6  3-DOF pitch    6127.4 (+0.18 %, gravity turn +0.14 %)  margin ours 2.22 vs RocketPy 2.22 cal  Mach 1.11  burn 12.50 s  3-DOF 21.0 ms (pitch 55.5)  RocketPy 0.28 s
+V-FLT-24 Sustainer-75 (long burn, supersoni RocketPy    7460.8  3-DOF pitch    7440.2 (-0.28 %, gravity turn +0.61 %)  margin ours 2.56 vs RocketPy 2.56 cal  Mach 1.50  burn 11.50 s  3-DOF 20.2 ms (pitch 54.0)  RocketPy 0.47 s
+V-FLT-25 Sport-102 (subsonic, 2.5 s burn)   RocketPy    1623.5  3-DOF pitch    1629.5 (+0.37 %, gravity turn +3.07 %)  margin ours 2.70 vs RocketPy 2.70 cal  Mach 0.58  burn 2.50 s  3-DOF 7.1 ms (pitch 17.7)  RocketPy 0.16 s
+V-FLT-26 Punch-82 (short burn, transonic)   RocketPy    3099.9  3-DOF pitch    3083.7 (-0.52 %, gravity turn -0.52 %)  margin ours 2.39 vs RocketPy 2.39 cal  Mach 0.90  burn 1.19 s  3-DOF 7.9 ms (pitch 19.0)  RocketPy 0.18 s
+V-FLT-27 Dart-75 MD (high altitude, Mach >  RocketPy   11398.7  3-DOF pitch   11347.5 (-0.45 %, gravity turn -0.43 %)  margin ours 2.81 vs RocketPy 2.81 cal  Mach 2.86  burn 4.37 s  3-DOF 14.9 ms (pitch 41.1)  RocketPy 0.37 s
+[load after set] cpu 0 %  free 13424 of 16379 MB  battery_status None  top: windowsterminal 0.8 %, system 0.4 %, sihost 0 %, svchost 0 %, taskhostw 0 %, svchost 0 %
