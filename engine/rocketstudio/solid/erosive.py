@@ -41,13 +41,30 @@ def ratio(G, rho_p: float, r0, d_h, mu: float):
     return eta, g
 
 
+def _skipped(reason: str) -> dict[str, Any]:
+    return {"status": "skipped", "max_ratio": None, "method": METHOD, "label": "ESTIMATE", "reason": reason}
+
+
+def _worst(eta: np.ndarray, g: np.ndarray, G: np.ndarray, d_h: np.ndarray, t: np.ndarray, t_from: float, mu: float) -> dict[str, Any]:
+    late = t >= t_from
+    eta = np.where(late[None, :], eta, 1.0)
+    g = np.where(late[None, :], g, 0.0)
+    k = int(np.argmax(eta))
+    s, i = divmod(k, eta.shape[1])
+    return {"status": "screened", "method": METHOD, "label": "ESTIMATE", "viscosity_Pa_s": float(mu),
+            "max_ratio": float(eta[s, i]), "g_max": float(g.max()), "g_threshold": G_THRESHOLD,
+            "at": {"segment": int(s) + 1, "t_s": float(t[i]), "mass_flux_kg_m2s": float(G[s, i]),
+                   "hydraulic_diameter_m": float(d_h[s, i])},
+            "erosive": bool(g.max() > G_THRESHOLD),
+            "note": "screening value at the aft end of each segment; chamber pressure is not corrected for it"}
+
+
 def screen(geo: Any, channels: dict, rho_p: float, mu: float | None, t_from: float = 0.0) -> dict[str, Any]:
     """Erosive screening of a simulated burn (nominal temperature), from time t_from on (the end
     of the ignition fill: the port flow is not quasi-steady while the chamber fills)."""
     if mu is None:
-        return {"status": "skipped", "max_ratio": None, "method": METHOD, "label": "ESTIMATE",
-                "reason": "no gas viscosity is available: this thermochemistry source gives no transport properties and "
-                          "none was entered (propellant.viscosity_Pa_s)"}
+        return _skipped("no gas viscosity is available: this thermochemistry source gives no transport properties and "
+                        "none was entered (propellant.viscosity_Pa_s)")
     w = channels["web_m"]
     r0 = channels["burn_rate_m_s"]
     seg_ab = np.array([np.interp(w, geo.w, a) for a in geo.seg_burning_area])
@@ -60,14 +77,32 @@ def screen(geo: Any, channels: dict, rho_p: float, mu: float | None, t_from: flo
     G = np.nan_to_num(G)
     d_h = np.nan_to_num(d_h)
     eta, g = ratio(G, rho_p, r0[None, :], d_h, mu)
-    late = channels["t_s"] >= t_from
-    eta = np.where(late[None, :], eta, 1.0)
-    g = np.where(late[None, :], g, 0.0)
-    k = int(np.argmax(eta))
-    s, i = divmod(k, eta.shape[1])
-    return {"status": "screened", "method": METHOD, "label": "ESTIMATE", "viscosity_Pa_s": float(mu),
-            "max_ratio": float(eta[s, i]), "g_max": float(g.max()), "g_threshold": G_THRESHOLD,
-            "at": {"segment": int(s) + 1, "t_s": float(channels["t_s"][i]), "mass_flux_kg_m2s": float(G[s, i]),
-                   "hydraulic_diameter_m": float(d_h[s, i])},
-            "erosive": bool(g.max() > G_THRESHOLD),
-            "note": "screening value at the aft end of each segment; chamber pressure is not corrected for it"}
+    return _worst(eta, g, G, d_h, channels["t_s"], t_from, mu)
+
+
+def screen_streams(geo: Any, res: Any, streams: Any, of_segment: Any, t_from: float = 0.0) -> dict[str, Any]:
+    """The same screening for segments of different propellants (SOL-14, T21a): every segment with its own density and burn rate, and the viscosity of
+    the gas that passes its aft end (the streams' viscosities by mass). `res`: a stack.StackResult."""
+    without = [st.name for st in streams if st.gas.mu is None]
+    if without:
+        return _skipped(f"no gas viscosity is available for {', '.join(without)}: the thermochemistry source gives no transport properties and none was "
+                        "entered (viscosity_Pa_s)")
+    k = np.asarray(of_segment)
+    w, r0 = res.webs[k], res.rates[k]
+    rho = np.array([st.density for st in streams])[k][:, None]
+    mus = np.array([st.gas.mu for st in streams])[k][:, None]
+
+    def at(table):
+        return np.array([np.interp(x, geo.w, a) for x, a in zip(w, table)])
+    seg_ap, seg_per = at(geo.seg_port_area), at(geo.seg_perimeter)
+    made = at(geo.seg_burning_area) * rho * r0
+    mdot = np.cumsum(made, axis=0)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        G = np.nan_to_num(np.where(seg_ap > 0, mdot / seg_ap, 0.0))
+        d_h = np.nan_to_num(np.where(seg_per > 0, 4.0 * seg_ap / seg_per, 0.0))
+        mu = np.where(mdot > 0, np.cumsum(made * mus, axis=0) / mdot, mus)
+    eta, g = ratio(G, rho, r0, d_h, mu)
+    out = _worst(eta, g, G, d_h, res.channels["t_s"], t_from, 0.0)
+    s, i = out["at"]["segment"] - 1, int(np.searchsorted(res.channels["t_s"], out["at"]["t_s"]))
+    out["viscosity_Pa_s"] = float(mu[s, i])
+    return out

@@ -1,0 +1,491 @@
+{
+ "schema_version": 1,
+ "note": "A template, not a safety analysis.",
+ "note_long": "A template, not a safety analysis. The rows come from the app's own checks and warnings and from failures that are common to rockets of this kind. The numbers are starting values: go through every row with your team and your safety officer, change what does not fit and add what is missing.",
+ "date": "2026-12-24",
+ "source": "Own wording. Severity, occurrence and detection from 1 to 10 and their product (risk priority number) follow common FMEA practice.",
+ "scales": {
+  "s": {
+   "title": "Severity",
+   "low": "no effect on the flight",
+   "high": "people can be hurt"
+  },
+  "o": {
+   "title": "Occurrence",
+   "low": "hardly ever",
+   "high": "on most flights"
+  },
+  "d": {
+   "title": "Detection",
+   "low": "always found before the flight",
+   "high": "cannot be found before the flight"
+  }
+ },
+ "subsystems": [
+  [
+   "propulsion",
+   "Propulsion"
+  ],
+  [
+   "staging",
+   "Staging"
+  ],
+  [
+   "structure",
+   "Structure"
+  ],
+  [
+   "aerodynamics",
+   "Aerodynamics and stability"
+  ],
+  [
+   "recovery",
+   "Recovery"
+  ],
+  [
+   "electronics",
+   "Electronics"
+  ],
+  [
+   "control",
+   "Control"
+  ],
+  [
+   "operations",
+   "Operations"
+  ],
+  [
+   "model",
+   "The simulation itself"
+  ]
+ ],
+ "seed_defaults": {
+  "fail": {
+   "s": 8,
+   "o": 6,
+   "d": 3
+  },
+  "warn": {
+   "s": 6,
+   "o": 4,
+   "d": 3
+  }
+ },
+ "check_subsystem": {
+  "stability": "aerodynamics",
+  "rail_exit": "propulsion",
+  "thrust_weight": "propulsion",
+  "max_mach": "structure",
+  "max_q": "structure",
+  "main_descent": "recovery",
+  "drogue_descent": "recovery",
+  "landing_ke": "recovery",
+  "main_deploy_speed": "recovery",
+  "altitude_ceiling": "operations",
+  "motor_class": "operations"
+ },
+ "module_subsystem": {
+  "solid": "propulsion",
+  "hybrid": "propulsion",
+  "liquid": "propulsion",
+  "nozzle": "propulsion",
+  "thermo": "propulsion",
+  "motor_library": "propulsion",
+  "test_data": "propulsion",
+  "design": "structure",
+  "aero": "aerodynamics",
+  "environment": "operations",
+  "recovery": "recovery",
+  "flight": "aerodynamics",
+  "mc": "model",
+  "structures": "structure"
+ },
+ "modes": [
+  {
+   "id": "propulsion.no_ignition",
+   "subsystem": "propulsion",
+   "item": "Igniter",
+   "mode": "Motor does not light",
+   "effect": "Launch is scrubbed; people approach a motor that may still light",
+   "cause": "Igniter not at the top of the grain, weak battery, broken lead",
+   "control": "Test the launch system and the igniter's continuity; keep the waiting time of your safety code before anybody goes near",
+   "s": 5,
+   "o": 4,
+   "d": 3,
+   "needs": [],
+   "checks": []
+  },
+  {
+   "id": "propulsion.case_burst",
+   "subsystem": "propulsion",
+   "item": "Motor case",
+   "mode": "The case or a closure fails",
+   "effect": "Loss of the rocket; hot parts and burning propellant thrown out",
+   "cause": "Cracked grain, wrong seals, pressure above the design value",
+   "control": "Assemble by the maker's instructions; keep people at the safe distance of the motor's class",
+   "s": 9,
+   "o": 2,
+   "d": 6,
+   "needs": [],
+   "checks": []
+  },
+  {
+   "id": "propulsion.retention",
+   "subsystem": "propulsion",
+   "item": "Motor retention",
+   "mode": "The motor or its casing leaves the rocket",
+   "effect": "Falling casing; wrong mass and balance on the way down",
+   "cause": "Retainer missing or loose, ejection charge pushes the motor out",
+   "control": "Positive retention, checked by hand before the flight",
+   "s": 6,
+   "o": 2,
+   "d": 3,
+   "needs": [],
+   "checks": []
+  },
+  {
+   "id": "propulsion.low_thrust",
+   "subsystem": "propulsion",
+   "item": "Motor",
+   "mode": "Less thrust than expected at lift-off",
+   "effect": "The rocket leaves the rail too slowly to fly straight",
+   "cause": "Slow pressure build-up, part of a cluster unlit",
+   "control": "Thrust-to-weight and rail-exit speed above their limits with a margin",
+   "s": 7,
+   "o": 3,
+   "d": 4,
+   "needs": [],
+   "checks": [
+    "thrust_weight",
+    "rail_exit"
+   ]
+  },
+  {
+   "id": "propulsion.srad_overpressure",
+   "subsystem": "propulsion",
+   "item": "Own motor",
+   "mode": "Chamber pressure above the case's design pressure",
+   "effect": "The case bursts on the pad",
+   "cause": "Erosive burning, bond failure, a change of throat size",
+   "control": "Static firing with pressure measured; proof test of the case before it holds propellant",
+   "s": 10,
+   "o": 3,
+   "d": 5,
+   "needs": [
+    "own_motor"
+   ],
+   "checks": []
+  },
+  {
+   "id": "propulsion.stage_ignition",
+   "subsystem": "staging",
+   "item": "Upper stage igniter",
+   "mode": "The upper stage does not light, or lights late",
+   "effect": "It flies ballistic, or lights while pointing sideways",
+   "cause": "Altimeter settings, igniter, tilt after burnout",
+   "control": "Tilt and altitude lock-out on the ignition; the flight is safe without the second motor",
+   "s": 9,
+   "o": 4,
+   "d": 5,
+   "needs": [
+    "staging"
+   ],
+   "checks": []
+  },
+  {
+   "id": "propulsion.separation",
+   "subsystem": "staging",
+   "item": "Stage joint",
+   "mode": "Stages do not part, or part under thrust",
+   "effect": "Loss of both stages",
+   "cause": "Joint too tight or too loose, wrong delay",
+   "control": "Ground test of the separation; drag separation checked in the simulation",
+   "s": 8,
+   "o": 3,
+   "d": 4,
+   "needs": [
+    "staging"
+   ],
+   "checks": []
+  },
+  {
+   "id": "propulsion.oxidizer",
+   "subsystem": "propulsion",
+   "item": "Oxidizer tank",
+   "mode": "Tank pressure rises above its design pressure",
+   "effect": "The tank bursts during filling or on the pad",
+   "cause": "Tank in the sun, relief valve blocked",
+   "control": "Relief device sized for the filling rate; filling from a distance; temperature limit for the tank",
+   "s": 10,
+   "o": 3,
+   "d": 4,
+   "needs": [
+    "hybrid"
+   ],
+   "checks": []
+  },
+  {
+   "id": "structure.fins",
+   "subsystem": "structure",
+   "item": "Fins",
+   "mode": "A fin breaks or comes off",
+   "effect": "The rocket turns over at high speed and breaks up",
+   "cause": "Flutter, weak bond, damage in transport",
+   "control": "Flutter margin, fillets, a look at every fin before the flight",
+   "s": 9,
+   "o": 3,
+   "d": 4,
+   "needs": [],
+   "checks": [
+    "flutter",
+    "max_mach"
+   ]
+  },
+  {
+   "id": "structure.airframe",
+   "subsystem": "structure",
+   "item": "Airframe",
+   "mode": "The body buckles or breaks at a joint",
+   "effect": "Breaks up under load",
+   "cause": "Coupler too short, dents, wind shear at high speed",
+   "control": "Coupler at least one diameter into each side; loads worked out at max-Q",
+   "s": 9,
+   "o": 2,
+   "d": 4,
+   "needs": [],
+   "checks": [
+    "max_q",
+    "loads"
+   ]
+  },
+  {
+   "id": "structure.rail_button",
+   "subsystem": "structure",
+   "item": "Rail buttons or lugs",
+   "mode": "A button pulls out, or the rocket binds on the rail",
+   "effect": "The rocket leaves the rail at an angle",
+   "cause": "Buttons only in the skin, dirty rail",
+   "control": "Buttons into something solid; slide the rocket along the rail before the flight",
+   "s": 7,
+   "o": 2,
+   "d": 2,
+   "needs": [],
+   "checks": []
+  },
+  {
+   "id": "stability.low",
+   "subsystem": "aerodynamics",
+   "item": "Stability",
+   "mode": "The rocket is not stable",
+   "effect": "It turns over after leaving the rail",
+   "cause": "CG further aft than planned, lighter nose, heavier motor",
+   "control": "Weigh and balance the finished rocket and enter both in the design",
+   "s": 9,
+   "o": 3,
+   "d": 3,
+   "needs": [],
+   "checks": [
+    "stability"
+   ]
+  },
+  {
+   "id": "stability.weathercock",
+   "subsystem": "aerodynamics",
+   "item": "Stability",
+   "mode": "The rocket turns into the wind",
+   "effect": "It flies away from the vertical, lands far off, comes down fast",
+   "cause": "Too much stability with a low speed off the rail in wind",
+   "control": "Upper limit of the margin; wind limit for the day",
+   "s": 6,
+   "o": 4,
+   "d": 3,
+   "needs": [],
+   "checks": []
+  },
+  {
+   "id": "recovery.no_deploy",
+   "subsystem": "recovery",
+   "item": "Recovery device",
+   "mode": "No parachute comes out",
+   "effect": "The rocket falls ballistic",
+   "cause": "Charge too small, joint too tight, device packed too tightly",
+   "control": "Ground test of every ejection; a second charge fired by a second altimeter",
+   "s": 10,
+   "o": 3,
+   "d": 4,
+   "needs": [],
+   "checks": []
+  },
+  {
+   "id": "recovery.main_at_apogee",
+   "subsystem": "recovery",
+   "item": "Main parachute",
+   "mode": "The main comes out at the highest point",
+   "effect": "A long drift; the rocket lands outside the field",
+   "cause": "Main bay not held by shear pins, shock of the first event",
+   "control": "Shear pins sized for the first event's shock",
+   "s": 4,
+   "o": 3,
+   "d": 4,
+   "needs": [
+    "dual_deploy"
+   ],
+   "checks": []
+  },
+  {
+   "id": "recovery.fast_descent",
+   "subsystem": "recovery",
+   "item": "Main parachute",
+   "mode": "It comes down faster than planned",
+   "effect": "Damage on landing; danger to people below",
+   "cause": "Canopy too small, tangled lines, heavier rocket",
+   "control": "Descent rate and landing energy inside their limits",
+   "s": 7,
+   "o": 3,
+   "d": 3,
+   "needs": [],
+   "checks": [
+    "main_descent",
+    "landing_ke",
+    "drogue_descent"
+   ]
+  },
+  {
+   "id": "recovery.opening_shock",
+   "subsystem": "recovery",
+   "item": "Shock cord and mounts",
+   "mode": "A cord, eye bolt or bulkhead fails when the parachute opens",
+   "effect": "Parts fall without a parachute",
+   "cause": "Opening at high speed, cord too short",
+   "control": "Opening force known and every part of the load path stronger",
+   "s": 8,
+   "o": 3,
+   "d": 4,
+   "needs": [],
+   "checks": [
+    "main_deploy_speed",
+    "deploy_under_thrust"
+   ]
+  },
+  {
+   "id": "recovery.heat",
+   "subsystem": "recovery",
+   "item": "Parachute",
+   "mode": "Hot gas burns the parachute",
+   "effect": "It comes down on a damaged canopy",
+   "cause": "Protector missing or badly folded",
+   "control": "Fireproof cloth or piston; a look after every ground test",
+   "s": 7,
+   "o": 3,
+   "d": 3,
+   "needs": [],
+   "checks": []
+  },
+  {
+   "id": "electronics.power",
+   "subsystem": "electronics",
+   "item": "Altimeter power",
+   "mode": "The altimeter loses power in flight",
+   "effect": "No event fires",
+   "cause": "Battery loose or empty, switch opens under load",
+   "control": "Fresh battery held on all sides; a second altimeter with its own battery and switch",
+   "s": 10,
+   "o": 3,
+   "d": 4,
+   "needs": [
+    "electronic_deploy"
+   ],
+   "checks": []
+  },
+  {
+   "id": "electronics.early_fire",
+   "subsystem": "electronics",
+   "item": "Altimeter",
+   "mode": "A charge fires at the wrong time",
+   "effect": "Deployment at high speed or on the ground",
+   "cause": "Vent holes wrong, pressure pulse near the speed of sound, charge armed too early",
+   "control": "Vent holes by the maker's rule; Mach lock-out; arm only on the rail with a safe distance",
+   "s": 9,
+   "o": 2,
+   "d": 4,
+   "needs": [
+    "electronic_deploy"
+   ],
+   "checks": []
+  },
+  {
+   "id": "electronics.tracking",
+   "subsystem": "electronics",
+   "item": "Tracker",
+   "mode": "The rocket is not found after landing",
+   "effect": "Loss of the rocket; charges that did not fire stay in the field",
+   "cause": "Transmitter fails or lands in a hole",
+   "control": "Tracker tested at a distance; last position noted; a rule for finding live charges",
+   "s": 4,
+   "o": 3,
+   "d": 3,
+   "needs": [],
+   "checks": []
+  },
+  {
+   "id": "control.stuck",
+   "subsystem": "control",
+   "item": "Air brakes",
+   "mode": "The brakes stay open or open on one side",
+   "effect": "Lower apogee, or a turn at high speed",
+   "cause": "Jammed mechanism, controller fault",
+   "control": "Simulated with the brakes stuck open and closed; brakes locked while the motor burns",
+   "s": 7,
+   "o": 3,
+   "d": 5,
+   "needs": [
+    "airbrakes"
+   ],
+   "checks": []
+  },
+  {
+   "id": "operations.people",
+   "subsystem": "operations",
+   "item": "Launch area",
+   "mode": "People stand too close when the motor lights",
+   "effect": "Injury",
+   "cause": "No clear countdown, waiting time not kept",
+   "control": "Range safety officer, safe distance by motor class, a countdown everybody hears",
+   "s": 10,
+   "o": 2,
+   "d": 3,
+   "needs": [],
+   "checks": []
+  },
+  {
+   "id": "operations.drift",
+   "subsystem": "operations",
+   "item": "Landing area",
+   "mode": "It lands outside the field",
+   "effect": "Damage to others; the rocket is lost",
+   "cause": "Wind stronger than planned, high apogee",
+   "control": "Landing area worked out with the day's wind; a wind limit",
+   "s": 6,
+   "o": 4,
+   "d": 3,
+   "needs": [],
+   "checks": []
+  },
+  {
+   "id": "operations.ceiling",
+   "subsystem": "operations",
+   "item": "Airspace",
+   "mode": "It flies above the altitude that was cleared",
+   "effect": "Danger to aircraft; loss of the launch site",
+   "cause": "Motor stronger or rocket lighter than planned",
+   "control": "Apogee with its spread below the cleared altitude",
+   "s": 9,
+   "o": 2,
+   "d": 3,
+   "needs": [],
+   "checks": [
+    "altitude_ceiling"
+   ]
+  }
+ ]
+}

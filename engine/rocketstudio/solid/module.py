@@ -9,8 +9,9 @@ Project inputs (modules.solid.inputs)
   propellant   library_id | reference (entered performance values), of, density_kg_m3, burn_rate
                (library_id or ranges, sigma_p_per_K, T_ref_K, source), viscosity_Pa_s,
                combustion_efficiency, thermo_pressure_Pa (None: burn-average)
+  more_propellants  other propellants of the motor (SOL-14, T21a; absent = none): the fields of `propellant` plus a short `key`
   segments     forward to aft: shape, outer_diameter_m, length_m, the shape's own dimensions,
-               inhibited {forward, aft, port}
+               inhibited {forward, aft, port}, propellant_key (one of more_propellants; absent = `propellant`)
   nozzle       throat_diameter_m, exit_diameter_m, half_angle_rad, efficiency, throat_erosion {material, model, rate,
                source} (SOL-12, T21; absent = no erosion)
   ambient_p_Pa, grain_temperature {nominal_K, delta_K}, free_volume_m3, igniter {mass_kg, burn_time_s}
@@ -38,6 +39,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_serializer, model_valid
 from ..core.modules import SolverOutput
 
 MODULE_ID = "solid"
+MORE_PROPELLANTS_MAX = 8
 
 
 class _M(BaseModel):
@@ -95,6 +97,11 @@ class Propellant(_M):
         return self
 
 
+class NamedPropellant(Propellant):
+    """SOL-14 (T21a): another propellant of the same motor; a segment names it by its key."""
+    key: str = Field(pattern=r"^[A-Za-z0-9_-]{1,32}$")
+
+
 class Inhibited(_M):
     forward: bool | None = None                       # None: the shape's default
     aft: bool | None = None
@@ -121,6 +128,14 @@ class Segment(_M):
     rod_diameter_m: float | None = None
     support_diameter_m: float | None = None
     polygons: list[list[list[float]]] | None = None
+    propellant_key: str | None = None                 # SOL-14 (T21a); left out of the dump when absent (old projects unchanged)
+
+    @model_serializer(mode="wrap")
+    def _drop_absent(self, handler):
+        d = handler(self)
+        if isinstance(d, dict) and d.get("propellant_key") is None:
+            d.pop("propellant_key", None)
+        return d
 
     def geometry(self) -> dict[str, Any]:
         d = {k: v for k, v in self.model_dump(mode="python").items() if v is not None and k != "inhibited"}
@@ -223,6 +238,7 @@ class LossExtras(_M):
 class SolidInputs(_M):
     mode: Literal["grain", "sizing"] = "grain"
     propellant: Propellant
+    more_propellants: list[NamedPropellant] | None = Field(None, max_length=MORE_PROPELLANTS_MAX)     # SOL-14 (T21a); as propellant_key
     segments: list[Segment] = Field(default_factory=list)
     nozzle: NozzleIn | None = None
     ambient_p_Pa: float = Field(101325.0, ge=0)
@@ -244,6 +260,25 @@ class SolidInputs(_M):
         elif self.sizing is None:
             raise ValueError("sizing mode needs the sizing targets")
         return self
+
+    @model_validator(mode="after")
+    def _propellant_keys(self):
+        keys = [p.key for p in self.more_propellants or []]
+        twice = sorted({k for k in keys if keys.count(k) > 1})
+        if twice:
+            raise ValueError(f"two propellants of this motor have the same key: {', '.join(twice)}")
+        for i, s in enumerate(self.segments):
+            if s.propellant_key is not None and s.propellant_key not in keys:
+                raise ValueError(f"segment {i + 1} names the propellant {s.propellant_key!r}, which this motor does not have"
+                                 + (f" (it has: {', '.join(keys)})" if keys else ""))
+        return self
+
+    @model_serializer(mode="wrap")
+    def _drop_absent(self, handler):
+        d = handler(self)
+        if isinstance(d, dict) and not d.get("more_propellants"):
+            d.pop("more_propellants", None)
+        return d
 
 
 def solve(inputs: SolidInputs, upstream: dict, settings: dict, ctx: Any) -> SolverOutput:
