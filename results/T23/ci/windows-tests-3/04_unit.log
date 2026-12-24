@@ -1,0 +1,39 @@
+........................................................................ [  9%]
+........................................................................ [ 18%]
+........................................................................ [ 27%]
+........................................................................ [ 36%]
+........................................................................ [ 45%]
+........................................................................ [ 54%]
+........................................................................ [ 63%]
+........................................................................ [ 72%]
+........................................................................ [ 81%]
+........................................................................ [ 90%]
+........................................................................ [ 99%]
+........                                                                 [100%]
+============================ slowest 25 durations =============================
+35.63s call     engine/tests/unit/test_mc_module.py::test_solve_cancel_resume_extend
+17.44s call     engine/tests/unit/test_api_mc_t16.py::test_cancel_keeps_runs_and_resume
+9.03s call     tools/t20/test_verify_T20.py::test_run_every_exported_column_has_a_unit_or_is_a_known_ratio
+7.50s call     engine/tests/unit/test_api_mc_t16.py::test_run_live_runs_field_cards_ceiling
+7.02s call     engine/tests/unit/test_mc_module.py::test_read_time_checks
+5.28s call     engine/tests/unit/test_mc_module.py::test_project_files_stay_byte_identical
+5.21s call     engine/tests/unit/test_mc_module.py::test_field_on_a_project_without_a_site_stales_nothing
+5.17s call     engine/tests/unit/test_mc_module.py::test_stale_propagation
+5.10s call     engine/tests/unit/test_hybrid_hazards_sizing.py::test_HYB_01_sizing_round_trip[n2o_pressurant]
+4.65s call     engine/tests/unit/test_mc_module.py::test_failed_run_is_reported_and_left_out
+3.97s call     engine/tests/unit/test_solid_project.py::test_cancel_reaches_every_long_step
+3.79s call     engine/tests/unit/test_solid_project.py::test_cli_commands
+2.62s call     engine/tests/unit/test_t17_flycard.py::test_stale_named_on_the_report[flight]
+2.60s call     engine/tests/unit/test_hybrid_hazards_sizing.py::test_HYB_09_fill_ullage
+2.44s call     engine/tests/unit/test_t17_flycard.py::test_stale_named_on_the_report[flight_card]
+2.44s call     engine/tests/unit/test_t17_flycard.py::test_card_fields_stale_nothing_and_unset_is_byte_identical
+2.39s call     engine/tests/unit/test_t17_flycard.py::test_complete_card
+2.38s call     engine/tests/unit/test_nozzle_module.py::test_summerfield_on_the_nozzle_page_equals_the_motor_flag[Finocyl]
+2.34s call     engine/tests/unit/test_solid_project.py::test_cancel_is_fast_and_stores_nothing[burnback]
+2.30s setup    engine/tests/unit/test_t17_reports.py::test_numbers_are_the_formatters_on_their_page[solid_motor]
+2.20s call     engine/tests/unit/test_solid_contours.py::test_map_shapes_store_polylines_and_the_view_makes_no_fast_marching_call[Star]
+2.15s setup    engine/tests/unit/test_flight_module.py::test_summary_events_series
+1.88s call     engine/tests/unit/test_flight_module.py::test_rebuilt_calisto_against_rocketpys_own
+1.66s call     engine/tests/unit/test_hybrid_hazards_sizing.py::test_HYB_01_sizing_round_trip[constant]
+1.58s call     engine/tests/unit/test_mc_stats.py::test_field_fit_is_exact_against_a_dense_test[concave_notch]
+800 passed, 1 deselected in 195.63s (0:03:15)
