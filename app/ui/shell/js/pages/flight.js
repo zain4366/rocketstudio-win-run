@@ -35,6 +35,7 @@ import { timelineBar, track3dView } from "./flight_3d.js";
 import { flightExtras, stagingTable } from "./flight_extras.js";
 import { simulationsTab } from "./flight_sims.js";
 import { compareTab } from "./flight_compare.js";
+import { pluginChooser, pluginResults } from "./flight_plugins.js";
 import { prefs } from "../prefs.js";
 
 const sig = (v, n = 3) => (v === null || v === undefined || !Number.isFinite(v) ? "—" : Number(v).toPrecision(n));
@@ -80,7 +81,7 @@ export function flightPage(id, p) {
 
   // ------------------------------------------------------------------ left column (UX-F1)
   const H = { motor: h("div", { id: "fl-motor" }), site: h("div", { id: "fl-site" }), rail: h("div", { id: "fl-rail" }), atm: h("div", { id: "fl-atm" }),
-    wind: h("div", { id: "fl-wind" }), rec: h("div", { id: "fl-rec" }), adv: h("div", { id: "fl-adv" }) };
+    wind: h("div", { id: "fl-wind" }), rec: h("div", { id: "fl-rec" }), adv: h("div", { id: "fl-adv" }), plug: h("div", { id: "fl-plug" }) };
   inputsHost.append(
     card({ title: "Motor (FLT-04)", id: "fl-motor-card", collapsible: false, body: [H.motor] }),
     card({ title: "Launch site (FLT-03, UX-MP1)", id: "fl-site-card", collapsible: false, body: [H.site] }),
@@ -88,7 +89,9 @@ export function flightPage(id, p) {
     card({ title: "Atmosphere (FLT-02)", id: "fl-atm-card", collapsible: true, body: [H.atm] }),
     card({ title: "Wind layers", id: "fl-wind-card", collapsible: true, body: [H.wind] }),
     card({ title: "Recovery events (FLT-06)", id: "fl-rec-card", collapsible: true, body: [H.rec] }),
-    card({ title: "Advanced", id: "fl-adv-card", collapsible: true, collapsed: true, body: [H.adv] }));
+    card({ title: "Advanced", id: "fl-adv-card", collapsible: true, collapsed: true, body: [H.adv] }),
+    card({ title: "Python plugins (FLT-16)", id: "fl-plug-card", collapsible: true, collapsed: true, body: [H.plug] }));   // T25
+  const plugins = pluginChooser(H.plug);
 
   async function post(path, body, what) {
     try {
@@ -242,7 +245,7 @@ export function flightPage(id, p) {
 
   // ------------------------------------------------------------------ Summary sheet (UX-F2, F8; FLT-09, 15, 17, 18)
   const sum = { kpis: h("div.kpi-row.fl-kpis", { id: "fl-kpis" }), ceiling: figure("Altitude ceiling (FLT-18)"), timeline: figure("Sequence of events (FLT-19)"), events: figure("Events"),
-    failure: figure("Failure modes: impact points (FLT-17)"), warn: figure("Warnings and basis (UX-F8)") };
+    failure: figure("Failure modes: impact points (FLT-17)"), plug: figure("Python plugins in this flight (FLT-16)"), warn: figure("Warnings and basis (UX-F8)") };
 
   function verdictOf(cid) {
     const c = (S.st.cards || []).find((x) => x.id === cid);
@@ -283,6 +286,8 @@ export function flightPage(id, p) {
       rows: r.events }));
     const stages = S.x && S.x.staging;
     if (stages) sum.events.body.append(h("div.field-label", "Stages"), stagingTable(stages), h("p.muted.small", "Dropped stages are followed to the ground as separate falling bodies: an estimate."));
+    sum.plug.el.hidden = !(r.plugins || []).length;                                   // T25
+    sum.plug.body.replaceChildren(...pluginResults(r.plugins));
     sum.timeline.el.hidden = !(S.x && S.x.timeline);
     if (S.x && S.x.timeline) sum.timeline.body.replaceChildren(timelineBar({ id: "fl-timeline", timeline: S.x.timeline }));
     const fm = (r.failure && r.failure.modes) || [];
@@ -484,7 +489,7 @@ export function flightPage(id, p) {
     }
     if (!r) {
       const err = st.error;
-      sheets.Summary.replaceChildren(...[err ? banner("error", `The flight failed: ${err.message}${err.fix ? `. ${err.fix}` : ""}`) : null,
+      sheets.Summary.replaceChildren(...[err ? banner("error", `The flight failed: ${err.message}${err.fix ? `. ${err.fix.charAt(0).toUpperCase()}${err.fix.slice(1).replace(/\.$/, "")}.` : ""}`) : null,
         emptyState({ iconName: "trending-up", text: "Run the flight: the six-degree-of-freedom flight from the rail to landing, the failure modes, and the checks.",
           action: "Run flight", onAction: () => solve() })].filter(Boolean));
       sheets.Trajectory.replaceChildren(traj.side.el, traj.ground.el);
@@ -499,7 +504,7 @@ export function flightPage(id, p) {
     sheets.Trajectory.replaceChildren(traj.side.el, traj.ground.el);
     sheets.Plots.replaceChildren(pl.controls, pl.expr, pl.host);
     sheets.Summary.replaceChildren(...[st.status === "stale" ? banner("warning", `Stale: ${(st.why_stale || []).join(", ")}. Run the flight again for current numbers.`, { action: "Run again", onAction: () => solve() }) : null,
-      h("p.muted.small", { id: "fl-guidance" }, `Card colours: ${st.guidance}.`), sum.kpis, sum.timeline.el, sum.ceiling.el, sum.events.el, sum.failure.el, sum.warn.el].filter(Boolean));
+      h("p.muted.small", { id: "fl-guidance" }, `Card colours: ${st.guidance}.`), sum.kpis, sum.timeline.el, sum.ceiling.el, sum.events.el, sum.failure.el, sum.plug.el, sum.warn.el].filter(Boolean));
     renderSummary();
     renderTrajectory();
     renderPlotControls();
@@ -517,6 +522,7 @@ export function flightPage(id, p) {
     if (!S.st) return;
     if (shell.page === "flight") renderTopbar();
     renderBadges();
+    if (S.st.has_design) plugins.load();
     if (S.st.has_design) { renderMotor(); renderSite(); renderRail(); renderAtm(); renderWind(); renderRec(); renderAdv(); }
     else for (const k of Object.keys(H)) H[k].replaceChildren(k === "motor" ? h("p.muted", "No rocket yet.") : h("span"));
     if (S.st.has_design && S.x) X.render();
@@ -543,7 +549,7 @@ export function flightPage(id, p) {
       await j.done;
       await refresh();
       await load();
-      setLastAction(j.state === "done" ? "Flight flown" : `Flight ${j.state}`);
+      setLastAction(j.state !== "done" ? `Flight ${j.state}` : S.st && S.st.result ? "Flight flown" : "The flight failed");   // the job can end well with a flight that did not
       if (j.state === "failed") toast("error", "The flight failed", j.error || {});
       return j;
     } catch (e) { toastError("The flight did not start", e.info || { message: e.message }); return null; }
@@ -559,7 +565,7 @@ export function flightPage(id, p) {
   load();
   const reloadSoon = debounce(() => { if (!frame.el.hidden) load(); }, 200);
   onProject(() => reloadSoon());
-  const pg = { el: frame.el, frame, tab: "Summary", state: S, reload: load, solve, benchPlot, drawPlot, extras: X, sims, compare: cmp, goTab, onVisible: (on) => { if (on) load(); },
+  const pg = { el: frame.el, frame, tab: "Summary", state: S, reload: load, solve, benchPlot, drawPlot, extras: X, sims, compare: cmp, plugins, goTab, onVisible: (on) => { if (on) load(); },
     // the top bar's primary action: run the flight (creates the missing inputs the first time; the site from SET-04)
     get primary() {
       const st = S.st;

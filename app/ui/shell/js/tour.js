@@ -480,6 +480,63 @@ async function t23Tour() {
   await api.post("/v1/tour/report", rep);
 }
 
+// T25 (ROCKETSTUDIO_TOUR_KIND=t25; verify_T25 O1): the shipped app solves an example, trusts the plugin that lies in its folder (one that
+// tries to reach other computers) and flies with it, switches the agent server on, writes the HTML report and the combined review, and shows
+// Home, every Settings section, the new Certification tabs and every page, for >= 60 s
+async function t25Tour() {
+  const t0 = performance.now();
+  const rep = { kind: "t25", errors: [], steps: [], pages: [], refused: [], agent_on: false, html: false, review: false };
+  const step = (x) => rep.steps.push([Date.now(), x]);
+  const click = async (sel, name, ms) => {
+    const b = [...document.querySelectorAll(sel)].find((x) => x.textContent.trim() === name && x.offsetParent);
+    if (!b) throw new Error(`no ${name}`);
+    b.click();
+    await sleep(ms);
+  };
+  try {
+    await api.post("/v1/examples/open", { id: "knsb-dual-deploy" });
+    await project.refresh();
+    const all = await jobs.start("project.solve", { module: "all" }, "/v1/project/solve");
+    await Promise.race([all.done, sleep(300000)]);
+    step(`example solved: ${all.state}`);
+    const list = await api.post("/v1/plugins/enable", { on: true });
+    for (const f of list.files) await api.post("/v1/plugins/trust", { name: f.name, sha256: f.sha256 });
+    await api.post("/v1/plugins/flight", { plugins: list.files.map((f) => ({ name: f.name })) });
+    const fj = await jobs.start("project.solve", { module: "flight", force: true }, "/v1/project/solve");
+    await Promise.race([fj.done, sleep(180000)]);
+    await project.refresh();
+    rep.refused = (((await api.get("/v1/flight/state")).result || {}).plugins || []).flatMap((x) => (x.refused || []).map((r) => r.what));
+    step(`flight with ${list.files.length} plugin(s): ${fj.state}, ${rep.refused.length} tries refused`);
+    rep.agent_on = (await api.post("/v1/agent/switch", { on: true })).on === true;
+    step(`agent server on: ${rep.agent_on}`);
+    rep.html = /\.html$/.test((await api.post("/v1/reports/export", { kind: "flight", format: "html" })).path || "");
+    rep.review = /\.pdf$/.test((await api.post("/v1/reports/export", { kind: "full_review" })).path || "");
+    await go("settings");
+    for (const b of [...document.querySelectorAll(".settings-nav button")].map((x) => x.textContent.trim())) await click(".settings-nav button", b, 700);
+    await go("certification");
+    await sleep(800);
+    for (const t of ["Document packs", "FMEA", "IREC checks"]) await click("[role=tab]", t, 1500);
+    step("settings and certification shown");
+    const ids = [...orderedPages("full"), "diagnostics"];
+    let round = 0;
+    while ((performance.now() - t0) / 1000 < 60 || round === 0) {
+      for (const id of ids) {
+        await go(id);
+        if (!rep.pages.includes(id)) rep.pages.push(id);
+        await sleep(round ? 300 : 900);
+      }
+      round += 1;
+    }
+    await api.post("/v1/agent/switch", { on: false });
+    step("done");
+  } catch (e) { rep.errors.push(String((e.info && e.info.message) || e.message || e)); }
+  const res = performance.getEntriesByType("resource").map((r) => r.name);
+  rep.external = res.filter((u) => { try { return new URL(u).origin !== location.origin; } catch (_) { return false; } });
+  try { rep.net_requests = (await api.get("/v1/online/status")).net_log.requests; } catch (_) { rep.net_requests = null; }
+  rep.duration_s = (performance.now() - t0) / 1000;
+  await api.post("/v1/tour/report", rep);
+}
+
 export async function tour() {
   let kind = "pages";
   try { kind = (await api.get("/v1/status")).tour_kind || "pages"; } catch (_) { /* pages */ }
@@ -490,6 +547,7 @@ export async function tour() {
   if (kind === "t17") return t17Tour();
   if (kind === "t18") return t18Tour();
   if (kind === "t23") return t23Tour();
+  if (kind === "t25") return t25Tour();
   const t0 = performance.now();
   const visited = new Set();
   const errors = [];

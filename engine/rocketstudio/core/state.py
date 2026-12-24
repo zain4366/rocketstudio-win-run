@@ -41,6 +41,33 @@ def normalised_inputs(project: Any, mid: str, registry: Registry | None = None) 
     return raw
 
 
+def filled_inputs(project: Any, mid: str, registry: Registry | None = None) -> dict:
+    """T25: the inputs with every default the solver will use written in (a module may keep only what the user entered); the inputs as
+    they are when there is no model or they do not validate. For showing and naming inputs, never for hashing or saving."""
+    reg = _reg(registry)
+    raw = project.modules[mid].inputs
+    model = reg.get(mid).input_model if mid in reg else None
+    if model is None:
+        return raw
+    try:
+        return fill(model, raw)
+    except ValidationError:
+        return raw
+
+
+def fill(model: Any, raw: dict) -> dict:
+    """`raw` through an input model, defaults written in; ValidationError when it does not fit."""
+    def plain(x: Any) -> Any:
+        if hasattr(type(x), "model_fields"):
+            return {**{k: plain(getattr(x, k)) for k in type(x).model_fields}, **{k: plain(v) for k, v in (x.model_extra or {}).items()}}
+        if isinstance(x, dict):
+            return {k: plain(v) for k, v in x.items()}
+        if isinstance(x, (list, tuple)):
+            return [plain(v) for v in x]
+        return x
+    return plain(model.model_validate(raw))
+
+
 def own_hash(project: Any, mid: str, registry: Registry | None = None) -> str:
     reg = _reg(registry)
     inp = normalised_inputs(project, mid, reg)
