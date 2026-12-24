@@ -1,0 +1,6973 @@
+{
+ "source": "github-windows",
+ "date": "2026-12-24T07:28:54",
+ "code_hash": "29f702457f99dbf8e8ffa416af4c29d273e9bd18d28ee9bb06947298e02a1dfb",
+ "analytic": {
+  "cone": {
+   "volume_rel": 1.3804490804963178e-16,
+   "mass_rel": 1.4135798584282297e-16,
+   "cg_rel_length": 9.251858538542972e-17,
+   "reference": "V = pi R^2 L / 3, CG 3L/4 from the tip"
+  },
+  "ogive_tangent": {
+   "volume_rel": 1.813025215982459e-07,
+   "mass_rel": 1.8130252154072148e-07,
+   "cg_rel_length": 2.198351500837248e-08,
+   "reference": "closed-form tangent ogive volume; CG by adaptive quadrature of the exact profile"
+  },
+  "ellipsoid": {
+   "volume_rel": 1.892822164456149e-07,
+   "mass_rel": 1.8928221639371002e-07,
+   "cg_rel_length": 4.8162049441173124e-08,
+   "reference": "half ellipsoid: V = 2/3 pi R^2 L, CG 5L/8"
+  },
+  "haack_ld": {
+   "volume_rel": 1.3555568153144132e-07,
+   "mass_rel": 1.3555568156089088e-07,
+   "cg_rel_length": 1.993410603251533e-08,
+   "reference": "V = R^2 L/2 (pi + 3 pi C/8); CG by quadrature"
+  },
+  "haack_lv": {
+   "volume_rel": 1.6935601718793594e-07,
+   "mass_rel": 1.6935601715259646e-07,
+   "cg_rel_length": 3.052914652560783e-08,
+   "reference": "V = R^2 L/2 (pi + 3 pi C/8); CG by quadrature"
+  },
+  "cone_shell": {
+   "volume_rel": 2.921610234025008e-11,
+   "mass_rel": 2.9216179170684217e-11,
+   "cg_rel_length": 1.8484010618398848e-11,
+   "reference": "outer cone minus the inner cone offset t perpendicular to the wall"
+  },
+  "cylinder": {
+   "volume_rel": 0.0,
+   "mass_rel": 0.0,
+   "cg_rel_length": 0.0,
+   "reference": "pi (R^2 - r^2) L, CG L/2"
+  },
+  "inertia": {
+   "solid_cylinder": {
+    "axial_rel": 0.0,
+    "transverse_rel": 2.2625676385926127e-16,
+    "reference": "m (R^2 + r^2)/2 and m (3 (R^2 + r^2) + L^2)/12"
+   },
+   "tube": {
+    "axial_rel": 0.0,
+    "transverse_rel": 0.0,
+    "reference": "m (R^2 + r^2)/2 and m (3 (R^2 + r^2) + L^2)/12"
+   }
+  },
+  "tube": {
+   "volume_rel": 0.0,
+   "mass_rel": 0.0,
+   "cg_rel_length": 0.0,
+   "reference": "pi (R^2 - r^2) L, CG L/2"
+  },
+  "fin_trapezoid": {
+   "volume_rel": 0.0,
+   "mass_rel": 0.0,
+   "cg_rel_length": 0.0,
+   "reference": "A = (cr + ct) s / 2; centroid (cr^2 + cr ct + ct^2 + sweep (cr + 2 ct)) / (3 (cr + ct))"
+  }
+ },
+ "shapes": {
+  "conical": {
+   "end_error_m": 0.0,
+   "monotonic": true,
+   "k": 0.0
+  },
+  "ogive_tangent": {
+   "end_error_m": 3.469446951953614e-17,
+   "monotonic": true,
+   "k": 1.0,
+   "base_slope": 6.328271240363392e-08
+  },
+  "ogive_secant": {
+   "end_error_m": 3.469446951953614e-17,
+   "monotonic": true,
+   "k": 0.6,
+   "parameter_changes_profile": true
+  },
+  "ellipsoid": {
+   "end_error_m": 0.0,
+   "monotonic": true,
+   "k": 0.0
+  },
+  "power": {
+   "end_error_m": 0.0,
+   "monotonic": true,
+   "k": 0.5,
+   "parameter_changes_profile": true
+  },
+  "parabolic": {
+   "end_error_m": 0.0,
+   "monotonic": true,
+   "k": 0.5,
+   "parameter_changes_profile": true
+  },
+  "haack_ld": {
+   "end_error_m": 0.0,
+   "monotonic": true,
+   "k": 0.0,
+   "parameter_changes_profile": true
+  },
+  "haack_lv": {
+   "end_error_m": 0.0,
+   "monotonic": true,
+   "k": 0.3333333333333333,
+   "parameter_changes_profile": true
+  },
+  "extras": {
+   "wall_thickness": true,
+   "filled": true,
+   "hollow": true,
+   "clipped_transition": true,
+   "unclipped_transition": true
+  }
+ },
+ "fins": {
+  "trapezoid": {
+   "area_rel": 0.0,
+   "centroid_rel": 0.0
+  },
+  "elliptical": {
+   "area_rel": 0.0,
+   "centroid_rel": 0.0,
+   "dense_polygon_area_rel": 4.1122427733751565e-11
+  },
+  "freeform": {
+   "area_rel": 0.0,
+   "centroid_rel": 0.0,
+   "reference": "the trapezoid as a freeform outline vs the trapezoid closed form"
+  },
+  "tube": {
+   "area_rel": 0.0,
+   "centroid_rel": 9.251858538542972e-16,
+   "reference": "n pi (R^2 - r^2) L, CG at L/2 (area = cross-section here)"
+  },
+  "options": {
+   "cant": true,
+   "tabs": true,
+   "fillets": true
+  },
+  "cross_sections": {
+   "square": true,
+   "rounded": true,
+   "airfoil": true
+  },
+  "airfoil": {
+   "selig": true,
+   "lednicer": true,
+   "malformed_refused": true,
+   "kappa_selig": 0.6849061385810103,
+   "kappa_naca": 0.6850831148904719
+  }
+ },
+ "fuzz": {
+  "inputs": 1200,
+  "accepted": 754,
+  "typed_errors": 446,
+  "other_exceptions": 0,
+  "timeouts": 0,
+  "slowest_s": 0.04991979999999785,
+  "example": "",
+  "hostile": {
+   "entity_expansion": {
+    "refused": true,
+    "code": "ORK_DTD",
+    "wrote_files": false
+   },
+   "external_entity": {
+    "refused": true,
+    "code": "ORK_DTD",
+    "wrote_files": false
+   },
+   "dtd": {
+    "refused": true,
+    "code": "ORK_DTD",
+    "wrote_files": false
+   },
+   "zip_bomb": {
+    "refused": true,
+    "code": "ORK_TOO_LARGE",
+    "wrote_files": false
+   },
+   "oversize_entry": {
+    "refused": true,
+    "code": "ORK_TOO_LARGE",
+    "wrote_files": false
+   },
+   "absolute_path": {
+    "refused": true,
+    "code": "ORK_NO_ROCKET",
+    "wrote_files": false
+   },
+   "parent_path": {
+    "refused": true,
+    "code": "ORK_NO_ROCKET",
+    "wrote_files": false
+   },
+   "not_zip": {
+    "refused": true,
+    "code": "ORK_NOT_ORK",
+    "wrote_files": false
+   },
+   "no_rocket": {
+    "refused": true,
+    "code": "ORK_NO_ROCKET",
+    "wrote_files": false
+   }
+  }
+ },
+ "coverage": {
+  "paths": {
+   "bodytube/angleoffset": {
+    "status": "used",
+    "why": "angle offset (degrees)",
+    "count_in_examples": 0
+   },
+   "bodytube/angleoffset@method": {
+    "status": "read-only",
+    "why": "angle offset method",
+    "count_in_examples": 0
+   },
+   "bodytube/appearance": {
+    "status": "ignored",
+    "why": "appearance and decals: T24 (3-D view)",
+    "count_in_examples": 42
+   },
+   "bodytube/axialoffset": {
+    "status": "used",
+    "why": "axial position",
+    "count_in_examples": 0
+   },
+   "bodytube/axialoffset@method": {
+    "status": "used",
+    "why": "axial position method",
+    "count_in_examples": 0
+   },
+   "bodytube/comment": {
+    "status": "read-only",
+    "why": "kept as the component's comment",
+    "count_in_examples": 0
+   },
+   "bodytube/filled": {
+    "status": "used",
+    "why": "solid part",
+    "count_in_examples": 0
+   },
+   "bodytube/finish": {
+    "status": "read-only",
+    "why": "surface finish: T12 roughness",
+    "count_in_examples": 48
+   },
+   "bodytube/id": {
+    "status": "used",
+    "why": "component id (kept, links motors and deployments)",
+    "count_in_examples": 48
+   },
+   "bodytube/insideappearance": {
+    "status": "ignored",
+    "why": "appearance: T24",
+    "count_in_examples": 4
+   },
+   "bodytube/instancecount": {
+    "status": "used",
+    "why": "number of instances",
+    "count_in_examples": 0
+   },
+   "bodytube/instanceseparation": {
+    "status": "used",
+    "why": "spacing of instances",
+    "count_in_examples": 0
+   },
+   "bodytube/length": {
+    "status": "used",
+    "why": "length",
+    "count_in_examples": 48
+   },
+   "bodytube/material": {
+    "status": "used",
+    "why": "material name, type and density",
+    "count_in_examples": 48
+   },
+   "bodytube/material@density": {
+    "status": "used",
+    "why": "material density (SI for the type)",
+    "count_in_examples": 48
+   },
+   "bodytube/material@group": {
+    "status": "ignored",
+    "why": "OpenRocket's material group label",
+    "count_in_examples": 48
+   },
+   "bodytube/material@type": {
+    "status": "used",
+    "why": "material type",
+    "count_in_examples": 48
+   },
+   "bodytube/motormount": {
+    "status": "used",
+    "why": "motor mount",
+    "count_in_examples": 4
+   },
+   "bodytube/motormount/ignitionconfiguration": {
+    "status": "read-only",
+    "why": "ignition per configuration: T15",
+    "count_in_examples": 7
+   },
+   "bodytube/motormount/ignitionconfiguration/ignitiondelay": {
+    "status": "read-only",
+    "why": "ignition delay: T15",
+    "count_in_examples": 7
+   },
+   "bodytube/motormount/ignitionconfiguration/ignitionevent": {
+    "status": "read-only",
+    "why": "ignition event: T15",
+    "count_in_examples": 7
+   },
+   "bodytube/motormount/ignitionconfiguration@configid": {
+    "status": "read-only",
+    "why": "configuration id",
+    "count_in_examples": 7
+   },
+   "bodytube/motormount/ignitiondelay": {
+    "status": "read-only",
+    "why": "ignition delay: T15",
+    "count_in_examples": 4
+   },
+   "bodytube/motormount/ignitionevent": {
+    "status": "read-only",
+    "why": "ignition event: T15",
+    "count_in_examples": 4
+   },
+   "bodytube/motormount/motor": {
+    "status": "used",
+    "why": "motor per configuration",
+    "count_in_examples": 7
+   },
+   "bodytube/motormount/motor/delay": {
+    "status": "used",
+    "why": "ejection delay",
+    "count_in_examples": 7
+   },
+   "bodytube/motormount/motor/designation": {
+    "status": "used",
+    "why": "motor designation",
+    "count_in_examples": 7
+   },
+   "bodytube/motormount/motor/diameter": {
+    "status": "used",
+    "why": "motor diameter",
+    "count_in_examples": 7
+   },
+   "bodytube/motormount/motor/digest": {
+    "status": "read-only",
+    "why": "OpenRocket's curve digest",
+    "count_in_examples": 7
+   },
+   "bodytube/motormount/motor/length": {
+    "status": "used",
+    "why": "motor length",
+    "count_in_examples": 7
+   },
+   "bodytube/motormount/motor/manufacturer": {
+    "status": "used",
+    "why": "motor manufacturer",
+    "count_in_examples": 7
+   },
+   "bodytube/motormount/motor/type": {
+    "status": "read-only",
+    "why": "motor type (single-use, reload, hybrid)",
+    "count_in_examples": 7
+   },
+   "bodytube/motormount/motor@configid": {
+    "status": "used",
+    "why": "configuration id",
+    "count_in_examples": 7
+   },
+   "bodytube/motormount/overhang": {
+    "status": "used",
+    "why": "motor overhang",
+    "count_in_examples": 4
+   },
+   "bodytube/name": {
+    "status": "used",
+    "why": "component name",
+    "count_in_examples": 48
+   },
+   "bodytube/overridecd": {
+    "status": "read-only",
+    "why": "CD override: T12",
+    "count_in_examples": 0
+   },
+   "bodytube/overridecg": {
+    "status": "used",
+    "why": "CG override",
+    "count_in_examples": 0
+   },
+   "bodytube/overridemass": {
+    "status": "used",
+    "why": "mass override",
+    "count_in_examples": 6
+   },
+   "bodytube/overridesubcomponentscd": {
+    "status": "read-only",
+    "why": "CD override covers the subtree: T12",
+    "count_in_examples": 0
+   },
+   "bodytube/overridesubcomponentscg": {
+    "status": "used",
+    "why": "CG override covers the subtree",
+    "count_in_examples": 0
+   },
+   "bodytube/overridesubcomponentsmass": {
+    "status": "used",
+    "why": "mass override covers the subtree",
+    "count_in_examples": 6
+   },
+   "bodytube/packedlength": {
+    "status": "used",
+    "why": "packed length (with an automatic radius: the packed volume is kept)",
+    "count_in_examples": 0
+   },
+   "bodytube/packedradius": {
+    "status": "used",
+    "why": "packed radius (auto: the inside of the parent)",
+    "count_in_examples": 0
+   },
+   "bodytube/position": {
+    "status": "ignored",
+    "why": "legacy copy of axialoffset (OpenRocket writes both)",
+    "count_in_examples": 0
+   },
+   "bodytube/position@type": {
+    "status": "ignored",
+    "why": "legacy copy of axialoffset",
+    "count_in_examples": 0
+   },
+   "bodytube/preset": {
+    "status": "read-only",
+    "why": "preset reference kept (manufacturer, part number)",
+    "count_in_examples": 1
+   },
+   "bodytube/preset@digest": {
+    "status": "ignored",
+    "why": "OpenRocket's internal preset digest",
+    "count_in_examples": 1
+   },
+   "bodytube/preset@manufacturer": {
+    "status": "read-only",
+    "why": "preset manufacturer",
+    "count_in_examples": 1
+   },
+   "bodytube/preset@partno": {
+    "status": "read-only",
+    "why": "preset part number",
+    "count_in_examples": 1
+   },
+   "bodytube/preset@type": {
+    "status": "read-only",
+    "why": "preset type",
+    "count_in_examples": 1
+   },
+   "bodytube/radialdirection": {
+    "status": "used",
+    "why": "radial direction (degrees)",
+    "count_in_examples": 0
+   },
+   "bodytube/radialposition": {
+    "status": "used",
+    "why": "radial position of an inner part",
+    "count_in_examples": 0
+   },
+   "bodytube/radius": {
+    "status": "used",
+    "why": "outer radius (auto or value)",
+    "count_in_examples": 48
+   },
+   "bodytube/radiusoffset": {
+    "status": "used",
+    "why": "radial offset",
+    "count_in_examples": 0
+   },
+   "bodytube/radiusoffset@method": {
+    "status": "used",
+    "why": "radial offset method",
+    "count_in_examples": 0
+   },
+   "bodytube/rotation": {
+    "status": "read-only",
+    "why": "fin set rotation (degrees); equal to angleoffset in 24.12 files",
+    "count_in_examples": 0
+   },
+   "bodytube/thickness": {
+    "status": "used",
+    "why": "wall or fin thickness",
+    "count_in_examples": 48
+   },
+   "bulkhead/angleoffset": {
+    "status": "used",
+    "why": "angle offset (degrees)",
+    "count_in_examples": 0
+   },
+   "bulkhead/angleoffset@method": {
+    "status": "read-only",
+    "why": "angle offset method",
+    "count_in_examples": 0
+   },
+   "bulkhead/appearance": {
+    "status": "ignored",
+    "why": "appearance and decals: T24 (3-D view)",
+    "count_in_examples": 0
+   },
+   "bulkhead/axialoffset": {
+    "status": "used",
+    "why": "axial position",
+    "count_in_examples": 20
+   },
+   "bulkhead/axialoffset@method": {
+    "status": "used",
+    "why": "axial position method",
+    "count_in_examples": 20
+   },
+   "bulkhead/comment": {
+    "status": "read-only",
+    "why": "kept as the component's comment",
+    "count_in_examples": 0
+   },
+   "bulkhead/filled": {
+    "status": "used",
+    "why": "solid part",
+    "count_in_examples": 0
+   },
+   "bulkhead/finish": {
+    "status": "read-only",
+    "why": "surface finish: T12 roughness",
+    "count_in_examples": 0
+   },
+   "bulkhead/id": {
+    "status": "used",
+    "why": "component id (kept, links motors and deployments)",
+    "count_in_examples": 20
+   },
+   "bulkhead/insideappearance": {
+    "status": "ignored",
+    "why": "appearance: T24",
+    "count_in_examples": 0
+   },
+   "bulkhead/instancecount": {
+    "status": "used",
+    "why": "number of instances",
+    "count_in_examples": 20
+   },
+   "bulkhead/instanceseparation": {
+    "status": "used",
+    "why": "spacing of instances",
+    "count_in_examples": 20
+   },
+   "bulkhead/length": {
+    "status": "used",
+    "why": "length",
+    "count_in_examples": 20
+   },
+   "bulkhead/material": {
+    "status": "used",
+    "why": "material name, type and density",
+    "count_in_examples": 20
+   },
+   "bulkhead/material@density": {
+    "status": "used",
+    "why": "material density (SI for the type)",
+    "count_in_examples": 20
+   },
+   "bulkhead/material@group": {
+    "status": "ignored",
+    "why": "OpenRocket's material group label",
+    "count_in_examples": 20
+   },
+   "bulkhead/material@type": {
+    "status": "used",
+    "why": "material type",
+    "count_in_examples": 20
+   },
+   "bulkhead/name": {
+    "status": "used",
+    "why": "component name",
+    "count_in_examples": 20
+   },
+   "bulkhead/outerradius": {
+    "status": "used",
+    "why": "outer radius (auto or value)",
+    "count_in_examples": 20
+   },
+   "bulkhead/overridecd": {
+    "status": "read-only",
+    "why": "CD override: T12",
+    "count_in_examples": 0
+   },
+   "bulkhead/overridecg": {
+    "status": "used",
+    "why": "CG override",
+    "count_in_examples": 0
+   },
+   "bulkhead/overridemass": {
+    "status": "used",
+    "why": "mass override",
+    "count_in_examples": 2
+   },
+   "bulkhead/overridesubcomponentscd": {
+    "status": "read-only",
+    "why": "CD override covers the subtree: T12",
+    "count_in_examples": 0
+   },
+   "bulkhead/overridesubcomponentscg": {
+    "status": "used",
+    "why": "CG override covers the subtree",
+    "count_in_examples": 0
+   },
+   "bulkhead/overridesubcomponentsmass": {
+    "status": "used",
+    "why": "mass override covers the subtree",
+    "count_in_examples": 2
+   },
+   "bulkhead/packedlength": {
+    "status": "used",
+    "why": "packed length (with an automatic radius: the packed volume is kept)",
+    "count_in_examples": 0
+   },
+   "bulkhead/packedradius": {
+    "status": "used",
+    "why": "packed radius (auto: the inside of the parent)",
+    "count_in_examples": 0
+   },
+   "bulkhead/position": {
+    "status": "ignored",
+    "why": "legacy copy of axialoffset (OpenRocket writes both)",
+    "count_in_examples": 20
+   },
+   "bulkhead/position@type": {
+    "status": "ignored",
+    "why": "legacy copy of axialoffset",
+    "count_in_examples": 20
+   },
+   "bulkhead/preset": {
+    "status": "read-only",
+    "why": "preset reference kept (manufacturer, part number)",
+    "count_in_examples": 0
+   },
+   "bulkhead/preset@digest": {
+    "status": "ignored",
+    "why": "OpenRocket's internal preset digest",
+    "count_in_examples": 0
+   },
+   "bulkhead/preset@manufacturer": {
+    "status": "read-only",
+    "why": "preset manufacturer",
+    "count_in_examples": 0
+   },
+   "bulkhead/preset@partno": {
+    "status": "read-only",
+    "why": "preset part number",
+    "count_in_examples": 0
+   },
+   "bulkhead/preset@type": {
+    "status": "read-only",
+    "why": "preset type",
+    "count_in_examples": 0
+   },
+   "bulkhead/radialdirection": {
+    "status": "used",
+    "why": "radial direction (degrees)",
+    "count_in_examples": 20
+   },
+   "bulkhead/radialposition": {
+    "status": "used",
+    "why": "radial position of an inner part",
+    "count_in_examples": 20
+   },
+   "bulkhead/radiusoffset": {
+    "status": "used",
+    "why": "radial offset",
+    "count_in_examples": 0
+   },
+   "bulkhead/radiusoffset@method": {
+    "status": "used",
+    "why": "radial offset method",
+    "count_in_examples": 0
+   },
+   "bulkhead/rotation": {
+    "status": "read-only",
+    "why": "fin set rotation (degrees); equal to angleoffset in 24.12 files",
+    "count_in_examples": 0
+   },
+   "bulkhead/thickness": {
+    "status": "used",
+    "why": "wall or fin thickness",
+    "count_in_examples": 0
+   },
+   "centeringring/angleoffset": {
+    "status": "used",
+    "why": "angle offset (degrees)",
+    "count_in_examples": 0
+   },
+   "centeringring/angleoffset@method": {
+    "status": "read-only",
+    "why": "angle offset method",
+    "count_in_examples": 0
+   },
+   "centeringring/appearance": {
+    "status": "ignored",
+    "why": "appearance and decals: T24 (3-D view)",
+    "count_in_examples": 17
+   },
+   "centeringring/axialoffset": {
+    "status": "used",
+    "why": "axial position",
+    "count_in_examples": 49
+   },
+   "centeringring/axialoffset@method": {
+    "status": "used",
+    "why": "axial position method",
+    "count_in_examples": 49
+   },
+   "centeringring/comment": {
+    "status": "read-only",
+    "why": "kept as the component's comment",
+    "count_in_examples": 12
+   },
+   "centeringring/filled": {
+    "status": "used",
+    "why": "solid part",
+    "count_in_examples": 0
+   },
+   "centeringring/finish": {
+    "status": "read-only",
+    "why": "surface finish: T12 roughness",
+    "count_in_examples": 0
+   },
+   "centeringring/id": {
+    "status": "used",
+    "why": "component id (kept, links motors and deployments)",
+    "count_in_examples": 49
+   },
+   "centeringring/innerradius": {
+    "status": "used",
+    "why": "inner radius (auto or value)",
+    "count_in_examples": 49
+   },
+   "centeringring/insideappearance": {
+    "status": "ignored",
+    "why": "appearance: T24",
+    "count_in_examples": 0
+   },
+   "centeringring/instancecount": {
+    "status": "used",
+    "why": "number of instances",
+    "count_in_examples": 49
+   },
+   "centeringring/instanceseparation": {
+    "status": "used",
+    "why": "spacing of instances",
+    "count_in_examples": 49
+   },
+   "centeringring/length": {
+    "status": "used",
+    "why": "length",
+    "count_in_examples": 49
+   },
+   "centeringring/material": {
+    "status": "used",
+    "why": "material name, type and density",
+    "count_in_examples": 49
+   },
+   "centeringring/material@density": {
+    "status": "used",
+    "why": "material density (SI for the type)",
+    "count_in_examples": 49
+   },
+   "centeringring/material@group": {
+    "status": "ignored",
+    "why": "OpenRocket's material group label",
+    "count_in_examples": 49
+   },
+   "centeringring/material@type": {
+    "status": "used",
+    "why": "material type",
+    "count_in_examples": 49
+   },
+   "centeringring/name": {
+    "status": "used",
+    "why": "component name",
+    "count_in_examples": 49
+   },
+   "centeringring/outerradius": {
+    "status": "used",
+    "why": "outer radius (auto or value)",
+    "count_in_examples": 49
+   },
+   "centeringring/overridecd": {
+    "status": "read-only",
+    "why": "CD override: T12",
+    "count_in_examples": 0
+   },
+   "centeringring/overridecg": {
+    "status": "used",
+    "why": "CG override",
+    "count_in_examples": 0
+   },
+   "centeringring/overridemass": {
+    "status": "used",
+    "why": "mass override",
+    "count_in_examples": 6
+   },
+   "centeringring/overridesubcomponentscd": {
+    "status": "read-only",
+    "why": "CD override covers the subtree: T12",
+    "count_in_examples": 0
+   },
+   "centeringring/overridesubcomponentscg": {
+    "status": "used",
+    "why": "CG override covers the subtree",
+    "count_in_examples": 0
+   },
+   "centeringring/overridesubcomponentsmass": {
+    "status": "used",
+    "why": "mass override covers the subtree",
+    "count_in_examples": 6
+   },
+   "centeringring/packedlength": {
+    "status": "used",
+    "why": "packed length (with an automatic radius: the packed volume is kept)",
+    "count_in_examples": 0
+   },
+   "centeringring/packedradius": {
+    "status": "used",
+    "why": "packed radius (auto: the inside of the parent)",
+    "count_in_examples": 0
+   },
+   "centeringring/position": {
+    "status": "ignored",
+    "why": "legacy copy of axialoffset (OpenRocket writes both)",
+    "count_in_examples": 49
+   },
+   "centeringring/position@type": {
+    "status": "ignored",
+    "why": "legacy copy of axialoffset",
+    "count_in_examples": 49
+   },
+   "centeringring/preset": {
+    "status": "read-only",
+    "why": "preset reference kept (manufacturer, part number)",
+    "count_in_examples": 0
+   },
+   "centeringring/preset@digest": {
+    "status": "ignored",
+    "why": "OpenRocket's internal preset digest",
+    "count_in_examples": 0
+   },
+   "centeringring/preset@manufacturer": {
+    "status": "read-only",
+    "why": "preset manufacturer",
+    "count_in_examples": 0
+   },
+   "centeringring/preset@partno": {
+    "status": "read-only",
+    "why": "preset part number",
+    "count_in_examples": 0
+   },
+   "centeringring/preset@type": {
+    "status": "read-only",
+    "why": "preset type",
+    "count_in_examples": 0
+   },
+   "centeringring/radialdirection": {
+    "status": "used",
+    "why": "radial direction (degrees)",
+    "count_in_examples": 49
+   },
+   "centeringring/radialposition": {
+    "status": "used",
+    "why": "radial position of an inner part",
+    "count_in_examples": 49
+   },
+   "centeringring/radiusoffset": {
+    "status": "used",
+    "why": "radial offset",
+    "count_in_examples": 0
+   },
+   "centeringring/radiusoffset@method": {
+    "status": "used",
+    "why": "radial offset method",
+    "count_in_examples": 0
+   },
+   "centeringring/rotation": {
+    "status": "read-only",
+    "why": "fin set rotation (degrees); equal to angleoffset in 24.12 files",
+    "count_in_examples": 0
+   },
+   "centeringring/thickness": {
+    "status": "used",
+    "why": "wall or fin thickness",
+    "count_in_examples": 0
+   },
+   "ellipticalfinset/angleoffset": {
+    "status": "used",
+    "why": "angle offset (degrees)",
+    "count_in_examples": 1
+   },
+   "ellipticalfinset/angleoffset@method": {
+    "status": "read-only",
+    "why": "angle offset method",
+    "count_in_examples": 1
+   },
+   "ellipticalfinset/appearance": {
+    "status": "ignored",
+    "why": "appearance and decals: T24 (3-D view)",
+    "count_in_examples": 1
+   },
+   "ellipticalfinset/axialoffset": {
+    "status": "used",
+    "why": "axial position",
+    "count_in_examples": 1
+   },
+   "ellipticalfinset/axialoffset@method": {
+    "status": "used",
+    "why": "axial position method",
+    "count_in_examples": 1
+   },
+   "ellipticalfinset/cant": {
+    "status": "used",
+    "why": "cant angle (degrees)",
+    "count_in_examples": 1
+   },
+   "ellipticalfinset/comment": {
+    "status": "read-only",
+    "why": "kept as the component's comment",
+    "count_in_examples": 0
+   },
+   "ellipticalfinset/crosssection": {
+    "status": "used",
+    "why": "cross-section",
+    "count_in_examples": 1
+   },
+   "ellipticalfinset/filled": {
+    "status": "used",
+    "why": "solid part",
+    "count_in_examples": 0
+   },
+   "ellipticalfinset/filletmaterial": {
+    "status": "used",
+    "why": "fillet material",
+    "count_in_examples": 1
+   },
+   "ellipticalfinset/filletmaterial@density": {
+    "status": "used",
+    "why": "fillet material density",
+    "count_in_examples": 1
+   },
+   "ellipticalfinset/filletmaterial@group": {
+    "status": "ignored",
+    "why": "OpenRocket's material group label",
+    "count_in_examples": 1
+   },
+   "ellipticalfinset/filletmaterial@type": {
+    "status": "used",
+    "why": "fillet material type",
+    "count_in_examples": 1
+   },
+   "ellipticalfinset/filletradius": {
+    "status": "used",
+    "why": "fillet radius",
+    "count_in_examples": 1
+   },
+   "ellipticalfinset/fincount": {
+    "status": "used",
+    "why": "number of fins",
+    "count_in_examples": 1
+   },
+   "ellipticalfinset/finish": {
+    "status": "read-only",
+    "why": "surface finish: T12 roughness",
+    "count_in_examples": 1
+   },
+   "ellipticalfinset/finpoints": {
+    "status": "used",
+    "why": "freeform fin points",
+    "count_in_examples": 0
+   },
+   "ellipticalfinset/finpoints/point": {
+    "status": "used",
+    "why": "freeform fin point",
+    "count_in_examples": 0
+   },
+   "ellipticalfinset/finpoints/point@x": {
+    "status": "used",
+    "why": "point x",
+    "count_in_examples": 0
+   },
+   "ellipticalfinset/finpoints/point@y": {
+    "status": "used",
+    "why": "point y",
+    "count_in_examples": 0
+   },
+   "ellipticalfinset/height": {
+    "status": "used",
+    "why": "span",
+    "count_in_examples": 1
+   },
+   "ellipticalfinset/id": {
+    "status": "used",
+    "why": "component id (kept, links motors and deployments)",
+    "count_in_examples": 1
+   },
+   "ellipticalfinset/insideappearance": {
+    "status": "ignored",
+    "why": "appearance: T24",
+    "count_in_examples": 0
+   },
+   "ellipticalfinset/instancecount": {
+    "status": "used",
+    "why": "number of instances",
+    "count_in_examples": 1
+   },
+   "ellipticalfinset/instanceseparation": {
+    "status": "used",
+    "why": "spacing of instances",
+    "count_in_examples": 0
+   },
+   "ellipticalfinset/length": {
+    "status": "used",
+    "why": "length",
+    "count_in_examples": 0
+   },
+   "ellipticalfinset/material": {
+    "status": "used",
+    "why": "material name, type and density",
+    "count_in_examples": 1
+   },
+   "ellipticalfinset/material@density": {
+    "status": "used",
+    "why": "material density (SI for the type)",
+    "count_in_examples": 1
+   },
+   "ellipticalfinset/material@group": {
+    "status": "ignored",
+    "why": "OpenRocket's material group label",
+    "count_in_examples": 1
+   },
+   "ellipticalfinset/material@type": {
+    "status": "used",
+    "why": "material type",
+    "count_in_examples": 1
+   },
+   "ellipticalfinset/name": {
+    "status": "used",
+    "why": "component name",
+    "count_in_examples": 1
+   },
+   "ellipticalfinset/overridecd": {
+    "status": "read-only",
+    "why": "CD override: T12",
+    "count_in_examples": 0
+   },
+   "ellipticalfinset/overridecg": {
+    "status": "used",
+    "why": "CG override",
+    "count_in_examples": 0
+   },
+   "ellipticalfinset/overridemass": {
+    "status": "used",
+    "why": "mass override",
+    "count_in_examples": 0
+   },
+   "ellipticalfinset/overridesubcomponentscd": {
+    "status": "read-only",
+    "why": "CD override covers the subtree: T12",
+    "count_in_examples": 0
+   },
+   "ellipticalfinset/overridesubcomponentscg": {
+    "status": "used",
+    "why": "CG override covers the subtree",
+    "count_in_examples": 0
+   },
+   "ellipticalfinset/overridesubcomponentsmass": {
+    "status": "used",
+    "why": "mass override covers the subtree",
+    "count_in_examples": 0
+   },
+   "ellipticalfinset/packedlength": {
+    "status": "used",
+    "why": "packed length (with an automatic radius: the packed volume is kept)",
+    "count_in_examples": 0
+   },
+   "ellipticalfinset/packedradius": {
+    "status": "used",
+    "why": "packed radius (auto: the inside of the parent)",
+    "count_in_examples": 0
+   },
+   "ellipticalfinset/position": {
+    "status": "ignored",
+    "why": "legacy copy of axialoffset (OpenRocket writes both)",
+    "count_in_examples": 1
+   },
+   "ellipticalfinset/position@type": {
+    "status": "ignored",
+    "why": "legacy copy of axialoffset",
+    "count_in_examples": 1
+   },
+   "ellipticalfinset/preset": {
+    "status": "read-only",
+    "why": "preset reference kept (manufacturer, part number)",
+    "count_in_examples": 0
+   },
+   "ellipticalfinset/preset@digest": {
+    "status": "ignored",
+    "why": "OpenRocket's internal preset digest",
+    "count_in_examples": 0
+   },
+   "ellipticalfinset/preset@manufacturer": {
+    "status": "read-only",
+    "why": "preset manufacturer",
+    "count_in_examples": 0
+   },
+   "ellipticalfinset/preset@partno": {
+    "status": "read-only",
+    "why": "preset part number",
+    "count_in_examples": 0
+   },
+   "ellipticalfinset/preset@type": {
+    "status": "read-only",
+    "why": "preset type",
+    "count_in_examples": 0
+   },
+   "ellipticalfinset/radialdirection": {
+    "status": "used",
+    "why": "radial direction (degrees)",
+    "count_in_examples": 0
+   },
+   "ellipticalfinset/radialposition": {
+    "status": "used",
+    "why": "radial position of an inner part",
+    "count_in_examples": 0
+   },
+   "ellipticalfinset/radiusoffset": {
+    "status": "used",
+    "why": "radial offset",
+    "count_in_examples": 1
+   },
+   "ellipticalfinset/radiusoffset@method": {
+    "status": "used",
+    "why": "radial offset method",
+    "count_in_examples": 1
+   },
+   "ellipticalfinset/rootchord": {
+    "status": "used",
+    "why": "root chord",
+    "count_in_examples": 1
+   },
+   "ellipticalfinset/rotation": {
+    "status": "read-only",
+    "why": "fin set rotation (degrees); equal to angleoffset in 24.12 files",
+    "count_in_examples": 1
+   },
+   "ellipticalfinset/sweepangle": {
+    "status": "read-only",
+    "why": "sweep angle (follows the length)",
+    "count_in_examples": 0
+   },
+   "ellipticalfinset/sweeplength": {
+    "status": "used",
+    "why": "sweep length",
+    "count_in_examples": 0
+   },
+   "ellipticalfinset/tabheight": {
+    "status": "used",
+    "why": "fin tab height",
+    "count_in_examples": 0
+   },
+   "ellipticalfinset/tablength": {
+    "status": "used",
+    "why": "fin tab length",
+    "count_in_examples": 0
+   },
+   "ellipticalfinset/tabposition": {
+    "status": "used",
+    "why": "fin tab position",
+    "count_in_examples": 0
+   },
+   "ellipticalfinset/tabposition@method": {
+    "status": "used",
+    "why": "fin tab position method",
+    "count_in_examples": 0
+   },
+   "ellipticalfinset/tabposition@relativeto": {
+    "status": "used",
+    "why": "fin tab position reference",
+    "count_in_examples": 0
+   },
+   "ellipticalfinset/thickness": {
+    "status": "used",
+    "why": "wall or fin thickness",
+    "count_in_examples": 1
+   },
+   "ellipticalfinset/tipchord": {
+    "status": "used",
+    "why": "tip chord",
+    "count_in_examples": 0
+   },
+   "engineblock/angleoffset": {
+    "status": "used",
+    "why": "angle offset (degrees)",
+    "count_in_examples": 0
+   },
+   "engineblock/angleoffset@method": {
+    "status": "read-only",
+    "why": "angle offset method",
+    "count_in_examples": 0
+   },
+   "engineblock/appearance": {
+    "status": "ignored",
+    "why": "appearance and decals: T24 (3-D view)",
+    "count_in_examples": 2
+   },
+   "engineblock/axialoffset": {
+    "status": "used",
+    "why": "axial position",
+    "count_in_examples": 12
+   },
+   "engineblock/axialoffset@method": {
+    "status": "used",
+    "why": "axial position method",
+    "count_in_examples": 12
+   },
+   "engineblock/comment": {
+    "status": "read-only",
+    "why": "kept as the component's comment",
+    "count_in_examples": 0
+   },
+   "engineblock/filled": {
+    "status": "used",
+    "why": "solid part",
+    "count_in_examples": 0
+   },
+   "engineblock/finish": {
+    "status": "read-only",
+    "why": "surface finish: T12 roughness",
+    "count_in_examples": 0
+   },
+   "engineblock/id": {
+    "status": "used",
+    "why": "component id (kept, links motors and deployments)",
+    "count_in_examples": 12
+   },
+   "engineblock/insideappearance": {
+    "status": "ignored",
+    "why": "appearance: T24",
+    "count_in_examples": 0
+   },
+   "engineblock/instancecount": {
+    "status": "used",
+    "why": "number of instances",
+    "count_in_examples": 0
+   },
+   "engineblock/instanceseparation": {
+    "status": "used",
+    "why": "spacing of instances",
+    "count_in_examples": 0
+   },
+   "engineblock/length": {
+    "status": "used",
+    "why": "length",
+    "count_in_examples": 12
+   },
+   "engineblock/material": {
+    "status": "used",
+    "why": "material name, type and density",
+    "count_in_examples": 12
+   },
+   "engineblock/material@density": {
+    "status": "used",
+    "why": "material density (SI for the type)",
+    "count_in_examples": 12
+   },
+   "engineblock/material@group": {
+    "status": "ignored",
+    "why": "OpenRocket's material group label",
+    "count_in_examples": 12
+   },
+   "engineblock/material@type": {
+    "status": "used",
+    "why": "material type",
+    "count_in_examples": 12
+   },
+   "engineblock/name": {
+    "status": "used",
+    "why": "component name",
+    "count_in_examples": 12
+   },
+   "engineblock/outerradius": {
+    "status": "used",
+    "why": "outer radius (auto or value)",
+    "count_in_examples": 12
+   },
+   "engineblock/overridecd": {
+    "status": "read-only",
+    "why": "CD override: T12",
+    "count_in_examples": 0
+   },
+   "engineblock/overridecg": {
+    "status": "used",
+    "why": "CG override",
+    "count_in_examples": 0
+   },
+   "engineblock/overridemass": {
+    "status": "used",
+    "why": "mass override",
+    "count_in_examples": 0
+   },
+   "engineblock/overridesubcomponentscd": {
+    "status": "read-only",
+    "why": "CD override covers the subtree: T12",
+    "count_in_examples": 0
+   },
+   "engineblock/overridesubcomponentscg": {
+    "status": "used",
+    "why": "CG override covers the subtree",
+    "count_in_examples": 0
+   },
+   "engineblock/overridesubcomponentsmass": {
+    "status": "used",
+    "why": "mass override covers the subtree",
+    "count_in_examples": 0
+   },
+   "engineblock/packedlength": {
+    "status": "used",
+    "why": "packed length (with an automatic radius: the packed volume is kept)",
+    "count_in_examples": 0
+   },
+   "engineblock/packedradius": {
+    "status": "used",
+    "why": "packed radius (auto: the inside of the parent)",
+    "count_in_examples": 0
+   },
+   "engineblock/position": {
+    "status": "ignored",
+    "why": "legacy copy of axialoffset (OpenRocket writes both)",
+    "count_in_examples": 12
+   },
+   "engineblock/position@type": {
+    "status": "ignored",
+    "why": "legacy copy of axialoffset",
+    "count_in_examples": 12
+   },
+   "engineblock/preset": {
+    "status": "read-only",
+    "why": "preset reference kept (manufacturer, part number)",
+    "count_in_examples": 0
+   },
+   "engineblock/preset@digest": {
+    "status": "ignored",
+    "why": "OpenRocket's internal preset digest",
+    "count_in_examples": 0
+   },
+   "engineblock/preset@manufacturer": {
+    "status": "read-only",
+    "why": "preset manufacturer",
+    "count_in_examples": 0
+   },
+   "engineblock/preset@partno": {
+    "status": "read-only",
+    "why": "preset part number",
+    "count_in_examples": 0
+   },
+   "engineblock/preset@type": {
+    "status": "read-only",
+    "why": "preset type",
+    "count_in_examples": 0
+   },
+   "engineblock/radialdirection": {
+    "status": "used",
+    "why": "radial direction (degrees)",
+    "count_in_examples": 12
+   },
+   "engineblock/radialposition": {
+    "status": "used",
+    "why": "radial position of an inner part",
+    "count_in_examples": 12
+   },
+   "engineblock/radiusoffset": {
+    "status": "used",
+    "why": "radial offset",
+    "count_in_examples": 0
+   },
+   "engineblock/radiusoffset@method": {
+    "status": "used",
+    "why": "radial offset method",
+    "count_in_examples": 0
+   },
+   "engineblock/rotation": {
+    "status": "read-only",
+    "why": "fin set rotation (degrees); equal to angleoffset in 24.12 files",
+    "count_in_examples": 0
+   },
+   "engineblock/thickness": {
+    "status": "used",
+    "why": "wall or fin thickness",
+    "count_in_examples": 12
+   },
+   "freeformfinset/angleoffset": {
+    "status": "used",
+    "why": "angle offset (degrees)",
+    "count_in_examples": 7
+   },
+   "freeformfinset/angleoffset@method": {
+    "status": "read-only",
+    "why": "angle offset method",
+    "count_in_examples": 7
+   },
+   "freeformfinset/appearance": {
+    "status": "ignored",
+    "why": "appearance and decals: T24 (3-D view)",
+    "count_in_examples": 6
+   },
+   "freeformfinset/axialoffset": {
+    "status": "used",
+    "why": "axial position",
+    "count_in_examples": 7
+   },
+   "freeformfinset/axialoffset@method": {
+    "status": "used",
+    "why": "axial position method",
+    "count_in_examples": 7
+   },
+   "freeformfinset/cant": {
+    "status": "used",
+    "why": "cant angle (degrees)",
+    "count_in_examples": 7
+   },
+   "freeformfinset/comment": {
+    "status": "read-only",
+    "why": "kept as the component's comment",
+    "count_in_examples": 0
+   },
+   "freeformfinset/crosssection": {
+    "status": "used",
+    "why": "cross-section",
+    "count_in_examples": 7
+   },
+   "freeformfinset/filled": {
+    "status": "used",
+    "why": "solid part",
+    "count_in_examples": 0
+   },
+   "freeformfinset/filletmaterial": {
+    "status": "used",
+    "why": "fillet material",
+    "count_in_examples": 7
+   },
+   "freeformfinset/filletmaterial@density": {
+    "status": "used",
+    "why": "fillet material density",
+    "count_in_examples": 7
+   },
+   "freeformfinset/filletmaterial@group": {
+    "status": "ignored",
+    "why": "OpenRocket's material group label",
+    "count_in_examples": 7
+   },
+   "freeformfinset/filletmaterial@type": {
+    "status": "used",
+    "why": "fillet material type",
+    "count_in_examples": 7
+   },
+   "freeformfinset/filletradius": {
+    "status": "used",
+    "why": "fillet radius",
+    "count_in_examples": 7
+   },
+   "freeformfinset/fincount": {
+    "status": "used",
+    "why": "number of fins",
+    "count_in_examples": 7
+   },
+   "freeformfinset/finish": {
+    "status": "read-only",
+    "why": "surface finish: T12 roughness",
+    "count_in_examples": 7
+   },
+   "freeformfinset/finpoints": {
+    "status": "used",
+    "why": "freeform fin points",
+    "count_in_examples": 7
+   },
+   "freeformfinset/finpoints/point": {
+    "status": "used",
+    "why": "freeform fin point",
+    "count_in_examples": 49
+   },
+   "freeformfinset/finpoints/point@x": {
+    "status": "used",
+    "why": "point x",
+    "count_in_examples": 49
+   },
+   "freeformfinset/finpoints/point@y": {
+    "status": "used",
+    "why": "point y",
+    "count_in_examples": 49
+   },
+   "freeformfinset/height": {
+    "status": "used",
+    "why": "span",
+    "count_in_examples": 0
+   },
+   "freeformfinset/id": {
+    "status": "used",
+    "why": "component id (kept, links motors and deployments)",
+    "count_in_examples": 7
+   },
+   "freeformfinset/insideappearance": {
+    "status": "ignored",
+    "why": "appearance: T24",
+    "count_in_examples": 0
+   },
+   "freeformfinset/instancecount": {
+    "status": "used",
+    "why": "number of instances",
+    "count_in_examples": 7
+   },
+   "freeformfinset/instanceseparation": {
+    "status": "used",
+    "why": "spacing of instances",
+    "count_in_examples": 0
+   },
+   "freeformfinset/length": {
+    "status": "used",
+    "why": "length",
+    "count_in_examples": 0
+   },
+   "freeformfinset/material": {
+    "status": "used",
+    "why": "material name, type and density",
+    "count_in_examples": 7
+   },
+   "freeformfinset/material@density": {
+    "status": "used",
+    "why": "material density (SI for the type)",
+    "count_in_examples": 7
+   },
+   "freeformfinset/material@group": {
+    "status": "ignored",
+    "why": "OpenRocket's material group label",
+    "count_in_examples": 7
+   },
+   "freeformfinset/material@type": {
+    "status": "used",
+    "why": "material type",
+    "count_in_examples": 7
+   },
+   "freeformfinset/name": {
+    "status": "used",
+    "why": "component name",
+    "count_in_examples": 7
+   },
+   "freeformfinset/overridecd": {
+    "status": "read-only",
+    "why": "CD override: T12",
+    "count_in_examples": 0
+   },
+   "freeformfinset/overridecg": {
+    "status": "used",
+    "why": "CG override",
+    "count_in_examples": 0
+   },
+   "freeformfinset/overridemass": {
+    "status": "used",
+    "why": "mass override",
+    "count_in_examples": 0
+   },
+   "freeformfinset/overridesubcomponentscd": {
+    "status": "read-only",
+    "why": "CD override covers the subtree: T12",
+    "count_in_examples": 0
+   },
+   "freeformfinset/overridesubcomponentscg": {
+    "status": "used",
+    "why": "CG override covers the subtree",
+    "count_in_examples": 0
+   },
+   "freeformfinset/overridesubcomponentsmass": {
+    "status": "used",
+    "why": "mass override covers the subtree",
+    "count_in_examples": 0
+   },
+   "freeformfinset/packedlength": {
+    "status": "used",
+    "why": "packed length (with an automatic radius: the packed volume is kept)",
+    "count_in_examples": 0
+   },
+   "freeformfinset/packedradius": {
+    "status": "used",
+    "why": "packed radius (auto: the inside of the parent)",
+    "count_in_examples": 0
+   },
+   "freeformfinset/position": {
+    "status": "ignored",
+    "why": "legacy copy of axialoffset (OpenRocket writes both)",
+    "count_in_examples": 7
+   },
+   "freeformfinset/position@type": {
+    "status": "ignored",
+    "why": "legacy copy of axialoffset",
+    "count_in_examples": 7
+   },
+   "freeformfinset/preset": {
+    "status": "read-only",
+    "why": "preset reference kept (manufacturer, part number)",
+    "count_in_examples": 0
+   },
+   "freeformfinset/preset@digest": {
+    "status": "ignored",
+    "why": "OpenRocket's internal preset digest",
+    "count_in_examples": 0
+   },
+   "freeformfinset/preset@manufacturer": {
+    "status": "read-only",
+    "why": "preset manufacturer",
+    "count_in_examples": 0
+   },
+   "freeformfinset/preset@partno": {
+    "status": "read-only",
+    "why": "preset part number",
+    "count_in_examples": 0
+   },
+   "freeformfinset/preset@type": {
+    "status": "read-only",
+    "why": "preset type",
+    "count_in_examples": 0
+   },
+   "freeformfinset/radialdirection": {
+    "status": "used",
+    "why": "radial direction (degrees)",
+    "count_in_examples": 0
+   },
+   "freeformfinset/radialposition": {
+    "status": "used",
+    "why": "radial position of an inner part",
+    "count_in_examples": 0
+   },
+   "freeformfinset/radiusoffset": {
+    "status": "used",
+    "why": "radial offset",
+    "count_in_examples": 7
+   },
+   "freeformfinset/radiusoffset@method": {
+    "status": "used",
+    "why": "radial offset method",
+    "count_in_examples": 7
+   },
+   "freeformfinset/rootchord": {
+    "status": "used",
+    "why": "root chord",
+    "count_in_examples": 0
+   },
+   "freeformfinset/rotation": {
+    "status": "read-only",
+    "why": "fin set rotation (degrees); equal to angleoffset in 24.12 files",
+    "count_in_examples": 7
+   },
+   "freeformfinset/sweepangle": {
+    "status": "read-only",
+    "why": "sweep angle (follows the length)",
+    "count_in_examples": 0
+   },
+   "freeformfinset/sweeplength": {
+    "status": "used",
+    "why": "sweep length",
+    "count_in_examples": 0
+   },
+   "freeformfinset/tabheight": {
+    "status": "used",
+    "why": "fin tab height",
+    "count_in_examples": 0
+   },
+   "freeformfinset/tablength": {
+    "status": "used",
+    "why": "fin tab length",
+    "count_in_examples": 0
+   },
+   "freeformfinset/tabposition": {
+    "status": "used",
+    "why": "fin tab position",
+    "count_in_examples": 0
+   },
+   "freeformfinset/tabposition@method": {
+    "status": "used",
+    "why": "fin tab position method",
+    "count_in_examples": 0
+   },
+   "freeformfinset/tabposition@relativeto": {
+    "status": "used",
+    "why": "fin tab position reference",
+    "count_in_examples": 0
+   },
+   "freeformfinset/thickness": {
+    "status": "used",
+    "why": "wall or fin thickness",
+    "count_in_examples": 7
+   },
+   "freeformfinset/tipchord": {
+    "status": "used",
+    "why": "tip chord",
+    "count_in_examples": 0
+   },
+   "innertube/angleoffset": {
+    "status": "used",
+    "why": "angle offset (degrees)",
+    "count_in_examples": 0
+   },
+   "innertube/angleoffset@method": {
+    "status": "read-only",
+    "why": "angle offset method",
+    "count_in_examples": 0
+   },
+   "innertube/appearance": {
+    "status": "ignored",
+    "why": "appearance and decals: T24 (3-D view)",
+    "count_in_examples": 10
+   },
+   "innertube/axialoffset": {
+    "status": "used",
+    "why": "axial position",
+    "count_in_examples": 24
+   },
+   "innertube/axialoffset@method": {
+    "status": "used",
+    "why": "axial position method",
+    "count_in_examples": 24
+   },
+   "innertube/clusterconfiguration": {
+    "status": "used",
+    "why": "cluster layout",
+    "count_in_examples": 24
+   },
+   "innertube/clusterrotation": {
+    "status": "used",
+    "why": "cluster rotation (degrees)",
+    "count_in_examples": 24
+   },
+   "innertube/clusterscale": {
+    "status": "used",
+    "why": "cluster spacing scale",
+    "count_in_examples": 24
+   },
+   "innertube/comment": {
+    "status": "read-only",
+    "why": "kept as the component's comment",
+    "count_in_examples": 1
+   },
+   "innertube/filled": {
+    "status": "used",
+    "why": "solid part",
+    "count_in_examples": 0
+   },
+   "innertube/finish": {
+    "status": "read-only",
+    "why": "surface finish: T12 roughness",
+    "count_in_examples": 0
+   },
+   "innertube/id": {
+    "status": "used",
+    "why": "component id (kept, links motors and deployments)",
+    "count_in_examples": 24
+   },
+   "innertube/insideappearance": {
+    "status": "ignored",
+    "why": "appearance: T24",
+    "count_in_examples": 0
+   },
+   "innertube/instancecount": {
+    "status": "used",
+    "why": "number of instances",
+    "count_in_examples": 0
+   },
+   "innertube/instanceseparation": {
+    "status": "used",
+    "why": "spacing of instances",
+    "count_in_examples": 0
+   },
+   "innertube/length": {
+    "status": "used",
+    "why": "length",
+    "count_in_examples": 24
+   },
+   "innertube/material": {
+    "status": "used",
+    "why": "material name, type and density",
+    "count_in_examples": 24
+   },
+   "innertube/material@density": {
+    "status": "used",
+    "why": "material density (SI for the type)",
+    "count_in_examples": 24
+   },
+   "innertube/material@group": {
+    "status": "ignored",
+    "why": "OpenRocket's material group label",
+    "count_in_examples": 24
+   },
+   "innertube/material@type": {
+    "status": "used",
+    "why": "material type",
+    "count_in_examples": 24
+   },
+   "innertube/motormount": {
+    "status": "used",
+    "why": "motor mount",
+    "count_in_examples": 21
+   },
+   "innertube/motormount/ignitionconfiguration": {
+    "status": "read-only",
+    "why": "ignition per configuration: T15",
+    "count_in_examples": 69
+   },
+   "innertube/motormount/ignitionconfiguration/ignitiondelay": {
+    "status": "read-only",
+    "why": "ignition delay: T15",
+    "count_in_examples": 69
+   },
+   "innertube/motormount/ignitionconfiguration/ignitionevent": {
+    "status": "read-only",
+    "why": "ignition event: T15",
+    "count_in_examples": 69
+   },
+   "innertube/motormount/ignitionconfiguration@configid": {
+    "status": "read-only",
+    "why": "configuration id",
+    "count_in_examples": 69
+   },
+   "innertube/motormount/ignitiondelay": {
+    "status": "read-only",
+    "why": "ignition delay: T15",
+    "count_in_examples": 21
+   },
+   "innertube/motormount/ignitionevent": {
+    "status": "read-only",
+    "why": "ignition event: T15",
+    "count_in_examples": 21
+   },
+   "innertube/motormount/motor": {
+    "status": "used",
+    "why": "motor per configuration",
+    "count_in_examples": 69
+   },
+   "innertube/motormount/motor/delay": {
+    "status": "used",
+    "why": "ejection delay",
+    "count_in_examples": 69
+   },
+   "innertube/motormount/motor/designation": {
+    "status": "used",
+    "why": "motor designation",
+    "count_in_examples": 69
+   },
+   "innertube/motormount/motor/diameter": {
+    "status": "used",
+    "why": "motor diameter",
+    "count_in_examples": 69
+   },
+   "innertube/motormount/motor/digest": {
+    "status": "read-only",
+    "why": "OpenRocket's curve digest",
+    "count_in_examples": 69
+   },
+   "innertube/motormount/motor/length": {
+    "status": "used",
+    "why": "motor length",
+    "count_in_examples": 69
+   },
+   "innertube/motormount/motor/manufacturer": {
+    "status": "used",
+    "why": "motor manufacturer",
+    "count_in_examples": 69
+   },
+   "innertube/motormount/motor/type": {
+    "status": "read-only",
+    "why": "motor type (single-use, reload, hybrid)",
+    "count_in_examples": 69
+   },
+   "innertube/motormount/motor@configid": {
+    "status": "used",
+    "why": "configuration id",
+    "count_in_examples": 69
+   },
+   "innertube/motormount/overhang": {
+    "status": "used",
+    "why": "motor overhang",
+    "count_in_examples": 21
+   },
+   "innertube/name": {
+    "status": "used",
+    "why": "component name",
+    "count_in_examples": 24
+   },
+   "innertube/outerradius": {
+    "status": "used",
+    "why": "outer radius",
+    "count_in_examples": 24
+   },
+   "innertube/overridecd": {
+    "status": "read-only",
+    "why": "CD override: T12",
+    "count_in_examples": 0
+   },
+   "innertube/overridecg": {
+    "status": "used",
+    "why": "CG override",
+    "count_in_examples": 0
+   },
+   "innertube/overridemass": {
+    "status": "used",
+    "why": "mass override",
+    "count_in_examples": 2
+   },
+   "innertube/overridesubcomponentscd": {
+    "status": "read-only",
+    "why": "CD override covers the subtree: T12",
+    "count_in_examples": 0
+   },
+   "innertube/overridesubcomponentscg": {
+    "status": "used",
+    "why": "CG override covers the subtree",
+    "count_in_examples": 0
+   },
+   "innertube/overridesubcomponentsmass": {
+    "status": "used",
+    "why": "mass override covers the subtree",
+    "count_in_examples": 2
+   },
+   "innertube/packedlength": {
+    "status": "used",
+    "why": "packed length (with an automatic radius: the packed volume is kept)",
+    "count_in_examples": 0
+   },
+   "innertube/packedradius": {
+    "status": "used",
+    "why": "packed radius (auto: the inside of the parent)",
+    "count_in_examples": 0
+   },
+   "innertube/position": {
+    "status": "ignored",
+    "why": "legacy copy of axialoffset (OpenRocket writes both)",
+    "count_in_examples": 24
+   },
+   "innertube/position@type": {
+    "status": "ignored",
+    "why": "legacy copy of axialoffset",
+    "count_in_examples": 24
+   },
+   "innertube/preset": {
+    "status": "read-only",
+    "why": "preset reference kept (manufacturer, part number)",
+    "count_in_examples": 0
+   },
+   "innertube/preset@digest": {
+    "status": "ignored",
+    "why": "OpenRocket's internal preset digest",
+    "count_in_examples": 0
+   },
+   "innertube/preset@manufacturer": {
+    "status": "read-only",
+    "why": "preset manufacturer",
+    "count_in_examples": 0
+   },
+   "innertube/preset@partno": {
+    "status": "read-only",
+    "why": "preset part number",
+    "count_in_examples": 0
+   },
+   "innertube/preset@type": {
+    "status": "read-only",
+    "why": "preset type",
+    "count_in_examples": 0
+   },
+   "innertube/radialdirection": {
+    "status": "used",
+    "why": "radial direction (degrees)",
+    "count_in_examples": 24
+   },
+   "innertube/radialposition": {
+    "status": "used",
+    "why": "radial position of an inner part",
+    "count_in_examples": 24
+   },
+   "innertube/radiusoffset": {
+    "status": "used",
+    "why": "radial offset",
+    "count_in_examples": 0
+   },
+   "innertube/radiusoffset@method": {
+    "status": "used",
+    "why": "radial offset method",
+    "count_in_examples": 0
+   },
+   "innertube/rotation": {
+    "status": "read-only",
+    "why": "fin set rotation (degrees); equal to angleoffset in 24.12 files",
+    "count_in_examples": 0
+   },
+   "innertube/thickness": {
+    "status": "used",
+    "why": "wall or fin thickness",
+    "count_in_examples": 24
+   },
+   "launchlug/angleoffset": {
+    "status": "used",
+    "why": "angle offset (degrees)",
+    "count_in_examples": 10
+   },
+   "launchlug/angleoffset@method": {
+    "status": "read-only",
+    "why": "angle offset method",
+    "count_in_examples": 10
+   },
+   "launchlug/appearance": {
+    "status": "ignored",
+    "why": "appearance and decals: T24 (3-D view)",
+    "count_in_examples": 4
+   },
+   "launchlug/axialoffset": {
+    "status": "used",
+    "why": "axial position",
+    "count_in_examples": 10
+   },
+   "launchlug/axialoffset@method": {
+    "status": "used",
+    "why": "axial position method",
+    "count_in_examples": 10
+   },
+   "launchlug/comment": {
+    "status": "read-only",
+    "why": "kept as the component's comment",
+    "count_in_examples": 0
+   },
+   "launchlug/filled": {
+    "status": "used",
+    "why": "solid part",
+    "count_in_examples": 0
+   },
+   "launchlug/finish": {
+    "status": "read-only",
+    "why": "surface finish: T12 roughness",
+    "count_in_examples": 10
+   },
+   "launchlug/id": {
+    "status": "used",
+    "why": "component id (kept, links motors and deployments)",
+    "count_in_examples": 10
+   },
+   "launchlug/insideappearance": {
+    "status": "ignored",
+    "why": "appearance: T24",
+    "count_in_examples": 0
+   },
+   "launchlug/instancecount": {
+    "status": "used",
+    "why": "number of instances",
+    "count_in_examples": 10
+   },
+   "launchlug/instanceseparation": {
+    "status": "used",
+    "why": "spacing of instances",
+    "count_in_examples": 10
+   },
+   "launchlug/length": {
+    "status": "used",
+    "why": "length",
+    "count_in_examples": 10
+   },
+   "launchlug/material": {
+    "status": "used",
+    "why": "material name, type and density",
+    "count_in_examples": 10
+   },
+   "launchlug/material@density": {
+    "status": "used",
+    "why": "material density (SI for the type)",
+    "count_in_examples": 10
+   },
+   "launchlug/material@group": {
+    "status": "ignored",
+    "why": "OpenRocket's material group label",
+    "count_in_examples": 10
+   },
+   "launchlug/material@type": {
+    "status": "used",
+    "why": "material type",
+    "count_in_examples": 10
+   },
+   "launchlug/name": {
+    "status": "used",
+    "why": "component name",
+    "count_in_examples": 10
+   },
+   "launchlug/overridecd": {
+    "status": "read-only",
+    "why": "CD override: T12",
+    "count_in_examples": 0
+   },
+   "launchlug/overridecg": {
+    "status": "used",
+    "why": "CG override",
+    "count_in_examples": 0
+   },
+   "launchlug/overridemass": {
+    "status": "used",
+    "why": "mass override",
+    "count_in_examples": 0
+   },
+   "launchlug/overridesubcomponentscd": {
+    "status": "read-only",
+    "why": "CD override covers the subtree: T12",
+    "count_in_examples": 0
+   },
+   "launchlug/overridesubcomponentscg": {
+    "status": "used",
+    "why": "CG override covers the subtree",
+    "count_in_examples": 0
+   },
+   "launchlug/overridesubcomponentsmass": {
+    "status": "used",
+    "why": "mass override covers the subtree",
+    "count_in_examples": 0
+   },
+   "launchlug/packedlength": {
+    "status": "used",
+    "why": "packed length (with an automatic radius: the packed volume is kept)",
+    "count_in_examples": 0
+   },
+   "launchlug/packedradius": {
+    "status": "used",
+    "why": "packed radius (auto: the inside of the parent)",
+    "count_in_examples": 0
+   },
+   "launchlug/position": {
+    "status": "ignored",
+    "why": "legacy copy of axialoffset (OpenRocket writes both)",
+    "count_in_examples": 10
+   },
+   "launchlug/position@type": {
+    "status": "ignored",
+    "why": "legacy copy of axialoffset",
+    "count_in_examples": 10
+   },
+   "launchlug/preset": {
+    "status": "read-only",
+    "why": "preset reference kept (manufacturer, part number)",
+    "count_in_examples": 0
+   },
+   "launchlug/preset@digest": {
+    "status": "ignored",
+    "why": "OpenRocket's internal preset digest",
+    "count_in_examples": 0
+   },
+   "launchlug/preset@manufacturer": {
+    "status": "read-only",
+    "why": "preset manufacturer",
+    "count_in_examples": 0
+   },
+   "launchlug/preset@partno": {
+    "status": "read-only",
+    "why": "preset part number",
+    "count_in_examples": 0
+   },
+   "launchlug/preset@type": {
+    "status": "read-only",
+    "why": "preset type",
+    "count_in_examples": 0
+   },
+   "launchlug/radialdirection": {
+    "status": "used",
+    "why": "radial direction (degrees)",
+    "count_in_examples": 10
+   },
+   "launchlug/radialposition": {
+    "status": "used",
+    "why": "radial position of an inner part",
+    "count_in_examples": 0
+   },
+   "launchlug/radius": {
+    "status": "used",
+    "why": "outer radius",
+    "count_in_examples": 10
+   },
+   "launchlug/radiusoffset": {
+    "status": "used",
+    "why": "radial offset",
+    "count_in_examples": 0
+   },
+   "launchlug/radiusoffset@method": {
+    "status": "used",
+    "why": "radial offset method",
+    "count_in_examples": 0
+   },
+   "launchlug/rotation": {
+    "status": "read-only",
+    "why": "fin set rotation (degrees); equal to angleoffset in 24.12 files",
+    "count_in_examples": 0
+   },
+   "launchlug/thickness": {
+    "status": "used",
+    "why": "wall or fin thickness",
+    "count_in_examples": 10
+   },
+   "masscomponent/angleoffset": {
+    "status": "used",
+    "why": "angle offset (degrees)",
+    "count_in_examples": 0
+   },
+   "masscomponent/angleoffset@method": {
+    "status": "read-only",
+    "why": "angle offset method",
+    "count_in_examples": 0
+   },
+   "masscomponent/appearance": {
+    "status": "ignored",
+    "why": "appearance and decals: T24 (3-D view)",
+    "count_in_examples": 1
+   },
+   "masscomponent/axialoffset": {
+    "status": "used",
+    "why": "axial position",
+    "count_in_examples": 21
+   },
+   "masscomponent/axialoffset@method": {
+    "status": "used",
+    "why": "axial position method",
+    "count_in_examples": 21
+   },
+   "masscomponent/comment": {
+    "status": "read-only",
+    "why": "kept as the component's comment",
+    "count_in_examples": 0
+   },
+   "masscomponent/filled": {
+    "status": "used",
+    "why": "solid part",
+    "count_in_examples": 0
+   },
+   "masscomponent/finish": {
+    "status": "read-only",
+    "why": "surface finish: T12 roughness",
+    "count_in_examples": 0
+   },
+   "masscomponent/id": {
+    "status": "used",
+    "why": "component id (kept, links motors and deployments)",
+    "count_in_examples": 21
+   },
+   "masscomponent/insideappearance": {
+    "status": "ignored",
+    "why": "appearance: T24",
+    "count_in_examples": 0
+   },
+   "masscomponent/instancecount": {
+    "status": "used",
+    "why": "number of instances",
+    "count_in_examples": 0
+   },
+   "masscomponent/instanceseparation": {
+    "status": "used",
+    "why": "spacing of instances",
+    "count_in_examples": 0
+   },
+   "masscomponent/length": {
+    "status": "used",
+    "why": "length",
+    "count_in_examples": 0
+   },
+   "masscomponent/mass": {
+    "status": "used",
+    "why": "mass",
+    "count_in_examples": 21
+   },
+   "masscomponent/masscomponenttype": {
+    "status": "read-only",
+    "why": "kind of mass component",
+    "count_in_examples": 21
+   },
+   "masscomponent/material": {
+    "status": "used",
+    "why": "material name, type and density",
+    "count_in_examples": 0
+   },
+   "masscomponent/material@density": {
+    "status": "used",
+    "why": "material density (SI for the type)",
+    "count_in_examples": 0
+   },
+   "masscomponent/material@group": {
+    "status": "ignored",
+    "why": "OpenRocket's material group label",
+    "count_in_examples": 0
+   },
+   "masscomponent/material@type": {
+    "status": "used",
+    "why": "material type",
+    "count_in_examples": 0
+   },
+   "masscomponent/name": {
+    "status": "used",
+    "why": "component name",
+    "count_in_examples": 21
+   },
+   "masscomponent/overridecd": {
+    "status": "read-only",
+    "why": "CD override: T12",
+    "count_in_examples": 0
+   },
+   "masscomponent/overridecg": {
+    "status": "used",
+    "why": "CG override",
+    "count_in_examples": 0
+   },
+   "masscomponent/overridemass": {
+    "status": "used",
+    "why": "mass override",
+    "count_in_examples": 0
+   },
+   "masscomponent/overridesubcomponentscd": {
+    "status": "read-only",
+    "why": "CD override covers the subtree: T12",
+    "count_in_examples": 0
+   },
+   "masscomponent/overridesubcomponentscg": {
+    "status": "used",
+    "why": "CG override covers the subtree",
+    "count_in_examples": 0
+   },
+   "masscomponent/overridesubcomponentsmass": {
+    "status": "used",
+    "why": "mass override covers the subtree",
+    "count_in_examples": 0
+   },
+   "masscomponent/packedlength": {
+    "status": "used",
+    "why": "packed length (with an automatic radius: the packed volume is kept)",
+    "count_in_examples": 21
+   },
+   "masscomponent/packedradius": {
+    "status": "used",
+    "why": "packed radius (auto: the inside of the parent)",
+    "count_in_examples": 21
+   },
+   "masscomponent/position": {
+    "status": "ignored",
+    "why": "legacy copy of axialoffset (OpenRocket writes both)",
+    "count_in_examples": 21
+   },
+   "masscomponent/position@type": {
+    "status": "ignored",
+    "why": "legacy copy of axialoffset",
+    "count_in_examples": 21
+   },
+   "masscomponent/preset": {
+    "status": "read-only",
+    "why": "preset reference kept (manufacturer, part number)",
+    "count_in_examples": 0
+   },
+   "masscomponent/preset@digest": {
+    "status": "ignored",
+    "why": "OpenRocket's internal preset digest",
+    "count_in_examples": 0
+   },
+   "masscomponent/preset@manufacturer": {
+    "status": "read-only",
+    "why": "preset manufacturer",
+    "count_in_examples": 0
+   },
+   "masscomponent/preset@partno": {
+    "status": "read-only",
+    "why": "preset part number",
+    "count_in_examples": 0
+   },
+   "masscomponent/preset@type": {
+    "status": "read-only",
+    "why": "preset type",
+    "count_in_examples": 0
+   },
+   "masscomponent/radialdirection": {
+    "status": "used",
+    "why": "radial direction (degrees)",
+    "count_in_examples": 21
+   },
+   "masscomponent/radialposition": {
+    "status": "used",
+    "why": "radial position of an inner part",
+    "count_in_examples": 21
+   },
+   "masscomponent/radiusoffset": {
+    "status": "used",
+    "why": "radial offset",
+    "count_in_examples": 0
+   },
+   "masscomponent/radiusoffset@method": {
+    "status": "used",
+    "why": "radial offset method",
+    "count_in_examples": 0
+   },
+   "masscomponent/rotation": {
+    "status": "read-only",
+    "why": "fin set rotation (degrees); equal to angleoffset in 24.12 files",
+    "count_in_examples": 0
+   },
+   "masscomponent/thickness": {
+    "status": "used",
+    "why": "wall or fin thickness",
+    "count_in_examples": 0
+   },
+   "nosecone/aftradius": {
+    "status": "used",
+    "why": "base radius (auto or value)",
+    "count_in_examples": 22
+   },
+   "nosecone/aftshouldercapped": {
+    "status": "used",
+    "why": "aft shoulder capped",
+    "count_in_examples": 22
+   },
+   "nosecone/aftshoulderlength": {
+    "status": "used",
+    "why": "aft shoulder length",
+    "count_in_examples": 22
+   },
+   "nosecone/aftshoulderradius": {
+    "status": "used",
+    "why": "aft shoulder radius",
+    "count_in_examples": 22
+   },
+   "nosecone/aftshoulderthickness": {
+    "status": "used",
+    "why": "aft shoulder thickness",
+    "count_in_examples": 22
+   },
+   "nosecone/angleoffset": {
+    "status": "used",
+    "why": "angle offset (degrees)",
+    "count_in_examples": 0
+   },
+   "nosecone/angleoffset@method": {
+    "status": "read-only",
+    "why": "angle offset method",
+    "count_in_examples": 0
+   },
+   "nosecone/appearance": {
+    "status": "ignored",
+    "why": "appearance and decals: T24 (3-D view)",
+    "count_in_examples": 20
+   },
+   "nosecone/axialoffset": {
+    "status": "used",
+    "why": "axial position",
+    "count_in_examples": 0
+   },
+   "nosecone/axialoffset@method": {
+    "status": "used",
+    "why": "axial position method",
+    "count_in_examples": 0
+   },
+   "nosecone/comment": {
+    "status": "read-only",
+    "why": "kept as the component's comment",
+    "count_in_examples": 1
+   },
+   "nosecone/filled": {
+    "status": "used",
+    "why": "solid part",
+    "count_in_examples": 0
+   },
+   "nosecone/finish": {
+    "status": "read-only",
+    "why": "surface finish: T12 roughness",
+    "count_in_examples": 22
+   },
+   "nosecone/foreradius": {
+    "status": "used",
+    "why": "fore radius (flipped)",
+    "count_in_examples": 0
+   },
+   "nosecone/foreshouldercapped": {
+    "status": "used",
+    "why": "fore shoulder capped",
+    "count_in_examples": 0
+   },
+   "nosecone/foreshoulderlength": {
+    "status": "used",
+    "why": "fore shoulder length",
+    "count_in_examples": 0
+   },
+   "nosecone/foreshoulderradius": {
+    "status": "used",
+    "why": "fore shoulder radius",
+    "count_in_examples": 0
+   },
+   "nosecone/foreshoulderthickness": {
+    "status": "used",
+    "why": "fore shoulder thickness",
+    "count_in_examples": 0
+   },
+   "nosecone/id": {
+    "status": "used",
+    "why": "component id (kept, links motors and deployments)",
+    "count_in_examples": 22
+   },
+   "nosecone/insideappearance": {
+    "status": "ignored",
+    "why": "appearance: T24",
+    "count_in_examples": 2
+   },
+   "nosecone/instancecount": {
+    "status": "used",
+    "why": "number of instances",
+    "count_in_examples": 0
+   },
+   "nosecone/instanceseparation": {
+    "status": "used",
+    "why": "spacing of instances",
+    "count_in_examples": 0
+   },
+   "nosecone/isflipped": {
+    "status": "used",
+    "why": "nose cone used as a tail cone",
+    "count_in_examples": 22
+   },
+   "nosecone/length": {
+    "status": "used",
+    "why": "length",
+    "count_in_examples": 22
+   },
+   "nosecone/material": {
+    "status": "used",
+    "why": "material name, type and density",
+    "count_in_examples": 22
+   },
+   "nosecone/material@density": {
+    "status": "used",
+    "why": "material density (SI for the type)",
+    "count_in_examples": 22
+   },
+   "nosecone/material@group": {
+    "status": "ignored",
+    "why": "OpenRocket's material group label",
+    "count_in_examples": 22
+   },
+   "nosecone/material@type": {
+    "status": "used",
+    "why": "material type",
+    "count_in_examples": 22
+   },
+   "nosecone/name": {
+    "status": "used",
+    "why": "component name",
+    "count_in_examples": 22
+   },
+   "nosecone/overridecd": {
+    "status": "read-only",
+    "why": "CD override: T12",
+    "count_in_examples": 0
+   },
+   "nosecone/overridecg": {
+    "status": "used",
+    "why": "CG override",
+    "count_in_examples": 0
+   },
+   "nosecone/overridemass": {
+    "status": "used",
+    "why": "mass override",
+    "count_in_examples": 2
+   },
+   "nosecone/overridesubcomponentscd": {
+    "status": "read-only",
+    "why": "CD override covers the subtree: T12",
+    "count_in_examples": 0
+   },
+   "nosecone/overridesubcomponentscg": {
+    "status": "used",
+    "why": "CG override covers the subtree",
+    "count_in_examples": 0
+   },
+   "nosecone/overridesubcomponentsmass": {
+    "status": "used",
+    "why": "mass override covers the subtree",
+    "count_in_examples": 2
+   },
+   "nosecone/packedlength": {
+    "status": "used",
+    "why": "packed length (with an automatic radius: the packed volume is kept)",
+    "count_in_examples": 0
+   },
+   "nosecone/packedradius": {
+    "status": "used",
+    "why": "packed radius (auto: the inside of the parent)",
+    "count_in_examples": 0
+   },
+   "nosecone/position": {
+    "status": "ignored",
+    "why": "legacy copy of axialoffset (OpenRocket writes both)",
+    "count_in_examples": 0
+   },
+   "nosecone/position@type": {
+    "status": "ignored",
+    "why": "legacy copy of axialoffset",
+    "count_in_examples": 0
+   },
+   "nosecone/preset": {
+    "status": "read-only",
+    "why": "preset reference kept (manufacturer, part number)",
+    "count_in_examples": 0
+   },
+   "nosecone/preset@digest": {
+    "status": "ignored",
+    "why": "OpenRocket's internal preset digest",
+    "count_in_examples": 0
+   },
+   "nosecone/preset@manufacturer": {
+    "status": "read-only",
+    "why": "preset manufacturer",
+    "count_in_examples": 0
+   },
+   "nosecone/preset@partno": {
+    "status": "read-only",
+    "why": "preset part number",
+    "count_in_examples": 0
+   },
+   "nosecone/preset@type": {
+    "status": "read-only",
+    "why": "preset type",
+    "count_in_examples": 0
+   },
+   "nosecone/radialdirection": {
+    "status": "used",
+    "why": "radial direction (degrees)",
+    "count_in_examples": 0
+   },
+   "nosecone/radialposition": {
+    "status": "used",
+    "why": "radial position of an inner part",
+    "count_in_examples": 0
+   },
+   "nosecone/radiusoffset": {
+    "status": "used",
+    "why": "radial offset",
+    "count_in_examples": 0
+   },
+   "nosecone/radiusoffset@method": {
+    "status": "used",
+    "why": "radial offset method",
+    "count_in_examples": 0
+   },
+   "nosecone/rotation": {
+    "status": "read-only",
+    "why": "fin set rotation (degrees); equal to angleoffset in 24.12 files",
+    "count_in_examples": 0
+   },
+   "nosecone/shape": {
+    "status": "used",
+    "why": "shape",
+    "count_in_examples": 22
+   },
+   "nosecone/shapeclipped": {
+    "status": "used",
+    "why": "clipped profile",
+    "count_in_examples": 3
+   },
+   "nosecone/shapeparameter": {
+    "status": "used",
+    "why": "shape parameter",
+    "count_in_examples": 18
+   },
+   "nosecone/thickness": {
+    "status": "used",
+    "why": "wall or fin thickness",
+    "count_in_examples": 22
+   },
+   "parachute/angleoffset": {
+    "status": "used",
+    "why": "angle offset (degrees)",
+    "count_in_examples": 0
+   },
+   "parachute/angleoffset@method": {
+    "status": "read-only",
+    "why": "angle offset method",
+    "count_in_examples": 0
+   },
+   "parachute/appearance": {
+    "status": "ignored",
+    "why": "appearance and decals: T24 (3-D view)",
+    "count_in_examples": 1
+   },
+   "parachute/axialoffset": {
+    "status": "used",
+    "why": "axial position",
+    "count_in_examples": 28
+   },
+   "parachute/axialoffset@method": {
+    "status": "used",
+    "why": "axial position method",
+    "count_in_examples": 28
+   },
+   "parachute/cd": {
+    "status": "used",
+    "why": "drag coefficient (auto: 0.8 parachute, correlation streamer; T14)",
+    "count_in_examples": 28
+   },
+   "parachute/comment": {
+    "status": "read-only",
+    "why": "kept as the component's comment",
+    "count_in_examples": 0
+   },
+   "parachute/deployaltitude": {
+    "status": "used",
+    "why": "deployment altitude (T14)",
+    "count_in_examples": 28
+   },
+   "parachute/deploydelay": {
+    "status": "used",
+    "why": "deployment delay (T14)",
+    "count_in_examples": 28
+   },
+   "parachute/deployevent": {
+    "status": "used",
+    "why": "deployment event (T14 recovery events)",
+    "count_in_examples": 28
+   },
+   "parachute/deploymentconfiguration": {
+    "status": "used",
+    "why": "deployment per configuration (T14)",
+    "count_in_examples": 17
+   },
+   "parachute/deploymentconfiguration/deployaltitude": {
+    "status": "used",
+    "why": "deployment altitude per configuration",
+    "count_in_examples": 17
+   },
+   "parachute/deploymentconfiguration/deploydelay": {
+    "status": "used",
+    "why": "deployment delay per configuration",
+    "count_in_examples": 17
+   },
+   "parachute/deploymentconfiguration/deployevent": {
+    "status": "used",
+    "why": "deployment event per configuration",
+    "count_in_examples": 17
+   },
+   "parachute/deploymentconfiguration@configid": {
+    "status": "used",
+    "why": "configuration id",
+    "count_in_examples": 17
+   },
+   "parachute/diameter": {
+    "status": "used",
+    "why": "canopy diameter",
+    "count_in_examples": 28
+   },
+   "parachute/filled": {
+    "status": "used",
+    "why": "solid part",
+    "count_in_examples": 0
+   },
+   "parachute/finish": {
+    "status": "read-only",
+    "why": "surface finish: T12 roughness",
+    "count_in_examples": 0
+   },
+   "parachute/id": {
+    "status": "used",
+    "why": "component id (kept, links motors and deployments)",
+    "count_in_examples": 28
+   },
+   "parachute/insideappearance": {
+    "status": "ignored",
+    "why": "appearance: T24",
+    "count_in_examples": 0
+   },
+   "parachute/instancecount": {
+    "status": "used",
+    "why": "number of instances",
+    "count_in_examples": 0
+   },
+   "parachute/instanceseparation": {
+    "status": "used",
+    "why": "spacing of instances",
+    "count_in_examples": 0
+   },
+   "parachute/length": {
+    "status": "used",
+    "why": "length",
+    "count_in_examples": 0
+   },
+   "parachute/linecount": {
+    "status": "used",
+    "why": "number of lines",
+    "count_in_examples": 28
+   },
+   "parachute/linelength": {
+    "status": "used",
+    "why": "line length",
+    "count_in_examples": 28
+   },
+   "parachute/linematerial": {
+    "status": "used",
+    "why": "line material",
+    "count_in_examples": 28
+   },
+   "parachute/linematerial@density": {
+    "status": "used",
+    "why": "line material density",
+    "count_in_examples": 28
+   },
+   "parachute/linematerial@group": {
+    "status": "ignored",
+    "why": "OpenRocket's group label",
+    "count_in_examples": 28
+   },
+   "parachute/linematerial@type": {
+    "status": "used",
+    "why": "line material type",
+    "count_in_examples": 28
+   },
+   "parachute/material": {
+    "status": "used",
+    "why": "material name, type and density",
+    "count_in_examples": 28
+   },
+   "parachute/material@density": {
+    "status": "used",
+    "why": "material density (SI for the type)",
+    "count_in_examples": 28
+   },
+   "parachute/material@group": {
+    "status": "ignored",
+    "why": "OpenRocket's material group label",
+    "count_in_examples": 28
+   },
+   "parachute/material@type": {
+    "status": "used",
+    "why": "material type",
+    "count_in_examples": 28
+   },
+   "parachute/name": {
+    "status": "used",
+    "why": "component name",
+    "count_in_examples": 28
+   },
+   "parachute/overridecd": {
+    "status": "read-only",
+    "why": "CD override: T12",
+    "count_in_examples": 0
+   },
+   "parachute/overridecg": {
+    "status": "used",
+    "why": "CG override",
+    "count_in_examples": 0
+   },
+   "parachute/overridemass": {
+    "status": "used",
+    "why": "mass override",
+    "count_in_examples": 11
+   },
+   "parachute/overridesubcomponentscd": {
+    "status": "read-only",
+    "why": "CD override covers the subtree: T12",
+    "count_in_examples": 0
+   },
+   "parachute/overridesubcomponentscg": {
+    "status": "used",
+    "why": "CG override covers the subtree",
+    "count_in_examples": 0
+   },
+   "parachute/overridesubcomponentsmass": {
+    "status": "used",
+    "why": "mass override covers the subtree",
+    "count_in_examples": 11
+   },
+   "parachute/packedlength": {
+    "status": "used",
+    "why": "packed length (with an automatic radius: the packed volume is kept)",
+    "count_in_examples": 28
+   },
+   "parachute/packedradius": {
+    "status": "used",
+    "why": "packed radius (auto: the inside of the parent)",
+    "count_in_examples": 28
+   },
+   "parachute/position": {
+    "status": "ignored",
+    "why": "legacy copy of axialoffset (OpenRocket writes both)",
+    "count_in_examples": 28
+   },
+   "parachute/position@type": {
+    "status": "ignored",
+    "why": "legacy copy of axialoffset",
+    "count_in_examples": 28
+   },
+   "parachute/preset": {
+    "status": "read-only",
+    "why": "preset reference kept (manufacturer, part number)",
+    "count_in_examples": 2
+   },
+   "parachute/preset@digest": {
+    "status": "ignored",
+    "why": "OpenRocket's internal preset digest",
+    "count_in_examples": 2
+   },
+   "parachute/preset@manufacturer": {
+    "status": "read-only",
+    "why": "preset manufacturer",
+    "count_in_examples": 2
+   },
+   "parachute/preset@partno": {
+    "status": "read-only",
+    "why": "preset part number",
+    "count_in_examples": 2
+   },
+   "parachute/preset@type": {
+    "status": "read-only",
+    "why": "preset type",
+    "count_in_examples": 2
+   },
+   "parachute/radialdirection": {
+    "status": "used",
+    "why": "radial direction (degrees)",
+    "count_in_examples": 28
+   },
+   "parachute/radialposition": {
+    "status": "used",
+    "why": "radial position of an inner part",
+    "count_in_examples": 28
+   },
+   "parachute/radiusoffset": {
+    "status": "used",
+    "why": "radial offset",
+    "count_in_examples": 0
+   },
+   "parachute/radiusoffset@method": {
+    "status": "used",
+    "why": "radial offset method",
+    "count_in_examples": 0
+   },
+   "parachute/rotation": {
+    "status": "read-only",
+    "why": "fin set rotation (degrees); equal to angleoffset in 24.12 files",
+    "count_in_examples": 0
+   },
+   "parachute/spillholediameter": {
+    "status": "unsupported",
+    "why": "spill hole (not in the model; canopy counted full)",
+    "count_in_examples": 0
+   },
+   "parachute/thickness": {
+    "status": "used",
+    "why": "wall or fin thickness",
+    "count_in_examples": 0
+   },
+   "parallelstage/angleoffset": {
+    "status": "used",
+    "why": "angle offset (degrees)",
+    "count_in_examples": 1
+   },
+   "parallelstage/angleoffset@method": {
+    "status": "read-only",
+    "why": "angle offset method",
+    "count_in_examples": 1
+   },
+   "parallelstage/appearance": {
+    "status": "ignored",
+    "why": "appearance and decals: T24 (3-D view)",
+    "count_in_examples": 0
+   },
+   "parallelstage/axialoffset": {
+    "status": "used",
+    "why": "axial position",
+    "count_in_examples": 1
+   },
+   "parallelstage/axialoffset@method": {
+    "status": "used",
+    "why": "axial position method",
+    "count_in_examples": 1
+   },
+   "parallelstage/comment": {
+    "status": "read-only",
+    "why": "kept as the component's comment",
+    "count_in_examples": 0
+   },
+   "parallelstage/filled": {
+    "status": "used",
+    "why": "solid part",
+    "count_in_examples": 0
+   },
+   "parallelstage/finish": {
+    "status": "read-only",
+    "why": "surface finish: T12 roughness",
+    "count_in_examples": 0
+   },
+   "parallelstage/id": {
+    "status": "used",
+    "why": "component id (kept, links motors and deployments)",
+    "count_in_examples": 1
+   },
+   "parallelstage/insideappearance": {
+    "status": "ignored",
+    "why": "appearance: T24",
+    "count_in_examples": 0
+   },
+   "parallelstage/instancecount": {
+    "status": "used",
+    "why": "number of instances",
+    "count_in_examples": 1
+   },
+   "parallelstage/instanceseparation": {
+    "status": "used",
+    "why": "spacing of instances",
+    "count_in_examples": 0
+   },
+   "parallelstage/length": {
+    "status": "used",
+    "why": "length",
+    "count_in_examples": 0
+   },
+   "parallelstage/material": {
+    "status": "used",
+    "why": "material name, type and density",
+    "count_in_examples": 0
+   },
+   "parallelstage/material@density": {
+    "status": "used",
+    "why": "material density (SI for the type)",
+    "count_in_examples": 0
+   },
+   "parallelstage/material@group": {
+    "status": "ignored",
+    "why": "OpenRocket's material group label",
+    "count_in_examples": 0
+   },
+   "parallelstage/material@type": {
+    "status": "used",
+    "why": "material type",
+    "count_in_examples": 0
+   },
+   "parallelstage/name": {
+    "status": "used",
+    "why": "component name",
+    "count_in_examples": 1
+   },
+   "parallelstage/overridecd": {
+    "status": "read-only",
+    "why": "CD override: T12",
+    "count_in_examples": 0
+   },
+   "parallelstage/overridecg": {
+    "status": "used",
+    "why": "CG override",
+    "count_in_examples": 0
+   },
+   "parallelstage/overridemass": {
+    "status": "used",
+    "why": "mass override",
+    "count_in_examples": 0
+   },
+   "parallelstage/overridesubcomponentscd": {
+    "status": "read-only",
+    "why": "CD override covers the subtree: T12",
+    "count_in_examples": 0
+   },
+   "parallelstage/overridesubcomponentscg": {
+    "status": "used",
+    "why": "CG override covers the subtree",
+    "count_in_examples": 0
+   },
+   "parallelstage/overridesubcomponentsmass": {
+    "status": "used",
+    "why": "mass override covers the subtree",
+    "count_in_examples": 0
+   },
+   "parallelstage/packedlength": {
+    "status": "used",
+    "why": "packed length (with an automatic radius: the packed volume is kept)",
+    "count_in_examples": 0
+   },
+   "parallelstage/packedradius": {
+    "status": "used",
+    "why": "packed radius (auto: the inside of the parent)",
+    "count_in_examples": 0
+   },
+   "parallelstage/position": {
+    "status": "ignored",
+    "why": "legacy copy of axialoffset (OpenRocket writes both)",
+    "count_in_examples": 1
+   },
+   "parallelstage/position@type": {
+    "status": "ignored",
+    "why": "legacy copy of axialoffset",
+    "count_in_examples": 1
+   },
+   "parallelstage/preset": {
+    "status": "read-only",
+    "why": "preset reference kept (manufacturer, part number)",
+    "count_in_examples": 0
+   },
+   "parallelstage/preset@digest": {
+    "status": "ignored",
+    "why": "OpenRocket's internal preset digest",
+    "count_in_examples": 0
+   },
+   "parallelstage/preset@manufacturer": {
+    "status": "read-only",
+    "why": "preset manufacturer",
+    "count_in_examples": 0
+   },
+   "parallelstage/preset@partno": {
+    "status": "read-only",
+    "why": "preset part number",
+    "count_in_examples": 0
+   },
+   "parallelstage/preset@type": {
+    "status": "read-only",
+    "why": "preset type",
+    "count_in_examples": 0
+   },
+   "parallelstage/radialdirection": {
+    "status": "used",
+    "why": "radial direction (degrees)",
+    "count_in_examples": 0
+   },
+   "parallelstage/radialposition": {
+    "status": "used",
+    "why": "radial position of an inner part",
+    "count_in_examples": 0
+   },
+   "parallelstage/radiusoffset": {
+    "status": "used",
+    "why": "radial offset",
+    "count_in_examples": 1
+   },
+   "parallelstage/radiusoffset@method": {
+    "status": "used",
+    "why": "radial offset method",
+    "count_in_examples": 1
+   },
+   "parallelstage/rotation": {
+    "status": "read-only",
+    "why": "fin set rotation (degrees); equal to angleoffset in 24.12 files",
+    "count_in_examples": 0
+   },
+   "parallelstage/separationaltitude": {
+    "status": "read-only",
+    "why": "separation altitude: T23",
+    "count_in_examples": 1
+   },
+   "parallelstage/separationconfiguration": {
+    "status": "read-only",
+    "why": "separation per configuration: T23",
+    "count_in_examples": 1
+   },
+   "parallelstage/separationconfiguration/separationaltitude": {
+    "status": "read-only",
+    "why": "separation altitude per configuration",
+    "count_in_examples": 1
+   },
+   "parallelstage/separationconfiguration/separationdelay": {
+    "status": "read-only",
+    "why": "separation delay per configuration",
+    "count_in_examples": 1
+   },
+   "parallelstage/separationconfiguration/separationevent": {
+    "status": "read-only",
+    "why": "separation event per configuration",
+    "count_in_examples": 1
+   },
+   "parallelstage/separationconfiguration@configid": {
+    "status": "read-only",
+    "why": "configuration id",
+    "count_in_examples": 1
+   },
+   "parallelstage/separationdelay": {
+    "status": "read-only",
+    "why": "separation delay: T23",
+    "count_in_examples": 1
+   },
+   "parallelstage/separationevent": {
+    "status": "read-only",
+    "why": "separation event: T23",
+    "count_in_examples": 1
+   },
+   "parallelstage/thickness": {
+    "status": "used",
+    "why": "wall or fin thickness",
+    "count_in_examples": 0
+   },
+   "podset/angleoffset": {
+    "status": "used",
+    "why": "angle offset (degrees)",
+    "count_in_examples": 5
+   },
+   "podset/angleoffset@method": {
+    "status": "read-only",
+    "why": "angle offset method",
+    "count_in_examples": 5
+   },
+   "podset/appearance": {
+    "status": "ignored",
+    "why": "appearance and decals: T24 (3-D view)",
+    "count_in_examples": 0
+   },
+   "podset/axialoffset": {
+    "status": "used",
+    "why": "axial position",
+    "count_in_examples": 5
+   },
+   "podset/axialoffset@method": {
+    "status": "used",
+    "why": "axial position method",
+    "count_in_examples": 5
+   },
+   "podset/comment": {
+    "status": "read-only",
+    "why": "kept as the component's comment",
+    "count_in_examples": 0
+   },
+   "podset/filled": {
+    "status": "used",
+    "why": "solid part",
+    "count_in_examples": 0
+   },
+   "podset/finish": {
+    "status": "read-only",
+    "why": "surface finish: T12 roughness",
+    "count_in_examples": 0
+   },
+   "podset/id": {
+    "status": "used",
+    "why": "component id (kept, links motors and deployments)",
+    "count_in_examples": 5
+   },
+   "podset/insideappearance": {
+    "status": "ignored",
+    "why": "appearance: T24",
+    "count_in_examples": 0
+   },
+   "podset/instancecount": {
+    "status": "used",
+    "why": "number of instances",
+    "count_in_examples": 5
+   },
+   "podset/instanceseparation": {
+    "status": "used",
+    "why": "spacing of instances",
+    "count_in_examples": 0
+   },
+   "podset/length": {
+    "status": "used",
+    "why": "length",
+    "count_in_examples": 0
+   },
+   "podset/material": {
+    "status": "used",
+    "why": "material name, type and density",
+    "count_in_examples": 0
+   },
+   "podset/material@density": {
+    "status": "used",
+    "why": "material density (SI for the type)",
+    "count_in_examples": 0
+   },
+   "podset/material@group": {
+    "status": "ignored",
+    "why": "OpenRocket's material group label",
+    "count_in_examples": 0
+   },
+   "podset/material@type": {
+    "status": "used",
+    "why": "material type",
+    "count_in_examples": 0
+   },
+   "podset/name": {
+    "status": "used",
+    "why": "component name",
+    "count_in_examples": 5
+   },
+   "podset/overridecd": {
+    "status": "read-only",
+    "why": "CD override: T12",
+    "count_in_examples": 0
+   },
+   "podset/overridecg": {
+    "status": "used",
+    "why": "CG override",
+    "count_in_examples": 0
+   },
+   "podset/overridemass": {
+    "status": "used",
+    "why": "mass override",
+    "count_in_examples": 0
+   },
+   "podset/overridesubcomponentscd": {
+    "status": "read-only",
+    "why": "CD override covers the subtree: T12",
+    "count_in_examples": 0
+   },
+   "podset/overridesubcomponentscg": {
+    "status": "used",
+    "why": "CG override covers the subtree",
+    "count_in_examples": 0
+   },
+   "podset/overridesubcomponentsmass": {
+    "status": "used",
+    "why": "mass override covers the subtree",
+    "count_in_examples": 0
+   },
+   "podset/packedlength": {
+    "status": "used",
+    "why": "packed length (with an automatic radius: the packed volume is kept)",
+    "count_in_examples": 0
+   },
+   "podset/packedradius": {
+    "status": "used",
+    "why": "packed radius (auto: the inside of the parent)",
+    "count_in_examples": 0
+   },
+   "podset/position": {
+    "status": "ignored",
+    "why": "legacy copy of axialoffset (OpenRocket writes both)",
+    "count_in_examples": 5
+   },
+   "podset/position@type": {
+    "status": "ignored",
+    "why": "legacy copy of axialoffset",
+    "count_in_examples": 5
+   },
+   "podset/preset": {
+    "status": "read-only",
+    "why": "preset reference kept (manufacturer, part number)",
+    "count_in_examples": 0
+   },
+   "podset/preset@digest": {
+    "status": "ignored",
+    "why": "OpenRocket's internal preset digest",
+    "count_in_examples": 0
+   },
+   "podset/preset@manufacturer": {
+    "status": "read-only",
+    "why": "preset manufacturer",
+    "count_in_examples": 0
+   },
+   "podset/preset@partno": {
+    "status": "read-only",
+    "why": "preset part number",
+    "count_in_examples": 0
+   },
+   "podset/preset@type": {
+    "status": "read-only",
+    "why": "preset type",
+    "count_in_examples": 0
+   },
+   "podset/radialdirection": {
+    "status": "used",
+    "why": "radial direction (degrees)",
+    "count_in_examples": 0
+   },
+   "podset/radialposition": {
+    "status": "used",
+    "why": "radial position of an inner part",
+    "count_in_examples": 0
+   },
+   "podset/radiusoffset": {
+    "status": "used",
+    "why": "radial offset",
+    "count_in_examples": 5
+   },
+   "podset/radiusoffset@method": {
+    "status": "used",
+    "why": "radial offset method",
+    "count_in_examples": 5
+   },
+   "podset/rotation": {
+    "status": "read-only",
+    "why": "fin set rotation (degrees); equal to angleoffset in 24.12 files",
+    "count_in_examples": 0
+   },
+   "podset/thickness": {
+    "status": "used",
+    "why": "wall or fin thickness",
+    "count_in_examples": 0
+   },
+   "railbutton/angleoffset": {
+    "status": "used",
+    "why": "angle offset (degrees)",
+    "count_in_examples": 7
+   },
+   "railbutton/angleoffset@method": {
+    "status": "read-only",
+    "why": "angle offset method",
+    "count_in_examples": 7
+   },
+   "railbutton/appearance": {
+    "status": "ignored",
+    "why": "appearance and decals: T24 (3-D view)",
+    "count_in_examples": 1
+   },
+   "railbutton/axialoffset": {
+    "status": "used",
+    "why": "axial position",
+    "count_in_examples": 7
+   },
+   "railbutton/axialoffset@method": {
+    "status": "used",
+    "why": "axial position method",
+    "count_in_examples": 7
+   },
+   "railbutton/baseheight": {
+    "status": "used",
+    "why": "base height",
+    "count_in_examples": 7
+   },
+   "railbutton/comment": {
+    "status": "read-only",
+    "why": "kept as the component's comment",
+    "count_in_examples": 0
+   },
+   "railbutton/filled": {
+    "status": "used",
+    "why": "solid part",
+    "count_in_examples": 0
+   },
+   "railbutton/finish": {
+    "status": "read-only",
+    "why": "surface finish: T12 roughness",
+    "count_in_examples": 7
+   },
+   "railbutton/flangeheight": {
+    "status": "used",
+    "why": "flange height",
+    "count_in_examples": 7
+   },
+   "railbutton/height": {
+    "status": "used",
+    "why": "height",
+    "count_in_examples": 7
+   },
+   "railbutton/id": {
+    "status": "used",
+    "why": "component id (kept, links motors and deployments)",
+    "count_in_examples": 7
+   },
+   "railbutton/innerdiameter": {
+    "status": "used",
+    "why": "inner diameter",
+    "count_in_examples": 7
+   },
+   "railbutton/insideappearance": {
+    "status": "ignored",
+    "why": "appearance: T24",
+    "count_in_examples": 0
+   },
+   "railbutton/instancecount": {
+    "status": "used",
+    "why": "number of instances",
+    "count_in_examples": 7
+   },
+   "railbutton/instanceseparation": {
+    "status": "used",
+    "why": "spacing of instances",
+    "count_in_examples": 7
+   },
+   "railbutton/length": {
+    "status": "used",
+    "why": "length",
+    "count_in_examples": 0
+   },
+   "railbutton/material": {
+    "status": "used",
+    "why": "material name, type and density",
+    "count_in_examples": 7
+   },
+   "railbutton/material@density": {
+    "status": "used",
+    "why": "material density (SI for the type)",
+    "count_in_examples": 7
+   },
+   "railbutton/material@group": {
+    "status": "ignored",
+    "why": "OpenRocket's material group label",
+    "count_in_examples": 7
+   },
+   "railbutton/material@type": {
+    "status": "used",
+    "why": "material type",
+    "count_in_examples": 7
+   },
+   "railbutton/name": {
+    "status": "used",
+    "why": "component name",
+    "count_in_examples": 7
+   },
+   "railbutton/nutmass": {
+    "status": "used",
+    "why": "nut mass",
+    "count_in_examples": 0
+   },
+   "railbutton/outerdiameter": {
+    "status": "used",
+    "why": "outer diameter",
+    "count_in_examples": 7
+   },
+   "railbutton/overridecd": {
+    "status": "read-only",
+    "why": "CD override: T12",
+    "count_in_examples": 0
+   },
+   "railbutton/overridecg": {
+    "status": "used",
+    "why": "CG override",
+    "count_in_examples": 0
+   },
+   "railbutton/overridemass": {
+    "status": "used",
+    "why": "mass override",
+    "count_in_examples": 3
+   },
+   "railbutton/overridesubcomponentscd": {
+    "status": "read-only",
+    "why": "CD override covers the subtree: T12",
+    "count_in_examples": 0
+   },
+   "railbutton/overridesubcomponentscg": {
+    "status": "used",
+    "why": "CG override covers the subtree",
+    "count_in_examples": 0
+   },
+   "railbutton/overridesubcomponentsmass": {
+    "status": "used",
+    "why": "mass override covers the subtree",
+    "count_in_examples": 3
+   },
+   "railbutton/packedlength": {
+    "status": "used",
+    "why": "packed length (with an automatic radius: the packed volume is kept)",
+    "count_in_examples": 0
+   },
+   "railbutton/packedradius": {
+    "status": "used",
+    "why": "packed radius (auto: the inside of the parent)",
+    "count_in_examples": 0
+   },
+   "railbutton/position": {
+    "status": "ignored",
+    "why": "legacy copy of axialoffset (OpenRocket writes both)",
+    "count_in_examples": 7
+   },
+   "railbutton/position@type": {
+    "status": "ignored",
+    "why": "legacy copy of axialoffset",
+    "count_in_examples": 7
+   },
+   "railbutton/preset": {
+    "status": "read-only",
+    "why": "preset reference kept (manufacturer, part number)",
+    "count_in_examples": 0
+   },
+   "railbutton/preset@digest": {
+    "status": "ignored",
+    "why": "OpenRocket's internal preset digest",
+    "count_in_examples": 0
+   },
+   "railbutton/preset@manufacturer": {
+    "status": "read-only",
+    "why": "preset manufacturer",
+    "count_in_examples": 0
+   },
+   "railbutton/preset@partno": {
+    "status": "read-only",
+    "why": "preset part number",
+    "count_in_examples": 0
+   },
+   "railbutton/preset@type": {
+    "status": "read-only",
+    "why": "preset type",
+    "count_in_examples": 0
+   },
+   "railbutton/radialdirection": {
+    "status": "used",
+    "why": "radial direction (degrees)",
+    "count_in_examples": 0
+   },
+   "railbutton/radialposition": {
+    "status": "used",
+    "why": "radial position of an inner part",
+    "count_in_examples": 0
+   },
+   "railbutton/radiusoffset": {
+    "status": "used",
+    "why": "radial offset",
+    "count_in_examples": 0
+   },
+   "railbutton/radiusoffset@method": {
+    "status": "used",
+    "why": "radial offset method",
+    "count_in_examples": 0
+   },
+   "railbutton/rotation": {
+    "status": "read-only",
+    "why": "fin set rotation (degrees); equal to angleoffset in 24.12 files",
+    "count_in_examples": 0
+   },
+   "railbutton/screwheight": {
+    "status": "used",
+    "why": "screw height",
+    "count_in_examples": 7
+   },
+   "railbutton/screwmass": {
+    "status": "used",
+    "why": "screw mass",
+    "count_in_examples": 0
+   },
+   "railbutton/thickness": {
+    "status": "used",
+    "why": "wall or fin thickness",
+    "count_in_examples": 0
+   },
+   "rocket/angleoffset": {
+    "status": "used",
+    "why": "angle offset (degrees)",
+    "count_in_examples": 0
+   },
+   "rocket/angleoffset@method": {
+    "status": "read-only",
+    "why": "angle offset method",
+    "count_in_examples": 0
+   },
+   "rocket/appearance": {
+    "status": "ignored",
+    "why": "appearance and decals: T24 (3-D view)",
+    "count_in_examples": 0
+   },
+   "rocket/axialoffset": {
+    "status": "used",
+    "why": "axial position",
+    "count_in_examples": 17
+   },
+   "rocket/axialoffset@method": {
+    "status": "used",
+    "why": "axial position method",
+    "count_in_examples": 17
+   },
+   "rocket/comment": {
+    "status": "read-only",
+    "why": "kept as the component's comment",
+    "count_in_examples": 14
+   },
+   "rocket/customreference": {
+    "status": "used",
+    "why": "custom reference length",
+    "count_in_examples": 0
+   },
+   "rocket/designer": {
+    "status": "read-only",
+    "why": "designer",
+    "count_in_examples": 16
+   },
+   "rocket/designtype": {
+    "status": "read-only",
+    "why": "design type",
+    "count_in_examples": 17
+   },
+   "rocket/filled": {
+    "status": "used",
+    "why": "solid part",
+    "count_in_examples": 0
+   },
+   "rocket/finish": {
+    "status": "read-only",
+    "why": "surface finish: T12 roughness",
+    "count_in_examples": 0
+   },
+   "rocket/flightconfiguration": {
+    "status": "used",
+    "why": "flight configuration (newer name)",
+    "count_in_examples": 0
+   },
+   "rocket/id": {
+    "status": "used",
+    "why": "component id (kept, links motors and deployments)",
+    "count_in_examples": 17
+   },
+   "rocket/insideappearance": {
+    "status": "ignored",
+    "why": "appearance: T24",
+    "count_in_examples": 0
+   },
+   "rocket/instancecount": {
+    "status": "used",
+    "why": "number of instances",
+    "count_in_examples": 0
+   },
+   "rocket/instanceseparation": {
+    "status": "used",
+    "why": "spacing of instances",
+    "count_in_examples": 0
+   },
+   "rocket/kitname": {
+    "status": "read-only",
+    "why": "kit name",
+    "count_in_examples": 0
+   },
+   "rocket/length": {
+    "status": "used",
+    "why": "length",
+    "count_in_examples": 0
+   },
+   "rocket/manufacturer": {
+    "status": "read-only",
+    "why": "kit manufacturer",
+    "count_in_examples": 0
+   },
+   "rocket/material": {
+    "status": "used",
+    "why": "material name, type and density",
+    "count_in_examples": 0
+   },
+   "rocket/material@density": {
+    "status": "used",
+    "why": "material density (SI for the type)",
+    "count_in_examples": 0
+   },
+   "rocket/material@group": {
+    "status": "ignored",
+    "why": "OpenRocket's material group label",
+    "count_in_examples": 0
+   },
+   "rocket/material@type": {
+    "status": "used",
+    "why": "material type",
+    "count_in_examples": 0
+   },
+   "rocket/motorconfiguration": {
+    "status": "used",
+    "why": "flight configuration",
+    "count_in_examples": 56
+   },
+   "rocket/motorconfiguration/name": {
+    "status": "used",
+    "why": "configuration name",
+    "count_in_examples": 6
+   },
+   "rocket/motorconfiguration/stage": {
+    "status": "used",
+    "why": "stage active in the configuration",
+    "count_in_examples": 76
+   },
+   "rocket/motorconfiguration/stage@active": {
+    "status": "used",
+    "why": "stage active",
+    "count_in_examples": 76
+   },
+   "rocket/motorconfiguration/stage@number": {
+    "status": "used",
+    "why": "stage number",
+    "count_in_examples": 76
+   },
+   "rocket/motorconfiguration@configid": {
+    "status": "used",
+    "why": "configuration id",
+    "count_in_examples": 56
+   },
+   "rocket/motorconfiguration@default": {
+    "status": "used",
+    "why": "default configuration",
+    "count_in_examples": 16
+   },
+   "rocket/name": {
+    "status": "used",
+    "why": "component name",
+    "count_in_examples": 17
+   },
+   "rocket/overridecd": {
+    "status": "read-only",
+    "why": "CD override: T12",
+    "count_in_examples": 0
+   },
+   "rocket/overridecg": {
+    "status": "used",
+    "why": "CG override",
+    "count_in_examples": 0
+   },
+   "rocket/overridemass": {
+    "status": "used",
+    "why": "mass override",
+    "count_in_examples": 0
+   },
+   "rocket/overridesubcomponentscd": {
+    "status": "read-only",
+    "why": "CD override covers the subtree: T12",
+    "count_in_examples": 0
+   },
+   "rocket/overridesubcomponentscg": {
+    "status": "used",
+    "why": "CG override covers the subtree",
+    "count_in_examples": 0
+   },
+   "rocket/overridesubcomponentsmass": {
+    "status": "used",
+    "why": "mass override covers the subtree",
+    "count_in_examples": 0
+   },
+   "rocket/packedlength": {
+    "status": "used",
+    "why": "packed length (with an automatic radius: the packed volume is kept)",
+    "count_in_examples": 0
+   },
+   "rocket/packedradius": {
+    "status": "used",
+    "why": "packed radius (auto: the inside of the parent)",
+    "count_in_examples": 0
+   },
+   "rocket/position": {
+    "status": "ignored",
+    "why": "legacy copy of axialoffset (OpenRocket writes both)",
+    "count_in_examples": 17
+   },
+   "rocket/position@type": {
+    "status": "ignored",
+    "why": "legacy copy of axialoffset",
+    "count_in_examples": 17
+   },
+   "rocket/preset": {
+    "status": "read-only",
+    "why": "preset reference kept (manufacturer, part number)",
+    "count_in_examples": 0
+   },
+   "rocket/preset@digest": {
+    "status": "ignored",
+    "why": "OpenRocket's internal preset digest",
+    "count_in_examples": 0
+   },
+   "rocket/preset@manufacturer": {
+    "status": "read-only",
+    "why": "preset manufacturer",
+    "count_in_examples": 0
+   },
+   "rocket/preset@partno": {
+    "status": "read-only",
+    "why": "preset part number",
+    "count_in_examples": 0
+   },
+   "rocket/preset@type": {
+    "status": "read-only",
+    "why": "preset type",
+    "count_in_examples": 0
+   },
+   "rocket/radialdirection": {
+    "status": "used",
+    "why": "radial direction (degrees)",
+    "count_in_examples": 0
+   },
+   "rocket/radialposition": {
+    "status": "used",
+    "why": "radial position of an inner part",
+    "count_in_examples": 0
+   },
+   "rocket/radiusoffset": {
+    "status": "used",
+    "why": "radial offset",
+    "count_in_examples": 0
+   },
+   "rocket/radiusoffset@method": {
+    "status": "used",
+    "why": "radial offset method",
+    "count_in_examples": 0
+   },
+   "rocket/referencetype": {
+    "status": "used",
+    "why": "reference length type",
+    "count_in_examples": 17
+   },
+   "rocket/revision": {
+    "status": "read-only",
+    "why": "revision",
+    "count_in_examples": 4
+   },
+   "rocket/rotation": {
+    "status": "read-only",
+    "why": "fin set rotation (degrees); equal to angleoffset in 24.12 files",
+    "count_in_examples": 0
+   },
+   "rocket/thickness": {
+    "status": "used",
+    "why": "wall or fin thickness",
+    "count_in_examples": 0
+   },
+   "shockcord/angleoffset": {
+    "status": "used",
+    "why": "angle offset (degrees)",
+    "count_in_examples": 0
+   },
+   "shockcord/angleoffset@method": {
+    "status": "read-only",
+    "why": "angle offset method",
+    "count_in_examples": 0
+   },
+   "shockcord/appearance": {
+    "status": "ignored",
+    "why": "appearance and decals: T24 (3-D view)",
+    "count_in_examples": 1
+   },
+   "shockcord/axialoffset": {
+    "status": "used",
+    "why": "axial position",
+    "count_in_examples": 17
+   },
+   "shockcord/axialoffset@method": {
+    "status": "used",
+    "why": "axial position method",
+    "count_in_examples": 17
+   },
+   "shockcord/comment": {
+    "status": "read-only",
+    "why": "kept as the component's comment",
+    "count_in_examples": 6
+   },
+   "shockcord/cordlength": {
+    "status": "used",
+    "why": "cord length",
+    "count_in_examples": 17
+   },
+   "shockcord/filled": {
+    "status": "used",
+    "why": "solid part",
+    "count_in_examples": 0
+   },
+   "shockcord/finish": {
+    "status": "read-only",
+    "why": "surface finish: T12 roughness",
+    "count_in_examples": 0
+   },
+   "shockcord/id": {
+    "status": "used",
+    "why": "component id (kept, links motors and deployments)",
+    "count_in_examples": 17
+   },
+   "shockcord/insideappearance": {
+    "status": "ignored",
+    "why": "appearance: T24",
+    "count_in_examples": 0
+   },
+   "shockcord/instancecount": {
+    "status": "used",
+    "why": "number of instances",
+    "count_in_examples": 0
+   },
+   "shockcord/instanceseparation": {
+    "status": "used",
+    "why": "spacing of instances",
+    "count_in_examples": 0
+   },
+   "shockcord/length": {
+    "status": "used",
+    "why": "length",
+    "count_in_examples": 0
+   },
+   "shockcord/material": {
+    "status": "used",
+    "why": "material name, type and density",
+    "count_in_examples": 17
+   },
+   "shockcord/material@density": {
+    "status": "used",
+    "why": "material density (SI for the type)",
+    "count_in_examples": 17
+   },
+   "shockcord/material@group": {
+    "status": "ignored",
+    "why": "OpenRocket's material group label",
+    "count_in_examples": 17
+   },
+   "shockcord/material@type": {
+    "status": "used",
+    "why": "material type",
+    "count_in_examples": 17
+   },
+   "shockcord/name": {
+    "status": "used",
+    "why": "component name",
+    "count_in_examples": 17
+   },
+   "shockcord/overridecd": {
+    "status": "read-only",
+    "why": "CD override: T12",
+    "count_in_examples": 0
+   },
+   "shockcord/overridecg": {
+    "status": "used",
+    "why": "CG override",
+    "count_in_examples": 0
+   },
+   "shockcord/overridemass": {
+    "status": "used",
+    "why": "mass override",
+    "count_in_examples": 0
+   },
+   "shockcord/overridesubcomponentscd": {
+    "status": "read-only",
+    "why": "CD override covers the subtree: T12",
+    "count_in_examples": 0
+   },
+   "shockcord/overridesubcomponentscg": {
+    "status": "used",
+    "why": "CG override covers the subtree",
+    "count_in_examples": 0
+   },
+   "shockcord/overridesubcomponentsmass": {
+    "status": "used",
+    "why": "mass override covers the subtree",
+    "count_in_examples": 0
+   },
+   "shockcord/packedlength": {
+    "status": "used",
+    "why": "packed length (with an automatic radius: the packed volume is kept)",
+    "count_in_examples": 17
+   },
+   "shockcord/packedradius": {
+    "status": "used",
+    "why": "packed radius (auto: the inside of the parent)",
+    "count_in_examples": 17
+   },
+   "shockcord/position": {
+    "status": "ignored",
+    "why": "legacy copy of axialoffset (OpenRocket writes both)",
+    "count_in_examples": 17
+   },
+   "shockcord/position@type": {
+    "status": "ignored",
+    "why": "legacy copy of axialoffset",
+    "count_in_examples": 17
+   },
+   "shockcord/preset": {
+    "status": "read-only",
+    "why": "preset reference kept (manufacturer, part number)",
+    "count_in_examples": 0
+   },
+   "shockcord/preset@digest": {
+    "status": "ignored",
+    "why": "OpenRocket's internal preset digest",
+    "count_in_examples": 0
+   },
+   "shockcord/preset@manufacturer": {
+    "status": "read-only",
+    "why": "preset manufacturer",
+    "count_in_examples": 0
+   },
+   "shockcord/preset@partno": {
+    "status": "read-only",
+    "why": "preset part number",
+    "count_in_examples": 0
+   },
+   "shockcord/preset@type": {
+    "status": "read-only",
+    "why": "preset type",
+    "count_in_examples": 0
+   },
+   "shockcord/radialdirection": {
+    "status": "used",
+    "why": "radial direction (degrees)",
+    "count_in_examples": 17
+   },
+   "shockcord/radialposition": {
+    "status": "used",
+    "why": "radial position of an inner part",
+    "count_in_examples": 17
+   },
+   "shockcord/radiusoffset": {
+    "status": "used",
+    "why": "radial offset",
+    "count_in_examples": 0
+   },
+   "shockcord/radiusoffset@method": {
+    "status": "used",
+    "why": "radial offset method",
+    "count_in_examples": 0
+   },
+   "shockcord/rotation": {
+    "status": "read-only",
+    "why": "fin set rotation (degrees); equal to angleoffset in 24.12 files",
+    "count_in_examples": 0
+   },
+   "shockcord/thickness": {
+    "status": "used",
+    "why": "wall or fin thickness",
+    "count_in_examples": 0
+   },
+   "stage/angleoffset": {
+    "status": "used",
+    "why": "angle offset (degrees)",
+    "count_in_examples": 0
+   },
+   "stage/angleoffset@method": {
+    "status": "read-only",
+    "why": "angle offset method",
+    "count_in_examples": 0
+   },
+   "stage/appearance": {
+    "status": "ignored",
+    "why": "appearance and decals: T24 (3-D view)",
+    "count_in_examples": 0
+   },
+   "stage/axialoffset": {
+    "status": "used",
+    "why": "axial position",
+    "count_in_examples": 0
+   },
+   "stage/axialoffset@method": {
+    "status": "used",
+    "why": "axial position method",
+    "count_in_examples": 0
+   },
+   "stage/comment": {
+    "status": "read-only",
+    "why": "kept as the component's comment",
+    "count_in_examples": 0
+   },
+   "stage/filled": {
+    "status": "used",
+    "why": "solid part",
+    "count_in_examples": 0
+   },
+   "stage/finish": {
+    "status": "read-only",
+    "why": "surface finish: T12 roughness",
+    "count_in_examples": 0
+   },
+   "stage/id": {
+    "status": "used",
+    "why": "component id (kept, links motors and deployments)",
+    "count_in_examples": 23
+   },
+   "stage/insideappearance": {
+    "status": "ignored",
+    "why": "appearance: T24",
+    "count_in_examples": 0
+   },
+   "stage/instancecount": {
+    "status": "used",
+    "why": "number of instances",
+    "count_in_examples": 0
+   },
+   "stage/instanceseparation": {
+    "status": "used",
+    "why": "spacing of instances",
+    "count_in_examples": 0
+   },
+   "stage/length": {
+    "status": "used",
+    "why": "length",
+    "count_in_examples": 0
+   },
+   "stage/material": {
+    "status": "used",
+    "why": "material name, type and density",
+    "count_in_examples": 0
+   },
+   "stage/material@density": {
+    "status": "used",
+    "why": "material density (SI for the type)",
+    "count_in_examples": 0
+   },
+   "stage/material@group": {
+    "status": "ignored",
+    "why": "OpenRocket's material group label",
+    "count_in_examples": 0
+   },
+   "stage/material@type": {
+    "status": "used",
+    "why": "material type",
+    "count_in_examples": 0
+   },
+   "stage/name": {
+    "status": "used",
+    "why": "component name",
+    "count_in_examples": 23
+   },
+   "stage/overridecd": {
+    "status": "read-only",
+    "why": "CD override: T12",
+    "count_in_examples": 0
+   },
+   "stage/overridecg": {
+    "status": "used",
+    "why": "CG override",
+    "count_in_examples": 0
+   },
+   "stage/overridemass": {
+    "status": "used",
+    "why": "mass override",
+    "count_in_examples": 1
+   },
+   "stage/overridesubcomponentscd": {
+    "status": "read-only",
+    "why": "CD override covers the subtree: T12",
+    "count_in_examples": 0
+   },
+   "stage/overridesubcomponentscg": {
+    "status": "used",
+    "why": "CG override covers the subtree",
+    "count_in_examples": 0
+   },
+   "stage/overridesubcomponentsmass": {
+    "status": "used",
+    "why": "mass override covers the subtree",
+    "count_in_examples": 1
+   },
+   "stage/packedlength": {
+    "status": "used",
+    "why": "packed length (with an automatic radius: the packed volume is kept)",
+    "count_in_examples": 0
+   },
+   "stage/packedradius": {
+    "status": "used",
+    "why": "packed radius (auto: the inside of the parent)",
+    "count_in_examples": 0
+   },
+   "stage/position": {
+    "status": "ignored",
+    "why": "legacy copy of axialoffset (OpenRocket writes both)",
+    "count_in_examples": 0
+   },
+   "stage/position@type": {
+    "status": "ignored",
+    "why": "legacy copy of axialoffset",
+    "count_in_examples": 0
+   },
+   "stage/preset": {
+    "status": "read-only",
+    "why": "preset reference kept (manufacturer, part number)",
+    "count_in_examples": 0
+   },
+   "stage/preset@digest": {
+    "status": "ignored",
+    "why": "OpenRocket's internal preset digest",
+    "count_in_examples": 0
+   },
+   "stage/preset@manufacturer": {
+    "status": "read-only",
+    "why": "preset manufacturer",
+    "count_in_examples": 0
+   },
+   "stage/preset@partno": {
+    "status": "read-only",
+    "why": "preset part number",
+    "count_in_examples": 0
+   },
+   "stage/preset@type": {
+    "status": "read-only",
+    "why": "preset type",
+    "count_in_examples": 0
+   },
+   "stage/radialdirection": {
+    "status": "used",
+    "why": "radial direction (degrees)",
+    "count_in_examples": 0
+   },
+   "stage/radialposition": {
+    "status": "used",
+    "why": "radial position of an inner part",
+    "count_in_examples": 0
+   },
+   "stage/radiusoffset": {
+    "status": "used",
+    "why": "radial offset",
+    "count_in_examples": 0
+   },
+   "stage/radiusoffset@method": {
+    "status": "used",
+    "why": "radial offset method",
+    "count_in_examples": 0
+   },
+   "stage/rotation": {
+    "status": "read-only",
+    "why": "fin set rotation (degrees); equal to angleoffset in 24.12 files",
+    "count_in_examples": 0
+   },
+   "stage/separationaltitude": {
+    "status": "read-only",
+    "why": "separation altitude: T23",
+    "count_in_examples": 6
+   },
+   "stage/separationconfiguration": {
+    "status": "read-only",
+    "why": "separation per configuration: T23",
+    "count_in_examples": 7
+   },
+   "stage/separationconfiguration/separationaltitude": {
+    "status": "read-only",
+    "why": "separation altitude per configuration",
+    "count_in_examples": 7
+   },
+   "stage/separationconfiguration/separationdelay": {
+    "status": "read-only",
+    "why": "separation delay per configuration",
+    "count_in_examples": 7
+   },
+   "stage/separationconfiguration/separationevent": {
+    "status": "read-only",
+    "why": "separation event per configuration",
+    "count_in_examples": 7
+   },
+   "stage/separationconfiguration@configid": {
+    "status": "read-only",
+    "why": "configuration id",
+    "count_in_examples": 7
+   },
+   "stage/separationdelay": {
+    "status": "read-only",
+    "why": "separation delay: T23",
+    "count_in_examples": 6
+   },
+   "stage/separationevent": {
+    "status": "read-only",
+    "why": "separation event: T23",
+    "count_in_examples": 6
+   },
+   "stage/thickness": {
+    "status": "used",
+    "why": "wall or fin thickness",
+    "count_in_examples": 0
+   },
+   "streamer/angleoffset": {
+    "status": "used",
+    "why": "angle offset (degrees)",
+    "count_in_examples": 0
+   },
+   "streamer/angleoffset@method": {
+    "status": "read-only",
+    "why": "angle offset method",
+    "count_in_examples": 0
+   },
+   "streamer/appearance": {
+    "status": "ignored",
+    "why": "appearance and decals: T24 (3-D view)",
+    "count_in_examples": 0
+   },
+   "streamer/axialoffset": {
+    "status": "used",
+    "why": "axial position",
+    "count_in_examples": 0
+   },
+   "streamer/axialoffset@method": {
+    "status": "used",
+    "why": "axial position method",
+    "count_in_examples": 0
+   },
+   "streamer/cd": {
+    "status": "used",
+    "why": "drag coefficient (auto: 0.8 parachute, correlation streamer; T14)",
+    "count_in_examples": 0
+   },
+   "streamer/comment": {
+    "status": "read-only",
+    "why": "kept as the component's comment",
+    "count_in_examples": 0
+   },
+   "streamer/deployaltitude": {
+    "status": "used",
+    "why": "deployment altitude (T14)",
+    "count_in_examples": 0
+   },
+   "streamer/deploydelay": {
+    "status": "used",
+    "why": "deployment delay (T14)",
+    "count_in_examples": 0
+   },
+   "streamer/deployevent": {
+    "status": "used",
+    "why": "deployment event (T14 recovery events)",
+    "count_in_examples": 0
+   },
+   "streamer/deploymentconfiguration": {
+    "status": "used",
+    "why": "deployment per configuration (T14)",
+    "count_in_examples": 0
+   },
+   "streamer/deploymentconfiguration/deployaltitude": {
+    "status": "used",
+    "why": "deployment altitude per configuration",
+    "count_in_examples": 0
+   },
+   "streamer/deploymentconfiguration/deploydelay": {
+    "status": "used",
+    "why": "deployment delay per configuration",
+    "count_in_examples": 0
+   },
+   "streamer/deploymentconfiguration/deployevent": {
+    "status": "used",
+    "why": "deployment event per configuration",
+    "count_in_examples": 0
+   },
+   "streamer/deploymentconfiguration@configid": {
+    "status": "used",
+    "why": "configuration id",
+    "count_in_examples": 0
+   },
+   "streamer/filled": {
+    "status": "used",
+    "why": "solid part",
+    "count_in_examples": 0
+   },
+   "streamer/finish": {
+    "status": "read-only",
+    "why": "surface finish: T12 roughness",
+    "count_in_examples": 0
+   },
+   "streamer/id": {
+    "status": "used",
+    "why": "component id (kept, links motors and deployments)",
+    "count_in_examples": 0
+   },
+   "streamer/insideappearance": {
+    "status": "ignored",
+    "why": "appearance: T24",
+    "count_in_examples": 0
+   },
+   "streamer/instancecount": {
+    "status": "used",
+    "why": "number of instances",
+    "count_in_examples": 0
+   },
+   "streamer/instanceseparation": {
+    "status": "used",
+    "why": "spacing of instances",
+    "count_in_examples": 0
+   },
+   "streamer/length": {
+    "status": "used",
+    "why": "length",
+    "count_in_examples": 0
+   },
+   "streamer/material": {
+    "status": "used",
+    "why": "material name, type and density",
+    "count_in_examples": 0
+   },
+   "streamer/material@density": {
+    "status": "used",
+    "why": "material density (SI for the type)",
+    "count_in_examples": 0
+   },
+   "streamer/material@group": {
+    "status": "ignored",
+    "why": "OpenRocket's material group label",
+    "count_in_examples": 0
+   },
+   "streamer/material@type": {
+    "status": "used",
+    "why": "material type",
+    "count_in_examples": 0
+   },
+   "streamer/name": {
+    "status": "used",
+    "why": "component name",
+    "count_in_examples": 0
+   },
+   "streamer/overridecd": {
+    "status": "read-only",
+    "why": "CD override: T12",
+    "count_in_examples": 0
+   },
+   "streamer/overridecg": {
+    "status": "used",
+    "why": "CG override",
+    "count_in_examples": 0
+   },
+   "streamer/overridemass": {
+    "status": "used",
+    "why": "mass override",
+    "count_in_examples": 0
+   },
+   "streamer/overridesubcomponentscd": {
+    "status": "read-only",
+    "why": "CD override covers the subtree: T12",
+    "count_in_examples": 0
+   },
+   "streamer/overridesubcomponentscg": {
+    "status": "used",
+    "why": "CG override covers the subtree",
+    "count_in_examples": 0
+   },
+   "streamer/overridesubcomponentsmass": {
+    "status": "used",
+    "why": "mass override covers the subtree",
+    "count_in_examples": 0
+   },
+   "streamer/packedlength": {
+    "status": "used",
+    "why": "packed length (with an automatic radius: the packed volume is kept)",
+    "count_in_examples": 0
+   },
+   "streamer/packedradius": {
+    "status": "used",
+    "why": "packed radius (auto: the inside of the parent)",
+    "count_in_examples": 0
+   },
+   "streamer/position": {
+    "status": "ignored",
+    "why": "legacy copy of axialoffset (OpenRocket writes both)",
+    "count_in_examples": 0
+   },
+   "streamer/position@type": {
+    "status": "ignored",
+    "why": "legacy copy of axialoffset",
+    "count_in_examples": 0
+   },
+   "streamer/preset": {
+    "status": "read-only",
+    "why": "preset reference kept (manufacturer, part number)",
+    "count_in_examples": 0
+   },
+   "streamer/preset@digest": {
+    "status": "ignored",
+    "why": "OpenRocket's internal preset digest",
+    "count_in_examples": 0
+   },
+   "streamer/preset@manufacturer": {
+    "status": "read-only",
+    "why": "preset manufacturer",
+    "count_in_examples": 0
+   },
+   "streamer/preset@partno": {
+    "status": "read-only",
+    "why": "preset part number",
+    "count_in_examples": 0
+   },
+   "streamer/preset@type": {
+    "status": "read-only",
+    "why": "preset type",
+    "count_in_examples": 0
+   },
+   "streamer/radialdirection": {
+    "status": "used",
+    "why": "radial direction (degrees)",
+    "count_in_examples": 0
+   },
+   "streamer/radialposition": {
+    "status": "used",
+    "why": "radial position of an inner part",
+    "count_in_examples": 0
+   },
+   "streamer/radiusoffset": {
+    "status": "used",
+    "why": "radial offset",
+    "count_in_examples": 0
+   },
+   "streamer/radiusoffset@method": {
+    "status": "used",
+    "why": "radial offset method",
+    "count_in_examples": 0
+   },
+   "streamer/rotation": {
+    "status": "read-only",
+    "why": "fin set rotation (degrees); equal to angleoffset in 24.12 files",
+    "count_in_examples": 0
+   },
+   "streamer/striplength": {
+    "status": "used",
+    "why": "strip length",
+    "count_in_examples": 0
+   },
+   "streamer/stripwidth": {
+    "status": "used",
+    "why": "strip width",
+    "count_in_examples": 0
+   },
+   "streamer/thickness": {
+    "status": "used",
+    "why": "wall or fin thickness",
+    "count_in_examples": 0
+   },
+   "transition/aftradius": {
+    "status": "used",
+    "why": "aft radius (auto or value)",
+    "count_in_examples": 2
+   },
+   "transition/aftshouldercapped": {
+    "status": "used",
+    "why": "aft shoulder capped",
+    "count_in_examples": 2
+   },
+   "transition/aftshoulderlength": {
+    "status": "used",
+    "why": "aft shoulder length",
+    "count_in_examples": 2
+   },
+   "transition/aftshoulderradius": {
+    "status": "used",
+    "why": "aft shoulder radius",
+    "count_in_examples": 2
+   },
+   "transition/aftshoulderthickness": {
+    "status": "used",
+    "why": "aft shoulder thickness",
+    "count_in_examples": 2
+   },
+   "transition/angleoffset": {
+    "status": "used",
+    "why": "angle offset (degrees)",
+    "count_in_examples": 0
+   },
+   "transition/angleoffset@method": {
+    "status": "read-only",
+    "why": "angle offset method",
+    "count_in_examples": 0
+   },
+   "transition/appearance": {
+    "status": "ignored",
+    "why": "appearance and decals: T24 (3-D view)",
+    "count_in_examples": 2
+   },
+   "transition/axialoffset": {
+    "status": "used",
+    "why": "axial position",
+    "count_in_examples": 0
+   },
+   "transition/axialoffset@method": {
+    "status": "used",
+    "why": "axial position method",
+    "count_in_examples": 0
+   },
+   "transition/comment": {
+    "status": "read-only",
+    "why": "kept as the component's comment",
+    "count_in_examples": 1
+   },
+   "transition/filled": {
+    "status": "used",
+    "why": "solid part",
+    "count_in_examples": 0
+   },
+   "transition/finish": {
+    "status": "read-only",
+    "why": "surface finish: T12 roughness",
+    "count_in_examples": 2
+   },
+   "transition/foreradius": {
+    "status": "used",
+    "why": "fore radius (auto or value)",
+    "count_in_examples": 2
+   },
+   "transition/foreshouldercapped": {
+    "status": "used",
+    "why": "fore shoulder capped",
+    "count_in_examples": 2
+   },
+   "transition/foreshoulderlength": {
+    "status": "used",
+    "why": "fore shoulder length",
+    "count_in_examples": 2
+   },
+   "transition/foreshoulderradius": {
+    "status": "used",
+    "why": "fore shoulder radius",
+    "count_in_examples": 2
+   },
+   "transition/foreshoulderthickness": {
+    "status": "used",
+    "why": "fore shoulder thickness",
+    "count_in_examples": 2
+   },
+   "transition/id": {
+    "status": "used",
+    "why": "component id (kept, links motors and deployments)",
+    "count_in_examples": 2
+   },
+   "transition/insideappearance": {
+    "status": "ignored",
+    "why": "appearance: T24",
+    "count_in_examples": 0
+   },
+   "transition/instancecount": {
+    "status": "used",
+    "why": "number of instances",
+    "count_in_examples": 0
+   },
+   "transition/instanceseparation": {
+    "status": "used",
+    "why": "spacing of instances",
+    "count_in_examples": 0
+   },
+   "transition/length": {
+    "status": "used",
+    "why": "length",
+    "count_in_examples": 2
+   },
+   "transition/material": {
+    "status": "used",
+    "why": "material name, type and density",
+    "count_in_examples": 2
+   },
+   "transition/material@density": {
+    "status": "used",
+    "why": "material density (SI for the type)",
+    "count_in_examples": 2
+   },
+   "transition/material@group": {
+    "status": "ignored",
+    "why": "OpenRocket's material group label",
+    "count_in_examples": 2
+   },
+   "transition/material@type": {
+    "status": "used",
+    "why": "material type",
+    "count_in_examples": 2
+   },
+   "transition/name": {
+    "status": "used",
+    "why": "component name",
+    "count_in_examples": 2
+   },
+   "transition/overridecd": {
+    "status": "read-only",
+    "why": "CD override: T12",
+    "count_in_examples": 1
+   },
+   "transition/overridecg": {
+    "status": "used",
+    "why": "CG override",
+    "count_in_examples": 1
+   },
+   "transition/overridemass": {
+    "status": "used",
+    "why": "mass override",
+    "count_in_examples": 1
+   },
+   "transition/overridesubcomponentscd": {
+    "status": "read-only",
+    "why": "CD override covers the subtree: T12",
+    "count_in_examples": 1
+   },
+   "transition/overridesubcomponentscg": {
+    "status": "used",
+    "why": "CG override covers the subtree",
+    "count_in_examples": 1
+   },
+   "transition/overridesubcomponentsmass": {
+    "status": "used",
+    "why": "mass override covers the subtree",
+    "count_in_examples": 1
+   },
+   "transition/packedlength": {
+    "status": "used",
+    "why": "packed length (with an automatic radius: the packed volume is kept)",
+    "count_in_examples": 0
+   },
+   "transition/packedradius": {
+    "status": "used",
+    "why": "packed radius (auto: the inside of the parent)",
+    "count_in_examples": 0
+   },
+   "transition/position": {
+    "status": "ignored",
+    "why": "legacy copy of axialoffset (OpenRocket writes both)",
+    "count_in_examples": 0
+   },
+   "transition/position@type": {
+    "status": "ignored",
+    "why": "legacy copy of axialoffset",
+    "count_in_examples": 0
+   },
+   "transition/preset": {
+    "status": "read-only",
+    "why": "preset reference kept (manufacturer, part number)",
+    "count_in_examples": 0
+   },
+   "transition/preset@digest": {
+    "status": "ignored",
+    "why": "OpenRocket's internal preset digest",
+    "count_in_examples": 0
+   },
+   "transition/preset@manufacturer": {
+    "status": "read-only",
+    "why": "preset manufacturer",
+    "count_in_examples": 0
+   },
+   "transition/preset@partno": {
+    "status": "read-only",
+    "why": "preset part number",
+    "count_in_examples": 0
+   },
+   "transition/preset@type": {
+    "status": "read-only",
+    "why": "preset type",
+    "count_in_examples": 0
+   },
+   "transition/radialdirection": {
+    "status": "used",
+    "why": "radial direction (degrees)",
+    "count_in_examples": 0
+   },
+   "transition/radialposition": {
+    "status": "used",
+    "why": "radial position of an inner part",
+    "count_in_examples": 0
+   },
+   "transition/radiusoffset": {
+    "status": "used",
+    "why": "radial offset",
+    "count_in_examples": 0
+   },
+   "transition/radiusoffset@method": {
+    "status": "used",
+    "why": "radial offset method",
+    "count_in_examples": 0
+   },
+   "transition/rotation": {
+    "status": "read-only",
+    "why": "fin set rotation (degrees); equal to angleoffset in 24.12 files",
+    "count_in_examples": 0
+   },
+   "transition/shape": {
+    "status": "used",
+    "why": "shape",
+    "count_in_examples": 2
+   },
+   "transition/shapeclipped": {
+    "status": "used",
+    "why": "clipped profile",
+    "count_in_examples": 0
+   },
+   "transition/shapeparameter": {
+    "status": "used",
+    "why": "shape parameter",
+    "count_in_examples": 0
+   },
+   "transition/thickness": {
+    "status": "used",
+    "why": "wall or fin thickness",
+    "count_in_examples": 2
+   },
+   "trapezoidfinset/angleoffset": {
+    "status": "used",
+    "why": "angle offset (degrees)",
+    "count_in_examples": 36
+   },
+   "trapezoidfinset/angleoffset@method": {
+    "status": "read-only",
+    "why": "angle offset method",
+    "count_in_examples": 36
+   },
+   "trapezoidfinset/appearance": {
+    "status": "ignored",
+    "why": "appearance and decals: T24 (3-D view)",
+    "count_in_examples": 35
+   },
+   "trapezoidfinset/axialoffset": {
+    "status": "used",
+    "why": "axial position",
+    "count_in_examples": 36
+   },
+   "trapezoidfinset/axialoffset@method": {
+    "status": "used",
+    "why": "axial position method",
+    "count_in_examples": 36
+   },
+   "trapezoidfinset/cant": {
+    "status": "used",
+    "why": "cant angle (degrees)",
+    "count_in_examples": 36
+   },
+   "trapezoidfinset/comment": {
+    "status": "read-only",
+    "why": "kept as the component's comment",
+    "count_in_examples": 3
+   },
+   "trapezoidfinset/crosssection": {
+    "status": "used",
+    "why": "cross-section",
+    "count_in_examples": 36
+   },
+   "trapezoidfinset/filled": {
+    "status": "used",
+    "why": "solid part",
+    "count_in_examples": 0
+   },
+   "trapezoidfinset/filletmaterial": {
+    "status": "used",
+    "why": "fillet material",
+    "count_in_examples": 36
+   },
+   "trapezoidfinset/filletmaterial@density": {
+    "status": "used",
+    "why": "fillet material density",
+    "count_in_examples": 36
+   },
+   "trapezoidfinset/filletmaterial@group": {
+    "status": "ignored",
+    "why": "OpenRocket's material group label",
+    "count_in_examples": 36
+   },
+   "trapezoidfinset/filletmaterial@type": {
+    "status": "used",
+    "why": "fillet material type",
+    "count_in_examples": 36
+   },
+   "trapezoidfinset/filletradius": {
+    "status": "used",
+    "why": "fillet radius",
+    "count_in_examples": 36
+   },
+   "trapezoidfinset/fincount": {
+    "status": "used",
+    "why": "number of fins",
+    "count_in_examples": 36
+   },
+   "trapezoidfinset/finish": {
+    "status": "read-only",
+    "why": "surface finish: T12 roughness",
+    "count_in_examples": 36
+   },
+   "trapezoidfinset/finpoints": {
+    "status": "used",
+    "why": "freeform fin points",
+    "count_in_examples": 0
+   },
+   "trapezoidfinset/finpoints/point": {
+    "status": "used",
+    "why": "freeform fin point",
+    "count_in_examples": 0
+   },
+   "trapezoidfinset/finpoints/point@x": {
+    "status": "used",
+    "why": "point x",
+    "count_in_examples": 0
+   },
+   "trapezoidfinset/finpoints/point@y": {
+    "status": "used",
+    "why": "point y",
+    "count_in_examples": 0
+   },
+   "trapezoidfinset/height": {
+    "status": "used",
+    "why": "span",
+    "count_in_examples": 36
+   },
+   "trapezoidfinset/id": {
+    "status": "used",
+    "why": "component id (kept, links motors and deployments)",
+    "count_in_examples": 36
+   },
+   "trapezoidfinset/insideappearance": {
+    "status": "ignored",
+    "why": "appearance: T24",
+    "count_in_examples": 7
+   },
+   "trapezoidfinset/instancecount": {
+    "status": "used",
+    "why": "number of instances",
+    "count_in_examples": 36
+   },
+   "trapezoidfinset/instanceseparation": {
+    "status": "used",
+    "why": "spacing of instances",
+    "count_in_examples": 0
+   },
+   "trapezoidfinset/length": {
+    "status": "used",
+    "why": "length",
+    "count_in_examples": 0
+   },
+   "trapezoidfinset/material": {
+    "status": "used",
+    "why": "material name, type and density",
+    "count_in_examples": 36
+   },
+   "trapezoidfinset/material@density": {
+    "status": "used",
+    "why": "material density (SI for the type)",
+    "count_in_examples": 36
+   },
+   "trapezoidfinset/material@group": {
+    "status": "ignored",
+    "why": "OpenRocket's material group label",
+    "count_in_examples": 36
+   },
+   "trapezoidfinset/material@type": {
+    "status": "used",
+    "why": "material type",
+    "count_in_examples": 36
+   },
+   "trapezoidfinset/name": {
+    "status": "used",
+    "why": "component name",
+    "count_in_examples": 36
+   },
+   "trapezoidfinset/overridecd": {
+    "status": "read-only",
+    "why": "CD override: T12",
+    "count_in_examples": 0
+   },
+   "trapezoidfinset/overridecg": {
+    "status": "used",
+    "why": "CG override",
+    "count_in_examples": 0
+   },
+   "trapezoidfinset/overridemass": {
+    "status": "used",
+    "why": "mass override",
+    "count_in_examples": 0
+   },
+   "trapezoidfinset/overridesubcomponentscd": {
+    "status": "read-only",
+    "why": "CD override covers the subtree: T12",
+    "count_in_examples": 0
+   },
+   "trapezoidfinset/overridesubcomponentscg": {
+    "status": "used",
+    "why": "CG override covers the subtree",
+    "count_in_examples": 0
+   },
+   "trapezoidfinset/overridesubcomponentsmass": {
+    "status": "used",
+    "why": "mass override covers the subtree",
+    "count_in_examples": 0
+   },
+   "trapezoidfinset/packedlength": {
+    "status": "used",
+    "why": "packed length (with an automatic radius: the packed volume is kept)",
+    "count_in_examples": 0
+   },
+   "trapezoidfinset/packedradius": {
+    "status": "used",
+    "why": "packed radius (auto: the inside of the parent)",
+    "count_in_examples": 0
+   },
+   "trapezoidfinset/position": {
+    "status": "ignored",
+    "why": "legacy copy of axialoffset (OpenRocket writes both)",
+    "count_in_examples": 36
+   },
+   "trapezoidfinset/position@type": {
+    "status": "ignored",
+    "why": "legacy copy of axialoffset",
+    "count_in_examples": 36
+   },
+   "trapezoidfinset/preset": {
+    "status": "read-only",
+    "why": "preset reference kept (manufacturer, part number)",
+    "count_in_examples": 0
+   },
+   "trapezoidfinset/preset@digest": {
+    "status": "ignored",
+    "why": "OpenRocket's internal preset digest",
+    "count_in_examples": 0
+   },
+   "trapezoidfinset/preset@manufacturer": {
+    "status": "read-only",
+    "why": "preset manufacturer",
+    "count_in_examples": 0
+   },
+   "trapezoidfinset/preset@partno": {
+    "status": "read-only",
+    "why": "preset part number",
+    "count_in_examples": 0
+   },
+   "trapezoidfinset/preset@type": {
+    "status": "read-only",
+    "why": "preset type",
+    "count_in_examples": 0
+   },
+   "trapezoidfinset/radialdirection": {
+    "status": "used",
+    "why": "radial direction (degrees)",
+    "count_in_examples": 0
+   },
+   "trapezoidfinset/radialposition": {
+    "status": "used",
+    "why": "radial position of an inner part",
+    "count_in_examples": 0
+   },
+   "trapezoidfinset/radiusoffset": {
+    "status": "used",
+    "why": "radial offset",
+    "count_in_examples": 36
+   },
+   "trapezoidfinset/radiusoffset@method": {
+    "status": "used",
+    "why": "radial offset method",
+    "count_in_examples": 36
+   },
+   "trapezoidfinset/rootchord": {
+    "status": "used",
+    "why": "root chord",
+    "count_in_examples": 36
+   },
+   "trapezoidfinset/rotation": {
+    "status": "read-only",
+    "why": "fin set rotation (degrees); equal to angleoffset in 24.12 files",
+    "count_in_examples": 36
+   },
+   "trapezoidfinset/sweepangle": {
+    "status": "read-only",
+    "why": "sweep angle (follows the length)",
+    "count_in_examples": 0
+   },
+   "trapezoidfinset/sweeplength": {
+    "status": "used",
+    "why": "sweep length",
+    "count_in_examples": 36
+   },
+   "trapezoidfinset/tabheight": {
+    "status": "used",
+    "why": "fin tab height",
+    "count_in_examples": 5
+   },
+   "trapezoidfinset/tablength": {
+    "status": "used",
+    "why": "fin tab length",
+    "count_in_examples": 5
+   },
+   "trapezoidfinset/tabposition": {
+    "status": "used",
+    "why": "fin tab position",
+    "count_in_examples": 10
+   },
+   "trapezoidfinset/tabposition@method": {
+    "status": "used",
+    "why": "fin tab position method",
+    "count_in_examples": 0
+   },
+   "trapezoidfinset/tabposition@relativeto": {
+    "status": "used",
+    "why": "fin tab position reference",
+    "count_in_examples": 10
+   },
+   "trapezoidfinset/thickness": {
+    "status": "used",
+    "why": "wall or fin thickness",
+    "count_in_examples": 36
+   },
+   "trapezoidfinset/tipchord": {
+    "status": "used",
+    "why": "tip chord",
+    "count_in_examples": 36
+   },
+   "tubecoupler/angleoffset": {
+    "status": "used",
+    "why": "angle offset (degrees)",
+    "count_in_examples": 0
+   },
+   "tubecoupler/angleoffset@method": {
+    "status": "read-only",
+    "why": "angle offset method",
+    "count_in_examples": 0
+   },
+   "tubecoupler/appearance": {
+    "status": "ignored",
+    "why": "appearance and decals: T24 (3-D view)",
+    "count_in_examples": 0
+   },
+   "tubecoupler/axialoffset": {
+    "status": "used",
+    "why": "axial position",
+    "count_in_examples": 25
+   },
+   "tubecoupler/axialoffset@method": {
+    "status": "used",
+    "why": "axial position method",
+    "count_in_examples": 25
+   },
+   "tubecoupler/comment": {
+    "status": "read-only",
+    "why": "kept as the component's comment",
+    "count_in_examples": 0
+   },
+   "tubecoupler/filled": {
+    "status": "used",
+    "why": "solid part",
+    "count_in_examples": 0
+   },
+   "tubecoupler/finish": {
+    "status": "read-only",
+    "why": "surface finish: T12 roughness",
+    "count_in_examples": 0
+   },
+   "tubecoupler/id": {
+    "status": "used",
+    "why": "component id (kept, links motors and deployments)",
+    "count_in_examples": 25
+   },
+   "tubecoupler/insideappearance": {
+    "status": "ignored",
+    "why": "appearance: T24",
+    "count_in_examples": 0
+   },
+   "tubecoupler/instancecount": {
+    "status": "used",
+    "why": "number of instances",
+    "count_in_examples": 0
+   },
+   "tubecoupler/instanceseparation": {
+    "status": "used",
+    "why": "spacing of instances",
+    "count_in_examples": 0
+   },
+   "tubecoupler/length": {
+    "status": "used",
+    "why": "length",
+    "count_in_examples": 25
+   },
+   "tubecoupler/material": {
+    "status": "used",
+    "why": "material name, type and density",
+    "count_in_examples": 25
+   },
+   "tubecoupler/material@density": {
+    "status": "used",
+    "why": "material density (SI for the type)",
+    "count_in_examples": 25
+   },
+   "tubecoupler/material@group": {
+    "status": "ignored",
+    "why": "OpenRocket's material group label",
+    "count_in_examples": 25
+   },
+   "tubecoupler/material@type": {
+    "status": "used",
+    "why": "material type",
+    "count_in_examples": 25
+   },
+   "tubecoupler/name": {
+    "status": "used",
+    "why": "component name",
+    "count_in_examples": 25
+   },
+   "tubecoupler/outerradius": {
+    "status": "used",
+    "why": "outer radius (auto or value)",
+    "count_in_examples": 25
+   },
+   "tubecoupler/overridecd": {
+    "status": "read-only",
+    "why": "CD override: T12",
+    "count_in_examples": 0
+   },
+   "tubecoupler/overridecg": {
+    "status": "used",
+    "why": "CG override",
+    "count_in_examples": 0
+   },
+   "tubecoupler/overridemass": {
+    "status": "used",
+    "why": "mass override",
+    "count_in_examples": 4
+   },
+   "tubecoupler/overridesubcomponentscd": {
+    "status": "read-only",
+    "why": "CD override covers the subtree: T12",
+    "count_in_examples": 0
+   },
+   "tubecoupler/overridesubcomponentscg": {
+    "status": "used",
+    "why": "CG override covers the subtree",
+    "count_in_examples": 0
+   },
+   "tubecoupler/overridesubcomponentsmass": {
+    "status": "used",
+    "why": "mass override covers the subtree",
+    "count_in_examples": 4
+   },
+   "tubecoupler/packedlength": {
+    "status": "used",
+    "why": "packed length (with an automatic radius: the packed volume is kept)",
+    "count_in_examples": 0
+   },
+   "tubecoupler/packedradius": {
+    "status": "used",
+    "why": "packed radius (auto: the inside of the parent)",
+    "count_in_examples": 0
+   },
+   "tubecoupler/position": {
+    "status": "ignored",
+    "why": "legacy copy of axialoffset (OpenRocket writes both)",
+    "count_in_examples": 25
+   },
+   "tubecoupler/position@type": {
+    "status": "ignored",
+    "why": "legacy copy of axialoffset",
+    "count_in_examples": 25
+   },
+   "tubecoupler/preset": {
+    "status": "read-only",
+    "why": "preset reference kept (manufacturer, part number)",
+    "count_in_examples": 0
+   },
+   "tubecoupler/preset@digest": {
+    "status": "ignored",
+    "why": "OpenRocket's internal preset digest",
+    "count_in_examples": 0
+   },
+   "tubecoupler/preset@manufacturer": {
+    "status": "read-only",
+    "why": "preset manufacturer",
+    "count_in_examples": 0
+   },
+   "tubecoupler/preset@partno": {
+    "status": "read-only",
+    "why": "preset part number",
+    "count_in_examples": 0
+   },
+   "tubecoupler/preset@type": {
+    "status": "read-only",
+    "why": "preset type",
+    "count_in_examples": 0
+   },
+   "tubecoupler/radialdirection": {
+    "status": "used",
+    "why": "radial direction (degrees)",
+    "count_in_examples": 25
+   },
+   "tubecoupler/radialposition": {
+    "status": "used",
+    "why": "radial position of an inner part",
+    "count_in_examples": 25
+   },
+   "tubecoupler/radiusoffset": {
+    "status": "used",
+    "why": "radial offset",
+    "count_in_examples": 0
+   },
+   "tubecoupler/radiusoffset@method": {
+    "status": "used",
+    "why": "radial offset method",
+    "count_in_examples": 0
+   },
+   "tubecoupler/rotation": {
+    "status": "read-only",
+    "why": "fin set rotation (degrees); equal to angleoffset in 24.12 files",
+    "count_in_examples": 0
+   },
+   "tubecoupler/thickness": {
+    "status": "used",
+    "why": "wall or fin thickness",
+    "count_in_examples": 25
+   },
+   "tubefinset/angleoffset": {
+    "status": "used",
+    "why": "angle offset (degrees)",
+    "count_in_examples": 1
+   },
+   "tubefinset/angleoffset@method": {
+    "status": "read-only",
+    "why": "angle offset method",
+    "count_in_examples": 1
+   },
+   "tubefinset/appearance": {
+    "status": "ignored",
+    "why": "appearance and decals: T24 (3-D view)",
+    "count_in_examples": 1
+   },
+   "tubefinset/axialoffset": {
+    "status": "used",
+    "why": "axial position",
+    "count_in_examples": 1
+   },
+   "tubefinset/axialoffset@method": {
+    "status": "used",
+    "why": "axial position method",
+    "count_in_examples": 1
+   },
+   "tubefinset/comment": {
+    "status": "read-only",
+    "why": "kept as the component's comment",
+    "count_in_examples": 0
+   },
+   "tubefinset/filled": {
+    "status": "used",
+    "why": "solid part",
+    "count_in_examples": 0
+   },
+   "tubefinset/fincount": {
+    "status": "used",
+    "why": "number of tubes",
+    "count_in_examples": 2
+   },
+   "tubefinset/finish": {
+    "status": "read-only",
+    "why": "surface finish: T12 roughness",
+    "count_in_examples": 1
+   },
+   "tubefinset/id": {
+    "status": "used",
+    "why": "component id (kept, links motors and deployments)",
+    "count_in_examples": 1
+   },
+   "tubefinset/insideappearance": {
+    "status": "ignored",
+    "why": "appearance: T24",
+    "count_in_examples": 1
+   },
+   "tubefinset/instancecount": {
+    "status": "used",
+    "why": "number of instances",
+    "count_in_examples": 1
+   },
+   "tubefinset/instanceseparation": {
+    "status": "used",
+    "why": "spacing of instances",
+    "count_in_examples": 0
+   },
+   "tubefinset/length": {
+    "status": "used",
+    "why": "length",
+    "count_in_examples": 1
+   },
+   "tubefinset/material": {
+    "status": "used",
+    "why": "material name, type and density",
+    "count_in_examples": 1
+   },
+   "tubefinset/material@density": {
+    "status": "used",
+    "why": "material density (SI for the type)",
+    "count_in_examples": 1
+   },
+   "tubefinset/material@group": {
+    "status": "ignored",
+    "why": "OpenRocket's material group label",
+    "count_in_examples": 1
+   },
+   "tubefinset/material@type": {
+    "status": "used",
+    "why": "material type",
+    "count_in_examples": 1
+   },
+   "tubefinset/name": {
+    "status": "used",
+    "why": "component name",
+    "count_in_examples": 1
+   },
+   "tubefinset/overridecd": {
+    "status": "read-only",
+    "why": "CD override: T12",
+    "count_in_examples": 0
+   },
+   "tubefinset/overridecg": {
+    "status": "used",
+    "why": "CG override",
+    "count_in_examples": 0
+   },
+   "tubefinset/overridemass": {
+    "status": "used",
+    "why": "mass override",
+    "count_in_examples": 0
+   },
+   "tubefinset/overridesubcomponentscd": {
+    "status": "read-only",
+    "why": "CD override covers the subtree: T12",
+    "count_in_examples": 0
+   },
+   "tubefinset/overridesubcomponentscg": {
+    "status": "used",
+    "why": "CG override covers the subtree",
+    "count_in_examples": 0
+   },
+   "tubefinset/overridesubcomponentsmass": {
+    "status": "used",
+    "why": "mass override covers the subtree",
+    "count_in_examples": 0
+   },
+   "tubefinset/packedlength": {
+    "status": "used",
+    "why": "packed length (with an automatic radius: the packed volume is kept)",
+    "count_in_examples": 0
+   },
+   "tubefinset/packedradius": {
+    "status": "used",
+    "why": "packed radius (auto: the inside of the parent)",
+    "count_in_examples": 0
+   },
+   "tubefinset/position": {
+    "status": "ignored",
+    "why": "legacy copy of axialoffset (OpenRocket writes both)",
+    "count_in_examples": 1
+   },
+   "tubefinset/position@type": {
+    "status": "ignored",
+    "why": "legacy copy of axialoffset",
+    "count_in_examples": 1
+   },
+   "tubefinset/preset": {
+    "status": "read-only",
+    "why": "preset reference kept (manufacturer, part number)",
+    "count_in_examples": 0
+   },
+   "tubefinset/preset@digest": {
+    "status": "ignored",
+    "why": "OpenRocket's internal preset digest",
+    "count_in_examples": 0
+   },
+   "tubefinset/preset@manufacturer": {
+    "status": "read-only",
+    "why": "preset manufacturer",
+    "count_in_examples": 0
+   },
+   "tubefinset/preset@partno": {
+    "status": "read-only",
+    "why": "preset part number",
+    "count_in_examples": 0
+   },
+   "tubefinset/preset@type": {
+    "status": "read-only",
+    "why": "preset type",
+    "count_in_examples": 0
+   },
+   "tubefinset/radialdirection": {
+    "status": "used",
+    "why": "radial direction (degrees)",
+    "count_in_examples": 0
+   },
+   "tubefinset/radialposition": {
+    "status": "used",
+    "why": "radial position of an inner part",
+    "count_in_examples": 0
+   },
+   "tubefinset/radius": {
+    "status": "used",
+    "why": "tube outer radius (auto or value)",
+    "count_in_examples": 1
+   },
+   "tubefinset/radiusoffset": {
+    "status": "used",
+    "why": "radial offset",
+    "count_in_examples": 1
+   },
+   "tubefinset/radiusoffset@method": {
+    "status": "used",
+    "why": "radial offset method",
+    "count_in_examples": 1
+   },
+   "tubefinset/rotation": {
+    "status": "read-only",
+    "why": "fin set rotation (degrees); equal to angleoffset in 24.12 files",
+    "count_in_examples": 2
+   },
+   "tubefinset/thickness": {
+    "status": "used",
+    "why": "wall or fin thickness",
+    "count_in_examples": 1
+   }
+  },
+  "seen_in_examples": [
+   "bodytube/appearance",
+   "bodytube/finish",
+   "bodytube/id",
+   "bodytube/insideappearance",
+   "bodytube/length",
+   "bodytube/material",
+   "bodytube/material@density",
+   "bodytube/material@group",
+   "bodytube/material@type",
+   "bodytube/motormount",
+   "bodytube/motormount/ignitionconfiguration",
+   "bodytube/motormount/ignitionconfiguration/ignitiondelay",
+   "bodytube/motormount/ignitionconfiguration/ignitionevent",
+   "bodytube/motormount/ignitionconfiguration@configid",
+   "bodytube/motormount/ignitiondelay",
+   "bodytube/motormount/ignitionevent",
+   "bodytube/motormount/motor",
+   "bodytube/motormount/motor/delay",
+   "bodytube/motormount/motor/designation",
+   "bodytube/motormount/motor/diameter",
+   "bodytube/motormount/motor/digest",
+   "bodytube/motormount/motor/length",
+   "bodytube/motormount/motor/manufacturer",
+   "bodytube/motormount/motor/type",
+   "bodytube/motormount/motor@configid",
+   "bodytube/motormount/overhang",
+   "bodytube/name",
+   "bodytube/overridemass",
+   "bodytube/overridesubcomponentsmass",
+   "bodytube/preset",
+   "bodytube/preset@digest",
+   "bodytube/preset@manufacturer",
+   "bodytube/preset@partno",
+   "bodytube/preset@type",
+   "bodytube/radius",
+   "bodytube/thickness",
+   "bulkhead/axialoffset",
+   "bulkhead/axialoffset@method",
+   "bulkhead/id",
+   "bulkhead/instancecount",
+   "bulkhead/instanceseparation",
+   "bulkhead/length",
+   "bulkhead/material",
+   "bulkhead/material@density",
+   "bulkhead/material@group",
+   "bulkhead/material@type",
+   "bulkhead/name",
+   "bulkhead/outerradius",
+   "bulkhead/overridemass",
+   "bulkhead/overridesubcomponentsmass",
+   "bulkhead/position",
+   "bulkhead/position@type",
+   "bulkhead/radialdirection",
+   "bulkhead/radialposition",
+   "centeringring/appearance",
+   "centeringring/axialoffset",
+   "centeringring/axialoffset@method",
+   "centeringring/comment",
+   "centeringring/id",
+   "centeringring/innerradius",
+   "centeringring/instancecount",
+   "centeringring/instanceseparation",
+   "centeringring/length",
+   "centeringring/material",
+   "centeringring/material@density",
+   "centeringring/material@group",
+   "centeringring/material@type",
+   "centeringring/name",
+   "centeringring/outerradius",
+   "centeringring/overridemass",
+   "centeringring/overridesubcomponentsmass",
+   "centeringring/position",
+   "centeringring/position@type",
+   "centeringring/radialdirection",
+   "centeringring/radialposition",
+   "ellipticalfinset/angleoffset",
+   "ellipticalfinset/angleoffset@method",
+   "ellipticalfinset/appearance",
+   "ellipticalfinset/axialoffset",
+   "ellipticalfinset/axialoffset@method",
+   "ellipticalfinset/cant",
+   "ellipticalfinset/crosssection",
+   "ellipticalfinset/filletmaterial",
+   "ellipticalfinset/filletmaterial@density",
+   "ellipticalfinset/filletmaterial@group",
+   "ellipticalfinset/filletmaterial@type",
+   "ellipticalfinset/filletradius",
+   "ellipticalfinset/fincount",
+   "ellipticalfinset/finish",
+   "ellipticalfinset/height",
+   "ellipticalfinset/id",
+   "ellipticalfinset/instancecount",
+   "ellipticalfinset/material",
+   "ellipticalfinset/material@density",
+   "ellipticalfinset/material@group",
+   "ellipticalfinset/material@type",
+   "ellipticalfinset/name",
+   "ellipticalfinset/position",
+   "ellipticalfinset/position@type",
+   "ellipticalfinset/radiusoffset",
+   "ellipticalfinset/radiusoffset@method",
+   "ellipticalfinset/rootchord",
+   "ellipticalfinset/rotation",
+   "ellipticalfinset/thickness",
+   "engineblock/appearance",
+   "engineblock/axialoffset",
+   "engineblock/axialoffset@method",
+   "engineblock/id",
+   "engineblock/length",
+   "engineblock/material",
+   "engineblock/material@density",
+   "engineblock/material@group",
+   "engineblock/material@type",
+   "engineblock/name",
+   "engineblock/outerradius",
+   "engineblock/position",
+   "engineblock/position@type",
+   "engineblock/radialdirection",
+   "engineblock/radialposition",
+   "engineblock/thickness",
+   "freeformfinset/angleoffset",
+   "freeformfinset/angleoffset@method",
+   "freeformfinset/appearance",
+   "freeformfinset/axialoffset",
+   "freeformfinset/axialoffset@method",
+   "freeformfinset/cant",
+   "freeformfinset/crosssection",
+   "freeformfinset/filletmaterial",
+   "freeformfinset/filletmaterial@density",
+   "freeformfinset/filletmaterial@group",
+   "freeformfinset/filletmaterial@type",
+   "freeformfinset/filletradius",
+   "freeformfinset/fincount",
+   "freeformfinset/finish",
+   "freeformfinset/finpoints",
+   "freeformfinset/finpoints/point",
+   "freeformfinset/finpoints/point@x",
+   "freeformfinset/finpoints/point@y",
+   "freeformfinset/id",
+   "freeformfinset/instancecount",
+   "freeformfinset/material",
+   "freeformfinset/material@density",
+   "freeformfinset/material@group",
+   "freeformfinset/material@type",
+   "freeformfinset/name",
+   "freeformfinset/position",
+   "freeformfinset/position@type",
+   "freeformfinset/radiusoffset",
+   "freeformfinset/radiusoffset@method",
+   "freeformfinset/rotation",
+   "freeformfinset/thickness",
+   "innertube/appearance",
+   "innertube/axialoffset",
+   "innertube/axialoffset@method",
+   "innertube/clusterconfiguration",
+   "innertube/clusterrotation",
+   "innertube/clusterscale",
+   "innertube/comment",
+   "innertube/id",
+   "innertube/length",
+   "innertube/material",
+   "innertube/material@density",
+   "innertube/material@group",
+   "innertube/material@type",
+   "innertube/motormount",
+   "innertube/motormount/ignitionconfiguration",
+   "innertube/motormount/ignitionconfiguration/ignitiondelay",
+   "innertube/motormount/ignitionconfiguration/ignitionevent",
+   "innertube/motormount/ignitionconfiguration@configid",
+   "innertube/motormount/ignitiondelay",
+   "innertube/motormount/ignitionevent",
+   "innertube/motormount/motor",
+   "innertube/motormount/motor/delay",
+   "innertube/motormount/motor/designation",
+   "innertube/motormount/motor/diameter",
+   "innertube/motormount/motor/digest",
+   "innertube/motormount/motor/length",
+   "innertube/motormount/motor/manufacturer",
+   "innertube/motormount/motor/type",
+   "innertube/motormount/motor@configid",
+   "innertube/motormount/overhang",
+   "innertube/name",
+   "innertube/outerradius",
+   "innertube/overridemass",
+   "innertube/overridesubcomponentsmass",
+   "innertube/position",
+   "innertube/position@type",
+   "innertube/radialdirection",
+   "innertube/radialposition",
+   "innertube/thickness",
+   "launchlug/angleoffset",
+   "launchlug/angleoffset@method",
+   "launchlug/appearance",
+   "launchlug/axialoffset",
+   "launchlug/axialoffset@method",
+   "launchlug/finish",
+   "launchlug/id",
+   "launchlug/instancecount",
+   "launchlug/instanceseparation",
+   "launchlug/length",
+   "launchlug/material",
+   "launchlug/material@density",
+   "launchlug/material@group",
+   "launchlug/material@type",
+   "launchlug/name",
+   "launchlug/position",
+   "launchlug/position@type",
+   "launchlug/radialdirection",
+   "launchlug/radius",
+   "launchlug/thickness",
+   "masscomponent/appearance",
+   "masscomponent/axialoffset",
+   "masscomponent/axialoffset@method",
+   "masscomponent/id",
+   "masscomponent/mass",
+   "masscomponent/masscomponenttype",
+   "masscomponent/name",
+   "masscomponent/packedlength",
+   "masscomponent/packedradius",
+   "masscomponent/position",
+   "masscomponent/position@type",
+   "masscomponent/radialdirection",
+   "masscomponent/radialposition",
+   "nosecone/aftradius",
+   "nosecone/aftshouldercapped",
+   "nosecone/aftshoulderlength",
+   "nosecone/aftshoulderradius",
+   "nosecone/aftshoulderthickness",
+   "nosecone/appearance",
+   "nosecone/comment",
+   "nosecone/finish",
+   "nosecone/id",
+   "nosecone/insideappearance",
+   "nosecone/isflipped",
+   "nosecone/length",
+   "nosecone/material",
+   "nosecone/material@density",
+   "nosecone/material@group",
+   "nosecone/material@type",
+   "nosecone/name",
+   "nosecone/overridemass",
+   "nosecone/overridesubcomponentsmass",
+   "nosecone/shape",
+   "nosecone/shapeclipped",
+   "nosecone/shapeparameter",
+   "nosecone/thickness",
+   "parachute/appearance",
+   "parachute/axialoffset",
+   "parachute/axialoffset@method",
+   "parachute/cd",
+   "parachute/deployaltitude",
+   "parachute/deploydelay",
+   "parachute/deployevent",
+   "parachute/deploymentconfiguration",
+   "parachute/deploymentconfiguration/deployaltitude",
+   "parachute/deploymentconfiguration/deploydelay",
+   "parachute/deploymentconfiguration/deployevent",
+   "parachute/deploymentconfiguration@configid",
+   "parachute/diameter",
+   "parachute/id",
+   "parachute/linecount",
+   "parachute/linelength",
+   "parachute/linematerial",
+   "parachute/linematerial@density",
+   "parachute/linematerial@group",
+   "parachute/linematerial@type",
+   "parachute/material",
+   "parachute/material@density",
+   "parachute/material@group",
+   "parachute/material@type",
+   "parachute/name",
+   "parachute/overridemass",
+   "parachute/overridesubcomponentsmass",
+   "parachute/packedlength",
+   "parachute/packedradius",
+   "parachute/position",
+   "parachute/position@type",
+   "parachute/preset",
+   "parachute/preset@digest",
+   "parachute/preset@manufacturer",
+   "parachute/preset@partno",
+   "parachute/preset@type",
+   "parachute/radialdirection",
+   "parachute/radialposition",
+   "parallelstage/angleoffset",
+   "parallelstage/angleoffset@method",
+   "parallelstage/axialoffset",
+   "parallelstage/axialoffset@method",
+   "parallelstage/id",
+   "parallelstage/instancecount",
+   "parallelstage/name",
+   "parallelstage/position",
+   "parallelstage/position@type",
+   "parallelstage/radiusoffset",
+   "parallelstage/radiusoffset@method",
+   "parallelstage/separationaltitude",
+   "parallelstage/separationconfiguration",
+   "parallelstage/separationconfiguration/separationaltitude",
+   "parallelstage/separationconfiguration/separationdelay",
+   "parallelstage/separationconfiguration/separationevent",
+   "parallelstage/separationconfiguration@configid",
+   "parallelstage/separationdelay",
+   "parallelstage/separationevent",
+   "podset/angleoffset",
+   "podset/angleoffset@method",
+   "podset/axialoffset",
+   "podset/axialoffset@method",
+   "podset/id",
+   "podset/instancecount",
+   "podset/name",
+   "podset/position",
+   "podset/position@type",
+   "podset/radiusoffset",
+   "podset/radiusoffset@method",
+   "railbutton/angleoffset",
+   "railbutton/angleoffset@method",
+   "railbutton/appearance",
+   "railbutton/axialoffset",
+   "railbutton/axialoffset@method",
+   "railbutton/baseheight",
+   "railbutton/finish",
+   "railbutton/flangeheight",
+   "railbutton/height",
+   "railbutton/id",
+   "railbutton/innerdiameter",
+   "railbutton/instancecount",
+   "railbutton/instanceseparation",
+   "railbutton/material",
+   "railbutton/material@density",
+   "railbutton/material@group",
+   "railbutton/material@type",
+   "railbutton/name",
+   "railbutton/outerdiameter",
+   "railbutton/overridemass",
+   "railbutton/overridesubcomponentsmass",
+   "railbutton/position",
+   "railbutton/position@type",
+   "railbutton/screwheight",
+   "rocket/axialoffset",
+   "rocket/axialoffset@method",
+   "rocket/comment",
+   "rocket/designer",
+   "rocket/designtype",
+   "rocket/id",
+   "rocket/motorconfiguration",
+   "rocket/motorconfiguration/name",
+   "rocket/motorconfiguration/stage",
+   "rocket/motorconfiguration/stage@active",
+   "rocket/motorconfiguration/stage@number",
+   "rocket/motorconfiguration@configid",
+   "rocket/motorconfiguration@default",
+   "rocket/name",
+   "rocket/position",
+   "rocket/position@type",
+   "rocket/referencetype",
+   "rocket/revision",
+   "shockcord/appearance",
+   "shockcord/axialoffset",
+   "shockcord/axialoffset@method",
+   "shockcord/comment",
+   "shockcord/cordlength",
+   "shockcord/id",
+   "shockcord/material",
+   "shockcord/material@density",
+   "shockcord/material@group",
+   "shockcord/material@type",
+   "shockcord/name",
+   "shockcord/packedlength",
+   "shockcord/packedradius",
+   "shockcord/position",
+   "shockcord/position@type",
+   "shockcord/radialdirection",
+   "shockcord/radialposition",
+   "stage/id",
+   "stage/name",
+   "stage/overridemass",
+   "stage/overridesubcomponentsmass",
+   "stage/separationaltitude",
+   "stage/separationconfiguration",
+   "stage/separationconfiguration/separationaltitude",
+   "stage/separationconfiguration/separationdelay",
+   "stage/separationconfiguration/separationevent",
+   "stage/separationconfiguration@configid",
+   "stage/separationdelay",
+   "stage/separationevent",
+   "transition/aftradius",
+   "transition/aftshouldercapped",
+   "transition/aftshoulderlength",
+   "transition/aftshoulderradius",
+   "transition/aftshoulderthickness",
+   "transition/appearance",
+   "transition/comment",
+   "transition/finish",
+   "transition/foreradius",
+   "transition/foreshouldercapped",
+   "transition/foreshoulderlength",
+   "transition/foreshoulderradius",
+   "transition/foreshoulderthickness",
+   "transition/id",
+   "transition/length",
+   "transition/material",
+   "transition/material@density",
+   "transition/material@group",
+   "transition/material@type",
+   "transition/name",
+   "transition/overridecd",
+   "transition/overridecg",
+   "transition/overridemass",
+   "transition/overridesubcomponentscd",
+   "transition/overridesubcomponentscg",
+   "transition/overridesubcomponentsmass",
+   "transition/shape",
+   "transition/thickness",
+   "trapezoidfinset/angleoffset",
+   "trapezoidfinset/angleoffset@method",
+   "trapezoidfinset/appearance",
+   "trapezoidfinset/axialoffset",
+   "trapezoidfinset/axialoffset@method",
+   "trapezoidfinset/cant",
+   "trapezoidfinset/comment",
+   "trapezoidfinset/crosssection",
+   "trapezoidfinset/filletmaterial",
+   "trapezoidfinset/filletmaterial@density",
+   "trapezoidfinset/filletmaterial@group",
+   "trapezoidfinset/filletmaterial@type",
+   "trapezoidfinset/filletradius",
+   "trapezoidfinset/fincount",
+   "trapezoidfinset/finish",
+   "trapezoidfinset/height",
+   "trapezoidfinset/id",
+   "trapezoidfinset/insideappearance",
+   "trapezoidfinset/instancecount",
+   "trapezoidfinset/material",
+   "trapezoidfinset/material@density",
+   "trapezoidfinset/material@group",
+   "trapezoidfinset/material@type",
+   "trapezoidfinset/name",
+   "trapezoidfinset/position",
+   "trapezoidfinset/position@type",
+   "trapezoidfinset/radiusoffset",
+   "trapezoidfinset/radiusoffset@method",
+   "trapezoidfinset/rootchord",
+   "trapezoidfinset/rotation",
+   "trapezoidfinset/sweeplength",
+   "trapezoidfinset/tabheight",
+   "trapezoidfinset/tablength",
+   "trapezoidfinset/tabposition",
+   "trapezoidfinset/tabposition@relativeto",
+   "trapezoidfinset/thickness",
+   "trapezoidfinset/tipchord",
+   "tubecoupler/axialoffset",
+   "tubecoupler/axialoffset@method",
+   "tubecoupler/id",
+   "tubecoupler/length",
+   "tubecoupler/material",
+   "tubecoupler/material@density",
+   "tubecoupler/material@group",
+   "tubecoupler/material@type",
+   "tubecoupler/name",
+   "tubecoupler/outerradius",
+   "tubecoupler/overridemass",
+   "tubecoupler/overridesubcomponentsmass",
+   "tubecoupler/position",
+   "tubecoupler/position@type",
+   "tubecoupler/radialdirection",
+   "tubecoupler/radialposition",
+   "tubecoupler/thickness",
+   "tubefinset/angleoffset",
+   "tubefinset/angleoffset@method",
+   "tubefinset/appearance",
+   "tubefinset/axialoffset",
+   "tubefinset/axialoffset@method",
+   "tubefinset/fincount",
+   "tubefinset/finish",
+   "tubefinset/id",
+   "tubefinset/insideappearance",
+   "tubefinset/instancecount",
+   "tubefinset/length",
+   "tubefinset/material",
+   "tubefinset/material@density",
+   "tubefinset/material@group",
+   "tubefinset/material@type",
+   "tubefinset/name",
+   "tubefinset/position",
+   "tubefinset/position@type",
+   "tubefinset/radius",
+   "tubefinset/radiusoffset",
+   "tubefinset/radiusoffset@method",
+   "tubefinset/rotation",
+   "tubefinset/thickness"
+  ],
+  "unsupported_met_without_warning": [],
+  "known_paths": 1068
+ },
+ "imports": {
+  "files": [
+   {
+    "file": "3D printable nose cone and fins.ork",
+    "geometry": {
+     "in_file": 14,
+     "imported": 14
+    },
+    "materials": {
+     "in_file": 12,
+     "imported": 12
+    },
+    "overrides": {
+     "in_file": 0,
+     "imported": 0
+    },
+    "motor_configs": {
+     "in_file": 5,
+     "imported": 5
+    },
+    "recovery": {
+     "in_file": 1,
+     "imported": 1
+    },
+    "unresolved_motors": [
+     "Estes A8",
+     "Estes B6",
+     "Estes C6"
+    ],
+    "unresolved_motors_warned": true,
+    "warnings": 3,
+    "configurations": 5
+   },
+   {
+    "file": "A simple model rocket.ork",
+    "geometry": {
+     "in_file": 11,
+     "imported": 11
+    },
+    "materials": {
+     "in_file": 10,
+     "imported": 10
+    },
+    "overrides": {
+     "in_file": 0,
+     "imported": 0
+    },
+    "motor_configs": {
+     "in_file": 5,
+     "imported": 5
+    },
+    "recovery": {
+     "in_file": 1,
+     "imported": 1
+    },
+    "unresolved_motors": [
+     "Estes A8",
+     "Estes B4",
+     "Estes C6"
+    ],
+    "unresolved_motors_warned": true,
+    "warnings": 3,
+    "configurations": 5
+   },
+   {
+    "file": "ARC payload rocket.ork",
+    "geometry": {
+     "in_file": 14,
+     "imported": 14
+    },
+    "materials": {
+     "in_file": 13,
+     "imported": 13
+    },
+    "overrides": {
+     "in_file": 2,
+     "imported": 2
+    },
+    "motor_configs": {
+     "in_file": 1,
+     "imported": 1
+    },
+    "recovery": {
+     "in_file": 2,
+     "imported": 2
+    },
+    "unresolved_motors": [
+     "AeroTech F50T"
+    ],
+    "unresolved_motors_warned": true,
+    "warnings": 1,
+    "configurations": 1
+   },
+   {
+    "file": "Airstart timing.ork",
+    "geometry": {
+     "in_file": 16,
+     "imported": 16
+    },
+    "materials": {
+     "in_file": 14,
+     "imported": 14
+    },
+    "overrides": {
+     "in_file": 2,
+     "imported": 2
+    },
+    "motor_configs": {
+     "in_file": 10,
+     "imported": 10
+    },
+    "recovery": {
+     "in_file": 2,
+     "imported": 2
+    },
+    "unresolved_motors": [
+     "AeroTech I211W",
+     "AeroTech K550W"
+    ],
+    "unresolved_motors_warned": true,
+    "warnings": 2,
+    "configurations": 5
+   },
+   {
+    "file": "Base drag hack (short-wide).ork",
+    "geometry": {
+     "in_file": 15,
+     "imported": 15
+    },
+    "materials": {
+     "in_file": 12,
+     "imported": 12
+    },
+    "overrides": {
+     "in_file": 1,
+     "imported": 1
+    },
+    "motor_configs": {
+     "in_file": 3,
+     "imported": 3
+    },
+    "recovery": {
+     "in_file": 1,
+     "imported": 1
+    },
+    "unresolved_motors": [
+     "Estes C11",
+     "Estes D12",
+     "Estes E12"
+    ],
+    "unresolved_motors_warned": true,
+    "warnings": 3,
+    "configurations": 3
+   },
+   {
+    "file": "Chute release.ork",
+    "geometry": {
+     "in_file": 13,
+     "imported": 13
+    },
+    "materials": {
+     "in_file": 12,
+     "imported": 12
+    },
+    "overrides": {
+     "in_file": 2,
+     "imported": 2
+    },
+    "motor_configs": {
+     "in_file": 2,
+     "imported": 2
+    },
+    "recovery": {
+     "in_file": 2,
+     "imported": 2
+    },
+    "unresolved_motors": [
+     "AeroTech G40W",
+     "AeroTech G80T"
+    ],
+    "unresolved_motors_warned": true,
+    "warnings": 2,
+    "configurations": 2
+   },
+   {
+    "file": "Clustered motors.ork",
+    "geometry": {
+     "in_file": 15,
+     "imported": 15
+    },
+    "materials": {
+     "in_file": 14,
+     "imported": 14
+    },
+    "overrides": {
+     "in_file": 0,
+     "imported": 0
+    },
+    "motor_configs": {
+     "in_file": 5,
+     "imported": 5
+    },
+    "recovery": {
+     "in_file": 1,
+     "imported": 1
+    },
+    "unresolved_motors": [
+     "Estes A8",
+     "Estes B4",
+     "Estes C6"
+    ],
+    "unresolved_motors_warned": true,
+    "warnings": 3,
+    "configurations": 5
+   },
+   {
+    "file": "Deployable payload.ork",
+    "geometry": {
+     "in_file": 16,
+     "imported": 16
+    },
+    "materials": {
+     "in_file": 14,
+     "imported": 14
+    },
+    "overrides": {
+     "in_file": 0,
+     "imported": 0
+    },
+    "motor_configs": {
+     "in_file": 5,
+     "imported": 5
+    },
+    "recovery": {
+     "in_file": 2,
+     "imported": 2
+    },
+    "unresolved_motors": [
+     "Estes A8",
+     "Estes B4",
+     "Estes C6"
+    ],
+    "unresolved_motors_warned": true,
+    "warnings": 3,
+    "configurations": 5
+   },
+   {
+    "file": "Dual parachute deployment.ork",
+    "geometry": {
+     "in_file": 18,
+     "imported": 18
+    },
+    "materials": {
+     "in_file": 18,
+     "imported": 18
+    },
+    "overrides": {
+     "in_file": 3,
+     "imported": 3
+    },
+    "motor_configs": {
+     "in_file": 6,
+     "imported": 6
+    },
+    "recovery": {
+     "in_file": 2,
+     "imported": 2
+    },
+    "unresolved_motors": [
+     "AeroTech G64W",
+     "AeroTech H242T",
+     "AeroTech H669N",
+     "AeroTech H999N",
+     "AeroTech I1299N",
+     "AeroTech J570W"
+    ],
+    "unresolved_motors_warned": true,
+    "warnings": 6,
+    "configurations": 6
+   },
+   {
+    "file": "Parallel booster staging.ork",
+    "geometry": {
+     "in_file": 15,
+     "imported": 15
+    },
+    "materials": {
+     "in_file": 14,
+     "imported": 14
+    },
+    "overrides": {
+     "in_file": 0,
+     "imported": 0
+    },
+    "motor_configs": {
+     "in_file": 3,
+     "imported": 3
+    },
+    "recovery": {
+     "in_file": 1,
+     "imported": 1
+    },
+    "unresolved_motors": [
+     "AeroTech I115W",
+     "Estes E12"
+    ],
+    "unresolved_motors_warned": true,
+    "warnings": 2,
+    "configurations": 2
+   },
+   {
+    "file": "Pods--airframes and winglets.ork",
+    "geometry": {
+     "in_file": 20,
+     "imported": 20
+    },
+    "materials": {
+     "in_file": 19,
+     "imported": 19
+    },
+    "overrides": {
+     "in_file": 0,
+     "imported": 0
+    },
+    "motor_configs": {
+     "in_file": 5,
+     "imported": 5
+    },
+    "recovery": {
+     "in_file": 1,
+     "imported": 1
+    },
+    "unresolved_motors": [
+     "Estes A8",
+     "Estes B6",
+     "Estes C6",
+     "Quest C12",
+     "Quest D16"
+    ],
+    "unresolved_motors_warned": true,
+    "warnings": 5,
+    "configurations": 5
+   },
+   {
+    "file": "Pods--powered with recovery deployment.ork",
+    "geometry": {
+     "in_file": 41,
+     "imported": 41
+    },
+    "materials": {
+     "in_file": 40,
+     "imported": 40
+    },
+    "overrides": {
+     "in_file": 2,
+     "imported": 2
+    },
+    "motor_configs": {
+     "in_file": 10,
+     "imported": 10
+    },
+    "recovery": {
+     "in_file": 3,
+     "imported": 3
+    },
+    "unresolved_motors": [
+     "Estes A10",
+     "Estes A3",
+     "Estes B6",
+     "Estes C6"
+    ],
+    "unresolved_motors_warned": true,
+    "warnings": 4,
+    "configurations": 4
+   },
+   {
+    "file": "Simulation extensions.ork",
+    "geometry": {
+     "in_file": 22,
+     "imported": 22
+    },
+    "materials": {
+     "in_file": 20,
+     "imported": 20
+    },
+    "overrides": {
+     "in_file": 13,
+     "imported": 13
+    },
+    "motor_configs": {
+     "in_file": 1,
+     "imported": 1
+    },
+    "recovery": {
+     "in_file": 2,
+     "imported": 2
+    },
+    "unresolved_motors": [
+     "HyperTEK 2800CC172L-L540"
+    ],
+    "unresolved_motors_warned": true,
+    "warnings": 1,
+    "configurations": 1
+   },
+   {
+    "file": "Simulation scripting.ork",
+    "geometry": {
+     "in_file": 22,
+     "imported": 22
+    },
+    "materials": {
+     "in_file": 20,
+     "imported": 20
+    },
+    "overrides": {
+     "in_file": 13,
+     "imported": 13
+    },
+    "motor_configs": {
+     "in_file": 1,
+     "imported": 1
+    },
+    "recovery": {
+     "in_file": 2,
+     "imported": 2
+    },
+    "unresolved_motors": [
+     "HyperTEK 2800CC172L-L540"
+    ],
+    "unresolved_motors_warned": true,
+    "warnings": 1,
+    "configurations": 1
+   },
+   {
+    "file": "Three stage low power rocket.ork",
+    "geometry": {
+     "in_file": 24,
+     "imported": 24
+    },
+    "materials": {
+     "in_file": 23,
+     "imported": 23
+    },
+    "overrides": {
+     "in_file": 0,
+     "imported": 0
+    },
+    "motor_configs": {
+     "in_file": 9,
+     "imported": 9
+    },
+    "recovery": {
+     "in_file": 1,
+     "imported": 1
+    },
+    "unresolved_motors": [
+     "Estes A8",
+     "Estes B6",
+     "Estes C6"
+    ],
+    "unresolved_motors_warned": true,
+    "warnings": 3,
+    "configurations": 3
+   },
+   {
+    "file": "Tube fin rocket.ork",
+    "geometry": {
+     "in_file": 7,
+     "imported": 7
+    },
+    "materials": {
+     "in_file": 7,
+     "imported": 7
+    },
+    "overrides": {
+     "in_file": 0,
+     "imported": 0
+    },
+    "motor_configs": {
+     "in_file": 1,
+     "imported": 1
+    },
+    "recovery": {
+     "in_file": 1,
+     "imported": 1
+    },
+    "unresolved_motors": [
+     "Estes D12"
+    ],
+    "unresolved_motors_warned": true,
+    "warnings": 1,
+    "configurations": 1
+   },
+   {
+    "file": "Two stage high power rocket.ork",
+    "geometry": {
+     "in_file": 47,
+     "imported": 47
+    },
+    "materials": {
+     "in_file": 47,
+     "imported": 47
+    },
+    "overrides": {
+     "in_file": 0,
+     "imported": 0
+    },
+    "motor_configs": {
+     "in_file": 4,
+     "imported": 4
+    },
+    "recovery": {
+     "in_file": 3,
+     "imported": 3
+    },
+    "unresolved_motors": [
+     "AeroTech H148R",
+     "AeroTech I357T",
+     "AeroTech I59WN"
+    ],
+    "unresolved_motors_warned": true,
+    "warnings": 3,
+    "configurations": 2
+   }
+  ],
+  "motor_lookup": "none (motors kept by name and warned; the laptop's library is not consulted)"
+ },
+ "presets": {
+  "bundled_count": 3449,
+  "unique": 3428,
+  "parse_errors": [],
+  "missing_fields": 0,
+  "by_type": {
+   "body_tube": 1086,
+   "bulkhead": 114,
+   "centering_ring": 494,
+   "engine_block": 38,
+   "launch_lug": 59,
+   "nose_cone": 849,
+   "parachute": 151,
+   "streamer": 46,
+   "transition": 354,
+   "tube_coupler": 237
+  },
+  "behaviour": {
+   "search": true,
+   "diameter_filter": true,
+   "user_folder_read": true,
+   "newer_user_wins": true,
+   "newer_bundled_wins": true,
+   "malformed_skipped_warned": true
+  }
+ },
+ "materials": {
+  "custom_kept_in_project": true,
+  "ork_density_kept": true,
+  "ork_materials_checked": 309
+ },
+ "overrides": {
+  "mass_component": true,
+  "mass_subtree": true,
+  "cg_component": true,
+  "cg_subtree": true,
+  "cd_stored": true,
+  "stage_override": true,
+  "examples_applied": true,
+  "example_overrides": 38
+ },
+ "inertia": {
+  "examples": [
+   {
+    "file": "3D printable nose cone and fins.ork",
+    "symmetric": true,
+    "positive_definite": true,
+    "triangle": true,
+    "rocketpy_keys": true,
+    "ixx_roll": 1.5191569281981158e-05,
+    "iyy": 0.0006934444390701564,
+    "with_motors": true,
+    "long_rel_or": 0.0013154866813515794,
+    "rot_rel_or": 0.023788910824331808
+   },
+   {
+    "file": "A simple model rocket.ork",
+    "symmetric": true,
+    "positive_definite": true,
+    "triangle": true,
+    "rocketpy_keys": true,
+    "ixx_roll": 1.0400997963604758e-05,
+    "iyy": 0.0011208365488730456,
+    "with_motors": true,
+    "long_rel_or": 0.0004964561924520484,
+    "rot_rel_or": 0.011371380233570781
+   },
+   {
+    "file": "ARC payload rocket.ork",
+    "symmetric": true,
+    "positive_definite": true,
+    "triangle": true,
+    "rocketpy_keys": true,
+    "ixx_roll": 0.00016556442657064986,
+    "iyy": 0.04604215717144161,
+    "with_motors": true,
+    "long_rel_or": 2.203565088570154e-05,
+    "rot_rel_or": 0.01819059301845572
+   },
+   {
+    "file": "Airstart timing.ork",
+    "symmetric": true,
+    "positive_definite": true,
+    "triangle": true,
+    "rocketpy_keys": true,
+    "ixx_roll": 0.05193814219740319,
+    "iyy": 11.3427561000676,
+    "with_motors": true,
+    "long_rel_or": 0.00018587304820760338,
+    "rot_rel_or": -0.012430596588801489
+   },
+   {
+    "file": "Base drag hack (short-wide).ork",
+    "symmetric": true,
+    "positive_definite": true,
+    "triangle": true,
+    "rocketpy_keys": true,
+    "ixx_roll": 0.00013949294390881904,
+    "iyy": 0.0005032233921505734,
+    "with_motors": false
+   },
+   {
+    "file": "Chute release.ork",
+    "symmetric": true,
+    "positive_definite": true,
+    "triangle": true,
+    "rocketpy_keys": true,
+    "ixx_roll": 0.0009630662429675809,
+    "iyy": 0.12718797637217424,
+    "with_motors": true,
+    "long_rel_or": 0.004692414827680413,
+    "rot_rel_or": -0.08515114503119542
+   },
+   {
+    "file": "Clustered motors.ork",
+    "symmetric": true,
+    "positive_definite": true,
+    "triangle": true,
+    "rocketpy_keys": true,
+    "ixx_roll": 0.00015842506537000714,
+    "iyy": 0.015681101975195393,
+    "with_motors": true,
+    "long_rel_or": 0.0008101895108442327,
+    "rot_rel_or": 0.0005398071872124383
+   },
+   {
+    "file": "Deployable payload.ork",
+    "symmetric": true,
+    "positive_definite": true,
+    "triangle": true,
+    "rocketpy_keys": true,
+    "ixx_roll": 1.0149771727169897e-05,
+    "iyy": 0.0023046405980327077,
+    "with_motors": true,
+    "long_rel_or": -0.00018332606780962205,
+    "rot_rel_or": 0.020020088429070257
+   },
+   {
+    "file": "Dual parachute deployment.ork",
+    "symmetric": true,
+    "positive_definite": true,
+    "triangle": true,
+    "rocketpy_keys": true,
+    "ixx_roll": 0.0015734347920760938,
+    "iyy": 0.30451059620254173,
+    "with_motors": true,
+    "long_rel_or": 0.22544308148803083,
+    "rot_rel_or": 0.3368160074014173
+   },
+   {
+    "file": "Parallel booster staging.ork",
+    "symmetric": true,
+    "positive_definite": true,
+    "triangle": true,
+    "rocketpy_keys": true,
+    "ixx_roll": 0.0007722333999504075,
+    "iyy": 0.1723803859039999,
+    "with_motors": true,
+    "long_rel_or": 0.00021111390103551467,
+    "rot_rel_or": -0.20721762442148325
+   },
+   {
+    "file": "Pods--airframes and winglets.ork",
+    "symmetric": true,
+    "positive_definite": true,
+    "triangle": true,
+    "rocketpy_keys": true,
+    "ixx_roll": 4.145158220823982e-05,
+    "iyy": 0.001835549559837903,
+    "with_motors": true,
+    "long_rel_or": -0.0015678860261667444,
+    "rot_rel_or": -0.09899395575588443
+   },
+   {
+    "file": "Pods--powered with recovery deployment.ork",
+    "symmetric": true,
+    "positive_definite": true,
+    "triangle": true,
+    "rocketpy_keys": true,
+    "ixx_roll": 3.413868069324881e-05,
+    "iyy": 0.0084383849152007,
+    "with_motors": true,
+    "long_rel_or": -0.0016894722463528316,
+    "rot_rel_or": -0.19671050740284143
+   },
+   {
+    "file": "Simulation extensions.ork",
+    "symmetric": true,
+    "positive_definite": true,
+    "triangle": true,
+    "rocketpy_keys": true,
+    "ixx_roll": 0.03689284795205405,
+    "iyy": 6.085803359198018,
+    "with_motors": true,
+    "long_rel_or": -0.000946707317969797,
+    "rot_rel_or": 0.021234987333833624
+   },
+   {
+    "file": "Simulation scripting.ork",
+    "symmetric": true,
+    "positive_definite": true,
+    "triangle": true,
+    "rocketpy_keys": true,
+    "ixx_roll": 0.03689284795205405,
+    "iyy": 6.085803359198018,
+    "with_motors": true,
+    "long_rel_or": -0.0009463399406138735,
+    "rot_rel_or": 0.021237098381123008
+   },
+   {
+    "file": "Three stage low power rocket.ork",
+    "symmetric": true,
+    "positive_definite": true,
+    "triangle": true,
+    "rocketpy_keys": true,
+    "ixx_roll": 3.3008710477306314e-05,
+    "iyy": 0.002934962669043798,
+    "with_motors": true,
+    "long_rel_or": 0.0007349779953060292,
+    "rot_rel_or": 0.004465406170871565
+   },
+   {
+    "file": "Tube fin rocket.ork",
+    "symmetric": true,
+    "positive_definite": true,
+    "triangle": true,
+    "rocketpy_keys": true,
+    "ixx_roll": 1.3938615127026182e-05,
+    "iyy": 0.00217479084291682,
+    "with_motors": true,
+    "long_rel_or": -0.011667540258350722,
+    "rot_rel_or": -0.9824968627215337
+   },
+   {
+    "file": "Two stage high power rocket.ork",
+    "symmetric": true,
+    "positive_definite": true,
+    "triangle": true,
+    "rocketpy_keys": true,
+    "ixx_roll": 0.0068495327619764,
+    "iyy": 0.6649296525258812,
+    "with_motors": true,
+    "long_rel_or": -3.106398632913361e-06,
+    "rot_rel_or": -0.04433263085056368
+   }
+  ],
+  "note": "launch tensor with OpenRocket's motor data when the reference exists; vs OpenRocket reported only"
+ },
+ "warnings": {
+  "cases": [
+   {
+    "case": "radius step",
+    "code": "RADIUS_STEP",
+    "warned": true,
+    "names_all": true,
+    "message": "'Nose' ends at radius 20.0 mm but 'Airframe' starts at 25.0 mm"
+   },
+   {
+    "case": "shoulder too wide",
+    "code": "SHOULDER_FIT",
+    "warned": true,
+    "names_all": true,
+    "message": "the shoulder of 'Nose' (19.5 mm radius) is wider than the inside of 'Airframe' (19.0 mm)"
+   },
+   {
+    "case": "inner tube too wide",
+    "code": "INNER_TOO_WIDE",
+    "warned": true,
+    "names_all": true,
+    "message": "'Mount' (25.0 mm radius) does not fit inside 'Airframe' (19.0 mm inside radius)"
+   },
+   {
+    "case": "ring outside the tube",
+    "code": "OUTSIDE_PARENT",
+    "warned": true,
+    "names_all": true,
+    "message": "'Ring' sticks 20.0 mm out of the back of 'Airframe'"
+   },
+   {
+    "case": "fins past the end",
+    "code": "FINS_PAST_END",
+    "warned": true,
+    "names_all": true,
+    "message": "the root of 'Fins' extends 30.0 mm past the end of 'Airframe'"
+   },
+   {
+    "case": "wall as thick as radius",
+    "code": "WALL_THICKNESS",
+    "warned": true,
+    "names_all": true,
+    "message": "the wall of 'Mount' (10.0 mm) is as thick as its radius: it is solid"
+   },
+   {
+    "case": "ring of no width",
+    "code": "RING_NO_WIDTH",
+    "warned": true,
+    "names_all": true,
+    "message": "'Ring' in 'Airframe' has inner radius 30.0 mm >= outer radius 19.0 mm"
+   },
+   {
+    "case": "no material",
+    "code": "NO_MATERIAL",
+    "warned": true,
+    "names_all": true,
+    "message": "'Fins' has no material density and no mass override: it weighs nothing"
+   },
+   {
+    "case": "zero-length tube",
+    "code": "ZERO_SIZE",
+    "warned": true,
+    "names_all": true,
+    "message": "'Airframe' has zero length"
+   },
+   {
+    "case": "freeform outline crosses itself",
+    "code": "FIN_SELF_CROSS",
+    "warned": true,
+    "names_all": true,
+    "message": "the outline of 'Bowtie' crosses itself"
+   },
+   {
+    "case": "motor wider than its mount",
+    "code": "MOTOR_TOO_WIDE",
+    "warned": true,
+    "names_all": true,
+    "message": "motor X99 (24.0 mm diameter) does not fit inside 'Mount' (19.0 mm inside diameter)"
+   }
+  ],
+  "clean_design_warnings": 0,
+  "clean_design_messages": []
+ },
+ "project": {
+  "stored_at": "modules.design.inputs",
+  "roundtrip_identical": true,
+  "examples_roundtripped": 17,
+  "statuses_before": {
+   "design": "solved",
+   "aero": "solved",
+   "recovery": "solved",
+   "flight": "solved"
+  },
+  "statuses_after": {
+   "design": "stale",
+   "aero": "stale",
+   "recovery": "stale",
+   "flight": "stale"
+  },
+  "stale_after_design_change": [
+   "aero",
+   "flight",
+   "recovery"
+  ],
+  "solvers": "design: rocketstudio.design.module (registered here; T13 adds it to PROVIDERS); aero, recovery, flight stand-ins"
+ },
+ "errors": {},
+ "examples": [
+  "3D printable nose cone and fins.ork",
+  "A simple model rocket.ork",
+  "ARC payload rocket.ork",
+  "Airstart timing.ork",
+  "Base drag hack (short-wide).ork",
+  "Chute release.ork",
+  "Clustered motors.ork",
+  "Deployable payload.ork",
+  "Dual parachute deployment.ork",
+  "Parallel booster staging.ork",
+  "Pods--airframes and winglets.ork",
+  "Pods--powered with recovery deployment.ork",
+  "Simulation extensions.ork",
+  "Simulation scripting.ork",
+  "Three stage low power rocket.ork",
+  "Tube fin rocket.ork",
+  "Two stage high power rocket.ork"
+ ],
+ "ci": {
+  "run_id": "51535787502",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "1dff05c96bffb0970f5370013f2468c240168744",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "Intel64 Family 6 Model 106 Stepping 6, GenuineIntel",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
