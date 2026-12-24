@@ -1,0 +1,11 @@
+L1 starter (generic H): worst rel 0.00e+00, 12.3 ms
+L1 two stage, no motor: worst rel 0.00e+00, 3.4 ms
+L1 200 components (generic H + J): worst rel 0.00e+00, 45.3 ms
+L1 quick: stability None, apogee rel 0.0e+00
+V1 starter: 20 dimensions, worst 2.0e-13 m
+V1 two stage: 36 dimensions, worst 2.0e-13 m
+V1 200 components: 355 dimensions, worst 2.0e-13 m
+E1 10 kinds round-trip, failures []; refusals True; locked True; drag 40 -> 1 step
+R1 engine: 100 steps; A==C True, B==D True
+M1 providers {'rocketstudio.design.module': {'in_providers': True, 'input_model': 'DesignInputs', 'input_model_is_pydantic': True}, 'rocketstudio.aero.module': {'in_providers': True, 'input_model': 'AeroInputs', 'input_model_is_pydantic': True}}; solved ['aero', 'design']; cli 0/0; routes {'/v1/design/new': 200, '/v1/design/state': 200, '/v1/design/edit': 200, '/v1/design/live': 200, '/v1/design/scene': 200, '/v1/design/palette': 200, '/v1/design/import': 200}; ork {'expected': 1, 'resolved': 1, 'unresolved': ['Estes B6']}
+engine.json written (3.6 s)

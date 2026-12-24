@@ -1,0 +1,5 @@
+D:\a\_temp\w\venv\Lib\site-packages\rocketpy\environment\environment.py:687: UserWarning: Provided weather mapping does not match dataset variables. Falling back to built-in mapping 'ECMWF_v0'.
+  warnings.warn(
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+engine: 0 errors []; 39 flights, 0 network attempts; timing {'rebuilt': 3.485, 'margin': 2.659, 'ballistic': 7.862, 'events': 4.254, 'failure': 3.363, 'ceiling': 0.672, 'warnings': 2.544, 'variables': 0.007, 'environment': 0.641, 'stale': 0.768, 'carry': 0.668, 'byte_identity': 0.013}
