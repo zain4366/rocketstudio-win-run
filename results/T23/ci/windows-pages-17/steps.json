@@ -1,0 +1,53 @@
+{
+ "source": "github-actions",
+ "run": "51591369673",
+ "commit": "603dee52db481ea8f4eb1ee468c82411f3f14b02",
+ "job": "pages-17",
+ "system": "Windows-2025Server-10.0.26100-SP0",
+ "cpu": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+ "logical_cpus": 4,
+ "steps": [
+  {
+   "name": "venv",
+   "exit": 0,
+   "seconds": 5.5
+  },
+  {
+   "name": "clear_screen",
+   "exit": 0,
+   "seconds": 10.0
+  },
+  {
+   "name": "pip",
+   "exit": 0,
+   "seconds": 24.8
+  },
+  {
+   "name": "install",
+   "exit": 0,
+   "seconds": 18.0
+  },
+  {
+   "name": "pip_freeze",
+   "exit": 0,
+   "seconds": 0.4
+  },
+  {
+   "name": "page_T17",
+   "exit": 0,
+   "seconds": 569.8
+  }
+ ],
+ "ci": {
+  "run_id": "51591369673",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "603dee52db481ea8f4eb1ee468c82411f3f14b02",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
