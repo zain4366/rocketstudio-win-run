@@ -1,0 +1,20 @@
+13:08:54 report solid_motor/si: 3 pages, 68 numbers, 135 ms, network attempts 0
+13:08:55 report flight/si: 3 pages, 103 numbers, 52 ms, network attempts 0
+13:08:55 report design_review/si: 4 pages, 118 numbers, 90 ms, network attempts 0
+13:08:55 report flight_card/si: 1 pages, 27 numbers, 35 ms, network attempts 0
+13:08:55 report flight/imperial: 3 pages, 104 numbers, 56 ms, network attempts 0
+13:08:55 report design_review/imperial: 4 pages, 119 numbers, 76 ms, network attempts 0
+13:08:56 report design_diff/versions: 2 pages, 57 numbers, 53 ms, network attempts 0
+13:08:56 reports project solved: {'flight': 'done', 'recovery': 'done', 'solid': 'done'}
+13:08:58 flight card complete: signoff_flyer=signoff, signoff_rso=signoff
+13:08:58 flight card missing: flyer=missing, certification=missing, apogee=missing, max_speed=missing, rail_exit=missing, recovery=missing, deployment=missing, launch_site=missing, safety_checks=missing, signoff_flyer=signoff, signoff_rso=signoff
+13:08:58 cert: L2 with an H motor below -> edited pass; stored only when set True
+13:09:03 diff two versions: 1 changed inputs, 11 key results
+13:09:03 diff two projects: 12 changed inputs, 11 key results
+13:09:05 stale solid_motor: solid:ok
+13:09:06 stale flight: design:ok, aero:ok, environment:ok, recovery:ok, flight:ok
+13:09:07 stale design_review: design:ok, aero:ok, environment:ok, recovery:ok, flight:ok
+13:09:07 stale flight_card: design:ok, aero:ok, environment:ok, recovery:ok, flight:ok
+13:09:08 stale design_diff: design:ok, aero:ok, environment:ok, recovery:ok, flight:ok, solid:ok
+13:09:10 byte identity: 6 of 6 identical; fly-day reset identical True; round-trip True
+13:09:11 engine.json written (0 parts crashed)
