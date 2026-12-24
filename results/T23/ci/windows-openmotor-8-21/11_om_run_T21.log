@@ -1,0 +1,11 @@
+D:\a\_temp\w\openMotor\motorlib\nozzle.py:47: RuntimeWarning: invalid value encountered in divide
+  return fsolve(lambda x: (1/self.calcExpansion()) - eRatioFromPRatio(k, x / inputPressure), 0)[0]
+D:\a\_temp\w\openMotor\motorlib\nozzle.py:47: RuntimeWarning: divide by zero encountered in divide
+  return fsolve(lambda x: (1/self.calcExpansion()) - eRatioFromPRatio(k, x / inputPressure), 0)[0]
+D:\a\_temp\w\openMotor\motorlib\nozzle.py:13: RuntimeWarning: invalid value encountered in sqrt
+  return (((k+1)/2)**(1/(k-1))) * (pRatio ** (1/k)) * ((((k+1)/(k-1))*(1-(pRatio**((k-1)/k))))**0.5)
+D:\a\_temp\w\openMotor\motorlib\nozzle.py:47: RuntimeWarning: The iteration is not making good progress, as measured by the 
+ improvement from the last ten iterations.
+  return fsolve(lambda x: (1/self.calcExpansion()) - eRatioFromPRatio(k, x / inputPressure), 0)[0]
+bates_knsb_erosion.ric: Pc,max 4.1598 MPa, It 2862.79 N s, burn time 3.3700 s (0.3 s)
+finocyl_apcp_erosion.ric: Pc,max 5.5960 MPa, It 3995.13 N s, burn time 2.1650 s (1.6 s)

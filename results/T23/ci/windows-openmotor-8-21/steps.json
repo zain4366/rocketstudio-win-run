@@ -1,0 +1,83 @@
+{
+ "source": "github-actions",
+ "run": "51576226827",
+ "commit": "68e41e517d118cf5abd92bb5254eb07bdc60ce72",
+ "job": "openmotor-8-21",
+ "system": "Windows-2025Server-10.0.26100-SP0",
+ "cpu": "Intel64 Family 6 Model 207 Stepping 2, GenuineIntel",
+ "logical_cpus": 4,
+ "steps": [
+  {
+   "name": "venv",
+   "exit": 0,
+   "seconds": 6.8
+  },
+  {
+   "name": "om_clone",
+   "exit": 0,
+   "seconds": 0.5
+  },
+  {
+   "name": "om_checkout",
+   "exit": 0,
+   "seconds": 0.1
+  },
+  {
+   "name": "om_venv",
+   "exit": 0,
+   "seconds": 6.3
+  },
+  {
+   "name": "pip",
+   "exit": 0,
+   "seconds": 32.1
+  },
+  {
+   "name": "om_pip",
+   "exit": 0,
+   "seconds": 23.2
+  },
+  {
+   "name": "om_build_ext",
+   "exit": 0,
+   "seconds": 17.8
+  },
+  {
+   "name": "pip_freeze",
+   "exit": 0,
+   "seconds": 0.4
+  },
+  {
+   "name": "om_run_T8",
+   "exit": 0,
+   "seconds": 6.4
+  },
+  {
+   "name": "openmotor_T8",
+   "exit": 0,
+   "seconds": 6.1
+  },
+  {
+   "name": "om_run_T21",
+   "exit": 0,
+   "seconds": 3.1
+  },
+  {
+   "name": "openmotor_T21",
+   "exit": 0,
+   "seconds": 4.0
+  }
+ ],
+ "ci": {
+  "run_id": "51576226827",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "68e41e517d118cf5abd92bb5254eb07bdc60ce72",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "Intel64 Family 6 Model 207 Stepping 2, GenuineIntel",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
