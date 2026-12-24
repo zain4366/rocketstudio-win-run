@@ -1,0 +1,47 @@
+{
+ "source": "github-windows",
+ "exit_code": 0,
+ "cases": [
+  {
+   "id": "V-SOL-12",
+   "kind": "solid_throat_erosion",
+   "title": "Nozzle throat erosion (SOL-12) and its fit from a static fire (TST-08): openMotor's pressure-linked erosion model, its closed-form inversion, and the dev-only openMotor cross-check with an erosion coefficient set",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 0.46795839999998634,
+   "reference": {
+    "status": "pass",
+    "compared": 3,
+    "worst_ratio": 2.122274033172575e-07,
+    "summary": "rate 0 bit for bit; constant-rate area 1.8e-16 (<= 1e-09); noise-free inversion 2.1e-11 (<= 0.0001)"
+   },
+   "n_points": 3,
+   "engines": {},
+   "golden": {
+    "status": "pass",
+    "points": 3,
+    "values": 12,
+    "max_rel": 0.0,
+    "worst": "inverse:coeff_fitted_m_s_Pa",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-24T00:29:06.000Z"
+   }
+  }
+ ],
+ "error": null,
+ "ci": {
+  "run_id": "51535787502",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "1dff05c96bffb0970f5370013f2468c240168744",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 26 Model 2 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
