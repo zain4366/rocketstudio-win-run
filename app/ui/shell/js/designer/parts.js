@@ -36,21 +36,20 @@ export function partsPage(ctx) {
     const known = ctx.has(r.id);
     return h("tr", { dataset: { part: r.id } },
       h("td", h("span.rd-part-name", extra ? icon("plus") : glyph(r.type), known ? h("button.link-btn", { type: "button", onclick: () => ctx.open(r.id) }, r.name) : extra
-        ? cell({ id: `rd-xn-${q}`, label: "Name of the item", v: r.name, width: "12rem", onChange: (v) => { if (v) buy(r, "name", v); } }) : r.name),
+        ? cell({ id: `rd-xn-${q}`, label: "Name of the item", v: r.name, width: "8.5rem", onChange: (v) => { if (v) buy(r, "name", v); } }) : r.name),
       r.note ? h("span.rd-note", { title: r.note }, icon("file-text", "ctl", `Note: ${r.note}`)) : null),
-      h("td.right", extra ? cell({ id: `rd-xq-${q}`, label: `Quantity of ${r.name}`, v: r.quantity, number: true, min: 0.001, max: 1e6, width: "4rem", blank: false, onChange: (v) => buy(r, "quantity", v) }) : String(r.quantity)),
+      h("td.right", extra ? cell({ id: `rd-xq-${q}`, label: `Quantity of ${r.name}`, v: r.quantity, number: true, min: 0.001, max: 1e6, width: "3rem", blank: false, onChange: (v) => buy(r, "quantity", v) }) : String(r.quantity)),
       h("td.rd-wrap", r.material || ""), h("td.right", value(r.mass_kg, "mass")),
-      h("td", cell({ id: `rd-sup-${q}`, label: `Supplier of ${r.name}`, v: r.supplier, onChange: (v) => buy(r, "supplier", v) })),
-      h("td", cell({ id: `rd-pno-${q}`, label: `Part number of ${r.name}`, v: r.part_no, width: "7rem", max_len: 80, onChange: (v) => buy(r, "part_no", v) })),
-      h("td.right", cell({ id: `rd-cost-${q}`, label: `Cost of one ${r.name}`, v: r.unit_cost, number: true, width: "6rem", onChange: (v) => buy(r, "unit_cost", v) })),
-      h("td.right.mono", money(r.cost)), h("td", have),
-      h("td", extra ? h("button.icon-btn", { type: "button", "aria-label": `Remove ${r.name}`, onclick: () => patch({ extra: (b().extra || []).filter((e) => `extra:${e.id}` !== r.id) }) }, icon("trash")) : null));
+      h("td", h("div.rd-source", cell({ id: `rd-sup-${q}`, label: `Supplier of ${r.name}`, v: r.supplier, hint: "Supplier", onChange: (v) => buy(r, "supplier", v) }),
+        cell({ id: `rd-pno-${q}`, label: `Part number of ${r.name}`, v: r.part_no, hint: "Part number", width: "7rem", max_len: 80, onChange: (v) => buy(r, "part_no", v) }))),
+      h("td.right", cell({ id: `rd-cost-${q}`, label: `Cost of one ${r.name}`, v: r.unit_cost, number: true, width: "5rem", onChange: (v) => buy(r, "unit_cost", v) })),
+      h("td.right.mono", money(r.cost)), h("td.rd-have", have, extra ? h("button.icon-btn", { type: "button", "aria-label": `Remove ${r.name}`, onclick: () => patch({ extra: (b().extra || []).filter((e) => `extra:${e.id}` !== r.id) }) }, icon("trash")) : null));
   }
   function partsCard() {
     const p = S.st.parts, cur = p.currency ? ` (${p.currency})` : "", many = p.stages.length > 1, rows = [];
-    const sum = (s, name, cls) => h(`tr.${cls}`, h("td", name), h("td"), h("td"), h("td.right", value(s.mass_kg, "mass")), h("td"), h("td"), h("td.right.muted.small", s.unpriced ? `${s.unpriced} without a cost` : ""), h("td.right.mono", { dataset: { total: name } }, money(s.cost)), h("td.small", `${s.done} of ${s.rows}`), h("td"));
+    const sum = (s, name, cls) => h(`tr.${cls}`, h("td", name), h("td"), h("td"), h("td.right", value(s.mass_kg, "mass")), h("td"), h("td.right.muted.small", s.unpriced ? `${s.unpriced} without a cost` : ""), h("td.right.mono", { dataset: { total: name } }, money(s.cost)), h("td.small", `${s.done} of ${s.rows}`));
     for (const s of p.stages) {
-      if (many) rows.push(h("tr.rd-stage-row", h("th", { scope: "rowgroup", colspan: "10" }, h("span", s.name))));
+      if (many) rows.push(h("tr.rd-stage-row", h("th", { scope: "rowgroup", colspan: "8" }, h("span", s.name))));
       rows.push(...p.rows.filter((r) => r.stage === s.id).map(row));
       if (many) rows.push(sum(s, `Total of ${s.name}`, "rd-sub"));
     }
@@ -58,7 +57,7 @@ export function partsPage(ctx) {
       h("div.rd-inline", h("label.field-label", { for: "rd-currency" }, "Currency"), cell({ id: "rd-currency", label: "Currency", v: p.currency, width: "5rem", max_len: 8, onChange: (v) => patch({ currency: v || null }) }), h("span.grow"),
         h("button.btn", { type: "button", id: "rd-bom-add", onclick: () => patch({ extra: [...(b().extra || []), { id: newId(), name: "Epoxy", quantity: 1 }] }, "Item added to the parts list") }, icon("plus"), "Add an item"),
         h("button.btn", { type: "button", id: "rd-bom-csv", onclick: csv }, icon("download"), "Save as CSV")),
-      table({ id: "rd-bom", label: "Parts list", head: ["Part", { text: "Quantity", right: true }, "Material", { text: "Mass", right: true }, "Supplier", "Part number", { text: `Cost each${cur}`, right: true }, { text: `Cost${cur}`, right: true }, "Have it", ""], rows, foot: [sum(p.total, "Total", "rd-total")] }),
+      table({ id: "rd-bom", label: "Parts list", head: ["Part", { text: "Quantity", right: true }, "Material", { text: "Mass", right: true }, "Supplier, part number", { text: `Cost each${cur}`, right: true }, { text: `Cost${cur}`, right: true }, "Have it"], rows, foot: [sum(p.total, "Total", "rd-total")] }),
       h("div", { id: "rd-bom-saved", "aria-live": "polite" })] });
   }
   async function csv() {
