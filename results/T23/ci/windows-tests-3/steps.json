@@ -1,0 +1,43 @@
+{
+ "source": "github-actions",
+ "run": "51637697907",
+ "commit": "11644ac1d86b9587cd75747cab1bb5cc2b5df77d",
+ "job": "tests",
+ "system": "Windows-2025Server-10.0.26100-SP0",
+ "cpu": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+ "logical_cpus": 4,
+ "steps": [
+  {
+   "name": "venv",
+   "exit": 0,
+   "seconds": 4.6
+  },
+  {
+   "name": "pip",
+   "exit": 0,
+   "seconds": 33.2
+  },
+  {
+   "name": "pip_freeze",
+   "exit": 0,
+   "seconds": 0.4
+  },
+  {
+   "name": "unit",
+   "exit": 0,
+   "seconds": 492.6
+  }
+ ],
+ "ci": {
+  "run_id": "51637697907",
+  "run_attempt": "1",
+  "job": "tests",
+  "commit": "11644ac1d86b9587cd75747cab1bb5cc2b5df77d",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}

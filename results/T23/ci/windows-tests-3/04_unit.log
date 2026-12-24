@@ -1,0 +1,55 @@
+........................................................................ [  5%]
+........................................................................ [ 11%]
+........................................................................ [ 17%]
+........................................................................ [ 22%]
+........................................................................ [ 28%]
+........................................................................ [ 34%]
+........................................................................ [ 40%]
+........................................................................ [ 45%]
+........................................................................ [ 51%]
+........................................................................ [ 57%]
+........................................................................ [ 62%]
+........................................................................ [ 68%]
+........................................................................ [ 74%]
+........................................................................ [ 80%]
+........................................................................ [ 85%]
+........................................................................ [ 91%]
+........................................................................ [ 97%]
+..................................                                       [100%]
+============================== warnings summary ===============================
+engine/tests/unit/test_t23_staging.py::test_solved_flight_reports_the_stages
+  D:\a\_temp\w\venv\Lib\site-packages\rocketpy\simulation\flight.py:610: UnstableRocketWarning: The rocket has a negative static margin (-0.09 cal) at motor ignition (t=0), indicating an aerodynamically unstable configuration. Check the placement of fins and nose cone relative to the center of mass.
+    self.rocket.warn_if_unstable()
+
+engine/tests/unit/test_t25_plugins.py::test_plugin_air_brake_is_the_built_in_one
+  D:\a\_temp\w\venv\Lib\site-packages\rocketpy\mathutils\_calc\polation_1d.py:119: RuntimeWarning: invalid value encountered in divide
+    self._slopes = np.diff(self._y) / np.diff(self._x)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================ slowest 25 durations =============================
+62.42s call     engine/tests/unit/test_t21_mc.py::test_autostop_stops_where_the_rule_says_and_repeats
+23.20s call     engine/tests/unit/test_t21_mc.py::test_split_adds_up
+21.74s call     engine/tests/unit/test_t25_plugins.py::test_plugin_air_brake_is_the_built_in_one
+21.71s call     engine/tests/unit/test_t21_mc.py::test_sensitivity_small_run
+20.37s call     engine/tests/unit/test_api_mc_t16.py::test_cancel_keeps_runs_and_resume
+13.05s call     engine/tests/unit/test_t25_batch.py::test_the_command_line_writes_the_same_table
+12.34s call     engine/tests/unit/test_t25_batch.py::test_a_case_is_the_single_solve
+11.13s call     tools/t20/test_verify_T20.py::test_run_every_exported_column_has_a_unit_or_is_a_known_ratio
+10.80s call     engine/tests/unit/test_t25_plugins.py::test_drag_thrust_and_wind_reach_the_flight
+9.79s call     engine/tests/unit/test_t25_batch.py::test_the_example_notebooks_run[02_parameter_study]
+9.02s call     engine/tests/unit/test_t25_plugins.py::test_trust_is_for_exact_bytes
+8.43s call     engine/tests/unit/test_api_mc_t16.py::test_run_live_runs_field_cards_ceiling
+6.34s call     engine/tests/unit/test_t23_staging.py::test_6dof_equals_the_closed_form_and_the_books_balance[coast_then_air_start]
+6.09s call     engine/tests/unit/test_t23_staging.py::test_6dof_equals_the_closed_form_and_the_books_balance[two_boosters]
+6.01s call     engine/tests/unit/test_t25_plugins.py::test_a_flight_with_plugins_can_be_cancelled
+5.99s call     engine/tests/unit/test_t21_propulsion_api.py::test_motor_only_monte_carlo_and_linearised
+5.15s call     engine/tests/unit/test_t23_staging.py::test_short_burns_are_not_stepped_over
+4.75s call     engine/tests/unit/test_t25_batch.py::test_the_example_notebooks_run[01_first_flight]
+4.64s call     engine/tests/unit/test_hybrid_pipeline_api.py::test_cli_solves_hybrid
+4.52s call     engine/tests/unit/test_t25_plugins.py::test_a_plugin_law_needs_brakes_and_only_one_moves_them
+4.31s call     engine/tests/unit/test_t25_batch.py::test_a_report_from_the_command_line
+4.14s call     engine/tests/unit/test_t24_api.py::test_vehicle_for_an_apogee_is_a_job
+4.07s call     engine/tests/unit/test_t25_plugins.py::test_a_looping_plugin_is_stopped[holds_interpreter]
+3.73s call     engine/tests/unit/test_t25_plugins.py::test_results_hook_and_its_file
+3.73s call     engine/tests/unit/test_t25_plugins.py::test_doing_nothing_is_the_plain_flight
+1258 passed, 1 deselected, 2 warnings in 491.53s (0:08:11)
