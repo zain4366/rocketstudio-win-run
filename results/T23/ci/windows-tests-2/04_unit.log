@@ -1,0 +1,63 @@
+........................................................................ [  6%]
+........................................................................ [ 12%]
+........................................................................ [ 19%]
+........................................................................ [ 25%]
+........................................................................ [ 32%]
+........................................................................ [ 38%]
+........................................................................ [ 45%]
+........................................................................ [ 51%]
+........................................................................ [ 58%]
+........................................................................ [ 64%]
+........................................................................ [ 71%]
+........................................................................ [ 77%]
+........................................................................ [ 84%]
+........................................................................ [ 90%]
+........................................................................ [ 97%]
+................................                                         [100%]
+============================== warnings summary ===============================
+engine/tests/unit/test_flight_rocketpy_adapter.py::test_nose_tip_axis_reproduces_notebook_mass_and_margin
+  D:\a\_temp\w\venv\Lib\site-packages\rocketpy\environment\environment.py:687: UserWarning: Provided weather mapping does not match dataset variables. Falling back to built-in mapping 'ECMWF_v0'.
+    warnings.warn(
+
+engine/tests/unit/test_mc_crosscheck.py::test_zero_dispersion_and_a_short_rocketpy_mc
+  D:\a\_temp\w\venv\Lib\site-packages\rocketpy\simulation\monte_carlo.py:139: UserWarning: This class is still under testing and some attributes may be changed in next versions
+    warnings.warn(
+
+engine/tests/unit/test_t25_api.py::test_the_competition_checks_over_http
+  D:\a\_temp\w\venv\Lib\site-packages\rocketpy\mathutils\_calc\polation_1d.py:119: RuntimeWarning: divide by zero encountered in divide
+    self._slopes = np.diff(self._y) / np.diff(self._x)
+
+engine/tests/unit/test_t25_api.py::test_the_competition_checks_over_http
+engine/tests/unit/test_t25_cert.py::test_a_flown_rocket_is_read_right
+engine/tests/unit/test_t25_reports.py::test_numbers_are_the_formatters_on_their_page[full_review]
+  D:\a\_temp\w\venv\Lib\site-packages\rocketpy\mathutils\_calc\polation_1d.py:119: RuntimeWarning: invalid value encountered in divide
+    self._slopes = np.diff(self._y) / np.diff(self._x)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================ slowest 25 durations =============================
+22.88s call     engine/tests/unit/test_mc_runner.py::test_watchdog_stops_a_hung_run
+15.09s call     engine/tests/unit/test_api_t10_routes.py::test_download_refused_while_off_then_runs_from_the_button
+9.41s call     engine/tests/unit/test_mc_crosscheck.py::test_zero_dispersion_and_a_short_rocketpy_mc
+7.49s call     engine/tests/unit/test_hybrid_motor.py::test_time_step_convergence_constant_and_gox
+7.24s setup    engine/tests/unit/test_t25_reports.py::test_numbers_are_the_formatters_on_their_page[full_review]
+6.73s setup    engine/tests/unit/test_t25_cert.py::test_a_flown_rocket_is_read_right
+5.13s call     engine/tests/unit/test_t25_reports.py::test_a_plugin_marks_every_page[flight]
+4.90s call     engine/tests/unit/test_t25_api.py::test_a_flight_with_a_plugin_is_marked_everywhere
+4.63s call     engine/tests/unit/test_hybrid_motor.py::test_HYB_02_every_feed_runs_and_conserves_mass[n2o_blowdown]
+3.92s call     engine/tests/unit/test_mc_runner.py::test_pool_equals_serial[1]
+3.01s setup    engine/tests/unit/test_t17_diff.py::test_changed_equals_independent_comparison
+2.96s call     engine/tests/unit/test_mc_runner.py::test_cancel_keeps_finished_runs
+2.92s call     engine/tests/unit/test_hybrid_motor.py::test_HYB_05_outputs_and_peak_instant_and_export
+2.91s setup    engine/tests/unit/test_mc_runner.py::test_pool_equals_serial[1]
+2.87s call     engine/tests/unit/test_hybrid_motor.py::test_HYB_02_blowdown_vapour_phase_after_runout
+2.74s call     engine/tests/unit/test_mc_runner.py::test_pool_equals_serial[2]
+2.66s call     engine/tests/unit/test_solid_project.py::test_cli_commands
+2.61s call     engine/tests/unit/test_solid_project.py::test_cancel_reaches_every_long_step
+2.52s call     engine/tests/unit/test_t25_api.py::test_the_competition_checks_over_http
+2.42s call     engine/tests/unit/test_api_t7_sweep_jobs.py::test_J1_cancel_stops_a_running_sweep_within_200_ms
+2.22s call     engine/tests/unit/test_t25_cert.py::test_a_fin_without_a_thickness_says_so
+2.19s call     engine/tests/unit/test_t18_packaging.py::test_runtime_imports_scan_and_check
+2.17s call     engine/tests/unit/test_t25_api.py::test_the_agent_server_over_http
+1.98s call     engine/tests/unit/test_t20_api_export.py::test_module_pipeline_cli_apply_meet_m1
+1.74s call     engine/tests/unit/test_hybrid_motor.py::test_HYB_02_pressurant_ends_at_runout_and_regulated_holds_pressure
+1112 passed, 2 deselected, 6 warnings in 215.71s (0:03:35)
