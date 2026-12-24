@@ -1,0 +1,189 @@
+{
+  "id": "V-FLT-23",
+  "name": "Lazy-75 (long burn, low thrust)",
+  "kind": "set",
+  "source": "tools/flight_ref/make_set_cases.py (our design; motor curve from RocketPy data); see source.md",
+  "environment": {
+    "latitude_deg": 32.99,
+    "longitude_deg": -106.97,
+    "elevation_m": 300.0,
+    "gravity_m_s2": null,
+    "atmosphere": {
+      "model": "standard"
+    }
+  },
+  "launch": {
+    "rail_length_m": 8.0,
+    "inclination_deg": 88.0,
+    "heading_deg": 180.0
+  },
+  "rocket": {
+    "radius_m": 0.041,
+    "mass_kg": 3.0,
+    "cg_m": 1.04,
+    "inertia_kg_m2": [
+      1.0,
+      1.0,
+      0.00252
+    ],
+    "drag": {
+      "power_off": {
+        "mach_cd": [
+          [
+            0.0,
+            0.55
+          ],
+          [
+            0.3,
+            0.48
+          ],
+          [
+            0.6,
+            0.47
+          ],
+          [
+            0.8,
+            0.5
+          ],
+          [
+            0.95,
+            0.62
+          ],
+          [
+            1.05,
+            0.75
+          ],
+          [
+            1.2,
+            0.72
+          ],
+          [
+            1.5,
+            0.62
+          ],
+          [
+            2.0,
+            0.52
+          ],
+          [
+            2.5,
+            0.46
+          ],
+          [
+            3.0,
+            0.42
+          ],
+          [
+            4.0,
+            0.38
+          ]
+        ]
+      },
+      "power_on": {
+        "mach_cd": [
+          [
+            0.0,
+            0.495
+          ],
+          [
+            0.3,
+            0.432
+          ],
+          [
+            0.6,
+            0.423
+          ],
+          [
+            0.8,
+            0.45
+          ],
+          [
+            0.95,
+            0.558
+          ],
+          [
+            1.05,
+            0.675
+          ],
+          [
+            1.2,
+            0.648
+          ],
+          [
+            1.5,
+            0.558
+          ],
+          [
+            2.0,
+            0.468
+          ],
+          [
+            2.5,
+            0.414
+          ],
+          [
+            3.0,
+            0.378
+          ],
+          [
+            4.0,
+            0.342
+          ]
+        ]
+      }
+    },
+    "nose": {
+      "length_m": 0.35,
+      "kind": "von karman"
+    },
+    "fins": [
+      {
+        "n": 3,
+        "span_m": 0.1,
+        "root_chord_m": 0.15,
+        "tip_chord_m": 0.06,
+        "le_root_m": 1.84
+      }
+    ],
+    "rail_buttons": {
+      "upper_m": 1.1,
+      "lower_m": 1.95,
+      "angle_deg": 45.0
+    },
+    "parachutes": [
+      {
+        "name": "Drogue",
+        "cd_s_m2": 0.8,
+        "trigger": "apogee",
+        "sampling_rate_hz": 100,
+        "lag_s": 1.0,
+        "noise": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "motor": {
+    "kind": "generic",
+    "thrust": {
+      "file": "Cesaroni_4937L395-P.eng"
+    },
+    "burn_time_s": 12.501,
+    "nozzle_m": 2.0,
+    "interpolation": "linear",
+    "dry_mass_kg": 3.488,
+    "dry_inertia_kg_m2": [
+      0,
+      0,
+      0
+    ],
+    "dry_cg_fwd_of_nozzle_m": 0.3785,
+    "propellant_mass_kg": 2.218,
+    "chamber_radius_m": 0.0338,
+    "chamber_height_m": 0.6813,
+    "chamber_cg_fwd_of_nozzle_m": 0.3785,
+    "nozzle_radius_m": 0.0225
+  }
+}

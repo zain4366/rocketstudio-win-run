@@ -1,0 +1,51 @@
+{
+ "id": "generic-h",
+ "name": "Generic H (38 mm, 2 BATES KNSB)",
+ "about": "Inputs of a generic motor solved by this app's solid engine for the example projects. Not a real product: no manufacturer makes it, and its numbers are a prediction (ESTIMATE).",
+ "settings": {
+  "thermo_sources": [
+   "table"
+  ]
+ },
+ "inputs": {
+  "mode": "grain",
+  "propellant": {
+   "name": "KNSB",
+   "library_id": "KNSB",
+   "density_kg_m3": 1841.0,
+   "burn_rate": {
+    "library_id": "KNSB (Nakka)"
+   }
+  },
+  "segments": [
+   {
+    "shape": "bates",
+    "outer_diameter_m": 0.032,
+    "length_m": 0.06,
+    "core_diameter_m": 0.012,
+    "inhibited": {}
+   },
+   {
+    "shape": "bates",
+    "outer_diameter_m": 0.032,
+    "length_m": 0.06,
+    "core_diameter_m": 0.012,
+    "inhibited": {}
+   }
+  ],
+  "nozzle": {
+   "throat_diameter_m": 0.008,
+   "exit_diameter_m": 0.02,
+   "half_angle_rad": 0.2617993877991494,
+   "efficiency": 1.0
+  },
+  "ambient_p_Pa": 101325.0,
+  "hardware": {
+   "dry_mass_kg": 0.25,
+   "length_m": 0.2,
+   "outer_diameter_m": 0.038,
+   "designation": "GEN-H",
+   "manufacturer": "Generic"
+  }
+ }
+}

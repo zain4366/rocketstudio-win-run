@@ -1,0 +1,80 @@
+{
+  "id": "V-THERMO-10",
+  "title": "LOX/RP-1: NASA CEA vs independent Cantera equilibrium + isentropic expansion",
+  "kind": "cantera_rocket",
+  "pair": "LOX/RP-1",
+  "grid": {
+    "of": [
+      2.0,
+      2.6,
+      3.0
+    ],
+    "pc_Pa": [
+      2000000.0,
+      7000000.0,
+      20000000.0
+    ],
+    "eps": 20.0,
+    "models": [
+      "shifting",
+      "frozen_chamber"
+    ]
+  },
+  "cea": {
+    "propellants": {
+      "fuel": [
+        [
+          "RP-1",
+          1.0,
+          298.15
+        ]
+      ],
+      "oxidizer": [
+        [
+          "O2(L)",
+          1.0,
+          90.17
+        ]
+      ]
+    }
+  },
+  "cantera": {
+    "reactants": [
+      {
+        "role": "fuel",
+        "fraction": 1.0,
+        "cea_name": "RP-1",
+        "formula": {
+          "C": 1.0,
+          "H": 1.95
+        },
+        "h_J_per_mol": -24717.7,
+        "T_K": 298.15,
+        "source": "thermo.inp RP-1 (Mehta et al. AIAA 95-2962), h = -24717.700 J/mol at 298.15 K"
+      },
+      {
+        "role": "oxidizer",
+        "fraction": 1.0,
+        "cea_name": "O2(L)",
+        "formula": {
+          "O": 2.0
+        },
+        "h_J_per_mol": -12979.0,
+        "T_K": 90.17,
+        "source": "thermo.inp O2(L) (McBride 1996), h = -12979.000 J/mol at 90.170 K"
+      }
+    ],
+    "condensed": [
+      "C(gr)"
+    ],
+    "multiphase": "auto"
+  },
+  "tolerance": {
+    "Tc_K": 0.005,
+    "M_kg_mol": 0.005,
+    "gamma_s": 0.01,
+    "cstar_m_s": 0.005,
+    "Isp_vac_s": 0.01
+  },
+  "tolerance_source": "PLAN 8.3 'VERIFIED vs Cantera (independent)', proposed, frozen at G1"
+}

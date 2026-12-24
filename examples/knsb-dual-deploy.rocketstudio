@@ -1,0 +1,699 @@
+{
+  "schema_version": 1,
+  "project": {
+    "name": "KNSB motor with dual deployment",
+    "created_utc": "2026-11-26T00:00:00.000Z",
+    "description": "Example (SH-09): this project's own four-grain KNSB motor in a 76 mm dual-deployment rocket."
+  },
+  "settings": {
+    "mode": "full",
+    "solver": {}
+  },
+  "modules": {
+    "solid": {
+      "inputs": {
+        "mode": "grain",
+        "propellant": {
+          "name": "KNSB",
+          "library_id": "KNSB",
+          "of": null,
+          "reference": null,
+          "density_kg_m3": 1841.0,
+          "burn_rate": {
+            "library_id": "KNSB (Nakka)",
+            "ranges": null,
+            "sigma_p_per_K": null,
+            "T_ref_K": null,
+            "source": ""
+          },
+          "viscosity_Pa_s": null,
+          "combustion_efficiency": 1.0,
+          "thermo_pressure_Pa": null
+        },
+        "segments": [
+          {
+            "shape": "bates",
+            "outer_diameter_m": 0.044,
+            "length_m": 0.08,
+            "inhibited": {
+              "forward": null,
+              "aft": null,
+              "port": false
+            },
+            "core_diameter_m": 0.019,
+            "core_offset_m": null,
+            "points": null,
+            "tip_radius_m": null,
+            "valley_radius_m": null,
+            "fins": null,
+            "fin_width_m": null,
+            "fin_length_m": null,
+            "slots": null,
+            "slot_width_m": null,
+            "slot_length_m": null,
+            "slot_offset_m": null,
+            "rod_diameter_m": null,
+            "support_diameter_m": null,
+            "polygons": null
+          },
+          {
+            "shape": "bates",
+            "outer_diameter_m": 0.044,
+            "length_m": 0.08,
+            "inhibited": {
+              "forward": null,
+              "aft": null,
+              "port": false
+            },
+            "core_diameter_m": 0.019,
+            "core_offset_m": null,
+            "points": null,
+            "tip_radius_m": null,
+            "valley_radius_m": null,
+            "fins": null,
+            "fin_width_m": null,
+            "fin_length_m": null,
+            "slots": null,
+            "slot_width_m": null,
+            "slot_length_m": null,
+            "slot_offset_m": null,
+            "rod_diameter_m": null,
+            "support_diameter_m": null,
+            "polygons": null
+          },
+          {
+            "shape": "bates",
+            "outer_diameter_m": 0.044,
+            "length_m": 0.08,
+            "inhibited": {
+              "forward": null,
+              "aft": null,
+              "port": false
+            },
+            "core_diameter_m": 0.019,
+            "core_offset_m": null,
+            "points": null,
+            "tip_radius_m": null,
+            "valley_radius_m": null,
+            "fins": null,
+            "fin_width_m": null,
+            "fin_length_m": null,
+            "slots": null,
+            "slot_width_m": null,
+            "slot_length_m": null,
+            "slot_offset_m": null,
+            "rod_diameter_m": null,
+            "support_diameter_m": null,
+            "polygons": null
+          },
+          {
+            "shape": "bates",
+            "outer_diameter_m": 0.044,
+            "length_m": 0.08,
+            "inhibited": {
+              "forward": null,
+              "aft": null,
+              "port": false
+            },
+            "core_diameter_m": 0.019,
+            "core_offset_m": null,
+            "points": null,
+            "tip_radius_m": null,
+            "valley_radius_m": null,
+            "fins": null,
+            "fin_width_m": null,
+            "fin_length_m": null,
+            "slots": null,
+            "slot_width_m": null,
+            "slot_length_m": null,
+            "slot_offset_m": null,
+            "rod_diameter_m": null,
+            "support_diameter_m": null,
+            "polygons": null
+          }
+        ],
+        "nozzle": {
+          "throat_diameter_m": 0.0118,
+          "exit_diameter_m": 0.03,
+          "half_angle_rad": 0.2617993877991494,
+          "efficiency": 1.0
+        },
+        "ambient_p_Pa": 101325.0,
+        "grain_temperature": {
+          "nominal_K": 293.0,
+          "delta_K": 25.0
+        },
+        "free_volume_m3": 0.0,
+        "igniter": {
+          "mass_kg": 0.0,
+          "burn_time_s": 0.05
+        },
+        "case": null,
+        "hardware": {
+          "dry_mass_kg": 0.65,
+          "length_m": 0.42,
+          "outer_diameter_m": 0.054,
+          "designation": "KNSB-54-4G",
+          "manufacturer": "Example (this project)"
+        },
+        "sizing": null,
+        "losses": {
+          "isp_frozen_s": null,
+          "condensed_mol_per_100g": null,
+          "throat_diameter_mean_m": null
+        }
+      }
+    },
+    "motor_library": {
+      "inputs": {
+        "motors": {},
+        "configurations": [
+          {
+            "id": "default",
+            "name": "Default",
+            "stages": [
+              {
+                "name": "Stage 1",
+                "mounts": [
+                  {
+                    "motor": "project:solid",
+                    "count": 1,
+                    "ejection_delay": "plugged",
+                    "ignition_delay_s": 0.0,
+                    "name": "61a984ef-bf49-4adb-a64f-c5e48a41bd31"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "active": "default"
+      }
+    },
+    "design": {
+      "inputs": {
+        "schema": 1,
+        "rocket": {
+          "id": "d11f8679-fa51-4785-bcc2-06d7104c94a2",
+          "type": "rocket",
+          "name": "KNSB dual deployment (76 mm, own 54 mm KNSB motor)",
+          "overrides": {
+            "mass_kg": null,
+            "mass_subtree": false,
+            "cg_m": null,
+            "cg_subtree": false,
+            "cd": null,
+            "cd_subtree": false
+          },
+          "comment": "",
+          "preset": null,
+          "hidden": false,
+          "locked": false,
+          "appearance": {
+            "color": "",
+            "opacity": 1.0
+          },
+          "designer": "",
+          "revision": "",
+          "reference": {
+            "type": "maximum",
+            "length_m": 0.0
+          },
+          "children": [
+            {
+              "id": "3e8db418-a79c-496d-879d-ab56dccc92da",
+              "type": "stage",
+              "name": "Sustainer",
+              "overrides": {
+                "mass_kg": null,
+                "mass_subtree": false,
+                "cg_m": null,
+                "cg_subtree": false,
+                "cd": null,
+                "cd_subtree": false
+              },
+              "comment": "",
+              "preset": null,
+              "hidden": false,
+              "locked": false,
+              "appearance": {
+                "color": "",
+                "opacity": 1.0
+              },
+              "separation": {
+                "event": "upperignition",
+                "delay_s": 0.0
+              },
+              "children": [
+                {
+                  "id": "722011be-faf2-4093-b03b-9f2881df69f6",
+                  "type": "nose_cone",
+                  "name": "Nose cone",
+                  "overrides": {
+                    "mass_kg": null,
+                    "mass_subtree": false,
+                    "cg_m": null,
+                    "cg_subtree": false,
+                    "cd": null,
+                    "cd_subtree": false
+                  },
+                  "comment": "",
+                  "preset": null,
+                  "hidden": false,
+                  "locked": false,
+                  "appearance": {
+                    "color": "",
+                    "opacity": 1.0
+                  },
+                  "length_m": 0.38,
+                  "shape": "ogive",
+                  "shape_param": 1.0,
+                  "aft_radius_m": 0.0385,
+                  "aft_radius_auto": false,
+                  "thickness_m": 0.0016,
+                  "filled": false,
+                  "aft_shoulder": {
+                    "radius": 0.0369,
+                    "length": 0.077,
+                    "thickness": 0.0016,
+                    "capped": true
+                  },
+                  "flipped": false,
+                  "clipped": true,
+                  "material": {
+                    "name": "Fiberglass, G12, filament wound tube, bulk",
+                    "type": "bulk",
+                    "density": 1820.0,
+                    "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+                  },
+                  "finish": "normal",
+                  "children": []
+                },
+                {
+                  "id": "e6bcc2e9-a45c-4f2e-bbca-424086c75b45",
+                  "type": "body_tube",
+                  "name": "Payload / main bay",
+                  "overrides": {
+                    "mass_kg": null,
+                    "mass_subtree": false,
+                    "cg_m": null,
+                    "cg_subtree": false,
+                    "cd": null,
+                    "cd_subtree": false
+                  },
+                  "comment": "",
+                  "preset": null,
+                  "hidden": false,
+                  "locked": false,
+                  "appearance": {
+                    "color": "",
+                    "opacity": 1.0
+                  },
+                  "length_m": 0.5,
+                  "outer_radius_m": 0.0385,
+                  "outer_radius_auto": false,
+                  "thickness_m": 0.0016,
+                  "filled": false,
+                  "motor_mount": null,
+                  "material": {
+                    "name": "Fiberglass, G12, filament wound tube, bulk",
+                    "type": "bulk",
+                    "density": 1820.0,
+                    "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+                  },
+                  "finish": "normal",
+                  "children": [
+                    {
+                      "id": "c8a59699-1503-4282-a6cf-39820e19401c",
+                      "type": "mass_component",
+                      "name": "Avionics bay",
+                      "overrides": {
+                        "mass_kg": null,
+                        "mass_subtree": false,
+                        "cg_m": null,
+                        "cg_subtree": false,
+                        "cd": null,
+                        "cd_subtree": false
+                      },
+                      "comment": "",
+                      "preset": null,
+                      "hidden": false,
+                      "locked": false,
+                      "appearance": {
+                        "color": "",
+                        "opacity": 1.0
+                      },
+                      "position": {
+                        "method": "top",
+                        "offset": 0.05
+                      },
+                      "packed_length_m": 0.0738,
+                      "packed_radius_m": 0.03321,
+                      "packed_radius_auto": false,
+                      "radial_position_m": 0.0,
+                      "radial_direction_rad": 0.0,
+                      "mass_kg": 0.35,
+                      "kind": "masscomponent",
+                      "children": []
+                    },
+                    {
+                      "id": "cd2e3f22-b973-4286-b711-e7b83caf807e",
+                      "type": "parachute",
+                      "name": "Main parachute",
+                      "overrides": {
+                        "mass_kg": null,
+                        "mass_subtree": false,
+                        "cg_m": null,
+                        "cg_subtree": false,
+                        "cd": null,
+                        "cd_subtree": false
+                      },
+                      "comment": "",
+                      "preset": null,
+                      "hidden": false,
+                      "locked": false,
+                      "appearance": {
+                        "color": "",
+                        "opacity": 1.0
+                      },
+                      "position": {
+                        "method": "top",
+                        "offset": 0.08
+                      },
+                      "packed_length_m": 0.0738,
+                      "packed_radius_m": 0.03321,
+                      "packed_radius_auto": false,
+                      "radial_position_m": 0.0,
+                      "radial_direction_rad": 0.0,
+                      "diameter_m": 1.5,
+                      "cd": 0.8,
+                      "cd_auto": true,
+                      "material": {
+                        "name": "Ripstop nylon",
+                        "type": "surface",
+                        "density": 0.067,
+                        "source": "OpenRocket 24.12 default material, value as stored in its .ork files (read as data)"
+                      },
+                      "line_count": 6,
+                      "line_length_m": 0.3,
+                      "line_material": {
+                        "name": "",
+                        "type": "bulk",
+                        "density": 0.0,
+                        "source": ""
+                      },
+                      "deploy": {
+                        "event": "altitude",
+                        "altitude_m": 200.0,
+                        "delay_s": 0.0
+                      },
+                      "deploy_by_config": {},
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "449b3888-eeed-4645-b2f6-06579b9c07e3",
+                  "type": "body_tube",
+                  "name": "Booster",
+                  "overrides": {
+                    "mass_kg": null,
+                    "mass_subtree": false,
+                    "cg_m": null,
+                    "cg_subtree": false,
+                    "cd": null,
+                    "cd_subtree": false
+                  },
+                  "comment": "",
+                  "preset": null,
+                  "hidden": false,
+                  "locked": false,
+                  "appearance": {
+                    "color": "",
+                    "opacity": 1.0
+                  },
+                  "length_m": 0.8,
+                  "outer_radius_m": 0.0385,
+                  "outer_radius_auto": false,
+                  "thickness_m": 0.0016,
+                  "filled": false,
+                  "motor_mount": null,
+                  "material": {
+                    "name": "Fiberglass, G12, filament wound tube, bulk",
+                    "type": "bulk",
+                    "density": 1820.0,
+                    "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+                  },
+                  "finish": "normal",
+                  "children": [
+                    {
+                      "id": "61a984ef-bf49-4adb-a64f-c5e48a41bd31",
+                      "type": "inner_tube",
+                      "name": "Motor mount",
+                      "overrides": {
+                        "mass_kg": null,
+                        "mass_subtree": false,
+                        "cg_m": null,
+                        "cg_subtree": false,
+                        "cd": null,
+                        "cd_subtree": false
+                      },
+                      "comment": "",
+                      "preset": null,
+                      "hidden": false,
+                      "locked": false,
+                      "appearance": {
+                        "color": "",
+                        "opacity": 1.0
+                      },
+                      "position": {
+                        "method": "bottom",
+                        "offset": 0.0
+                      },
+                      "instance_count": 1,
+                      "instance_separation_m": 0.0,
+                      "radial_position_m": 0.0,
+                      "radial_direction_rad": 0.0,
+                      "length_m": 0.55,
+                      "outer_radius_m": 0.0285,
+                      "thickness_m": 0.0015,
+                      "cluster": "single",
+                      "cluster_scale": 1.0,
+                      "cluster_rotation_rad": 0.0,
+                      "motor_mount": {
+                        "overhang_m": 0.01,
+                        "ignition_event": "automatic",
+                        "ignition_delay_s": 0.0,
+                        "motors": {}
+                      },
+                      "material": {
+                        "name": "Phenolic, bulk",
+                        "type": "bulk",
+                        "density": 1905.0,
+                        "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+                      },
+                      "children": []
+                    },
+                    {
+                      "id": "63772c85-89aa-4d4c-8eb6-f0995bf60461",
+                      "type": "trapezoid_fins",
+                      "name": "Fins",
+                      "overrides": {
+                        "mass_kg": null,
+                        "mass_subtree": false,
+                        "cg_m": null,
+                        "cg_subtree": false,
+                        "cd": null,
+                        "cd_subtree": false
+                      },
+                      "comment": "",
+                      "preset": null,
+                      "hidden": false,
+                      "locked": false,
+                      "appearance": {
+                        "color": "",
+                        "opacity": 1.0
+                      },
+                      "position": {
+                        "method": "bottom",
+                        "offset": 0.0
+                      },
+                      "fin_count": 3,
+                      "thickness_m": 0.0032,
+                      "cross_section": "square",
+                      "airfoil": null,
+                      "cant_rad": 0.0,
+                      "angle_offset_rad": 0.0,
+                      "tab": {
+                        "height": 0.0,
+                        "length": 0.0,
+                        "position": {
+                          "method": "middle",
+                          "offset": 0.0
+                        }
+                      },
+                      "fillet_radius_m": 0.0,
+                      "fillet_material": {
+                        "name": "",
+                        "type": "bulk",
+                        "density": 0.0,
+                        "source": ""
+                      },
+                      "material": {
+                        "name": "Fiberglass, G10, bulk",
+                        "type": "bulk",
+                        "density": 1800.0,
+                        "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+                      },
+                      "finish": "normal",
+                      "instance_count": 1,
+                      "root_chord_m": 0.2,
+                      "tip_chord_m": 0.08,
+                      "sweep_m": 0.13,
+                      "span_m": 0.11,
+                      "children": []
+                    },
+                    {
+                      "id": "148e8bbf-73c7-4eb6-adb1-12bfc780d7bf",
+                      "type": "mass_component",
+                      "name": "Shock cords",
+                      "overrides": {
+                        "mass_kg": null,
+                        "mass_subtree": false,
+                        "cg_m": null,
+                        "cg_subtree": false,
+                        "cd": null,
+                        "cd_subtree": false
+                      },
+                      "comment": "",
+                      "preset": null,
+                      "hidden": false,
+                      "locked": false,
+                      "appearance": {
+                        "color": "",
+                        "opacity": 1.0
+                      },
+                      "position": {
+                        "method": "top",
+                        "offset": 0.05
+                      },
+                      "packed_length_m": 0.0738,
+                      "packed_radius_m": 0.03321,
+                      "packed_radius_auto": false,
+                      "radial_position_m": 0.0,
+                      "radial_direction_rad": 0.0,
+                      "mass_kg": 0.15,
+                      "kind": "masscomponent",
+                      "children": []
+                    },
+                    {
+                      "id": "ea2fb673-2b00-4382-b699-794624b04d98",
+                      "type": "parachute",
+                      "name": "Drogue",
+                      "overrides": {
+                        "mass_kg": null,
+                        "mass_subtree": false,
+                        "cg_m": null,
+                        "cg_subtree": false,
+                        "cd": null,
+                        "cd_subtree": false
+                      },
+                      "comment": "",
+                      "preset": null,
+                      "hidden": false,
+                      "locked": false,
+                      "appearance": {
+                        "color": "",
+                        "opacity": 1.0
+                      },
+                      "position": {
+                        "method": "top",
+                        "offset": 0.08
+                      },
+                      "packed_length_m": 0.0738,
+                      "packed_radius_m": 0.03321,
+                      "packed_radius_auto": false,
+                      "radial_position_m": 0.0,
+                      "radial_direction_rad": 0.0,
+                      "diameter_m": 0.45,
+                      "cd": 0.8,
+                      "cd_auto": true,
+                      "material": {
+                        "name": "Ripstop nylon",
+                        "type": "surface",
+                        "density": 0.067,
+                        "source": "OpenRocket 24.12 default material, value as stored in its .ork files (read as data)"
+                      },
+                      "line_count": 6,
+                      "line_length_m": 0.3,
+                      "line_material": {
+                        "name": "",
+                        "type": "bulk",
+                        "density": 0.0,
+                        "source": ""
+                      },
+                      "deploy": {
+                        "event": "apogee",
+                        "altitude_m": 0.0,
+                        "delay_s": 0.0
+                      },
+                      "deploy_by_config": {},
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "configurations": [],
+        "source": {
+          "kind": "new"
+        }
+      }
+    },
+    "aero": {
+      "inputs": {}
+    },
+    "environment": {
+      "inputs": {
+        "site": {
+          "elevation_m": 400.0,
+          "latitude_deg": 39.5,
+          "longitude_deg": -8.3
+        },
+        "rail": {
+          "length_m": 2.44,
+          "inclination_deg": 88.0,
+          "heading_deg": 0.0
+        },
+        "wind": {
+          "levels": [
+            {
+              "height_agl_m": 0.0,
+              "speed_m_s": 3.0,
+              "from_deg": 270.0
+            },
+            {
+              "height_agl_m": 500.0,
+              "speed_m_s": 6.0,
+              "from_deg": 260.0
+            },
+            {
+              "height_agl_m": 2000.0,
+              "speed_m_s": 10.0,
+              "from_deg": 250.0
+            }
+          ]
+        }
+      }
+    },
+    "recovery": {
+      "inputs": {}
+    },
+    "flight": {
+      "inputs": {}
+    }
+  },
+  "results": {}
+}

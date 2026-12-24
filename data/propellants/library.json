@@ -1,0 +1,578 @@
+{
+ "schema": "rocketstudio.propellant-library/1",
+ "description": "Bundled propellant library (PRP-04). Performance data only (PRP-07): reactant names for the equilibrium solver, mixture-ratio and pressure defaults, published comparison values and sources. No formulations beyond the oxidizer/fuel pair and its mass ratio, and no mixing, casting, curing or other manufacturing data.",
+ "date": "2026-11-10",
+ "liquids": [
+  {
+   "id": "LOX",
+   "name": "Liquid oxygen",
+   "aliases": [
+    "LO2"
+   ],
+   "role": "oxidizer",
+   "phase": "liquid",
+   "components": [
+    {
+     "name": "O2(L)",
+     "fraction": 1.0,
+     "T_K": 90.17
+    }
+   ],
+   "source": "NASA CEA database species O2(L) (thermo.lib from NASA/TP-2002-211556, McBride, Zehe and Gordon, as shipped with the pinned cea package)",
+   "note": "at its normal boiling point, the temperature of the T1 validation cases"
+  },
+  {
+   "id": "GOX",
+   "name": "Gaseous oxygen",
+   "aliases": [],
+   "role": "oxidizer",
+   "phase": "gas",
+   "components": [
+    {
+     "name": "O2",
+     "fraction": 1.0,
+     "T_K": 298.15
+    }
+   ],
+   "source": "NASA CEA database species O2 (thermo.lib from NASA/TP-2002-211556, McBride, Zehe and Gordon, as shipped with the pinned cea package)"
+  },
+  {
+   "id": "N2O",
+   "name": "Nitrous oxide",
+   "aliases": [
+    "nitrous"
+   ],
+   "role": "oxidizer",
+   "phase": "gas",
+   "components": [
+    {
+     "name": "N2O",
+     "fraction": 1.0,
+     "T_K": 298.15
+    }
+   ],
+   "source": "NASA CEA database species N2O (thermo.lib from NASA/TP-2002-211556, McBride, Zehe and Gordon, as shipped with the pinned cea package)",
+   "note": "as the gas at 298.15 K, the definition validated in T1 (V-THERMO-13, 14); the liquid's enthalpy of vaporisation is not included"
+  },
+  {
+   "id": "H2O2",
+   "name": "Hydrogen peroxide, 100 %",
+   "aliases": [
+    "HTP",
+    "peroxide"
+   ],
+   "role": "oxidizer",
+   "phase": "liquid",
+   "components": [
+    {
+     "name": "H2O2(L)",
+     "fraction": 1.0,
+     "T_K": 298.15
+    }
+   ],
+   "source": "NASA CEA database species H2O2(L) (thermo.lib from NASA/TP-2002-211556, McBride, Zehe and Gordon, as shipped with the pinned cea package)",
+   "note": "anhydrous; lower concentrations are a custom mixture with water"
+  },
+  {
+   "id": "NTO",
+   "name": "Nitrogen tetroxide",
+   "aliases": [
+    "N2O4"
+   ],
+   "role": "oxidizer",
+   "phase": "liquid",
+   "components": [
+    {
+     "name": "N2O4(L)",
+     "fraction": 1.0,
+     "T_K": 298.15
+    }
+   ],
+   "source": "NASA CEA database species N2O4(L) (thermo.lib from NASA/TP-2002-211556, McBride, Zehe and Gordon, as shipped with the pinned cea package)"
+  },
+  {
+   "id": "RP-1",
+   "name": "RP-1 kerosene",
+   "aliases": [
+    "kerosene"
+   ],
+   "role": "fuel",
+   "phase": "liquid",
+   "components": [
+    {
+     "name": "RP-1",
+     "fraction": 1.0,
+     "T_K": 298.15
+    }
+   ],
+   "source": "NASA CEA database species RP-1 (thermo.lib from NASA/TP-2002-211556, McBride, Zehe and Gordon, as shipped with the pinned cea package)"
+  },
+  {
+   "id": "LH2",
+   "name": "Liquid hydrogen",
+   "aliases": [
+    "hydrogen"
+   ],
+   "role": "fuel",
+   "phase": "liquid",
+   "components": [
+    {
+     "name": "H2(L)",
+     "fraction": 1.0,
+     "T_K": 20.27
+    }
+   ],
+   "source": "NASA CEA database species H2(L) (thermo.lib from NASA/TP-2002-211556, McBride, Zehe and Gordon, as shipped with the pinned cea package)",
+   "note": "at its normal boiling point"
+  },
+  {
+   "id": "methane",
+   "name": "Liquid methane",
+   "aliases": [
+    "LCH4",
+    "CH4",
+    "LNG"
+   ],
+   "role": "fuel",
+   "phase": "liquid",
+   "components": [
+    {
+     "name": "CH4(L)",
+     "fraction": 1.0,
+     "T_K": 111.643
+    }
+   ],
+   "source": "NASA CEA database species CH4(L) (thermo.lib from NASA/TP-2002-211556, McBride, Zehe and Gordon, as shipped with the pinned cea package)",
+   "note": "at its normal boiling point"
+  },
+  {
+   "id": "ethanol",
+   "name": "Ethanol, 100 %",
+   "aliases": [
+    "EtOH"
+   ],
+   "role": "fuel",
+   "phase": "liquid",
+   "components": [
+    {
+     "name": "C2H5OH(L)",
+     "fraction": 1.0,
+     "T_K": 298.15
+    }
+   ],
+   "source": "NASA CEA database species C2H5OH(L) (thermo.lib from NASA/TP-2002-211556, McBride, Zehe and Gordon, as shipped with the pinned cea package)"
+  },
+  {
+   "id": "IPA",
+   "name": "Isopropyl alcohol, 100 %",
+   "aliases": [
+    "isopropanol",
+    "2-propanol"
+   ],
+   "role": "fuel",
+   "phase": "liquid",
+   "components": [
+    {
+     "name": "IPA",
+     "fraction": 1.0,
+     "T_K": 298.15
+    }
+   ],
+   "source": "data/propellants/ingredients_ext.json, ingredient IPA: NIST Chemistry WebBook, Isopropyl Alcohol (CAS 67-63-0), dfH(liquid) = -317.0 +/- 0.3 kJ/mol (Chao and Rossini, 1965)."
+  },
+  {
+   "id": "MMH",
+   "name": "Monomethylhydrazine",
+   "aliases": [],
+   "role": "fuel",
+   "phase": "liquid",
+   "components": [
+    {
+     "name": "CH6N2(L)",
+     "fraction": 1.0,
+     "T_K": 298.15
+    }
+   ],
+   "source": "NASA CEA database species CH6N2(L) (thermo.lib from NASA/TP-2002-211556, McBride, Zehe and Gordon, as shipped with the pinned cea package)"
+  },
+  {
+   "id": "UDMH",
+   "name": "Unsymmetrical dimethylhydrazine",
+   "aliases": [],
+   "role": "fuel",
+   "phase": "liquid",
+   "components": [
+    {
+     "name": "C2H8N2(L),UDMH",
+     "fraction": 1.0,
+     "T_K": 298.15
+    }
+   ],
+   "source": "NASA CEA database species C2H8N2(L),UDMH (thermo.lib from NASA/TP-2002-211556, McBride, Zehe and Gordon, as shipped with the pinned cea package)"
+  },
+  {
+   "id": "Aerozine-50",
+   "name": "Aerozine-50 (hydrazine/UDMH, equal masses)",
+   "aliases": [
+    "A-50",
+    "Aerozine 50"
+   ],
+   "role": "fuel",
+   "phase": "liquid",
+   "components": [
+    {
+     "name": "N2H4(L)",
+     "fraction": 0.5,
+     "T_K": 298.15
+    },
+    {
+     "name": "C2H8N2(L),UDMH",
+     "fraction": 0.5,
+     "T_K": 298.15
+    }
+   ],
+   "source": "NASA CEA database species N2H4(L) (thermo.lib from NASA/TP-2002-211556, McBride, Zehe and Gordon, as shipped with the pinned cea package); NASA CEA database species C2H8N2(L),UDMH (thermo.lib from NASA/TP-2002-211556, McBride, Zehe and Gordon, as shipped with the pinned cea package)",
+   "note": "equal mass fractions of hydrazine and UDMH by definition of the blend"
+  }
+ ],
+ "hybrid_pairs": [
+  {
+   "id": "N2O/HTPB",
+   "name": "N2O/HTPB",
+   "aliases": [],
+   "oxidizer": [
+    {
+     "name": "N2O",
+     "fraction": 1.0,
+     "T_K": 298.15
+    }
+   ],
+   "fuel": [
+    {
+     "name": "HTPB",
+     "fraction": 1.0,
+     "T_K": 298.15
+    }
+   ],
+   "of_default": 7.0,
+   "of_range": [
+    2.0,
+    12.0
+   ],
+   "pc_default_Pa": 3000000.0,
+   "eps_default": 8.0,
+   "cea": true,
+   "source": "NASA CEA database species N2O (thermo.lib from NASA/TP-2002-211556, McBride, Zehe and Gordon, as shipped with the pinned cea package); fuel: data/propellants/ingredients.json, ingredient HTPB (Okninski 2022, Table 1, model K). Validated against Cantera in T1 (V-THERMO-13).",
+   "defaults_note": "Default mixture ratio and pressure are starting values for the page (typical practice, set in T7), not data: the Sweeps tab finds the optimum."
+  },
+  {
+   "id": "N2O/paraffin",
+   "name": "N2O/paraffin",
+   "aliases": [],
+   "oxidizer": [
+    {
+     "name": "N2O",
+     "fraction": 1.0,
+     "T_K": 298.15
+    }
+   ],
+   "fuel": [
+    {
+     "name": "paraffin",
+     "fraction": 1.0,
+     "T_K": 298.15
+    }
+   ],
+   "of_default": 8.0,
+   "of_range": [
+    2.0,
+    14.0
+   ],
+   "pc_default_Pa": 3000000.0,
+   "eps_default": 8.0,
+   "cea": true,
+   "source": "NASA CEA database species N2O (thermo.lib from NASA/TP-2002-211556, McBride, Zehe and Gordon, as shipped with the pinned cea package); fuel: data/propellants/ingredients.json, ingredient paraffin (NIST WebBook, dotriacontane). Validated against Cantera in T1 (V-THERMO-14).",
+   "defaults_note": "Default mixture ratio and pressure are starting values for the page (typical practice, set in T7), not data: the Sweeps tab finds the optimum."
+  },
+  {
+   "id": "N2O/ABS",
+   "name": "N2O/ABS",
+   "aliases": [],
+   "oxidizer": [
+    {
+     "name": "N2O",
+     "fraction": 1.0,
+     "T_K": 298.15
+    }
+   ],
+   "fuel": [
+    {
+     "name": "ABS",
+     "fraction": 1.0,
+     "T_K": 298.15
+    }
+   ],
+   "of_default": 6.0,
+   "of_range": [
+    2.0,
+    12.0
+   ],
+   "pc_default_Pa": 3000000.0,
+   "eps_default": 8.0,
+   "cea": true,
+   "source": "NASA CEA database species N2O (thermo.lib from NASA/TP-2002-211556, McBride, Zehe and Gordon, as shipped with the pinned cea package); fuel: data/propellants/ingredients.json, ingredient ABS (Whitmore, Thibaudeau and Wilkey 2026).",
+   "defaults_note": "Default mixture ratio and pressure are starting values for the page (typical practice, set in T7), not data: the Sweeps tab finds the optimum."
+  },
+  {
+   "id": "GOX/HTPB",
+   "name": "GOX/HTPB",
+   "aliases": [],
+   "oxidizer": [
+    {
+     "name": "O2",
+     "fraction": 1.0,
+     "T_K": 298.15
+    }
+   ],
+   "fuel": [
+    {
+     "name": "HTPB",
+     "fraction": 1.0,
+     "T_K": 298.15
+    }
+   ],
+   "of_default": 2.3,
+   "of_range": [
+    0.8,
+    5.0
+   ],
+   "pc_default_Pa": 3000000.0,
+   "eps_default": 8.0,
+   "cea": true,
+   "source": "NASA CEA database species O2 (thermo.lib from NASA/TP-2002-211556, McBride, Zehe and Gordon, as shipped with the pinned cea package); fuel: data/propellants/ingredients.json, ingredient HTPB (Okninski 2022, Table 1, model K).",
+   "defaults_note": "Default mixture ratio and pressure are starting values for the page (typical practice, set in T7), not data: the Sweeps tab finds the optimum."
+  },
+  {
+   "id": "GOX/PMMA",
+   "name": "GOX/PMMA",
+   "aliases": [],
+   "oxidizer": [
+    {
+     "name": "O2",
+     "fraction": 1.0,
+     "T_K": 298.15
+    }
+   ],
+   "fuel": [
+    {
+     "name": "PMMA",
+     "fraction": 1.0,
+     "T_K": 298.15
+    }
+   ],
+   "of_default": 1.6,
+   "of_range": [
+    0.6,
+    4.0
+   ],
+   "pc_default_Pa": 3000000.0,
+   "eps_default": 8.0,
+   "cea": false,
+   "source": "NASA CEA database species O2 (thermo.lib from NASA/TP-2002-211556, McBride, Zehe and Gordon, as shipped with the pinned cea package); fuel: data/propellants/ingredients.json, ingredient PMMA (unresolved: two literature candidates 450 kJ/mol apart).",
+   "defaults_note": "Default mixture ratio and pressure are starting values for the page (typical practice, set in T7), not data: the Sweeps tab finds the optimum.",
+   "status": "unavailable",
+   "reason": "PMMA's enthalpy of formation is unresolved (ingredients.json lists two candidates that differ by 450 kJ/mol); the pair is listed but refuses to solve until a value with a primary source is set"
+  }
+ ],
+ "solids": [
+  {
+   "id": "KNSB",
+   "name": "KNSB (potassium nitrate / sorbitol)",
+   "aliases": [],
+   "oxidizer": [
+    {
+     "name": "KNO3",
+     "fraction": 1.0,
+     "T_K": 298.15
+    }
+   ],
+   "fuel": [
+    {
+     "name": "sorbitol",
+     "fraction": 1.0,
+     "T_K": 298.15
+    }
+   ],
+   "of_default": 1.8571428571428572,
+   "of_range": [
+    1.2,
+    2.6
+   ],
+   "pc_default_Pa": 6894757.293168,
+   "eps_default": 8.0,
+   "cea": true,
+   "source": "Reactants: data/propellants/ingredients.json, ingredient KNO3 (NASA Glenn thermo.inp, KNO3(a)) and sorbitol (NIST WebBook). Validated against Cantera in T1 (V-THERMO-15). Published comparison (verify_T7 S1): Delft Aerospace Rocket Engineering, 'MSc thesis on KNO3 sugar propellants' (summary of M. C. Olde, 'Potassium Nitrate Sorbitol Propellant: Experimental Investigation of Solid Propellant Characteristics', MSc thesis, TU Delft, 2019): theoretical adiabatic flame temperature 1600 K and characteristic velocity 911 m/s at 6.895 MPa.",
+   "defaults_note": "Default mixture ratio and pressure are starting values for the page (typical practice, set in T7), not data: the Sweeps tab finds the optimum.",
+   "published": {
+    "Tc_K": 1600.0,
+    "cstar_m_s": 911.0,
+    "pc_Pa": 6895000.0,
+    "of": 1.8571428571428572,
+    "citation": "Delft Aerospace Rocket Engineering (DARE), 'MSc thesis on KNO3 sugar propellants', dare.tudelft.nl/msc-thesis-on-kno3-sugar-propellants/, summarising M. C. Olde, MSc thesis, TU Delft, 2019: KNSB theoretical adiabatic flame temperature 1600 K, characteristic velocity 911 m/s at 6.895 MPa (oxidizer/fuel 65/35 by mass)."
+   }
+  },
+  {
+   "id": "KNDX",
+   "name": "KNDX (potassium nitrate / dextrose)",
+   "aliases": [],
+   "oxidizer": [
+    {
+     "name": "KNO3",
+     "fraction": 1.0,
+     "T_K": 298.15
+    }
+   ],
+   "fuel": [
+    {
+     "name": "dextrose",
+     "fraction": 1.0,
+     "T_K": 298.15
+    }
+   ],
+   "of_default": 1.8571428571428572,
+   "of_range": [
+    1.2,
+    2.6
+   ],
+   "pc_default_Pa": 6894757.293168,
+   "eps_default": 8.0,
+   "cea": true,
+   "source": "Reactants: data/propellants/ingredients.json, ingredient KNO3 and data/propellants/ingredients_ext.json, ingredient dextrose (CRC Handbook). Published comparison (verify_T7 S1): R. Nakka, 'KN-Dextrose propellant chemistry and performance characteristics', nakka-rocketry.net/dexchem.html: theoretical combustion temperature 1710 K at 1000 psia and theoretical c* 912 m/s (PROPEP, anhydrous dextrose).",
+   "defaults_note": "Default mixture ratio and pressure are starting values for the page (typical practice, set in T7), not data: the Sweeps tab finds the optimum.",
+   "published": {
+    "Tc_K": 1710.0,
+    "cstar_m_s": 912.0,
+    "pc_Pa": 6894757.293168,
+    "of": 1.8571428571428572,
+    "citation": "R. Nakka, Experimental Rocketry Web Site, 'KN-Dextrose (KNDX) propellant chemistry and performance characteristics', nakka-rocketry.net/dexchem.html, properties table: combustion temperature, theoretical at 1000 psia, 1710 K; characteristic exhaust velocity, theoretical, 912 m/s (PROPEP results, oxidizer/fuel 65/35, anhydrous dextrose)."
+   }
+  },
+  {
+   "id": "KNER",
+   "name": "KNER (potassium nitrate / erythritol)",
+   "aliases": [],
+   "oxidizer": [
+    {
+     "name": "KNO3",
+     "fraction": 1.0,
+     "T_K": 298.15
+    }
+   ],
+   "fuel": [
+    {
+     "name": "erythritol",
+     "fraction": 1.0,
+     "T_K": 298.15
+    }
+   ],
+   "of_default": 1.8571428571428572,
+   "of_range": [
+    1.2,
+    2.6
+   ],
+   "pc_default_Pa": 6894757.293168,
+   "eps_default": 8.0,
+   "cea": true,
+   "source": "Reactants: data/propellants/ingredients.json, ingredient KNO3 and data/propellants/ingredients_ext.json, ingredient erythritol (NIST WebBook via Chemeo).",
+   "defaults_note": "Default mixture ratio and pressure are starting values for the page (typical practice, set in T7), not data: the Sweeps tab finds the optimum."
+  },
+  {
+   "id": "APCP generic",
+   "name": "APCP generic (ammonium perchlorate / HTPB binder, no metal)",
+   "aliases": [
+    "APCP",
+    "AP/HTPB"
+   ],
+   "oxidizer": [
+    {
+     "name": "NH4CLO4(I)",
+     "fraction": 1.0,
+     "T_K": 298.15
+    }
+   ],
+   "fuel": [
+    {
+     "name": "HTPB",
+     "fraction": 1.0,
+     "T_K": 298.15
+    }
+   ],
+   "of_default": 4.0,
+   "of_range": [
+    1.5,
+    9.0
+   ],
+   "pc_default_Pa": 6894757.293168,
+   "eps_default": 10.0,
+   "cea": true,
+   "source": "NASA CEA database species NH4CLO4(I) (thermo.lib from NASA/TP-2002-211556, McBride, Zehe and Gordon, as shipped with the pinned cea package); fuel: data/propellants/ingredients.json, ingredient HTPB (Okninski 2022, Table 1, model K).",
+   "defaults_note": "Default mixture ratio and pressure are starting values for the page (typical practice, set in T7), not data: the Sweeps tab finds the optimum.",
+   "note": "A generic two-reactant pair for screening. Metallised or modified commercial propellants are not represented; use a custom propellant with the supplier's performance data."
+  }
+ ],
+ "liquid_defaults": {
+  "source": "Default mixture ratio and pressure are starting values for the page (typical practice, set in T7), not data: the Sweeps tab finds the optimum.",
+  "pairs": {
+   "LOX|RP-1": {
+    "of_default": 2.6,
+    "of_range": [
+     1.6,
+     3.6
+    ]
+   },
+   "LOX|LH2": {
+    "of_default": 6.0,
+    "of_range": [
+     3.0,
+     8.0
+    ]
+   },
+   "LOX|methane": {
+    "of_default": 3.4,
+    "of_range": [
+     2.2,
+     4.6
+    ]
+   },
+   "LOX|ethanol": {
+    "of_default": 1.5
+   },
+   "LOX|IPA": {
+    "of_default": 1.6
+   },
+   "N2O|ethanol": {
+    "of_default": 4.0
+   },
+   "N2O|IPA": {
+    "of_default": 4.5
+   },
+   "H2O2|RP-1": {
+    "of_default": 7.0
+   },
+   "H2O2|ethanol": {
+    "of_default": 4.0
+   },
+   "NTO|MMH": {
+    "of_default": 2.0
+   },
+   "NTO|UDMH": {
+    "of_default": 2.6
+   },
+   "NTO|Aerozine-50": {
+    "of_default": 2.0
+   }
+  },
+  "pc_default_Pa": 7000000.0,
+  "eps_default": 20.0
+ }
+}
