@@ -68,10 +68,13 @@ def axisym(m: float, cg_x: float, i_ax: float, i_tr: float, at=(0.0, 0.0, 0.0)) 
 
 # ---------------------------------------------------------------------------------------- cluster
 
-def cluster_offsets(name: str, r_out: float, scale: float, rot: float) -> list[tuple[float, float]]:
-    """DES-01: tube centres of a cluster, spacing = one tube diameter x scale between neighbours."""
+def cluster_offsets(name: str, r_out: float, scale: float, rot: float, points: list | None = None) -> list[tuple[float, float]]:
+    """DES-01: tube centres of a cluster, spacing = one tube diameter x scale between neighbours. DES-07 (T24): "custom" takes
+    the stored tube centres `points` (m) times the scale, turned by the rotation like every other pattern."""
     d = 2.0 * r_out * scale
-    if name == "single":
+    if name == "custom":
+        pts = [(float(y) * scale, float(z) * scale) for y, z in points or [(0.0, 0.0)]]
+    elif name == "single":
         pts = [(0.0, 0.0)]
     elif name.endswith("-row") or name == "double" or name.endswith("-line"):
         n = 2 if name == "double" else int(name.split("-")[0])
@@ -89,7 +92,7 @@ def cluster_offsets(name: str, r_out: float, scale: float, rot: float) -> list[t
 
 
 def cluster_count(comp: dict) -> int:
-    return len(cluster_offsets(comp.get("cluster", "single"), 1.0, 1.0, 0.0)) if comp["type"] == "inner_tube" else 1
+    return len(cluster_offsets(comp.get("cluster", "single"), 1.0, 1.0, 0.0, comp.get("cluster_points"))) if comp["type"] == "inner_tube" else 1
 
 
 # ---------------------------------------------------------------------------------------- geometry
@@ -331,7 +334,8 @@ def _place_child(c: dict, parent: dict, out: dict) -> None:
         lat = [(rp * math.cos(rd), rp * math.sin(rd))]
         if t == "inner_tube":
             lat = [(rp * math.cos(rd) + a, rp * math.sin(rd) + b)
-                   for a, b in cluster_offsets(c["cluster"], c["outer_radius_m"], c["cluster_scale"], c["cluster_rotation_rad"])]
+                   for a, b in cluster_offsets(c["cluster"], c["outer_radius_m"], c["cluster_scale"], c["cluster_rotation_rad"],
+                                                c.get("cluster_points"))]
         if t in ("launch_lug", "rail_button", "add_on"):
             rpar = outer_radius_at(parent, base[0][0] - pp.instances[0][0]) if base else 0.0
             extra = c["outer_radius_m"] if t == "launch_lug" else 0.0

@@ -1,0 +1,23 @@
+{
+  "id": "V-FLT-30",
+  "name": "Calisto with air brakes (RocketPy published example)",
+  "kind": "published",
+  "source": "RocketPy docs/notebooks/air_brakes_example.ipynb at v1.4.3 (commit df968af); see source.md",
+  "environment": {"latitude_deg": 32.990254, "longitude_deg": -106.974998, "elevation_m": 1400.0,
+    "atmosphere": {"model": "custom_uv", "wind_u_asl_m": [[0, 3], [10000, 3]], "wind_v_asl_m": [[0, 5], [10000, -5]]}},
+  "launch": {"rail_length_m": 5.2, "inclination_deg": 85.0, "heading_deg": 0.0},
+  "rocket": {"radius_m": 0.0635, "mass_kg": 14.426, "cg_m": 1.278, "inertia_kg_m2": [6.321, 6.321, 0.034],
+    "drag": {"power_off": {"file": "powerOffDragCurve.csv"}, "power_on": {"file": "powerOnDragCurve.csv"}},
+    "nose": {"length_m": 0.55829, "kind": "vonKarman"},
+    "fins": [{"n": 4, "span_m": 0.11, "root_chord_m": 0.12, "tip_chord_m": 0.06, "le_root_m": 2.32756, "cant_deg": 0.5,
+      "airfoil": {"file": "NACA0012-radians.txt", "unit": "radians"}}],
+    "tails": [{"top_radius_m": 0.0635, "bottom_radius_m": 0.0435, "length_m": 0.06, "top_m": 2.472656}],
+    "rail_buttons": {"upper_m": 1.1962, "lower_m": 1.896, "angle_deg": 45.0},
+    "air_brakes": {"cd_file": "air_brakes_cd.csv", "sampling_rate_hz": 10, "clamp": true, "override_rocket_drag": false,
+      "controller": {"kind": "rocketpy_example", "deploy_above_agl_m": 1500.0, "gain_vz": 0.1, "gain_prev_vz2": 0.01, "max_rate_per_s": 0.2}}},
+  "motor": {"kind": "solid", "thrust": {"file": "Cesaroni_M1670.eng"}, "burn_time_s": 3.9, "nozzle_m": 2.533, "interpolation": "linear",
+    "dry_mass_kg": 1.815, "dry_inertia_kg_m2": [0.125, 0.125, 0.002], "dry_cg_fwd_of_nozzle_m": 0.317,
+    "grains": {"number": 5, "separation_m": 0.005, "density_kg_m3": 1815, "outer_radius_m": 0.033,
+      "initial_inner_radius_m": 0.015, "initial_height_m": 0.12, "cg_fwd_of_nozzle_m": 0.397},
+    "nozzle_radius_m": 0.033, "throat_radius_m": 0.011}
+}

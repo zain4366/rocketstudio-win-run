@@ -11,7 +11,7 @@ directly, loose lines and arcs chained end to end when they close. Never raises 
 MotorFileError (QA-02).
 
 Writer: `write(entities)` with ("line", x1, y1, x2, y2), ("circle", cx, cy, r),
-("polyline", [[x, y], ...], closed), each with a layer name; coordinates in metres, written in
+("polyline", [[x, y], ...], closed), ("text", x, y, height, words) (T24; the reader counts text as another entity), each with a layer name; coordinates in metres, written in
 millimetres with 6 decimals ($INSUNITS 4), so a re-read returns them within 1e-9 m.
 """
 
@@ -278,6 +278,9 @@ def write(entities: Sequence[tuple], comment: str = "") -> str:
             for x, y in pts:
                 g(0, "VERTEX"); g(8, layer); g(10, float(x)); g(20, float(y))
             g(0, "SEQEND")
+        elif kind == "text":
+            g(0, "TEXT"); g(8, layer); g(10, ent[1]); g(20, ent[2]); g(40, ent[3])
+            g(1, "".join(ch if 32 <= ord(ch) < 127 else "?" for ch in str(ent[4]))[:200] or " ")
         else:
             raise MotorFileError("DXF_BAD_ENTITY", f"cannot write entity {kind!r}")
     g(0, "ENDSEC"); g(0, "EOF")

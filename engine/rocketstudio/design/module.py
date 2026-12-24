@@ -53,5 +53,21 @@ def has_motor_mount(inputs: Any) -> bool:
         return False
 
 
+def hash_view(inputs: dict) -> dict:
+    """What cannot change a result is not in the stale hash (T24, ADR-024 decision 6): a note, the colours, the eye and the lock of a
+    part. Each is put back to its default where it differs, so a design that holds only defaults hashes as it did before T24."""
+    def view(c: Any) -> Any:
+        if not isinstance(c, dict):
+            return c
+        out = dict(c)
+        for k, dflt in (("comment", ""), ("hidden", False), ("locked", False), ("appearance", model.APPEARANCE)):
+            if k in out and out[k] != dflt:
+                out[k] = dflt
+        if isinstance(out.get("children"), list):
+            out["children"] = [view(x) for x in out["children"]]
+        return out
+    return {**inputs, "rocket": view(inputs.get("rocket"))} if isinstance(inputs.get("rocket"), dict) else inputs
+
+
 def register(reg: Any) -> None:
-    reg.register_solver(MODULE_ID, solve, DesignInputs, None, task="T13")
+    reg.register_solver(MODULE_ID, solve, DesignInputs, None, task="T13", hash_view=hash_view)

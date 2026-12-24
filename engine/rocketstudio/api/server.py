@@ -225,6 +225,10 @@ class Sidecar:
         self.mc_pool = None                                                          # T16: the warm worker pool (t16.McPool)
         self.mc_live = None
         self.job_kinds.update(t16.job_kinds(self))                                   # T16: mc.run
+        from . import t23
+        self.job_kinds.update(t23.job_kinds(self))                                   # T23: flight.simulations, flight.avionics
+        from . import t24
+        self.job_kinds.update(t24.job_kinds(self))                                   # T24: design.vehicle
 
     def _validate_solve(self, params: dict) -> dict:
         module = params.get("module")
@@ -588,6 +592,9 @@ class Handler(BaseHTTPRequestHandler):
             t12.handle(self, method, path)
             return None
         if path.startswith("/v1/design/"):
+            from . import t24                    # T24: 3-D scene, clusters, aids, budgets, parts list, drawings, more file formats
+            if t24.handle(self, method, path):
+                return None
             from . import t13
             t13.handle(self, method, path)
             return None
@@ -595,6 +602,10 @@ class Handler(BaseHTTPRequestHandler):
             from . import t14
             t14.handle(self, method, path)
             return None
+        if path.startswith("/v1/flight/"):
+            from . import t23                    # T23: downloads into the environment, sites, map file, table, comparison, logs, sensors
+            if t23.handle(self, method, path):
+                return None
         if path.startswith("/v1/flight/") and path not in ENGINE_ROUTES:
             from . import t15
             t15.handle(self, method, path)

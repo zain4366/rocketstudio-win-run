@@ -157,6 +157,26 @@
    "sources": [
     "Zilliac, G. and Karabeyoglu, M. A., 'Hybrid rocket fuel regression rate data and modeling', AIAA 2006-4504, Table 2 (law ZK06-02, GOX/HTPB), as shipped in data/regression_laws.json (V-HYB-06)"
    ]
+  },
+  {
+   "id": "three-stage-model",
+   "file": "three-stage-model.rocketstudio",
+   "level": "model rocket",
+   "difficulty": "intermediate",
+   "tutorial": null,
+   "title": "Three-stage model rocket",
+   "description": "A small cardboard rocket with three stages. Watch the event bar: each stage burns out, drops away and lights the next one; the dropped stages tumble down on their own (estimate) and the last stage lands on its parachute. Change a stage's ignition delay or separation in the Designer and fly it again.",
+   "motor": "Three example motors made up for this project",
+   "modules": [
+    "design",
+    "motor_library",
+    "aero",
+    "recovery",
+    "flight"
+   ],
+   "third_party": [],
+   "own_data": true,
+   "task": "T23"
   }
  ]
 }

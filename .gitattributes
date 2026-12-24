@@ -1,0 +1,15 @@
+# Project files are written with LF by the canonical writer, and "save -> open -> save is
+# byte-identical" (PLAN 8.12) is checked against the committed bytes (verify_T5 P1), so a Windows
+# checkout must not turn them into CRLF.
+*.rocketstudio text eol=lf
+# Vendored UI files are pinned by SHA-256 (verify_T6 V1; app/ui/shell/vendor/manifest.json): keep the
+# exact upstream bytes, never convert line endings on checkout.
+app/ui/shell/vendor/** -text
+# Screenshots and other result images are binary.
+*.png binary
+data/parts/openrocket-database/** -text
+tools/or_reference/dist/*.jar binary
+# T23: real altimeter logs and source data are pinned by SHA-256: never convert line endings.
+validation/flight_ext/** -text
+validation/cases/V-FLT-30/*.csv -text
+validation/cases/V-FLT-30/*.eng -text

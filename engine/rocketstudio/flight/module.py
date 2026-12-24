@@ -25,6 +25,7 @@ recovery (core.modules.DECLARED), so changing any of them (the motor above all, 
 
 from __future__ import annotations
 
+import contextlib
 import copy
 import math
 import time
@@ -36,6 +37,8 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 from ..core.modules import PROPULSION
 from ..design.inputs import AsGiven
 from . import series as S
+from .airbrakes import AirBrakes
+from .avionics import Avionics
 
 MODULE_ID = "flight"
 METHOD_6DOF = {
@@ -44,7 +47,7 @@ METHOD_6DOF = {
     "inputs": ["mass, CG and inertia from rocketstudio.design.massprops", "drag tables from the aerodynamics (T12) or the flight inputs",
                "lifting surfaces built from the design; RocketPy's own Barrowman gives their lift", "the motor configuration's thrust curve",
                "the launch environment (site, rail, ISA or a custom table, wind table)", "the recovery devices and triggers"],
-    "effects_left_out": ["staging, air starts and pods (T23)", "tube fins' lift", "fin airfoil lift curves (flat plates)",
+    "effects_left_out": ["interference between a pod or booster and the body, and between parting stages", "tube fins' lift", "fin airfoil lift curves (flat plates)",
                          "off-axis cluster inertia", "parachute inflation dynamics beyond RocketPy's lag and added mass",
                          "thrust misalignment", "dispersion (the Monte Carlo page, T16)"],
     # FR-T15-01: measured against our 3-DOF at identical states; reported upstream, not corrected (ADR-006 pins RocketPy unmodified)
@@ -57,7 +60,7 @@ METHOD_3DOF = {
     "integrator": "RK4 5 ms burn / 20 ms coast (ascent); RK4 10 ms / 50 ms under a canopy (descent)",
     "includes": ["RocketPy 1.13.0's variable-mass pitch terms during the burn (jet damping, inertia rate, jet Coriolis moment)"],
     "effects_left_out": ["roll and yaw", "lift on the descent", "a deployment during the ascent changes nothing until apogee",
-                         "Earth rotation", "staging (T23)"],
+                         "Earth rotation", "weathercocking of a staged flight (thrust along the velocity)"],
 }
 
 
@@ -134,6 +137,12 @@ class Failure(AsGiven):
     early_deploy_t_s: float | None = Field(None, ge=0.0, le=600.0)
 
 
+class Earth(AsGiven):
+    """FLT-08 (T23): the Coriolis and centrifugal effect of the turning Earth at the site's latitude (RocketPy's, on unless switched off)."""
+    model_config = ConfigDict(extra="forbid")
+    rotation: bool = True
+
+
 class FlightInputs(AsGiven):
     """FLT-01..FLT-18: modules.flight.inputs (SI)."""
     model_config = ConfigDict(extra="forbid")
@@ -144,6 +153,12 @@ class FlightInputs(AsGiven):
     integrator: Integrator = Field(default_factory=Integrator)
     sensors: Sensors = Field(default_factory=Sensors)
     failure: Failure = Field(default_factory=Failure)
+    earth: Earth = Field(default_factory=Earth)                                 # T23 (FLT-08)
+    air_brakes: AirBrakes = Field(default_factory=AirBrakes)                    # T23 (FLT-07)
+    avionics: Avionics = Field(default_factory=Avionics)                        # T23 (FLT-21): the export's sensors; no part of the flight
+
+
+NEW_IN_T23 = ("earth", "air_brakes", "avionics")                                # in `flown_inputs` only when given: older results stay as they were
 
 
 FAILURE_MODES = ("no_parachute", "drogue_only", "main_at_apogee", "motor_failure", "early_deployment")
@@ -219,17 +234,27 @@ def clean_solution(fl) -> int:
 def run_6dof(design, ml_values, aero_values, env_values, inputs, variant=None, guard=None):
     """One RocketPy flight: (Flight, Built, seconds). `guard` (a NetworkGuard) counts connection attempts across runs."""
     from rocketpy import Flight
+    from . import burnstep, staging
     from . import project_adapter as pa
     from .rocketpy_adapter import NetworkGuard
-    g = guard or NetworkGuard()
+    if staging.needed(design, ml_values, inputs.configuration):              # T23 (FLT-05): a chain of flights
+        return staging.fly_6dof(design, ml_values, aero_values, env_values, inputs, variant, guard)
     t0 = time.perf_counter()
-    with _Seeded(inputs.sensors.seed):
-        built = pa.build(design, ml_values, aero_values, env_values, inputs, variant)
-        if guard is None:
-            with g:
-                fl = Flight(rocket=built.rocket, environment=built.environment, **built.flight_kwargs)
-        else:
-            fl = Flight(rocket=built.rocket, environment=built.environment, **built.flight_kwargs)
+
+    def one(careful):
+        with _Seeded(inputs.sensors.seed), (NetworkGuard() if guard is None else contextlib.nullcontext()):
+            built = pa.build(design, ml_values, aero_values, env_values, inputs, variant)
+            kw = dict(rocket=built.rocket, environment=built.environment, **built.flight_kwargs)
+            if not careful:
+                return Flight(**kw), built
+            t_b = float(built.motor.burn_out_time)
+            return burnstep.flight(t_b, burnstep.step_for(t_b), **kw), built
+    fl, built = one(False)
+    if burnstep.on_rail(fl):                                                 # the integrator stepped over a short burn, or the rocket is too heavy
+        fl, built = one(True)
+        if burnstep.on_rail(fl):
+            raise pa.AdapterError("NEVER_LEAVES_RAIL", "the rocket never leaves the rail", "the motor's thrust does not lift it",
+                                  "choose a stronger motor, or make the rocket lighter", "motor_library")
     built.info["repeated_rows_removed"] = clean_solution(fl)
     return fl, built, time.perf_counter() - t0
 
@@ -293,6 +318,9 @@ def run_3dof(design, ml_values, aero_values, env_values, inputs, variant=None, k
     from . import project_adapter as pa
     from .atmosphere import G0
     from .fast3dof import Fast3DofInput, simulate
+    from . import staging
+    if staging.needed(design, ml_values, inputs.configuration):              # T23 (FLT-05)
+        return staging.fly_3dof(design, ml_values, aero_values, env_values, inputs, variant, keep)
     var = variant or pa.Variant()
     link, mp, warns = pa.link_and_mass(design, ml_values, inputs.configuration)
     if var.structure_mass_add_kg != 0.0 or var.structure_cg_add_m != 0.0:
@@ -564,18 +592,24 @@ def summary_6dof(fl, built, only: tuple[str, ...] | None = None):
     imp = impact_6dof(fl, built)
     keep = [0.0, float(fl.out_of_rail_time), float(built.motor.burn_out_time), imp["apogee_t_s"], imp["landing_t_s"]]
     keep += [d["trigger_t_s"] for d in deps] + [d["inflated_t_s"] for d in deps]
-    ser = S.from_rocketpy(fl, built, keep, only)
+    ser = fl.series(keep, only) if built.info.get("staged") else S.from_rocketpy(fl, built, keep, only)
     sm, events = summarise(ser, deps, built.info, fl, imp, elev)
+    if built.info.get("staged") and only is None:                            # T23: every ignition, burnout and separation
+        from .staging import events_with_stages
+        events = events_with_stages(events, fl.report(), fl.t_final, ser)
     return ser, sm, events, deps, imp
 
 
 def summary_3dof(r3: dict, design, ml_values, inp, elev: float):
     """FLT-09 from our 3-DOF flight (the fast engine): (series, summary, events, deployments, impact, info)."""
     from . import project_adapter as pa
-    link, mp, warns = pa.link_and_mass(design, ml_values, inp.configuration)
-    info = {"launch_mass_kg": float(mp["launch"]["mass_kg"]), "burnout_mass_kg": float(mp["burnout"]["mass_kg"]),
-            "motor": {"burn_time_s": float(link["thrust"][-1][0])}, "configuration": link.get("configuration") or {},
-            "designations": link.get("designations") or [], "warnings": warns}
+    if "_info" in r3:                                                        # T23: a staged flight carries its own
+        info = r3["_info"]
+    else:
+        link, mp, warns = pa.link_and_mass(design, ml_values, inp.configuration)
+        info = {"launch_mass_kg": float(mp["launch"]["mass_kg"]), "burnout_mass_kg": float(mp["burnout"]["mass_kg"]),
+                "motor": {"burn_time_s": float(link["thrust"][-1][0])}, "configuration": link.get("configuration") or {},
+                "designations": link.get("designations") or [], "warnings": warns}
     ser = S.from_3dof(r3["_asc"], r3["_desc"], elev, r3["_mass_desc"])
     deps = []
     for d in r3["deployments"]:
@@ -586,6 +620,9 @@ def summary_3dof(r3: dict, design, ml_values, inp, elev: float):
     imp = {k: r3[k] for k in ("impact_m", "distance_m", "bearing_deg", "impact_speed_m_s", "vertical_m_s", "landing_t_s", "apogee_agl_m",
                               "apogee_t_s", "rail_exit_speed_m_s")}
     sm, events = summarise(ser, deps, info, None, imp, elev)
+    if "_burns" in r3:                                                       # T23
+        from .staging import events_with_stages
+        events = events_with_stages(events, {"burns": r3["_burns"], "separations": r3["_separations"]}, float(imp["landing_t_s"]), ser)
     sm["max_speed_m_s"], sm["max_mach"] = r3["max_speed_m_s"], r3["max_mach"]
     return ser, sm, events, deps, imp, info
 
@@ -634,7 +671,8 @@ def compute(design: dict, ml_values: dict | None, aero_values: dict, env_values:
                 warnings = list(built.info["warnings"])
                 fm = None
                 if inp.failure.enabled:
-                    fm = failure_modes(design, ml_values, aero_values, env, inp, deps, float(built.motor.burn_out_time), guard,
+                    fm = failure_modes(design, ml_values, aero_values, env, inp, deps,
+                                       float(built.info.get("first_burnout_s", built.motor.burn_out_time)), guard,
                                        lambda f, m: prog(0.45 + 0.5 * f, m))
             info = built.info
             method = METHOD_6DOF
@@ -671,6 +709,7 @@ def compute(design: dict, ml_values: dict | None, aero_values: dict, env_values:
         "apogee_m": imp.get("apogee_m"), "measures": meas, "failure": fm, "adapter": adapter,
         "margin_ours_cal": margin_ours, "environment": {"elevation_m": elev, "rail": env["rail"], "site": env["site"],
                                                        "wind_levels": env["wind"]["levels"], "atmosphere": env["atmosphere"].get("model")},
+        **_t23_blocks(fl, r3 if inp.engine == "3dof" else None, built, sm, inp, warnings),
         "warnings": warnings, "network": {"attempts": guard.attempts, "examples": guard.examples}, "run_s": time.perf_counter() - t_start,
         # T16: the inputs this flight was flown with (every field, defaults included), so the Monte Carlo flies the same flight
         "flown_inputs": _full_inputs(inp),
@@ -679,10 +718,30 @@ def compute(design: dict, ml_values: dict | None, aero_values: dict, env_values:
     return _finite(out)
 
 
+def _t23_blocks(fl: Any, r3: dict | None, built: Any, sm: dict, inp: FlightInputs, warnings: list) -> dict:
+    """T23: the stages and the air brakes of a flight that has them (an ordinary flight's result keeps its shape)."""
+    out: dict = {}
+    if fl is not None and built.info.get("staged"):
+        out["staging"] = fl.report()
+    elif r3 is not None and "_parts" in r3:
+        out["staging"] = {"parts": r3["_parts"], "legs": r3["_legs"], "burns": r3["_burns"], "separations": r3["_separations"],
+                          "method": "a point mass in a gravity turn; dropped parts as with the 6-DOF"}
+    if built is not None and built.air_brakes is not None:
+        from .airbrakes import report
+        out["air_brakes"] = report(built.air_brakes, float(sm.get("apogee_t_s") or 0.0))
+        if out["air_brakes"]["warning"]:
+            warnings.append(out["air_brakes"]["warning"])
+    elif r3 is not None and inp.air_brakes.enabled:
+        warnings.append("air brakes are flown by the 6-DOF engine only: this flight keeps them closed")
+    return out
+
+
 def _full_inputs(model: Any) -> dict:
     """Every field of an AsGiven model with its default (its own dump writes only the given fields)."""
     out = {}
     for k in type(model).model_fields:
+        if isinstance(model, FlightInputs) and k in NEW_IN_T23 and k not in model.model_fields_set:
+            continue
         v = getattr(model, k)
         out[k] = _full_inputs(v) if isinstance(v, BaseModel) else copy.deepcopy(v)
     return out
@@ -712,5 +771,11 @@ def engines() -> dict[str, str]:
         return {}
 
 
+def hash_view(inputs: dict) -> dict:
+    """T23: the flight's inputs as the stale hash sees them: without the sensors of the data export (FLT-21), which fly along and change
+    nothing. Inputs without them come back unchanged, so every stored hash stays valid."""
+    return {k: v for k, v in inputs.items() if k != "avionics"} if isinstance(inputs, dict) and "avionics" in inputs else inputs
+
+
 def register(reg: Any) -> None:
-    reg.register_solver(MODULE_ID, solve, FlightInputs, engines, task="T15")
+    reg.register_solver(MODULE_ID, solve, FlightInputs, engines, task="T15", hash_view=hash_view)

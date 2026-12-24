@@ -48,10 +48,12 @@ POSITION_METHODS = ("after", "top", "middle", "bottom", "absolute")
 SHAPE_NAMES = ("conical", "ogive", "ellipsoid", "power", "parabolic", "haack")
 CROSS_SECTIONS = ("square", "rounded", "airfoil")
 CLUSTERS = ("single", "double", "3-row", "3-ring", "4-line", "4-ring", "5-ring", "6-row", "6-ring", "7-ring",
-            "8-ring", "9-ring")
+            "8-ring", "9-ring", "custom")
+CLUSTER_POINTS_MAX = 19                 # DES-07 (T24): tubes of a custom pattern
 # T14 (ADR-014 decision 4): "launch" is a timer from lift-off (deploys at the delay); "accelerometer" an altimeter that
 # integrates its single-axis accelerometer and deploys when that velocity reaches zero (+ delay)
 DEPLOY_EVENTS = ("ejection", "apogee", "altitude", "launch", "accelerometer", "lowerstageseparation", "never")
+SEPARATION_EVENTS = ("upperignition", "ignition", "burnout", "ejection", "launch", "never")       # T23: rocketstudio.flight.staging flies these
 IGNITION_EVENTS = ("automatic", "launch", "ejection", "burnout", "never")
 RADIUS_METHODS = ("surface", "relative", "coaxial", "absolute")
 MASS_KINDS = ("masscomponent", "altimeter", "flightcomputer", "deploymentcharge", "tracker", "payload",
@@ -131,8 +133,16 @@ PACKED_TYPES = ("parachute", "streamer", "shock_cord", "mass_component")
 # hidden: left out of the 2-D views (UX-RD1 eye icon; still in every computation); locked: refuses edits (UX-RD1 lock
 # icon) until unlocked. Both are design data, so they are saved and undone like any other edit (T13, ADR-013).
 # appearance (UX-RD6, DES-08 2-D): colour "#rrggbb" ("" = the domain colour of the part's kind) and opacity 0..1 in the
-# views; texture, decals and per-side fin appearance arrive with the 3-D view (T24).
+# views. T24 (DES-08, 3-D) adds optional entries, stored only when given, so a design without them keeps its bytes:
+#   color2          the second colour of a pattern ("#rrggbb")
+#   texture         a surface pattern of TEXTURES, drawn by the page; texture_size_m its repeat length
+#   sides           fins: {"left": "#rrggbb", "right": "#rrggbb"}, one or both faces in their own colour
+#   decals          up to DECALS_MAX pictures or words on the outside, see _decal
 APPEARANCE = {"color": "", "opacity": 1.0}
+TEXTURES = ("none", "metal", "carbon", "wood", "cardboard", "rings", "stripes", "checker", "spiral")
+DECALS_MAX = 8
+DECAL_IMAGE_MAX = 280_000               # characters of a data URL, about 200 kB of picture
+DECAL_TEXT_MAX = 48
 COMMON = {"name": "", "children": [], "overrides": OVERRIDES, "comment": "", "preset": None, "hidden": False, "locked": False,
           "appearance": APPEARANCE}
 
@@ -195,6 +205,97 @@ def _merge(default, value, where: str, field: str):
     return copy.deepcopy(value)
 
 
+def _color(v: Any) -> bool:
+    return isinstance(v, str) and len(v) == 7 and v[0] == "#" and all(ch in "0123456789abcdefABCDEF" for ch in v[1:])
+
+
+def _within(v: Any, lo: float, hi: float) -> bool:
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) and lo <= v <= hi
+
+
+def _decal(d: Any, i: int, bad) -> dict:
+    """DES-08 (T24): one decal: {kind "text" | "image", text, image (a PNG or JPEG data URL), color, at 0..1 (along the part, the
+    middle of the decal), out 0..1 (fins: along the span), angle_rad (round the body), size_m (its height), turn_rad, side}."""
+    if not isinstance(d, dict) or d.get("kind") not in ("text", "image"):
+        bad(f"decal {i + 1} must be a text or an image")
+    out: dict[str, Any] = {"kind": d["kind"]}
+    if d["kind"] == "text":
+        t = d.get("text")
+        if not isinstance(t, str) or not 0 < len(t) <= DECAL_TEXT_MAX or not t.isprintable():
+            bad(f"decal {i + 1} needs 1 to {DECAL_TEXT_MAX} characters of text")
+        out["text"] = t
+    else:
+        im = d.get("image")
+        if not isinstance(im, str) or not im.startswith(("data:image/png;base64,", "data:image/jpeg;base64,")):
+            bad(f"decal {i + 1} needs a PNG or JPEG picture")
+        if len(im) > DECAL_IMAGE_MAX:
+            bad(f"the picture of decal {i + 1} is too large (at most about 200 kB)")
+        if not all(ch.isalnum() or ch in "+/=" for ch in im.split(",", 1)[1]) or not im.isascii():
+            bad(f"the picture of decal {i + 1} is not readable")
+        out["image"] = im
+        name = d.get("name")
+        if isinstance(name, str) and name:
+            out["name"] = name[:80]
+    col = d.get("color", "")
+    if col and not _color(col):
+        bad(f"decal {i + 1}: the colour must be #rrggbb")
+    out["color"] = col or ""
+    for k, dflt, lo, hi in (("at", 0.5, 0.0, 1.0), ("out", 0.5, 0.0, 1.0), ("angle_rad", 0.0, -2 * math.pi, 2 * math.pi),
+                            ("size_m", 0.02, 0.001, 2.0), ("turn_rad", 0.0, -2 * math.pi, 2 * math.pi)):
+        v = d.get(k, dflt)
+        if not _within(v, lo, hi):
+            bad(f"decal {i + 1}: {k} must be between {lo:g} and {hi:g}")
+        out[k] = float(v)
+    out["side"] = d.get("side", "both")
+    if out["side"] not in ("both", "left", "right"):
+        bad(f"decal {i + 1}: side must be both, left or right")
+    return out
+
+
+def _appearance(ap: dict, t: str, name: str) -> dict:
+    """UX-RD6, DES-08: the checked appearance; the entries of T24 only when given."""
+    def bad(why: str):
+        raise DesignError("BAD_FIELD", f"{name}: {why}", name, "appearance")
+    if not (isinstance(ap.get("color"), str) and (ap["color"] == "" or _color(ap["color"]))) or not 0.0 <= ap.get("opacity", 1.0) <= 1.0:
+        bad("appearance needs a colour #rrggbb (or none) and an opacity 0 to 1")
+    out = {"color": ap["color"], "opacity": ap["opacity"]}
+    if ap.get("color2"):
+        if not _color(ap["color2"]):
+            bad("the second colour must be #rrggbb")
+        out["color2"] = ap["color2"]
+    if ap.get("texture") not in (None, "", "none"):
+        if ap["texture"] not in TEXTURES:
+            bad(f"unknown surface pattern {str(ap['texture'])[:20]!r}")
+        out["texture"] = ap["texture"]
+    if ap.get("texture_size_m") is not None:
+        if not _within(ap["texture_size_m"], 0.0005, 2.0):
+            bad("the pattern size must be between 0.5 mm and 2 m")
+        out["texture_size_m"] = float(ap["texture_size_m"])
+    sides = ap.get("sides")
+    if sides:
+        if t not in ("trapezoid_fins", "elliptical_fins", "freeform_fins"):
+            bad("only fins have a left and a right side")
+        if not isinstance(sides, dict) or any(k not in ("left", "right") or not (v in ("", None) or _color(v)) for k, v in sides.items()):
+            bad("the fin sides need colours #rrggbb")
+        kept = {k: sides[k] for k in ("left", "right") if sides.get(k)}
+        if kept:
+            out["sides"] = kept
+    decals = ap.get("decals")
+    if decals:
+        if not isinstance(decals, list) or len(decals) > DECALS_MAX:
+            bad(f"at most {DECALS_MAX} decals on one part")
+        out["decals"] = [_decal(d, i, bad) for i, d in enumerate(decals)]
+    return out
+
+
+def _cluster_points(pts: Any, name: str) -> list[list[float]]:
+    """DES-07 (T24): the tube centres [y, z] (m) of a custom pattern, about the place where a single tube would sit."""
+    if not (isinstance(pts, list) and 1 <= len(pts) <= CLUSTER_POINTS_MAX and
+            all(isinstance(p, (list, tuple)) and len(p) == 2 and all(_within(v, -10.0, 10.0) for v in p) for p in pts)):
+        raise DesignError("BAD_FIELD", f"{name}: a custom cluster needs 1 to {CLUSTER_POINTS_MAX} tube centres [y, z]", name, "cluster_points")
+    return [[float(a), float(b)] for a, b in pts]
+
+
 NONNEG = ("length_m", "thickness_m", "outer_radius_m", "inner_radius_m", "aft_radius_m", "fore_radius_m", "root_chord_m",
           "tip_chord_m", "span_m", "diameter_m", "line_length_m", "cord_length_m", "strip_length_m", "strip_width_m",
           "packed_length_m", "packed_radius_m", "mass_kg", "fillet_radius_m", "instance_separation_m", "outer_diameter_m",
@@ -235,10 +336,7 @@ def normalize(comp: dict, parent_type: str | None = None, seen: set | None = Non
             raise DesignError("BAD_COUNT", f"{name}: {k} must be 1 to 64", name, k)
         if k in out:
             out[k] = int(out[k])
-    ap = out["appearance"]
-    if not (isinstance(ap.get("color"), str) and (ap["color"] == "" or (len(ap["color"]) == 7 and ap["color"][0] == "#" and
-            all(ch in "0123456789abcdefABCDEF" for ch in ap["color"][1:])))) or not 0.0 <= ap.get("opacity", 1.0) <= 1.0:
-        raise DesignError("BAD_FIELD", f"{name}: appearance needs a colour #rrggbb (or none) and an opacity 0 to 1", name, "appearance")
+    out["appearance"] = _appearance(out["appearance"], t, name)
     if "position" in out and out["position"].get("method") not in POSITION_METHODS:
         raise DesignError("BAD_FIELD", f"{name}: position method {out['position'].get('method')!r}", name, "position")
     if "shape" in out and out["shape"] not in SHAPE_NAMES:
@@ -247,6 +345,8 @@ def normalize(comp: dict, parent_type: str | None = None, seen: set | None = Non
         raise DesignError("BAD_FIELD", f"{name}: cross-section {out['cross_section']!r}", name, "cross_section")
     if "cluster" in out and out["cluster"] not in CLUSTERS:
         raise DesignError("BAD_FIELD", f"{name}: cluster {out['cluster']!r}", name, "cluster")
+    if out.get("cluster") == "custom":
+        out["cluster_points"] = _cluster_points(comp.get("cluster_points"), name)
     if t == "add_on":
         if out["addon_kind"] not in ADDON_KINDS:
             raise DesignError("BAD_FIELD", f"{name}: add-on kind {out['addon_kind']!r}", name, "addon_kind",
@@ -286,6 +386,15 @@ def walk(comp: dict, parent: dict | None = None):
     yield comp, parent
     for c in comp.get("children", []):
         yield from walk(c, comp)
+
+
+def labels(rocket: dict) -> dict[str, str]:
+    """{component id: a name for lists and drawings}: the part's own name, with the part it sits on where two parts share it (two sets called "Fins")."""
+    every = [(c, p) for c, p in walk(rocket)]
+    seen: dict[str, int] = {}
+    for c, _ in every:
+        seen[c["name"]] = seen.get(c["name"], 0) + 1
+    return {c["id"]: f"{c['name']} on {p['name']}" if seen[c["name"]] > 1 and p is not None else c["name"] for c, p in every}
 
 
 def find(design_or_comp: dict, cid: str) -> dict | None:

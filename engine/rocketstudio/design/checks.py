@@ -97,7 +97,7 @@ def check(design: dict) -> list[dict]:
                 and not (t == "centering_ring" and parent["type"] == "inner_tube"):
             r_need = c.get("outer_radius_m", 0.0)
             if t == "inner_tube" and c.get("cluster", "single") != "single":
-                offs = mp.cluster_offsets(c["cluster"], c["outer_radius_m"], c["cluster_scale"], 0.0)
+                offs = mp.cluster_offsets(c["cluster"], c["outer_radius_m"], c["cluster_scale"], 0.0, c.get("cluster_points"))
                 r_need = max(np.hypot(y, z) for y, z in offs) + c["outer_radius_m"]
             r_need += c.get("radial_position_m", 0.0)
             avail = mp.inner_radius(parent)

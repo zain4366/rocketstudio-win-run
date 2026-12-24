@@ -19,7 +19,8 @@ from typing import Any
 from ..core.appinfo import _bundle
 
 RESULT_FILES = ("results/T5/logs/golden_verify.json", "results/T3/metrics.json", "results/T12/engine.json", "results/T14/engine.json",
-                "results/T11/cert05.json", "results/T12/cert05.json", "results/T15/engine.json", "results/T22/engine.json")
+                "results/T11/cert05.json", "results/T12/cert05.json", "results/T15/engine.json", "results/T22/engine.json",
+                "results/T23/engine.json")
 CERT05_TOL = {"mass": 0.01, "cg": 0.005, "cp": 0.01, "margin": 0.1}     # PLAN 8.6 CERT-05 (mass 1 %, CG and CP of length, cal)
 FR_T15_01_TOL = 0.05                                                     # T15 prompt: ballistic impact vs our 3-DOF <= 5 %
 QUANTITY = {"apogee_agl_m": "apogee", "max_speed_m_s": "maximum speed", "apogee_time_s": "apogee time", "burnout_altitude_m": "burnout altitude",
@@ -271,6 +272,14 @@ def rows() -> list[dict]:
         out.append(_row(f"V-STR-01|{r.get('thickness_in')}", "V-STR-01", m, f"fin flutter speed, thickness {r.get('thickness_in')} in", f"{_g(ref, 5)} ft/s (printed)",
                         f"{_g(ours, 5)} ft/s", rel(ours, ref), _num((m.get("tolerance") or {}).get("flutter_speed_rel"))))
         covered.add("V-STR-01")
+
+    # T23: RocketPy's published air-brake flight (FLT-07), flown through our wrapper
+    ab = _load("results/T23/engine.json").get("airbrakes") or {}
+    ours, ref = _num(ab.get("apogee_agl_m")), _num(ab.get("published_m"))
+    if ours is not None and ref:
+        out.append(_row("V-FLT-30|published|apogee_agl_m", "V-FLT-30", metas.get("V-FLT-30", {}), "apogee with air brakes vs RocketPy's published",
+                        _g(ref, 7), _g(ours, 7), abs(ours / ref - 1.0), _num(ab.get("tolerance_rel"))))
+        covered.add("V-FLT-30")
 
     for cid in case_ids():
         if cid not in covered:
