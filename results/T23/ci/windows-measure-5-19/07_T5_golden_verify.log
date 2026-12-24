@@ -1,0 +1,39 @@
+{
+ "pass": true,
+ "summary": {
+  "cases": 52,
+  "ran": 28,
+  "no_runner": [
+   "V-AERO-01",
+   "V-AERO-02",
+   "V-AERO-03",
+   "V-AERO-04",
+   "V-FLT-01",
+   "V-FLT-02",
+   "V-FLT-03",
+   "V-FLT-10",
+   "V-FLT-11",
+   "V-FLT-21",
+   "V-FLT-22",
+   "V-FLT-23",
+   "V-FLT-24",
+   "V-FLT-25",
+   "V-FLT-26",
+   "V-FLT-27",
+   "V-FLT-30",
+   "V-HYB-05",
+   "V-MC-01",
+   "V-REC-01",
+   "V-REC-02",
+   "V-REC-03",
+   "V-STR-01",
+   "V-TST-01"
+  ],
+  "errors": [],
+  "reference_fail": [],
+  "golden_fail": [],
+  "seeded": [],
+  "missing_golden": []
+ },
+ "out": "results/T5/logs/golden_verify.json"
+}
