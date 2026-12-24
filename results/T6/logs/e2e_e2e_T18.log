@@ -1,0 +1,26 @@
+launch_T6 e2e: app pid 8472, CDP port 9333
+06:41:46 pages: home, propellants, liquid, solid, hybrid, nozzle, test-data, motor-library, designer, aero, structures, flight, monte-carlo, optimize, simple, certification, flight-card, flowfield, reports, explorer, settings, help, diagnostics
+06:43:45 example l1-generic-h: {"flight":"done","recovery":"done"}, 214 values, states {"aero":"solved","design":"solved","environment":"solved","flight":"solved","motor_library":"solved","recovery":"solved"}
+06:43:52 example l2-generic-j: {"flight":"done","recovery":"done"}, 218 values, states {"aero":"solved","design":"solved","environment":"solved","flight":"solved","motor_library":"solved","recovery":"solved"}
+06:44:00 example l3-generic-m: {"flight":"done","recovery":"done"}, 218 values, states {"aero":"solved","design":"solved","environment":"solved","flight":"solved","motor_library":"solved","recovery":"solved"}
+06:44:09 example knsb-dual-deploy: {"solid":"done","flight":"done","recovery":"done"}, 325 values, states {"aero":"solved","design":"solved","environment":"solved","flight":"solved","motor_library":"solved","recovery":"solved","solid":"solved"}
+06:44:19 example rocketpy-valetudo: {"flight":"done","recovery":"done"}, 214 values, states {"aero":"solved","design":"solved","environment":"solved","flight":"solved","motor_library":"solved","recovery":"solved"}
+06:44:45 bundled motors: no snapshot in this build; listed 0 of undefined; flight null
+06:44:45   FAILED MOT-07: the app ships the ThrustCurve.org snapshot (undefined motors, undefined files) null
+06:44:45   FAILED MOT-07: the snapshot is hidden while the user's own download is there {"state":"no snapshot in this build","listed":0,"flight":null,"errors":[]}
+06:45:00   FAILED MOT-07: the Motor Library says the ThrustCurve.org motors are included with ThrustCurve.org's permission null
+06:45:01   FAILED MOT-07: About lists the ThrustCurve.org database with its licence classes and the permission wording (no e-mail address) {"found":false,"chars":0,"permission":false,"address":false}
+06:45:37 cursor: {"parked":false,"x":512,"y":384,"before":{"y":384,"x":512},"inside_before":true,"process":"rocketstudio","windows":[{"left":0,"right":1044,"bottom":788,"top":0},{"left":0,"right":16,"bottom":16,"top":0}],"reason":"every candidate point is under a window of the app (full screen on every screen?); cursor not moved"}
+06:45:51 walkthrough: {"p":104,"k":60,"steps":["open_example","solve_motor","design","flight","pdf"],"pdf":"KNSB_motor_with_dual_deployment_flight.pdf"}
+06:45:51   FAILED SH-09: keyboard-only walkthrough with 0 pointer events {"pointer":104,"detail":{"pointerover":15,"pointerenter":89}}
+06:46:13 contrast dark: 2608 texts, 70 outlines, worst text 5.21 (home: button.seg "Full"), worst outline 3.17 (aero: input.filter-input ""); report paper 262 texts, worst 5.97
+06:46:33 contrast light: 2608 texts, 70 outlines, worst text 4.81 (motor-library: span "Estimate"), worst outline 3.18 (aero: input.filter-input ""); report paper 262 texts, worst 5.97
+06:46:53 contrast hc-dark: 2610 texts, 70 outlines, worst text 5.97 (reports: p.rp-subtitle "Six-degree-of-freedom flight f"), worst outline 18.42 (aero: input.filter-input ""); report paper 262 texts, worst 5.97
+06:47:14 contrast hc-light: 2612 texts, 70 outlines, worst text 5.02 (simple: span.sw-n "1"), worst outline 18.76 (aero: input.filter-input ""); report paper 262 texts, worst 5.97
+06:47:40 e2e_T18: 29 screenshots, 52 assertions, 5 failed; 0 console errors
+06:47:40   failed: SH-09: keyboard-only walkthrough with 0 pointer events
+06:47:40   failed: MOT-07: the app ships the ThrustCurve.org snapshot (undefined motors, undefined files)
+06:47:40   failed: MOT-07: the snapshot is hidden while the user's own download is there
+06:47:40   failed: MOT-07: the Motor Library says the ThrustCurve.org motors are included with ThrustCurve.org's permission
+06:47:40   failed: MOT-07: About lists the ThrustCurve.org database with its licence classes and the permission wording (no e-mail address)
+launch_T6 e2e: node exit 0, 19 app processes seen
