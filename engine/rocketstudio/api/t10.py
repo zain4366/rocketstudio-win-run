@@ -330,15 +330,33 @@ def online_settings(sc: Any, body: dict) -> dict:
 
 
 def online_download(sc: Any, body: dict) -> dict:
-    """The "Download ThrustCurve database" button (MOT-02, SET-06). The only grant in the app."""
+    """The Download buttons: "Download ThrustCurve database" (MOT-02, SET-06) and the weather and terrain buttons (FLT-02, T23). The
+    only grant in the app."""
     from ..motors import thrustcurve
-    from ..net import Client, NetError, grant_for_button
+    from ..net import BUTTONS, Client, NetError, default_user_agent, grant_for_button, require_online
+    from ..weather import WeatherError, sources
+    from ..weather.cache import Cache
     st = state(sc)
     button = body.get("button")
+    plan = None
+    if button in sources.BY_BUTTON:
+        try:                                    # the switch, then the request itself: a site outside a model's domain gets no grant
+            require_online(st.online)
+            plan = sources.prepare(button, body.get("params") if isinstance(body.get("params"), dict) else {})
+        except WeatherError as exc:
+            raise RouteError(exc.code, exc.message, exc.why, exc.fix, exc.field, status=exc.status) from None
+        except NetError as exc:
+            raise _route_error(exc) from None
     try:
         grant = grant_for_button(button, st.online)
     except NetError as exc:
         raise _route_error(exc) from None
+    if plan is not None:
+        def weather_job(ctx) -> dict:
+            client = Client(grant, min_gap_s=float(BUTTONS[button]["gap_s"]), user_agent=default_user_agent("weather"))
+            return Cache(sc.user_dir).store(sources.fetch(plan, client, ctx))
+        jid = sc.jobs.submit("weather.download", weather_job)
+        return {"job_id": jid, "kind": "weather.download", "origin": grant.origin}
     refresh = bool(body.get("refresh", True))
 
     def job(ctx) -> dict:
@@ -358,8 +376,11 @@ def online_download(sc: Any, body: dict) -> dict:
 
 def online_clear(sc: Any, body: dict) -> dict:
     from ..motors import thrustcurve
+    if body.get("source") == "weather":                       # T23: downloaded profiles and terrain tiles
+        from ..weather.cache import Cache
+        return {"removed": Cache(sc.user_dir).remove() if sc.user_dir else 0, "status": online_status(sc)}
     if body.get("source") != "thrustcurve":
-        raise RouteError("UNKNOWN_SOURCE", "source must be 'thrustcurve'", field="source")
+        raise RouteError("UNKNOWN_SOURCE", "source must be 'thrustcurve' or 'weather'", field="source")
     out = thrustcurve.clear_cache(state(sc).library)
     return {**out, "status": online_status(sc)}
 

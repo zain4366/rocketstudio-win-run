@@ -65,6 +65,7 @@ class Site(AsGiven):
     field_boundary_m: list[list[float]] | None = Field(None, max_length=200,
                                                        description="MC-05 the launch field's corners, [m East, m North] of the pad")
     field_ellipse: Literal["1sigma", "2sigma", "95", "3sigma"] | None = Field(None, description="MC-05 the ellipse that must fit")
+    name: str | None = Field(None, max_length=80, description="FLT-20 (T23) the stored launch site these values came from")
 
     @field_validator("field_boundary_m")
     @classmethod
@@ -165,7 +166,7 @@ def resolve(inputs: Any) -> dict:
                         for r in m.atmosphere.rows or []]
         atm_["source"] = m.atmosphere.source
     site = {"elevation_m": float(m.site.elevation_m), "latitude_deg": m.site.latitude_deg, "longitude_deg": m.site.longitude_deg}
-    for k in ("date_utc", "gravity_m_s2", "ceiling_agl_m", "field_boundary_m", "field_ellipse"):  # only when given (T14 results' shape)
+    for k in ("date_utc", "gravity_m_s2", "ceiling_agl_m", "field_boundary_m", "field_ellipse", "name"):  # only when given (T14 results' shape)
         if getattr(m.site, k) is not None:
             site[k] = getattr(m.site, k)
     return {"site": site,
@@ -396,7 +397,7 @@ def from_site_default(default: dict | None) -> dict:
     return out
 
 
-READ_TIME_SITE = ("ceiling_agl_m", "field_boundary_m", "field_ellipse")
+READ_TIME_SITE = ("ceiling_agl_m", "field_boundary_m", "field_ellipse", "name")          # name: T23 (FLT-20)
 
 
 def hash_view(inputs: dict) -> dict:
