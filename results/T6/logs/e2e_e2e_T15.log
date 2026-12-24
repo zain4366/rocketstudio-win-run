@@ -1,0 +1,5 @@
+launch_T6 e2e: app pid 4060, CDP port 9333
+13:39:36 page switch: first 27.5 ms, later 27.5, 12.8, 28.0, 24.8
+13:40:13 plot: 64.9 fps with 10000 points
+13:40:25 e2e_T15: 11 screenshots, 31 assertions, 0 failed; 0 console errors
+launch_T6 e2e: node exit 0, 14 app processes seen
