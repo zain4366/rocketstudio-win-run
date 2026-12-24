@@ -1,0 +1,100 @@
+{
+ "source": "github-actions",
+ "date": "2026-12-24T14:42:21.257Z",
+ "examples": {
+  "l1-generic-h": {
+   "jobs": {
+    "flight": "done",
+    "recovery": "done"
+   },
+   "values": 214,
+   "max_rel": 0,
+   "worst": null,
+   "bad": [],
+   "missing": [],
+   "extra": [],
+   "equal_golden": true
+  },
+  "l2-generic-j": {
+   "jobs": {
+    "flight": "done",
+    "recovery": "done"
+   },
+   "values": 218,
+   "max_rel": 0,
+   "worst": null,
+   "bad": [],
+   "missing": [],
+   "extra": [],
+   "equal_golden": true
+  },
+  "l3-generic-m": {
+   "jobs": {
+    "flight": "done",
+    "recovery": "done"
+   },
+   "values": 218,
+   "max_rel": 0,
+   "worst": null,
+   "bad": [],
+   "missing": [],
+   "extra": [],
+   "equal_golden": true
+  },
+  "knsb-dual-deploy": {
+   "jobs": {
+    "solid": "done",
+    "flight": "done",
+    "recovery": "done"
+   },
+   "values": 325,
+   "max_rel": 0,
+   "worst": null,
+   "bad": [],
+   "missing": [],
+   "extra": [],
+   "equal_golden": true
+  },
+  "rocketpy-valetudo": {
+   "jobs": {
+    "flight": "done",
+    "recovery": "done"
+   },
+   "values": 214,
+   "max_rel": 0,
+   "worst": null,
+   "bad": [],
+   "missing": [],
+   "extra": [],
+   "equal_golden": true
+  }
+ },
+ "errors": [],
+ "sidecar_executable": "C:\\Users\\runneradmin\\AppData\\Local\\Programs\\rocketstudio-T18-clean\\sidecar\\rocketstudio-sidecar.exe",
+ "sidecar_frozen": true,
+ "ui_dir": "C:\\Users\\runneradmin\\AppData\\Local\\Programs\\rocketstudio-T18-clean\\sidecar\\_internal\\ui",
+ "ui_bundled": true,
+ "pdf_path": "C:\\Users\\runneradmin\\Downloads\\Valetudo__Projeto_Jupiter__2019___a_RocketPy_validated_flight_flight.pdf",
+ "pdf_sha256": "69ed8ba7622d34bdec66dc0da18fb873766f5cd5f92d86d548383b01ccd41814",
+ "bundled_motors": {
+  "online_enabled": false,
+  "downloaded_files": 0,
+  "snapshot": null,
+  "listed": 0,
+  "flight": null,
+  "errors": [],
+  "total": 3,
+  "state": "no snapshot in this build"
+ },
+ "ci": {
+  "run_id": "51601306045",
+  "run_attempt": "1",
+  "commit": "941894766ba38743cc5e2c746d8eddce844a443f",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD EPYC 9V45 96-Core Processor                ",
+  "maths_code_path": "the laptop's (OPENBLAS_CORETYPE=Haswell, NumPy AVX-512 off); raw/native_cpu_check.json has the examples without these",
+  "keyboard": "operating-system keystrokes sent by tools/ci/keyboard_driver.ps1"
+ }
+}
