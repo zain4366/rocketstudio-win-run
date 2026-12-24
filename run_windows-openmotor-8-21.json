@@ -1,0 +1,16 @@
+{
+ "made_by": "a GitHub Actions machine, not the laptop",
+ "job": "windows-openmotor-8-21",
+ "ci": {
+  "run_id": "51577738529",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "837e149dfb3efb7419fc375cb35dc3cda38d858f",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "chosen by the libraries"
+ }
+}

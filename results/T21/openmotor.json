@@ -1,0 +1,97 @@
+{
+ "source": "github-windows-openmotor",
+ "openmotor_commit": "dcc7fd62045d55036451b833f60e16a786f4685d",
+ "openmotor_python": "3.12.10",
+ "bundled": false,
+ "method": "Join openMotor's numbers for the erosion motors (tools/t8/openmotor_run.py, logs/openmotor_raw.json) with ours, like with like as run_T8 does (divergence 0 in both, openMotor's fixed thrust factors as our nozzle efficiency, classic quasi-steady, openMotor's burnout threshold and map size), with openMotor's erosion coefficient imported into SOL-12 (pressure model).",
+ "motors": [
+  {
+   "name": "bates_knsb_erosion.ric",
+   "erosion_coeff_m_s_Pa": 1e-10,
+   "ours": {
+    "pc_max_Pa": 4155285.996881783,
+    "it_Ns": 2832.2958459571746,
+    "burn_time_s": 3.3500641617391143,
+    "propellant_mass_kg": 2.2300393604179156,
+    "isp_s": 129.51062861649774,
+    "throat_growth_m": 0.002251199306584675
+   },
+   "openmotor": {
+    "pc_max_Pa": 4159810.3457657867,
+    "it_Ns": 2862.787474628334,
+    "burn_time_s": 3.3699999999999504,
+    "propellant_mass_kg": 2.2300393604179156,
+    "isp_s": 130.9049003351035
+   },
+   "rel": {
+    "pc_max_Pa": 0.0010876334515127534,
+    "it_Ns": 0.010651027692902066,
+    "burn_time_s": 0.005915679009150269,
+    "propellant_mass_kg": 0.0
+   },
+   "openmotor_errors": [],
+   "factors": {
+    "efficiency": 0.95,
+    "throat_aspect": 0.98334,
+    "skin": 0.99,
+    "cf_ideal_at_average_pressure": 1.5064490761563738,
+    "delivered_factor": 0.9310324288362714
+   },
+   "settings": {
+    "burn_end_fraction": 0.001,
+    "map_size": 750,
+    "transients": false
+   }
+  },
+  {
+   "name": "finocyl_apcp_erosion.ric",
+   "erosion_coeff_m_s_Pa": 5e-11,
+   "ours": {
+    "pc_max_Pa": 5604286.979455935,
+    "it_Ns": 4046.64236359609,
+    "burn_time_s": 2.1753588497120595,
+    "propellant_mass_kg": 1.9223118174196117,
+    "isp_s": 214.65959834868565,
+    "throat_growth_m": 0.0009458656056979264
+   },
+   "openmotor": {
+    "pc_max_Pa": 5596033.579956486,
+    "it_Ns": 3995.1250474510502,
+    "burn_time_s": 2.164999999999976,
+    "propellant_mass_kg": 1.917463172354666,
+    "isp_s": 212.4626872889175
+   },
+   "rel": {
+    "pc_max_Pa": 0.0014748659709638706,
+    "it_Ns": 0.012895044719040424,
+    "burn_time_s": 0.004784688088722201,
+    "propellant_mass_kg": 0.0025286770222509437
+   },
+   "openmotor_errors": [],
+   "factors": {
+    "efficiency": 0.95,
+    "throat_aspect": 0.98334,
+    "skin": 0.99,
+    "cf_ideal_at_average_pressure": 1.519925082982888,
+    "delivered_factor": 0.9309774479298139
+   },
+   "settings": {
+    "burn_end_fraction": 0.001,
+    "map_size": 750,
+    "transients": false
+   }
+  }
+ ],
+ "ci": {
+  "run_id": "51577738529",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "837e149dfb3efb7419fc375cb35dc3cda38d858f",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
