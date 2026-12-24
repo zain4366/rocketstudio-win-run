@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Start-up error</title>
+<link rel="stylesheet" href="fallback.css">
+<script src="fallback.js" defer></script>
+</head>
+<body>
+<!-- Shown by the shell only when the sidecar could not start (ADR-007). The real UI is served
+     by the sidecar on 127.0.0.1. -->
+<main>
+  <h1>The engine service did not start</h1>
+  <p id="msg">Unknown error.</p>
+  <p class="muted">Logs: %LOCALAPPDATA%\dev.rocketstudio.desktop\logs (sidecar_stderr.log, sidecar.log, shell.log). Reinstalling usually fixes a missing or damaged sidecar folder.</p>
+</main>
+</body>
+</html>

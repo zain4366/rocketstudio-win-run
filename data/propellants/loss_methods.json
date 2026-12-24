@@ -1,0 +1,121 @@
+{
+ "schema": "rocketstudio.loss-methods/1",
+ "description": "Methods of the delivered-performance loss build-up (PRP-08). Each loss is a fraction of the ideal vacuum specific impulse; losses are summed (Landsbaum et al. 1980). Correlations are screening estimates (PLAN 8.13 ESTIMATE). Performance methods only (PRP-07).",
+ "date": "2026-11-10",
+ "methods": [
+  {
+   "id": "divergence",
+   "title": "Divergence",
+   "kind": "analytic",
+   "method": "Conical nozzle: momentum thrust times lambda = (1 + cos a)/2, a = exit half-angle; applied to the exit momentum term only, so the vacuum-Isp loss is (1 - lambda) c_e / c_vac",
+   "source": "F. J. Malina, 'Characteristics of the Rocket Motor Unit Based on the Theory of Perfect Gases', Journal of the Franklin Institute 230(4):433-454, 1940 (conical-nozzle divergence factor); also G. P. Sutton and O. Biblarz, Rocket Propulsion Elements, 9th ed., Wiley, 2017, section 3.4.",
+   "verified": true,
+   "transcription": "Closed form; checked by verify_T7 D1 against (1 + cos a)/2.",
+   "applies_to": "conical nozzles; for a bell nozzle enter the effective half-angle or a user value",
+   "left_out": "bell-nozzle contour effects (T9 nozzle designer)"
+  },
+  {
+   "id": "boundary_layer",
+   "title": "Boundary layer",
+   "kind": "correlation",
+   "method": "loss % = C1 (Pc^0.8 / Dt^0.2) [1 + 2 exp(-C2 Pc^0.8 t / Dt^0.2)] [1 + 0.016 (eps - 9)], Pc in psia, Dt in inches, t = time from ignition in s",
+   "constants": {
+    "C1": 0.00365,
+    "C2": 0.000937,
+    "C1_steel": 0.00506,
+    "C2_steel": 0.0,
+    "eps_slope": 0.016,
+    "eps_ref": 9.0
+   },
+   "source": "E. M. Landsbaum, M. P. Salinas and J. P. Leary, 'Specific Impulse Prediction of Solid-Propellant Motors', Journal of Spacecraft and Rockets 17(5):400-406, 1980, doi:10.2514/3.57758, which reports the empirical loss correlations of the Solid Performance Program (D. E. Coats et al., AFRPL-TR-75-36, 1975): boundary-layer (and wall heat) loss correlation.",
+   "verified": false,
+   "transcription": "T7 transcription: constants written from secondary reproductions of the SPP correlation; the paper is behind a paywall and was not opened from the session. Check them against the paper before relying on the number (STATUS, T7 open issues).",
+   "applies_to": "solid motors with ablative ('ordinary') or steel nozzles; liquids and hybrids are extrapolation",
+   "left_out": "regenerative cooling, film cooling"
+  },
+  {
+   "id": "kinetic",
+   "title": "Chemical kinetics",
+   "kind": "correlation",
+   "method": "loss % = 33.3 (1 - Isp_frozen / Isp_shifting) (200 / Pc), Pc in psia: one third of the frozen-to-shifting difference at 200 psia, inversely proportional to pressure",
+   "constants": {
+    "fraction_of_gap": 0.3333333333333333,
+    "p_ref_psia": 200.0
+   },
+   "source": "E. M. Landsbaum, M. P. Salinas and J. P. Leary, 'Specific Impulse Prediction of Solid-Propellant Motors', Journal of Spacecraft and Rockets 17(5):400-406, 1980, doi:10.2514/3.57758, which reports the empirical loss correlations of the Solid Performance Program (D. E. Coats et al., AFRPL-TR-75-36, 1975): kinetics loss correlation.",
+   "verified": false,
+   "transcription": "T7 transcription: constants written from secondary reproductions of the SPP correlation; the paper is behind a paywall and was not opened from the session. Check them against the paper before relying on the number (STATUS, T7 open issues).",
+   "applies_to": "solid motors; needs the frozen and shifting ideal Isp (the gap is entered by hand when frozen flow is refused for condensed products)",
+   "left_out": "finite-rate chemistry along the nozzle (one-dimensional kinetics codes)"
+  },
+  {
+   "id": "two_phase",
+   "title": "Two-phase flow (particles)",
+   "kind": "correlation",
+   "method": "loss % = C3 xi^C4 Dp^C5 / (Pc^0.15 eps^0.08 Dt^C6); xi = condensed products in mol per 100 g, Dp = particle diameter in micrometres, Pc in psia, Dt in inches. Dp = 0.454 Pc^(1/3) xi^(1/3) [1 - exp(-0.004 L*)] (1 + 0.045 Dt), L* in inches, unless a particle size is entered",
+   "constants": {
+    "xi_split": 0.09,
+    "C4_high": 0.5,
+    "C4_low": 1.0,
+    "rows": [
+     {
+      "Dt_max_in": 1.0,
+      "C3_high": 9.0,
+      "C3_low": 30.0,
+      "C5": 1.0,
+      "C6": 1.0
+     },
+     {
+      "Dt_max_in": 2.0,
+      "C3_high": 9.0,
+      "C3_low": 30.0,
+      "C5": 1.0,
+      "C6": 0.8
+     },
+     {
+      "Dp_max_um": 4.0,
+      "C3_high": 13.4,
+      "C3_low": 44.5,
+      "C5": 0.8,
+      "C6": 0.8
+     },
+     {
+      "Dp_max_um": 8.0,
+      "C3_high": 10.2,
+      "C3_low": 34.0,
+      "C5": 0.8,
+      "C6": 0.4
+     },
+     {
+      "Dp_max_um": null,
+      "C3_high": 7.58,
+      "C3_low": 25.2,
+      "C5": 0.8,
+      "C6": 0.33
+     }
+    ],
+    "Dp": {
+     "k": 0.454,
+     "Lstar_coeff": 0.004,
+     "Dt_coeff": 0.045
+    }
+   },
+   "source": "E. M. Landsbaum, M. P. Salinas and J. P. Leary, 'Specific Impulse Prediction of Solid-Propellant Motors', Journal of Spacecraft and Rockets 17(5):400-406, 1980, doi:10.2514/3.57758, which reports the empirical loss correlations of the Solid Performance Program (D. E. Coats et al., AFRPL-TR-75-36, 1975): two-phase flow loss and mean particle-size correlations.",
+   "verified": false,
+   "transcription": "T7 transcription: constants written from secondary reproductions of the SPP correlation; the paper is behind a paywall and was not opened from the session. Check them against the paper before relying on the number (STATUS, T7 open issues).",
+   "applies_to": "aluminised composite motors (aluminium oxide particles); other condensed products (potassium carbonate of sugar propellants) are extrapolation and the loss is usually larger",
+   "left_out": "particle size distribution, agglomeration, slag"
+  },
+  {
+   "id": "erosion",
+   "title": "Throat erosion",
+   "kind": "analytic",
+   "method": "Area ratio falls from eps0 to eps0 (Dt0 / Dt_mean)^2 as the throat opens at constant exit area; loss = 1 - Cf_vac(eps_mean) / Cf_vac(eps0) with the constant-gamma thrust-coefficient relation and the chamber gamma",
+   "source": "Ideal thrust-coefficient relation: G. P. Sutton and O. Biblarz, Rocket Propulsion Elements, 9th ed., Wiley, 2017, chapter 3 (thrust coefficient and area-ratio relations). The mean throat diameter is a user input (measured or from the motor module).",
+   "verified": true,
+   "transcription": "Closed form with constant gamma; the equation numbers of the 9th edition were not checked from the session.",
+   "applies_to": "nozzles whose throat erodes during the burn; zero when the throat does not change",
+   "left_out": "the fall of chamber pressure as the throat opens (solid and hybrid motor modules, T8/T19)"
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+  "id": "V-THERMO-01",
+  "title": "RP-1311 Example 8: LH2/LOX rocket, IAC, shifting equilibrium",
+  "kind": "rp1311_rocket",
+  "reference_table": "rocket_equilibrium",
+  "model": "shifting",
+  "inputs": {
+    "propellants": {
+      "fuel": [
+        [
+          "H2(L)",
+          1.0,
+          20.27
+        ]
+      ],
+      "oxidizer": [
+        [
+          "O2(L)",
+          1.0,
+          90.17
+        ]
+      ]
+    },
+    "of": 5.55157,
+    "pc_from_reference": true,
+    "transport": false
+  },
+  "columns": [
+    {
+      "col": 2,
+      "pe_ratio": 10.0
+    },
+    {
+      "col": 3,
+      "pe_ratio": 100.0
+    },
+    {
+      "col": 4,
+      "pe_ratio": 1000.0
+    },
+    {
+      "col": 5,
+      "skip": "subsonic area ratio (not exposed)"
+    },
+    {
+      "col": 6,
+      "eps": 25.0
+    },
+    {
+      "col": 7,
+      "eps": 50.0
+    },
+    {
+      "col": 8,
+      "eps": 75.0
+    }
+  ],
+  "tolerance": {
+    "thermo": 0.0005,
+    "transport": 0.0005,
+    "mole_fraction": 0.001,
+    "mole_fraction_floor": 0.001
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "id": "V-HYB-04",
+  "title": "N2O injector: Dyer NHNE (with SPI and HEM) vs Waxman et al. 2013, injector 3, Fig. 11",
+  "kind": "hybrid_dyer_injector",
+  "tolerance": {
+    "two_phase_point_rel": 0.1,
+    "read_error_rel_max": 0.02,
+    "points_min": 8
+  },
+  "reference_status": "digitised",
+  "injector": {
+    "holes": 1,
+    "diameter_m": 0.0015,
+    "length_m": 0.0184,
+    "inlet": "rounded, r = 0.51 mm",
+    "cd": 0.77,
+    "cd_from": "paper",
+    "cd_note": "SPI discharge coefficient of injector 3 stated in the text"
+  },
+  "upstream": {
+    "P1_Pa": 4955000.0,
+    "P1_note": "704 psig (text) = 718.7 psia = 4.955 MPa; the Fig. 11 caption says 704 psia = 4.854 MPa (ADR-019 doubtful point 1)",
+    "T1_K": 280.0,
+    "P1_alt_Pa": 4854000.0
+  },
+  "points": [
+    {
+      "dp_psi": 170.0,
+      "dp_Pa": 1172108.7398385599,
+      "measured_kg_s": 0.061137,
+      "read_error_rel": 0.01224
+    },
+    {
+      "dp_psi": 180.0,
+      "dp_Pa": 1241056.31277024,
+      "measured_kg_s": 0.062755,
+      "read_error_rel": 0.01192
+    },
+    {
+      "dp_psi": 190.0,
+      "dp_Pa": 1310003.88570192,
+      "measured_kg_s": 0.064142,
+      "read_error_rel": 0.01166
+    },
+    {
+      "dp_psi": 200.0,
+      "dp_Pa": 1378951.4586336,
+      "measured_kg_s": 0.065529,
+      "read_error_rel": 0.01142
+    },
+    {
+      "dp_psi": 210.0,
+      "dp_Pa": 1447899.03156528,
+      "measured_kg_s": 0.065991,
+      "read_error_rel": 0.01134
+    },
+    {
+      "dp_psi": 220.0,
+      "dp_Pa": 1516846.6044969598,
+      "measured_kg_s": 0.066223,
+      "read_error_rel": 0.0113
+    },
+    {
+      "dp_psi": 230.0,
+      "dp_Pa": 1585794.17742864,
+      "measured_kg_s": 0.066454,
+      "read_error_rel": 0.01126
+    },
+    {
+      "dp_psi": 240.0,
+      "dp_Pa": 1654741.7503603199,
+      "measured_kg_s": 0.066685,
+      "read_error_rel": 0.01122
+    },
+    {
+      "dp_psi": 250.0,
+      "dp_Pa": 1723689.323292,
+      "measured_kg_s": 0.067378,
+      "read_error_rel": 0.0111
+    },
+    {
+      "dp_psi": 260.0,
+      "dp_Pa": 1792636.8962236799,
+      "measured_kg_s": 0.067609,
+      "read_error_rel": 0.01107
+    },
+    {
+      "dp_psi": 270.0,
+      "dp_Pa": 1861584.46915536,
+      "measured_kg_s": 0.067609,
+      "read_error_rel": 0.01107
+    },
+    {
+      "dp_psi": 280.0,
+      "dp_Pa": 1930532.04208704,
+      "measured_kg_s": 0.067609,
+      "read_error_rel": 0.01107
+    },
+    {
+      "dp_psi": 290.0,
+      "dp_Pa": 1999479.6150187198,
+      "measured_kg_s": 0.067378,
+      "read_error_rel": 0.0111
+    },
+    {
+      "dp_psi": 300.0,
+      "dp_Pa": 2068427.1879504,
+      "measured_kg_s": 0.067378,
+      "read_error_rel": 0.0111
+    },
+    {
+      "dp_psi": 310.0,
+      "dp_Pa": 2137374.76088208,
+      "measured_kg_s": 0.067609,
+      "read_error_rel": 0.01107
+    },
+    {
+      "dp_psi": 320.0,
+      "dp_Pa": 2206322.33381376,
+      "measured_kg_s": 0.067378,
+      "read_error_rel": 0.0111
+    },
+    {
+      "dp_psi": 330.0,
+      "dp_Pa": 2275269.90674544,
+      "measured_kg_s": 0.067609,
+      "read_error_rel": 0.01107
+    },
+    {
+      "dp_psi": 340.0,
+      "dp_Pa": 2344217.4796771198,
+      "measured_kg_s": 0.067378,
+      "read_error_rel": 0.0111
+    },
+    {
+      "dp_psi": 350.0,
+      "dp_Pa": 2413165.0526088,
+      "measured_kg_s": 0.067609,
+      "read_error_rel": 0.01107
+    },
+    {
+      "dp_psi": 360.0,
+      "dp_Pa": 2482112.62554048,
+      "measured_kg_s": 0.066685,
+      "read_error_rel": 0.01122
+    },
+    {
+      "dp_psi": 370.0,
+      "dp_Pa": 2551060.19847216,
+      "measured_kg_s": 0.066685,
+      "read_error_rel": 0.01122
+    },
+    {
+      "dp_psi": 380.0,
+      "dp_Pa": 2620007.77140384,
+      "measured_kg_s": 0.066223,
+      "read_error_rel": 0.0113
+    },
+    {
+      "dp_psi": 390.0,
+      "dp_Pa": 2688955.3443355197,
+      "measured_kg_s": 0.066223,
+      "read_error_rel": 0.0113
+    },
+    {
+      "dp_psi": 400.0,
+      "dp_Pa": 2757902.9172672,
+      "measured_kg_s": 0.066223,
+      "read_error_rel": 0.0113
+    },
+    {
+      "dp_psi": 410.0,
+      "dp_Pa": 2826850.49019888,
+      "measured_kg_s": 0.066454,
+      "read_error_rel": 0.01126
+    },
+    {
+      "dp_psi": 420.0,
+      "dp_Pa": 2895798.06313056,
+      "measured_kg_s": 0.066454,
+      "read_error_rel": 0.01126
+    },
+    {
+      "dp_psi": 430.0,
+      "dp_Pa": 2964745.6360622398,
+      "measured_kg_s": 0.065991,
+      "read_error_rel": 0.01134
+    }
+  ],
+  "reference": "Waxman, Zimmerman, Cantwell and Zilliac, AIAA 2013-3636, Fig. 11",
+  "digitisation": {
+    "figure": "Fig. 11 (embedded raster, 761 x 463 px, page 15 of the NTRS PDF)",
+    "tool": "tools/t19/digitise_waxman_fig11.py",
+    "calibration": {
+      "frame_px": [
+        53.5,
+        744.5,
+        5.5,
+        416.5
+      ],
+      "x_px_per_psi": 1.5356,
+      "x0_px": 53.5,
+      "x_residual_px": 0.9778,
+      "x_lines": 43,
+      "y_px_per_kg_s": -4326.3158,
+      "y0_px": 416.5,
+      "y_residual_px": 0.7368,
+      "y_lines": 18
+    },
+    "binning": "10 psi bins centred on 170..430 psi; value = median row of the blue 'Experiment' marker pixels in the bin, rows limited to 0.050-0.080 kg/s (keeps the legend out)"
+  }
+}

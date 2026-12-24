@@ -1,0 +1,1547 @@
+{
+  "schema_version": 1,
+  "description": "Structural and recovery materials (DES-04). type: bulk (density kg/m3), surface (kg/m2), line (kg/m). Every record names its source. Built by tools/t11/make_materials.py.",
+  "records": [
+    {
+      "name": "Poster board, 6oz and 2oz nominal",
+      "type": "bulk",
+      "density": 798.85,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Paper, spiral kraft glassine, bulk",
+      "type": "bulk",
+      "density": 798.85,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Paper, spiral kraft glassine, Estes avg, bulk",
+      "type": "bulk",
+      "density": 894.4,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Blue Tube, bulk",
+      "type": "bulk",
+      "density": 1162.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Paper, kraft, LOC coupler avg",
+      "type": "bulk",
+      "density": 789.6,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Paper, kraft, LOC coupler stiffener avg",
+      "type": "bulk",
+      "density": 603.3,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Paper, kraft glassine, LOC tube avg",
+      "type": "bulk",
+      "density": 855.2,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Paper, kraft glassine, LOC MMTHD avg",
+      "type": "bulk",
+      "density": 1220.6,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Paper, tag, 0.53 g/cm3, bulk",
+      "type": "bulk",
+      "density": 530.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Paper, corrugated medium, 0.61 g/cm3, bulk",
+      "type": "bulk",
+      "density": 610.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Paper, bond, 0.75 g/cm3, bulk",
+      "type": "bulk",
+      "density": 750.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Paper, bleached kraft, 0.83 g/cm3, bulk",
+      "type": "bulk",
+      "density": 830.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Paper, cover, 0.92 g/cm3, bulk",
+      "type": "bulk",
+      "density": 920.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Paper, coated, 1.13 g/cm3, bulk",
+      "type": "bulk",
+      "density": 1130.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Paper, super calendared glassine, 1.30 g/cm3, bulk",
+      "type": "bulk",
+      "density": 1300.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Cardboard, 0.689 g/cm3, bulk",
+      "type": "bulk",
+      "density": 689.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Paper, mailing tube, 0.8 g/cm3, bulk",
+      "type": "bulk",
+      "density": 800.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Paper, mat board, 4-ply, 0.71 g/cm3, bulk",
+      "type": "bulk",
+      "density": 710.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Paper, spiral/glassine tubing, thick wall, .769 g/cm3, bulk",
+      "type": "bulk",
+      "density": 769.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Paper, spiral/glassine tubing, thin wall, .849 g/cm3, bulk",
+      "type": "bulk",
+      "density": 849.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Fiber, bulk",
+      "type": "bulk",
+      "density": 657.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Fiber, vulcanized, bulk",
+      "type": "bulk",
+      "density": 1250.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Rocketwood, bulk",
+      "type": "bulk",
+      "density": 529.1,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Ash, bulk",
+      "type": "bulk",
+      "density": 680.8,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Balsa, bulk, 5 lb/ft3",
+      "type": "bulk",
+      "density": 80.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Balsa, bulk, 6 lb/ft3",
+      "type": "bulk",
+      "density": 96.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Balsa, bulk, 7 lb/ft3",
+      "type": "bulk",
+      "density": 112.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Balsa, bulk, 8 lb/ft3",
+      "type": "bulk",
+      "density": 128.1,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Balsa, bulk, 10 lb/ft3",
+      "type": "bulk",
+      "density": 160.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Basswood, bulk",
+      "type": "bulk",
+      "density": 424.5,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Beech, bulk",
+      "type": "bulk",
+      "density": 720.8,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Birch, bulk",
+      "type": "bulk",
+      "density": 680.8,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Cork, bulk",
+      "type": "bulk",
+      "density": 240.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Cottonwood, bulk",
+      "type": "bulk",
+      "density": 416.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Fir, Douglas, bulk",
+      "type": "bulk",
+      "density": 560.6,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Fir, White, bulk",
+      "type": "bulk",
+      "density": 400.5,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Maple, hard, bulk",
+      "type": "bulk",
+      "density": 632.7,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Oak, brown/red, bulk",
+      "type": "bulk",
+      "density": 721.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Oak, white, bulk",
+      "type": "bulk",
+      "density": 753.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Pine, white northern, bulk",
+      "type": "bulk",
+      "density": 401.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Pine, white western, bulk",
+      "type": "bulk",
+      "density": 432.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Poplar, yellow, bulk",
+      "type": "bulk",
+      "density": 481.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Spruce, bulk",
+      "type": "bulk",
+      "density": 448.5,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Sycamore, bulk",
+      "type": "bulk",
+      "density": 560.6,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Plywood, light, bulk",
+      "type": "bulk",
+      "density": 352.4,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Plywood, aircraft, 1/16 in. bulk",
+      "type": "bulk",
+      "density": 361.3,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Plywood, aircraft, 1/8 in. bulk",
+      "type": "bulk",
+      "density": 337.5,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Plywood, aircraft, 1/4 in. bulk",
+      "type": "bulk",
+      "density": 344.3,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Plywood, aircraft, 3/16 in. bulk",
+      "type": "bulk",
+      "density": 344.3,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Plywood, Baltic birch, bulk",
+      "type": "bulk",
+      "density": 680.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Plywood, Baltic birch, Aircraft Spruce Finnish type, bulk",
+      "type": "bulk",
+      "density": 707.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Plywood, birch, Revell 1/8 in. bulk",
+      "type": "bulk",
+      "density": 640.74,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Plywood, birch, Revell generic, bulk",
+      "type": "bulk",
+      "density": 656.8,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Plywood, birch, LOC type, bulk",
+      "type": "bulk",
+      "density": 725.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Aluminum, generic, bulk",
+      "type": "bulk",
+      "density": 2698.9,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Aluminum, 2024, bulk",
+      "type": "bulk",
+      "density": 2780.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Aluminum, 7075, bulk",
+      "type": "bulk",
+      "density": 2810.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Brass, bulk",
+      "type": "bulk",
+      "density": 8553.9,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Copper, cast, bulk",
+      "type": "bulk",
+      "density": 8682.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Copper, rolled, bulk",
+      "type": "bulk",
+      "density": 8906.3,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Gold, 24 kt, bulk",
+      "type": "bulk",
+      "density": 19286.2,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Iron, bulk",
+      "type": "bulk",
+      "density": 7850.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Lead, bulk",
+      "type": "bulk",
+      "density": 11340.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Magnesium, bulk",
+      "type": "bulk",
+      "density": 1738.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Nickel, 200, bulk",
+      "type": "bulk",
+      "density": 8890.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Nickel, 400, bulk",
+      "type": "bulk",
+      "density": 8800.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Nickel, 600, bulk",
+      "type": "bulk",
+      "density": 8410.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Nickel, 625, bulk",
+      "type": "bulk",
+      "density": 8440.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Nickel, 718, bulk",
+      "type": "bulk",
+      "density": 8230.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Nickel, C276, bulk",
+      "type": "bulk",
+      "density": 8890.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Silver, bulk",
+      "type": "bulk",
+      "density": 10490.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Stainless steel, 17-4PH, bulk",
+      "type": "bulk",
+      "density": 7600.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Stainless steel, 17-5PH, bulk",
+      "type": "bulk",
+      "density": 7800.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Stainless steel, 17-7PH, bulk",
+      "type": "bulk",
+      "density": 7800.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Steel, generic rolled, bulk",
+      "type": "bulk",
+      "density": 7850.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Steel, 4130, bulk",
+      "type": "bulk",
+      "density": 7850.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Steel, 4340, bulk",
+      "type": "bulk",
+      "density": 7850.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Titanium, bulk",
+      "type": "bulk",
+      "density": 4500.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Zinc, bulk",
+      "type": "bulk",
+      "density": 7135.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Cellulose acetate propionate, bulk",
+      "type": "bulk",
+      "density": 1199.8,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Lexan, cast/extruded, bulk",
+      "type": "bulk",
+      "density": 1218.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Mylar, bulk",
+      "type": "bulk",
+      "density": 1390.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Nylon, bulk",
+      "type": "bulk",
+      "density": 1140.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "PVC, bulk",
+      "type": "bulk",
+      "density": 1301.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Polycarbonate, cast/extruded, bulk",
+      "type": "bulk",
+      "density": 1200.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Polyethylene, HDPE, bulk",
+      "type": "bulk",
+      "density": 950.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Polyethylene, LDPE, bulk",
+      "type": "bulk",
+      "density": 925.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Polystyrene, cast, bulk",
+      "type": "bulk",
+      "density": 1050.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Polypropylene, bulk",
+      "type": "bulk",
+      "density": 946.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Urethane, (ethyl carbamate) bulk",
+      "type": "bulk",
+      "density": 847.06,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Acrylic, cast, bulk",
+      "type": "bulk",
+      "density": 1185.4,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Epoxy, West System 105/205, cured, bulk",
+      "type": "bulk",
+      "density": 1180.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Epoxy, West System 105/206, cured, bulk",
+      "type": "bulk",
+      "density": 1180.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Epoxy, West System 105/207, cured, bulk",
+      "type": "bulk",
+      "density": 1150.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Epoxy, Cotronics 4525, cured, bulk",
+      "type": "bulk",
+      "density": 1900.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Carbon fiber, bulk",
+      "type": "bulk",
+      "density": 1740.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Carbon fiber epoxy composite, bulk",
+      "type": "bulk",
+      "density": 1600.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Carbon fiber epoxy composite, Madcow FWCF, bulk",
+      "type": "bulk",
+      "density": 1250.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Kevlar epoxy composite, bulk",
+      "type": "bulk",
+      "density": 1400.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Fiberglass, generic, bulk",
+      "type": "bulk",
+      "density": 1900.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Fiberglass, G10, bulk",
+      "type": "bulk",
+      "density": 1800.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Fiberglass, G12, filament wound generic, bulk",
+      "type": "bulk",
+      "density": 1934.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Fiberglass, G12, filament wound tube, bulk",
+      "type": "bulk",
+      "density": 1820.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Fiberglass, honeycomb, 0.125in, bulk",
+      "type": "bulk",
+      "density": 461.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Fiberglass, honeycomb, 0.25in, bulk",
+      "type": "bulk",
+      "density": 235.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Phenolic, bulk",
+      "type": "bulk",
+      "density": 1905.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Phenolic, glassed, bulk",
+      "type": "bulk",
+      "density": 1900.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Phenolic, kraft, bulk",
+      "type": "bulk",
+      "density": 943.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Phenolic, kraft, glassed, bulk",
+      "type": "bulk",
+      "density": 1153.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Phenolic, Magna tube type, bulk",
+      "type": "bulk",
+      "density": 1100.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Quantum tubing, PML, bulk",
+      "type": "bulk",
+      "density": 1100.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Chalk, powdered, fine",
+      "type": "bulk",
+      "density": 1121.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Glass, window, bulk",
+      "type": "bulk",
+      "density": 2579.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Graphite, 2.2 gm/cm3, bulk",
+      "type": "bulk",
+      "density": 2200.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Leather, bulk",
+      "type": "bulk",
+      "density": 945.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Sand, dry, bulk",
+      "type": "bulk",
+      "density": 1602.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Water, bulk",
+      "type": "bulk",
+      "density": 1000.0,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Elastic, flat, 1/8 in. width",
+      "type": "line",
+      "density": 0.00205,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Elastic, flat, 1/4 in. width",
+      "type": "line",
+      "density": 0.00402,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Elastic, flat, 3/8 in. width",
+      "type": "line",
+      "density": 0.006087,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database",
+      "note": "type corrected from BULK: the value is kg/m like the other flat elastics"
+    },
+    {
+      "name": "Elastic, flat, 1/2 in. width",
+      "type": "line",
+      "density": 0.008,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Elastic, flat, 3/4 in. width",
+      "type": "line",
+      "density": 0.01227,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Elastic, flat, 1.0 in width",
+      "type": "line",
+      "density": 0.01551,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Elastic, round, 1/16 in. dia.",
+      "type": "line",
+      "density": 0.00183,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Elastic, round, 5/64 in. dia.",
+      "type": "line",
+      "density": 0.00242,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Kevlar thread, size 15, 0.1 mm dia, 4 lb. test",
+      "type": "line",
+      "density": 3.15e-05,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Kevlar thread, size 23, 0.15 mm dia, 6 lb. test",
+      "type": "line",
+      "density": 1.98e-05,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Kevlar thread, size 46, 0.21 mm dia, 14 lb. test",
+      "type": "line",
+      "density": 4.96e-05,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Kevlar thread, size 69, 0.25 mm dia, 23 lb. test",
+      "type": "line",
+      "density": 7.42e-05,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Kevlar thread, size 92, 0.29 mm dia, 30 lb. test",
+      "type": "line",
+      "density": 9.92e-05,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Kevlar thread, size 138, 0.36 mm dia, 45 lb. test",
+      "type": "line",
+      "density": 0.000148,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Kevlar thread, size 207, 0.46 mm dia, 64 lb. test",
+      "type": "line",
+      "density": 0.000237,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Kevlar thread, size 346, 0.65 mm dia, 135 lb. test",
+      "type": "line",
+      "density": 0.00047,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Kevlar thread, size 415, 0.82 mm dia, 150 lb. test",
+      "type": "line",
+      "density": 0.000551,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Kevlar line, braided, 100 lb test, Emmakites",
+      "type": "line",
+      "density": 0.000312,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Kevlar line, braided, 150 lb test, Emmakites",
+      "type": "line",
+      "density": 0.000541,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Kevlar line, braided, 250 lb test, Emmakites",
+      "type": "line",
+      "density": 0.000771,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Kevlar line, braided, 380 lb test, 1.3 mm dia, Emmakites",
+      "type": "line",
+      "density": 0.0012,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Kevlar line, braided, 500 lb test, 1.5 mm dia, Emmakites",
+      "type": "line",
+      "density": 0.00171,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Kevlar line, braided, 750 lb test, 2.0 mm dia, Emmakites",
+      "type": "line",
+      "density": 0.00234,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Kevlar line, braided, 1000 lb test, 2.5 mm dia, Emmakites",
+      "type": "line",
+      "density": 0.00354,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Kevlar line, braided, 1500 lb test, 2.8 mm dia, Emmakites",
+      "type": "line",
+      "density": 0.00538,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Kevlar line, braided, 2000 lb test, 3.0 mm dia, Emmakites",
+      "type": "line",
+      "density": 0.00722,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Kevlar cord, 30 lb test, Apogee 29502",
+      "type": "line",
+      "density": 8.858e-05,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Kevlar cord, 100 lb test, Apogee 30325",
+      "type": "line",
+      "density": 0.000371,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Kevlar cord, 300 lb test, Apogee 30326",
+      "type": "line",
+      "density": 0.00102,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Kevlar cord, 1500 lb test, Apogee 30327",
+      "type": "line",
+      "density": 0.00661,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Kevlar rope, braided, 2100 lb test, 1/8 in.",
+      "type": "line",
+      "density": 0.00967,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Kevlar rope, braided, 2700 lb test, 5/32 in.",
+      "type": "line",
+      "density": 0.0113,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Kevlar rope, braided, 5500 lb test, 3/16 in.",
+      "type": "line",
+      "density": 0.0178,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Kevlar rope, braided, 9500 lb test, 1/4 in.",
+      "type": "line",
+      "density": 0.0298,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Kevlar rope, braided, 11700 lb test, 5/16 in.",
+      "type": "line",
+      "density": 0.0447,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Kevlar rope, braided, 17800 lb test, 3/8 in.",
+      "type": "line",
+      "density": 0.0595,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Kevlar rope, braided, 21200 lb test, 7/16 in.",
+      "type": "line",
+      "density": 0.0744,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Kevlar rope, braided, 31000 lb test, 1/2 in.",
+      "type": "line",
+      "density": 0.116,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Kevlar rope, braided, 35000 lb test, 9/16 in.",
+      "type": "line",
+      "density": 0.208,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Kevlar rope, braided, 39000 lb test, 5/8 in.",
+      "type": "line",
+      "density": 0.287,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Kevlar rope, braided, 50000 lb test, 3/4 in.",
+      "type": "line",
+      "density": 0.351,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Kevlar rope, braided, 78000 lb test, 1 in.",
+      "type": "line",
+      "density": 0.457,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Kevlar Cord, flat braided, 7/16 in. width",
+      "type": "line",
+      "density": 0.05023,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Nylon Cord, tubular, 3/8 in., 950 lb",
+      "type": "line",
+      "density": 0.0124,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Nylon Cord, tubular, 1/2 in., 1000 lb",
+      "type": "line",
+      "density": 0.0155,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Nylon Cord, tubular, 9/16 in., 1500 lb",
+      "type": "line",
+      "density": 0.0186,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Nylon Cord, tubular, 5/8 in., 1850 lb",
+      "type": "line",
+      "density": 0.0232,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Nylon Cord, tubular, 3/4 in., 2300 lb",
+      "type": "line",
+      "density": 0.0325,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Nylon Cord, tubular, 7/8 in., 3100 lb",
+      "type": "line",
+      "density": 0.031,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Nylon Cord, tubular, 1.0 in., 4000 lb",
+      "type": "line",
+      "density": 0.042,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Nylon Paracord, 90 lb, 1.18 mm dia.",
+      "type": "line",
+      "density": 0.00145,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Nylon Paracord, 110 lb, 1/16 in. dia.",
+      "type": "line",
+      "density": 0.0016,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Nylon Paracord, 275 lb, 2.38 mm dia.",
+      "type": "line",
+      "density": 0.0035,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Nylon Paracord, 425 lb, 3 mm dia.",
+      "type": "line",
+      "density": 0.00562,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Nylon Paracord, 550 lb, 4 mm dia.",
+      "type": "line",
+      "density": 0.00661,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Nylon cord, flat braid, 325 lb, 1/8 in.",
+      "type": "line",
+      "density": 0.00417,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Rubber Cord, flat, 1/16 in. wide",
+      "type": "line",
+      "density": 0.00115,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Rubber Cord, flat, 1/8 in. wide",
+      "type": "line",
+      "density": 0.00231,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Rubber Cord, flat, 3/16 in. wide",
+      "type": "line",
+      "density": 0.00346,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Rubber Cord, flat, 1/4 in. wide",
+      "type": "line",
+      "density": 0.00462,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Rubber Cord, flat, 3/8 in. wide, Apogee 30330",
+      "type": "line",
+      "density": 0.00498,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Carpet Thread",
+      "type": "line",
+      "density": 0.00033,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Nylon thread, rod wrapping, size A",
+      "type": "line",
+      "density": 2.075e-05,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Nylon thread, rod wrapping, size D",
+      "type": "line",
+      "density": 5.77e-05,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Mylar polyester film, 0.25 mil",
+      "type": "surface",
+      "density": 0.00834,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Mylar polyester film, 0.50 mil",
+      "type": "surface",
+      "density": 0.0167,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Mylar polyester film, 0.75 mil",
+      "type": "surface",
+      "density": 0.025,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Mylar polyester film, 1.0 mil",
+      "type": "surface",
+      "density": 0.0334,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Mylar polyester film, 2.0 mil",
+      "type": "surface",
+      "density": 0.0668,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Polyethylene film, HDPE, 0.30 mil, bare",
+      "type": "surface",
+      "density": 0.00705,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Polyethylene film, HDPE, 0.40 mil, bare",
+      "type": "surface",
+      "density": 0.0094,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Polyethylene film, HDPE, 0.50 mil, bare",
+      "type": "surface",
+      "density": 0.0117,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Polyethylene film, HDPE, 0.75 mil, bare",
+      "type": "surface",
+      "density": 0.0176,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Polyethylene film, HDPE, 0.80 mil, bare",
+      "type": "surface",
+      "density": 0.0188,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Polyethylene film, HDPE, 1.0 mil, bare",
+      "type": "surface",
+      "density": 0.0235,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Polyethylene film, HDPE, 1.75 mil, bare",
+      "type": "surface",
+      "density": 0.0411,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Polyethylene film, HDPE, 2.0 mil, bare",
+      "type": "surface",
+      "density": 0.047,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Paper, tracing, 63 gsm",
+      "type": "surface",
+      "density": 0.063,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Nylon fabric, ripstop, 1.1 oz actual",
+      "type": "surface",
+      "density": 0.0341,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Nylon fabric, ripstop, 1.3 oz actual",
+      "type": "surface",
+      "density": 0.0403,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Nylon fabric, ripstop, 1.7 oz actual",
+      "type": "surface",
+      "density": 0.0527,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Nylon fabric, ripstop, 1.9 oz actual",
+      "type": "surface",
+      "density": 0.0589,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Nylon fabric, ripstop, 1.9 oz nominal, PML type",
+      "type": "surface",
+      "density": 0.08788,
+      "group": "openrocket-database",
+      "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+    },
+    {
+      "name": "Cardboard",
+      "type": "bulk",
+      "density": 680.0,
+      "group": "PaperProducts",
+      "source": "OpenRocket 24.12 default material, value as stored in its .ork files (read as data)"
+    },
+    {
+      "name": "Paper (office)",
+      "type": "bulk",
+      "density": 820.0,
+      "group": "PaperProducts",
+      "source": "OpenRocket 24.12 default material, value as stored in its .ork files (read as data)"
+    },
+    {
+      "name": "Balsa",
+      "type": "bulk",
+      "density": 170.0,
+      "group": "Woods",
+      "source": "OpenRocket 24.12 default material, value as stored in its .ork files (read as data)"
+    },
+    {
+      "name": "Basswood",
+      "type": "bulk",
+      "density": 500.0,
+      "group": "Woods",
+      "source": "OpenRocket 24.12 default material, value as stored in its .ork files (read as data)"
+    },
+    {
+      "name": "Pine",
+      "type": "bulk",
+      "density": 530.0,
+      "group": "Woods",
+      "source": "OpenRocket 24.12 default material, value as stored in its .ork files (read as data)"
+    },
+    {
+      "name": "Plywood (birch)",
+      "type": "bulk",
+      "density": 630.0,
+      "group": "Woods",
+      "source": "OpenRocket 24.12 default material, value as stored in its .ork files (read as data)"
+    },
+    {
+      "name": "Polystyrene",
+      "type": "bulk",
+      "density": 1050.0,
+      "group": "Plastics",
+      "source": "OpenRocket 24.12 default material, value as stored in its .ork files (read as data)"
+    },
+    {
+      "name": "Polycarbonate (Lexan)",
+      "type": "bulk",
+      "density": 1200.0,
+      "group": "Plastics",
+      "source": "OpenRocket 24.12 default material, value as stored in its .ork files (read as data)"
+    },
+    {
+      "name": "PETG - 100% infill",
+      "type": "bulk",
+      "density": 1250.0,
+      "group": "Plastics",
+      "source": "OpenRocket 24.12 default material, value as stored in its .ork files (read as data)"
+    },
+    {
+      "name": "Ripstop nylon",
+      "type": "surface",
+      "density": 0.067,
+      "group": "Fabrics",
+      "source": "OpenRocket 24.12 default material, value as stored in its .ork files (read as data)"
+    },
+    {
+      "name": "Polyethylene (heavy)",
+      "type": "surface",
+      "density": 0.04,
+      "group": "Plastics",
+      "source": "OpenRocket 24.12 default material, value as stored in its .ork files (read as data)"
+    },
+    {
+      "name": "Elastic cord (round 2 mm, 1/16 in)",
+      "type": "line",
+      "density": 0.0018,
+      "group": "ThreadsLines",
+      "source": "OpenRocket 24.12 default material, value as stored in its .ork files (read as data)"
+    },
+    {
+      "name": "Elastic braided cord (flat 3.2 mm, 1/8 in)",
+      "type": "line",
+      "density": 0.00106,
+      "group": "ThreadsLines",
+      "source": "OpenRocket 24.12 default material, value as stored in its .ork files (read as data)"
+    },
+    {
+      "name": "Elastic braided cord (flat 4 mm, 5/32 in)",
+      "type": "line",
+      "density": 0.002,
+      "group": "ThreadsLines",
+      "source": "OpenRocket 24.12 default material, value as stored in its .ork files (read as data)"
+    },
+    {
+      "name": "Elastic braided cord (flat 6.4 mm, 1/4 in)",
+      "type": "line",
+      "density": 0.00254,
+      "group": "ThreadsLines",
+      "source": "OpenRocket 24.12 default material, value as stored in its .ork files (read as data)"
+    },
+    {
+      "name": "Elastic rubber band (flat 3.2 mm, 1/8 in)",
+      "type": "line",
+      "density": 0.00297638,
+      "group": "ThreadsLines",
+      "source": "OpenRocket 24.12 default material, value as stored in its .ork files (read as data)"
+    },
+    {
+      "name": "Braided nylon (2 mm, 1/16 in)",
+      "type": "line",
+      "density": 0.001,
+      "group": "ThreadsLines",
+      "source": "OpenRocket 24.12 default material, value as stored in its .ork files (read as data)"
+    },
+    {
+      "name": "Tubular nylon (14 mm, 9/16 in)",
+      "type": "line",
+      "density": 0.016,
+      "group": "ThreadsLines",
+      "source": "OpenRocket 24.12 default material, value as stored in its .ork files (read as data)"
+    },
+    {
+      "name": "Kevlar thread 800 (1.1 mm, 3/64 in)",
+      "type": "line",
+      "density": 0.00099211,
+      "group": "ThreadsLines",
+      "source": "OpenRocket 24.12 default material, value as stored in its .ork files (read as data)"
+    },
+    {
+      "name": "Thread (heavy-duty)",
+      "type": "line",
+      "density": 0.0003,
+      "group": "ThreadsLines",
+      "source": "OpenRocket 24.12 default material, value as stored in its .ork files (read as data)"
+    }
+  ]
+}

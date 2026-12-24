@@ -1,0 +1,32 @@
+{
+  "id": "V-NOZ-03",
+  "title": "Nozzle: ambient pressure against altitude (U.S. Standard Atmosphere 1976), thrust against altitude, 15 degree cone",
+  "kind": "nozzle_altitude",
+  "tolerance": {
+    "rel": 0.001,
+    "lambda_rel": 0.0001
+  },
+  "pressures": [
+    {
+      "altitude_m": 0,
+      "pa_Pa": 101325.0
+    },
+    {
+      "altitude_m": 5000,
+      "pa_Pa": 54048.0
+    },
+    {
+      "altitude_m": 11000,
+      "pa_Pa": 22700.0
+    },
+    {
+      "altitude_m": 20000,
+      "pa_Pa": 5529.3
+    }
+  ],
+  "thrust_vac_N": 1000.0,
+  "exit_area_m2": 0.00125,
+  "mdot_kg_s": 0.6,
+  "cone_lambda_15deg": 0.9829,
+  "reference": "U.S. Standard Atmosphere, 1976 (NOAA/NASA/USAF), Table I: pressure at 0, 5, 11 and 20 km geometric altitude; thrust = F_vac - p_a A_e (Sutton and Biblarz, eq. 2-14); correction factor of a 15 degree cone 0.9829 (same book, Table 3-4)"
+}
