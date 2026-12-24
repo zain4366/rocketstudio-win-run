@@ -1,0 +1,5 @@
+html, body { margin: 0; background: #0B0F17; color: #E5E7EB; font: 14px/1.5 "Segoe UI", system-ui, sans-serif; }
+main { max-width: 720px; margin: 15vh auto; padding: 24px; background: #111827; border: 1px solid #EF4444; border-radius: 10px; }
+h1 { font-size: 20px; margin-top: 0; }
+#msg { font-family: Consolas, monospace; white-space: pre-wrap; }
+.muted { color: #94A3B8; font-size: 12px; }

@@ -36,7 +36,7 @@ DEFAULT_PREFS: dict[str, Any] = {
     "unit_system": "SI", "unit_overrides": {}, "sci_notation": True, "sidebar_collapsed": False,
     "layout": {}, "recent": [],
 }
-EXPORT_EXT = (".csv", ".tsv", ".png", ".svg", ".json", ".txt", ".pdf", ".eng", ".rse", ".dxf")
+EXPORT_EXT = (".csv", ".tsv", ".png", ".svg", ".json", ".txt", ".pdf", ".eng", ".rse", ".dxf", ".kml")
 CRASH_LOG_MAX = 1 << 20
 MAX_ITEMS = 5000
 

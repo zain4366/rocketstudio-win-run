@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-accent="blue" data-density="comfortable" data-motion="full">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starting</title>
+<link rel="icon" href="data:,">
+<!-- T6 UI foundation (UI_SPEC v2 2-4, 6-9). Plain HTML/CSS/ES modules, no build step, no network:
+     everything is served by the sidecar on 127.0.0.1 (ADR-003, ADR-007). One token file. -->
+<!-- the two faces the first screen uses, requested with the CSS instead of after it is parsed -->
+<link rel="preload" href="/static/vendor/inter/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/static/vendor/inter/Inter-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/css/tokens.css">
+<link rel="stylesheet" href="/static/css/base.css">
+<link rel="stylesheet" href="/static/css/shell.css">
+<link rel="stylesheet" href="/static/css/components.css">
+<link rel="stylesheet" href="/static/css/designer.css">
+<!-- every module of the start-up graph is fetched at once instead of level by level (UX-S2) -->
+<link rel="modulepreload" href="/static/js/api.js">
+<link rel="modulepreload" href="/static/js/components/badge.js">
+<link rel="modulepreload" href="/static/js/components/card.js">
+<link rel="modulepreload" href="/static/js/components/credibility.js">
+<link rel="modulepreload" href="/static/js/components/feedback.js">
+<link rel="modulepreload" href="/static/js/components/inputs.js">
+<link rel="modulepreload" href="/static/js/components/kpi.js">
+<link rel="modulepreload" href="/static/js/components/modal.js">
+<link rel="modulepreload" href="/static/js/components/overlay.js">
+<link rel="modulepreload" href="/static/js/components/toast.js">
+<link rel="modulepreload" href="/static/js/dom.js">
+<link rel="modulepreload" href="/static/js/format.js">
+<link rel="modulepreload" href="/static/js/jobs.js">
+<link rel="modulepreload" href="/static/js/nav.js">
+<link rel="modulepreload" href="/static/js/pages/misc.js">
+<link rel="modulepreload" href="/static/js/pages/module.js">
+<link rel="modulepreload" href="/static/js/prefs.js">
+<link rel="modulepreload" href="/static/js/project.js">
+<link rel="modulepreload" href="/static/js/shell.js">
+<link rel="modulepreload" href="/static/js/shortcuts.js">
+<link rel="modulepreload" href="/static/vendor/lucide/icons.js">
+<script type="module" src="/static/js/main.js"></script>
+</head>
+<body>
+<div id="root" aria-busy="true"></div>
+<noscript>This app needs JavaScript (WebView2).</noscript>
+</body>
+</html>
