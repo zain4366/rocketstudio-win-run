@@ -1,0 +1,9 @@
+node: C:\Program Files\nodejs\node.exe; playwright-core: D:\a\_temp\node\node_modules\playwright-core
+== e2e_e2e_T9 ==  (powershell -NoProfile -ExecutionPolicy Bypass -File D:\a\rocketstudio-win-run\rocketstudio-win-run\tools\t6\launch_T6.ps1 -Mode e2e -Port 9333 -Script D:\a\rocketstudio-win-run\rocketstudio-win-run\tools\t9\e2e_T9.cjs -OutDir D:\a\rocketstudio-win-run\rocketstudio-win-run\results\T9)
+launch_T6 e2e: app pid 4464, CDP port 9333
+13:40:48 thermo engine: ready
+13:41:55 stale: {"solid":"stale","nozzle":"stale","review_badge_stale":true,"review_dimmed":true,"primary_text":"Simulate again","nozzle_page_badge_stale":true,"loss_inputs_stale_note":true}
+13:42:07 switches 34, 31, 40, 33, 59, 28, 18, 29 ms; preview 22.4, 18.1, 27.4, 17.4, 16.8, 16.2, 18.7 ms; cancel {"solid.simulate":{"state":"cancelled","cancel_ms":28.79999999998836,"kind":"solid.simulate","cancel_button_shown":true,"progress_shown":true,"state_before":"stale","state_after":"stale","nothing_stored":true,"note":"the run store is checked on the engine side (verify_T9 J1)"},"solid.size":{"state":"cancelled","cancel_ms":24.099999999976717,"kind":"solid.size","cancel_button_shown":true,"progress_shown":true,"state_before":"stale","state_after":"stale","nothing_stored":true,"note":"the run store is checked on the engine side (verify_T9 J1)"}}
+13:42:16 e2e_T9: 12 screenshots, 38 assertions, 0 failed; burnback 64, 64, 64 fps on ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11); 0 console errors
+launch_T6 e2e: node exit 0, 18 app processes seen
+run_T6 e2e: done
