@@ -1,0 +1,16 @@
+{
+  "id": "V-HYB-02",
+  "title": "Hybrid: mass conservation on every feed",
+  "kind": "hybrid_mass_conservation",
+  "tolerance": {
+    "mass_rel": 0.001
+  },
+  "dt_s": 0.001,
+  "feeds": [
+    "constant",
+    "n2o_blowdown",
+    "gox_regulated",
+    "n2o_pressurant"
+  ],
+  "reference": "bookkeeping identities: tank or supply mass change = integral of the injector flow; port-geometry fuel mass = integral of the fuel flow; nozzle flow integral = oxidizer + fuel"
+}

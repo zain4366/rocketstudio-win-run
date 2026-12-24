@@ -1,0 +1,97 @@
+{
+  "id": "V-THERMO-03",
+  "title": "RP-1311 Example 12: MMH/N2O4 rocket, frozen composition from the throat",
+  "kind": "rp1311_rocket",
+  "reference_table": "rocket_frozen",
+  "model": "frozen_throat",
+  "inputs": {
+    "propellants": {
+      "fuel": [
+        [
+          "CH6N2(L)",
+          1.0,
+          null
+        ]
+      ],
+      "oxidizer": [
+        [
+          "N2O4(L)",
+          1.0,
+          null
+        ]
+      ]
+    },
+    "of": 2.5,
+    "pc_from_reference": true,
+    "transport": false,
+    "only": [
+      "CO",
+      "CO2",
+      "H",
+      "HNO",
+      "HO2",
+      "H2",
+      "H2O",
+      "H2O2",
+      "N",
+      "NO",
+      "NO2",
+      "N2",
+      "N2O",
+      "O",
+      "OH",
+      "O2",
+      "HCO",
+      "NH",
+      "CH4",
+      "NH2",
+      "NH3",
+      "H2O(L)",
+      "C(gr)"
+    ]
+  },
+  "columns": [
+    {
+      "col": 2,
+      "pe_ratio": 68.0457
+    },
+    {
+      "col": 3,
+      "eps": 5.0
+    },
+    {
+      "col": 4,
+      "eps": 10.0
+    },
+    {
+      "col": 5,
+      "eps": 25.0
+    },
+    {
+      "col": 6,
+      "eps": 50.0
+    },
+    {
+      "col": 7,
+      "eps": 75.0
+    },
+    {
+      "col": 8,
+      "eps": 100.0
+    },
+    {
+      "col": 9,
+      "eps": 150.0
+    },
+    {
+      "col": 10,
+      "eps": 200.0
+    }
+  ],
+  "tolerance": {
+    "thermo": 0.0005,
+    "transport": 0.0005,
+    "mole_fraction": 0.001,
+    "mole_fraction_floor": 0.001
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "project": {
+    "name": "Regulated GOX hybrid (HTPB grain)",
+    "created_utc": "2026-11-27T00:00:00.000Z",
+    "description": "Gaseous oxygen from a 20 L bottle through a regulator at 6 MPa into a 90 mm HTPB grain: the classic lab hybrid. The regression law was measured with GOX on HTPB, so the regression result is checked against its tested flux range (OUTSIDE VALIDATED RANGE if the run leaves it)."
+  },
+  "settings": {
+    "mode": "full",
+    "solver": {}
+  },
+  "modules": {
+    "thermo": {
+      "inputs": {
+        "propellants": {
+          "fuel": [
+            {
+              "name": "HTPB",
+              "fraction": 1.0,
+              "T_K": 298.15
+            }
+          ],
+          "oxidizer": [
+            {
+              "name": "O2",
+              "fraction": 1.0,
+              "T_K": 298.15
+            }
+          ]
+        },
+        "of": 2.2,
+        "pc_Pa": 3000000.0,
+        "eps": 5.0,
+        "pe_Pa": null,
+        "model": "shifting",
+        "ambient_p_Pa": 101325.0,
+        "options": {
+          "only": null,
+          "omit": null,
+          "insert": null,
+          "ions": false,
+          "transport": true
+        }
+      }
+    },
+    "hybrid": {
+      "inputs": {
+        "mode": "simulate",
+        "propellant": {
+          "pair": "GOX/HTPB",
+          "fuel_density_kg_m3": 930.0,
+          "combustion_efficiency": 0.95
+        },
+        "regression": {
+          "law_id": "ZK06-02",
+          "custom": null
+        },
+        "grain": {
+          "port_diameter_m": 0.03,
+          "outer_diameter_m": 0.09,
+          "length_m": 0.5
+        },
+        "nozzle": {
+          "throat_diameter_m": 0.022,
+          "exit_diameter_m": 0.05,
+          "efficiency": 0.98
+        },
+        "feed": {
+          "kind": "gox_regulated",
+          "mdot_kg_s": null,
+          "duration_s": null,
+          "oxidizer_mass_kg": null,
+          "oxidizer": "GOX",
+          "tank": null,
+          "injector": {
+            "cd": 0.8,
+            "area_m2": 5e-05,
+            "holes": null,
+            "hole_diameter_m": null,
+            "model": "dyer"
+          },
+          "regulator": {
+            "pressure_Pa": 6000000.0,
+            "temperature_K": 293.15,
+            "dropout_dp_Pa": 0.0
+          },
+          "bottle": {
+            "volume_m3": 0.02,
+            "pressure_Pa": 15000000.0,
+            "temperature_K": 293.15
+          },
+          "pressurant": null
+        },
+        "ambient_p_Pa": 101325.0,
+        "hardware": {
+          "dry_mass_kg": 9.0,
+          "length_m": 1.4,
+          "outer_diameter_m": 0.12,
+          "designation": "",
+          "manufacturer": ""
+        },
+        "hazard_limits": {
+          "near_critical_K": null,
+          "meop_Pa": null,
+          "min_injector_dp_fraction": null,
+          "max_storage_K": null,
+          "max_liquid_fraction": null
+        },
+        "sizing": null
+      }
+    }
+  },
+  "results": {}
+}

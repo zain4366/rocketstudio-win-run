@@ -1,0 +1,68 @@
+{
+  "id": "V-SOL-02",
+  "title": "Solid: published hand calculations (R. Nakka): BATES Kn, chamber pressure and thrust",
+  "kind": "solid_hand_calc",
+  "tolerance": {
+    "rel": 0.01
+  },
+  "examples": [
+    {
+      "id": "nakka-bates-kn",
+      "citation": "R. Nakka, Experimental Rocketry Web Site, 'Rocket Motor Design Charts - Chamber Pressure', nakka-rocketry.net/design1.html, Example 2 (BATES, KNSB)",
+      "rows": [
+        {
+          "quantity": "burning area, initial, mm2",
+          "published": 44960.0
+        },
+        {
+          "quantity": "burning area, maximum, mm2",
+          "published": 49890.0
+        },
+        {
+          "quantity": "burning area, final, mm2",
+          "published": 33220.0
+        },
+        {
+          "quantity": "regression at maximum, mm",
+          "published": 9.33
+        },
+        {
+          "quantity": "Kn initial",
+          "published": 338.0
+        },
+        {
+          "quantity": "Kn maximum",
+          "published": 375.0
+        },
+        {
+          "quantity": "Kn final",
+          "published": 250.0
+        }
+      ]
+    },
+    {
+      "id": "nakka-kn250-knsu",
+      "citation": "R. Nakka, Experimental Rocketry Web Site, 'Solid Rocket Motor Theory - Two-phase Flow', Example 2, nakka-rocketry.net/th_2phf_ex2.htm",
+      "rows": [
+        {
+          "quantity": "chamber pressure, Pa",
+          "published": 6520000.0
+        },
+        {
+          "quantity": "thrust, N",
+          "published": 1202.0
+        }
+      ]
+    },
+    {
+      "id": "nakka-kn350-knsb",
+      "citation": "R. Nakka, Experimental Rocketry Web Site, 'Solid Rocket Motor Theory - Chamber Pressure', Worked Example 8, nakka-rocketry.net/articles/thr_example8.pdf",
+      "rows": [
+        {
+          "quantity": "chamber pressure, Pa",
+          "published": 5951425.0
+        }
+      ]
+    }
+  ]
+}

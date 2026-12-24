@@ -1,0 +1,57 @@
+{
+  "id": "V-THERMO-02",
+  "title": "RP-1311 Example 11: Li/F2 rocket with ions and transport properties",
+  "kind": "rp1311_rocket",
+  "reference_table": "rocket_equilibrium",
+  "model": "shifting",
+  "inputs": {
+    "propellants": {
+      "fuel": [
+        [
+          "Li(cr)",
+          1.0,
+          298.15
+        ]
+      ],
+      "oxidizer": [
+        [
+          "F2(L)",
+          1.0,
+          85.02
+        ]
+      ]
+    },
+    "of_from_reference": true,
+    "pc_from_reference": true,
+    "ions": true,
+    "transport": true
+  },
+  "columns": [
+    {
+      "col": 2,
+      "pe_ratio": 68.0457
+    },
+    {
+      "col": 3,
+      "skip": "subsonic area ratio (not exposed)"
+    },
+    {
+      "col": 4,
+      "eps": 10.0
+    },
+    {
+      "col": 5,
+      "eps": 20.0
+    },
+    {
+      "col": 6,
+      "eps": 100.0
+    }
+  ],
+  "tolerance": {
+    "thermo": 0.0005,
+    "transport": 0.0005,
+    "mole_fraction": 0.001,
+    "mole_fraction_floor": 0.001
+  }
+}

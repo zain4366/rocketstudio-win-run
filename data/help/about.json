@@ -1,0 +1,24 @@
+{
+  "description": "About page (HLP-07 UI, PLAN v1.1.1 / 8.14: the named network exceptions are disclosed in the app from T17/T18). The exception texts are the cells of docs/offline.md's table, word for word (verify_T17 K2); tools/t17/sync_about.py rewrites them from docs/offline.md.",
+  "offline": "The app computes everything on this computer. The interface talks only to the app's own engine service on 127.0.0.1, and that service and its engines open no connection off the machine. Online data (motor curve downloads) is off by default and runs only from a Download button; every request is logged and listed under What was sent.",
+  "exceptions_intro": "Named platform exceptions: the shared Windows component that draws the window (Microsoft Edge WebView2) may itself contact these hosts. They carry no app data, and the offline capture of every release counts them separately.",
+  "block_tip": "To block them on your own machine, add an outbound Windows Firewall rule for msedgewebview2.exe; note that this affects every app that uses WebView2 (Teams, Widgets, Outlook and others).",
+  "network_exceptions": [
+    {
+      "id": "EX-01",
+      "host": "substrate.office.com",
+      "process": "msedgewebview2.exe",
+      "what": "The Microsoft Edge WebView2 runtime's browser process, a shared Windows component that draws the app's window, may look up and connect to `substrate.office.com`.",
+      "why": "Microsoft account housekeeping by WebView2 itself, outside its web engine's network stack, so the switches an app can set do not stop it every time (FR-T6-01; WebView2Feedback #5760). It carries no app data: the app's pages and engines make no request off the machine. Blocking it would need a private copy of WebView2 (+~180 MB, an admin install, and browser security updates owned by us).",
+      "decided": "2026-11-10, owner (FR-T6-01 C, ADR-003 amendment 1)"
+    },
+    {
+      "id": "EX-02",
+      "host": "odc.officeapps.live.com",
+      "process": "msedgewebview2.exe",
+      "what": "The same WebView2 browser process may look up and connect to `odc.officeapps.live.com`.",
+      "why": "Office/Microsoft account housekeeping by WebView2 itself, the same kind of traffic as EX-01 (seen once, 2026-11-14). It carries no app data.",
+      "decided": "2026-11-15, owner (PLAN v1.1.2, ADR-003 amendment 2)"
+    }
+  ]
+}

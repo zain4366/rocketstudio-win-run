@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "project": {
+    "name": "KNSB 65/35 – Prüfstand (N₂O-free) \"test\" \\ path",
+    "created_utc": "2026-11-10T10:00:00.000Z",
+    "description": "Line one\nLine two °C µm 🚀"
+  },
+  "settings": {
+    "mode": "full",
+    "solver": {}
+  },
+  "modules": {
+    "thermo": {
+      "inputs": {
+        "propellants": {
+          "fuel": [
+            {
+              "name": "sorbitol",
+              "fraction": 1.0,
+              "T_K": 298.15
+            }
+          ],
+          "oxidizer": [
+            {
+              "name": "KNO3",
+              "fraction": 1.0,
+              "T_K": 298.15
+            }
+          ]
+        },
+        "of": 1.8571428571428572,
+        "pc_Pa": 3000000.0,
+        "eps": null,
+        "pe_Pa": 101325.0,
+        "model": "shifting",
+        "ambient_p_Pa": 101325.0,
+        "options": {
+          "only": null,
+          "omit": null,
+          "insert": null,
+          "ions": false,
+          "transport": false
+        }
+      }
+    }
+  },
+  "results": {
+    "thermo": {
+      "status": "solved",
+      "input_hash": "6f1d0c1c2b7e8a3d5f9e0a1b2c3d4e5f60718293a4b5c6d7e8f9011223344556",
+      "own_input_hash": "0a1b2c3d4e5f60718293a4b5c6d7e8f9011223344556677889900aabbccddeeff",
+      "upstream": {},
+      "values": {
+        "Tc_K": 1600.3172836011338,
+        "M_kg_mol": 0.039876123456789,
+        "gamma": 1.1369,
+        "cstar_m_s": 908.12345678901,
+        "Isp_vac_s": 162.98765432109877,
+        "eps": 8.123456789012344,
+        "source": "NASA CEA 3.3.4",
+        "stations": {
+          "chamber": {
+            "p_Pa": 3000000.0,
+            "T_K": 1600.3172836011338,
+            "mach": 0.0
+          },
+          "exit": {
+            "p_Pa": 101325.0,
+            "T_K": 1100.5,
+            "mach": 0.0
+          }
+        }
+      },
+      "warnings": [
+        "exit pressure 1.013e+05 Pa equals ambient"
+      ],
+      "error": null,
+      "credibility": [
+        {
+          "method_id": "thermo.cea.rocket.shifting",
+          "badge": "VERIFIED",
+          "validation_case": "V-THERMO-15",
+          "reference": "Cantera 3.2.0, independent HP equilibrium + isentropic expansion",
+          "error": {
+            "Tc_K": 0.0012,
+            "Isp_vac_s": 0.00034
+          },
+          "tolerance": {
+            "Tc_K": 0.005,
+            "Isp_vac_s": 0.01
+          },
+          "validated_range": {
+            "propellants": [
+              "fuel=sorbitol@298.15;oxidizer=KNO3@298.15"
+            ],
+            "of": [
+              1.5,
+              2.3333333333333335
+            ],
+            "pc_Pa": [
+              1000000.0,
+              6000000.0
+            ],
+            "eps": [
+              8.0,
+              8.0
+            ]
+          },
+          "out_of_range": [],
+          "verification": [
+            "V-THERMO-01",
+            "V-THERMO-02",
+            "V-THERMO-04"
+          ],
+          "input_sources": {
+            "fuel sorbitol": "data/propellants/ingredients.json: NIST Chemistry WebBook",
+            "oxidizer KNO3": "data/propellants/ingredients.json: NASA thermo.inp",
+            "of": "user input"
+          }
+        }
+      ],
+      "provenance": {
+        "app": {
+          "name": "codename",
+          "version": "0.0.0"
+        },
+        "engines": {
+          "rocketstudio": "0.0.0",
+          "python": "3.12.10",
+          "NASA CEA": "3.3.4"
+        },
+        "settings": {},
+        "started_utc": "2026-11-10T10:00:01.000Z",
+        "finished_utc": "2026-11-10T10:00:01.012Z",
+        "duration_s": 0.0123456789,
+        "cache": {
+          "hit": false,
+          "key": "abababababababababababababababababababababababababababababababab",
+          "run_id": 7
+        }
+      }
+    }
+  }
+}

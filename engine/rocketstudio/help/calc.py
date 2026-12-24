@@ -1,0 +1,348 @@
+"""Show calculation (HLP-02, HLP-05, UX-HE1 core; UX-X7; T17): how every KPI on every page was computed.
+
+calc(sc, id, value, context) -> {title, formula (TeX, rendered by KaTeX), inputs, steps, result, references, refs, note}
+
+One entry per KPI card id (the cards' element ids; the Rocket Designer's strip items count as cards too). Inputs are read from
+the solved results through the same sidecar functions the pages use, or, for numbers that only the page holds (a motor picked in
+the library, a sweep's optimum, the loss build-up), from the context the card sends. The result is the module's own number: Show
+calculation never computes a second copy of a result; where the method is an integration (a flight, a burn) the formula says
+what was integrated and the inputs are the quantities it used. Every entry names its references (HLP-05; data/help).
+"""
+
+from __future__ import annotations
+
+import math
+from typing import Any, Callable
+
+from .content import ref_text
+
+
+class Src:
+    def __init__(self, sc: Any):
+        self.sc = sc
+        self._c: dict[str, Any] = {}
+
+    def _get(self, k: str, fn: Callable[[], Any]) -> Any:
+        if k not in self._c:
+            try:
+                self._c[k] = fn()
+            except Exception:  # noqa: BLE001 - a module that is not there leaves its inputs out
+                self._c[k] = None
+        return self._c[k]
+
+    def flight(self) -> dict:
+        from ..api import t15
+        return self._get("flight", lambda: t15.state(self.sc)) or {}
+
+    def fsum(self) -> dict:
+        return ((self.flight().get("result") or {}).get("summary")) or {}
+
+    def recovery(self) -> dict:
+        from ..api import t14
+        return ((self._get("rec", lambda: t14.state(self.sc)) or {}).get("result")) or {}
+
+    def live(self) -> dict:
+        from ..api import t13
+        r = self._get("live", lambda: t13.live_route(self.sc, {}))
+        return r if isinstance(r, dict) and not r.get("error") else {}
+
+    def aero(self) -> dict:
+        from ..api import t12
+        return self._get("aero", lambda: t12.analyze(self.sc, {})) or {}
+
+    def solid(self) -> dict:
+        from ..api import t9
+        return self._get("solid", lambda: t9.solid_review(self.sc)) or {}
+
+    def mc(self) -> dict:
+        from ..api import t16
+        return ((self._get("mc", lambda: t16.state(self.sc)) or {}).get("result")) or {}
+
+    def inputs(self, m: str) -> dict:
+        return self._get("in:" + m, lambda: self.sc.session.inputs_of(m)) or {}
+
+    def values(self, m: str) -> dict:
+        return self._get("val:" + m, lambda: self.sc.session.result_values(m)) or {}
+
+
+def _num(x: Any) -> float | None:
+    try:
+        f = float(x)
+    except (TypeError, ValueError):
+        return None
+    return f if math.isfinite(f) and not isinstance(x, bool) else None
+
+
+def I(symbol: str, name: str, value: Any, kind: str = "ratio", opts: dict | None = None) -> dict | None:
+    v = _num(value)
+    return None if v is None else {"symbol": symbol, "name": name, "value": v, "kind": kind, **({"opts": opts} if opts else {})}
+
+
+KPA = {"overrides": {"pressure": "kPa"}}
+G0 = "g_0 = 9.80665\\ \\mathrm{m/s^2}"
+
+
+def _flight_common(s: Src) -> list:
+    sm = s.fsum()
+    env = s.flight().get("environment") or {}
+    return [I("m_0", "Lift-off mass", sm.get("liftoff_mass_kg"), "mass"), I("L_{rail}", "Rail length", (env.get("rail") or {}).get("length_m"), "length"),
+            I("z_{site}", "Site elevation", (env.get("site") or {}).get("elevation_m"), "altitude")]
+
+
+def _device_main(s: Src) -> dict:
+    devs = s.recovery().get("devices") or []
+    return next((d for d in devs if d.get("role") == "main"), devs[-1] if devs else {})
+
+
+# id -> (title, TeX formula, refs, inputs(s, ctx) -> list, result(s, ctx) -> (value, kind, opts) or None, note)
+CALCS: dict[str, dict] = {}
+
+
+def entry(ids: str | tuple, title: str, tex: str, refs: tuple, inputs: Callable, result: Callable | None = None, note: str = "") -> None:
+    for i in ((ids,) if isinstance(ids, str) else ids):
+        CALCS[i] = {"title": title, "tex": tex, "refs": refs, "inputs": inputs, "result": result, "note": note}
+
+
+C = lambda ctx, k: (ctx or {}).get(k)  # noqa: E731
+
+
+# ---- Flight (UX-F2)
+entry("fl-kpi-apogee", "Apogee above ground", "h_{apo} = \\max_t\\, z(t) - z_{site}", ("rocketpy2021",),
+      lambda s, c: [I("t_{apo}", "Time of apogee", s.fsum().get("apogee_t_s"), "time")] + _flight_common(s),
+      lambda s, c: (s.fsum().get("apogee_agl_m"), "apogee", None), "z(t) from the six-degree-of-freedom integration from the rail to landing.")
+entry("fl-kpi-vmax", "Maximum speed", "v_{max} = \\max_t\\, \\lVert \\mathbf v(t) \\rVert", ("rocketpy2021",),
+      lambda s, c: [I("t", "Time of maximum speed", s.fsum().get("max_speed_t_s"), "time"), I("M", "Mach number there", s.fsum().get("max_mach"), "mach")] + _flight_common(s)[:1],
+      lambda s, c: (s.fsum().get("max_speed_m_s"), "speed", None))
+entry("fl-kpi-accel", "Maximum acceleration", "a_{max} = \\max_t\\, \\lVert \\dot{\\mathbf v}(t) \\rVert,\\quad m\\dot{\\mathbf v} = \\mathbf T + \\mathbf D + \\mathbf N + m\\mathbf g",
+      ("rocketpy2021",), lambda s, c: [I("t", "Time of maximum", s.fsum().get("max_acceleration_t_s"), "time"), I("t_b", "Burnout", s.fsum().get("burnout_t_s"), "time")] + _flight_common(s)[:1],
+      lambda s, c: (s.fsum().get("max_acceleration_m_s2"), "acceleration", None))
+entry("fl-kpi-rail", "Rail-exit speed", "v_{rail} = \\lVert \\mathbf v(t_{rail}) \\rVert", ("rocketpy2021",),
+      lambda s, c: [I("t_{rail}", "Time the last button leaves the rail", s.fsum().get("rail_exit_t_s"), "time")] + _flight_common(s)[:2],
+      lambda s, c: (s.fsum().get("rail_exit_speed_m_s"), "speed", None))
+entry("fl-kpi-margin", "Minimum stability margin", "\\mathrm{SM}_{min} = \\min_{t_{rail} \\le t \\le t_{apo}} \\frac{x_{CP}(t) - x_{CG}(t)}{d_{ref}}",
+      ("niskanen2013_ch3", "barrowman1967"),
+      lambda s, c: [I("t", "Time of the minimum", s.fsum().get("min_stability_margin_t_s"), "time"), I("\\mathrm{SM}_0", "Static margin at lift-off", s.fsum().get("static_margin_t0_cal"), "stability")],
+      lambda s, c: (s.fsum().get("min_stability_margin_cal"), "stability", None))
+entry("fl-kpi-maxq", "Maximum dynamic pressure", "q_{max} = \\max_t\\, \\tfrac12\\, \\rho(z)\\, v(t)^2", ("niskanen2013_ch3", "ussa1976"),
+      lambda s, c: [I("t", "Time of max-Q", s.fsum().get("max_q_t_s"), "time"), I("v_{max}", "Maximum speed", s.fsum().get("max_speed_m_s"), "speed")],
+      lambda s, c: (s.fsum().get("max_q_Pa"), "pressure", (c or {}).get("numOpts") or None))
+entry("fl-kpi-landing", "Landing distance", "d = \\sqrt{x_E^2 + y_N^2}", ("rocketpy2021",),
+      lambda s, c: [I("x_E", "Landing point east of the rail", s.fsum().get("landing_x_m"), "altitude"), I("y_N", "Landing point north of the rail", s.fsum().get("landing_y_m"), "altitude")],
+      lambda s, c: (s.fsum().get("landing_distance_m"), "altitude", None))
+entry("fl-kpi-descent", "Descent rate under the main parachute", "v_d = \\sqrt{\\frac{2\\, m\\, g}{\\rho\\, C_D A}}", ("knacke1992",),
+      lambda s, c: [I("m", "Descent mass", s.recovery().get("descent_mass_kg"), "mass"), I("C_D A", "Drag area of the main", _device_main(s).get("cda_m2"), "area"),
+                    I("D", "Main diameter", _device_main(s).get("diameter_m"), "length")],
+      lambda s, c: (s.fsum().get("main_descent_m_s"), "speed", None), "The flight reports the descent rate it flew; the formula is the steady-descent balance it settles to.")
+entry("fl-kpi-time", "Flight time", "t_{flight} = t_{land} - t_{0}", ("rocketpy2021",),
+      lambda s, c: [I("t_{apo}", "Apogee", s.fsum().get("apogee_t_s"), "time"), I("t_b", "Burnout", s.fsum().get("burnout_t_s"), "time")],
+      lambda s, c: (s.fsum().get("flight_time_s"), "time", None))
+
+# ---- Structures & Recovery
+entry("sr-kpi-apogee", "Apogee (recovery ascent)", "h_{apo} = \\max_t\\, z(t) - z_{site}", ("rocketpy2021", "niskanen2013_ch4"),
+      lambda s, c: [I("m_0", "Lift-off mass", ((s.recovery().get("ascent") or {}).get("launch_mass_kg")), "mass"),
+                    I("I_t", "Total impulse", ((s.recovery().get("ascent") or {}).get("total_impulse_Ns")), "impulse")],
+      lambda s, c: (((s.recovery().get("ascent") or {}).get("apogee_m")), "apogee", None))
+for _k, _name, _f in (("sr-kpi-drogue", "drogue", "drogue_rate_m_s"), ("sr-kpi-main", "main", "main_rate_m_s")):
+    entry(_k, f"Descent rate under the {_name}", "v_d = \\sqrt{\\frac{2\\, m\\, g}{\\rho\\, C_D A}},\\quad A = \\frac{\\pi D^2}{4}", ("knacke1992",),
+          lambda s, c: [I("m", "Descent mass", s.recovery().get("descent_mass_kg"), "mass"), I("C_D A", "Drag area", _device_main(s).get("cda_m2"), "area"),
+                        I("C_D", "Drag coefficient", _device_main(s).get("cd"))],
+          (lambda f: (lambda s, c: (((s.recovery().get("descent") or {}).get(f)), "speed", None)))(_f))
+entry("sr-kpi-deploy", "Speed at main deployment", "v_{deploy} = \\lVert \\mathbf v(t_{deploy}) \\rVert", ("knacke1992", "rocketpy2021"),
+      lambda s, c: [I("z_{deploy}", "Deployment altitude", _device_main(s).get("altitude_m"), "apogee"), I("m", "Descent mass", s.recovery().get("descent_mass_kg"), "mass")],
+      lambda s, c: (((s.recovery().get("measures") or {}).get("main_deploy_m_s")), "speed", None))
+
+# ---- Aerodynamics
+entry("aero-kpi-cna", "Normal-force slope", "C_{N\\alpha} = \\sum_i C_{N\\alpha,i}", ("barrowman1967", "niskanen2013_ch3"),
+      lambda s, c: [I(f"C_{{N\\alpha}}\\ \\text{{{r.get('name', '')}}}", f"{r.get('name')}", r.get("cna")) for r in ((s.aero().get("table") or {}).get("rows") or [])][:8],
+      lambda s, c: (s.aero().get("cna"), "ratio", None))
+entry("aero-kpi-cp", "Centre of pressure", "x_{CP} = \\frac{\\sum_i C_{N\\alpha,i}\\, x_{CP,i}}{\\sum_i C_{N\\alpha,i}}", ("barrowman1967", "niskanen2013_ch3"),
+      lambda s, c: [I(f"x_{{CP}}\\ \\text{{{r.get('name', '')}}}", f"{r.get('name')} CP", r.get("cp_x_m"), "length") for r in ((s.aero().get("table") or {}).get("rows") or [])][:8]
+      + [I("C_{N\\alpha}", "Total normal-force slope", s.aero().get("cna"))],
+      lambda s, c: (s.aero().get("cp_x_m"), "length", None))
+entry("aero-kpi-margin", "Stability margin at launch", "\\mathrm{SM} = \\frac{x_{CP} - x_{CG}}{d_{ref}}", ("barrowman1967", "niskanen2013_ch3"),
+      lambda s, c: [I("x_{CP}", "Centre of pressure", s.aero().get("cp_x_m"), "length"),
+                    I("x_{CG}", "Centre of gravity at launch", (((s.aero().get("mass") or {}).get("launch")) or {}).get("cg_x_m"), "length"),
+                    I("d_{ref}", "Reference diameter", s.aero().get("ref_length_m"), "length")],
+      lambda s, c: (((s.aero().get("margin_cal") or {}).get("launch")), "stability", None))
+entry("aero-kpi-cd", "Drag coefficient", "C_D = C_{D,f} + C_{D,p} + C_{D,b}", ("niskanen2013_ch3",),
+      lambda s, c: [I("C_{D,f}", "Friction", ((s.aero().get("table") or {}).get("total") or {}).get("cd_friction")),
+                    I("C_{D,p}", "Pressure", ((s.aero().get("table") or {}).get("total") or {}).get("cd_pressure")),
+                    I("C_{D,b}", "Base", ((s.aero().get("table") or {}).get("total") or {}).get("cd_base"))],
+      lambda s, c: (((s.aero().get("table") or {}).get("total") or {}).get("cd"), "ratio", None))
+
+# ---- Rocket Designer strip (DES-09, UX-RD7)
+def _parts(s: Src):
+    from ..design import scene
+    d = s.inputs("design")
+    try:
+        return [x for x in scene.build(d).get("side") or [] if not x.get("hidden")] if d else []
+    except Exception:  # noqa: BLE001
+        return []
+
+
+entry("rd-strip-length", "Length", "L = \\max_i\\, x_{aft,i} - \\min_i\\, x_{fore,i}", ("niskanen2013_ch4",),
+      lambda s, c: [I(f"x_{{aft}}\\ \\text{{{p['name']}}}", f"{p['name']} aft end", p.get("x1"), "length") for p in _parts(s) if p.get("type") in ("nose_cone", "body_tube", "transition")][:8],
+      lambda s, c: (s.live().get("length_m"), "length", None))
+entry("rd-strip-diameter", "Diameter", "d_{ref} = \\max_i\\, d_i \\ \\text{(body components)}", ("niskanen2013_ch3",),
+      lambda s, c: [I("d_{ref}", "Reference length", s.live().get("ref_length_m"), "length")], lambda s, c: (s.live().get("diameter_m"), "length", None))
+entry(("rd-strip-mass", "fc-kpi-mass"), "Lift-off mass", "m_0 = \\sum_i m_i + m_{motor}", ("niskanen2013_ch4",),
+      lambda s, c: [I(f"m\\ \\text{{{p['name']}}}", p["name"], p.get("mass_kg"), "mass") for p in _parts(s)][:8]
+      + [I("m_{s}", "Structure", ((s.live().get("mass") or {}).get("structure_kg")), "mass")],
+      lambda s, c: (((s.live().get("mass") or {}).get("launch_kg")), "mass", None))
+entry("rd-strip-mass0", "Mass without the motor", "m_s = \\sum_i m_i", ("niskanen2013_ch4",),
+      lambda s, c: [I(f"m\\ \\text{{{p['name']}}}", p["name"], p.get("mass_kg"), "mass") for p in _parts(s)][:8],
+      lambda s, c: (((s.live().get("mass") or {}).get("without_motor_kg")), "mass", None))
+entry("rd-strip-cg", "Centre of gravity", "x_{CG} = \\frac{\\sum_i m_i x_i}{\\sum_i m_i}", ("niskanen2013_ch4",),
+      lambda s, c: [I(f"x\\ \\text{{{p['name']}}}", f"{p['name']} CG", p.get("cg_x_m"), "length") for p in _parts(s)][:6]
+      + [I("x_{CG,s}", "Structure CG", s.live().get("cg_structure_x_m"), "length")],
+      lambda s, c: (s.live().get("cg_x_m"), "length", None))
+entry("rd-strip-cp", "Centre of pressure", "x_{CP} = \\frac{\\sum_i C_{N\\alpha,i}\\, x_{CP,i}}{\\sum_i C_{N\\alpha,i}}", ("barrowman1967", "niskanen2013_ch3"),
+      lambda s, c: [I("C_{N\\alpha}", "Normal-force slope", s.live().get("cna"))], lambda s, c: (s.live().get("cp_x_m"), "length", None))
+entry(("rd-strip-margin", "fc-kpi-margin"), "Stability margin", "\\mathrm{SM} = \\frac{x_{CP} - x_{CG}}{d_{ref}}", ("barrowman1967", "niskanen2013_ch3"),
+      lambda s, c: [I("x_{CP}", "Centre of pressure", s.live().get("cp_x_m"), "length"), I("x_{CG}", "Centre of gravity", s.live().get("cg_x_m"), "length"),
+                    I("d_{ref}", "Reference diameter", s.live().get("ref_length_m"), "length")],
+      lambda s, c: (s.live().get("margin_cal"), "stability", None))
+entry("rd-strip-apogee", "Apogee, live estimate", "m\\dot{\\mathbf v} = \\mathbf T - \\tfrac12\\rho v^2 C_D A\\,\\hat{\\mathbf v} + m\\mathbf g", ("niskanen2013_ch4", "sutton9_ch2"),
+      lambda s, c: [I("m_0", "Lift-off mass", ((s.live().get("mass") or {}).get("launch_kg")), "mass"),
+                    I("v_{rail}", "Rail-exit speed", ((s.live().get("apogee") or {}).get("rail_exit_speed_m_s")), "speed"),
+                    I("t_b", "Burnout", ((s.live().get("apogee") or {}).get("burnout_time_s")), "time")],
+      lambda s, c: (((s.live().get("apogee") or {}).get("apogee_m")), "apogee", None), "Three degrees of freedom, gravity turn; the Flight page flies six.")
+
+# ---- Solid Motor (SOL)
+def _sk(s: Src, kid: str):
+    return next((k.get("value") for k in s.solid().get("kpis") or [] if k.get("id") == kid), None)
+
+
+entry("solid-kpi-total_impulse", "Total impulse", "I_t = \\int_0^{t_b} F\\, dt", ("sutton9_ch2", "sutton9_ch12"),
+      lambda s, c: [I("F_{avg}", "Average thrust", _sk(s, "average_thrust"), "thrust"), I("t_b", "Burn time", _sk(s, "burn_time"), "time")],
+      lambda s, c: (_sk(s, "total_impulse"), "impulse", None))
+entry("solid-kpi-average_thrust", "Average thrust", "F_{avg} = \\frac{I_t}{t_b}", ("sutton9_ch2",),
+      lambda s, c: [I("I_t", "Total impulse", _sk(s, "total_impulse"), "impulse"), I("t_b", "Burn time", _sk(s, "burn_time"), "time")],
+      lambda s, c: (_sk(s, "average_thrust"), "thrust", None))
+entry("solid-kpi-burn_time", "Burn time", "t_b:\\ F(t) \\ge \\text{threshold from ignition to tail-off}", ("sutton9_ch12",),
+      lambda s, c: [I("I_t", "Total impulse", _sk(s, "total_impulse"), "impulse"), I("F_{peak}", "Peak thrust", (s.solid().get("peak") or {}).get("thrust_N"), "thrust")],
+      lambda s, c: (_sk(s, "burn_time"), "time", None))
+entry("solid-kpi-pc_max", "Peak chamber pressure", "p_c = \\left(K_n\\, a\\, \\rho_p\\, c^*\\right)^{\\frac{1}{1-n}}", ("sutton9_ch12", "nakka_srm"),
+      lambda s, c: [I("K_n", "Kn at the peak", (s.solid().get("peak") or {}).get("kn"), "kn"),
+                    I("c^*", "Effective c*", (s.solid().get("summary") or {}).get("cstar_effective_m_s"), "cstar"),
+                    I("r", "Burn rate at the peak", (s.solid().get("peak") or {}).get("burn_rate_m_s"), "speed")],
+      lambda s, c: (_sk(s, "pc_max"), "pressure", None))
+entry("solid-kpi-isp", "Specific impulse", "I_{sp} = \\frac{I_t}{m_p\\, g_0}", ("sutton9_ch2",),
+      lambda s, c: [I("I_t", "Total impulse", _sk(s, "total_impulse"), "impulse"), I("m_p", "Propellant mass", _sk(s, "propellant_mass"), "mass")],
+      lambda s, c: (_sk(s, "isp"), "isp", None), G0)
+entry("solid-kpi-propellant_mass", "Propellant mass", "m_p = \\rho_p\\, V_{grain}", ("sutton9_ch12",),
+      lambda s, c: [I("\\rho_p", "Propellant density", ((s.inputs("solid").get("propellant") or {}).get("density_kg_m3")), "density"),
+                    I("L^*", "Mean L*", (s.solid().get("summary") or {}).get("lstar_mean_m"), "length")],
+      lambda s, c: (_sk(s, "propellant_mass"), "mass", None))
+
+# ---- Nozzle (NOZ)
+entry("noz-kpi-area_ratio", "Area ratio", "\\varepsilon = \\frac{A_e}{A_t} = \\left(\\frac{D_e}{D_t}\\right)^2", ("sutton9_ch3",),
+      lambda s, c: [I("D_t", "Throat diameter", C(c, "throat_diameter_m"), "length"), I("D_e", "Exit diameter", C(c, "exit_diameter_m"), "length")], None)
+entry("noz-kpi-exit_mach", "Exit Mach number",
+      "\\varepsilon = \\frac{1}{M_e}\\left[\\frac{2}{\\gamma+1}\\left(1+\\frac{\\gamma-1}{2}M_e^2\\right)\\right]^{\\frac{\\gamma+1}{2(\\gamma-1)}}", ("anderson_mcf", "sutton9_ch3"),
+      lambda s, c: [I("\\varepsilon", "Area ratio", C(c, "area_ratio")), I("\\gamma", "Isentropic exponent", C(c, "gamma"))], None)
+entry("noz-kpi-length", "Divergent length", "L_d = \\frac{r_e - r_t}{\\tan \\alpha}\\ \\text{(conical; bell: Rao contour)}", ("sutton9_ch3",),
+      lambda s, c: [I("D_t", "Throat diameter", C(c, "throat_diameter_m"), "length"), I("D_e", "Exit diameter", C(c, "exit_diameter_m"), "length")], None)
+entry("noz-kpi-cf_vac", "Vacuum thrust coefficient", "C_{F,vac} = C_{F}\\big|_{p_a = 0}", ("sutton9_ch3",),
+      lambda s, c: [I("\\varepsilon", "Area ratio", C(c, "area_ratio")), I("\\gamma", "Isentropic exponent", C(c, "gamma"))], None)
+entry("noz-kpi-pe", "Exit pressure", "\\frac{p_e}{p_c} = \\left(1+\\frac{\\gamma-1}{2}M_e^2\\right)^{-\\frac{\\gamma}{\\gamma-1}}", ("anderson_mcf", "sutton9_ch3"),
+      lambda s, c: [I("M_e", "Exit Mach number", C(c, "exit_mach")), I("\\gamma", "Isentropic exponent", C(c, "gamma"))], None)
+entry("noz-kpi-isp_vac", "Vacuum specific impulse", "I_{sp,vac} = \\frac{c^* C_{F,vac}}{g_0}", ("sutton9_ch2", "sutton9_ch3"),
+      lambda s, c: [I("C_{F,vac}", "Vacuum thrust coefficient", C(c, "cf_vac")), I("c^*", "Characteristic velocity", C(c, "cstar"), "cstar")], None, G0)
+
+# ---- Propellants (PRP)
+def _pin(s: Src, *keys):
+    d = s.inputs("thermo")
+    for k in keys:
+        if k in d:
+            return d[k]
+    return None
+
+
+for _k, _t, _tex, _kind in (("cstar", "Characteristic velocity", "c^* = \\frac{p_c A_t}{\\dot m}", "cstar"),
+                            ("Tc", "Chamber temperature", "\\min G = \\sum_j n_j \\mu_j\\ \\Rightarrow\\ T_c \\text{ (adiabatic, equilibrium)}", "temperature"),
+                            ("Isp_vac", "Vacuum specific impulse", "I_{sp} = \\frac{c^* C_F}{g_0}", "isp"),
+                            ("Isp_sl", "Sea-level specific impulse", "I_{sp} = \\frac{c^* C_F(p_a = 101.325\\ \\mathrm{kPa})}{g_0}", "isp"),
+                            ("gamma", "Isentropic exponent", "\\gamma_s = \\left(\\frac{\\partial \\ln p}{\\partial \\ln \\rho}\\right)_s", "ratio"),
+                            ("M", "Molar mass of the products", "\\mathcal{M} = \\frac{\\sum_j n_j \\mathcal{M}_j}{\\sum_j n_j}", "molar_mass")):
+    entry(f"prop-kpi-{_k}", _t, _tex, ("rp1311", "sutton9_ch5", "sutton9_ch3"),
+          lambda s, c: [I("p_c", "Chamber pressure", C(c, "pc_Pa") or _pin(s, "pc_Pa", "chamber_pressure_Pa"), "pressure"),
+                        I("O/F", "Mixture ratio", C(c, "of") or _pin(s, "of", "mixture_ratio"), "of"),
+                        I("\\varepsilon", "Area ratio", C(c, "area_ratio") or _pin(s, "area_ratio", "expansion_ratio"))], None)
+entry(("prop-kpi-ideal", "prop-kpi-delivered", "prop-kpi-delivered-sl"), "Delivered specific impulse",
+      "I_{sp,del} = I_{sp,ideal}\\,\\prod_k (1-\\eta_k)", ("sutton9_ch3", "sutton9_ch12"),
+      lambda s, c: [I("I_{sp,ideal}", "Ideal vacuum Isp", C(c, "ideal_isp_s"), "isp"), I("\\eta", "Total loss fraction", C(c, "total_fraction"))], None)
+entry("prop-kpi-loss", "Total loss", "\\eta = 1 - \\frac{I_{sp,del}}{I_{sp,ideal}}", ("sutton9_ch3",),
+      lambda s, c: [I("I_{sp,ideal}", "Ideal vacuum Isp", C(c, "ideal_isp_s"), "isp"), I("I_{sp,del}", "Delivered vacuum Isp", C(c, "delivered_isp_s"), "isp")], None)
+entry(("sweep-kpi-opt", "sweep-kpi-best", "sweep-kpi-pc"), "Optimum of the sweep", "O/F^* = \\arg\\max_{O/F} I_{sp}(O/F, p_c)", ("rp1311", "sutton9_ch5"),
+      lambda s, c: [I("O/F^*", "Optimum mixture ratio", C(c, "of"), "of"), I("I_{sp}^*", "Best Isp", C(c, "best"), "isp"), I("p_c", "Chamber pressure", C(c, "pc_Pa"), "pressure")], None)
+entry("sweep-kpi-time", "Sweep time", "t = \\sum_k t_k \\ \\text{(equilibrium points solved in the worker processes)}", ("rp1311",),
+      lambda s, c: [I("N", "Points", C(c, "points"))], None)
+
+# ---- Motor Library (MOT)
+entry("ml-kpi-it", "Total impulse", "I_t = \\sum_k \\tfrac12 (F_k + F_{k+1})(t_{k+1} - t_k)", ("sutton9_ch2", "nfpa1127"),
+      lambda s, c: [I("F_{avg}", "Average thrust", C(c, "average_thrust_N"), "thrust"), I("t_b", "Burn time", C(c, "burn_time_s"), "time")], None)
+entry("ml-kpi-avg", "Average thrust", "F_{avg} = \\frac{I_t}{t_b}", ("sutton9_ch2",),
+      lambda s, c: [I("I_t", "Total impulse", C(c, "total_impulse_Ns"), "impulse"), I("t_b", "Burn time", C(c, "burn_time_s"), "time")], None)
+entry("ml-kpi-burn", "Burn time", "t_b = t_{last} - t_{first}\\ \\text{(of the published curve)}", ("sutton9_ch2",),
+      lambda s, c: [I("I_t", "Total impulse", C(c, "total_impulse_Ns"), "impulse"), I("F_{avg}", "Average thrust", C(c, "average_thrust_N"), "thrust")], None)
+entry("ml-kpi-peak", "Peak thrust", "F_{peak} = \\max_k F_k", ("sutton9_ch2",),
+      lambda s, c: [I("I_t", "Total impulse", C(c, "total_impulse_Ns"), "impulse"), I("t_b", "Burn time", C(c, "burn_time_s"), "time")], None)
+
+# ---- Monte Carlo (MC)
+def _mstat(s: Src, k: str, f: str):
+    return (((s.mc().get("stats") or {}).get(k)) or {}).get(f)
+
+
+entry("mc-kpi-runs", "Runs", "N = N_{finished}\\ (\\text{failed runs left out})", ("montgomery_runger",),
+      lambda s, c: [I("N_{asked}", "Runs asked", ((s.inputs("mc") or {}).get("runs")) or s.mc().get("runs_requested")), I("\\text{seed}", "Master seed", (s.inputs("mc") or {}).get("seed"))],
+      lambda s, c: (s.mc().get("runs_ok"), "ratio", (c or {}).get("numOpts") or None))
+entry("mc-kpi-apogee", "Mean apogee", "\\bar h = \\frac1N \\sum_{i=1}^N h_i", ("montgomery_runger",),
+      lambda s, c: [I("N", "Runs", s.mc().get("runs_ok")), I("s", "Standard deviation", _mstat(s, "apogee_agl_m", "sd"), "apogee")],
+      lambda s, c: (_mstat(s, "apogee_agl_m", "mean"), "apogee", None))
+entry("mc-kpi-apogee-sd", "Apogee standard deviation", "s = \\sqrt{\\frac{1}{N-1}\\sum_{i=1}^N (h_i - \\bar h)^2}", ("montgomery_runger",),
+      lambda s, c: [I("N", "Runs", s.mc().get("runs_ok")), I("\\bar h", "Mean apogee", _mstat(s, "apogee_agl_m", "mean"), "apogee")],
+      lambda s, c: (_mstat(s, "apogee_agl_m", "sd"), "apogee", None))
+entry("mc-kpi-e95", "95 % landing ellipse", "(\\mathbf x-\\bar{\\mathbf x})^T S^{-1}(\\mathbf x-\\bar{\\mathbf x}) = 2.4477^2,\\quad a = 2.4477\\sqrt{\\lambda_1}",
+      ("johnson_wichern",), lambda s, c: [I("N", "Runs", s.mc().get("runs_ok")), I("s_x", "Landing east, standard deviation", _mstat(s, "landing_x_m", "sd"), "altitude"),
+                                       I("s_y", "Landing north, standard deviation", _mstat(s, "landing_y_m", "sd"), "altitude")], None)
+entry("mc-kpi-landing", "Mean landing distance", "\\bar d = \\frac1N \\sum_{i=1}^N \\sqrt{x_i^2 + y_i^2}", ("montgomery_runger",),
+      lambda s, c: [I("N", "Runs", s.mc().get("runs_ok")), I("s", "Standard deviation", _mstat(s, "landing_distance_m", "sd"), "altitude")],
+      lambda s, c: (_mstat(s, "landing_distance_m", "mean"), "altitude", None))
+
+# ---- Flight Card and Certification pages (T17)
+entry(("fc-kpi-it", "cert-kpi-it"), "Total impulse of the motor configuration", "I_t = \\sum_{motors} \\int F\\, dt", ("sutton9_ch2", "nfpa1127"),
+      lambda s, c: [I("N", "Motors lit together", C(c, "count") or 1)], lambda s, c: (((s.live().get("motor") or {}).get("configuration") or {}).get("total_impulse_Ns"), "impulse", None))
+entry(("fc-kpi-apogee",), "Predicted apogee", "h_{apo} = \\max_t\\, z(t) - z_{site}", ("rocketpy2021",),
+      lambda s, c: [I("t_{apo}", "Time of apogee", s.fsum().get("apogee_t_s"), "time")] + _flight_common(s),
+      lambda s, c: (s.fsum().get("apogee_agl_m"), "apogee", None))
+entry(("fc-kpi-rail", "cert-kpi-rail"), "Rail-exit speed", "v_{rail} = \\lVert \\mathbf v(t_{rail}) \\rVert", ("rocketpy2021",),
+      lambda s, c: [I("t_{rail}", "Time the last button leaves the rail", s.fsum().get("rail_exit_t_s"), "time")] + _flight_common(s)[:2],
+      lambda s, c: (s.fsum().get("rail_exit_speed_m_s"), "speed", None))
+entry(("cert-kpi-margin",), "Stability margin", "\\mathrm{SM} = \\frac{x_{CP} - x_{CG}}{d_{ref}}", ("barrowman1967", "niskanen2013_ch3"),
+      lambda s, c: [I("x_{CP}", "Centre of pressure", s.live().get("cp_x_m"), "length"), I("x_{CG}", "Centre of gravity", s.live().get("cg_x_m"), "length"),
+                    I("d_{ref}", "Reference diameter", s.live().get("ref_length_m"), "length")], lambda s, c: (s.live().get("margin_cal"), "stability", None))
+entry(("cert-kpi-checks",), "Checklist items done", "n_{done} = \\#\\{\\text{items whose status is done}\\}", ("app_methods",),
+      lambda s, c: [I("n", "Items for this level", C(c, "items"))], None)
+
+
+def calc(sc: Any, cid: str, value: Any = None, kind: str | None = None, context: dict | None = None) -> dict:
+    """The Show calculation of KPI `cid` (unknown ids raise KeyError: every KPI must have an entry, verify_T17 K1)."""
+    e = CALCS.get(cid)
+    if e is None:
+        raise KeyError(cid)
+    s = Src(sc)
+    ctx = dict(context or {})
+    inputs = [x for x in (e["inputs"](s, ctx) or []) if x]
+    res = e["result"](s, ctx) if e.get("result") else None
+    rv, rkind, ropts = (res or (None, kind, None))
+    from_page = rv is None or _num(rv) is None
+    if from_page:
+        rv, rkind = value, kind or (res[1] if res else "ratio")
+        ropts = (ctx.get("numOpts") or None)
+    if not inputs:
+        inputs = [x for x in [I("x", "Value on the card", value, kind or "ratio", ctx.get("numOpts") or None)] if x]
+    return {"id": cid, "title": e["title"], "formula": e["tex"], "inputs": inputs, "steps": [],
+            "result": {"name": e["title"], "symbol": "", "value": _num(rv), "kind": rkind or "ratio", **({"opts": ropts} if ropts else {})},
+            "refs": list(e["refs"]), "references": [ref_text(r) for r in e["refs"]], "note": e.get("note") or "",
+            "source": "the card" if from_page else "the solved result"}

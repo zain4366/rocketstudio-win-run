@@ -1,0 +1,18 @@
+{
+  "id": "V-REC-01",
+  "name": "Parachute sizing for a target descent rate: published worked examples",
+  "kind": "validation",
+  "method": "rocketstudio.recovery.descent.diameter_for_rate: D = sqrt(8 m g / (pi rho Cd v^2)), the steady-descent balance m g = 1/2 rho v^2 Cd (pi D^2 / 4)",
+  "tolerance": {"rel": 0.005, "basis": "T14 prompt: hand-calc worked examples <= 0.5 %"},
+  "rule": "A printed result with 3 or more significant figures is compared at the tolerance. A printed result with fewer significant figures cannot resolve 0.5 %; it is checked as a bracket (the printed value must lie within half a unit of its last digit of ours) and reported, never counted as a tolerance pass. The source's own inputs are used (its g and rho), pi exactly (the page uses 3.14; that difference, 0.05 %, is part of the comparison).",
+  "examples": [
+    {"example": "Estes Big Bertha (Example 1)", "page": "Parachute Descent Calculations, 'Some Examples', Model Rocket",
+     "inputs": {"mass_kg": 0.0623, "g_m_s2": 9.81, "rho_kg_m3": 1.22, "cd": 0.75, "rate_m_s": 3.0},
+     "printed": {"diameter_m": 0.435}, "sig_figs": 3, "check": "tolerance"},
+    {"example": "LOC V2 high-power rocket (Example 2)", "page": "Parachute Descent Calculations, 'Some Examples', High Power Rocket",
+     "inputs": {"mass_kg": 3.6, "g_m_s2": 9.81, "rho_kg_m3": 1.22, "cd": 1.5, "rate_m_s": 5.0},
+     "printed": {"diameter_m": 1.4}, "sig_figs": 2, "check": "bracket"}
+  ],
+  "formula_check": {"what": "Knacke's nominal-diameter formula, NWC TP 6575 p. 5-129: D0 = (2.547 W / (CD0 Ve^2 rho))^(1/2); 2.547 is 8/pi to four figures",
+                    "printed_constant": 2.547, "tolerance_rel": 0.0005}
+}

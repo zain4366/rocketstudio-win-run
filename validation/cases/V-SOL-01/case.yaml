@@ -1,0 +1,41 @@
+{
+  "id": "V-SOL-01",
+  "title": "Solid: burning area (Kn) of BATES and rod-and-tube grains, fast-marching map vs closed form",
+  "kind": "solid_kn_analytic",
+  "map_size": 512,
+  "tolerance": {
+    "burning_area_rel": 0.005
+  },
+  "grains": [
+    {
+      "name": "BATES 75/22",
+      "segment": {
+        "shape": "bates",
+        "outer_diameter_m": 0.075,
+        "length_m": 0.1,
+        "core_diameter_m": 0.022
+      }
+    },
+    {
+      "name": "BATES 54/30",
+      "segment": {
+        "shape": "bates",
+        "outer_diameter_m": 0.054,
+        "length_m": 0.09,
+        "core_diameter_m": 0.03
+      }
+    },
+    {
+      "name": "Rod and tube 75/50/30",
+      "segment": {
+        "shape": "rod_tube",
+        "outer_diameter_m": 0.075,
+        "length_m": 0.2,
+        "core_diameter_m": 0.05,
+        "rod_diameter_m": 0.03,
+        "support_diameter_m": 0.006
+      }
+    }
+  ],
+  "reference": "closed-form burning area of a cylindrical port and of a rod and tube (rocketstudio.solid.grains.analytic_table)"
+}

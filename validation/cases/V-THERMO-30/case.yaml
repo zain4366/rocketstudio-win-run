@@ -1,0 +1,53 @@
+{
+  "id": "V-THERMO-30",
+  "title": "RQ3: custom KNO3 (formula + dHf) reproduces CEA database KNO3(a) in KNSB 65/35",
+  "kind": "custom_vs_database",
+  "custom": {
+    "fuel": [
+      [
+        "sorbitol",
+        1.0,
+        298.15
+      ]
+    ],
+    "oxidizer": [
+      [
+        "KNO3",
+        1.0,
+        298.15
+      ]
+    ]
+  },
+  "database": {
+    "fuel": [
+      [
+        "sorbitol",
+        1.0,
+        298.15
+      ]
+    ],
+    "oxidizer": [
+      [
+        "KNO3(a)",
+        1.0,
+        298.15
+      ]
+    ]
+  },
+  "of": 1.8571428571428572,
+  "pc_Pa": 3000000.0,
+  "eps": 8.0,
+  "models": [
+    "shifting",
+    "frozen_chamber"
+  ],
+  "quantities": [
+    "Tc_K",
+    "cstar_m_s",
+    "Isp_vac_s",
+    "M_kg_mol",
+    "gamma"
+  ],
+  "tolerance": 0.0001,
+  "tolerance_source": "T1 proposal: same formula and same enthalpy at 298.15 K must give the same answer up to solver convergence"
+}
