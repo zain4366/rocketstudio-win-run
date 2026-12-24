@@ -1,0 +1,84 @@
+{
+ "written_ms": 1798123669040.1472,
+ "app": {
+  "name_status": "codename; product name chosen at G1 (ADR-005)",
+  "version": "0.1.0"
+ },
+ "sidecar": {
+  "pid": 1748,
+  "started_ms": 1798123572895.5793,
+  "frozen": true,
+  "executable": "D:\\a\\_temp\\w\\install\\sidecar\\rocketstudio-sidecar.exe",
+  "parent_pid": 2412,
+  "in_job": true,
+  "shell_t0_ms": 1798123572537.0,
+  "log_dir": "C:\\Users\\runneradmin\\AppData\\Local\\dev.rocketstudio.desktop\\logs"
+ },
+ "tour": {
+  "kind": "t18",
+  "errors": [],
+  "steps": [
+   [
+    1798123579103,
+    "example opened true"
+   ],
+   [
+    1798123586088,
+    "solid done, flight done"
+   ],
+   [
+    1798123587539,
+    "pdf 1"
+   ],
+   [
+    1798123669033,
+    "done"
+   ]
+  ],
+  "pages": [
+   "home",
+   "designer",
+   "reports",
+   "propellants",
+   "liquid",
+   "solid",
+   "hybrid",
+   "nozzle",
+   "test-data",
+   "motor-library",
+   "aero",
+   "structures",
+   "flight",
+   "monte-carlo",
+   "optimize",
+   "simple",
+   "certification",
+   "flight-card",
+   "flowfield",
+   "explorer",
+   "settings",
+   "help",
+   "diagnostics"
+  ],
+  "pdf_exported": 1,
+  "example_opened": true,
+  "solved": true,
+  "walkthrough": true,
+  "external": [],
+  "net_requests": 0,
+  "duration_s": 95.66389999999997
+ },
+ "webview2_version": "158.0.4370.61",
+ "ci": {
+  "run_id": "51601306045",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "941894766ba38743cc5e2c746d8eddce844a443f",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
