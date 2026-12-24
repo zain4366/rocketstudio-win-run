@@ -237,6 +237,8 @@ def design(sc: Any) -> dict:
         init = {}
         if law.get("ranges"):
             init = {"a": law["ranges"][0]["a_m_s_Pa_n"], "n": law["ranges"][0]["n"]}
+        if si.get("more_propellants") and any(g.get("propellant_key") for g in segs):         # SOL-14 (T21a)
+            note.append("this motor has segments of other propellants: the calibration model burns one propellant in every segment")
         out["solid"] = {"model": "solid_bates", "fixed": f, "init": init, "all_bates": bool(bates and len(bates) == len(segs)),
                         "note": "; ".join(note) or "simulate the motor to fill c* and Cf"}
     h = _module(sc, "hybrid")
@@ -297,6 +299,8 @@ def apply(sc: Any, body: dict) -> dict:
     new = copy.deepcopy(d["inputs"])
     vals = {r["id"]: r for r in cal["parameters"]}
     changed, skipped = [], []
+    if target == "solid" and any((g or {}).get("propellant_key") for g in new.get("segments") or []) and set(vals) & {"a", "n", "eta_cstar"}:
+        skipped.append("the segments' other propellants keep their own burn rates and efficiencies: the calibration goes to the motor's first propellant")
     rec_name = cal.get("record_id")
     ci = ", ".join(f"{k} {r['value']:.4g} [{r['ci_low']:.4g}, {r['ci_high']:.4g}]" for k, r in vals.items())
     src = f"calibrated to test record {rec_name} (Test Data, {cal['level']:.0%} intervals: {ci})"

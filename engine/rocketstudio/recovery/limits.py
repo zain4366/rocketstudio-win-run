@@ -7,6 +7,10 @@ site's altitude ceiling, a max-Q limit, the flyer's level). Choices PLAN 8.8 lea
 max-Q has no general limit (it depends on the airframe; T22 computes loads), so it is not set by default; motor class vs
 flyer level uses the usual certification limits by level (no level: G; L1: I; L2: L; L3: O) until T17 brings the dated
 organisation rules (data/rules/cert_rules.json), and is not checked until a level is chosen.
+
+SOLID_DEFAULTS (SOL-15, T21a) holds the limits of the solid motor's own pages in the same store and under the same rules, apart from the
+flight's checks: the core Mach number is compared on Solid Motor > Port flow (solid/bore.py), not by safety.evaluate. `resolve` gives the
+flight's limits, `resolve_solid` the motor's; both check everything that is stored.
 """
 
 from __future__ import annotations
@@ -34,10 +38,13 @@ DEFAULTS: dict[str, dict[str, Any]] = {
                     "by_level": {"none": "G", "L1": "I", "L2": "L", "L3": "O"}},
 }
 
+# SOL-15: C. E. Rogers, High Power Rocketry, January 2005 (solid/bore.py SOURCE)
+SOLID_DEFAULTS: dict[str, dict[str, Any]] = {"core_mach": {"enabled": True, "warn_above": 0.5, "strong_above": 0.7}}
+
 # field -> (lowest, highest) accepted; None-able fields are the ones whose default is None
 RANGES: dict[str, tuple[float, float]] = {
     "min_cal": (-5.0, 20.0), "max_cal": (0.0, 50.0), "min_m_s": (0.0, 500.0), "max_m_s": (0.0, 500.0), "min": (0.0, 100.0),
-    "warn_above": (0.0, 10.0), "ceiling": (0.0, 30.0), "max_Pa": (0.0, 1e8), "max_J": (0.0, 1e7), "max_m": (0.0, 2e5),
+    "warn_above": (0.0, 10.0), "strong_above": (0.0, 1.0), "ceiling": (0.0, 30.0), "max_Pa": (0.0, 1e8), "max_J": (0.0, 1e7), "max_m": (0.0, 2e5),
 }
 NULLABLE = {(c, f) for c, d in DEFAULTS.items() for f, v in d.items() if v is None}
 
@@ -48,6 +55,7 @@ TITLES = {
     "main_deploy_speed": "Main deployment speed", "altitude_ceiling": "Altitude ceiling (site)",
     "motor_class": "Motor class for the flyer's level",
 }
+SOLID_TITLES = {"core_mach": "Core Mach number (solid motor)"}
 
 
 class LimitError(ValueError):
@@ -89,21 +97,42 @@ def _check_value(cid: str, fld: str, v: Any) -> Any:
     return float(v)
 
 
+def all_defaults() -> dict[str, dict[str, Any]]:
+    """The defaults of the flight's checks, then the solid motor's (Settings > Safety checks lists them all)."""
+    return copy.deepcopy({**DEFAULTS, **SOLID_DEFAULTS})
+
+
+def all_titles() -> dict[str, str]:
+    return {**TITLES, **SOLID_TITLES}
+
+
 def resolve(stored: dict | None) -> dict[str, dict[str, Any]]:
-    """Every limit in force: the PLAN 8.8 defaults with the project's changes on top (checked)."""
-    out = copy.deepcopy(DEFAULTS)
+    """Every limit of the flight's checks in force: the PLAN 8.8 defaults with the project's changes on top (checked)."""
+    return {c: v for c, v in _resolve_all(stored).items() if c in DEFAULTS}
+
+
+def resolve_solid(stored: dict | None) -> dict[str, dict[str, Any]]:
+    """The solid motor's limits in force."""
+    return {c: v for c, v in _resolve_all(stored).items() if c in SOLID_DEFAULTS}
+
+
+def _resolve_all(stored: dict | None) -> dict[str, dict[str, Any]]:
+    out = all_defaults()
     for cid, fields in (stored or {}).items():
-        if cid not in DEFAULTS:
-            raise LimitError(f"unknown safety check {cid!r}", cid, f"one of: {', '.join(DEFAULTS)}")
+        if cid not in out:
+            raise LimitError(f"unknown safety check {cid!r}", cid, f"one of: {', '.join(out)}")
         if not isinstance(fields, dict):
             raise LimitError(f"{cid} must be an object", cid)
         for fld, v in fields.items():
-            if fld not in DEFAULTS[cid]:
-                raise LimitError(f"{cid} has no limit {fld!r}", f"{cid}.{fld}", f"one of: {', '.join(DEFAULTS[cid])}")
+            if fld not in out[cid]:
+                raise LimitError(f"{cid} has no limit {fld!r}", f"{cid}.{fld}", f"one of: {', '.join(out[cid])}")
             out[cid][fld] = _check_value(cid, fld, v)
     for cid, lo, hi in (("stability", "min_cal", "max_cal"), ("main_descent", "min_m_s", "max_m_s"), ("drogue_descent", "min_m_s", "max_m_s")):
         if out[cid][lo] >= out[cid][hi]:
             raise LimitError(f"{cid}: the lower limit {out[cid][lo]:g} must be below the upper {out[cid][hi]:g}", f"{cid}.{lo}")
+    m = out["core_mach"]
+    if m["warn_above"] > m["strong_above"]:
+        raise LimitError(f"core_mach: the caution level {m['warn_above']:g} must not be above the strong one {m['strong_above']:g}", "core_mach.warn_above")
     return out
 
 
@@ -113,17 +142,18 @@ def merge(stored: dict | None, patch: dict | None) -> dict | None:
     if patch is not None and not isinstance(patch, dict):
         raise LimitError("the change must be an object {check: {field: value}}")
     cur = copy.deepcopy(stored or {})
+    base = all_defaults()
     for cid, fields in (patch or {}).items():
-        if cid not in DEFAULTS or not isinstance(fields, dict):
-            raise LimitError(f"unknown safety check {cid!r}", cid, f"one of: {', '.join(DEFAULTS)}")
+        if cid not in base or not isinstance(fields, dict):
+            raise LimitError(f"unknown safety check {cid!r}", cid, f"one of: {', '.join(base)}")
         for fld, v in fields.items():
-            if fld not in DEFAULTS[cid]:
+            if fld not in base[cid]:
                 raise LimitError(f"{cid} has no limit {fld!r}", f"{cid}.{fld}")
             cur.setdefault(cid, {})[fld] = _check_value(cid, fld, v)
-    resolve(cur)                                            # cross-field checks
+    _resolve_all(cur)                                       # cross-field checks
     out: dict[str, dict] = {}
     for cid, fields in cur.items():
-        keep = {f: v for f, v in fields.items() if v != DEFAULTS[cid][f]}
+        keep = {f: v for f, v in fields.items() if v != base[cid][f]}
         if keep:
             out[cid] = keep
     return out or None
@@ -146,4 +176,5 @@ def max_class(resolved: dict) -> str | None:
 
 def table() -> list[dict]:
     """Defaults and titles for the Settings page (Settings > Safety checks)."""
-    return [{"id": c, "title": TITLES[c], "defaults": copy.deepcopy(d)} for c, d in DEFAULTS.items()]
+    titles = all_titles()
+    return [{"id": c, "title": titles[c], "defaults": d} for c, d in all_defaults().items()]

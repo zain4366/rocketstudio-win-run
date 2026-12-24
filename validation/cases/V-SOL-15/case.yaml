@@ -1,0 +1,55 @@
+{
+  "id": "V-SOL-15",
+  "title": "Core Mach number of each grain segment (SOL-15): hand calculations with the isentropic area-Mach relation, and the pairs printed with the guidance limits",
+  "kind": "solid_core_mach",
+  "reference_status": "accepted",
+  "equation": "A/A* = (1/M) [2/(gamma+1) (1 + (gamma-1)/2 M^2)]^((gamma+1)/(2(gamma-1))), subsonic branch",
+  "tolerance": {
+    "mach_rel": 0.001,
+    "printed_digits": 2,
+    "source": "PLAN 8.4 SOL-15, written in 'T21a: checks' before any engine code; never loosened"
+  },
+  "hand": [
+    {
+      "gamma": 1.4,
+      "mach": 0.5,
+      "area_ratio": 1.33984375,
+      "working": "exponent (1.4+1)/(2 x 0.4) = 3; (1 + 0.2 x 0.25)/1.2 = 0.875; 0.875^3 = 0.669921875; / 0.5"
+    },
+    {
+      "gamma": 1.4,
+      "mach": 0.7,
+      "area_ratio": 1.0943726785714286,
+      "working": "exponent 3; (1 + 0.2 x 0.49)/1.2 = 0.915; 0.915^3 = 0.766060875 (0.837225 x 0.915); / 0.7"
+    },
+    {
+      "gamma": 1.2,
+      "mach": 0.5,
+      "area_ratio": 1.3562866,
+      "working": "exponent (2.2)/(0.4) = 5.5; (1 + 0.1 x 0.25)/1.1 = 0.931818182; ^5.5 = exp(5.5 x -0.070617567) = 0.6781433; / 0.5"
+    }
+  ],
+  "printed": [
+    {
+      "gamma": 1.2,
+      "mach": 0.5,
+      "area_ratio": 1.36
+    },
+    {
+      "gamma": 1.2,
+      "mach": 0.7,
+      "area_ratio": 1.1
+    }
+  ],
+  "motor": {
+    "what": "three equal BATES segments of one propellant at the start of the classic burn: the gas made up to segment k is k/3 of the whole, so A/A* there is (3/k) (core diameter / throat diameter)^2",
+    "core_diameter_m": 0.018,
+    "throat_diameter_m": 0.0095,
+    "gamma": 1.13,
+    "area_ratios": [
+      10.770083102493073,
+      5.385041551246537,
+      3.5900277008310244
+    ]
+  }
+}
