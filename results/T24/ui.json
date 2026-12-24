@@ -1,0 +1,536 @@
+{
+ "source": "github-windows-webview2",
+ "date": "2026-12-24T13:38:55.666Z",
+ "ids": {
+  "UX-RD4": [
+   {
+    "name": "the rocket is drawn",
+    "ok": true,
+    "detail": {
+     "hash": 885313097,
+     "lit": 9228,
+     "size": [
+      430,
+      298
+     ]
+    }
+   },
+   {
+    "name": "the 3-D picture covers no number below it",
+    "ok": true,
+    "detail": {
+     "hidden": [],
+     "window": [
+      1440,
+      860
+     ]
+    }
+   },
+   {
+    "name": "it turns, moves and zooms with the mouse",
+    "ok": true
+   },
+   {
+    "name": "every face of the view cube turns the rocket to that side",
+    "ok": true
+   },
+   {
+    "name": "wireframe, solid and realistic are three pictures",
+    "ok": true
+   },
+   {
+    "name": "the exploded view pulls the parts apart and puts them back",
+    "ok": true
+   },
+   {
+    "name": "a section cut shows and picks the parts inside",
+    "ok": true
+   },
+   {
+    "name": "a click on a part selects it in the tree and the editor",
+    "ok": true
+   },
+   {
+    "name": "it turns, moves, zooms and returns from the keyboard",
+    "ok": true,
+    "detail": {
+     "k0": {
+      "az": 28,
+      "el": 16,
+      "dist": 2.068933946548156,
+      "target": [
+       0.8634573357331418,
+       -0.0751456725115407,
+       -0.0306194626250582
+      ]
+     },
+     "k1": {
+      "az": 38,
+      "el": 26,
+      "dist": 2.068933946548156,
+      "target": [
+       0.8634573357331418,
+       -0.0751456725115407,
+       -0.0306194626250582
+      ]
+     },
+     "k2": {
+      "az": 38,
+      "el": 26,
+      "dist": 2.068933946548156,
+      "target": [
+       0.762411925194588,
+       -0.15409099938978316,
+       -0.0306194626250582
+      ]
+     },
+     "k3": {
+      "az": 38,
+      "el": 26,
+      "dist": 1.655147157238525,
+      "target": [
+       0.762411925194588,
+       -0.15409099938978316,
+       -0.0306194626250582
+      ]
+     },
+     "k4": {
+      "az": 28,
+      "el": 16,
+      "dist": 2.068933946548156,
+      "target": [
+       0.8634573357331418,
+       -0.0751456725115407,
+       -0.0306194626250582
+      ]
+     }
+    }
+   },
+   {
+    "name": "200 parts turn",
+    "ok": true,
+    "detail": {
+     "components": 221,
+     "work_ms": 0.29999999998835847,
+     "work_p95_ms": 0.5,
+     "draw_calls": 26,
+     "triangles": 117816,
+     "frames_differ": true,
+     "frames": 77,
+     "fps": 18.94080996884735,
+     "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "size": [
+      430,
+      272
+     ]
+    }
+   },
+   {
+    "name": "no page shows a bare 'null', 'undefined' or 'NaN'",
+    "ok": true,
+    "detail": []
+   }
+  ],
+  "DES-08": [
+   {
+    "name": "a colour shows in the 3-D view while it is being chosen and is kept when chosen",
+    "ok": true
+   },
+   {
+    "name": "a surface pattern shows on the part",
+    "ok": true
+   },
+   {
+    "name": "words and a picture are put on a tube and turned about it",
+    "ok": true
+   },
+   {
+    "name": "the two sides of a fin carry two colours",
+    "ok": true
+   }
+  ],
+  "DES-07": [
+   {
+    "name": "a pattern is chosen, a tube dragged, one added, one moved by key; the motors follow",
+    "ok": true
+   },
+   {
+    "name": "a tube stands beside the axis where it is told to",
+    "ok": true
+   },
+   {
+    "name": "undo goes back to the single tube",
+    "ok": true
+   }
+  ],
+  "DES-11": [
+   {
+    "name": "fins are sized for a margin, and a margin out of reach is refused with the closest",
+    "ok": true,
+    "detail": {
+     "margin": 2.200091656443889,
+     "no": "A margin of 19.00 calibers cannot be reached by changing 'Fins' alone.\nThe closest is 3.73 calibers with a span of 231 mm.\nAdd nose weight, move the fins aft, or add a fin set."
+    }
+   },
+   {
+    "name": "a vehicle is laid out round a motor and flies",
+    "ok": true
+   },
+   {
+    "name": "a motor and a vehicle are found for an apogee",
+    "ok": true,
+    "detail": {
+     "shown": 700.2
+    }
+   },
+   {
+    "name": "each aid is one undo step",
+    "ok": true
+   }
+  ],
+  "DES-14": [
+   {
+    "name": "a subsystem's growth and allotted mass give its expected mass and room",
+    "ok": true
+   },
+   {
+    "name": "the margins stand against their limits and the apogee against its target",
+    "ok": true
+   },
+   {
+    "name": "two iterations keep their own numbers",
+    "ok": true
+   },
+   {
+    "name": "the new tables follow the unit system",
+    "ok": true
+   }
+  ],
+  "DES-15": [
+   {
+    "name": "costs and suppliers are typed in; each stage and the whole have totals",
+    "ok": true
+   },
+   {
+    "name": "the parts list is saved as a CSV file",
+    "ok": true
+   },
+   {
+    "name": "steps are ticked and added, and the progress counts them",
+    "ok": true
+   },
+   {
+    "name": "no table is wider than its box",
+    "ok": true,
+    "detail": []
+   }
+  ],
+  "DES-16": [
+   {
+    "name": "a dated entry goes into the design log",
+    "ok": true
+   },
+   {
+    "name": "a note on a part is kept with it and shows in the parts list",
+    "ok": true
+   },
+   {
+    "name": "costs, ticks, log, targets, looks and notes leave every result current; a length does not",
+    "ok": true
+   }
+  ],
+  "STR-07": [
+   {
+    "name": "templates for fins, nose, wraps, rings and guides are listed and drawn to scale",
+    "ok": true
+   },
+   {
+    "name": "a template, all of them, and the pages to print are saved",
+    "ok": true
+   }
+  ],
+  "DES-13": [
+   {
+    "name": "meshes and RockSim and RASAero files are saved, with what those formats could not hold",
+    "ok": true
+   },
+   {
+    "name": "a RockSim and a RASAero file are read in, each as one undo step, with notes",
+    "ok": true
+   }
+  ]
+ },
+ "features": {
+  "orbit_mouse": true,
+  "pan_mouse": true,
+  "zoom_wheel": true,
+  "view_cube": true,
+  "mode_wireframe": true,
+  "mode_solid": true,
+  "mode_realistic": true,
+  "exploded_slider": true,
+  "section_cut": true,
+  "pick_selects_part": true,
+  "appearance_live": true,
+  "texture": true,
+  "decal": true,
+  "fin_sides": true,
+  "cluster_editor": true,
+  "radial_position": true,
+  "aid_fins": true,
+  "aid_layout": true,
+  "aid_vehicle": true,
+  "aid_one_undo": true,
+  "budget_table": true,
+  "margins_table": true,
+  "iteration_recorded": true,
+  "bom_costs": true,
+  "bom_csv": true,
+  "checklist_progress": true,
+  "design_log": true,
+  "part_notes": true,
+  "template_preview": true,
+  "export_svg": true,
+  "export_dxf": true,
+  "export_pdf": true,
+  "export_obj": true,
+  "export_stl": true,
+  "export_rkt": true,
+  "export_cdx1": true,
+  "fidelity_report": true,
+  "import_rkt": true,
+  "import_cdx1": true,
+  "units": true,
+  "results_stay_current": true
+ },
+ "page_switch": {
+  "designer/3D view": {
+   "first_ms": 23.800000000046566,
+   "later_ms": [
+    16.099999999976717,
+    15.200000000011642,
+    15.799999999988358,
+    15.799999999988358,
+    16.099999999976717,
+    15.800000000046566,
+    16.099999999976717,
+    15.899999999965075
+   ]
+  },
+  "designer/Design aids": {
+   "first_ms": 11.299999999988358,
+   "later_ms": [
+    12.5,
+    13,
+    18.099999999976717,
+    12.600000000034925,
+    13.5,
+    15.400000000023283,
+    13.5,
+    14.799999999988358
+   ]
+  },
+  "designer/Budgets": {
+   "first_ms": 24,
+   "later_ms": [
+    14.100000000034925,
+    14.200000000011642,
+    14.400000000023283,
+    14.299999999988358,
+    14.099999999976717,
+    14,
+    13.700000000011642,
+    13.599999999976717
+   ]
+  },
+  "designer/Parts & build": {
+   "first_ms": 21.199999999953434,
+   "later_ms": [
+    16.899999999965075,
+    16.900000000023283,
+    17.29999999998836,
+    17.400000000023283,
+    16.70000000001164,
+    16.20000000001164,
+    16.5,
+    16.5
+   ]
+  },
+  "designer/Export": {
+   "first_ms": 13.099999999976717,
+   "later_ms": [
+    13.700000000011642,
+    13.5,
+    13.700000000011642,
+    13.599999999976717,
+    16.29999999998836,
+    14.099999999976717,
+    14,
+    9.299999999988358
+   ]
+  }
+ },
+ "contrast": {
+  "dark": {
+   "samples": 772,
+   "lines": 72,
+   "worst_text": 4.823326202181828,
+   "worst_line": 3.412359123981078,
+   "worst_text_where": "designer/3D view: span.rd-motor-tag \"C 6\"",
+   "worst_line_where": "designer/3D view: button.btn.small \"Show them\"",
+   "tabs": [
+    "designer/3D view",
+    "designer/Design aids",
+    "designer/Budgets",
+    "designer/Parts & build",
+    "designer/Export"
+   ],
+   "fails": []
+  },
+  "light": {
+   "samples": 772,
+   "lines": 72,
+   "worst_text": 5.168555560022562,
+   "worst_line": 3.329562845734628,
+   "worst_text_where": "designer/3D view: button.seg \"Full\"",
+   "worst_line_where": "designer/Parts & build: input#rd-sup-3s-09.text-field.rd-cell \"\"",
+   "tabs": [
+    "designer/3D view",
+    "designer/Design aids",
+    "designer/Budgets",
+    "designer/Parts & build",
+    "designer/Export"
+   ],
+   "fails": []
+  },
+  "hc-dark": {
+   "samples": 772,
+   "lines": 72,
+   "worst_text": 7.5406736356850494,
+   "worst_line": 19.79814571052481,
+   "worst_text_where": "designer/3D view: span.rd-motor-tag \"C 6\"",
+   "worst_line_where": "designer/3D view: button.btn.small \"Show them\"",
+   "tabs": [
+    "designer/3D view",
+    "designer/Design aids",
+    "designer/Budgets",
+    "designer/Parts & build",
+    "designer/Export"
+   ],
+   "fails": []
+  },
+  "hc-light": {
+   "samples": 772,
+   "lines": 72,
+   "worst_text": 6.628103938980884,
+   "worst_line": 21,
+   "worst_text_where": "designer/3D view: span \"Verified\"",
+   "worst_line_where": "designer/3D view: button.btn.small \"Show them\"",
+   "tabs": [
+    "designer/3D view",
+    "designer/Design aids",
+    "designer/Budgets",
+    "designer/Parts & build",
+    "designer/Export"
+   ],
+   "fails": []
+  }
+ },
+ "keyboard": {
+  "tabs": {
+   "designer/3D view": {
+    "focusable": 22,
+    "reached": 22,
+    "missed": [],
+    "by_arrow_keys": {}
+   },
+   "designer/Design aids": {
+    "focusable": 33,
+    "reached": 33,
+    "missed": [],
+    "by_arrow_keys": {}
+   },
+   "designer/Budgets": {
+    "focusable": 60,
+    "reached": 60,
+    "missed": [],
+    "by_arrow_keys": {}
+   },
+   "designer/Parts & build": {
+    "focusable": 159,
+    "reached": 159,
+    "missed": [],
+    "by_arrow_keys": {}
+   },
+   "designer/Export": {
+    "focusable": 28,
+    "reached": 28,
+    "missed": [],
+    "by_arrow_keys": {}
+   }
+  },
+  "view3d_turns": true,
+  "view3d_moves": true,
+  "view3d_zooms": true,
+  "view3d_home": true
+ },
+ "screenshots": [
+  "T24_3d_wireframe.png",
+  "T24_3d_solid.png",
+  "T24_3d_realistic.png",
+  "T24_3d_exploded.png",
+  "T24_3d_section.png",
+  "T24_3d_decals.png",
+  "T24_3d_fin_sides.png",
+  "T24_cluster.png",
+  "T24_aids_fins.png",
+  "T24_aids_layout.png",
+  "T24_aids_vehicle.png",
+  "T24_budgets.png",
+  "T24_iterations.png",
+  "T24_parts.png",
+  "T24_checklist_log.png",
+  "T24_export.png",
+  "T24_export_report.png",
+  "T24_imported.png",
+  "T24_imperial.png",
+  "T24_3d_200_parts.png"
+ ],
+ "notes": [],
+ "inputs": {
+  "file": "e2e_inputs.json",
+  "code_hash": "3c8df8651db0f10668918131ffcace6065f9d6c6ec7445fb34d9839ea463b42b",
+  "example": "every-part"
+ },
+ "view3d": {
+  "components": 221,
+  "work_ms": 0.29999999998835847,
+  "work_p95_ms": 0.5,
+  "draw_calls": 26,
+  "triangles": 117816,
+  "frames_differ": true,
+  "frames": 77,
+  "fps": 18.94080996884735,
+  "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "size": [
+   430,
+   272
+  ]
+ },
+ "all_console_errors": [],
+ "console_errors": 0,
+ "external_requests": 0,
+ "external_urls": [],
+ "ci": {
+  "run_id": "51591369673",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "603dee52db481ea8f4eb1ee468c82411f3f14b02",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "Intel64 Family 6 Model 207 Stepping 2, GenuineIntel",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
