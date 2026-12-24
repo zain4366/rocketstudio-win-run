@@ -1,0 +1,21 @@
+{
+  "id": "V-HYB-07",
+  "title": "Hybrid thermochemistry grid: interpolation vs direct NASA CEA at off-grid points",
+  "kind": "hybrid_grid_interpolation",
+  "tolerance": {
+    "Tc_K": 0.002,
+    "M_kg_mol": 0.002,
+    "gamma": 0.002,
+    "cstar_m_s": 0.002,
+    "Cf_vac": 0.002
+  },
+  "points_min": 200,
+  "cell_centres": true,
+  "pairs": [
+    "N2O/HTPB",
+    "N2O/paraffin",
+    "N2O/ABS",
+    "GOX/HTPB"
+  ],
+  "reference": "direct NASA CEA through rocketstudio.propellants.sources.cea_point (T1 engine), same reactants, shifting equilibrium, eps_ref"
+}

@@ -1,0 +1,18 @@
+# Python build and cache files
+__pycache__/
+*.pyc
+.pytest_cache/
+# local virtual environments (the real ones live in D:\rocket\venv*)
+.venv/
+venv/
+# T2 build outputs (PyInstaller, Tauri/cargo); never committed
+build/
+app/src-tauri/target/
+app/src-tauri/gen/
+# raw packet/ETW captures stay on the laptop; offline_check_*.json summarises them
+results/*/logs/offline/*.etl
+results/*/logs/offline/*.txt
+# T4: dxdiag report stays on the laptop (machine details); raw/gpu_info.json keeps the parsed GPU fields
+results/T4/raw/dxdiag.txt
+# a ThrustCurve.org snapshot put here by hand for a dev run (the build ships build/thrustcurve_bundle); never committed
+data/motors/thrustcurve/

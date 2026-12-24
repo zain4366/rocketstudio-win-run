@@ -1,0 +1,70 @@
+{
+ "case": "V-THERMO-30",
+ "seeded_from": "T1 laptop measurements: results/T1/cea_grid.json (tools/run_T1.py grid, NASA CEA 3.3.4); seeded into golden files by tools/seed_golden_T1.py in T5",
+ "tolerance_rel": 1e-09,
+ "engines": {
+  "NASA CEA": "3.3.4"
+ },
+ "points": [
+  {
+   "key": "model=shifting|def=custom",
+   "values": {
+    "Tc_K": 1587.0465809301045,
+    "M_kg_mol": 0.03967861965204169,
+    "gamma": 1.124920991118462,
+    "gamma_eq": 1.124920991118462,
+    "gamma_fr": 1.1236293841194962,
+    "Cp_J_kgK": 2326.094042443405,
+    "mu_Pa_s": 6.163168588187363e-05,
+    "k_W_mK": 0.2158613354052258,
+    "Pr": 0.6641351360420562,
+    "cstar_m_s": 910.194366484415,
+    "Cf_vac": 1.7609202018669776,
+    "Cf_amb": 1.7609202018669776,
+    "Isp_vac_s": 163.438039245606,
+    "Isp_amb_s": 163.438039245606,
+    "pe_Pa": 63824.62106425896,
+    "Me": 2.8690019672244924,
+    "Te_K": 1080.0094103704682,
+    "eps": 8.000000071682837,
+    "source": "NASA CEA 3.3.4",
+    "c_e_m_s": 1447.8654846973743,
+    "c_vac_m_s": 1602.779647567922
+   }
+  },
+  {
+   "key": "model=shifting|def=database",
+   "values": {
+    "Tc_K": 1587.0465871511794,
+    "M_kg_mol": 0.03967861962779902,
+    "gamma": 1.1249209909218956,
+    "gamma_eq": 1.1249209909218956,
+    "gamma_fr": 1.1236293842382648,
+    "Cp_J_kgK": 2326.094073676751,
+    "mu_Pa_s": 6.163168605794482e-05,
+    "k_W_mK": 0.21586133884958236,
+    "Pr": 0.6641351362598058,
+    "cstar_m_s": 910.1943686180023,
+    "Cf_vac": 1.7609202016464127,
+    "Cf_amb": 1.7609202016464127,
+    "Isp_vac_s": 163.4380396082497,
+    "Isp_amb_s": 163.4380396082497,
+    "pe_Pa": 63824.621120211545,
+    "Me": 2.8690019657721533,
+    "Te_K": 1080.009416112274,
+    "eps": 8.000000071683864,
+    "source": "NASA CEA 3.3.4",
+    "c_e_m_s": 1447.8654877547162,
+    "c_vac_m_s": 1602.7796511242418
+   }
+  },
+  {
+   "key": "model=frozen_chamber|def=custom",
+   "error_code": "FROZEN_CONDENSED_UNSUPPORTED"
+  },
+  {
+   "key": "model=frozen_chamber|def=database",
+   "error_code": "FROZEN_CONDENSED_UNSUPPORTED"
+  }
+ ]
+}

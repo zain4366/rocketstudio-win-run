@@ -1,0 +1,119 @@
+{
+  "id": "V-FLT-01",
+  "name": "Bella Lui (EPFL Rocket Team, 2020)",
+  "kind": "validation",
+  "source": "RocketPy docs/examples/bella_lui_flight_sim.ipynb at v1.13.0 (commit 9bd6ad3); see source.md",
+  "environment": {
+    "latitude_deg": 47.213476,
+    "longitude_deg": 9.003336,
+    "elevation_m": 407.0,
+    "date_utc": [
+      2020,
+      2,
+      22,
+      13
+    ],
+    "gravity_m_s2": 9.81,
+    "max_expected_height_m": 1000.0,
+    "atmosphere": {
+      "model": "reanalysis",
+      "file": "bella_lui_weather_data_ERA5.nc",
+      "dictionary": "ECMWF"
+    }
+  },
+  "launch": {
+    "rail_length_m": 4.2,
+    "inclination_deg": 89.0,
+    "heading_deg": 45.0
+  },
+  "rocket": {
+    "radius_m": 0.078,
+    "mass_kg": 18.226,
+    "cg_m": 1.542,
+    "inertia_kg_m2": [
+      0.78267,
+      0.78267,
+      0.064244
+    ],
+    "drag": {
+      "power_off": {
+        "constant": 0.43
+      },
+      "power_on": {
+        "constant": 0.43
+      }
+    },
+    "nose": {
+      "length_m": 0.242,
+      "kind": "tangent"
+    },
+    "fins": [
+      {
+        "n": 3,
+        "span_m": 0.2,
+        "root_chord_m": 0.28,
+        "tip_chord_m": 0.125,
+        "le_root_m": 2.292
+      }
+    ],
+    "tails": [
+      {
+        "top_radius_m": 0.078,
+        "bottom_radius_m": 0.0675,
+        "length_m": 0.05,
+        "top_m": 2.6276
+      }
+    ],
+    "rail_buttons": {
+      "upper_m": 1.442,
+      "lower_m": 2.042,
+      "angle_deg": 45.0
+    },
+    "parachutes": [
+      {
+        "name": "Drogue",
+        "cd_s_m2": 0.7853981633974483,
+        "trigger": "apogee",
+        "sampling_rate_hz": 105,
+        "lag_s": 1.0,
+        "noise": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "motor": {
+    "kind": "solid",
+    "thrust": {
+      "file": "AeroTech_K828FJ.eng"
+    },
+    "burn_time_s": 2.43,
+    "nozzle_m": 2.6776,
+    "interpolation": "linear",
+    "dry_mass_kg": 0.001,
+    "dry_inertia_kg_m2": [
+      0,
+      0,
+      0
+    ],
+    "dry_cg_fwd_of_nozzle_m": 0.3,
+    "grains": {
+      "number": 3,
+      "separation_m": 0.003,
+      "density_kg_m3": 782.4,
+      "outer_radius_m": 0.042799,
+      "initial_inner_radius_m": 0.033147,
+      "initial_height_m": 0.1524,
+      "cg_fwd_of_nozzle_m": 0.3
+    },
+    "nozzle_radius_m": 0.04445,
+    "throat_radius_m": 0.0214376
+  },
+  "measured": {
+    "apogee_agl_m": 458.97,
+    "max_vz_m_s": 90.0,
+    "method": "max of the filtered altimeter altitude (bella_lui_flight_data_filtered.csv, first 573 rows), as in the notebook"
+  }
+}

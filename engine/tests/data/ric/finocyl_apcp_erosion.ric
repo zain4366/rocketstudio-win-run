@@ -1,0 +1,17 @@
+data:
+  config: {ambPressure: 101325.0, burnoutThrustThres: 0.1, burnoutWebThres: 2.54e-05, flowSeparationWarnPercent: 0.05,
+    mapDim: 750, maxMachNumber: 0.8, maxMassFlux: 1400.0, maxPressure: 10000000.0, minPortThroat: 2.0, sepPressureRatio: 0.4,
+    timestep: 0.005}
+  grains:
+  - properties: {coreDiameter: 0.02, diameter: 0.075, finLength: 0.012, finWidth: 0.004, inhibitedEnds: Both, invertedFins: false,
+      length: 0.3, numFins: 6}
+    type: Finocyl
+  nozzle: {convAngle: 45.0, divAngle: 15.0, efficiency: 0.95, erosionCoeff: 5.0e-11, exit: 0.054, slagCoeff: 0.0, throat: 0.0192,
+    throatLength: 0.00384}
+  propellant:
+    density: 1680.0
+    name: Composite test propellant
+    tabs:
+    - {a: 3.5e-05, k: 1.21, m: 24.0, maxPressure: 10000000.0, minPressure: 0.0, n: 0.36, t: 2800.0}
+type: !!python/object/apply:uilib.fileIO.fileTypes [3]
+version: !!python/tuple [0, 6, 2]

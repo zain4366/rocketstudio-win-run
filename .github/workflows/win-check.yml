@@ -1,0 +1,125 @@
+# The checks of tasks 1 to 23 that need Windows. Runs for pushes to the branches t23/run-*. "[ci: tests-1 build]" in the pushed commit's
+# message runs only the jobs it names; without it, all of them run. The jobs after "build" need it in the same run, or
+# "[installer: <run id>]" for the installer that an earlier run built (kept there for 3 days).
+# Each job's records go to the branch t23/results-<job>.
+name: Windows check
+on:
+  push:
+    branches: ['t23/run-*']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      tests: ${{ steps.plan.outputs.tests }}
+      measure: ${{ steps.plan.outputs.measure }}
+      build: ${{ steps.plan.outputs.build }}
+      installed: ${{ steps.plan.outputs.installed }}
+      from: ${{ steps.plan.outputs.from }}
+    steps:
+      - id: plan
+        shell: python
+        env:
+          MSG: ${{ github.event.head_commit.message }}
+        run: |
+          import json, os, re
+          job = lambda i, a, m: {"id": i, "args": a, "minutes": m}
+          groups = {
+              "tests": [job(f"tests-{k}", f"tests --part {k}/3", 75) for k in (1, 2, 3)],
+              # one machine for each of the timed measurements, so that they share no processor
+              "measure": [job("measure-a", "measure --tasks 3,7,9,10", 90), job("measure-b", "measure --tasks 13,14,15,17,20,22", 90),
+                          job("measure-c", "measure --tasks 16", 90), job("measure-d", "measure --tasks 21", 90),
+                          job("measure-e", "measure --tasks 23", 90), job("openmotor", "openmotor", 45)],
+              "installed": [job("measure-t18", "measure --tasks 18", 90), job("pages-a", "pages --tasks 6,7,9,10,12,13", 120),
+                            job("pages-b", "pages --tasks 14,15,16", 90), job("pages-d", "pages --tasks 17", 60), job("pages-e", "pages --tasks 18", 60),
+                            job("pages-c", "pages --tasks 20,21,22,23", 120), job("capture-a", "capture --tasks 2,3,6,10,14", 90),
+                            job("capture-b", "capture --tasks 15,16,17,18,23", 90), job("launches", "launches", 60), job("clean", "clean", 60)]}
+          # only when asked for by name
+          extra = {"measure": [job(f"repeat-{k}", "repeat --tasks 21.mc06", 90) for k in (1, 2, 3, 4)],
+                   "installed": [job("page-t21", "pages --tasks 21", 60)]}
+          m = re.search(r"\[ci:([^\]]*)\]", os.environ["MSG"])
+          want = m.group(1).split() if m else None
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              for g, js in groups.items():
+                  f.write(f"{g}={json.dumps([j for j in js if want is None or j['id'] in want] + [j for j in extra.get(g, []) if want and j['id'] in want])}\n")
+              f.write(f"build={'yes' if want is None or 'build' in want else 'no'}\n")
+              earlier = re.search(r"\[installer: *(\d+)\]", os.environ["MSG"])
+              f.write(f"from={earlier.group(1) if earlier else ''}\n")
+  tests:
+    needs: plan
+    if: needs.plan.outputs.tests != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.tests) }}
+    name: ${{ matrix.id }}
+    runs-on: windows-2025
+    timeout-minutes: ${{ matrix.minutes }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/check
+        with: {id: "${{ matrix.id }}", args: "${{ matrix.args }}"}
+  measure:
+    needs: plan
+    if: needs.plan.outputs.measure != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.measure) }}
+    name: ${{ matrix.id }}
+    runs-on: windows-2025
+    timeout-minutes: ${{ matrix.minutes }}
+    steps:
+      - uses: actions/checkout@v5
+        with: {fetch-depth: 60}     # T21, T22 and T23 compare with the code before them (this branch's own short history)
+      - uses: ./.github/actions/check
+        with: {id: "${{ matrix.id }}", args: "${{ matrix.args }}"}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: measured-${{ matrix.id }}
+          path: ${{ runner.temp }}/w/out
+          retention-days: 3
+  build:
+    needs: [plan, measure]
+    if: ${{ !cancelled() && needs.plan.outputs.build == 'yes' }}
+    runs-on: windows-2025
+    timeout-minutes: 130
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with:
+          pattern: measured-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/carry
+      - uses: ./.github/actions/check
+        with: {id: build, args: build}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installer
+          path: ${{ runner.temp }}/w/carry
+          retention-days: 3
+          if-no-files-found: error
+  installed:
+    needs: [plan, build]
+    if: ${{ !cancelled() && (needs.build.result == 'success' || needs.plan.outputs.from != '') && needs.plan.outputs.installed != '[]' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.installed) }}
+    name: ${{ matrix.id }}
+    runs-on: windows-2025
+    timeout-minutes: ${{ matrix.minutes }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with:
+          name: installer
+          path: ${{ runner.temp }}/carry
+          run-id: ${{ needs.plan.outputs.from || github.run_id }}
+          github-token: ${{ github.token }}
+      - uses: ./.github/actions/check
+        with: {id: "${{ matrix.id }}", args: "${{ matrix.args }}"}

@@ -1,0 +1,80 @@
+{
+ "label": "generic - not a real product",
+ "motors": [
+  {
+   "badge": "ESTIMATE",
+   "class": "H",
+   "eng": "generic-h.eng",
+   "id": "generic-h",
+   "inputs": "data/motors/generic/generic-h.json",
+   "label": "generic - not a real product",
+   "name": "Generic H (38 mm, 2 BATES KNSB)",
+   "rse": "generic-h.rse",
+   "sha256": {
+    "eng": "8e84c39136d2ea3ed0a9d2d488fd12b7d2a4210871d034b8ec8ffee1e5283e3d",
+    "rse": "e977e744a15137defe171f9c9116b92f9279d418dbbd60bccef318f6e1ff0b0b"
+   },
+   "thermo_kind": "table",
+   "thermo_source": "Embedded table (KNSB): NASA CEA 3.3.4, shifting equilibrium, infinite-area combustor, 16 x 10 grid computed by tools/t7/make_tables.py --cea; includes the T1 nodes of V-THERMO-15",
+   "total_impulse_Ns": 193.66416527139023,
+   "warnings": [
+    "burn-rate record KNSB (Nakka): 4 of 5 pressure ranges are not yet checked against the source table",
+    "embedded table used instead of NASA CEA: transport properties and species are not available",
+    "no temperature sensitivity of burn rate (sigma_p) is given for this propellant, so hot and cold curves were not computed and the case check uses the nominal peak pressure",
+    "erosive-burning screening skipped: no gas viscosity is available: this thermochemistry source gives no transport properties and none was entered (propellant.viscosity_Pa_s)",
+    "delivered performance: no condensed-phase amount given (losses.condensed_mol_per_100g), so the two-phase loss is taken as 0"
+   ]
+  },
+  {
+   "badge": "ESTIMATE",
+   "class": "J",
+   "eng": "generic-j.eng",
+   "id": "generic-j",
+   "inputs": "data/motors/generic/generic-j.json",
+   "label": "generic - not a real product",
+   "name": "Generic J (56 mm, 3 BATES KNSB)",
+   "rse": "generic-j.rse",
+   "sha256": {
+    "eng": "aca73b6a246ddee2cf22563feb4b831f78f0cfead378176f6caa7164ce96cc29",
+    "rse": "4b998019277d739cd612751084ef06a5288952e3704f9b1c1810ee42db2ad13b"
+   },
+   "thermo_kind": "table",
+   "thermo_source": "Embedded table (KNSB): NASA CEA 3.3.4, shifting equilibrium, infinite-area combustor, 16 x 10 grid computed by tools/t7/make_tables.py --cea; includes the T1 nodes of V-THERMO-15",
+   "total_impulse_Ns": 1070.5776058558924,
+   "warnings": [
+    "burn-rate record KNSB (Nakka): 4 of 5 pressure ranges are not yet checked against the source table",
+    "embedded table used instead of NASA CEA: transport properties and species are not available",
+    "no temperature sensitivity of burn rate (sigma_p) is given for this propellant, so hot and cold curves were not computed and the case check uses the nominal peak pressure",
+    "erosive-burning screening skipped: no gas viscosity is available: this thermochemistry source gives no transport properties and none was entered (propellant.viscosity_Pa_s)",
+    "delivered performance: no condensed-phase amount given (losses.condensed_mol_per_100g), so the two-phase loss is taken as 0"
+   ]
+  },
+  {
+   "badge": "ESTIMATE",
+   "class": "M",
+   "eng": "generic-m.eng",
+   "id": "generic-m",
+   "inputs": "data/motors/generic/generic-m.json",
+   "label": "generic - not a real product",
+   "name": "Generic M (98 mm, 3 BATES KNSB)",
+   "rse": "generic-m.rse",
+   "sha256": {
+    "eng": "e7d4b6d3de7f234fa8742971e6d39bcb7f7e82bc109447243dcd58a3bf7ca771",
+    "rse": "dcf45a1c81051ade1b4eb9a3f34ddbedcdaa6a3db7ff779232c97fd5a937d703"
+   },
+   "thermo_kind": "table",
+   "thermo_source": "Embedded table (KNSB): NASA CEA 3.3.4, shifting equilibrium, infinite-area combustor, 16 x 10 grid computed by tools/t7/make_tables.py --cea; includes the T1 nodes of V-THERMO-15",
+   "total_impulse_Ns": 7551.772068758874,
+   "warnings": [
+    "burn-rate record KNSB (Nakka): 4 of 5 pressure ranges are not yet checked against the source table",
+    "embedded table used instead of NASA CEA: transport properties and species are not available",
+    "no temperature sensitivity of burn rate (sigma_p) is given for this propellant, so hot and cold curves were not computed and the case check uses the nominal peak pressure",
+    "erosive-burning screening skipped: no gas viscosity is available: this thermochemistry source gives no transport properties and none was entered (propellant.viscosity_Pa_s)",
+    "delivered performance: no condensed-phase amount given (losses.condensed_mol_per_100g), so the two-phase loss is taken as 0",
+    "initial port-to-throat area ratio 1.51 is below 2: expect erosive burning at ignition"
+   ]
+  }
+ ],
+ "note": "Made by this app's solid engine from the inputs beside this file; not a real product. Rebuilt and checked by tools/t10/make_generic_motors.py.",
+ "schema": "rocketstudio.generic_motors/1"
+}

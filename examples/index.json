@@ -1,0 +1,182 @@
+{
+ "description": "v0.1 example projects (SH-09; T18). Inputs only: each solves when opened. Goldens in goldens/ are seeded once on the laptop (tools/run_T18.py examples). Built by tools/t18/make_examples.py; never edited by hand.",
+ "examples": [
+  {
+   "id": "l1-generic-h",
+   "file": "l1-generic-h.rocketstudio",
+   "level": "L1",
+   "difficulty": "beginner",
+   "tutorial": "tut-l1",
+   "title": "L1 certification rocket (H motor)",
+   "description": "A 54 mm cardboard-and-Blue-Tube rocket on the app's generic H motor, one parachute at apogee. The usual first high-power flight: check stability, rail-exit speed and descent rate, then print the flight card.",
+   "motor": "Generic H (38 mm, KNSB), solved by this app",
+   "modules": [
+    "design",
+    "motor_library",
+    "aero",
+    "recovery",
+    "flight"
+   ],
+   "third_party": []
+  },
+  {
+   "id": "l2-generic-j",
+   "file": "l2-generic-j.rocketstudio",
+   "level": "L2",
+   "difficulty": "intermediate",
+   "tutorial": "tut-l2",
+   "title": "L2 certification rocket (J motor, dual deployment)",
+   "description": "A 76 mm fibreglass rocket on the generic J motor: drogue at apogee, main at 200 m. Look at the descent rates, the drift in wind and the certification check for L2.",
+   "motor": "Generic J (56 mm, KNSB), solved by this app",
+   "modules": [
+    "design",
+    "motor_library",
+    "aero",
+    "recovery",
+    "flight"
+   ],
+   "third_party": []
+  },
+  {
+   "id": "l3-generic-m",
+   "file": "l3-generic-m.rocketstudio",
+   "level": "L3",
+   "difficulty": "advanced",
+   "tutorial": "tut-l3",
+   "title": "L3 certification rocket (M motor, dual deployment)",
+   "description": "A 152 mm fibreglass rocket on the generic M motor with a 98 mm mount: drogue at apogee, main at 300 m. Check Max-Q, fin flutter margin and the landing spread before the L3 paperwork.",
+   "motor": "Generic M (98 mm, KNSB), solved by this app",
+   "modules": [
+    "design",
+    "motor_library",
+    "aero",
+    "recovery",
+    "flight"
+   ],
+   "third_party": []
+  },
+  {
+   "id": "knsb-dual-deploy",
+   "file": "knsb-dual-deploy.rocketstudio",
+   "level": "L2",
+   "difficulty": "intermediate",
+   "tutorial": "tut-knsb",
+   "title": "KNSB motor with dual deployment",
+   "description": "Design a four-grain BATES KNSB motor on the Solid Motor page, put it in a 76 mm rocket and fly it with a drogue at apogee and the main at 200 m. The motor, the rocket and the flight all come from this project.",
+   "motor": "KNSB 54 mm, 4 BATES grains (this project's Solid Motor page)",
+   "modules": [
+    "solid",
+    "design",
+    "motor_library",
+    "aero",
+    "recovery",
+    "flight"
+   ],
+   "third_party": []
+  },
+  {
+   "id": "rocketpy-valetudo",
+   "file": "rocketpy-valetudo.rocketstudio",
+   "level": "L3",
+   "difficulty": "advanced",
+   "tutorial": "tut-valetudo",
+   "title": "A RocketPy validated flight: Valetudo (2019)",
+   "description": "Projeto Jupiter's Valetudo rocket, one of RocketPy's published validation flights, rebuilt in this app's model and flown through the whole pipeline. Compare the apogee with RocketPy's published 815 m on Help > Validation.",
+   "motor": "Keron (Projeto Jupiter), thrust curve from RocketPy's repository",
+   "modules": [
+    "design",
+    "motor_library",
+    "aero",
+    "environment",
+    "recovery",
+    "flight"
+   ],
+   "third_party": [
+    {
+     "what": "thrust curve",
+     "item": "keron_thrust_curve.csv (Projeto Jupiter's Keron motor)",
+     "source": "RocketPy repository, docs/examples/valetudo_flight_sim.ipynb and data/, tag v1.13.0 (commit 9bd6ad3)",
+     "licence": "MIT (RocketPy repository licence)",
+     "citation": "Ceotto, G. H. et al., RocketPy: Six Degree-of-Freedom Rocket Trajectory Simulator, Journal of Aerospace Engineering 34(6), 2021; RocketPy flight examples, Valetudo"
+    },
+    {
+     "what": "drag tables",
+     "item": "Cd_PowerOff_RASAero.csv, Cd_PowerOn_RASAero.csv",
+     "source": "RocketPy repository, tag v1.13.0 (commit 9bd6ad3)",
+     "licence": "MIT (RocketPy repository licence)",
+     "citation": "as above"
+    },
+    {
+     "what": "geometry, masses, parachutes, launch",
+     "item": "the notebook's rocket definition",
+     "source": "RocketPy repository, tag v1.13.0 (commit 9bd6ad3)",
+     "licence": "MIT (RocketPy repository licence)",
+     "citation": "as above"
+    }
+   ]
+  },
+  {
+   "id": "hybrid-n2o-htpb-blowdown",
+   "file": "hybrid-n2o-htpb-blowdown.rocketstudio",
+   "level": "motor only",
+   "difficulty": "intermediate",
+   "tutorial": null,
+   "title": "N2O blowdown hybrid (HTPB grain)",
+   "description": "A self-pressurising nitrous oxide tank feeding a 90 mm HTPB grain through a 12-hole injector (Dyer model, SPI and HEM beside it). Watch the tank pressure fall, the liquid run out and the vapour phase that follows, the O/F shift and the N2O hazard flags. The library has no N2O/HTPB regression law yet: the app uses a GOX/HTPB law and says so (ESTIMATE).",
+   "motor": "N2O/HTPB hybrid, solved by this app",
+   "modules": [
+    "thermo",
+    "hybrid"
+   ],
+   "third_party": [],
+   "feed": "n2o_blowdown",
+   "own_data": true,
+   "task": "T20",
+   "sources": [
+    "Zilliac, G. and Karabeyoglu, M. A., 'Hybrid rocket fuel regression rate data and modeling', AIAA 2006-4504, Table 2 (law ZK06-02, GOX/HTPB), as shipped in data/regression_laws.json (V-HYB-06)",
+    "N2O properties: CoolProp 8.0.0 (Lemmon, E. W. and Span, R., J. Chem. Eng. Data 51(3), 785-850, 2006), checked against the NIST Chemistry WebBook (V-HYB-03)"
+   ]
+  },
+  {
+   "id": "hybrid-gox-htpb-regulated",
+   "file": "hybrid-gox-htpb-regulated.rocketstudio",
+   "level": "motor only",
+   "difficulty": "intermediate",
+   "tutorial": null,
+   "title": "Regulated GOX hybrid (HTPB grain)",
+   "description": "Gaseous oxygen from a 20 L bottle through a regulator at 6 MPa into a 90 mm HTPB grain: the classic lab hybrid. The regression law was measured with GOX on HTPB, so the regression result is checked against its tested flux range (OUTSIDE VALIDATED RANGE if the run leaves it).",
+   "motor": "GOX/HTPB hybrid, solved by this app",
+   "modules": [
+    "thermo",
+    "hybrid"
+   ],
+   "third_party": [],
+   "feed": "gox_regulated",
+   "own_data": true,
+   "task": "T20",
+   "sources": [
+    "Zilliac, G. and Karabeyoglu, M. A., 'Hybrid rocket fuel regression rate data and modeling', AIAA 2006-4504, Table 2 (law ZK06-02, GOX/HTPB), as shipped in data/regression_laws.json (V-HYB-06)"
+   ]
+  },
+  {
+   "id": "three-stage-model",
+   "file": "three-stage-model.rocketstudio",
+   "level": "model rocket",
+   "difficulty": "intermediate",
+   "tutorial": null,
+   "title": "Three-stage model rocket",
+   "description": "A small cardboard rocket with three stages. Watch the event bar: each stage burns out, drops away and lights the next one; the dropped stages tumble down on their own (estimate) and the last stage lands on its parachute. Change a stage's ignition delay or separation in the Designer and fly it again.",
+   "motor": "Three example motors made up for this project",
+   "modules": [
+    "design",
+    "motor_library",
+    "aero",
+    "recovery",
+    "flight"
+   ],
+   "third_party": [],
+   "own_data": true,
+   "task": "T23"
+  }
+ ]
+}

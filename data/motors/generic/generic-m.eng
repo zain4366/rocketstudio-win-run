@@ -1,0 +1,39 @@
+; generic - not a real product: solved from data/motors/generic/generic-m.json (Generic M (98 mm, 3 BATES KNSB))
+; RocketStudio 0.0.0 solid motor, ESTIMATE (predicted, not a certified motor)
+; thermo source: Embedded table (KNSB): NASA CEA 3.3.4, shifting equilibrium, infinite-area combustor, 16 x 10 grid computed by tools/t7/make_tables.py --cea; includes
+; total impulse 7551.8 N s, burn time 3.899 s, class M 1937
+; dry mass: entered
+GEN-M 98.00 750.0 P 5.8091 9.8091 Generic
+   0.0008 23.497
+   0.0034 1153.667
+   0.0052 1403.679
+   0.0157 1604.812
+   0.1083 1640.354
+   0.3786 1730.921
+   0.7187 1829.193
+   0.9893 1895.040
+   1.1207 1923.096
+   1.3451 1965.045
+   1.6159 2005.762
+   1.9564 2041.597
+   2.2273 2057.906
+   2.4982 2063.417
+   2.6994 2060.523
+   2.8387 2055.030
+   3.0632 2040.173
+   3.1948 2028.017
+   3.3340 2012.366
+   3.5584 1981.136
+   3.8292 1933.549
+   3.8601 1927.420
+   3.8679 1925.865
+   3.8716 1506.080
+   3.8753 1162.389
+   3.8790 880.999
+   3.8827 650.616
+   3.8882 380.922
+   3.8919 241.187
+   3.8956 126.783
+   3.8990 41.268
+   3.9029 0.000
+;

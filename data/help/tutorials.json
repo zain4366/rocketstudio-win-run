@@ -1,0 +1,62 @@
+{
+ "description": "Tutorials (HLP-03; T18): one per v0.1 example project (SH-09, examples/index.json). Each step names the page (nav.js id), what to do and, where it helps, the keys (every step can be done with the keyboard: Tab, Enter, Alt+number for the sidebar pages in order, Ctrl+Enter for the page's primary button). verify_T18 E5 checks every page and named control exists.",
+ "tutorials": [
+  {
+   "id": "tut-l1", "example": "l1-generic-h", "title": "L1 certification flight on an H motor",
+   "summary": "Open a finished L1 rocket, check that it is stable and leaves the rail fast enough, fly it and print the flight card.",
+   "steps": [
+    {"page": "home", "text": "On Home, under Examples, open \"L1 certification rocket (H motor)\". It opens as a new, unsaved project with inputs only.", "controls": ["home-examples"], "keys": "Tab to the card, Enter"},
+    {"page": "designer", "text": "The Rocket Designer shows the rocket to scale with its CG and CP. The stability margin should be between 1 and 3 calibers; the bar under the side view says where it sits against your Settings > Safety checks limits.", "keys": "Alt+number of Rocket Designer"},
+    {"page": "flight", "text": "On Flight, check the launch site, the 1.83 m rail and the wind layers, then press Run flight. Read the apogee, the rail-exit speed (at least 15 m/s is the usual guideline) and the landing distance.", "controls": ["fl-rail-card", "fl-wind-card"], "keys": "Ctrl+Enter"},
+    {"page": "structures", "text": "On Structures & Recovery, Recovery tab: the single parachute opens at apogee; the descent rate should be 4.5 to 6 m/s for a rocket this size.", "controls": ["sr-dev-card"]},
+    {"page": "certification", "text": "On Certification & Competition, choose your organisation and L1: the H motor is inside the L1 classes. Guidance only: check your organisation's current rules.", "controls": ["cert-org"]},
+    {"page": "flight-card", "text": "On Flight Card, fill in your name and the site, then export the card as a PDF for the RSO.", "controls": ["fc-export"]}
+   ]
+  },
+  {
+   "id": "tut-l2", "example": "l2-generic-j", "title": "L2 rocket on a J motor with dual deployment",
+   "summary": "A drogue at apogee and the main at 200 m: see how the two descent rates and the wind set the landing distance.",
+   "steps": [
+    {"page": "home", "text": "On Home, open the example \"L2 certification rocket (J motor, dual deployment)\".", "controls": ["home-examples"], "keys": "Tab, Enter"},
+    {"page": "structures", "text": "On Structures & Recovery, Recovery tab: the drogue is set to open at apogee and the main at 200 m above the ground. Change the main altitude to 300 m and watch Flight turn Stale; undo with Ctrl+Z.", "controls": ["sr-dev-card"], "keys": "Ctrl+Z"},
+    {"page": "flight", "text": "On Flight, press Run flight. On the Trajectory tab the descent has two slopes: fast under the drogue, slow under the main.", "keys": "Ctrl+Enter, then Ctrl+Tab for the tabs"},
+    {"page": "monte-carlo", "text": "On Monte Carlo, run 100 flights to see the landing ellipse in the wind.", "controls": ["mc-run"], "keys": "Ctrl+Enter"},
+    {"page": "reports", "text": "On Reports, pick the flight report and export it as a PDF.", "controls": ["rp-export"], "keys": "Ctrl+Enter"}
+   ]
+  },
+  {
+   "id": "tut-l3", "example": "l3-generic-m", "title": "L3 rocket on an M motor",
+   "summary": "A 152 mm fibreglass rocket close to Mach 1: check Max-Q, the fin flutter margin and the landing spread before the L3 paperwork.",
+   "steps": [
+    {"page": "home", "text": "On Home, open \"L3 certification rocket (M motor, dual deployment)\".", "controls": ["home-examples"], "keys": "Tab, Enter"},
+    {"page": "flight", "text": "On Flight, press Run flight. The maximum Mach is close to 1: the flight warnings say when a method changes near Mach 0.8.", "keys": "Ctrl+Enter"},
+    {"page": "structures", "text": "On Structures & Recovery, solve and read the Loads and Fin flutter tabs: the flutter margin uses the Max-Q of this flight.", "keys": "Ctrl+Enter, Ctrl+Tab"},
+    {"page": "aero", "text": "On Aerodynamics, the Drag breakdown tab shows where the drag comes from at Mach 0.3 and at the maximum Mach.", "keys": "Ctrl+Enter"},
+    {"page": "certification", "text": "On Certification & Competition, choose L3: the checklist lists what an L3 usually needs (for example a technical advisor's sign-off); tick what the app cannot check.", "controls": ["cert-org"]},
+    {"page": "reports", "text": "On Reports, export the design review as a PDF for your technical advisors.", "controls": ["rp-export"]}
+   ]
+  },
+  {
+   "id": "tut-knsb", "example": "knsb-dual-deploy", "title": "Your own KNSB motor in a dual-deployment rocket",
+   "summary": "The motor, the rocket and the flight all come from this project: solve the motor, see it in the rocket, fly, export.",
+   "steps": [
+    {"page": "home", "text": "On Home, open \"KNSB motor with dual deployment\". The app opens it on the Solid Motor page.", "controls": ["home-examples"], "keys": "Tab, Enter"},
+    {"page": "solid", "text": "On Solid Motor, the four BATES grains, the nozzle and the KNSB burn-rate law are set. Press Solve: read the total impulse, the motor class, the peak pressure and the Kn curve.", "keys": "Ctrl+Enter"},
+    {"page": "designer", "text": "On Rocket Designer, the motor mount now holds this project's motor (\"project:solid\"): the CG and the stability margin include its mass.", "keys": "Alt+number of Rocket Designer"},
+    {"page": "flight", "text": "On Flight, press Run flight. Change a grain length on Solid Motor and come back: Flight is Stale until you run it again.", "keys": "Ctrl+Enter"},
+    {"page": "reports", "text": "On Reports, export the solid motor report or the flight report as a PDF.", "controls": ["rp-export"], "keys": "Ctrl+Enter"}
+   ]
+  },
+  {
+   "id": "tut-valetudo", "example": "rocketpy-valetudo", "title": "A RocketPy validated flight: Valetudo",
+   "summary": "Projeto Jupiter's Valetudo (LASC 2019), one of RocketPy's published validation flights, rebuilt in this app's model. Its thrust curve, drag tables and geometry come from RocketPy's repository (MIT licence); see Help > About.",
+   "steps": [
+    {"page": "home", "text": "On Home, open \"A RocketPy validated flight: Valetudo (2019)\".", "controls": ["home-examples"], "keys": "Tab, Enter"},
+    {"page": "flight", "text": "On Flight, press Run flight. The apogee should be about 815 m above the ground.", "keys": "Ctrl+Enter"},
+    {"page": "help", "text": "On Help > Validation, find V-FLT-03: RocketPy's published apogee is 815.26 m and the measured flight reached about 860 m (rounded; the flight recordings were lost). Our pipeline must stay within 0.5 % of the published numbers.", "controls": ["val-search"]},
+    {"page": "designer", "text": "On Rocket Designer, the rebuilt rocket carries its measured mass and inertia in one mass component, the way a team enters measured mass properties; the other parts weigh nothing on purpose.", "keys": "Alt+number of Rocket Designer"},
+    {"page": "help", "text": "On Help > About, the licences list shows where every piece of this example's data comes from.", "controls": ["help-licences"]}
+   ]
+  }
+ ]
+}
