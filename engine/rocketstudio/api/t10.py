@@ -314,12 +314,20 @@ def motors_use(sc: Any, body: dict) -> dict:
 
 # ------------------------------------------------------------------------------ online data (SET-06)
 
+def _weather_sources(sc: Any) -> dict:
+    """What was downloaded from each weather and terrain source (T25, SET-06)."""
+    from ..net import BUTTONS
+    from ..weather.cache import Cache
+    have = Cache(sc.user_dir).summary()
+    return {b["source"]: have.get(b["source"]) or {"files": 0, "bytes": 0, "last_download_utc": None} for b in BUTTONS.values() if b["source"] != "thrustcurve"}
+
+
 def online_status(sc: Any) -> dict:
     from ..motors import thrustcurve
     from ..net import BUTTONS, read_log
     st = state(sc)
     return {**st.online.get(), "buttons": {k: {"label": v["label"], "hosts": list(v["hosts"]), "adr": v["adr"]} for k, v in BUTTONS.items()},
-            "sources": {"thrustcurve": thrustcurve.status(st.library)}, "net_log": read_log(st.online),
+            "sources": {"thrustcurve": thrustcurve.status(st.library), **_weather_sources(sc)}, "net_log": read_log(st.online),
             "last_download": st.last_download,
             "note": "Online data is OFF by default. When it is on, nothing is sent until you press a Download button."}
 

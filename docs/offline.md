@@ -19,6 +19,18 @@ each file's licence and source (`cache/thrustcurve/manifest.json`); they are nev
 Every release is checked with a packet and per-process network capture while the app tours itself
 with Wi-Fi on (`tools/offline_check.ps1`, verify_T2 K5, verify_T6 O1).
 
+## Plugins and AI agents (T25, ADR-025)
+
+Python plugins and the server for AI agents are off on every new installation, and a settings file you import cannot switch them on.
+
+- A plugin runs in a process of its own in which every connection, name look-up and new program is refused and noted in the result. This stops
+  mistakes and simple misuse; it is not a wall against a file written to break out, so read a file before you trust it (`docs/plugins.md`).
+- The agent server listens on 127.0.0.1 only and needs a key. It opens no connection of its own. What an AI program does with the answers it
+  gets, for example sending them to its own service, is outside the app (`docs/agents.md`).
+
+The network capture of T25 has both switched on, with a plugin that tries to reach other computers in five ways: no packet left the machine
+(tools/t25/capture.py, verify_T25 O1).
+
 ## Named platform exceptions
 
 | ID | What | Why it is not blocked | Decided |

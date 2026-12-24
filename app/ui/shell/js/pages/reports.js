@@ -14,6 +14,7 @@ import { banner, toast, toastError } from "../components/toast.js";
 import { api } from "../api.js";
 import { onProject } from "../project.js";
 import { onPrefs } from "../prefs.js";
+import { openPage } from "../search.js";
 import { renderDoc, thumbnails } from "./report_view.js";
 
 const note = (kind, text, id) => { const b = banner(kind, text); if (id) b.id = id; return b; };   // a banner with an id (e2e)
@@ -26,7 +27,7 @@ export function reportsPage(id, p) {
   const frame = pageFrame(id, { tabs: p.tabs, inputs: inputsHost, results: h("div.sheet-stack", Object.values(sheets)), onTab: (i, t) => show(t) });
   const badgeHost = h("div.state-badges");
   frame.badgeRow.prepend(badgeHost);
-  const S = { kinds: [], kind: "flight", order: {}, on: {}, cover: { author: "", organisation: "", date: "" }, page_size: "A4", diffWith: "undo:1",
+  const S = { kinds: [], kind: "flight", order: {}, on: {}, cover: { author: "", organisation: "", date: "" }, page_size: "A4", stored: {}, diffWith: "undo:1",
     diffText: null, diffName: "", last: null, seq: 0, building: false, exported: null };
 
   // ------------------------------------------------------------------ builder (UX-RP1)
@@ -36,6 +37,7 @@ export function reportsPage(id, p) {
   const pageHost = h("div", { id: "rp-pagesize" });
   const diffHost = h("div", { id: "rp-diff" });
   const exportBtn = h("button.btn.primary", { type: "button", id: "rp-export", onclick: () => exportPdf() }, icon("download"), "Export PDF");
+  const htmlBtn = h("button.btn", { type: "button", id: "rp-export-html", onclick: () => exportAs("html") }, icon("file-text"), "Export HTML");
   const openBtn = h("button.btn", { type: "button", id: "rp-open", disabled: true, onclick: () => openPdf() }, icon("external-link"), "Open PDF");
   const exportNote = h("p.small.muted", { id: "rp-export-note", "aria-live": "polite" });
   inputsHost.append(
@@ -44,8 +46,8 @@ export function reportsPage(id, p) {
     card({ title: "Cover", body: [coverHost] }),
     card({ title: "Page", body: [pageHost] }),
     card({ title: "Design diff: compare with", id: "rp-diff-card", body: [diffHost] }),
-    card({ title: "Export", collapsible: false, body: [h("div.btn-row", exportBtn, openBtn), exportNote,
-      h("p.small.muted", "Light theme always; plots as vectors; fonts embedded. The file is written to the app's export folder.")] }));
+    card({ title: "Export", collapsible: false, body: [h("div.btn-row", exportBtn, openBtn, htmlBtn), exportNote,
+      h("p.small.muted", "Light theme always; plots as vectors; fonts embedded. The file is written to the app's export folder. The HTML report is one file that opens in any browser without the app and without a network.")] }));
 
   function kindPicker() {
     const sel = h("select.unit-select.rp-kind-select", { id: "rp-kind-select", "aria-label": "Report kind" },
@@ -57,8 +59,9 @@ export function reportsPage(id, p) {
   function sectionsOf(kind) {
     const k = S.kinds.find((x) => x.id === kind);
     if (!k) return [];
-    if (!S.order[kind]) S.order[kind] = k.sections.map((s) => s.id);
-    if (!S.on[kind]) S.on[kind] = new Set(k.sections.map((s) => s.id));
+    const all = k.sections.map((s) => s.id), kept = (S.stored[kind] || all).filter((s) => all.includes(s));   // T25: the project's own choice, or the one new projects start with
+    if (!S.order[kind]) S.order[kind] = [...kept, ...all.filter((s) => !kept.includes(s))];
+    if (!S.on[kind]) S.on[kind] = new Set(kept);
     const byId = Object.fromEntries(k.sections.map((s) => [s.id, s]));
     return S.order[kind].map((sid) => byId[sid]).filter(Boolean);
   }
@@ -69,6 +72,7 @@ export function reportsPage(id, p) {
     if (j < 0 || j >= o.length) return;
     [o[i], o[j]] = [o[j], o[i]];
     renderSections();
+    keepSections();
     rebuild();
     const li = secHost.children[j];
     if (li) li.querySelector("input").focus();
@@ -79,7 +83,7 @@ export function reportsPage(id, p) {
     let dragFrom = null;
     put(secHost, ...list.map((s, i) => {
       const cb = h("input", { type: "checkbox", id: `rp-sec-${s.id}`, checked: S.on[S.kind].has(s.id) || null });
-      cb.addEventListener("change", () => { if (cb.checked) S.on[S.kind].add(s.id); else S.on[S.kind].delete(s.id); rebuild(); });
+      cb.addEventListener("change", () => { if (cb.checked) S.on[S.kind].add(s.id); else S.on[S.kind].delete(s.id); keepSections(); rebuild(); });
       cb.addEventListener("keydown", (e) => { if (e.altKey && (e.key === "ArrowUp" || e.key === "ArrowDown")) { e.preventDefault(); move(S.kind, i, e.key === "ArrowUp" ? -1 : 1); } });
       const li = h("li.rp-sec", { draggable: "true", dataset: { id: s.id } }, h("span.rp-grip", { "aria-hidden": "true" }, icon("grip-vertical")),
         h("label", { for: `rp-sec-${s.id}` }, cb, s.title),
@@ -88,9 +92,16 @@ export function reportsPage(id, p) {
       li.addEventListener("dragstart", (e) => { dragFrom = i; e.dataTransfer.effectAllowed = "move"; });
       li.addEventListener("dragover", (e) => { e.preventDefault(); li.classList.add("drop"); });
       li.addEventListener("dragleave", () => li.classList.remove("drop"));
-      li.addEventListener("drop", (e) => { e.preventDefault(); li.classList.remove("drop"); if (dragFrom !== null && dragFrom !== i) { const o = S.order[S.kind]; const [x] = o.splice(dragFrom, 1); o.splice(i, 0, x); renderSections(); rebuild(); } });
+      li.addEventListener("drop", (e) => { e.preventDefault(); li.classList.remove("drop"); if (dragFrom !== null && dragFrom !== i) { const o = S.order[S.kind]; const [x] = o.splice(dragFrom, 1); o.splice(i, 0, x); renderSections(); keepSections(); rebuild(); } });
       return li;
     }));
+  }
+
+  /** The chosen sections stay with the project; the full list in its own order is stored as nothing. */
+  function keepSections() {
+    const k = S.kinds.find((x) => x.id === S.kind), now = sectionsOf(S.kind).map((s) => s.id).filter((s) => S.on[S.kind].has(s));
+    if (now.join() === k.sections.map((s) => s.id).join() || !now.length) delete S.stored[S.kind]; else S.stored[S.kind] = now;
+    S.saving = api.post("/v1/reports/settings", { sections: S.stored }).catch(() => { /* kept on the page */ });
   }
 
   function renderCover() {
@@ -100,7 +111,7 @@ export function reportsPage(id, p) {
       return h("div.field", h("label.field-label", { for: `rp-cover-${key}` }, label), i);
     };
     put(coverHost, f("author", "Author", "your name"), f("organisation", "Organisation", "team, club or school"),
-      f("date", "Date on the cover", "today if empty"), h("p.small.muted", "A logo on the cover is not in v0.1: the reports place no images (vectors only)."));
+      f("date", "Date on the cover", "today if empty"), h("p.small.muted", "The logo and what new projects start with are in ", h("button.link-btn", { type: "button", id: "rp-to-settings", onclick: () => openPage("settings", "Reports") }, "Settings, Reports"), "."));
   }
 
   function renderPageSize() {
@@ -134,8 +145,9 @@ export function reportsPage(id, p) {
     return b;
   }
 
-  async function saveSettings() {
-    try { await api.post("/v1/reports/settings", { cover: Object.fromEntries(Object.entries(S.cover).filter(([, v]) => v)), page_size: S.page_size }); } catch (_) { /* kept on the page */ }
+  function saveSettings() {
+    S.saving = api.post("/v1/reports/settings", { cover: Object.fromEntries(Object.entries(S.cover).filter(([, v]) => v)), page_size: S.page_size }).catch(() => { /* kept on the page */ });
+    return S.saving;
   }
 
   // ------------------------------------------------------------------ preview (UX-RP2)
@@ -193,15 +205,22 @@ export function reportsPage(id, p) {
   }
   const rebuildSoon = debounce(() => { if (!frame.el.hidden) rebuild(); }, 250);
 
-  async function exportPdf() {
+  const exportPdf = () => exportAs("pdf");
+  async function exportAs(format) {
     try {
-      const r = await api.post("/v1/reports/export", body());
+      const r = await api.post("/v1/reports/export", { ...body(), format });
+      if (format === "html") {                   // T25 (RPT-05): one file, nothing beside it
+        exportNote.textContent = `Saved ${r.name} (one file, ${Math.round(r.bytes / 1024)} kB) in the export folder.`;
+        setLastAction(`Report exported: ${r.name}`);
+        toast("success", "HTML report exported", { message: r.path });
+        return r;
+      }
       S.exported = r;
       exportNote.textContent = `Saved ${r.name} (${r.pages} page${r.pages === 1 ? "" : "s"}) in the export folder.`;
       setLastAction(`Report exported: ${r.name}`);
       toast("success", "PDF exported", { message: r.path });
       return r;
-    } catch (e) { toastError("The PDF was not written", e); return null; }
+    } catch (e) { toastError(`The ${format === "html" ? "HTML report" : "PDF"} was not written`, e); return null; }
   }
 
   function openPdf() {
@@ -218,7 +237,8 @@ export function reportsPage(id, p) {
       if (!S.kinds.length) S.kinds = (await api.get("/v1/reports/kinds")).kinds;
       const st = (await api.get("/v1/reports/settings")).reports || {};
       S.cover = { author: "", organisation: "", date: "", ...(st.cover || {}) };
-      if (st.page_size) S.page_size = st.page_size;
+      S.page_size = st.page_size || "A4";
+      if (JSON.stringify(st.sections || {}) !== JSON.stringify(S.stored)) { S.stored = st.sections || {}; S.order = {}; S.on = {}; }
     } catch (e) { put(previewHost, banner("error", errText(e))); return; }
     kindPicker();
     renderSections();
@@ -228,13 +248,32 @@ export function reportsPage(id, p) {
     rebuild();
   }
 
+  /** T25: the settings lie in the project, so another project, an undo or the settings page can change them behind this page. */
+  async function follow() {
+    if (!S.kinds.length) return;
+    try {
+      await S.saving;
+      const st = (await api.get("/v1/reports/settings")).reports || {};
+      const cover = { author: "", organisation: "", date: "", ...(st.cover || {}) }, size = st.page_size || "A4", stored = st.sections || {};
+      if (JSON.stringify([cover.author, cover.organisation, cover.date, size, stored]) !== JSON.stringify([S.cover.author, S.cover.organisation, S.cover.date, S.page_size, S.stored])) {
+        if (JSON.stringify(stored) !== JSON.stringify(S.stored)) { S.stored = stored; S.order = {}; S.on = {}; }
+        S.cover = cover;
+        S.page_size = size;
+        renderSections();
+        renderCover();
+        renderPageSize();
+      }
+    } catch (_) { /* the preview below says what is wrong */ }
+    rebuildSoon();
+  }
+
   sheets.Builder.prepend(h("p.small.muted.rp-hint", "The preview is the PDF: the same numbers on the same pages. Click a page picture to jump to it."));
   previewHost.append(emptyState({ iconName: "file-text", text: "Building the preview…" }));
   load();
-  onProject(() => rebuildSoon());
-  onPrefs((pp, changed) => { if (changed.some((k) => ["unit_system", "unit_overrides", "sci_notation"].includes(k))) rebuildSoon(); });
-  const pg = { el: frame.el, frame, tab: "Builder", state: S, rebuild, exportPdf, body, setKind: (k) => { S.kind = k; kindPicker(); renderSections(); renderDiff(); return rebuild(); },
-    onVisible: (on) => { if (on && S.kinds.length) rebuildSoon(); },
+  onProject(() => follow());
+  onPrefs((pp, changed) => { if (changed.some((k) => ["unit_system", "unit_overrides", "sci_notation", "decimals"].includes(k))) rebuildSoon(); });
+  const pg = { el: frame.el, frame, tab: "Builder", state: S, rebuild, exportPdf, exportAs, body, setKind: (k) => { S.kind = k; kindPicker(); renderSections(); renderDiff(); return rebuild(); },
+    onVisible: (on) => { if (on) follow(); },
     get primary() { return { text: "Export PDF", run: () => exportPdf().then(() => ({ finished: true, state: "done", fraction: 1, onUpdate: () => {}, cancel: () => {}, done: Promise.resolve() })) }; } };
   window.__reports = pg;                  // e2e hook (tools/t17/e2e_T17.cjs); same origin only
   return pg;

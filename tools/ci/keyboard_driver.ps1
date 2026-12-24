@@ -6,35 +6,6 @@
 param([Parameter(Mandatory = $true)][string]$Record, [Parameter(Mandatory = $true)][string]$ShotDir, [int]$StartTimeoutSec = 1500)
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing, UIAutomationClient, UIAutomationTypes
-Add-Type @'
-using System; using System.Runtime.InteropServices; using System.Text;
-public static class Front {
-    [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
-    [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
-    [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int cmd);
-    [DllImport("user32.dll")] static extern bool BringWindowToTop(IntPtr h);
-    [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
-    [DllImport("user32.dll")] static extern bool AttachThreadInput(uint a, uint b, bool on);
-    [DllImport("kernel32.dll")] static extern uint GetCurrentThreadId();
-    [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int GetClassName(IntPtr h, StringBuilder s, int n);
-    [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int GetWindowText(IntPtr h, StringBuilder s, int n);
-    [DllImport("user32.dll")] static extern void keybd_event(byte vk, byte scan, uint flags, UIntPtr extra);
-    // the front window's own thread may hand the front on, so this thread shares its input for the call
-    public static void FromFront(IntPtr h) {
-        uint pid, t = GetWindowThreadProcessId(GetForegroundWindow(), out pid), me = GetCurrentThreadId();
-        bool on = t != 0 && t != me && AttachThreadInput(me, t, true);
-        BringWindowToTop(h); SetForegroundWindow(h);
-        if (on) AttachThreadInput(me, t, false);
-    }
-    // a program that sent the last key press may bring a window forward
-    public static void AfterKey(IntPtr h) { keybd_event(0x12, 0, 0, UIntPtr.Zero); keybd_event(0x12, 0, 2, UIntPtr.Zero); SetForegroundWindow(h); }
-    public static string Name() {
-        IntPtr h = GetForegroundWindow(); uint pid; GetWindowThreadProcessId(h, out pid);
-        var c = new StringBuilder(200); var t = new StringBuilder(200); GetClassName(h, c, 200); GetWindowText(h, t, 200);
-        return c + " '" + t + "' of process " + pid;
-    }
-}
-'@
 New-Item -ItemType Directory -Force -Path $ShotDir | Out-Null
 $shell = New-Object -ComObject WScript.Shell
 function Log([string]$m) { Write-Output ("{0} {1}" -f (Get-Date -Format 'HH:mm:ss'), $m) }
@@ -54,19 +25,6 @@ function Wait-Step([string]$s, [int]$sec) {
 }
 function Focused { try { [System.Windows.Automation.AutomationElement]::FocusedElement.Current } catch { $null } }
 function Keys([string]$k, [int]$ms = 300) { [System.Windows.Forms.SendKeys]::SendWait($k); Start-Sleep -Milliseconds $ms }
-# Windows lets a program in the background only flash its taskbar button instead of coming to the front, and AppActivate says True all the
-# same. So Windows is asked which window is in front, and the app's is brought there; no pointer input, and nothing goes to the app itself.
-function To-Front($p) {
-    $h = $p.MainWindowHandle
-    $ways = { [void]$shell.AppActivate($p.Id) }, { [Front]::AfterKey($h) }, { [Front]::FromFront($h) }, { [void][Front]::ShowWindow($h, 6); Start-Sleep -Milliseconds 500; [void][Front]::ShowWindow($h, 9) }
-    for ($n = 0; $n -lt 12; $n++) {
-        if ([Front]::GetForegroundWindow() -eq $h) { Log "the app's window is in front (after $n tries)"; return }
-        Log "in front: $([Front]::Name())"
-        . $ways[$n % $ways.Count]
-        Start-Sleep -Seconds 1
-    }
-    throw "the app's window did not come to the front"
-}
 function Palette([string]$text) { Keys '^k' 900; Keys $text 900; Keys '{ENTER}' 2500 }
 
 $t = [Diagnostics.Stopwatch]::StartNew()
@@ -76,7 +34,7 @@ try {
     Start-Sleep -Seconds 6
     $proc = Get-Process -Name 'rocketstudio' | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
     if (-not $proc) { throw 'no app window' }
-    To-Front $proc
+    Log "window active: $($shell.AppActivate($proc.Id))"
     Start-Sleep -Seconds 1
     Shot '0-home'
     $found = $false

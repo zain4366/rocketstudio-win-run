@@ -1,9 +1,7 @@
 # clear_screen.ps1 - on a GitHub Windows machine, before the app is started: Windows' message about the machine's paging file ("System
 # Properties") is closed, because it holds the keyboard, and every window is minimised. The screen becomes 1920 x 1080: at the machine's own
 # 1024 x 768 the app's window covers all of it, so the mouse cursor has no place outside the window (tools/t18/park_cursor.ps1).
-# Called by tools/ci/win_check.py. With -KeepWindows nothing is minimised (T18's walkthrough): with
-# everything minimised the desktop is in front, and Windows may leave an app that a script starts behind it, without the keyboard.
-param([switch]$KeepWindows)
+# Called by tools/ci/win_check.py.
 Add-Type -Namespace Screen -Name User32 -MemberDefinition @'
 [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern IntPtr FindWindow(string cls, string title);
 [DllImport("user32.dll")] public static extern bool PostMessage(IntPtr hWnd, uint msg, IntPtr w, IntPtr l);
@@ -25,7 +23,7 @@ for ($i = 0; $i -lt 40 -and $quiet -lt 6; $i++) {
     }
     Start-Sleep -Milliseconds 500
 }
-if (-not $KeepWindows) { (New-Object -ComObject Shell.Application).MinimizeAll() }
+(New-Object -ComObject Shell.Application).MinimizeAll()
 Start-Sleep 2
 Write-Host 'windows with a title:'
 Get-Process | Where-Object { $_.MainWindowTitle } | ForEach-Object { Write-Host "  $($_.ProcessName): $($_.MainWindowTitle)" }

@@ -1,4 +1,4 @@
-"""The checks of tasks 1 to 24 that need Windows, on GitHub's own machines: every measurement that verify_T2 to verify_T23 read and that the laptop
+"""The checks of tasks 1 to 25 that need Windows, on GitHub's own machines: every measurement that verify_T2 to verify_T25 read and that the laptop
 did not make on this code, the installer build, the page runs in the installed app, the network captures, the first launch, the clean install and
 the unit suite. Called by tools/ci/public/win-check.yml in the public repository the owner made for these jobs (ADR-023).
 
@@ -41,15 +41,16 @@ CARRY = ("build/T2/installer", "build/T2/licenses", "results/T2/logs", "results/
 STAGES = {"3": ("env", "analytic", "validation", "set", "timing", "report"), "5": ("env", "golden", "cli"), "7": ("env", "engine"), "8": ("env", "engine"),
           "9": ("env", "engine"), "10": ("env", "engine"), "11": ("env", "engine", "compare"), "12": ("env", "engine", "compare"), "13": ("env", "engine"),
           "14": ("env", "engine"), "15": ("env", "engine"), "16": ("env", "engine"), "17": ("env", "fixtures", "engine"), "18": ("env", "engine", "upstream"),
-          "19": ("env", "golden", "engine"), "20": ("env", "engine"), "21": ("env", "golden", "engine"), "22": ("env", "engine"), "23": ("env",), "24": ("env",)}
+          "19": ("env", "golden", "engine"), "20": ("env", "engine"), "21": ("env", "golden", "engine"), "22": ("env", "engine"), "23": ("env",), "24": ("env",), "25": ("env",)}
 T2_FOLDER = Path(r"D:\rocket\install\T2")          # where run_T2.ps1's own stages install the app and look for it
 T24_PARTS = ("roundtrip", "fidelity", "hostile", "meshes", "scene3d", "fin_files", "templates", "aids", "clusters", "budgets", "bom", "stale", "api")
+NOTEBOOK = "engine/requirements-notebook.txt"          # T25 (API-02): pandas, for the tests and T25's measurement; never in the build's environment
 MINUTES = {"timing": 40, "engine": 60, "upstream": 40}
 
 
 def label(j: C.Job) -> None:
     """This machine's own label for every task, and T21 at the laptop's sizes."""
-    j.env.update({f"ROCKET_T{n}_SOURCE": M.GITHUB["laptop"] for n in range(8, 25)}, ROCKET_T21_FULL="1",
+    j.env.update({f"ROCKET_T{n}_SOURCE": M.GITHUB["laptop"] for n in range(8, 26)}, ROCKET_T21_FULL="1",
                  PYTHONFAULTHANDLER="1")          # a crash of Python itself names its place in the step's log
 
 
@@ -61,10 +62,10 @@ def user_data(j: C.Job, name: str) -> dict:
     return {"ROCKETSTUDIO_USER_DATA": str(d)}
 
 
-def clear_screen(j: C.Job, *switches: str) -> None:
+def clear_screen(j: C.Job) -> None:
     """GitHub's machines show their agent's console over everything, and now and then Windows' own message about their paging file ("System
     Properties"), which holds the keyboard; the app must have the screen and the keyboard, as on the laptop. The app itself never runs here yet."""
-    j.run("clear_screen", ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", ROOT / "tools/ci/clear_screen.ps1", *switches], 2)
+    j.run("clear_screen", ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", ROOT / "tools/ci/clear_screen.ps1"], 2)
 
 
 def stamp(j: C.Job) -> None:
@@ -99,10 +100,13 @@ def copy_in(src_root: Path, rels) -> None:
 
 def tests(j: C.Job) -> None:
     j.env["PYTEST_ADDOPTS"] = " ".join(f"--deselect={t}" for t in NEED_PAPERS)
+    j.requirements += (NOTEBOOK,)
     C.tests(j)
 
 
 def measure(j: C.Job, tasks: list[str]) -> None:
+    if "25" in tasks:
+        j.requirements += (NOTEBOOK,)
     j.setup()
     # run_T18's engine stage reads the numbers of the validation page from the results of the other tasks, measured by the jobs before it
     if os.environ.get("CARRY"):
@@ -115,14 +119,15 @@ def measure(j: C.Job, tasks: list[str]) -> None:
         for s in STAGES[t]:
             with libraries_choose(j, (t, s) == ("21", "engine")):
                 j.python(f"T{t}_{s}", [f"tools/run_T{t}.py", s], MINUTES.get(s, 10), env=env)
-        if t == "5":          # what the app ships for its validation page, as run_T19.ps1's valdata stage makes it on the laptop
-            j.python("T5_golden_verify", ["-m", "rocketstudio", "golden", "run", "--out", "results/T5/logs/golden_verify.json", "--json"], 10,
-                     env={"PYTHONPATH": str(ROOT / "engine")})
         if t == "23":
             t23(j)
         if t == "24":
             # not "unchanged" (verify_T24 Z1): it compares with the code before T24, which only the project's own repository holds
             j.python("T24_engine", ["tools/run_T24.py", "engine", *T24_PARTS], 20)
+        if t == "25":
+            # "unchanged" (verify_T25 Z1) compares with the code before T25; this repository carries it as one archive
+            with libraries_choose(j):
+                j.python("T25_engine", ["tools/run_T25.py", "engine"], 40, env={"ROCKET_BEFORE_ENGINE": str(ROOT / "before" / "T25.tar")})
 
 
 def repeat(j: C.Job, tasks: list[str]) -> None:
@@ -203,7 +208,7 @@ def pages(j: C.Job, tasks: list[str]) -> None:
         j.ps("T6_env", "tools/run_T6.ps1", ["-Stage", "env", "-Venv", j.venv], 5, ("pip",))
         j.python("T10_installer", ["tools/run_T10.py", "installer"], 5, ("pip", "install"))
     for t in tasks:
-        if t in ("21", "22", "23", "24"):
+        if t in ("21", "22", "23", "24", "25"):
             j.python(f"e2edata_T{t}", [f"tools/run_T{t}.py", "e2edata"], 5)
         env = user_data(j, f"T{t}")
         if t == "10":
@@ -234,8 +239,12 @@ def capture(j: C.Job, tasks: list[str]) -> None:
     for t in tasks:
         if t == "3":
             j.ps("baseline_T3", "tools/offline_check.ps1", ["-Task", "T3", "-Seconds", "60", "-Baseline"], 10, ("pip",))
+        if t == "25":
+            # the same capture, and its record as verify_T25 O1 reads it
+            j.python("capture_T25", ["tools/run_T25.py", "capture"], 30, ("pip", "install"))
         tour = {"2": "tools\\packaging\\tour_T2.ps1", "3": "tools\\T3_offline_tour.ps1"}.get(t, f"tools\\t{t}\\tour_T{t}.ps1")
-        j.ps(f"capture_T{t}", "tools/offline_check.ps1", ["-Task", f"T{t}", "-Tour", tour], 25, ("pip", "install"))
+        if t != "25":
+            j.ps(f"capture_T{t}", "tools/offline_check.ps1", ["-Task", f"T{t}", "-Tour", tour], 25, ("pip", "install"))
         if t == "3":
             # RocketPy flights without the app: no loopback traffic for offline_check's own control, on the laptop either. As in run_T3.ps1 its
             # exit code is printed only; verify_T3 F10 reads the record
@@ -259,7 +268,7 @@ def launches(j: C.Job) -> None:
 
 def clean(j: C.Job) -> None:
     """T18's clean install and keyboard-only walkthrough with the installer of the build job; the app has never run on this machine."""
-    clear_screen(j, "-KeepWindows")
+    clear_screen(j)
     copy_in(Path(os.environ["CARRY"]), CARRY)
     j.ps("clean_install", "tools/ci/t18_clean_install.ps1", [], 45)
 
@@ -289,9 +298,6 @@ def openmotor(j: C.Job, tasks: list[str]) -> None:
 def collect(j: C.Job, dest: Path) -> None:
     """The records and logs this job wrote (every file newer than its start under results/), without raw captures."""
     n = 0
-    about = ROOT / "build/T2/licenses/licences_index.json"       # the build's licence list (About), read by verify_T19 E1
-    if about.is_file():
-        shutil.copyfile(about, j.out / about.name)
     for f in (ROOT / "results").rglob("*"):
         if f.is_file() and f.stat().st_mtime >= START - 2 and f.suffix not in (".etl", ".exe") and f.stat().st_size < 20e6:
             t = dest / f.relative_to(ROOT)

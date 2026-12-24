@@ -25,7 +25,7 @@ Routes (T2, T6)
   -- T6: project (session.py; T5 io.project_file + core.state) -----------------------------
   GET  /v1/project/status, /v1/project/document, /v1/project/module/<id>
   POST /v1/project/new|open|demo|save|inputs|settings|undo|redo
-  POST /v1/project/solve {module}   202 {job_id} (job project.solve)
+  POST /v1/project/solve {module}   202 {job_id} (job project.solve); module "all": everything that needs it (T25)
   -- T6: UI support (ui_routes.py) ---------------------------------------------------------
   GET  /v1/units/table; POST /v1/units/format, /v1/units/parse   (T5 rocketstudio.units)
   GET/PUT /v1/prefs; GET /v1/credibility/methods; POST /v1/export/save
@@ -82,7 +82,7 @@ from . import ws as wsmod
 from .engines import EngineError, EngineManager, EngineProcess, now_ms
 from .session import ProjectSession, SessionError
 from .ui_routes import (CrashLog, Prefs, RouteError, credibility_methods, default_export_dir, diagnostics,
-                        export_save, job_demo_steps, make_solve_job, units_format, units_parse, units_table,
+                        ALL, export_save, job_demo_steps, make_solve_job, units_format, units_parse, units_table,
                         validate_demo)
 
 log = logging.getLogger("rocketstudio.api.server")
@@ -229,10 +229,14 @@ class Sidecar:
         self.job_kinds.update(t23.job_kinds(self))                                   # T23: flight.simulations, flight.avionics
         from . import t24
         self.job_kinds.update(t24.job_kinds(self))                                   # T24: design.vehicle
+        from ..core.autosave import Autosave
+        self.autosave = Autosave(self.session, self.user_dir)                        # T25 (SH-08): serve() starts it
+        self.agent = None                                                            # T25 (API-04): the agent server while it is switched on (api/t25.py)
 
     def _validate_solve(self, params: dict) -> dict:
         module = params.get("module")
-        self.session.check_solvable(module)
+        if module != ALL:                                                            # T25: everything that needs it
+            self.session.check_solvable(module)
         return {"module": module, "use_cache": bool(params.get("use_cache", True)),
                 "force": bool(params.get("force", False))}
 
@@ -252,6 +256,9 @@ class Sidecar:
         self.sweep_pool.stop()
         from . import t16
         t16.stop(self)
+        if self.agent is not None:                                                   # T25
+            self.agent.stop()
+        self.autosave.close()
 
     def token_ok(self, candidate: str | None) -> bool:
         return bool(candidate) and hmac.compare_digest(candidate.encode(), self.token.encode())
@@ -529,7 +536,10 @@ class Handler(BaseHTTPRequestHandler):
             body = self._body()
             s = sc.session
             if name == "new":
-                return self._json(200, s.new(str(body.get("name") or "Untitled")))
+                st = s.new(str(body.get("name") or "Untitled"))
+                from ..core import settings_file
+                mods, rep = settings_file.new_project_parts(sc.prefs.get())             # T25: the user's defaults (SET-03, SET-04, SET-08)
+                return self._json(200, s.start_with(mods, rep) if mods or rep else st)
             if name == "open":
                 if isinstance(body.get("path"), str) and body["path"]:
                     st = s.open_path(body["path"])
@@ -620,6 +630,10 @@ class Handler(BaseHTTPRequestHandler):
             if t18.handle(self, method, path, q):
                 return None
             return self._err(404, "NOT_FOUND", f"no route {path}")
+        from . import t25                        # T25: Home, Settings, search, autosave, plugins, the agent server, packs, FMEA, IREC checks
+        if path.startswith(t25.PREFIXES):
+            t25.handle(self, method, path, q)
+            return None
         if path.startswith(("/v1/reports/", "/v1/flycard/", "/v1/cert/", "/v1/help/", "/v1/simple/")) or path == "/v1/diff":
             from . import t17                    # T17: Reports, Fly Day, Design diff, Help, Show calculation, Simple mode
             t17.handle(self, method, path, q)
@@ -704,6 +718,22 @@ class _Server(ThreadingHTTPServer):
         self.server_name, self.server_port = str(host), port
 
 
+def keep_port(sock: Any) -> None:
+    """No other program can listen on the same port (Windows would let it). For a listener on this computer (T25, mcp/server.py)."""
+    import socket
+    if hasattr(socket, "SO_EXCLUSIVEADDRUSE"):
+        sock.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+
+
+def hang_up(sock: Any) -> None:
+    """End a connection a program on this computer holds open."""
+    import socket
+    try:
+        sock.shutdown(socket.SHUT_RDWR)
+    except OSError:
+        pass                                                                 # it ended by itself
+
+
 def make_server(sidecar: Sidecar, host: str = "127.0.0.1", port: int = 0) -> ThreadingHTTPServer:
     httpd = _Server((host, port), Handler)
     httpd.sidecar = sidecar  # type: ignore[attr-defined]
@@ -747,8 +777,11 @@ def serve() -> int:
     extra: dict[str, Any] = {"parent_pid": parent or None, "in_job": None,
                              "shell_t0_ms": float(os.environ.get("ROCKETSTUDIO_SHELL_T0_MS") or 0) or None,
                              "log_dir": str(log_dir)}
+    from ..core import folders
+    from ..core.appinfo import NOW, user_data_dir
+    folders.settle()                                                                 # T25 (SET-05): finishes a move of the data folder
+    os.environ[NOW] = str(user_data_dir())                                          # the engines use the same folder as long as this run lasts
     engines = build_engines(log_dir)
-    from ..core.appinfo import user_data_dir
     sc = Sidecar(token, engines, paths.ui_dir(), app_info,
                  selftest_path=os.environ.get("ROCKETSTUDIO_SELFTEST") or None,
                  log_dir=log_dir, started_ms=t_start, extra=extra, user_dir=user_data_dir(),
@@ -791,6 +824,7 @@ def serve() -> int:
             log.exception("warm-up of the project and unit routes failed")
 
     threading.Thread(target=warm_imports, daemon=True, name="warm-imports").start()
+    sc.autosave.start()                                                              # T25 (SH-08)
     log.info("listening on 127.0.0.1:%d (frozen=%s)", port, paths.is_frozen())
     sys.stdout.write("ROCKETSTUDIO_READY " + json.dumps({"port": port, "pid": os.getpid()}) + "\n")
     sys.stdout.flush()
