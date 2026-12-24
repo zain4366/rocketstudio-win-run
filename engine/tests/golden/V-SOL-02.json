@@ -1,0 +1,33 @@
+{
+ "case": "V-SOL-02",
+ "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-11-11T05:08:05.642Z",
+ "tolerance_rel": 1e-09,
+ "engines": {},
+ "points": [
+  {
+   "key": "nakka-bates-kn",
+   "values": {
+    "burning area, initial, mm2": 44960.903261850326,
+    "burning area, maximum, mm2": 49886.91893418368,
+    "burning area, final, mm2": 33222.34236316193,
+    "regression at maximum, mm": 9.328,
+    "Kn initial": 338.73372781065086,
+    "Kn maximum": 375.8461417278107,
+    "Kn final": 250.29585837578702
+   }
+  },
+  {
+   "key": "nakka-kn250-knsu",
+   "values": {
+    "chamber pressure, Pa": 6519203.583678822,
+    "thrust, N": 1202.0522171119912
+   }
+  },
+  {
+   "key": "nakka-kn350-knsb",
+   "values": {
+    "chamber pressure, Pa": 5926549.230513196
+   }
+  }
+ ]
+}

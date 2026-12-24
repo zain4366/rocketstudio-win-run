@@ -1,0 +1,187 @@
+{
+  "id": "V-HYB-05",
+  "title": "N2O self-pressurising blowdown vs Zilliac and Karabeyoglu 2005 test 1 (inputs and data via Fernandez 2009)",
+  "kind": "hybrid_blowdown_test",
+  "tolerance": {
+    "tank_pressure_rel": 0.1,
+    "burn_time_rel": 0.1,
+    "pressure_floor_of_initial": 0.25,
+    "read_error_rel_max": 0.02,
+    "points_min": 15
+  },
+  "reference_status": "digitised",
+  "inputs": {
+    "tank_volume_m3": 0.0354,
+    "T_initial_K": 286.5,
+    "n2o_mass_kg": 19.32933,
+    "cd": 0.425,
+    "injector_area_m2": 0.0001219352,
+    "tank_wall": {
+      "material": "aluminium 6061-T6",
+      "mass_kg": 6.4882,
+      "cp_J_kgK": 896.0,
+      "cp_source": "ASM Aerospace Specification Metals, Aluminum 6061-T6 data sheet (specific heat 0.896 J/g-C)"
+    },
+    "chamber_pressure_poly_Pa": [
+      -2924.42,
+      46778.07,
+      -285170.63,
+      813545.02,
+      -1050701.53,
+      400465.85,
+      1175466.2
+    ],
+    "chamber_pressure_poly_note": "Pe(t) = sum c_i t^(6-i), Pa, t in s, Fernandez 2009 Table 4.1 test 1",
+    "injector_model": "spi",
+    "injector_model_note": "Fernandez 2009 Eq. (A.3) and Table 3.1 'Flow relation': molar flow = CD A sqrt(2 (P - Pe) / (MW V2l)), i.e. mass flow CD A sqrt(2 rho_l (P - Pe)): single-phase incompressible, so the case uses SPI with her CD (read from the thesis before any run)",
+    "tank_wall_note": "Fernandez's energy equation includes the tank's internal energy m_T U_T (Table 3.1): the lumped wall matches it"
+  },
+  "points": [
+    {
+      "t_s": 0.0,
+      "p_Pa": 4396444.7,
+      "read_error_rel": 0.00148
+    },
+    {
+      "t_s": 0.25,
+      "p_Pa": 4185383.7,
+      "read_error_rel": 0.00155
+    },
+    {
+      "t_s": 0.5,
+      "p_Pa": 3952595.9,
+      "read_error_rel": 0.00164
+    },
+    {
+      "t_s": 0.75,
+      "p_Pa": 3778781.0,
+      "read_error_rel": 0.00172
+    },
+    {
+      "t_s": 1.0,
+      "p_Pa": 3561512.4,
+      "read_error_rel": 0.00182
+    },
+    {
+      "t_s": 1.25,
+      "p_Pa": 3431151.2,
+      "read_error_rel": 0.00189
+    },
+    {
+      "t_s": 1.5,
+      "p_Pa": 3387697.5,
+      "read_error_rel": 0.00192
+    },
+    {
+      "t_s": 1.75,
+      "p_Pa": 3451326.2,
+      "read_error_rel": 0.00188
+    },
+    {
+      "t_s": 2.0,
+      "p_Pa": 3518058.7,
+      "read_error_rel": 0.00184
+    },
+    {
+      "t_s": 2.25,
+      "p_Pa": 3459085.8,
+      "read_error_rel": 0.00188
+    },
+    {
+      "t_s": 2.5,
+      "p_Pa": 3415632.1,
+      "read_error_rel": 0.0019
+    },
+    {
+      "t_s": 2.75,
+      "p_Pa": 3372178.3,
+      "read_error_rel": 0.00192
+    },
+    {
+      "t_s": 3.0,
+      "p_Pa": 3313205.4,
+      "read_error_rel": 0.00196
+    },
+    {
+      "t_s": 3.25,
+      "p_Pa": 3269751.7,
+      "read_error_rel": 0.00198
+    },
+    {
+      "t_s": 3.5,
+      "p_Pa": 3210778.8,
+      "read_error_rel": 0.00202
+    },
+    {
+      "t_s": 3.75,
+      "p_Pa": 3147150.1,
+      "read_error_rel": 0.00206
+    },
+    {
+      "t_s": 4.0,
+      "p_Pa": 3111456.0,
+      "read_error_rel": 0.00209
+    },
+    {
+      "t_s": 4.25,
+      "p_Pa": 3036963.9,
+      "read_error_rel": 0.00214
+    },
+    {
+      "t_s": 4.5,
+      "p_Pa": 2965575.6,
+      "read_error_rel": 0.00219
+    },
+    {
+      "t_s": 4.75,
+      "p_Pa": 2894187.4,
+      "read_error_rel": 0.00224
+    },
+    {
+      "t_s": 5.0,
+      "p_Pa": 2717268.6,
+      "read_error_rel": 0.00239
+    },
+    {
+      "t_s": 5.25,
+      "p_Pa": 2456546.3,
+      "read_error_rel": 0.00264
+    },
+    {
+      "t_s": 5.5,
+      "p_Pa": 2223758.5,
+      "read_error_rel": 0.00292
+    },
+    {
+      "t_s": 5.75,
+      "p_Pa": 1984763.0,
+      "read_error_rel": 0.00327
+    },
+    {
+      "t_s": 6.0,
+      "p_Pa": 1832674.9,
+      "read_error_rel": 0.00354
+    }
+  ],
+  "burn_time": {
+    "measured_s": 4.8415,
+    "read_error_rel": 0.00746,
+    "how": "knee (liquid run-out) of the tank pressure: two straight lines fitted by least squares to 0.05 s medians of the curve between 3.5 and 5.95 s; read error = half the range of the knee over 9 fit windows (start 3.0/3.5/4.0 s, end 5.6/5.8/5.95 s)"
+  },
+  "reference": "Fernandez 2009, Table 4.1 (test 1) and Fig. 4.2.1a",
+  "digitisation": {
+    "figure": "Fig. 4.2.1a (vector drawing, PDF page 41)",
+    "tool": "tools/t19/vector_segments.py, tools/t19/digitise_fernandez_fig421a.py",
+    "calibration": {
+      "x_pt": [
+        150.0,
+        385.91999999999996
+      ],
+      "x_pt_per_s": 39.31999999999999,
+      "y_gridlines": 11,
+      "y_pt_per_Pa": 3.8661818181818243e-05,
+      "y_residual_Pa": 6489.8
+    },
+    "series": "green polyline 'AIAA 2005-3549 TANK' (899 vertices); value at each 0.25 s = median of the vertices within +/- 0.125 s (the curve's centre line through its noise)"
+  }
+}

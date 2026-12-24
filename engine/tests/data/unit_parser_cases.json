@@ -1,0 +1,369 @@
+{
+  "description": "Unit-expression parser cases (UI_SPEC 11 check 3; SH-13). 'expect' is an exact expression evaluated with Python Fractions by the test, using the NIST SP 811 (2008) Appendix B definitions in the test file, never the module's own table. The parsed float must equal the correctly rounded value of that exact number. 'error' is the expected UnitError code.",
+  "cases": [
+    {
+      "text": "4 in",
+      "quantity": "length",
+      "expect": "4*IN"
+    },
+    {
+      "text": "101.6mm",
+      "quantity": "length",
+      "expect": "F('101.6')/1000",
+      "note": "no space between number and unit"
+    },
+    {
+      "text": "300 psi",
+      "quantity": "pressure",
+      "expect": "300*LB*G0/IN**2"
+    },
+    {
+      "text": "2.07 MPa",
+      "quantity": "pressure",
+      "expect": "F('2.07')*10**6"
+    },
+    {
+      "text": "5 lbf",
+      "quantity": "force",
+      "expect": "5*LB*G0"
+    },
+    {
+      "text": "1e5 Pa",
+      "quantity": "pressure",
+      "expect": "10**5"
+    },
+    {
+      "text": "1e+5 Pa",
+      "quantity": "pressure",
+      "expect": "10**5"
+    },
+    {
+      "text": "2 in + 5 mm",
+      "quantity": "length",
+      "expect": "2*IN + F(5, 1000)",
+      "note": "SH-13 example"
+    },
+    {
+      "text": "2in+5mm",
+      "quantity": "length",
+      "expect": "2*IN + F(5, 1000)"
+    },
+    {
+      "text": "1.2 kg - 85 g",
+      "quantity": "mass",
+      "expect": "F('1.2') - F(85, 1000)",
+      "note": "SH-13 example"
+    },
+    {
+      "text": "3 in - 1 in",
+      "quantity": "length",
+      "expect": "2*IN"
+    },
+    {
+      "text": "  4   in  ",
+      "quantity": "length",
+      "expect": "4*IN"
+    },
+    {
+      "text": "1 kPa + 1 psi",
+      "quantity": "pressure",
+      "expect": "1000 + LB*G0/IN**2"
+    },
+    {
+      "text": "-40 degF",
+      "quantity": "temperature",
+      "expect": "(F(-40) + F('459.67'))*F(5, 9)"
+    },
+    {
+      "text": "20 °C",
+      "quantity": "temperature",
+      "expect": "20 + F('273.15')"
+    },
+    {
+      "text": "300 K",
+      "quantity": "temperature",
+      "expect": "300"
+    },
+    {
+      "text": "500 degR",
+      "quantity": "temperature",
+      "expect": "500*F(5, 9)"
+    },
+    {
+      "text": "25 K",
+      "quantity": "temperature_delta",
+      "expect": "25"
+    },
+    {
+      "text": "45 degF",
+      "quantity": "temperature_delta",
+      "expect": "45*F(5, 9)"
+    },
+    {
+      "text": "1 atm",
+      "quantity": "pressure",
+      "expect": "101325"
+    },
+    {
+      "text": "14.7 psia",
+      "quantity": "pressure",
+      "expect": "F('14.7')*LB*G0/IN**2"
+    },
+    {
+      "text": "3 bar",
+      "quantity": "pressure",
+      "expect": "3*10**5"
+    },
+    {
+      "text": "1 PSI",
+      "quantity": "pressure",
+      "expect": "LB*G0/IN**2",
+      "note": "case-insensitive fallback, unique match"
+    },
+    {
+      "text": "5000 ft",
+      "quantity": "altitude",
+      "expect": "5000*FT"
+    },
+    {
+      "text": "1 mi",
+      "quantity": "length",
+      "expect": "MI"
+    },
+    {
+      "text": "1.5e-3 m",
+      "quantity": "length",
+      "expect": "F('1.5e-3')"
+    },
+    {
+      "text": ".5 in",
+      "quantity": "length",
+      "expect": "IN/2"
+    },
+    {
+      "text": "1/2 in",
+      "quantity": "length",
+      "expect": "IN/2",
+      "note": "simple fraction"
+    },
+    {
+      "text": "100 µm",
+      "quantity": "length",
+      "expect": "F(100, 10**6)",
+      "note": "micro sign U+00B5"
+    },
+    {
+      "text": "100 μm",
+      "quantity": "length",
+      "expect": "F(100, 10**6)",
+      "note": "Greek mu U+03BC"
+    },
+    {
+      "text": "100 um",
+      "quantity": "length",
+      "expect": "F(100, 10**6)"
+    },
+    {
+      "text": "5 mil",
+      "quantity": "length",
+      "expect": "5*IN/1000"
+    },
+    {
+      "text": "90 deg",
+      "quantity": "angle",
+      "expect": "90*PI/180",
+      "note": "pi is the double math.pi, converted exactly"
+    },
+    {
+      "text": "0.5 rad",
+      "quantity": "angle",
+      "expect": "F(1, 2)"
+    },
+    {
+      "text": "16 oz",
+      "quantity": "mass",
+      "expect": "LB"
+    },
+    {
+      "text": "10 grain",
+      "quantity": "mass",
+      "expect": "10*GRAIN"
+    },
+    {
+      "text": "1.8 g/cm^3",
+      "quantity": "density",
+      "expect": "F('1.8')*F(1, 1000)/F(1, 100)**3"
+    },
+    {
+      "text": "1200 kg/m3",
+      "quantity": "density",
+      "expect": "1200"
+    },
+    {
+      "text": "0.065 lb/in^3",
+      "quantity": "density",
+      "expect": "F('0.065')*LB/IN**3"
+    },
+    {
+      "text": "100 ft/s",
+      "quantity": "speed",
+      "expect": "100*FT"
+    },
+    {
+      "text": "60 mph",
+      "quantity": "speed",
+      "expect": "60*MI/3600"
+    },
+    {
+      "text": "100 km/h",
+      "quantity": "speed",
+      "expect": "F(100000, 3600)"
+    },
+    {
+      "text": "50 lbf*s",
+      "quantity": "impulse",
+      "expect": "50*LB*G0"
+    },
+    {
+      "text": "1 lbf·s",
+      "quantity": "impulse",
+      "expect": "LB*G0"
+    },
+    {
+      "text": "1280 N·s",
+      "quantity": "impulse",
+      "expect": "1280"
+    },
+    {
+      "text": "1280 N s",
+      "quantity": "impulse",
+      "expect": "1280",
+      "note": "space as multiplication inside a unit"
+    },
+    {
+      "text": "2 kN",
+      "quantity": "force",
+      "expect": "2000"
+    },
+    {
+      "text": "3 kgf",
+      "quantity": "force",
+      "expect": "3*G0"
+    },
+    {
+      "text": "9.80665 m/s^2",
+      "quantity": "acceleration",
+      "expect": "G0"
+    },
+    {
+      "text": "1 gn",
+      "quantity": "acceleration",
+      "expect": "G0"
+    },
+    {
+      "text": "2 m²",
+      "quantity": "area",
+      "expect": "2"
+    },
+    {
+      "text": "1 L",
+      "quantity": "volume",
+      "expect": "F(1, 1000)"
+    },
+    {
+      "text": "250 ms",
+      "quantity": "time",
+      "expect": "F(1, 4)"
+    },
+    {
+      "text": "1 ft·lbf",
+      "quantity": "energy",
+      "expect": "FT*LB*G0"
+    },
+    {
+      "text": "12",
+      "quantity": "length",
+      "expect": "12*IN",
+      "default_unit": "in",
+      "note": "bare number takes the field's display unit"
+    },
+    {
+      "text": "2 in + 3",
+      "quantity": "length",
+      "expect": "2*IN + F(3, 1000)",
+      "default_unit": "mm"
+    },
+    {
+      "text": "1,000 N",
+      "quantity": "force",
+      "error": "THOUSANDS_SEPARATOR"
+    },
+    {
+      "text": "5 parsec",
+      "quantity": "length",
+      "error": "UNKNOWN_UNIT"
+    },
+    {
+      "text": "5 psig",
+      "quantity": "pressure",
+      "error": "UNKNOWN_UNIT",
+      "note": "gauge pressure is refused: enter absolute pressure"
+    },
+    {
+      "text": "4 KN",
+      "quantity": "force",
+      "error": "AMBIGUOUS_UNIT",
+      "note": "kN (force) and kn (knot) differ only by case"
+    },
+    {
+      "text": "5 kg",
+      "quantity": "length",
+      "error": "DIMENSION"
+    },
+    {
+      "text": "20 degC",
+      "quantity": "pressure",
+      "error": "DIMENSION"
+    },
+    {
+      "text": "20 degC + 5 K",
+      "quantity": "temperature",
+      "error": "AFFINE_SUM"
+    },
+    {
+      "text": "",
+      "quantity": "length",
+      "error": "EMPTY"
+    },
+    {
+      "text": "   ",
+      "quantity": "length",
+      "error": "EMPTY"
+    },
+    {
+      "text": "abc",
+      "quantity": "length",
+      "error": "BAD_SYNTAX"
+    },
+    {
+      "text": "3 in + + 2 in",
+      "quantity": "length",
+      "error": "BAD_SYNTAX"
+    },
+    {
+      "text": "12",
+      "quantity": "length",
+      "error": "MISSING_UNIT"
+    },
+    {
+      "text": "nan Pa",
+      "quantity": "pressure",
+      "error": "BAD_SYNTAX"
+    },
+    {
+      "text": "1e999 Pa",
+      "quantity": "pressure",
+      "error": "OUT_OF_RANGE"
+    }
+  ]
+}

@@ -1,0 +1,271 @@
+{
+  "id": "V-TST-01",
+  "title": "Static-fire reduction (TST-03): Hypertek J250 hybrid (N2O), TMT test-stand thrust history vs the certified totals",
+  "kind": "test_data_reduction",
+  "reference_status": "doubtful",
+  "failure_report": "FR-T20-01",
+  "tolerance": {
+    "total_impulse_rel": 0.02,
+    "average_thrust_rel": 0.03,
+    "burn_time_rel": 0.03,
+    "burn_time_abs_samples": 1,
+    "isp_rel": 0.02,
+    "class_letter": "equal"
+  },
+  "tolerance_note": "written in 'T20: checks' before our reducer ran on these points (ADR-020); never loosened",
+  "reduction_settings": {
+    "tare": "none (the converted file starts in the burn)",
+    "filter": "none",
+    "burn_threshold_fraction": 0.05,
+    "time_zero": "as in the file",
+    "prepend_origin": true
+  },
+  "published_totals": {
+    "what": "certified values (Tripoli Rocketry Association) as listed by ThrustCurve.org for 440CC125J-J250",
+    "total_impulse_Ns": 744.5,
+    "average_thrust_N": 250.0,
+    "burn_time_s": 3.0,
+    "max_thrust_N": 357.1,
+    "propellant_mass_kg": 0.405,
+    "total_mass_kg": 1.292,
+    "diameter_m": 0.054,
+    "length_m": 0.614,
+    "isp_s": 188,
+    "class_letter": "J",
+    "class_note": "J: 640-1280 N s (NAR/TRA impulse classes), from the certified total impulse"
+  },
+  "firings": [
+    {
+      "id": "A",
+      "label": "TMT test stand data 2001",
+      "primary": true,
+      "header": {
+        "propellant_mass_kg": 0.40768,
+        "total_mass_kg": 1.29248,
+        "length_m": 0.614
+      },
+      "t_s_thrust_N": [
+        [
+          0.064,
+          409.711
+        ],
+        [
+          0.194,
+          453.238
+        ],
+        [
+          0.324,
+          416.509
+        ],
+        [
+          0.454,
+          383.773
+        ],
+        [
+          0.584,
+          359.202
+        ],
+        [
+          0.715,
+          343.963
+        ],
+        [
+          0.845,
+          336.331
+        ],
+        [
+          0.975,
+          328.849
+        ],
+        [
+          1.105,
+          318.614
+        ],
+        [
+          1.235,
+          309.097
+        ],
+        [
+          1.366,
+          306.155
+        ],
+        [
+          1.496,
+          290.597
+        ],
+        [
+          1.626,
+          283.18
+        ],
+        [
+          1.756,
+          261.19
+        ],
+        [
+          1.886,
+          200.168
+        ],
+        [
+          2.017,
+          143.646
+        ],
+        [
+          2.147,
+          126.521
+        ],
+        [
+          2.277,
+          113.229
+        ],
+        [
+          2.407,
+          91.31
+        ],
+        [
+          2.538,
+          71.216
+        ],
+        [
+          2.668,
+          54.183
+        ],
+        [
+          2.798,
+          40.347
+        ],
+        [
+          2.928,
+          29.057
+        ],
+        [
+          3.058,
+          20.139
+        ],
+        [
+          3.19,
+          13.793
+        ],
+        [
+          3.321,
+          0.0
+        ]
+      ]
+    },
+    {
+      "id": "B",
+      "label": "TMT test stand data 1998",
+      "primary": false,
+      "header": {
+        "propellant_mass_kg": 0.404992,
+        "total_mass_kg": 1.30637,
+        "length_m": 0.645
+      },
+      "t_s_thrust_N": [
+        [
+          0.055,
+          356.092
+        ],
+        [
+          0.168,
+          316.638
+        ],
+        [
+          0.281,
+          357.597
+        ],
+        [
+          0.395,
+          351.765
+        ],
+        [
+          0.508,
+          354.216
+        ],
+        [
+          0.622,
+          354.162
+        ],
+        [
+          0.735,
+          338.625
+        ],
+        [
+          0.849,
+          332.051
+        ],
+        [
+          0.963,
+          323.651
+        ],
+        [
+          1.076,
+          315.678
+        ],
+        [
+          1.19,
+          305.773
+        ],
+        [
+          1.303,
+          298.769
+        ],
+        [
+          1.417,
+          288.922
+        ],
+        [
+          1.53,
+          293.337
+        ],
+        [
+          1.644,
+          276.552
+        ],
+        [
+          1.757,
+          269.543
+        ],
+        [
+          1.871,
+          223.36
+        ],
+        [
+          1.984,
+          131.511
+        ],
+        [
+          2.098,
+          98.246
+        ],
+        [
+          2.211,
+          76.331
+        ],
+        [
+          2.325,
+          60.095
+        ],
+        [
+          2.439,
+          47.691
+        ],
+        [
+          2.552,
+          36.215
+        ],
+        [
+          2.666,
+          26.693
+        ],
+        [
+          2.779,
+          20.007
+        ],
+        [
+          2.893,
+          0.0
+        ]
+      ]
+    }
+  ]
+}

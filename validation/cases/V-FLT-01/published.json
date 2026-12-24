@@ -1,0 +1,17 @@
+{
+  "source": "RocketPy docs/examples/bella_lui_flight_sim.ipynb stored outputs at commit 9bd6ad3 (tag v1.13.0)",
+  "note": "Stored outputs are those saved in the notebook file; the RocketPy version that produced them is not recorded in the notebook.",
+  "values": {
+    "apogee_agl_m": 460.54,
+    "apogee_time_s": 10.608,
+    "max_speed_m_s": 86.219,
+    "max_mach": 0.254,
+    "rail_exit_speed_m_s": 16.184,
+    "static_margin_t0_cal": 2.777
+  },
+  "data_files": [
+    "AeroTech_K828FJ.eng",
+    "bella_lui_flight_data_filtered.csv",
+    "bella_lui_weather_data_ERA5.nc"
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "id": "V-FLT-02",
+  "name": "NDRT 2020 (Notre Dame Rocketry Team)",
+  "kind": "validation",
+  "source": "RocketPy docs/examples/ndrt_2020_flight_sim.ipynb at v1.13.0 (commit 9bd6ad3); see source.md",
+  "environment": {
+    "latitude_deg": 41.775447,
+    "longitude_deg": -86.572467,
+    "elevation_m": 206.0,
+    "date_utc": [
+      2020,
+      2,
+      23,
+      16
+    ],
+    "gravity_m_s2": 9.81,
+    "atmosphere": {
+      "model": "reanalysis",
+      "file": "ndrt_2020_weather_data_ERA5.nc",
+      "dictionary": "ECMWF"
+    }
+  },
+  "launch": {
+    "rail_length_m": 3.353,
+    "inclination_deg": 90.0,
+    "heading_deg": 181.0
+  },
+  "rocket": {
+    "radius_m": 0.1015,
+    "mass_kg": 18.998,
+    "cg_m": 1.3,
+    "inertia_kg_m2": [
+      73.316,
+      73.316,
+      0.15982
+    ],
+    "drag": {
+      "power_off": {
+        "constant": 0.44
+      },
+      "power_on": {
+        "constant": 0.44
+      }
+    },
+    "nose": {
+      "length_m": 0.61,
+      "kind": "tangent"
+    },
+    "fins": [
+      {
+        "n": 4,
+        "span_m": 0.165,
+        "root_chord_m": 0.152,
+        "tip_chord_m": 0.0762,
+        "le_root_m": 3.05,
+        "sweep_deg": 13.0,
+        "body_radius_m": 0.0775
+      }
+    ],
+    "tails": [
+      {
+        "top_radius_m": 0.1015,
+        "bottom_radius_m": 0.0775,
+        "length_m": 0.127,
+        "top_m": 1.2
+      }
+    ],
+    "rail_buttons": {
+      "upper_m": 1.5,
+      "lower_m": 2.0,
+      "angle_deg": 45.0
+    },
+    "parachutes": [
+      {
+        "name": "Drogue",
+        "cd_s_m2": 0.43779526194023793,
+        "trigger": "apogee",
+        "sampling_rate_hz": 105,
+        "lag_s": 1.0,
+        "noise": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "Main",
+        "cd_s_m2": 16.052492937808733,
+        "trigger": 167.64,
+        "sampling_rate_hz": 105,
+        "lag_s": 1.0,
+        "noise": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "motor": {
+    "kind": "solid",
+    "thrust": {
+      "file": "Cesaroni_4895L1395-P.eng"
+    },
+    "burn_time_s": 3.433,
+    "nozzle_m": 3.391,
+    "interpolation": "linear",
+    "dry_mass_kg": 1.848,
+    "dry_inertia_kg_m2": [
+      0,
+      0,
+      0
+    ],
+    "dry_cg_fwd_of_nozzle_m": 0.35,
+    "grains": {
+      "number": 5,
+      "separation_m": 0.003,
+      "density_kg_m3": 1519.708,
+      "outer_radius_m": 0.033,
+      "initial_inner_radius_m": 0.015,
+      "initial_height_m": 0.12,
+      "cg_fwd_of_nozzle_m": 0.35
+    },
+    "nozzle_radius_m": 0.02475,
+    "throat_radius_m": 0.01075
+  },
+  "measured": {
+    "apogee_agl_m": 1320.29,
+    "max_vz_m_s": 164.21,
+    "method": "max of altimeter altitude (ndrt_2020_flight_data.csv, ft / 3.281) and of its Savitzky-Golay (51, 3) derivative, as in the notebook; the notebook's notes also give 4,320 ft (1316.74 m) as the reported altitude"
+  }
+}

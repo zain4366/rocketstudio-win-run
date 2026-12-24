@@ -1,0 +1,44 @@
+{
+ "case": "V-SOL-03",
+ "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-11-11T05:08:05.642Z",
+ "tolerance_rel": 1e-09,
+ "engines": {},
+ "points": [
+  {
+   "key": "BATES x3",
+   "values": {
+    "it_vac_Ns": 3489.3963697053605,
+    "cstar_m_s": 908.6311842169572,
+    "cf_vac": 1.7220680706161429,
+    "m_prop_geometry_kg": 2.2300393604179156
+   }
+  },
+  {
+   "key": "Rod and tube",
+   "values": {
+    "it_vac_Ns": 1804.9935443731226,
+    "cstar_m_s": 908.6311842169572,
+    "cf_vac": 1.7220680706161429,
+    "m_prop_geometry_kg": 1.1535533954103694
+   }
+  },
+  {
+   "key": "Tubular",
+   "values": {
+    "it_vac_Ns": 2138.2532147012907,
+    "cstar_m_s": 908.6311842169572,
+    "cf_vac": 1.7220680706161429,
+    "m_prop_geometry_kg": 1.3663925277798938
+   }
+  },
+  {
+   "key": "End burner",
+   "values": {
+    "it_vac_Ns": 1272.6358374105534,
+    "cstar_m_s": 908.6311842169572,
+    "cf_vac": 1.7220680706161429,
+    "m_prop_geometry_kg": 0.8133288855832701
+   }
+  }
+ ]
+}
