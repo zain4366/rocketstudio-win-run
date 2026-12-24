@@ -1,0 +1,54 @@
+........................................................................ [  5%]
+........................................................................ [ 11%]
+........................................................................ [ 17%]
+........................................................................ [ 23%]
+........................................................................ [ 29%]
+........................................................................ [ 35%]
+........................................................................ [ 41%]
+........................................................................ [ 47%]
+........................................................................ [ 53%]
+........................................................................ [ 59%]
+........................................................................ [ 65%]
+........................................................................ [ 71%]
+........................................................................ [ 77%]
+........................................................................ [ 83%]
+........................................................................ [ 89%]
+........................................................................ [ 95%]
+.................................................                        [100%]
+============================== warnings summary ===============================
+engine/tests/unit/test_mc_crosscheck.py::test_zero_dispersion_and_a_short_rocketpy_mc
+  D:\a\_temp\w\venv\Lib\site-packages\rocketpy\simulation\monte_carlo.py:139: UserWarning: This class is still under testing and some attributes may be changed in next versions
+    warnings.warn(
+
+engine/tests/unit/test_t25_plugins.py::test_plugin_air_brake_is_the_built_in_one
+  D:\a\_temp\w\venv\Lib\site-packages\rocketpy\mathutils\_calc\polation_1d.py:119: RuntimeWarning: invalid value encountered in divide
+    self._slopes = np.diff(self._y) / np.diff(self._x)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================ slowest 25 durations =============================
+23.85s call     engine/tests/unit/test_mc_runner.py::test_watchdog_stops_a_hung_run
+16.99s call     engine/tests/unit/test_t25_plugins.py::test_plugin_air_brake_is_the_built_in_one
+15.11s call     engine/tests/unit/test_api_t10_routes.py::test_download_refused_while_off_then_runs_from_the_button
+12.61s call     engine/tests/unit/test_mc_crosscheck.py::test_zero_dispersion_and_a_short_rocketpy_mc
+10.92s call     engine/tests/unit/test_hybrid_motor.py::test_time_step_convergence_constant_and_gox
+9.65s call     engine/tests/unit/test_t25_batch.py::test_the_command_line_writes_the_same_table
+8.69s call     engine/tests/unit/test_t25_batch.py::test_a_case_is_the_single_solve
+7.34s call     engine/tests/unit/test_t25_plugins.py::test_trust_is_for_exact_bytes
+7.25s call     tools/t20/test_verify_T20.py::test_run_every_exported_column_has_a_unit_or_is_a_known_ratio
+7.08s call     engine/tests/unit/test_t25_plugins.py::test_drag_thrust_and_wind_reach_the_flight
+7.04s call     engine/tests/unit/test_t25_batch.py::test_the_example_notebooks_run[02_parameter_study]
+6.01s call     engine/tests/unit/test_t25_plugins.py::test_a_flight_with_plugins_can_be_cancelled
+4.86s call     engine/tests/unit/test_mc_runner.py::test_pool_equals_serial[1]
+4.37s call     engine/tests/unit/test_t24_aids.py::test_motor_and_vehicle_for_an_apogee[2500.0]
+3.96s setup    engine/tests/unit/test_mc_runner.py::test_pool_equals_serial[1]
+3.95s call     engine/tests/unit/test_mc_runner.py::test_cancel_keeps_finished_runs
+3.90s call     engine/tests/unit/test_hybrid_motor.py::test_HYB_05_outputs_and_peak_instant_and_export
+3.89s call     engine/tests/unit/test_hybrid_motor.py::test_HYB_02_every_feed_runs_and_conserves_mass[n2o_blowdown]
+3.89s call     engine/tests/unit/test_hybrid_motor.py::test_HYB_02_blowdown_vapour_phase_after_runout
+3.88s call     engine/tests/unit/test_t24_aids.py::test_motor_and_vehicle_for_an_apogee[250.0]
+3.54s call     engine/tests/unit/test_t25_plugins.py::test_a_looping_plugin_is_stopped[holds_interpreter]
+3.51s call     engine/tests/unit/test_mc_runner.py::test_pool_equals_serial[2]
+3.45s call     engine/tests/unit/test_solid_project.py::test_cancel_reaches_every_long_step
+3.37s call     engine/tests/unit/test_t25_batch.py::test_a_report_from_the_command_line
+3.34s call     engine/tests/unit/test_t25_batch.py::test_the_example_notebooks_run[01_first_flight]
+1201 passed, 1 deselected, 2 warnings in 348.21s (0:05:48)
