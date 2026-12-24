@@ -1,0 +1,47 @@
+........................................................................ [  7%]
+........................................................................ [ 15%]
+........................................................................ [ 22%]
+........................................................................ [ 30%]
+........................................................................ [ 38%]
+........................................................................ [ 45%]
+........................................................................ [ 53%]
+........................................................................ [ 60%]
+........................................................................ [ 68%]
+........................................................................ [ 76%]
+........................................................................ [ 83%]
+........................................................................ [ 91%]
+........................................................................ [ 99%]
+.........                                                                [100%]
+============================== warnings summary ===============================
+engine/tests/unit/test_mc_crosscheck.py::test_zero_dispersion_and_a_short_rocketpy_mc
+  D:\a\_temp\w\venv\Lib\site-packages\rocketpy\simulation\monte_carlo.py:139: UserWarning: This class is still under testing and some attributes may be changed in next versions
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================ slowest 25 durations =============================
+23.73s call     engine/tests/unit/test_mc_runner.py::test_watchdog_stops_a_hung_run
+15.12s call     engine/tests/unit/test_api_t10_routes.py::test_download_refused_while_off_then_runs_from_the_button
+12.33s call     engine/tests/unit/test_mc_crosscheck.py::test_zero_dispersion_and_a_short_rocketpy_mc
+11.03s call     engine/tests/unit/test_hybrid_motor.py::test_time_step_convergence_constant_and_gox
+4.67s call     engine/tests/unit/test_mc_runner.py::test_pool_equals_serial[1]
+4.61s call     engine/tests/unit/test_t24_aids.py::test_motor_and_vehicle_for_an_apogee[2500.0]
+3.93s call     engine/tests/unit/test_t24_aids.py::test_motor_and_vehicle_for_an_apogee[250.0]
+3.88s call     engine/tests/unit/test_mc_runner.py::test_cancel_keeps_finished_runs
+3.87s call     engine/tests/unit/test_hybrid_motor.py::test_HYB_02_blowdown_vapour_phase_after_runout
+3.87s call     engine/tests/unit/test_hybrid_motor.py::test_HYB_05_outputs_and_peak_instant_and_export
+3.83s call     engine/tests/unit/test_hybrid_motor.py::test_HYB_02_every_feed_runs_and_conserves_mass[n2o_blowdown]
+3.82s setup    engine/tests/unit/test_mc_runner.py::test_pool_equals_serial[1]
+3.42s call     engine/tests/unit/test_solid_project.py::test_cancel_reaches_every_long_step
+3.31s call     engine/tests/unit/test_solid_project.py::test_cli_commands
+3.29s call     engine/tests/unit/test_mc_runner.py::test_pool_equals_serial[2]
+2.39s call     engine/tests/unit/test_hybrid_motor.py::test_HYB_02_pressurant_ends_at_runout_and_regulated_holds_pressure
+2.37s call     engine/tests/unit/test_t17_help.py::test_calc_from_the_solved_result
+2.22s call     engine/tests/unit/test_t23_logs.py::test_real_file_and_every_resaved_form[altus-telemega]
+2.11s call     engine/tests/unit/test_hybrid_injector.py::test_HYB_08_spi_formula_and_single_phase_region
+2.06s call     engine/tests/unit/test_hybrid_motor.py::test_HYB_02_every_feed_runs_and_conserves_mass[n2o_pressurant]
+2.00s call     engine/tests/unit/test_t23_logs.py::test_real_file_and_every_resaved_form[altus-telemetrum]
+1.96s call     engine/tests/unit/test_solid_project.py::test_cancel_is_fast_and_stores_nothing[burnback]
+1.88s call     engine/tests/unit/test_t24_aids.py::test_motor_and_vehicle_for_an_apogee[600.0]
+1.84s call     engine/tests/unit/test_motors_library.py::test_cancel_stores_nothing[reindex]
+1.80s call     engine/tests/unit/test_hybrid_motor.py::test_pressurant_bottle_is_isolated_after_dropout
+945 passed, 2 deselected, 1 warning in 200.83s (0:03:20)
