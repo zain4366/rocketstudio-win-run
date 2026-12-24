@@ -1,0 +1,48 @@
+Collecting numpy
+  Downloading numpy-2.5.5-cp312-cp312-win_amd64.whl.metadata (6.6 kB)
+Collecting scipy
+  Downloading scipy-1.18.1-cp312-cp312-win_amd64.whl.metadata (61 kB)
+Collecting scikit-fmm
+  Downloading scikit_fmm-2025.6.23-cp312-cp312-win_amd64.whl.metadata (12 kB)
+Collecting scikit-image
+  Downloading scikit_image-0.26.0-cp312-cp312-win_amd64.whl.metadata (15 kB)
+Collecting PyYAML
+  Downloading pyyaml-6.0.5-cp312-cp312-win_amd64.whl.metadata (2.4 kB)
+Collecting cython
+  Downloading cython-3.3.2-cp312-cp312-win_amd64.whl.metadata (5.2 kB)
+Collecting setuptools
+  Downloading setuptools-84.2.1-py3-none-any.whl.metadata (6.6 kB)
+Collecting networkx>=3.0 (from scikit-image)
+  Downloading networkx-3.7-py3-none-any.whl.metadata (6.7 kB)
+Collecting pillow>=10.1 (from scikit-image)
+  Downloading pillow-13.0.0-cp312-cp312-win_amd64.whl.metadata (9.3 kB)
+Collecting imageio!=2.35.0,>=2.33 (from scikit-image)
+  Downloading imageio-2.39.0-py3-none-any.whl.metadata (10.0 kB)
+Collecting tifffile>=2022.8.12 (from scikit-image)
+  Downloading tifffile-2026.12.12-py3-none-any.whl.metadata (33 kB)
+Collecting packaging>=21 (from scikit-image)
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting lazy-loader>=0.4 (from scikit-image)
+  Downloading lazy_loader-0.6-py3-none-any.whl.metadata (6.0 kB)
+Downloading numpy-2.5.5-cp312-cp312-win_amd64.whl (12.6 MB)
+   ---------------------------------------- 12.6/12.6 MB 16.8 MB/s eta 0:00:00
+Downloading scipy-1.18.1-cp312-cp312-win_amd64.whl (36.7 MB)
+   ---------------------------------------- 36.7/36.7 MB 26.2 MB/s eta 0:00:00
+Downloading scikit_fmm-2025.6.23-cp312-cp312-win_amd64.whl (69 kB)
+Downloading scikit_image-0.26.0-cp312-cp312-win_amd64.whl (11.9 MB)
+   ---------------------------------------- 11.9/11.9 MB 149.3 MB/s eta 0:00:00
+Downloading pyyaml-6.0.5-cp312-cp312-win_amd64.whl (154 kB)
+Downloading cython-3.3.2-cp312-cp312-win_amd64.whl (2.9 MB)
+   ---------------------------------------- 2.9/2.9 MB 55.6 MB/s eta 0:00:00
+Downloading setuptools-84.2.1-py3-none-any.whl (876 kB)
+   --------------------------------------- 876.3/876.3 kB 38.4 MB/s eta 0:00:00
+Downloading imageio-2.39.0-py3-none-any.whl (328 kB)
+Downloading lazy_loader-0.6-py3-none-any.whl (8.8 kB)
+Downloading networkx-3.7-py3-none-any.whl (2.1 MB)
+   ---------------------------------------- 2.1/2.1 MB 40.0 MB/s eta 0:00:00
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+Downloading pillow-13.0.0-cp312-cp312-win_amd64.whl (7.3 MB)
+   ---------------------------------------- 7.3/7.3 MB 152.4 MB/s eta 0:00:00
+Downloading tifffile-2026.12.12-py3-none-any.whl (283 kB)
+Installing collected packages: setuptools, scikit-fmm, PyYAML, pillow, packaging, numpy, networkx, cython, tifffile, scipy, lazy-loader, imageio, scikit-image
+Successfully installed PyYAML-6.0.5 cython-3.3.2 imageio-2.39.0 lazy-loader-0.6 networkx-3.7 numpy-2.5.5 packaging-26.4 pillow-13.0.0 scikit-fmm-2025.6.23 scikit-image-0.26.0 scipy-1.18.1 setuptools-84.2.1 tifffile-2026.12.12
