@@ -1,0 +1,50 @@
+launch_T6 e2e: app pid 4308, CDP port 9333
+08:03:45 playwright-core 1.58.2 from D:\a\_temp\node\node_modules\playwright-core
+08:04:06 page switch: 65 switches, max 90.6 ms
+08:04:07 stale: ok {"solid":"stale","flight":"stale","mc":"stale","structures":"stale","design":"solved","aero":"solved"}
+08:04:11 shot gallery_dark_1280x720.png: sidebar 64 px, overflow false, kpi 28 px, errors 0
+08:04:13 shot gallery_dark_1536x864.png: sidebar 240 px, overflow false, kpi 28 px, errors 0
+08:04:14 shot gallery_dark_1920x1080.png: sidebar 240 px, overflow false, kpi 28 px, errors 0
+08:04:16 shot gallery_light_1280x720.png: sidebar 64 px, overflow false, kpi 28 px, errors 0
+08:04:18 shot gallery_light_1536x864.png: sidebar 240 px, overflow false, kpi 28 px, errors 0
+08:04:20 shot gallery_light_1920x1080.png: sidebar 240 px, overflow false, kpi 28 px, errors 0
+08:04:22 shot gallery_hc-dark_1280x720.png: sidebar 64 px, overflow false, kpi 28 px, errors 0
+08:04:24 shot gallery_hc-dark_1536x864.png: sidebar 240 px, overflow false, kpi 28 px, errors 0
+08:04:26 shot gallery_hc-dark_1920x1080.png: sidebar 240 px, overflow false, kpi 28 px, errors 0
+08:04:27 shot gallery_hc-light_1280x720.png: sidebar 64 px, overflow false, kpi 28 px, errors 0
+08:04:29 shot gallery_hc-light_1536x864.png: sidebar 240 px, overflow false, kpi 28 px, errors 0
+08:04:31 shot gallery_hc-light_1920x1080.png: sidebar 240 px, overflow false, kpi 28 px, errors 0
+08:04:40 jobs: {"job_id":"29b8f01ecf6342e88bba3f20b24b421c","events":["queued","started","progress","progress","progress","progress","progress","progress","cancelled"],"events_in_order":true,"server_in_order":true,"
+08:04:42 keyboard: reached 101/101, no ring 0, order violations 0
+08:04:42   task ok   skip link moves focus to the content
+08:04:43   task ok   typed unit converts: '300 psi' -> 2.068 MPa
+08:04:43   task ok   arrow keys step the value (Up +0.1, Shift+Up +1.0 MPa)
+08:04:43   task ok   Escape reverts an unsaved edit
+08:04:43   task ok   out-of-range value is refused with a message
+08:04:44   task ok   slider moves with arrow keys and updates its box
+08:04:44   task ok   segmented control: arrow selects the next mode
+08:04:44   task ok   combobox: search and pick with the keyboard
+08:04:44   task ok   card collapses and expands from its chevron
+08:04:45   task ok   card menu opens, arrows move, Esc closes and returns focus
+08:04:45   task ok   KPI number opens Show calculation; Esc closes
+08:04:45   task ok   verification badge opens the credibility popover (Enter); Esc closes
+08:04:46   task ok   plot: arrows move the cursor, + zooms, 0 resets
+08:04:46   task ok   plot menu: View as table opens the data table
+08:04:47   task ok   data table: arrows select, Shift extends, header sorts
+08:04:47   task ok   editable table: Alt+Down moves a row; paste from Excel adds rows
+08:04:52   task ok   toasts: error stays, success leaves after 4 s (A15)
+08:04:52   task ok   confirm modal traps focus; Esc closes and returns focus
+08:04:53   task ok   progress: Ctrl+Enter runs the page's primary action, Esc cancels it
+08:04:53   task ok   empty state's primary button is reachable and labelled
+08:04:54   task ok   inspector drawer opens and closes from the keyboard
+08:04:54   task ok   tooltip appears on focus after 400 ms, not over its field
+08:04:55   task ok   warnings panel: 'Go to' jumps to the input
+08:04:55   task ok   ± 1σ hides (not dims) when the Monte Carlo result is stale
+08:04:55   task ok   colormap picker: choose a map and reverse it from the keyboard
+08:04:55   task ok   units: Imperial shows psi, SI shows MPa (UX-X5)
+08:04:56   task ok   ? opens the shortcut cheat sheet; Esc closes
+08:04:57   task ok   Ctrl+K palette navigates to Settings and back to the gallery
+08:04:58   task ok   Ctrl+B collapses and expands the sidebar
+08:04:59   task ok   Alt+2 goes to the second module
+08:04:59 e2e done: 12 screenshots, 30/30 keyboard tasks, requests 435 (0 external), coverage missing 0: 
+launch_T6 e2e: node exit 0, 18 app processes seen

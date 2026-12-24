@@ -1,0 +1,957 @@
+{
+ "source": "github-windows-webview2",
+ "date": "2026-12-24T08:05:07.177Z",
+ "screenshots": [
+  {
+   "tab": "Point",
+   "theme": "dark",
+   "file": "propellants_point_dark_1536x864.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "tab": "Point",
+   "theme": "light",
+   "file": "propellants_point_light_1536x864.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "tab": "Sweeps",
+   "theme": "dark",
+   "file": "propellants_sweeps_dark_1536x864.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "tab": "Sweeps",
+   "theme": "light",
+   "file": "propellants_sweeps_light_1536x864.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "tab": "Library",
+   "theme": "dark",
+   "file": "propellants_library_dark_1536x864.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "tab": "Library",
+   "theme": "light",
+   "file": "propellants_library_light_1536x864.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  }
+ ],
+ "extras": [
+  {
+   "tab": "Sweeps map",
+   "theme": "dark",
+   "file": "propellants_map_dark_1536x864.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "tab": "Sweeps map figure",
+   "theme": "dark",
+   "file": "propellants_map_figure_dark_1536x864.png"
+  },
+  {
+   "tab": "Sweeps map figure",
+   "theme": "light",
+   "file": "propellants_map_figure_light_1536x864.png"
+  },
+  {
+   "tab": "Point screening",
+   "theme": "dark",
+   "file": "propellants_point_screening_dark_1536x864.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  }
+ ],
+ "coverage": {
+  "UX-PR1": [
+   {
+    "name": "oxidizer and fuel pickers, with Liquid, Hybrid, Solid and Custom types",
+    "ok": true,
+    "detail": {
+     "families": [
+      "Liquid",
+      "Hybrid",
+      "Solid",
+      "Custom"
+     ],
+     "oxidizer": true,
+     "fuel": true,
+     "of": true,
+     "pc": true,
+     "eps": true,
+     "exit": [
+      "Area ratio",
+      "Exit pressure"
+     ],
+     "ox_value": "LOX · Liquid oxygen",
+     "fuel_value": "RP-1 · RP-1 kerosene"
+    }
+   },
+   {
+    "name": "O/F, chamber pressure and exit condition (area ratio or exit pressure) inputs",
+    "ok": true,
+    "detail": [
+     "Area ratio",
+     "Exit pressure"
+    ]
+   },
+   {
+    "name": "choosing Solid sets the project's propellant to the library's KNSB pair",
+    "ok": true
+   },
+   {
+    "name": "exit condition switches to exit pressure (eps cleared, pe set)",
+    "ok": true
+   },
+   {
+    "name": "back to Liquid: LOX / RP-1 with the pair's default mixture ratio",
+    "ok": true
+   }
+  ],
+  "UX-PR2": [
+   {
+    "name": "KPI row: c*, Tc, Isp vacuum, Isp sea level, gamma, M, all with values",
+    "ok": true,
+    "detail": [
+     {
+      "label": "Characteristic velocity",
+      "text": "1,794 m/s"
+     },
+     {
+      "label": "Chamber temperature",
+      "text": "3,672 K"
+     },
+     {
+      "label": "Isp vacuum",
+      "text": "343.3 s"
+     },
+     {
+      "label": "Isp sea level",
+      "text": "290.4 s"
+     },
+     {
+      "label": "Isentropic exponent",
+      "text": "1.137"
+     },
+     {
+      "label": "Molar mass",
+      "text": "23.49 g/mol"
+     }
+    ]
+   },
+   {
+    "name": "chamber, throat and exit table",
+    "ok": true,
+    "detail": {
+     "head": [
+      "Property",
+      "Chamber",
+      "Throat",
+      "Exit"
+     ],
+     "rows": 14
+    }
+   },
+   {
+    "name": "species mole fractions: top 15 shown, the rest on request",
+    "ok": true,
+    "detail": {
+     "shown": 14,
+     "total": 12,
+     "trace": 0,
+     "after": 14
+    }
+   },
+   {
+    "name": "loss build-up: five losses with methods, ideal and delivered Isp side by side",
+    "ok": true,
+    "detail": {
+     "rows": 5,
+     "table": true,
+     "ideal": true,
+     "delivered": true,
+     "labels": [
+      [
+       "divergence",
+       "analytic",
+       "analytic"
+      ],
+      [
+       "boundary_layer",
+       "correlation",
+       "ESTIMATE"
+      ],
+      [
+       "kinetic",
+       "correlation",
+       "ESTIMATE"
+      ],
+      [
+       "two_phase",
+       "correlation",
+       "ESTIMATE"
+      ],
+      [
+       "erosion",
+       "analytic",
+       "analytic"
+      ]
+     ],
+     "cited": true,
+     "badge": "ESTIMATE",
+     "ideal_s": 343.33528669466415,
+     "delivered_s": 328.1790701637026
+    }
+   }
+  ],
+  "UX-PR4": [
+   {
+    "name": "data-source tag on the result (NASA data / embedded table / screening correlation)",
+    "ok": true,
+    "detail": {
+     "kind": "cea",
+     "tag": "NASA data",
+     "badge": "VERIFIED",
+     "text": "NASA CEA 3.3.4"
+    }
+   },
+   {
+    "name": "a fallback result shows the ESTIMATE badge and names its source",
+    "ok": true,
+    "detail": {
+     "status": "solved",
+     "row": {
+      "kind": "screening",
+      "tag": "Screening correlation",
+      "badge": "ESTIMATE",
+      "kpi_badge": "ESTIMATE",
+      "banner": true
+     },
+     "view_kind": "screening",
+     "badge_shown": true,
+     "source_tag_shown": true
+    }
+   },
+   {
+    "name": "library list with every record (liquids, hybrid pairs, solids, ingredients)",
+    "ok": true,
+    "detail": {
+     "label": "",
+     "rows": 32,
+     "filters": 8
+    }
+   },
+   {
+    "name": "searchable: typing KNSB leaves the KNSB record",
+    "ok": true,
+    "detail": [
+     "KNSB (potassium nitrate / sorbitol)solid"
+    ]
+   },
+   {
+    "name": "inspector with properties and the record's source",
+    "ok": true,
+    "detail": {
+     "title": "KNSB (potassium nitrate / sorbitol)",
+     "keys": [
+      "Id",
+      "Kind",
+      "Origin",
+      "Oxidizer",
+      "Fuel",
+      "Default O/F",
+      "O/F range",
+      "Published comparison",
+      "Source"
+     ],
+     "source": true
+    }
+   },
+   {
+    "name": "performance data only: the rule is stated and a record with a manufacturing field is refused",
+    "ok": true,
+    "detail": {
+     "status": 422,
+     "code": "PRP07"
+    }
+   }
+  ],
+  "UX-PR3": [
+   {
+    "name": "O/F sweep runs as a job and draws curves for several chamber pressures (uPlot)",
+    "ok": true,
+    "detail": {
+     "state": "done",
+     "plotOf": {
+      "canvas": true,
+      "title": "Isp vacuum vs O/F"
+     }
+    }
+   },
+   {
+    "name": "optimum O/F marked (marker on the plot, value in the KPI row)",
+    "ok": true,
+    "detail": {
+     "kOpt": "2.66",
+     "optimum": [
+      {
+       "pc_Pa": 2000000,
+       "of": 2.574086150808234,
+       "value": 340.47879161687104,
+       "refined": true,
+       "at_edge": false,
+       "index": 19
+      },
+      {
+       "pc_Pa": 7000000,
+       "of": 2.655416942635822,
+       "value": 343.4254115659646,
+       "refined": true,
+       "at_edge": false,
+       "index": 21
+      },
+      {
+       "pc_Pa": 20000000,
+       "of": 2.72466641199395,
+       "value": 345.73920516953285,
+       "refined": true,
+       "at_edge": false,
+       "index": 22
+      }
+     ]
+    }
+   },
+   {
+    "name": "chamber-pressure sweep",
+    "ok": true,
+    "detail": {
+     "state": "done"
+    }
+   },
+   {
+    "name": "Isp(O/F, Pc) heat map drawn by the vendored Plotly, with the optimum O/F line",
+    "ok": true,
+    "detail": {
+     "state": "done",
+     "heat": {
+      "svg": 3,
+      "plotly": true,
+      "version": "4.2.0"
+     }
+    }
+   },
+   {
+    "name": "a running sweep can be cancelled and the page stays usable",
+    "ok": true,
+    "detail": {
+     "progress_events": 12,
+     "events_in_order": true,
+     "cancel_samples_ms": [
+      9.099999999976717,
+      12.5,
+      5.2999999999883585
+     ],
+     "cancel_ms": 12.5,
+     "progress_after_cancel": 0,
+     "page_switch_during_sweep_ms": 17.79999999998836,
+     "page_switch_detail": {
+      "ms": 17.79999999998836,
+      "page": "solid",
+      "running": true
+     }
+    }
+   }
+  ]
+ },
+ "jobs": {
+  "progress_events": 12,
+  "events_in_order": true,
+  "cancel_samples_ms": [
+   9.099999999976717,
+   12.5,
+   5.2999999999883585
+  ],
+  "cancel_ms": 12.5,
+  "progress_after_cancel": 0,
+  "page_switch_during_sweep_ms": 17.79999999998836,
+  "page_switch_detail": {
+   "ms": 17.79999999998836,
+   "page": "solid",
+   "running": true
+  }
+ },
+ "estimate": {
+  "status": "solved",
+  "row": {
+   "kind": "screening",
+   "tag": "Screening correlation",
+   "badge": "ESTIMATE",
+   "kpi_badge": "ESTIMATE",
+   "banner": true
+  },
+  "view_kind": "screening",
+  "badge_shown": true,
+  "source_tag_shown": true
+ },
+ "losses": {
+  "rows": 5,
+  "table": true,
+  "ideal": true,
+  "delivered": true,
+  "labels": [
+   [
+    "divergence",
+    "analytic",
+    "analytic"
+   ],
+   [
+    "boundary_layer",
+    "correlation",
+    "ESTIMATE"
+   ],
+   [
+    "kinetic",
+    "correlation",
+    "ESTIMATE"
+   ],
+   [
+    "two_phase",
+    "correlation",
+    "ESTIMATE"
+   ],
+   [
+    "erosion",
+    "analytic",
+    "analytic"
+   ]
+  ],
+  "cited": true,
+  "badge": "ESTIMATE",
+  "ideal_s": 343.33528669466415,
+  "delivered_s": 328.1790701637026
+ },
+ "requests": {
+  "total": 377,
+  "external": [],
+  "plotly": 1
+ },
+ "notes": [],
+ "engine": "ready",
+ "point": {
+  "status": "solved",
+  "source": {
+   "kind": "cea",
+   "name": "NASA CEA",
+   "label": "NASA CEA 3.3.4",
+   "detail": "",
+   "badge": "VERIFIED"
+  },
+  "kpis": [
+   [
+    "cstar",
+    1793.631995410762
+   ],
+   [
+    "Tc",
+    3672.331578907021
+   ],
+   [
+    "Isp_vac",
+    343.33528669466415
+   ],
+   [
+    "Isp_sl",
+    290.3858633153396
+   ],
+   [
+    "gamma",
+    1.1372249523625526
+   ],
+   [
+    "M",
+    0.023490351825894547
+   ]
+  ],
+  "source_row": {
+   "kind": "cea",
+   "tag": "NASA data",
+   "badge": "VERIFIED",
+   "text": "NASA CEA 3.3.4"
+  }
+ },
+ "sweep_of": {
+  "state": "done",
+  "types": [
+   "queued",
+   "started",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "done"
+  ],
+  "in_order": true,
+  "progress": 12,
+  "result": {
+   "kind": "of",
+   "points": 123,
+   "failed": 0,
+   "optimum": [
+    {
+     "pc_Pa": 2000000,
+     "of": 2.574086150808234,
+     "value": 340.47879161687104,
+     "refined": true,
+     "at_edge": false,
+     "index": 19
+    },
+    {
+     "pc_Pa": 7000000,
+     "of": 2.655416942635822,
+     "value": 343.4254115659646,
+     "refined": true,
+     "at_edge": false,
+     "index": 21
+    },
+    {
+     "pc_Pa": 20000000,
+     "of": 2.72466641199395,
+     "value": 345.73920516953285,
+     "refined": true,
+     "at_edge": false,
+     "index": 22
+    }
+   ],
+   "sources": [
+    [
+     "cea",
+     123,
+     null
+    ]
+   ],
+   "run": {
+    "workers": 2,
+    "where": "engine workers",
+    "seconds": 1.2149930999999583
+   },
+   "estimate": false
+  },
+  "waited": "done"
+ },
+ "sweep_pc": {
+  "state": "done",
+  "types": [
+   "queued",
+   "started",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "done"
+  ],
+  "in_order": true,
+  "progress": 4,
+  "result": {
+   "kind": "pc",
+   "points": 25,
+   "failed": 0,
+   "optimum": [],
+   "sources": [
+    [
+     "cea",
+     25,
+     null
+    ]
+   ],
+   "run": {
+    "workers": 1,
+    "where": "engine workers",
+    "seconds": 0.12016790000001265
+   },
+   "estimate": false
+  },
+  "waited": "done"
+ },
+ "sweep_map": {
+  "state": "done",
+  "types": [
+   "queued",
+   "started",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "done"
+  ],
+  "in_order": true,
+  "progress": 87,
+  "result": {
+   "kind": "map",
+   "points": 1025,
+   "failed": 0,
+   "optimum": [
+    {
+     "pc_Pa": 2000000,
+     "of": 2.574086150808234,
+     "value": 340.47879161687104,
+     "refined": true,
+     "at_edge": false,
+     "index": 19
+    },
+    {
+     "pc_Pa": 2201388.3425044194,
+     "of": 2.580439221967417,
+     "value": 340.7106782972694,
+     "refined": true,
+     "at_edge": false,
+     "index": 20
+    },
+    {
+     "pc_Pa": 2423055.3172571766,
+     "of": 2.5864858169401765,
+     "value": 340.94133915844264,
+     "refined": true,
+     "at_edge": false,
+     "index": 20
+    },
+    {
+     "pc_Pa": 2667042.864326648,
+     "of": 2.592709809038993,
+     "value": 341.1716647064695,
+     "refined": true,
+     "at_edge": false,
+     "index": 20
+    },
+    {
+     "pc_Pa": 2935598.535244139,
+     "of": 2.5988200231910805,
+     "value": 341.4009315250734,
+     "refined": true,
+     "at_edge": false,
+     "index": 20
+    },
+    {
+     "pc_Pa": 3231196.1968797483,
+     "of": 2.605075817494815,
+     "value": 341.62909269015466,
+     "refined": true,
+     "at_edge": false,
+     "index": 20
+    },
+    {
+     "pc_Pa": 3556558.8200778454,
+     "of": 2.6113486029036217,
+     "value": 341.8562109932226,
+     "refined": true,
+     "at_edge": false,
+     "index": 20
+    },
+    {
+     "pc_Pa": 3914683.5629753205,
+     "of": 2.617364542349225,
+     "value": 342.082046403722,
+     "refined": true,
+     "at_edge": false,
+     "index": 20
+    },
+    {
+     "pc_Pa": 4308869.380063768,
+     "of": 2.6234945728441628,
+     "value": 342.30679046883745,
+     "refined": true,
+     "at_edge": false,
+     "index": 20
+    },
+    {
+     "pc_Pa": 4742747.41132331,
+     "of": 2.6297901731260724,
+     "value": 342.52970736103873,
+     "refined": true,
+     "at_edge": false,
+     "index": 21
+    },
+    {
+     "pc_Pa": 5220314.431365074,
+     "of": 2.636148785095655,
+     "value": 342.75217988917103,
+     "refined": true,
+     "at_edge": false,
+     "index": 21
+    },
+    {
+     "pc_Pa": 5745969.666707329,
+     "of": 2.642518676906389,
+     "value": 342.973540131149,
+     "refined": true,
+     "at_edge": false,
+     "index": 21
+    },
+    {
+     "pc_Pa": 6324555.320336759,
+     "of": 2.6489013699913375,
+     "value": 343.1937800258012,
+     "refined": true,
+     "at_edge": false,
+     "index": 21
+    },
+    {
+     "pc_Pa": 6961401.176856821,
+     "of": 2.655056051840399,
+     "value": 343.4128248563588,
+     "refined": true,
+     "at_edge": false,
+     "index": 21
+    },
+    {
+     "pc_Pa": 7662373.699114576,
+     "of": 2.6613112637109846,
+     "value": 343.63064131315923,
+     "refined": true,
+     "at_edge": false,
+     "index": 21
+    },
+    {
+     "pc_Pa": 8433930.068571644,
+     "of": 2.6675556090821533,
+     "value": 343.8472170653408,
+     "refined": true,
+     "at_edge": false,
+     "index": 21
+    },
+    {
+     "pc_Pa": 9283177.667225556,
+     "of": 2.673792728681771,
+     "value": 344.0625369915556,
+     "refined": true,
+     "at_edge": false,
+     "index": 21
+    },
+    {
+     "pc_Pa": 10217939.549013857,
+     "of": 2.6802161684462065,
+     "value": 344.2759476592332,
+     "refined": true,
+     "at_edge": false,
+     "index": 22
+    },
+    {
+     "pc_Pa": 11246826.503806982,
+     "of": 2.686613283249143,
+     "value": 344.4889073183384,
+     "refined": true,
+     "at_edge": false,
+     "index": 22
+    },
+    {
+     "pc_Pa": 12379316.37782521,
+     "of": 2.692997843464717,
+     "value": 344.7005581714368,
+     "refined": true,
+     "at_edge": false,
+     "index": 22
+    },
+    {
+     "pc_Pa": 13625841.381159225,
+     "of": 2.699358661370253,
+     "value": 344.91092949941844,
+     "refined": true,
+     "at_edge": false,
+     "index": 22
+    },
+    {
+     "pc_Pa": 14997884.186649116,
+     "of": 2.7057012751265255,
+     "value": 345.1199987450688,
+     "refined": true,
+     "at_edge": false,
+     "index": 22
+    },
+    {
+     "pc_Pa": 16508083.705360366,
+     "of": 2.7120306102290717,
+     "value": 345.3277458322376,
+     "refined": true,
+     "at_edge": false,
+     "index": 22
+    },
+    {
+     "pc_Pa": 18170351.513033736,
+     "of": 2.7183510297625655,
+     "value": 345.5341530606904,
+     "refined": true,
+     "at_edge": false,
+     "index": 22
+    },
+    {
+     "pc_Pa": 20000000,
+     "of": 2.72466641199395,
+     "value": 345.73920516953285,
+     "refined": true,
+     "at_edge": false,
+     "index": 22
+    }
+   ],
+   "sources": [
+    [
+     "cea",
+     1025,
+     null
+    ]
+   ],
+   "run": {
+    "workers": 2,
+    "where": "engine workers",
+    "seconds": 5.072873800000025
+   },
+   "estimate": false
+  },
+  "waited": "done"
+ },
+ "heat_map": {
+  "svg": 3,
+  "plotly": true,
+  "version": "4.2.0"
+ },
+ "extra_console_errors": [],
+ "custom_export": {
+  "status": 200,
+  "path": "C:\\Users\\runneradmin\\Downloads\\propellant_library.json"
+ },
+ "all_console_errors": [],
+ "ci": {
+  "run_id": "51535368614",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "a77c6a3ff89f2ea3d24a6ffda1e6e6356291ee38",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
