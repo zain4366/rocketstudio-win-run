@@ -1,0 +1,108 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261224133823
+Username: runnervm8z2it\runneradmin
+RunAs User: runnervm8z2it\runneradmin
+Configuration Name: 
+Machine: runnervm8z2it (Microsoft Windows NT 10.0.26100.0)
+Host Application: powershell -NoProfile -ExecutionPolicy Bypass -File D:\a\rocketstudio-win-run\rocketstudio-win-run\tools\ci\t18_clean_install.ps1
+Process ID: 8432
+PSVersion: 5.1.26100.34029
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.34029
+BuildVersion: 10.0.26100.34029
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+installing D:\a\rocketstudio-win-run\rocketstudio-win-run\build\T2\installer\RocketStudio_0.1.0_x64-setup.exe into C:\Users\runneradmin\AppData\Local\Programs\rocketstudio-T18-clean (the post-install warm-up runs now)
+first launch after the install (about 20 s; do not touch the window)
+run 1: report yes, default routes 1, 13 processes, orphans after kill 0
+engines ready after the first launch: thermo 0.689 s, flight 1.712 s (verify_T18 I3: <= 8 s)
+checking the examples in the installed app (a few minutes; do not touch the window)
+l1-generic-h: {"flight":"done","recovery":"done"} 214 values, max rel 0.00e+0, equal true
+l2-generic-j: {"flight":"done","recovery":"done"} 218 values, max rel 0.00e+0, equal true
+l3-generic-m: {"flight":"done","recovery":"done"} 218 values, max rel 0.00e+0, equal true
+knsb-dual-deploy: {"solid":"done","flight":"done","recovery":"done"} 325 values, max rel 0.00e+0, equal true
+rocketpy-valetudo: {"flight":"done","recovery":"done"} 214 values, max rel 0.00e+0, equal true
+bundled motors: no snapshot in this build, listed 0, ok undefined
+clean_check: 5 of 5 examples equal their goldens; PDF yes; errors 0
+
+NOW THE KEYBOARD-ONLY WALKTHROUGH. The script puts the mouse pointer on the taskbar; do not touch the mouse or the touchpad
+  until the walkthrough ends (a pointer resting over the window gets pointer events whenever the page under it changes).
+  1. On Home, press Tab until the card "KNSB motor with dual deployment" is focused, then Enter.
+  2. On Solid Motor, press Ctrl+Enter (Solve) and wait for the results.
+  3. Press Ctrl+K, type Rocket Designer, press Enter.
+  4. Press Ctrl+K, type Go to Flight, press Enter, then Ctrl+Enter (Run flight); wait for the apogee.
+  5. Press Ctrl+K, type Reports, press Enter, then Ctrl+Enter (Export PDF).
+The banner at the bottom counts the steps. When it says 5 of 5, close the app with Alt+F4.
+
+walkthrough: 0 pointer events, steps open_example -> solve_motor -> design -> flight -> pdf; examples equal to their goldens: 5 of 5; PDF yes
+Written: D:\a\rocketstudio-win-run\rocketstudio-win-run\results\T18\owner\clean_install.json, keyboard_walkthrough.json, keyboard_walkthrough.pdf
+Done. Sign back in to your own account and run, from D:\rocket\rocketstudio:  tools\run_T18.ps1 -Stage verify   then   tools\run_T18.ps1 -Stage push
+the same app without the two switches (recorded, not gated):
+l1-generic-h: {"flight":"done","recovery":"done"} 214 values, max rel 1.03e-4, equal false
+l2-generic-j: {"flight":"done","recovery":"done"} 218 values, max rel 4.37e-4, equal false
+l3-generic-m: {"flight":"done","recovery":"done"} 218 values, max rel 6.15e-4, equal false
+knsb-dual-deploy: {"solid":"done","flight":"done","recovery":"done"} 325 values, max rel 5.64e-4, equal false
+rocketpy-valetudo: {"flight":"done","recovery":"done"} 214 values, max rel 6.94e-9, equal false
+bundled motors: no snapshot in this build, listed 0, ok undefined
+clean_check: 0 of 5 examples equal their goldens; PDF yes; errors 0
+13:39:39 in front: CASCADIA_HOSTING_WINDOW_CLASS 'C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent' of process 4364
+13:39:40 in front: CASCADIA_HOSTING_WINDOW_CLASS 'C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent' of process 4364
+13:39:41 the app's window is in front (after 2 tries)
+13:39:43 tab 0 focus: [RootWebArea] Home ú
+13:39:43 tab 1 focus: [] Skip to content
+13:39:43 tab 2 focus: [] Toggle sidebar (Ctrl+B)
+13:39:44 tab 3 focus: [] Home
+13:39:44 tab 4 focus: [] Propellants - not started
+13:39:44 tab 5 focus: [] Liquid Engine - not started
+13:39:44 tab 6 focus: [] Solid Motor - not started
+13:39:44 tab 7 focus: [] Hybrid Motor - not started
+13:39:44 tab 8 focus: [] Nozzle - not started
+13:39:44 tab 9 focus: [] Test Data - not started
+13:39:45 tab 10 focus: [] Motor Library - not started
+13:39:45 tab 11 focus: [] Rocket Designer - not started
+13:39:45 tab 12 focus: [] Aerodynamics - not started
+13:39:45 tab 13 focus: [] Structures & Recovery - not started
+13:39:45 tab 14 focus: [] Flight - not started
+13:39:45 tab 15 focus: [] Monte Carlo - not started
+13:39:45 tab 16 focus: [] Optimize - not started
+13:39:46 tab 17 focus: [] Simple flight wizard
+13:39:46 tab 18 focus: [] Certification & Competition
+13:39:46 tab 19 focus: [] Flight Card
+13:39:46 tab 20 focus: [] Flowfield Studio - not started
+13:39:46 tab 21 focus: [] Reports
+13:39:46 tab 22 focus: [] Explorer & Provenance
+13:39:46 tab 23 focus: [] Settings
+13:39:46 tab 24 focus: [] Help
+13:39:47 tab 25 focus: [] All calculations stay on this device. Engine status: open diagnostics
+13:39:47 tab 26 focus: [] New project (wizard)
+13:39:47 tab 27 focus: [] Open project (Ctrl+O)
+13:39:47 tab 28 focus: [] Save (Ctrl+S)
+13:39:47 tab 29 focus: [] Save as (Ctrl+Shift+S)
+13:39:47 tab 30 focus: [] Full
+13:39:47 tab 31 focus: [unit-pill] Unit system SI: change
+13:39:48 tab 32 focus: [badge-legend] Verification badges legend
+13:39:48 tab 33 focus: [home-new] New project.
+13:39:48 tab 34 focus: [] Open.
+13:39:48 tab 35 focus: [] Open the demo project
+13:39:48 tab 36 focus: [RootWebArea] Home ú
+13:39:48 tab 37 focus: [] Rocket: no rocket yet, not started
+13:39:48 tab 38 focus: [] Motor: no motor yet, not started
+13:39:48 tab 39 focus: [] Flight: not set up, not started
+13:39:49 card focused after 43 Tab presses
+13:39:49 step done: open_example (0 s)
+13:39:53 step done: solve_motor (0 s)
+13:39:58 step done: design (0 s)
+13:40:04 step done: flight (1 s)
+13:40:08 step done: pdf (0 s)
+13:40:16 walkthrough: 5 of 5 steps
+
+examples equal to their goldens on the laptop's code path: 5 of 5
+owner_clean_install exit 0, keyboard driver exit 0
+**********************
+Windows PowerShell transcript end
+End time: 20261224134041
+**********************
