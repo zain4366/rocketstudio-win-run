@@ -1,0 +1,83 @@
+{
+ "source": "github-actions",
+ "run": "51535368614",
+ "commit": "a77c6a3ff89f2ea3d24a6ffda1e6e6356291ee38",
+ "job": "measure-8-11-12",
+ "system": "Windows-2025Server-10.0.26100-SP0",
+ "cpu": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+ "logical_cpus": 4,
+ "steps": [
+  {
+   "name": "venv",
+   "exit": 0,
+   "seconds": 5.1
+  },
+  {
+   "name": "pip",
+   "exit": 0,
+   "seconds": 25.7
+  },
+  {
+   "name": "pip_freeze",
+   "exit": 0,
+   "seconds": 0.3
+  },
+  {
+   "name": "openrocket",
+   "exit": 0,
+   "seconds": 0.5
+  },
+  {
+   "name": "T8_env",
+   "exit": 0,
+   "seconds": 3.3
+  },
+  {
+   "name": "T8_engine",
+   "exit": 0,
+   "seconds": 80.4
+  },
+  {
+   "name": "T11_env",
+   "exit": 0,
+   "seconds": 2.5
+  },
+  {
+   "name": "T11_engine",
+   "exit": 0,
+   "seconds": 64.4
+  },
+  {
+   "name": "T11_compare",
+   "exit": 0,
+   "seconds": 0.6
+  },
+  {
+   "name": "T12_env",
+   "exit": 0,
+   "seconds": 0.8
+  },
+  {
+   "name": "T12_engine",
+   "exit": 0,
+   "seconds": 0.9
+  },
+  {
+   "name": "T12_compare",
+   "exit": 0,
+   "seconds": 0.9
+  }
+ ],
+ "ci": {
+  "run_id": "51535368614",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "a77c6a3ff89f2ea3d24a6ffda1e6e6356291ee38",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
