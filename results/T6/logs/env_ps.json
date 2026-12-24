@@ -1,0 +1,29 @@
+{
+ "date": "2026-12-24T12:05:59",
+ "node": "v22.24.0",
+ "playwright_core": "1.58.2",
+ "playwright_core_path": "D:\\a\\_temp\\node\\node_modules\\playwright-core",
+ "webview2_runtime": "158.0.4370.61",
+ "gpus": [
+  {
+   "name": "Microsoft Hyper-V Video",
+   "driver": "10.0.26100.1150"
+  }
+ ],
+ "os": "Microsoft Windows Server 2025 Datacenter 10.0.26100",
+ "applied_dpi": 96,
+ "admin": true,
+ "default_routes": 1,
+ "ci": {
+  "run_id": "51579593784",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "bf83b3421631aaf893704297f68dc16602a17c13",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 26 Model 2 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
