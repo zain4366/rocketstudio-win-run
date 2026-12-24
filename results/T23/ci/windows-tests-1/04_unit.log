@@ -1,0 +1,39 @@
+........................................................................ [  9%]
+........................................................................ [ 18%]
+........................................................................ [ 27%]
+........................................................................ [ 36%]
+........................................................................ [ 45%]
+........................................................................ [ 54%]
+........................................................................ [ 63%]
+........................................................................ [ 72%]
+........................................................................ [ 81%]
+........................................................................ [ 90%]
+........................................................................ [ 99%]
+.                                                                        [100%]
+============================ slowest 25 durations =============================
+15.08s call     engine/tests/unit/test_api_t10_routes.py::test_download_refused_while_off_then_runs_from_the_button
+10.21s call     engine/tests/unit/test_hybrid_motor.py::test_time_step_convergence_constant_and_gox
+7.33s call     tools/t20/test_verify_T20.py::test_run_every_exported_column_has_a_unit_or_is_a_known_ratio
+5.78s call     engine/tests/unit/test_hybrid_motor.py::test_HYB_02_every_feed_runs_and_conserves_mass[n2o_blowdown]
+3.83s call     engine/tests/unit/test_t21_propulsion_api.py::test_motor_only_monte_carlo_and_linearised
+3.81s call     engine/tests/unit/test_hybrid_motor.py::test_HYB_05_outputs_and_peak_instant_and_export
+3.79s call     engine/tests/unit/test_hybrid_motor.py::test_HYB_02_blowdown_vapour_phase_after_runout
+3.32s call     engine/tests/unit/test_solid_project.py::test_cancel_reaches_every_long_step
+3.20s call     engine/tests/unit/test_solid_project.py::test_cli_commands
+2.32s call     engine/tests/unit/test_hybrid_motor.py::test_HYB_02_pressurant_ends_at_runout_and_regulated_holds_pressure
+1.98s call     engine/tests/unit/test_nozzle_module.py::test_summerfield_on_the_nozzle_page_equals_the_motor_flag[Finocyl]
+1.94s call     engine/tests/unit/test_hybrid_motor.py::test_HYB_02_every_feed_runs_and_conserves_mass[n2o_pressurant]
+1.92s setup    engine/tests/unit/test_t17_reports.py::test_numbers_are_the_formatters_on_their_page[solid_motor]
+1.83s call     engine/tests/unit/test_solid_contours.py::test_map_shapes_store_polylines_and_the_view_makes_no_fast_marching_call[Star]
+1.78s call     engine/tests/unit/test_solid_project.py::test_cancel_is_fast_and_stores_nothing[burnback]
+1.69s setup    engine/tests/unit/test_flight_module.py::test_summary_events_series
+1.67s call     engine/tests/unit/test_hybrid_motor.py::test_pressurant_bottle_is_isolated_after_dropout
+1.56s call     engine/tests/unit/test_flight_module.py::test_rebuilt_calisto_against_rocketpys_own
+1.49s call     engine/tests/unit/test_hybrid_motor.py::test_HYB_02_every_feed_runs_and_conserves_mass[gox_regulated]
+1.26s call     engine/tests/unit/test_mc_stats.py::test_field_fit_is_exact_against_a_dense_test[concave_notch]
+1.04s call     engine/tests/unit/test_nozzle_module.py::test_summerfield_on_the_nozzle_page_equals_the_motor_flag[Moon]
+0.98s call     engine/tests/unit/test_solid_contours.py::test_stored_contours_do_not_change_the_ballistics
+0.96s call     engine/tests/unit/test_api_t6_jobs.py::test_project_solve_with_real_thermo_worker
+0.94s call     engine/tests/unit/test_hybrid_motor.py::test_HYB_04_of_shift_and_pc_from_flow_and_throat
+0.92s call     engine/tests/unit/test_hybrid_motor.py::test_HYB_02_every_feed_runs_and_conserves_mass[constant]
+793 passed, 1 deselected in 135.38s (0:02:15)
