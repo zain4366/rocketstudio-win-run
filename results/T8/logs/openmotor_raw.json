@@ -1,0 +1,90 @@
+{
+ "openmotor_commit": "dcc7fd62045d55036451b833f60e16a786f4685d",
+ "python": "3.12.10",
+ "motors": [
+  {
+   "file": "bates_knsb.ric",
+   "seconds": 0.1874238000000048,
+   "errors": [],
+   "pc_max_Pa": 5022280.424105658,
+   "it_Ns": 2934.4477907730893,
+   "burn_time_s": 3.114999999999956,
+   "propellant_mass_kg": 2.2300393604179156,
+   "isp_s": 134.18166699209365,
+   "pc_average_Pa": 4224285.636006254,
+   "factors": {
+    "efficiency": 0.95,
+    "throat_aspect": 0.98334,
+    "skin": 0.99,
+    "cf_ideal_at_average_pressure": 1.5572653226574662,
+    "delivered_factor": 0.9308300743553544
+   },
+   "config": {
+    "burnoutThrustThres": 0.1,
+    "mapDim": 750,
+    "timestep": 0.005,
+    "ambPressure": 101325.0
+   }
+  },
+  {
+   "file": "finocyl_apcp.ric",
+   "seconds": 0.8206976000000168,
+   "errors": [],
+   "pc_max_Pa": 6066552.634768901,
+   "it_Ns": 4025.0625394736485,
+   "burn_time_s": 2.1099999999999772,
+   "propellant_mass_kg": 1.917463172354666,
+   "isp_s": 214.054777631589,
+   "pc_average_Pa": 4622397.06025507,
+   "factors": {
+    "efficiency": 0.95,
+    "throat_aspect": 0.98334,
+    "skin": 0.99,
+    "cf_ideal_at_average_pressure": 1.5332583004090063,
+    "delivered_factor": 0.9309240007535253
+   },
+   "config": {
+    "burnoutThrustThres": 0.1,
+    "mapDim": 750,
+    "timestep": 0.005,
+    "ambPressure": 101325.0
+   }
+  },
+  {
+   "file": "moon_apcp.ric",
+   "seconds": 1.6146425999999963,
+   "errors": [],
+   "pc_max_Pa": 6186174.124023906,
+   "it_Ns": 4192.803713315597,
+   "burn_time_s": 5.3799999999999075,
+   "propellant_mass_kg": 2.062594918457823,
+   "isp_s": 207.2859719589871,
+   "pc_average_Pa": 3406067.4551496897,
+   "factors": {
+    "efficiency": 0.95,
+    "throat_aspect": 0.98334,
+    "skin": 0.99,
+    "cf_ideal_at_average_pressure": 1.4680225923239274,
+    "delivered_factor": 0.9311947483611959
+   },
+   "config": {
+    "burnoutThrustThres": 0.1,
+    "mapDim": 750,
+    "timestep": 0.005,
+    "ambPressure": 101325.0
+   }
+  }
+ ],
+ "ci": {
+  "run_id": "51601306045",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "941894766ba38743cc5e2c746d8eddce844a443f",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 26 Model 2 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
