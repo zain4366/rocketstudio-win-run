@@ -63,16 +63,14 @@ def test_pipeline_solve_op_runs_the_t5_pipeline(echo):
     placeholder solid motor that flight's motor source pulls in), so recovery and the motor source are taken out: the
     module without a solver on the way is flight itself (T15). T15: flight has a solver now; flight is taken out too and the
     module without a solver is Monte Carlo (T16). T16: Monte Carlo has a solver now; the module without one is structures
-    (T22), which depends on flight only (taken out above). T22: structures has a solver now; the module without one is
-    Optimise (T30). Intent unchanged."""
+    (T22), which depends on flight only (taken out above). Intent unchanged."""
     import json as _json
     from rocketstudio.design.edit import starter
     doc = _json.loads((PROJECTS / "p4_pipeline_stale.rocketstudio").read_text(encoding="utf-8"))
     doc["modules"]["design"]["inputs"] = starter()
     del doc["modules"]["recovery"]
     del doc["modules"]["flight"]
-    doc["modules"]["opt"] = {"inputs": {}}
     text = _json.dumps(doc)
     with pytest.raises(EngineError) as ei:
-        echo.request("pipeline_solve", {"document": text, "module": "opt", "store": None})
+        echo.request("pipeline_solve", {"document": text, "module": "structures", "store": None})
     assert ei.value.code == "NO_SOLVER"

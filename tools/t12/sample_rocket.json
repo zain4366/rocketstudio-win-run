@@ -1,0 +1,306 @@
+{
+ "design": {
+  "schema": 1,
+  "rocket": {
+   "id": "e1201b14-fa59-4255-968c-03217cb1523c",
+   "type": "rocket",
+   "name": "T12 sample rocket (rocketstudio, not an example file)",
+   "overrides": {
+    "mass_kg": null,
+    "mass_subtree": false,
+    "cg_m": null,
+    "cg_subtree": false,
+    "cd": null,
+    "cd_subtree": false
+   },
+   "comment": "",
+   "preset": null,
+   "designer": "",
+   "revision": "",
+   "reference": {
+    "type": "maximum",
+    "length_m": 0.0
+   },
+   "children": [
+    {
+     "id": "abd5231d-ccc3-40a0-96aa-485a5ca4189c",
+     "type": "stage",
+     "name": "sustainer",
+     "overrides": {
+      "mass_kg": null,
+      "mass_subtree": false,
+      "cg_m": null,
+      "cg_subtree": false,
+      "cd": null,
+      "cd_subtree": false
+     },
+     "comment": "",
+     "preset": null,
+     "separation": {
+      "event": "upperignition",
+      "delay_s": 0.0
+     },
+     "children": [
+      {
+       "id": "bf44de4d-7fd0-4cfe-b116-e17fdd927e2a",
+       "type": "nose_cone",
+       "name": "nose",
+       "overrides": {
+        "mass_kg": null,
+        "mass_subtree": false,
+        "cg_m": null,
+        "cg_subtree": false,
+        "cd": null,
+        "cd_subtree": false
+       },
+       "comment": "",
+       "preset": null,
+       "length_m": 0.15,
+       "shape": "ogive",
+       "shape_param": 1.0,
+       "aft_radius_m": 0.025,
+       "aft_radius_auto": false,
+       "thickness_m": 0.002,
+       "filled": false,
+       "aft_shoulder": {
+        "radius": 0.0,
+        "length": 0.0,
+        "thickness": 0.0,
+        "capped": false
+       },
+       "flipped": false,
+       "clipped": true,
+       "material": {
+        "name": "plastic",
+        "type": "bulk",
+        "density": 1000.0,
+        "source": "test"
+       },
+       "finish": "normal",
+       "children": []
+      },
+      {
+       "id": "d3df9dd5-8da1-4945-acab-1262b5ce887f",
+       "type": "body_tube",
+       "name": "body",
+       "overrides": {
+        "mass_kg": null,
+        "mass_subtree": false,
+        "cg_m": null,
+        "cg_subtree": false,
+        "cd": null,
+        "cd_subtree": false
+       },
+       "comment": "",
+       "preset": null,
+       "length_m": 0.6,
+       "outer_radius_m": 0.025,
+       "outer_radius_auto": false,
+       "thickness_m": 0.001,
+       "filled": false,
+       "motor_mount": null,
+       "material": {
+        "name": "card",
+        "type": "bulk",
+        "density": 700.0,
+        "source": "test"
+       },
+       "finish": "normal",
+       "children": [
+        {
+         "id": "ae25cd43-5971-4d23-adff-aa858c40d1ac",
+         "type": "trapezoid_fins",
+         "name": "fins",
+         "overrides": {
+          "mass_kg": null,
+          "mass_subtree": false,
+          "cg_m": null,
+          "cg_subtree": false,
+          "cd": null,
+          "cd_subtree": false
+         },
+         "comment": "",
+         "preset": null,
+         "position": {
+          "method": "bottom",
+          "offset": 0.0
+         },
+         "fin_count": 3,
+         "thickness_m": 0.003,
+         "cross_section": "rounded",
+         "airfoil": null,
+         "cant_rad": 0.008726646259971648,
+         "angle_offset_rad": 0.0,
+         "tab": {
+          "height": 0.0,
+          "length": 0.0,
+          "position": {
+           "method": "middle",
+           "offset": 0.0
+          }
+         },
+         "fillet_radius_m": 0.0,
+         "fillet_material": {
+          "name": "",
+          "type": "bulk",
+          "density": 0.0,
+          "source": ""
+         },
+         "material": {
+          "name": "",
+          "type": "bulk",
+          "density": 0.0,
+          "source": ""
+         },
+         "finish": "normal",
+         "instance_count": 1,
+         "root_chord_m": 0.08,
+         "tip_chord_m": 0.04,
+         "sweep_m": 0.04,
+         "span_m": 0.06,
+         "children": []
+        },
+        {
+         "id": "ecb5c25e-00ec-4cc1-98be-472456dd2517",
+         "type": "launch_lug",
+         "name": "lug",
+         "overrides": {
+          "mass_kg": null,
+          "mass_subtree": false,
+          "cg_m": null,
+          "cg_subtree": false,
+          "cd": null,
+          "cd_subtree": false
+         },
+         "comment": "",
+         "preset": null,
+         "position": {
+          "method": "middle",
+          "offset": 0.0
+         },
+         "instance_count": 1,
+         "instance_separation_m": 0.0,
+         "radial_position_m": 0.0,
+         "radial_direction_rad": 0.0,
+         "length_m": 0.04,
+         "outer_radius_m": 0.0035,
+         "thickness_m": 0.0005,
+         "angle_offset_rad": 0.0,
+         "material": {
+          "name": "",
+          "type": "bulk",
+          "density": 0.0,
+          "source": ""
+         },
+         "finish": "normal",
+         "children": []
+        },
+        {
+         "id": "3e350f6e-00c0-4c10-9e72-471b98099da8",
+         "type": "rail_button",
+         "name": "button",
+         "overrides": {
+          "mass_kg": null,
+          "mass_subtree": false,
+          "cg_m": null,
+          "cg_subtree": false,
+          "cd": null,
+          "cd_subtree": false
+         },
+         "comment": "",
+         "preset": null,
+         "position": {
+          "method": "top",
+          "offset": 0.1
+         },
+         "instance_count": 1,
+         "instance_separation_m": 0.0,
+         "radial_position_m": 0.0,
+         "radial_direction_rad": 0.0,
+         "outer_diameter_m": 0.0097,
+         "inner_diameter_m": 0.008,
+         "height_m": 0.0097,
+         "base_height_m": 0.002,
+         "flange_height_m": 0.002,
+         "screw_height_m": 0.0,
+         "angle_offset_rad": 0.0,
+         "material": {
+          "name": "",
+          "type": "bulk",
+          "density": 0.0,
+          "source": ""
+         },
+         "finish": "normal",
+         "children": []
+        },
+        {
+         "id": "7f7c8472-5af3-45b8-9605-13b84d6d72f1",
+         "type": "inner_tube",
+         "name": "mount",
+         "overrides": {
+          "mass_kg": null,
+          "mass_subtree": false,
+          "cg_m": null,
+          "cg_subtree": false,
+          "cd": null,
+          "cd_subtree": false
+         },
+         "comment": "",
+         "preset": null,
+         "position": {
+          "method": "bottom",
+          "offset": 0.0
+         },
+         "instance_count": 1,
+         "instance_separation_m": 0.0,
+         "radial_position_m": 0.0,
+         "radial_direction_rad": 0.0,
+         "length_m": 0.1,
+         "outer_radius_m": 0.012,
+         "thickness_m": 0.0005,
+         "cluster": "single",
+         "cluster_scale": 1.0,
+         "cluster_rotation_rad": 0.0,
+         "motor_mount": {
+          "overhang_m": 0.0,
+          "ignition_event": "automatic",
+          "ignition_delay_s": 0.0,
+          "motors": {}
+         },
+         "material": {
+          "name": "",
+          "type": "bulk",
+          "density": 0.0,
+          "source": ""
+         },
+         "children": []
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "configurations": [
+   {
+    "id": "cfg-1",
+    "name": "Sustainer",
+    "default": true,
+    "stages_active": [
+     0
+    ]
+   }
+  ]
+ },
+ "motors": {
+  "7f7c8472-5af3-45b8-9605-13b84d6d72f1": {
+   "launch_mass_kg": 0.12,
+   "burnout_mass_kg": 0.05,
+   "length_m": 0.1,
+   "launch_cg_m": 0.05,
+   "burnout_cg_m": 0.055,
+   "diameter_m": 0.024
+  }
+ },
+ "note": "T12 e2e fixture: our own design (tools/run_T12.py sample_design)"
+}

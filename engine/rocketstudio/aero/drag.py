@@ -42,7 +42,6 @@ import functools
 import math
 from dataclasses import dataclass
 
-from . import addons
 from . import barrowman as bm
 from . import geometry as geo
 
@@ -418,9 +417,6 @@ def _core(model: geo.AeroModel, mach: float, air: Air | None):
                      "base": cdb * ann / aref, "override": t.cd_override})
     for p in model.protuberances:
         n = len(p.instances)
-        if p.type == "add_on":
-            rows.append(_addon_row(p, model, mach, v, air, aref, cfc))
-            continue
         fr = cfc(p.roughness_m) * p.wetted_area * n / aref
         if p.type == "launch_lug":
             pr = lug_cd(p.length, 2 * p.outer_radius, mach) * lug_area(p.outer_radius, p.inner_radius, p.length) * n / aref
@@ -436,23 +432,6 @@ def _core(model: geo.AeroModel, mach: float, air: Air | None):
         rows.append({"id": p.id, "name": p.name, "type": p.type, "friction": fr, "pressure": pr, "base": 0.0,
                      "override": p.cd_override})
     return {"mach": mach, "rows": rows, "cdb": cdb, "aref": aref, "reynolds": re, "cf_turbulent": cf_t, "fineness": fb}
-
-
-def _addon_row(p, model: geo.AeroModel, mach: float, v: float, air: Air, aref: float, cfc) -> dict:
-    """AER-13: the drag row of one add-on part (every instance in the boundary layer at its own station), with the notes on
-    what its coefficient is valid for."""
-    a = p.addon
-    shape = {"length": p.length, "nose_length": a["nose_length"], "base_fraction": a["base_fraction"], "angle_deg": a["angle_deg"]}
-    pr, deltas = 0.0, []
-    for inst in p.instances:
-        x = max(inst[0] - model.x_front, 0.0)
-        dl = boundary_layer_thickness(x, v * x / air.kinematic_viscosity)
-        deltas.append(dl)
-        pr += addons.cd_area(a["kind"], p.frontal_area, a["height"], dl, mach, **shape)[0]
-    fr = cfc(p.roughness_m) * addons.extra_friction_area(a["kind"], a["height"], p.length) * len(p.instances) / aref
-    notes, badge = addons.validity(a["kind"], a["height"], deltas, p.length, a["nose_length"], a["base_fraction"], a["angle_deg"], mach)
-    return {"id": p.id, "name": p.name, "type": p.type, "kind": a["kind"], "friction": fr, "pressure": pr / aref, "base": 0.0,
-            "override": p.cd_override, "badge": badge, "notes": notes}
 
 
 def _finish(core: dict, power_on: bool, motor_area: dict) -> dict:
@@ -475,8 +454,7 @@ def _finish(core: dict, power_on: bool, motor_area: dict) -> dict:
     tot = {k: sum(r[k] for r in rows) for k in ("friction", "pressure", "base", "total")}
     return {"mach": mach, "power_on": power_on, "cd": tot["total"], "friction_cd": tot["friction"], "pressure_cd": tot["pressure"],
             "base_cd": tot["base"], "reynolds": core["reynolds"], "cf_turbulent": core["cf_turbulent"], "fineness": core["fineness"],
-            "rows": rows, "regime": bm.regime(mach),
-            "badge": "ESTIMATE" if mach >= 0.8 or any(r.get("badge") == "ESTIMATE" and r["override"] is None for r in rows) else "VERIFIED",
+            "rows": rows, "regime": bm.regime(mach), "badge": "ESTIMATE" if mach >= 0.8 else "VERIFIED",
             "ref_area_m2": aref}
 
 
