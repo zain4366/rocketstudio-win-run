@@ -1,0 +1,63 @@
+{
+ "written_ms": 1798094904018.31,
+ "app": {
+  "name_status": "codename; product name chosen at G1 (ADR-005)",
+  "version": "0.1.0"
+ },
+ "sidecar": {
+  "pid": 2396,
+  "started_ms": 1798094840351.3337,
+  "frozen": true,
+  "executable": "D:\\a\\_temp\\w\\install\\sidecar\\rocketstudio-sidecar.exe",
+  "parent_pid": 7888,
+  "in_job": true,
+  "shell_t0_ms": 1798094839902.0,
+  "log_dir": "C:\\Users\\runneradmin\\AppData\\Local\\dev.rocketstudio.desktop\\logs"
+ },
+ "tour": {
+  "kind": "t23",
+  "errors": [],
+  "steps": [
+   [
+    1798094841191,
+    "three-stage example opened"
+   ],
+   [
+    1798094845093,
+    "flight done"
+   ],
+   [
+    1798094846927,
+    "map file saved"
+   ],
+   [
+    1798094849096,
+    "table row done"
+   ],
+   [
+    1798094904010,
+    "done"
+   ]
+  ],
+  "pages": [
+   "flight",
+   "designer"
+  ],
+  "flight_status": "solved",
+  "external": [],
+  "net_requests": 0,
+  "duration_s": 63.18809999999998
+ },
+ "ci": {
+  "run_id": "51523593647",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "b90a1efebf9545b9e05d12e7b0bf27eb44dc8633",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "Intel64 Family 6 Model 207 Stepping 2, GenuineIntel",
+  "cpus": 4,
+  "maths_code_path": "chosen by the libraries"
+ }
+}

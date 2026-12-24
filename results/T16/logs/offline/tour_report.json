@@ -1,0 +1,56 @@
+{
+ "written_ms": 1798094650422.5051,
+ "app": {
+  "name_status": "codename; product name chosen at G1 (ADR-005)",
+  "version": "0.1.0"
+ },
+ "sidecar": {
+  "pid": 8472,
+  "started_ms": 1798094587250.2983,
+  "frozen": true,
+  "executable": "D:\\a\\_temp\\w\\install\\sidecar\\rocketstudio-sidecar.exe",
+  "parent_pid": 4528,
+  "in_job": true,
+  "shell_t0_ms": 1798094586803.0,
+  "log_dir": "C:\\Users\\runneradmin\\AppData\\Local\\dev.rocketstudio.desktop\\logs"
+ },
+ "tour": {
+  "kind": "mc",
+  "errors": [],
+  "steps": [
+   [
+    1798094588142,
+    "rocket, motor, site, wind, 60 runs"
+   ],
+   [
+    1798094612755,
+    "monte carlo done, 60 runs"
+   ],
+   [
+    1798094650416,
+    "done"
+   ]
+  ],
+  "pages": [
+   "monte-carlo",
+   "flight"
+  ],
+  "mc_status": "solved",
+  "mc_runs": 60,
+  "external": [],
+  "net_requests": 0,
+  "duration_s": 62.70190000000002
+ },
+ "ci": {
+  "run_id": "51523593647",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "b90a1efebf9545b9e05d12e7b0bf27eb44dc8633",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "Intel64 Family 6 Model 207 Stepping 2, GenuineIntel",
+  "cpus": 4,
+  "maths_code_path": "chosen by the libraries"
+ }
+}

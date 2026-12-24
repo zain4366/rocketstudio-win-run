@@ -1,0 +1,120 @@
+{
+ "task": "T18",
+ "mode": "app",
+ "date": "2026-12-24T06:47:17",
+ "seconds": 60,
+ "tour": "tools\\t18\\tour_T18.ps1",
+ "tour_exit": 0,
+ "network": {
+  "default_routes": 1
+ },
+ "packets_total": 2172,
+ "packets_non_loopback": 2161,
+ "etw_ok": true,
+ "etw_start_errors": [],
+ "etw_events_total": 2680,
+ "etw_network_events_total": 2575,
+ "etw_process_starts": 32,
+ "root_pid": 3360,
+ "app_pids": [
+  {
+   "pid": 1600,
+   "name": "msedgewebview2.exe"
+  },
+  {
+   "pid": 1756,
+   "name": "msedgewebview2.exe"
+  },
+  {
+   "pid": 2064,
+   "name": "msedgewebview2.exe"
+  },
+  {
+   "pid": 2296,
+   "name": "rocketstudio-sidecar.exe"
+  },
+  {
+   "pid": 2840,
+   "name": "rocketstudio-sidecar.exe"
+  },
+  {
+   "pid": 3144,
+   "name": "conhost.exe"
+  },
+  {
+   "pid": 3360,
+   "name": "rocketstudio.exe"
+  },
+  {
+   "pid": 3740,
+   "name": "rocketstudio-sidecar.exe"
+  },
+  {
+   "pid": 5148,
+   "name": "msedgewebview2.exe"
+  },
+  {
+   "pid": 5224,
+   "name": "conhost.exe"
+  },
+  {
+   "pid": 5380,
+   "name": "conhost.exe"
+  },
+  {
+   "pid": 6388,
+   "name": "conhost.exe"
+  },
+  {
+   "pid": 6448,
+   "name": "msedgewebview2.exe"
+  },
+  {
+   "pid": 6572,
+   "name": "msedgewebview2.exe"
+  },
+  {
+   "pid": 7444,
+   "name": "conhost.exe"
+  },
+  {
+   "pid": 7512,
+   "name": "rocketstudio-sidecar.exe"
+  },
+  {
+   "pid": 8260,
+   "name": "rocketstudio-sidecar.exe"
+  },
+  {
+   "pid": 8440,
+   "name": "msedgewebview2.exe"
+  }
+ ],
+ "app_pids_reused_by_others": [],
+ "app_events_loopback": 2291,
+ "app_events_non_loopback": 0,
+ "app_remote_addresses": [],
+ "app_dns_queries_non_local": 0,
+ "app_dns_names": [],
+ "app_events_excepted": 0,
+ "app_dns_excepted": 0,
+ "app_events_not_excepted": 0,
+ "app_dns_not_excepted": 0,
+ "exceptions_file": "shared/offline_exceptions.json",
+ "exceptions_applied": [],
+ "app_start_epoch_ms": 1798094733335,
+ "app_external_timeline": [],
+ "method": "ETW Kernel-Network/Kernel-Process/DNS-Client per process; pktmon whole machine as context",
+ "ci": {
+  "run_id": "51523593647",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "b90a1efebf9545b9e05d12e7b0bf27eb44dc8633",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "Intel64 Family 6 Model 207 Stepping 2, GenuineIntel",
+  "cpus": 4,
+  "maths_code_path": "chosen by the libraries"
+ }
+}

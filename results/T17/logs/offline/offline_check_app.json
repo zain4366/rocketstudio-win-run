@@ -1,0 +1,104 @@
+{
+ "task": "T17",
+ "mode": "app",
+ "date": "2026-12-24T06:45:31",
+ "seconds": 60,
+ "tour": "tools\\t17\\tour_T17.ps1",
+ "tour_exit": 0,
+ "network": {
+  "default_routes": 1
+ },
+ "packets_total": 1369,
+ "packets_non_loopback": 1358,
+ "etw_ok": true,
+ "etw_start_errors": [],
+ "etw_events_total": 1320,
+ "etw_network_events_total": 1249,
+ "etw_process_starts": 25,
+ "root_pid": 6712,
+ "app_pids": [
+  {
+   "pid": 1328,
+   "name": "msedgewebview2.exe"
+  },
+  {
+   "pid": 1980,
+   "name": "rocketstudio-sidecar.exe"
+  },
+  {
+   "pid": 2124,
+   "name": "conhost.exe"
+  },
+  {
+   "pid": 2312,
+   "name": "msedgewebview2.exe"
+  },
+  {
+   "pid": 2748,
+   "name": "conhost.exe"
+  },
+  {
+   "pid": 3764,
+   "name": "msedgewebview2.exe"
+  },
+  {
+   "pid": 4216,
+   "name": "msedgewebview2.exe"
+  },
+  {
+   "pid": 4360,
+   "name": "msedgewebview2.exe"
+  },
+  {
+   "pid": 6712,
+   "name": "rocketstudio.exe"
+  },
+  {
+   "pid": 8564,
+   "name": "msedgewebview2.exe"
+  },
+  {
+   "pid": 8612,
+   "name": "rocketstudio-sidecar.exe"
+  },
+  {
+   "pid": 8928,
+   "name": "conhost.exe"
+  },
+  {
+   "pid": 8992,
+   "name": "msedgewebview2.exe"
+  },
+  {
+   "pid": 9136,
+   "name": "rocketstudio-sidecar.exe"
+  }
+ ],
+ "app_pids_reused_by_others": [],
+ "app_events_loopback": 1074,
+ "app_events_non_loopback": 0,
+ "app_remote_addresses": [],
+ "app_dns_queries_non_local": 0,
+ "app_dns_names": [],
+ "app_events_excepted": 0,
+ "app_dns_excepted": 0,
+ "app_events_not_excepted": 0,
+ "app_dns_not_excepted": 0,
+ "exceptions_file": "shared/offline_exceptions.json",
+ "exceptions_applied": [],
+ "app_start_epoch_ms": 1798094660981,
+ "app_external_timeline": [],
+ "method": "ETW Kernel-Network/Kernel-Process/DNS-Client per process; pktmon whole machine as context",
+ "ci": {
+  "run_id": "51523593647",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "b90a1efebf9545b9e05d12e7b0bf27eb44dc8633",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "Intel64 Family 6 Model 207 Stepping 2, GenuineIntel",
+  "cpus": 4,
+  "maths_code_path": "chosen by the libraries"
+ }
+}
