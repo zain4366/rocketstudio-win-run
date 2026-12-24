@@ -33,6 +33,7 @@ from ..flight.atmosphere import G0
 
 DT_FINE = 0.01
 DT_CANOPY = 0.05
+TRACK_MAX = 4000        # samples kept of a descent's track; a longer descent is kept whole with fewer samples a second
 FINE_AFTER_S = 3.0
 T_MAX_S = 3600.0
 BISECT_ITER = 48
@@ -175,6 +176,7 @@ def descend(start: dict, mass_kg: float, devices: list[dict], body_cda: Any, atm
 
     last_event_t = t0
     traj = {"t_s": [t], "z_agl_m": [s[2] - elev], "x_m": [s[0]], "y_m": [s[1]], "vertical_m_s": [-s[5]]}
+    every, steps = 1, 0
     rate_before: dict[str, float] = {}
 
     def deploy(d: dict, tt: float, ss: tuple):
@@ -218,9 +220,14 @@ def descend(start: dict, mass_kg: float, devices: list[dict], body_cda: Any, atm
             hit = (kind, ref)
         book(s, s1, h)
         t, s = t + h, s1
-        if len(traj["t_s"]) < 4000:
+        steps += 1
+        if steps % every == 0:
             traj["t_s"].append(t); traj["z_agl_m"].append(s[2] - elev); traj["x_m"].append(s[0]); traj["y_m"].append(s[1])
             traj["vertical_m_s"].append(-s[5])
+            if len(traj["t_s"]) > TRACK_MAX:                # full: every second sample goes, and from here on only every second step is kept
+                every *= 2
+                for k in traj:
+                    traj[k] = traj[k][::2]
         if hit and hit[0] == "ground":
             break
         if hit and hit[0] == "altitude":
@@ -252,6 +259,9 @@ def descend(start: dict, mass_kg: float, devices: list[dict], body_cda: Any, atm
         notes.append(f"no landing within {t_max_s:g} s of apogee")
     for did in list(pending_alt) + list(pending_acc) + [d for _, d in sched]:
         notes.append(f"{by_id[did].get('name') or did} did not deploy before landing")
+    if traj["t_s"][-1] != t:                                # the last sample is the landing, whatever was thinned
+        for k, v in (("t_s", t), ("z_agl_m", s[2] - elev), ("x_m", s[0]), ("y_m", s[1]), ("vertical_m_s", -s[5])):
+            traj[k].append(v)
     info = sysm.state_info(s)
     T = t - t0
     return {"t_land_s": t, "descent_time_s": T,

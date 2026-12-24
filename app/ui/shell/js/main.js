@@ -1,0 +1,94 @@
+// Entry point (UX-S2, amendment A2: non-blocking start). The frame (sidebar, top bar, Home) is
+// built at once from local defaults; preferences, engine states, the project and the GPU fill in
+// as they arrive. Engines warm up in the sidecar; their footer dots change as each becomes ready.
+// The UI gallery loads only when it is opened, so it never slows the first paint.
+import { api, reportCrash } from "./api.js";
+import * as prefs from "./prefs.js";
+import * as project from "./project.js";
+import * as jobs from "./jobs.js";
+import { buildFrame, route, registerPage, pollEngines, detectGpu, bindShellKeys, shell, renderSidebar, renderTopbar } from "./shell.js";
+import { install as installKeys } from "./shortcuts.js";
+import { modulePage } from "./pages/module.js";
+import { homePage, settingsPage, diagnosticsPage } from "./pages/misc.js";
+
+// QA-03: every uncaught error goes to the local crash log (never off the machine)
+window.addEventListener("error", (e) => reportCrash(e.error || e.message, "window error"));
+window.addEventListener("unhandledrejection", (e) => reportCrash(e.reason, "unhandled promise"));
+
+registerPage("module", modulePage);
+registerPage("home", homePage);
+registerPage("settings", settingsPage);
+registerPage("diagnostics", diagnosticsPage);
+registerPage("gallery", () => import("./pages/gallery.js").then((m) => m.galleryPage()));
+// T7: the Propellants page loads when it is first opened (its code never slows the first paint)
+registerPage("propellants", (id, p) => import("./pages/propellants.js").then((m) => m.propellantsPage(id, p)));
+registerPage("solid", (id, p) => import("./pages/solid.js").then((m) => m.solidPage(id, p)));
+registerPage("hybrid", (id, p) => import("./pages/hybrid.js").then((m) => m.hybridPage(id, p)));             // T20
+registerPage("test_data", (id, p) => import("./pages/testdata.js").then((m) => m.testDataPage(id, p)));       // T20
+registerPage("nozzle", (id, p) => import("./pages/nozzle.js").then((m) => m.nozzlePage(id, p)));
+registerPage("motor_library", (id, p) => import("./pages/motor_library.js").then((m) => m.motorLibraryPage(id, p)));
+registerPage("aero", (id, p) => import("./pages/aero.js").then((m) => m.aeroPage(id, p)));
+registerPage("designer", (id, p) => import("./pages/designer.js").then((m) => m.designerPage(id, p)));
+registerPage("structures", (id, p) => import("./pages/structures.js").then((m) => m.structuresPage(id, p)));
+registerPage("flight", (id, p) => import("./pages/flight.js").then((m) => m.flightPage(id, p)));            // T15
+registerPage("mc", (id, p) => import("./pages/mc.js").then((m) => m.mcPage(id, p)));                        // T16
+// T17: Reports, Fly Day (Simple flight wizard, Certification, Flight Card), Explorer (Design diff), Help
+registerPage("reports", (id, p) => import("./pages/reports.js").then((m) => m.reportsPage(id, p)));
+registerPage("simple", (id, p) => import("./pages/simple.js").then((m) => m.simplePage(id, p)));
+registerPage("certification", (id, p) => import("./pages/flyday.js").then((m) => m.certPage(id, p)));
+registerPage("flight_card", (id, p) => import("./pages/flyday.js").then((m) => m.cardPage(id, p)));
+registerPage("explorer", (id, p) => import("./pages/explorer.js").then((m) => m.explorerPage(id, p)));
+registerPage("help", (id, p) => import("./pages/help.js").then((m) => m.helpPage(id, p)));
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function start() {
+  const T = (shell.timing = { main_start: performance.now() });
+  const root = document.getElementById("root");
+  // Saved theme/zoom before the first paint if the sidecar answers quickly; defaults otherwise.
+  await Promise.race([prefs.load(), sleep(150)]);
+  T.prefs = performance.now();
+  prefs.apply();
+  buildFrame(root);
+  T.frame = performance.now();
+  installKeys();
+  bindShellKeys();
+  window.addEventListener("hashchange", () => { route(); });
+  await route();
+  T.route = performance.now();
+  root.removeAttribute("aria-busy");
+  // First paint of the shell: two animation frames after it is in the DOM (UX-S2 timing, verify_T2 K1)
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    shell.shellVisibleMs = Date.now();
+    T.visible = performance.now();
+    api.post("/v1/telemetry/mark", { name: "shell_visible", epoch_ms: shell.shellVisibleMs }).catch(() => {});
+  }));
+  prefs.load().then(() => { renderSidebar(); renderTopbar(); }).catch(() => {});
+  project.refresh().catch(() => {});
+  pollEngines();
+  setTimeout(detectGpu, 400);           // WebGPU adapter query after first paint (never blocks start-up)
+  // The Solid Motor, Nozzle and Aerodynamics page code is fetched once the shell is idle, so their first
+  // visit (often during a running job) only builds the page (UX-PF1 page switch < 150 ms; T12 laptop round 1:
+  // the first Aerodynamics visit took 389 ms with its code fetched and compiled on the switch)
+  // T13: the Rocket Designer and its wizard too (UX-PF1 first visit, verify_T13 S1)
+  // T14: Structures & Recovery too (verify_T14 P1)
+  setTimeout(() => { for (const m of ["./pages/solid.js", "./pages/nozzle.js", "./pages/aero.js", "./pages/designer.js", "./pages/wizard.js", "./pages/structures.js", "./pages/flight.js", "./pages/mc.js",
+    "./pages/reports.js", "./pages/report_view.js", "./pages/simple.js", "./pages/flyday.js", "./pages/explorer.js", "./pages/help.js", "./katex.js", "./walkthrough.js"]) import(m).catch(() => {});
+    // T18: KaTeX and its fonts too, so the first equation drawn (a methods page, Show calculation) does not load them on a click
+    setTimeout(() => { import("./katex.js").then((k) => k.warm()).catch(() => {}); }, 1500); }, 2500);
+  api.get("/v1/status").then((s) => {
+    if (s.selftest) import("./selftest.js").then((m) => m.selftest(shell.shellVisibleMs)).catch((e) => reportCrash(e, "self-test"));
+    if (s.tour) import("./tour.js").then((m) => m.tour()).catch((e) => reportCrash(e, "offline tour"));
+    // T18: the keyboard-walkthrough recorder, only when the app was started to record one (the owner's script)
+    if (s.walkthrough) import("./walkthrough.js").then((m) => m.start()).catch((e) => reportCrash(e, "walkthrough recorder"));
+  }).catch(() => {});
+}
+
+// Test hooks for the e2e run (tools/t6/e2e_T6.cjs); same origin only, nothing secret.
+window.__rs = { shell, prefs, project, jobs, route };
+
+start().catch((e) => {
+  reportCrash(e, "start-up");
+  const root = document.getElementById("root");
+  if (root) root.textContent = `The interface failed to start: ${e.message}. See Diagnostics in the logs folder.`;
+});

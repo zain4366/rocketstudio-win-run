@@ -1,0 +1,263 @@
+/* tokens.css - the one design-token file every component uses (UI_SPEC 2; UX-T1..T8; UI-01, UI-02, UI-05).
+ *
+ * Themes: <html data-theme="dark|light|hc-dark|hc-light">, switched live (UX-T1). High-contrast
+ * token sets are complete here; their polish and screenshot sign-off are T32 (amendment A19).
+ * Accent: <html data-accent="blue|teal|violet|orange|green"> changes accent, accent-hover,
+ * accent-text and on-accent only; status colours never change (UX-T2).
+ * Zoom: --zoom 0.9..1.5 scales every size token (UX-T7; separate from Windows scaling).
+ * Density: <html data-density="comfortable|compact"> (UX-T8). Motion: --motion 0 when reduced.
+ * Colour values start from UI_SPEC 2.1; values changed by the contrast check (UI_SPEC 11.1)
+ * are marked "contrast:" with the original value. tools/contrast_check.py reads this file.
+ */
+
+:root {
+  --zoom: 1;
+  --motion: 1;
+  /* typography (UI_SPEC 2.2, UX-T6) */
+  --font-ui: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+  --fs-caption: calc(11px * var(--zoom));
+  --fs-label: calc(12px * var(--zoom));
+  --fs-body: calc(13px * var(--zoom));
+  --fs-input: calc(14px * var(--zoom));
+  --fs-card-title: calc(16px * var(--zoom));
+  --fs-page-title: calc(20px * var(--zoom));
+  --fs-kpi: calc(28px * var(--zoom));
+  --fs-hero: calc(36px * var(--zoom));
+  --fw-body: 400;
+  --fw-label: 500;
+  --fw-title: 600;
+  --lh-body: 1.4;
+  --lh-num: 1.2;
+  /* spacing: 4 px grid (UI_SPEC 2.3) */
+  --s1: calc(4px * var(--zoom));
+  --s2: calc(8px * var(--zoom));
+  --s3: calc(12px * var(--zoom));
+  --s4: calc(16px * var(--zoom));
+  --s5: calc(24px * var(--zoom));
+  --s6: calc(32px * var(--zoom));
+  /* shape and depth */
+  --r-input: calc(6px * var(--zoom));
+  --r-card: calc(10px * var(--zoom));
+  --r-modal: calc(14px * var(--zoom));
+  --bw: 1px;
+  --focus-w: 2px;
+  --icon-ctl: calc(16px * var(--zoom));
+  --icon-nav: calc(20px * var(--zoom));
+  --icon-stroke: 1.75;
+  /* layout (UI_SPEC 3) */
+  --sidebar-w: calc(240px * var(--zoom));
+  --sidebar-w-collapsed: calc(64px * var(--zoom));
+  --topbar-h: calc(52px * var(--zoom));
+  --statusbar-h: calc(26px * var(--zoom));
+  --input-col-w: calc(380px * var(--zoom));
+  --input-col-min: calc(320px * var(--zoom));
+  --input-col-max: calc(520px * var(--zoom));
+  --drawer-w: calc(360px * var(--zoom));
+  /* density (UX-T8): comfortable default */
+  --row-h: calc(32px * var(--zoom));
+  /* motion (UI_SPEC 2.3): 120-200 ms ease-out, 0 when reduced */
+  --t-fast: calc(120ms * var(--motion));
+  --t-med: calc(160ms * var(--motion));
+  --t-slow: calc(200ms * var(--motion));
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --shadow-float: 0 8px 24px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.25);
+  /* T17 report paper (UX-RP2): the preview is the PDF's page, light in every app theme (ADR-017 decision 5), so these
+     do not change with the theme; the PDF writer uses the same values */
+  --paper-bg: #FFFFFF;
+  --paper-ink: #1D2330;
+  --paper-muted: #5B6474;
+  --paper-rule: #C9CFD9;
+  --paper-rule-soft: #E1E5EC;
+  --paper-accent: #1F5FD6;
+  --paper-info-bg: #E8F0FE;
+  --paper-warn-ink: #A36B00;
+  --paper-warn-bg: #FFF4DC;
+  --paper-shadow: rgba(0, 0, 0, .25);
+}
+:root[data-density="compact"] { --row-h: calc(26px * var(--zoom)); }
+:root[data-motion="reduced"] { --motion: 0; }
+@media (prefers-reduced-motion: reduce) { :root { --motion: 0; } }
+
+/* ---------------------------------------------------------------- Dark (default) */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0B0F17;
+  --surface-1: #111827;
+  --surface-2: #161F30;
+  --surface-3: #1E293B;
+  --border: #1E293B;
+  --border-strong: #5E6E84; /* contrast: #334155 (1.9:1) -> 3:1 for input and button outlines */
+  --text: #E5E7EB;
+  --text-muted: #94A3B8;
+  --text-disabled: #64748B;
+  --accent: #3B82F6;
+  --accent-hover: #60A5FA;
+  --accent-text: #60A5FA;
+  --on-accent: #0B0F17;
+  --success: #10B981;
+  --warning: #F59E0B;
+  --danger: #F26464; /* contrast: #EF4444 (4.4:1 on surface-2) */
+  --info: #38BDF8;
+  --baseline: #7C8BA1; /* contrast: #64748B (2.9:1 on surface-2) */
+  --plot-1: #56B4E9;
+  --plot-2: #E69F00;
+  --plot-3: #2DBE91;
+  --plot-4: #F07F3C;
+  --plot-5: #5C9FE0;
+  --plot-6: #D98FBA;
+  --plot-7: #F0E442;
+  --scrim: rgba(2, 6, 12, 0.62);
+  --dot-unsolved: #7C8BA1;
+}
+
+/* ---------------------------------------------------------------- Light */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #F8FAFC;
+  --surface-1: #FFFFFF;
+  --surface-2: #F1F5F9;
+  --surface-3: #E2E8F0;
+  --border: #E2E8F0;
+  --border-strong: #7A8BA0; /* contrast: #CBD5E1 (1.4:1) -> 3:1 for input and button outlines */
+  --text: #0F172A;
+  --text-muted: #475569;
+  --text-disabled: #94A3B8;
+  --accent: #2563EB;
+  --accent-hover: #1D4ED8;
+  --accent-text: #1D4ED8;
+  --on-accent: #FFFFFF;
+  --success: #05704F; /* contrast: #059669 (3.6:1 on surface-3) */
+  --warning: #9A4A08; /* contrast: #B45309 (4.0:1 on surface-3) */
+  --danger: #B91C1C; /* contrast: #DC2626 (3.8:1 on surface-3) */
+  --info: #0369A1; /* contrast: #0284C7 (3.4:1 on surface-3) */
+  --baseline: #64748B;
+  --plot-1: #0072B2;
+  --plot-2: #A86A00; /* contrast: Okabe-Ito #E69F00 (2.1:1 on white), darker variant */
+  --plot-3: #00865F; /* contrast: Okabe-Ito #009E73 (3.4:1 on surface-2) */
+  --plot-4: #D55E00;
+  --plot-5: #2C7DB5; /* contrast: Okabe-Ito #56B4E9 (2.3:1 on white), darker variant */
+  --plot-6: #B05A8C; /* contrast: Okabe-Ito #CC79A7 (3.0:1 on surface-2) */
+  --plot-7: #857A00; /* contrast: Okabe-Ito #F0E442 (1.3:1 on white), darker variant */
+  --scrim: rgba(15, 23, 42, 0.45);
+  --dot-unsolved: #64748B;
+  --shadow-float: 0 8px 24px rgba(15, 23, 42, 0.16), 0 2px 6px rgba(15, 23, 42, 0.10);
+}
+
+/* ---------------------------------------------------------------- High-contrast dark (A19: polished in T32) */
+:root[data-theme="hc-dark"] {
+  color-scheme: dark;
+  --bg: #000000;
+  --surface-1: #0A0A0A;
+  --surface-2: #141414;
+  --surface-3: #262626;
+  --border: #FFFFFF;
+  --border-strong: #FFFFFF;
+  --text: #FFFFFF;
+  --text-muted: #E0E0E0;
+  --text-disabled: #A0A0A0;
+  --accent: #4DA3FF;
+  --accent-hover: #80BFFF;
+  --accent-text: #80BFFF;
+  --on-accent: #000000;
+  --success: #3DFFA8;
+  --warning: #FFD000;
+  --danger: #FF6B6B;
+  --info: #66D9FF;
+  --baseline: #BFBFBF;
+  --plot-1: #66C2FF;
+  --plot-2: #FFB429;
+  --plot-3: #3DE0A8;
+  --plot-4: #FF8A3D;
+  --plot-5: #A6D8FF;
+  --plot-6: #FF9AD5;
+  --plot-7: #FFF04D;
+  --scrim: rgba(0, 0, 0, 0.75);
+  --dot-unsolved: #BFBFBF;
+  --shadow-float: 0 0 0 2px #FFFFFF;
+}
+
+/* ---------------------------------------------------------------- High-contrast light (A19: polished in T32) */
+:root[data-theme="hc-light"] {
+  color-scheme: light;
+  --bg: #FFFFFF;
+  --surface-1: #FFFFFF;
+  --surface-2: #F2F2F2;
+  --surface-3: #E0E0E0;
+  --border: #000000;
+  --border-strong: #000000;
+  --text: #000000;
+  --text-muted: #1F1F1F;
+  --text-disabled: #5A5A5A;
+  --accent: #0047B3;
+  --accent-hover: #003380;
+  --accent-text: #003380;
+  --on-accent: #FFFFFF;
+  --success: #006B3C;
+  --warning: #7A4F00; /* contrast: #8A5A00 (4.4:1 on surface-3) */
+  --danger: #B00000;
+  --info: #005A8C;
+  --baseline: #555555;
+  --plot-1: #005A8C;
+  --plot-2: #8A4F00;
+  --plot-3: #006B4F;
+  --plot-4: #A33A00;
+  --plot-5: #1F4FA0;
+  --plot-6: #8C2E6B;
+  --plot-7: #5E5600;
+  --scrim: rgba(0, 0, 0, 0.55);
+  --dot-unsolved: #555555;
+  --shadow-float: 0 0 0 2px #000000;
+}
+
+/* ---------------------------------------------------------------- Accent choices (UX-T2, UI-02) */
+:root[data-theme="dark"][data-accent="teal"] { --accent: #14B8A6; --accent-hover: #2DD4BF; --accent-text: #2DD4BF; --on-accent: #0B0F17; }
+:root[data-theme="dark"][data-accent="violet"] { --accent: #8B5CF6; --accent-hover: #A78BFA; --accent-text: #A78BFA; --on-accent: #0B0F17; }
+:root[data-theme="dark"][data-accent="orange"] { --accent: #F97316; --accent-hover: #FB923C; --accent-text: #FB923C; --on-accent: #0B0F17; }
+:root[data-theme="dark"][data-accent="green"] { --accent: #22C55E; --accent-hover: #4ADE80; --accent-text: #4ADE80; --on-accent: #0B0F17; }
+
+:root[data-theme="light"][data-accent="teal"] { --accent: #0F766E; --accent-hover: #115E59; --accent-text: #115E59; --on-accent: #FFFFFF; }
+:root[data-theme="light"][data-accent="violet"] { --accent: #6D28D9; --accent-hover: #5B21B6; --accent-text: #5B21B6; --on-accent: #FFFFFF; }
+:root[data-theme="light"][data-accent="orange"] { --accent: #C2410C; --accent-hover: #9A3412; --accent-text: #9A3412; --on-accent: #FFFFFF; }
+:root[data-theme="light"][data-accent="green"] { --accent: #15803D; --accent-hover: #166534; --accent-text: #166534; --on-accent: #FFFFFF; }
+
+:root[data-theme="hc-dark"][data-accent="teal"] { --accent: #2EE6D6; --accent-hover: #7FF2E8; --accent-text: #7FF2E8; --on-accent: #000000; }
+:root[data-theme="hc-dark"][data-accent="violet"] { --accent: #C4A1FF; --accent-hover: #DCC6FF; --accent-text: #DCC6FF; --on-accent: #000000; }
+:root[data-theme="hc-dark"][data-accent="orange"] { --accent: #FFA040; --accent-hover: #FFC080; --accent-text: #FFC080; --on-accent: #000000; }
+:root[data-theme="hc-dark"][data-accent="green"] { --accent: #4CE07A; --accent-hover: #8CF0A8; --accent-text: #8CF0A8; --on-accent: #000000; }
+
+:root[data-theme="hc-light"][data-accent="teal"] { --accent: #00605A; --accent-hover: #004842; --accent-text: #004842; --on-accent: #FFFFFF; }
+:root[data-theme="hc-light"][data-accent="violet"] { --accent: #5B21B6; --accent-hover: #4C1D95; --accent-text: #4C1D95; --on-accent: #FFFFFF; }
+:root[data-theme="hc-light"][data-accent="orange"] { --accent: #9A3400; --accent-hover: #7A2900; --accent-text: #7A2900; --on-accent: #FFFFFF; }
+:root[data-theme="hc-light"][data-accent="green"] { --accent: #0B6B2E; --accent-hover: #085224; --accent-text: #085224; --on-accent: #FFFFFF; }
+
+/* ---------------------------------------------------------------- Domain colours (UX-T3, same in every theme) */
+:root {
+  --dom-oxidizer: #3B82F6;
+  --dom-fuel: #F97316;
+  --dom-pressurant: #94A3B8;
+  --dom-flame-a: #F59E0B;
+  --dom-flame-b: #FFF7E0;
+  --dom-structure: #64748B;
+  --dom-recovery: #D946EF;
+  --dom-cg: #3B82F6;
+  --dom-cp: #EF4444;
+}
+
+/* ---------------------------------------------------------------- Drawings (T9: motor and nozzle
+   sections, port previews, burnback). Derived from the theme tokens so every theme follows. */
+:root {
+  --drw-grain: color-mix(in srgb, var(--plot-2) 30%, var(--surface-2));
+  --drw-grain-line: color-mix(in srgb, var(--plot-2) 75%, var(--text));
+  --drw-port: var(--surface-1);
+  --drw-case: color-mix(in srgb, var(--text-muted) 45%, var(--surface-3));
+  --drw-case-line: var(--text-muted);
+  --drw-nozzle: color-mix(in srgb, var(--baseline) 40%, var(--surface-3));
+  --drw-inert: var(--surface-3);
+  --drw-inhibit: var(--danger);
+  --drw-axis: var(--text-muted);
+  --drw-select: var(--accent);
+  --drw-entity: var(--text);
+  --drw-entity-2: var(--accent-text);
+  --drw-entity-3: var(--warning);
+}

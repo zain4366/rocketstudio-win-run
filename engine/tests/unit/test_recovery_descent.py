@@ -182,3 +182,21 @@ def test_STR_04_streamer_correlation_labelled():
     r = compute(rocket(dual=True, streamer=True))
     dv = {d["name"]: d for d in r["devices"]}
     assert dv["Drogue"]["kind"] == "streamer" and dv["Drogue"]["badge"] == "ESTIMATE" and "correlation" in dv["Drogue"]["method"].lower()
+
+
+def test_the_track_of_a_long_descent_reaches_the_ground(monkeypatch):
+    """T23: the track used to stop at its 4000th sample, so a slow descent was drawn only part of the way down. The numbers are the same however
+    many samples are kept, and a descent that fits is kept step by step as before."""
+    from rocketstudio.recovery import events
+    calm = _atm([(0.0, 0.0, 0.0)])
+    whole = events.descend(START, 2.0, _devices("dual"), 0.004, calm, 0.0, [0.0])
+    n = len(whole["trajectory"]["t_s"])
+    assert 200 < n < events.TRACK_MAX
+    monkeypatch.setattr(events, "TRACK_MAX", n // 5)
+    thin = events.descend(START, 2.0, _devices("dual"), 0.004, calm, 0.0, [0.0])
+    a, b = whole["trajectory"], thin["trajectory"]
+    assert {k: v for k, v in thin.items() if k != "trajectory"} == {k: v for k, v in whole.items() if k != "trajectory"}
+    assert n // 10 <= len(b["t_s"]) <= n // 5 + 1 and len({len(v) for v in b.values()}) == 1
+    assert b["t_s"][0] == a["t_s"][0] and b["t_s"][-1] == a["t_s"][-1] == thin["t_land_s"] and abs(b["z_agl_m"][-1]) < 0.01
+    at = {t: i for i, t in enumerate(a["t_s"])}
+    assert all(b[k][j] == a[k][at[t]] for j, t in enumerate(b["t_s"]) for k in a)

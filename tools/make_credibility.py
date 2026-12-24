@@ -1,0 +1,395 @@
+"""Generate data/credibility/methods.json (HLP-07 data) from measured validation results.
+
+Standard library only. Reads results/T1/metrics.json (errors measured on the laptop in T1),
+results/T1/cea_grid.json (area ratios of the published-table points) and the case files in
+validation/cases/, and writes one method record per thermochemistry method:
+
+  thermo.cea.rocket.shifting        validated: Cantera cases V-THERMO-10..15, SP-125 tables 20, 21
+  thermo.cea.rocket.frozen_chamber  validated: Cantera cases 10..14 (KNSB 15 is refused, FR-T1-02)
+  thermo.cea.rocket.frozen_throat   estimate: no independent validation (RP-1311 Example 12 only
+                                    verifies the wrapper against CEA itself)
+
+Each validation entry carries the reference, the max relative error per quantity, the frozen
+tolerance (PLAN 8.3), pass/fail, and the validated range: the propellant definition, the O/F and
+chamber-pressure span of the case and its area ratio(s). Later tasks add their methods here (T8 solid,
+T9 nozzle, T19 hybrid, T20 test data, T21 Monte Carlo
+sensitivity and throat erosion).
+
+Usage:  python tools/make_credibility.py          (write)
+        python tools/make_credibility.py --check  (exit 1 if the file differs from a fresh build)
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+CASES = ROOT / "validation" / "cases"
+OUT = ROOT / "data" / "credibility" / "methods.json"
+sys.path.insert(0, str(ROOT / "engine"))
+
+
+def jl(p: Path):
+    return json.loads(p.read_text(encoding="utf-8"))
+
+
+def propellant_key(props) -> str:
+    from rocketstudio.core.credibility import propellant_key as pk  # same function the app uses
+    return pk(props)
+
+
+def build() -> dict:
+    m = jl(ROOT / "results" / "T1" / "metrics.json")
+    grid = jl(ROOT / "results" / "T1" / "cea_grid.json")
+    measured = f"T1, results/T1/metrics.json (report {m['date']}, code hash {m['code_hash'][:12]})"
+    cases = {p.parent.name: jl(p) for p in sorted(CASES.glob("V-THERMO-*/case.yaml"))}
+
+    def verification(models: tuple[str, ...]) -> list[str]:
+        out = []
+        for cid, c in cases.items():
+            if c["kind"] == "rp1311_rocket" and c.get("model") in models:
+                out.append(cid)
+            elif c["kind"] == "rp1311_equilibrium":
+                out.append(cid)
+        return out
+
+    def cantera_refs(model: str) -> list[dict]:
+        refs = []
+        for cid, c in cases.items():
+            if c["kind"] != "cantera_rocket" or model not in c["grid"]["models"]:
+                continue
+            rule = (c.get("scope") or {}).get(model)
+            if rule and rule.get("rule") == "refused":
+                continue
+            rows = [r for r in m["cantera_error_table"] if r["id"] == cid and r["model"] == model]
+            if not rows:
+                continue
+            g = c["grid"]
+            refs.append({
+                "case_id": cid,
+                "reference": f"Cantera {m['cantera_version']}, independent HP equilibrium + isentropic "
+                             "expansion (tools/thermo_ref/cantera_ref.py)",
+                "passed": all(r["pass"] for r in rows),
+                "error": {r["quantity"]: r["max_rel"] for r in rows},
+                "tolerance": {r["quantity"]: r["tol"] for r in rows},
+                "range": {"propellants": [propellant_key(c["cea"]["propellants"])],
+                          "of": [min(g["of"]), max(g["of"])], "pc_Pa": [min(g["pc_Pa"]), max(g["pc_Pa"])],
+                          "eps": [g["eps"], g["eps"]], "species_options": ["default"]},
+                "measured": measured,
+            })
+        return refs
+
+    def published_refs() -> list[dict]:
+        refs = []
+        pts = {p["id"]: p["points"] for p in grid["published"]}
+        for pub in m["published"]:
+            c = cases[pub["id"]]
+            err: dict[str, float] = {}
+            for row in pub["rows"]:
+                for q, v in row["values"].items():
+                    if v["rel"] is not None:
+                        err[q] = max(err.get(q, 0.0), v["rel"])
+            eps = [p["eps"] for p in pts[pub["id"]]]
+            ofs = [r["of"] for r in c["rows"]]
+            refs.append({
+                "case_id": pub["id"],
+                "reference": f"{c['citation']['book'].split(',')[0]} et al., NASA SP-125, "
+                             f"{pub['citation']}",
+                "passed": pub["status"] == "pass",
+                "error": err,
+                "tolerance": {q: c["tolerance"] for q in err},
+                "range": {"propellants": [propellant_key(c["cea"]["propellants"])],
+                          "of": [min(ofs), max(ofs)], "pc_Pa": [c["cea"]["pc_Pa"], c["cea"]["pc_Pa"]],
+                          "eps": [min(eps), max(eps)], "species_options": ["default"]},
+                "measured": measured,
+            })
+        return refs
+
+    ref = "Gordon & McBride, NASA RP-1311 (1994, 1996) method, NASA CEA (pip package cea, ADR-002)"
+    return {
+        "schema": "rocketstudio.credibility/1",
+        "description": "Credibility data per computing method (HLP-07, PLAN 8.13). Generated by "
+                       "tools/make_credibility.py from measured validation results; do not edit by hand.",
+        "methods": [
+            {"method_id": "thermo.cea.rocket.shifting", "title": "Chemical equilibrium, shifting expansion",
+             "module": "thermo", "kind": "validated", "reference": ref,
+             "verification": verification(("shifting",)),
+             "validation": cantera_refs("shifting") + published_refs(),
+             "notes": "Validated range = the propellant definitions, O/F and chamber-pressure spans and "
+                      "area ratios of the cases; anything else is OUTSIDE VALIDATED RANGE."},
+            {"method_id": "thermo.cea.rocket.frozen_chamber", "title": "Frozen composition from the chamber",
+             "module": "thermo", "kind": "validated", "reference": ref,
+             "verification": verification(("frozen_chamber",)),
+             "validation": cantera_refs("frozen_chamber"),
+             "notes": "Refused for propellants with condensed products (FR-T1-02 option A)."},
+            {"method_id": "thermo.cea.rocket.frozen_throat", "title": "Frozen composition from the throat",
+             "module": "thermo", "kind": "estimate", "reference": ref,
+             "verification": verification(("frozen_throat",)),
+             "validation": [],
+             "notes": "No independent validation case: RP-1311 Example 12 checks the wrapper against "
+                      "CEA itself. Shown as ESTIMATE until a validation case exists."},
+            # T7 (PRP-06, PRP-08): the fallback tiers and the loss build-up have no validation case,
+            # so PLAN 8.13 makes every result of theirs an ESTIMATE.
+            {"method_id": "thermo.table.interpolated", "title": "Embedded table, interpolated",
+             "module": "thermo", "kind": "estimate",
+             "reference": "NASA CEA values stored in data/propellants/tables (each table names its source), "
+                          "three-point interpolation in O/F and ln(pc); nozzle by constant-gamma relations matched to "
+                          "the table's vacuum thrust coefficient",
+             "verification": [], "validation": [],
+             "notes": "Used when NASA CEA is not available (PRP-06). No validation case covers the interpolation."},
+            {"method_id": "thermo.screening.ideal", "title": "Screening estimate, ideal constant-gamma rocket",
+             "module": "thermo", "kind": "estimate",
+             "reference": "Ideal rocket relations (Sutton & Biblarz, Rocket Propulsion Elements, 9th ed., chapter 3) "
+                          "with reference chamber temperature, molar mass and gamma from the propellant record",
+             "verification": [], "validation": [],
+             "notes": "Used when neither NASA CEA nor an embedded table covers the propellant (PRP-06). Pressure and "
+                      "mixture-ratio dependence of the chamber state are not modelled."},
+            {"method_id": "propellants.losses.buildup", "title": "Delivered-performance loss build-up",
+             "module": "thermo", "kind": "estimate",
+             "reference": "Divergence: Malina (1940); boundary layer, kinetics, two-phase: Landsbaum, Salinas & Leary, "
+                          "J. Spacecraft and Rockets 17(5), 1980 (Solid Performance Program correlations); erosion: "
+                          "ideal thrust-coefficient relation (data/propellants/loss_methods.json)",
+             "verification": [], "validation": [],
+             "notes": "Screening correlations fitted to solid motors; no validation case (PRP-08)."},
+            # T8 (SOL-05, SOL-06, SOL-07): the solid motor. Code verification by V-SOL-01..03 (analytic
+            # burning area, published hand calculations, impulse identity); there is no validation case
+            # against measured firings yet (test data arrives in T20), so PLAN 8.13 makes every motor
+            # result an ESTIMATE.
+            {"method_id": "solid.ballistics.quasi_steady",
+             "title": "Solid motor: quasi-steady internal ballistics on fast-marching burnback",
+             "module": "solid", "kind": "estimate",
+             "reference": "0-D chamber mass balance with r = a p^n by pressure range (Sutton & Biblarz, Rocket Propulsion "
+                          "Elements, 9th ed., chapter 12; R. Nakka, 'Solid Rocket Motor Theory - Chamber Pressure'); burnback "
+                          "by fast marching on a 2-D port map (Sethian 1996; scikit-fmm); first-order chamber lag, 0-D "
+                          "ignition fill and isothermal tail-off",
+             "verification": ["V-SOL-01", "V-SOL-02", "V-SOL-03"], "validation": [],
+             "notes": "Verified against closed-form burning areas, three published hand calculations and the impulse "
+                      "identity; cross-checked against openMotor in development only. No validation against measured "
+                      "firings yet (T20), so results are ESTIMATE."},
+            {"method_id": "solid.erosive.mukunda_paul", "title": "Erosive-burning screening, Mukunda and Paul",
+             "module": "solid", "kind": "estimate",
+             "reference": "H. S. Mukunda and P. J. Paul, Universal behaviour in erosive burning of solid propellants, "
+                          "Combustion and Flame 109 (1997) 224-236",
+             "verification": [], "validation": [],
+             "notes": "Screening only: the ratio is reported, chamber pressure is not corrected (SOL-06)."},
+            {"method_id": "solid.case.retention", "title": "Case wall and closure retention screening",
+             "module": "solid", "kind": "estimate",
+             "reference": "Thin-wall and Lame hoop stress; bolt and snap-ring joints loaded in shear (Budynas & Nisbett, "
+                          "Shigley's Mechanical Engineering Design); formulas written from memory of the text",
+             "verification": [], "validation": [],
+             "notes": "Hand formulas without stress concentration; material strengths are entered by the user (SOL-07)."},
+            # T9 (NOZ-01 to NOZ-04): the nozzle designer. Code verification by V-NOZ-01..03 (isentropic
+            # tables, the published bell table, the standard atmosphere). The gas and the operating point
+            # come from the motor, which is an ESTIMATE, so every nozzle result is an ESTIMATE too.
+            {"method_id": "nozzle.contour", "title": "Nozzle contour: cone or parabolic bell",
+             "module": "nozzle", "kind": "estimate",
+             "reference": "Cone with circular throat arcs and correction factor (1 + cos a)/2; parabolic bell after G. V. R. Rao, "
+                          "Approximation of Optimum Thrust Nozzle Contour, ARS Journal 30(6), 1960, with the wall angles and "
+                          "correction factors of G. P. Sutton and O. Biblarz, Rocket Propulsion Elements, 7th ed., Table 3-4 "
+                          "(data/nozzle/rao_angles.json)",
+             "verification": ["V-NOZ-02", "V-NOZ-03"], "validation": [],
+             "notes": "The table covers area ratios 10 to 50 and 60 % to 80 % length; outside it the nearest tabulated angles are "
+                      "used and flagged. The table was read from web copies of the book, not the book (verified: false in the data)."},
+            {"method_id": "nozzle.quasi1d", "title": "Quasi-one-dimensional isentropic flow, constant gamma",
+             "module": "nozzle", "kind": "estimate",
+             "reference": "Area-Mach and pressure relations of a perfect gas (Ames Research Staff, Equations, Tables, and Charts "
+                          "for Compressible Flow, NACA Report 1135, 1953); gamma from the motor's combustion properties",
+             "verification": ["V-NOZ-01"], "validation": [],
+             "notes": "One gamma for the whole nozzle; no boundary layer, two-phase flow or chemistry along the nozzle."},
+            {"method_id": "nozzle.screening", "title": "Flow-separation screening: Summerfield and Schmucker",
+             "module": "nozzle", "kind": "estimate",
+             "reference": "M. Summerfield, C. R. Foster, W. C. Swan, Flow Separation in Overexpanded Supersonic Exhaust Nozzles, "
+                          "Jet Propulsion 24(9), 1954 (p_e < about 0.4 p_a); R. H. Schmucker, Flow Processes in Overexpanded "
+                          "Chemical Rocket Nozzles, Part 1, NASA TM-77396, 1984 (p_sep / p_a = (1.88 M - 1)^-0.64)",
+             "verification": [], "validation": [],
+             "notes": "Screening only: says whether a full-flowing nozzle is plausible, not what the separated thrust is. The "
+                      "thrust against altitude assumes a full-flowing nozzle (NOZ-03, NOZ-04)."},
+        ] + hybrid_methods() + testdata_methods() + mc_methods() + structures_methods() + aero_methods(),
+    }
+
+
+# T19 (HYB-01..05, HYB-08; ADR-019): the hybrid engine. Code verification by V-HYB-01, -02, -06, -07 and the N2O
+# properties by V-HYB-03; the published-data cases V-HYB-04 (Dyer) and V-HYB-05 (blowdown) are measured on the laptop, and
+# V-HYB-05 is a known failure (FR-T19-02). Badges follow PLAN 8.13 in the engine (hybrid/results.py); the records below are
+# what the credibility popover shows as the method, its reference and its verification cases.
+def hybrid_methods() -> list[dict]:
+    feed_note = ("Laptop measurements of the published cases are not in yet (T19's laptop round), so the feed is an ESTIMATE.")
+    return [
+        {"method_id": "hybrid.regression.single_port", "title": "Hybrid: single circular port, regression law r = a Gox^n",
+         "module": "hybrid", "kind": "validated",
+         "reference": "Marxman-type power law in the oxidizer flux, one circular port uniform along the grain; laws from "
+                      "data/regression_laws.json, each with its published a, n, units, tested flux range and citation (Zilliac and "
+                      "Karabeyoglu, AIAA 2006-4504, Table 2; Ito, Kamps and Nagata, J. Propulsion and Power 37(2), 2021); "
+                      "custom laws pass the same validation",
+         "verification": ["V-HYB-01", "V-HYB-02", "V-HYB-06"], "validation": [],
+         "notes": "VERIFIED only while the oxidizer flux stays inside the law's tested range; outside it the record is OUTSIDE "
+                  "VALIDATED RANGE with the time span named; a law for another oxidizer makes it an ESTIMATE (HYB-03)."},
+        {"method_id": "hybrid.thermo.grid", "title": "Hybrid: thermochemistry from a precomputed O/F x Pc grid",
+         "module": "hybrid", "kind": "estimate",
+         "reference": "NASA CEA (pip package cea, T1) run by tools/t19/make_grids.py over O/F x ln Pc, four-point Lagrange "
+                      "interpolation; nozzle by constant-gamma relations matched to the grid's vacuum thrust coefficient",
+         "verification": ["V-HYB-07"], "validation": [],
+         "notes": "The oxidizer enters at the library pair's state (N2O gas at 298.15 K); liquid injection lowers c* by about 1 %, "
+                  "absorbed by the combustion efficiency. Outside the grid the engine clamps to its edge and warns."},
+        {"method_id": "hybrid.feed.n2o_blowdown", "title": "Hybrid feed: self-pressurising N2O blowdown, equilibrium tank",
+         "module": "hybrid", "kind": "estimate",
+         "reference": "Homogeneous equilibrium tank (mass and internal energy in a fixed volume) with an optional lumped wall; "
+                      "N2O properties from CoolProp 8.0.0 (Lemmon and Span 2006, J. Chem. Eng. Data 51, 785-850); vapour phase "
+                      "after liquid run-out; compared with Zilliac and Karabeyoglu 2005 test 1 (AIAA 2005-3549, inputs from "
+                      "Fernandez 2009, RIT MS thesis)",
+         "verification": ["V-HYB-02", "V-HYB-03"], "validation": [],
+         "notes": "Known failure FR-T19-02: the equilibrium tank misses the early pressure dip and the vapour-phase decay of the "
+                  "published test (V-HYB-05, verify_T19 B1); a non-equilibrium tank is in the backlog. " + feed_note},
+        {"method_id": "hybrid.feed.gox_regulated", "title": "Hybrid feed: regulated gaseous oxygen",
+         "module": "hybrid", "kind": "estimate",
+         "reference": "Ideal-gas oxygen at a regulated pressure through a compressible orifice (choked or not), with an optional "
+                      "supply bottle in isentropic blowdown once below the set pressure",
+         "verification": ["V-HYB-02"], "validation": [],
+         "notes": "No published test of this feed is a validation case yet."},
+        {"method_id": "hybrid.feed.n2o_pressurant", "title": "Hybrid feed: N2O topped with helium",
+         "module": "hybrid", "kind": "estimate",
+         "reference": "Subcooled liquid N2O under helium (regulated, or a fixed charge expanding isentropically); ullage N2O "
+                      "saturated at the fill temperature; CoolProp 8.0.0 properties",
+         "verification": ["V-HYB-02", "V-HYB-03"], "validation": [],
+         "notes": "The burn ends at liquid run-out: the gas phase after it is not modelled (stated on the result)."},
+        {"method_id": "hybrid.feed.constant", "title": "Hybrid feed: constant oxidizer flow",
+         "module": "hybrid", "kind": "estimate",
+         "reference": "A given oxidizer mass flow for a given duration or oxidizer mass",
+         "verification": ["V-HYB-01", "V-HYB-02"], "validation": [],
+         "notes": "An idealised feed for sizing and studies; the motor's other methods set the badge."},
+        {"method_id": "hybrid.injector.dyer", "title": "Injector: Dyer non-homogeneous non-equilibrium (NHNE) two-phase flow",
+         "module": "hybrid", "kind": "estimate",
+         "reference": "Dyer, Doran, Dunn et al., Modeling feed system flow physics for self-pressurizing propellants, AIAA "
+                      "2007-5702, in Solomon's corrected form; choked below the HEM critical pressure (FR-T19-01 A); SPI and HEM "
+                      "shown beside it; compared with Waxman, Zimmerman, Cantwell and Zilliac, AIAA 2013-3636, injector 3",
+         "verification": [], "validation": [],
+         "notes": "One published injector (V-HYB-04, verify_T19 D1, measured on the laptop). Cd and the hole area are inputs; "
+                  "nothing is fitted."},
+    ]
+
+
+# T20 (TST-03, TST-04, TST-06, TST-07, TST-09; ADR-020): the Test Data module. Reduction is code-verified on planted records
+# (verify_T20 R2); the published static fire V-TST-01 is a known failure (FR-T20-01: no same-firing source yet), so every
+# reduced or calibrated value is an ESTIMATE (PLAN 8.13).
+def testdata_methods() -> list[dict]:
+    cal_ref = ("Weighted least squares of a reduced-order design model to the processed record (Pc and thrust inside the burn), "
+               "the rate parameter fitted as ln(r_ref); covariance s^2 (J^T J)^-1, Student t intervals, delta method for a")
+    return [
+        {"method_id": "testdata.reduction", "title": "Test data reduction: c*, Cf, Cd, O/F, Isp, total impulse, class",
+         "module": "test_data", "kind": "estimate",
+         "reference": "Tare (mean before, or linear before/after), 7-sample Hampel despiking, zero-phase second-order Butterworth "
+                      "at fs/20, burn start and end at 5 % of the processed peak (draggable), trapezoid integrals; c* = Pc At / mdot, "
+                      "Cf = F / (Pc At), Isp = It / (g0 m); cold-flow Cd as the mean of per-point Cd with its standard error; "
+                      "TST-09 trim at 5 % of the peak and reduction to 32 points keeping the peak and the impulse",
+         "verification": ["verify_T20 R2", "verify_T20 B1", "verify_T20 D1", "verify_T20 R3"], "validation": [],
+         "notes": "Validation against a published static fire is open: V-TST-01's totals are certification values, not the firing's "
+                  "(FR-T20-01, known failure until a same-firing source is read)."},
+        {"method_id": "testdata.calibration.solid_bates", "title": "Calibration: solid BATES grain (burn-rate a, n; efficiencies)",
+         "module": "test_data", "kind": "estimate", "reference": cal_ref + "; BATES grain burnback, the ignition instant a nuisance parameter",
+         "verification": ["verify_T20 C1"], "validation": [],
+         "notes": "Coverage of the stated 95 % intervals checked on 100 seeded synthetic sets. With thrust only the two "
+                  "efficiencies cannot be told apart: the fit refuses unless one is held. The full solid engine is not called "
+                  "inside the fit (backlog)."},
+        {"method_id": "testdata.calibration.hybrid_single_port",
+         "title": "Calibration: hybrid single port (regression a, n; efficiencies)",
+         "module": "test_data", "kind": "estimate", "reference": cal_ref + "; exact port integral for any oxidizer history",
+         "verification": ["verify_T20 C1"], "validation": [],
+         "notes": "As the solid calibration; a and n from one firing are correlated (multi-firing fits are in the backlog)."},
+    ]
+
+
+# T21 (MC-04, MC-06, TST-08; ADR-021): the Monte Carlo's sensitivity and variance split, and the erosion fit. V-MC-01 checks the Sobol
+# estimators at 65,536 base samples on an analytic function; a project uses 16 to 4096 base samples on flights that are estimates
+# themselves, so its indices are outside that case and stay an ESTIMATE (PLAN 8.13).
+def mc_methods() -> list[dict]:
+    return [
+        {"method_id": "mc.sobol", "title": "Sensitivity: Sobol first-order and total indices",
+         "module": "mc", "kind": "estimate",
+         "reference": "First order: A. Saltelli et al., Computer Physics Communications 181 (2010) 259-270; total: M. J. W. Jansen, "
+                      "Computer Physics Communications 117 (1999) 35-43; outputs centred on their mean; percentile bootstrap over the "
+                      "base rows; inputs joined by a correlation form one group",
+         "verification": ["V-MC-01", "verify_T21 E1", "verify_T21 S1"], "validation": [],
+         "notes": "The estimators are checked on the Ishigami function with 65,536 base samples; a project's indices come from far "
+                  "fewer flights: read each one with its 95 % interval."},
+        {"method_id": "mc.split", "title": "Monte Carlo: variance split by source",
+         "module": "mc", "kind": "estimate",
+         "reference": "Least squares of each output on every draw (a linear and a quadratic term each); a source's share = "
+                      "Cov(fitted part, output) / Var(output); the rest (interactions) = 1 - R^2 (ADR-021 decision 7)",
+         "verification": ["verify_T21 M6"], "validation": [],
+         "notes": "The shares add up to 1 exactly. The motor's part is compared with a linearised estimate (verify_T21 M6). Correlated "
+                  "inputs of two sources share the variance they have in common."},
+        {"method_id": "testdata.erosion.pressure", "title": "Test data: throat erosion coefficient from a static fire",
+         "module": "test_data", "kind": "estimate",
+         "reference": "openMotor's pressure-linked erosion inverted, c_e = (D_post - D_pre) / (2 integral Pc dt); uncertainty from the "
+                      "diameters, the pressure noise and the transducer calibration (GUM)",
+         "verification": ["V-SOL-12", "verify_T21 F1"], "validation": [],
+         "notes": "Checked on synthetic static fires made by the app's own solver; no published firing with both throat diameters and a "
+                  "readable pressure trace was found (backlog)."},
+    ]
+
+
+# T22 (STR-01, STR-02, STR-10, AER-09..12; ADR-022): loads, flutter, heating and the aerodynamic extensions. The formulas are checked
+# against closed forms and published examples; no published loads, flutter flight or roll measurement of a rocket like the user's was
+# found, so all of them stay an ESTIMATE (PLAN 8.13).
+def structures_methods() -> list[dict]:
+    return [
+        {"method_id": "structures.loads", "title": "Loads, stresses and buckling along the body",
+         "module": "structures", "kind": "estimate",
+         "reference": "Free body with rigid-body inertial relief; P/A +- M r/I; NASA SP-8007 (rev. 1968) for local buckling; Euler's column",
+         "verification": ["verify_T22 L1", "verify_T22 L2", "verify_T22 K1"], "validation": [],
+         "notes": "The diagrams close at both ends and match the closed forms of a uniform free body. Couplers and inner tubes carry no "
+                  "load of their own, and the gust is the one you enter."},
+        {"method_id": "structures.flutter", "title": "Fin flutter (NACA TN 4197)",
+         "module": "structures", "kind": "estimate",
+         "reference": "D. J. Martin, NACA TN 4197 (1958), eq. 16; J. K. Bennett, Peak of Flight 615 (2023)",
+         "verification": ["V-STR-01", "verify_T22 F2"], "validation": [],
+         "notes": "Agrees with a published worked example. A screening for a solid, uniform fin clamped at its root, compared with tests up "
+                  "to about Mach 1.5."},
+        {"method_id": "structures.heating", "title": "Aerodynamic heating screening",
+         "module": "structures", "kind": "estimate",
+         "reference": "Total temperature; recovery temperature with the turbulent recovery factor of Tucker and Maslen, NACA TN 2296 (1951), eq. 19",
+         "verification": ["V-AERO-04", "verify_T22 H1"], "validation": [],
+         "notes": "The air's temperature at the surface, not the skin's: how fast a wall heats is left out."},
+    ]
+
+
+def aero_methods() -> list[dict]:
+    return [
+        {"method_id": "aero.high_alpha", "title": "Body lift at high angle of attack",
+         "module": "aero", "kind": "estimate",
+         "reference": "L. H. Jorgensen, NASA TR R-474 (1977), eqs. 2.12 and 2.22, Figs. 4 and 5",
+         "verification": ["verify_T22 A9"], "validation": [],
+         "notes": "The crossflow curves were read from the report's figures by eye (about 5 %). The flight does not use this method."},
+        {"method_id": "aero.misalignment", "title": "Roll from a fin misalignment",
+         "module": "aero", "kind": "estimate",
+         "reference": "S. Niskanen, OpenRocket technical documentation (2013), section 3.4: roll forcing against roll damping",
+         "verification": ["verify_T22 A10"], "validation": [],
+         "notes": "Every fin turned by the same angle in the same sense: the worst case of a building tolerance."},
+        {"method_id": "aero.weathercock", "title": "Weathercocking angle",
+         "module": "aero", "kind": "estimate",
+         "reference": "NASA Glenn Research Center, Beginner's Guide to Rockets, Rocket Weather Cocking",
+         "verification": ["verify_T22 A11"], "validation": [],
+         "notes": "The largest angle by which a stable rocket turns into the wind as it leaves the rail."},
+    ]
+
+
+def text() -> str:
+    return json.dumps(build(), indent=2, ensure_ascii=False) + "\n"
+
+
+def main(argv: list[str]) -> int:
+    t = text()
+    if "--check" in argv:
+        same = OUT.is_file() and OUT.read_text(encoding="utf-8") == t
+        print(f"methods.json {'matches' if same else 'DIFFERS from'} a fresh build from results/T1")
+        return 0 if same else 1
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(t, encoding="utf-8", newline="\n")
+    print(f"wrote {OUT.relative_to(ROOT)}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

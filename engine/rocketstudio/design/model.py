@@ -52,6 +52,7 @@ CLUSTERS = ("single", "double", "3-row", "3-ring", "4-line", "4-ring", "5-ring",
 # T14 (ADR-014 decision 4): "launch" is a timer from lift-off (deploys at the delay); "accelerometer" an altimeter that
 # integrates its single-axis accelerometer and deploys when that velocity reaches zero (+ delay)
 DEPLOY_EVENTS = ("ejection", "apogee", "altitude", "launch", "accelerometer", "lowerstageseparation", "never")
+SEPARATION_EVENTS = ("upperignition", "ignition", "burnout", "ejection", "launch", "never")       # T23: rocketstudio.flight.staging flies these
 IGNITION_EVENTS = ("automatic", "launch", "ejection", "burnout", "never")
 RADIUS_METHODS = ("surface", "relative", "coaxial", "absolute")
 MASS_KINDS = ("masscomponent", "altimeter", "flightcomputer", "deploymentcharge", "tracker", "payload",

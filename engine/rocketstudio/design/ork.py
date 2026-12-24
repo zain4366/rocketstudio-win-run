@@ -182,12 +182,13 @@ _DEPLOY = {"deployevent": (U, "deployment event (T14 recovery events)"), "deploy
            "deploymentconfiguration/deployaltitude": (U, "deployment altitude per configuration"),
            "deploymentconfiguration/deploydelay": (U, "deployment delay per configuration"),
            "cd": (U, "drag coefficient (auto: 0.8 parachute, correlation streamer; T14)")}
-_SEP = {"separationevent": (R, "separation event: T23"), "separationdelay": (R, "separation delay: T23"),
-        "separationaltitude": (R, "separation altitude: T23"), "separationconfiguration": (R, "separation per configuration: T23"),
-        "separationconfiguration@configid": (R, "configuration id"),
-        "separationconfiguration/separationevent": (R, "separation event per configuration"),
-        "separationconfiguration/separationdelay": (R, "separation delay per configuration"),
-        "separationconfiguration/separationaltitude": (R, "separation altitude per configuration")}
+_SEP = {"separationevent": (U, "separation event (T23)"), "separationdelay": (U, "separation delay (T23)"),
+        "separationaltitude": (I, "separation altitude: a stage that drops off at a height is not flown (T23)"),
+        "separationconfiguration": (U, "separation per configuration (T23)"),
+        "separationconfiguration@configid": (U, "configuration id"),
+        "separationconfiguration/separationevent": (U, "separation event per configuration (T23)"),
+        "separationconfiguration/separationdelay": (U, "separation delay per configuration (T23)"),
+        "separationconfiguration/separationaltitude": (I, "separation altitude per configuration: not flown (T23)")}
 
 PER_TYPE: dict[str, dict] = {
     "rocket": {"designer": (R, "designer"), "designtype": (R, "design type"), "revision": (R, "revision"),
@@ -418,7 +419,13 @@ def _component(el: ET.Element, ctx: _Ctx) -> dict | None:
     if t not in ("stage",) and t not in model.BODY_TYPES:
         c["position"] = _position(el, "bottom" if t.endswith("_fins") else "top")
     if t in ("stage", "booster"):
-        c["separation"] = {"event": (_txt(el, "separationevent") or "upperignition")[:30], "delay_s": _f(el, "separationdelay", 0.0, 0, 1e4)}
+        def sep(x: ET.Element) -> dict:
+            return {"event": (_txt(x, "separationevent") or "upperignition")[:30], "delay_s": _f(x, "separationdelay", 0.0, 0, 1e4)}
+        c["separation"] = own = sep(el)
+        by = {(x.get("configid") or "")[:64]: sep(x) for x in el.findall("separationconfiguration")}
+        by = {k: v for k, v in by.items() if k and v != own}                    # T23: only a configuration that differs is kept
+        if by:
+            c["separation"] = {**own, "by_config": by}
     if t in ("booster", "pod_set"):
         c["instance_count"] = _count(el, "instancecount", 1)
         ro = el.find("radiusoffset")
