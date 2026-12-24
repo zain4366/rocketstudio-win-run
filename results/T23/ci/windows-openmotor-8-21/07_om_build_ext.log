@@ -1,0 +1,15 @@
+pyqt_distutils not found, build_ui command will be unavailable
+App version not available, defaulting to 0.0.0
+Compiling mathlib/_find_perimeter_cy.pyx because it changed.
+[1/1] Cythonizing mathlib/_find_perimeter_cy.pyx
+D:\a\_temp\w\venv-om\Lib\site-packages\setuptools\config\_apply_pyprojecttoml.py:82: SetuptoolsWarning: `license` overwritten by `pyproject.toml`
+  corresp(dist, value, root_dir)
+running build_ext
+building 'mathlib._find_perimeter_cy' extension
+"C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX86\x64\cl.exe" /c /nologo /O2 /W3 /GL /DNDEBUG /MD -DNPY_NO_DEPRECATED_API=NPY_1_7_API_VERSION -ID:\a\_temp\w\venv-om\Lib\site-packages\numpy\_core\include -ID:\a\_temp\w\venv-om\include -IC:\hostedtoolcache\windows\Python\3.12.10\x64\include -IC:\hostedtoolcache\windows\Python\3.12.10\x64\Include "-IC:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include" "-IC:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\ATLMFC\include" "-IC:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Auxiliary\VS\include" "-IC:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt" "-IC:\Program Files (x86)\Windows Kits\10\\include\10.0.26100.0\\um" "-IC:\Program Files (x86)\Windows Kits\10\\include\10.0.26100.0\\shared" "-IC:\Program Files (x86)\Windows Kits\10\\include\10.0.26100.0\\winrt" "-IC:\Program Files (x86)\Windows Kits\10\\include\10.0.26100.0\\cppwinrt" "-IC:\Program Files (x86)\Windows Kits\NETFXSDK\4.8.1\include\um" /Tcmathlib/_find_perimeter_cy.c /Fobuild\temp.win-amd64-cpython-312\Release\mathlib\_find_perimeter_cy.obj
+_find_perimeter_cy.c
+"C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX86\x64\link.exe" /nologo /INCREMENTAL:NO /LTCG /DLL /MANIFEST:EMBED,ID=2 /MANIFESTUAC:NO /LIBPATH:D:\a\_temp\w\venv-om\libs /LIBPATH:C:\hostedtoolcache\windows\Python\3.12.10\x64\libs /LIBPATH:C:\hostedtoolcache\windows\Python\3.12.10\x64 /LIBPATH:D:\a\_temp\w\venv-om\PCbuild\amd64 "/LIBPATH:C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\ATLMFC\lib\x64" "/LIBPATH:C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\lib\x64" "/LIBPATH:C:\Program Files (x86)\Windows Kits\NETFXSDK\4.8.1\lib\um\x64" "/LIBPATH:C:\Program Files (x86)\Windows Kits\10\lib\10.0.26100.0\ucrt\x64" "/LIBPATH:C:\Program Files (x86)\Windows Kits\10\\lib\10.0.26100.0\\um\x64" /EXPORT:PyInit__find_perimeter_cy build\temp.win-amd64-cpython-312\Release\mathlib\_find_perimeter_cy.obj /OUT:build\lib.win-amd64-cpython-312\mathlib\_find_perimeter_cy.cp312-win_amd64.pyd /IMPLIB:build\temp.win-amd64-cpython-312\Release\mathlib\_find_perimeter_cy.cp312-win_amd64.lib
+   Creating library build\temp.win-amd64-cpython-312\Release\mathlib\_find_perimeter_cy.cp312-win_amd64.lib and object build\temp.win-amd64-cpython-312\Release\mathlib\_find_perimeter_cy.cp312-win_amd64.exp
+Generating code
+Finished generating code
+copying build\lib.win-amd64-cpython-312\mathlib\_find_perimeter_cy.cp312-win_amd64.pyd -> mathlib
