@@ -1,0 +1,429 @@
+{
+ "source": "github-windows-webview2",
+ "date": "2026-12-24T07:33:42.072Z",
+ "ids": {
+  "SH-09": [
+   {
+    "name": "the three-stage example is listed, opens and flies; three stages burn and three parts land",
+    "ok": true
+   }
+  ],
+  "FLT-05": [
+   {
+    "name": "the Summary tab lists when each stage burns, separates and lands",
+    "ok": true,
+    "detail": "5 of 5 rows · 0 selected\nCopy TSV\nExport CSV\nStage\n\t\nFrom\n(s)\n\t\nTo\n(s)\n\t\nNote\n\n\t\t\t\n\nFirst stage burns\t0\t1.000\tEX-12\nSecond stage burns\t1.000\t2.000\tEX-8\nFirst stage separates\t1.000\t13.09\ton the ground "
+   },
+   {
+    "name": "when a stage drops off and what lights a motor are chosen in the part's own settings",
+    "ok": true
+   }
+  ],
+  "FLT-19": [
+   {
+    "name": "the event bar shows every event of the flight with its time, no label on another, and the part up to the apogee on its own",
+    "ok": true
+   }
+  ],
+  "FLT-11": [
+   {
+    "name": "the 3-D trajectory turns and zooms with the mouse and with the keyboard",
+    "ok": true,
+    "detail": {
+     "h0": {
+      "az": -35,
+      "el": 22,
+      "zoom": 1
+     },
+     "k": {
+      "az": -25,
+      "el": 32,
+      "zoom": 1.25
+     },
+     "h1": {
+      "az": -35,
+      "el": 22,
+      "zoom": 1
+     }
+    }
+   },
+   {
+    "name": "the map file is saved with the flight and both dropped stages in it",
+    "ok": true
+   }
+  ],
+  "FLT-21": [
+   {
+    "name": "the sensors' readings are saved as a CSV file",
+    "ok": true
+   }
+  ],
+  "FLT-20": [
+   {
+    "name": "a launch site is stored, chosen and removed; the magnetic declination and the compass reading stand beside it",
+    "ok": true,
+    "detail": {
+     "back": true
+    }
+   }
+  ],
+  "FLT-02": [
+   {
+    "name": "the five download buttons are greyed while Online data is off and say why; a site outside HRRR's area gets a clear message",
+    "ok": true
+   },
+   {
+    "name": "nothing was requested",
+    "ok": true,
+    "detail": {
+     "before": 0,
+     "after": 0
+    }
+   }
+  ],
+  "FLT-08": [
+   {
+    "name": "the Earth's rotation is switched off in one step, which makes the flight stale; undo makes it current again",
+    "ok": true,
+    "detail": {
+     "back": true,
+     "status": "solved"
+    }
+   }
+  ],
+  "UX-F6": [
+   {
+    "name": "the whole table with its buttons fits the page",
+    "ok": false
+   },
+   {
+    "name": "each row says whether it was flown, is up to date or outdated, in the table as in the project",
+    "ok": true
+   },
+   {
+    "name": "two picked rows open in the Compare tab",
+    "ok": true,
+    "detail": {
+     "n": 2
+    }
+   },
+   {
+    "name": "no page shows a bare 'null', 'undefined' or 'NaN'",
+    "ok": true,
+    "detail": []
+   }
+  ],
+  "FLT-14": [
+   {
+    "name": "rows for wind and engine are added one by one and as combinations, flown together or picked, and saved as a CSV file",
+    "ok": true
+   }
+  ],
+  "FLT-22": [
+   {
+    "name": "an altimeter's own file is recognised and imported",
+    "ok": true
+   },
+   {
+    "name": "the same file without column names is read after its columns are named by hand, with the same highest point",
+    "ok": true
+   }
+  ],
+  "FLT-13": [
+   {
+    "name": "the flight, two rows of the table and a real log are drawn over each other with their differences below",
+    "ok": true
+   }
+  ],
+  "UX-F7": [
+   {
+    "name": "a real log is lined up in time with the reference by a button",
+    "ok": true,
+    "detail": {
+     "off": -0.04375999999999893
+    }
+   },
+   {
+    "name": "another quantity is chosen for both plots",
+    "ok": true
+   }
+  ],
+  "DES-01": [
+   {
+    "name": "pods and boosters are added from the palette, take parts of their own and are drawn",
+    "ok": true
+   },
+   {
+    "name": "the drawing still shows the whole rocket after pods and boosters were added",
+    "ok": true
+   },
+   {
+    "name": "a long drag of a fin ends where the pointer went and the drawing does not move under it",
+    "ok": true,
+    "detail": {
+     "scale": [
+      297.1428571428571,
+      297.1428571428571,
+      297.1428571428571
+     ],
+     "span": 0.569808,
+     "hand": 0.5698076923076925
+    }
+   },
+   {
+    "name": "a user who has zoomed in keeps the zoom when the rocket grows",
+    "ok": true,
+    "detail": {
+     "z0": 464.2857142857142,
+     "z1": 464.2857142857142,
+     "grown": 0.5
+    }
+   },
+   {
+    "name": "undo takes every step back",
+    "ok": true
+   }
+  ],
+  "FLT-07": [
+   {
+    "name": "air brakes are fitted, a formula is checked while it is typed, and the flight opens them above the chosen height",
+    "ok": true
+   }
+  ]
+ },
+ "features": {
+  "example_three_stage": true,
+  "timeline_bar": true,
+  "track3d_orbit": true,
+  "kml_export": true,
+  "avionics_export": true,
+  "declination_shown": true,
+  "site_library": true,
+  "download_buttons_greyed_offline": true,
+  "hrrr_outside_domain_message": true,
+  "units": true,
+  "stale_badge": true,
+  "earth_card": true,
+  "simtable_run_selected": true,
+  "simtable_csv": true,
+  "simtable_fits": false,
+  "simtable_status": true,
+  "log_wizard": true,
+  "log_wizard_mapping": true,
+  "compare_overlay": true,
+  "compare_difference": true,
+  "stage_events_editable": true,
+  "pods_added": true,
+  "boosters_added": true,
+  "airbrakes_card": true
+ },
+ "page_switch": {
+  "flight/Summary": {
+   "first_ms": 47.90000000002328,
+   "later_ms": [
+    24.099999999976717,
+    25.800000000046566,
+    37,
+    37.5,
+    39.800000000046566,
+    39.60000000009313,
+    46.59999999997672,
+    27.70000000006985
+   ]
+  },
+  "flight/Trajectory": {
+   "first_ms": 19.300000000046566,
+   "later_ms": [
+    20.300000000046566,
+    20.099999999976717,
+    24.5,
+    19.400000000023283,
+    19.099999999976717,
+    18.300000000046566,
+    21.699999999953434,
+    19.399999999906868
+   ]
+  },
+  "flight/Simulations": {
+   "first_ms": 16.400000000023283,
+   "later_ms": [
+    13.599999999976717,
+    13.5,
+    13,
+    17.300000000046566,
+    13.5,
+    13.400000000023283,
+    14,
+    13.400000000023283
+   ]
+  },
+  "flight/Compare": {
+   "first_ms": 19.900000000023283,
+   "later_ms": [
+    18.099999999976717,
+    32.199999999953434,
+    29.599999999976717,
+    34.09999999997672,
+    30.5,
+    29.899999999906868,
+    30.900000000023283,
+    25.899999999906868
+   ]
+  },
+  "designer/Rocket": {
+   "first_ms": 43.70000000006985,
+   "later_ms": [
+    23.099999999976717,
+    14.199999999953434,
+    14.600000000093132,
+    12.600000000093132,
+    13.5,
+    13.400000000023283,
+    14.699999999953434,
+    14.5
+   ]
+  }
+ },
+ "contrast": {
+  "dark": {
+   "samples": 395,
+   "lines": 9,
+   "worst_text": 4.823326202181828,
+   "worst_line": 3.412359123981078,
+   "worst_text_where": "designer/Rocket: span.rd-motor-tag \"C 6\"",
+   "worst_line_where": "flight/Summary: select#fl-ab-law.text-field \"Reach a target apogeeOpen abov\"",
+   "tabs": [
+    "flight/Summary",
+    "flight/Trajectory",
+    "flight/Simulations",
+    "flight/Compare",
+    "designer/Rocket"
+   ],
+   "fails": []
+  },
+  "light": {
+   "samples": 391,
+   "lines": 9,
+   "worst_text": 5.168555560022562,
+   "worst_line": 3.329562845734628,
+   "worst_text_where": "flight/Summary: button.seg \"Full\"",
+   "worst_line_where": "flight/Simulations: button#fl-sim-add.btn \"Add row\"",
+   "tabs": [
+    "flight/Summary",
+    "flight/Trajectory",
+    "flight/Simulations",
+    "flight/Compare",
+    "designer/Rocket"
+   ],
+   "fails": []
+  },
+  "hc-dark": {
+   "samples": 387,
+   "lines": 9,
+   "worst_text": 7.5406736356850494,
+   "worst_line": 19.79814571052481,
+   "worst_text_where": "designer/Rocket: span.rd-motor-tag \"C 6\"",
+   "worst_line_where": "flight/Summary: select#fl-ab-law.text-field \"Reach a target apogeeOpen abov\"",
+   "tabs": [
+    "flight/Summary",
+    "flight/Trajectory",
+    "flight/Simulations",
+    "flight/Compare",
+    "designer/Rocket"
+   ],
+   "fails": []
+  },
+  "hc-light": {
+   "samples": 391,
+   "lines": 9,
+   "worst_text": 6.628103938980884,
+   "worst_line": 21,
+   "worst_text_where": "flight/Summary: span \"Solved\"",
+   "worst_line_where": "flight/Summary: select#fl-ab-law.text-field \"Reach a target apogeeOpen abov\"",
+   "tabs": [
+    "flight/Summary",
+    "flight/Trajectory",
+    "flight/Simulations",
+    "flight/Compare",
+    "designer/Rocket"
+   ],
+   "fails": []
+  }
+ },
+ "keyboard": {
+  "tabs": {
+   "flight/Summary": {
+    "focusable": 116,
+    "reached": 116,
+    "missed": [],
+    "by_arrow_keys": {}
+   },
+   "flight/Trajectory": {
+    "focusable": 81,
+    "reached": 81,
+    "missed": [],
+    "by_arrow_keys": {}
+   },
+   "flight/Simulations": {
+    "focusable": 105,
+    "reached": 105,
+    "missed": [],
+    "by_arrow_keys": {}
+   },
+   "flight/Compare": {
+    "focusable": 103,
+    "reached": 103,
+    "missed": [],
+    "by_arrow_keys": {
+     "fl-cmp-ref-row:73174722-4d6f-41be-8ad9-07765cd61b1d": true,
+     "fl-cmp-ref-row:6bb1d724-014e-4dd2-9815-6197bce37e61": true,
+     "fl-cmp-ref-log:efa99799a73e": true,
+     "fl-cmp-ref-log:f0df9613d464": true
+    }
+   },
+   "designer/Rocket": {
+    "focusable": 25,
+    "reached": 25,
+    "missed": [],
+    "by_arrow_keys": {}
+   }
+  },
+  "track3d_keyboard": true
+ },
+ "screenshots": [
+  "T23_summary.png",
+  "T23_event_bar.png",
+  "T23_trajectory_3d.png",
+  "T23_sensors.png",
+  "T23_downloads_off.png",
+  "T23_downloads_outside_hrrr.png",
+  "T23_simulations.png",
+  "T23_log_recognised.png",
+  "T23_log_columns.png",
+  "T23_compare.png",
+  "T23_designer_pods_boosters.png",
+  "T23_air_brakes.png"
+ ],
+ "notes": [],
+ "inputs": {
+  "file": "e2e_inputs.json",
+  "code_hash": "2c3c03a181f84d6c4a7ba7c60b762f3c61dcf21e4dc25b1e0671aae663ce57f1",
+  "example": "three-stage-model"
+ },
+ "all_console_errors": [],
+ "console_errors": 0,
+ "external_requests": 0,
+ "external_urls": [],
+ "ci": {
+  "run_id": "51533217605",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "2274747ba6927b6c16ae90b20e0c392f6415f6a9",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "chosen by the libraries"
+ }
+}

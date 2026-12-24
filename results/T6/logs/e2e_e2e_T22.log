@@ -1,0 +1,7 @@
+launch_T6 e2e: app pid 7040, CDP port 9333
+07:32:40 contrast dark: 237 texts, worst text 5.21 (structures/Loads: button.seg "Full"), worst line 3.41
+07:32:46 contrast light: 237 texts, worst text 4.81 (aero/Roll and wind: span "Estimate"), worst line 3.33
+07:32:52 contrast hc-dark: 237 texts, worst text 8.00 (structures/Loads: button.seg "Full"), worst line 19.80
+07:32:57 contrast hc-light: 237 texts, worst text 5.60 (aero/Roll and wind: span "Estimate"), worst line 21.00
+07:33:34 e2e_T22: 30 assertions, 0 failed; features failed: none; 0 console errors
+launch_T6 e2e: node exit 0, 14 app processes seen

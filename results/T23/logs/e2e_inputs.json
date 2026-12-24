@@ -1,0 +1,50 @@
+{
+ "code_hash": "2c3c03a181f84d6c4a7ba7c60b762f3c61dcf21e4dc25b1e0671aae663ce57f1",
+ "log_id": "raven-ndrt",
+ "maker": "Featherweight",
+ "max_height_m": 1320.3570240000001,
+ "rows": 1819,
+ "log": "build/T23_e2e/log.csv",
+ "no_header": "build/T23_e2e/log_no_header.csv",
+ "mapping": {
+  "columns": [
+   {
+    "index": 0,
+    "quantity": "time",
+    "unit": "s"
+   },
+   {
+    "index": 3,
+    "quantity": "time",
+    "unit": "s"
+   },
+   {
+    "index": 1,
+    "quantity": "accel_axial_m_s2",
+    "unit": "g",
+    "time": 0
+   },
+   {
+    "index": 4,
+    "quantity": "height_m",
+    "unit": "ft",
+    "time": 3
+   }
+  ],
+  "maker": "Featherweight"
+ },
+ "example": "three-stage-model",
+ "note": "a real altimeter log, MIT",
+ "ci": {
+  "run_id": "51533217605",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "2274747ba6927b6c16ae90b20e0c392f6415f6a9",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "chosen by the libraries"
+ }
+}
