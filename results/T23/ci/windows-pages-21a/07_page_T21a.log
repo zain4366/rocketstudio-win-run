@@ -1,0 +1,18 @@
+node: C:\Program Files\nodejs\node.exe; playwright-core: D:\a\_temp\node\node_modules\playwright-core
+== e2e_e2e_T21a ==  (powershell -NoProfile -ExecutionPolicy Bypass -File D:\a\rocketstudio-win-run\rocketstudio-win-run\tools\t6\launch_T6.ps1 -Mode e2e -Port 9333 -Script D:\a\rocketstudio-win-run\rocketstudio-win-run\tools\t21a\e2e_T21a.cjs -OutDir D:\a\rocketstudio-win-run\rocketstudio-win-run\results\T21a)
+launch_T6 e2e: app pid 1380, CDP port 9333
+18:21:58 one propellant: 4.1 s
+18:22:06 propellants: 8.1 s
+18:22:17 shares: 11.6 s
+18:22:31 alert: 14.1 s
+18:22:39 old result: 7.2 s
+18:22:54 tab switches: 4.3 s
+18:22:57 contrast dark: 407 texts, worst text 5.21 (Define: button.seg "Full"), worst line 3.41 (Define: button#solid-add-propellant.btn.small "Add another propellant")
+18:22:59 contrast light: 407 texts, worst text 5.17 (Define: button.seg "Full"), worst line 3.47 (Burnback: button#solid-burnback-play.btn.small "Play")
+18:23:02 contrast hc-dark: 407 texts, worst text 8.00 (Define: button.seg "Full"), worst line 19.80 (Define: button#solid-add-propellant.btn.small "Add another propellant")
+18:23:04 contrast hc-light: 407 texts, worst text 6.63 (Define: span "Solved"), worst line 21.00 (Define: button#solid-add-propellant.btn.small "Add another propellant")
+18:23:05 contrast: 10.7 s
+18:23:11 keyboard: 6.6 s
+18:23:11 page run finished: 23 features, failed: none; 0 console errors, 0 external requests
+launch_T6 e2e: node exit 0, 14 app processes seen
+run_T6 e2e: done

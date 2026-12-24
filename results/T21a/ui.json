@@ -1,0 +1,363 @@
+{
+ "source": "github-windows-webview2",
+ "date": "2026-12-24T18:21:52.253Z",
+ "ids": {
+  "UX-SM7": [
+   {
+    "name": "a motor of one propellant shows no choice on its segments and no table of shares",
+    "ok": true
+   },
+   {
+    "name": "the motor section colours the segments by propellant and names it under the pointer",
+    "ok": true,
+    "detail": "Segment 2: BATES: Outer diameter 44.00 mm · Length 80.00 mm · Core diameter 19.00 mm · Propellant Dextrose batch"
+   },
+   {
+    "name": "define_two_propellants: no panel lies over another or is shorter than what it holds, no number is cut off, no control lies outside the input column",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "define_two_propellants: no empty value is written out as a word",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "a propellant is added, named, edited, chosen in one segment, kept while that segment uses it, and removed when none does",
+    "ok": true
+   },
+   {
+    "name": "undo takes every step back to the motor of one propellant",
+    "ok": true,
+    "detail": {
+     "steps": 6
+    }
+   }
+  ],
+  "SOL-14": [
+   {
+    "name": "the segments' shares of the impulse add up to the motor's and the other propellant burns out at another time",
+    "ok": true,
+    "detail": {
+     "sum": 1,
+     "burnout": [
+      1.4791348956024255,
+      1.1727805218247929,
+      1.4791348956024255,
+      1.4791348956024255
+     ]
+    }
+   },
+   {
+    "name": "Burnback shows the fronts of each propellant with their own times",
+    "ok": true
+   },
+   {
+    "name": "burnback_two_propellants: no panel lies over another or is shorter than what it holds, no number is cut off, no control lies outside the input column",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "burnback_two_propellants: no empty value is written out as a word",
+    "ok": true,
+    "detail": []
+   }
+  ],
+  "UX-SM8": [
+   {
+    "name": "Review shows each segment's share of mass and impulse, and its pressure and Kn against time",
+    "ok": true
+   },
+   {
+    "name": "review_shares: no panel lies over another or is shorter than what it holds, no number is cut off, no control lies outside the input column",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "review_shares: no empty value is written out as a word",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "the table of shares follows the unit system",
+    "ok": true
+   }
+  ],
+  "UX-SM9": [
+   {
+    "name": "Port flow shows core Mach number, port-to-throat ratio and mass flux of every segment against time",
+    "ok": true
+   },
+   {
+    "name": "port_flow: no panel lies over another or is shorter than what it holds, no number is cut off, no control lies outside the input column",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "port_flow: no empty value is written out as a word",
+    "ok": true,
+    "detail": []
+   }
+  ],
+  "SOL-15": [
+   {
+    "name": "alert_caution: no panel lies over another or is shorter than what it holds, no number is cut off, no control lies outside the input column",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "alert_caution: no empty value is written out as a word",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "alert_strong: no panel lies over another or is shorter than what it holds, no number is cut off, no control lies outside the input column",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "alert_strong: no empty value is written out as a word",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "the alert is quiet, cautions or warns strongly at the cited limits, names the segment and says that it is guidance",
+    "ok": true
+   },
+   {
+    "name": "review_alert: no panel lies over another or is shorter than what it holds, no number is cut off, no control lies outside the input column",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "review_alert: no empty value is written out as a word",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "the card on Review opens Port flow",
+    "ok": true
+   },
+   {
+    "name": "a result saved before T21a opens and says that a new run shows the core Mach number",
+    "ok": true
+   },
+   {
+    "name": "old_result: no panel lies over another or is shorter than what it holds, no number is cut off, no control lies outside the input column",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "old_result: no empty value is written out as a word",
+    "ok": true,
+    "detail": []
+   }
+  ],
+  "SET-09": [
+   {
+    "name": "limits: no panel lies over another or is shorter than what it holds, no number is cut off, no control lies outside the input column",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "limits: no empty value is written out as a word",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "both limits are edited in Settings > Safety checks, the page follows and the result stays current",
+    "ok": true
+   }
+  ]
+ },
+ "features": {
+  "single_motor_unchanged": true,
+  "propellant_added": true,
+  "propellant_edited": true,
+  "segment_propellant_chosen": true,
+  "propellant_in_use_not_removable": true,
+  "propellant_removed": true,
+  "mixed_solved": true,
+  "shares_table": true,
+  "pressure_by_segment": true,
+  "kn_by_segment": true,
+  "burnback_by_propellant": true,
+  "port_flow_mach": true,
+  "port_flow_area_ratio": true,
+  "port_flow_mass_flux": true,
+  "units": true,
+  "undo": true,
+  "alert_none": true,
+  "alert_caution": true,
+  "alert_strong": true,
+  "alert_on_review": true,
+  "limit_link": true,
+  "limit_edited_follows": true,
+  "old_result_named": true
+ },
+ "page_switch": {
+  "solid/Define": {
+   "first_ms": 24.20000000001164,
+   "later_ms": [
+    13.899999999965075,
+    14.599999999976717,
+    9.400000000023283,
+    14.899999999965075,
+    14.099999999976717,
+    15.799999999988358
+   ]
+  },
+  "solid/Review": {
+   "first_ms": 15.699999999953434,
+   "later_ms": [
+    15.799999999988358,
+    16.70000000001164,
+    17.20000000001164,
+    16.70000000001164,
+    16.5,
+    15.400000000023283
+   ]
+  },
+  "solid/Burnback": {
+   "first_ms": 16.899999999965075,
+   "later_ms": [
+    15.199999999953434,
+    16.900000000023283,
+    18.099999999976717,
+    15.700000000011642,
+    15.599999999976717,
+    15.299999999988358
+   ]
+  },
+  "solid/Port flow": {
+   "first_ms": 14.5,
+   "later_ms": [
+    14.5,
+    14.599999999976717,
+    13.799999999988358,
+    15.5,
+    14.699999999953434,
+    15.299999999988358
+   ]
+  }
+ },
+ "contrast": {
+  "dark": {
+   "samples": 407,
+   "lines": 10,
+   "worst_text": 5.214736118699698,
+   "worst_line": 3.412359123981078,
+   "worst_text_where": "Define: button.seg \"Full\"",
+   "worst_line_where": "Define: button#solid-add-propellant.btn.small \"Add another propellant\"",
+   "tabs": [
+    "solid/Define",
+    "solid/Review",
+    "solid/Burnback",
+    "solid/Port flow"
+   ],
+   "fails": []
+  },
+  "light": {
+   "samples": 407,
+   "lines": 10,
+   "worst_text": 5.168555560022562,
+   "worst_line": 3.4711512094635015,
+   "worst_text_where": "Define: button.seg \"Full\"",
+   "worst_line_where": "Burnback: button#solid-burnback-play.btn.small \"Play\"",
+   "tabs": [
+    "solid/Define",
+    "solid/Review",
+    "solid/Burnback",
+    "solid/Port flow"
+   ],
+   "fails": []
+  },
+  "hc-dark": {
+   "samples": 407,
+   "lines": 10,
+   "worst_text": 7.998433220198195,
+   "worst_line": 19.79814571052481,
+   "worst_text_where": "Define: button.seg \"Full\"",
+   "worst_line_where": "Define: button#solid-add-propellant.btn.small \"Add another propellant\"",
+   "tabs": [
+    "solid/Define",
+    "solid/Review",
+    "solid/Burnback",
+    "solid/Port flow"
+   ],
+   "fails": []
+  },
+  "hc-light": {
+   "samples": 407,
+   "lines": 10,
+   "worst_text": 6.628103938980884,
+   "worst_line": 21,
+   "worst_text_where": "Define: span \"Solved\"",
+   "worst_line_where": "Define: button#solid-add-propellant.btn.small \"Add another propellant\"",
+   "tabs": [
+    "solid/Define",
+    "solid/Review",
+    "solid/Burnback",
+    "solid/Port flow"
+   ],
+   "fails": []
+  }
+ },
+ "keyboard": {
+  "tabs": {
+   "solid/Define": {
+    "focusable": 89,
+    "reached": 89,
+    "missed": []
+   },
+   "solid/Review": {
+    "focusable": 140,
+    "reached": 140,
+    "missed": []
+   },
+   "solid/Burnback": {
+    "focusable": 93,
+    "reached": 93,
+    "missed": []
+   },
+   "solid/Port flow": {
+    "focusable": 113,
+    "reached": 113,
+    "missed": []
+   }
+  }
+ },
+ "screenshots": [
+  "T21a_define_two_propellants.png",
+  "T21a_review_shares.png",
+  "T21a_burnback_two_propellants.png",
+  "T21a_port_flow.png",
+  "T21a_alert_caution.png",
+  "T21a_alert_strong.png",
+  "T21a_review_alert.png",
+  "T21a_limits.png",
+  "T21a_old_result.png"
+ ],
+ "notes": [],
+ "inputs": {
+  "file": "e2e_inputs.json",
+  "code_hash": "93a78c302ee5e53b4670a764745bb7cf3dde11a8e0ac332189331682ac02592f",
+  "note": "made-up propellant values of tools/t21a/segment_sum.py; the example is the app's own"
+ },
+ "all_console_errors": [],
+ "console_errors": 0,
+ "external_requests": 0,
+ "external_urls": [],
+ "ci": {
+  "run_id": "51640458580",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "69436eebfeca8ab3a4884bdf76c92e7aae86155e",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "Intel64 Family 6 Model 207 Stepping 2, GenuineIntel",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
