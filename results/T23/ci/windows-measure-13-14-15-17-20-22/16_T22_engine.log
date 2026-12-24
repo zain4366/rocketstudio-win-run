@@ -1,0 +1,53 @@
+-- addons
+   0.0 s
+-- buildup
+   0.1 s
+-- rasaero
+   0.0 s
+-- loads
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+   dual deployment, cardboard and birch, 6-DOF: 71 instants, worst moment 1.6 N m at 1.29 s
+   dual deployment, G12 and G10, 3-DOF: 72 instants, worst moment 1.56 N m at 1.29 s
+   l1-generic-h: 71 instants, worst moment 0.969 N m at 1.29 s
+D:\a\_temp\w\venv\Lib\site-packages\rocketpy\mathutils\_calc\polation_1d.py:119: RuntimeWarning: divide by zero encountered in divide
+  self._slopes = np.diff(self._y) / np.diff(self._x)
+D:\a\_temp\w\venv\Lib\site-packages\rocketpy\mathutils\_calc\polation_1d.py:119: RuntimeWarning: invalid value encountered in divide
+  self._slopes = np.diff(self._y) / np.diff(self._x)
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+   l2-generic-j: 75 instants, worst moment 4.66 N m at 2.08 s
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+   l3-generic-m: 71 instants, worst moment 43.8 N m at 3.88 s
+   14.5 s
+-- stresses
+   0.0 s
+-- flutter_example
+   0.0 s
+-- flutter_trajectory
+   0.0 s
+-- buckling
+   0.1 s
+-- heating
+   0.0 s
+-- imports
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+   11.2 s
+-- high_alpha
+   0.0 s
+-- misalignment
+   0.0 s
+-- weathercock
+   0.0 s
+-- old_projects
+   24.1 s
+-- module
+   0.6 s
