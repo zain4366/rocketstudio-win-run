@@ -1,0 +1,101 @@
+{
+ "source": "github-windows",
+ "date": "2026-12-24T14:42:59",
+ "code_hash": "5a3a8865936875b29d5e70988814cacbafca1754b6d868c22c431e3fdc95efc0",
+ "issue": "https://github.com/RocketPy-Team/RocketPy/issues/1186",
+ "pull_request": "https://github.com/RocketPy-Team/RocketPy/pull/1196",
+ "b1_tolerance": 0.05,
+ "gated": false,
+ "note": "measurement only: verify_T15 B1 with RocketPy PR #1196 applied to a temporary copy of the installed RocketPy; the app and every check keep RocketPy 1.13.0 unmodified (ADR-006)",
+ "runs": {
+  "rocketpy_1.13.0": {
+   "rocketpy": "D:\\a\\_temp\\w\\venv\\Lib\\site-packages\\rocketpy\\__init__.py",
+   "rows": [
+    {
+     "case": "V-FLT-21",
+     "rel": 0.10461160260818557,
+     "rel_ref": 0.0063759187409166895,
+     "apogee_6dof_m": 3316.3580099973033,
+     "apogee_3dof_m": 3311.6301400298335,
+     "impact_6dof_m": [
+      -281.0713148913376,
+      745.6818626651648
+     ],
+     "impact_3dof_m": [
+      -217.0580021256069,
+      799.085412706294
+     ],
+     "b1_pass": false
+    },
+    {
+     "case": "V-FLT-01",
+     "rel": 0.05529513217056077,
+     "rel_ref": 0.015144366743105398,
+     "apogee_6dof_m": 460.4745588832194,
+     "apogee_3dof_m": 460.4329065476559,
+     "impact_6dof_m": [
+      -18.184984692191897,
+      -40.061765823682826
+     ],
+     "impact_3dof_m": [
+      -16.361706095747433,
+      -38.451184998292035
+     ],
+     "b1_pass": false
+    }
+   ],
+   "seconds": 7.1
+  },
+  "rocketpy_1.13.0_with_pr1196": {
+   "rocketpy": "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\t18_rp1196_f5qmhgq7\\rocketpy\\__init__.py",
+   "rows": [
+    {
+     "case": "V-FLT-21",
+     "rel": 0.006190842386355337,
+     "rel_ref": 0.09091093225931493,
+     "apogee_6dof_m": 3315.8384983196775,
+     "apogee_3dof_m": 3311.6301400298335,
+     "impact_6dof_m": [
+      -217.57686579690443,
+      794.0150589643916
+     ],
+     "impact_3dof_m": [
+      -217.0580021256069,
+      799.085412706294
+     ],
+     "b1_pass": true
+    },
+    {
+     "case": "V-FLT-01",
+     "rel": 0.01873914038898366,
+     "rel_ref": 0.07045300793726891,
+     "apogee_6dof_m": 460.41455761157624,
+     "apogee_3dof_m": 460.4329065476559,
+     "impact_6dof_m": [
+      -16.713681412966352,
+      -37.76202261217289
+     ],
+     "impact_3dof_m": [
+      -16.361706095747433,
+      -38.451184998292035
+     ],
+     "b1_pass": true
+    }
+   ],
+   "seconds": 7.7
+  }
+ },
+ "applied": true,
+ "ci": {
+  "run_id": "51601306045",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "941894766ba38743cc5e2c746d8eddce844a443f",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
