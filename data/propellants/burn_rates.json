@@ -1,0 +1,144 @@
+{
+ "schema": "rocketstudio.burn-rates/1",
+ "description": "Burn-rate laws r = a p^n by pressure range for the solid propellants of the library (SOL-04). Performance data only (PRP-07): measured burn-rate coefficients and exponents with their source. a_mm_s_MPa_n is the value as printed by the source (mm/s with pressure in MPa); a_m_s_Pa_n is the same in SI and is what the solver uses. 'verified' says whether the numbers of that range were checked against the source text in the task that added them.",
+ "date": "2026-11-11",
+ "burn_rates": [
+  {
+   "id": "KNSB (Nakka)",
+   "name": "KNSB, strand burner (R. Nakka)",
+   "propellant": "KNSB",
+   "source": "R. Nakka, Experimental Rocketry Web Site, 'KN-Dextrose & KN-Sorbitol Propellants - Burn rate Experimentation', nakka-rocketry.net/bntest.html (strand burner measurements): Table 2, values of a and n for various pressure regimes, KNSB. The 3.79 to 7.03 MPa range (a = 3.907, n = 0.535) is also printed in Nakka's 'Solid Rocket Motor Theory - Chamber Pressure', worked example 8 (nakka-rocketry.net/articles/thr_example8.pdf).",
+   "note": "Table 2 is an image on the source page. The 3.79 to 7.03 MPa range was read from worked example 8 in T8 (verified). The other four ranges were written from memory of the table and agree in range limits and to about 2 % in burn rate with the KNSB table openMotor attributes to the same source; they need the owner's eyes on the page before use beyond screening. The source reports only a minor effect of grain temperature between 0 and 40 C; no sigma_p value is published.",
+   "ranges": [
+    {
+     "p_min_Pa": 103000.0,
+     "p_max_Pa": 807000.0,
+     "a_mm_s_MPa_n": 10.708,
+     "n": 0.625,
+     "a_m_s_Pa_n": 1.9041815922696786e-06,
+     "verified": false
+    },
+    {
+     "p_min_Pa": 807000.0,
+     "p_max_Pa": 1503000.0,
+     "a_mm_s_MPa_n": 8.763,
+     "n": -0.314,
+     "a_m_s_Pa_n": 0.6708923066363339,
+     "verified": false
+    },
+    {
+     "p_min_Pa": 1503000.0,
+     "p_max_Pa": 3792000.0,
+     "a_mm_s_MPa_n": 7.852,
+     "n": -0.013,
+     "a_m_s_Pa_n": 0.009396806651824477,
+     "verified": false
+    },
+    {
+     "p_min_Pa": 3792000.0,
+     "p_max_Pa": 7033000.0,
+     "a_mm_s_MPa_n": 3.907,
+     "n": 0.535,
+     "a_m_s_Pa_n": 2.4090366722728096e-06,
+     "verified": true
+    },
+    {
+     "p_min_Pa": 7033000.0,
+     "p_max_Pa": 10670000.0,
+     "a_mm_s_MPa_n": 9.653,
+     "n": 0.064,
+     "a_m_s_Pa_n": 0.003987147536711027,
+     "verified": false
+    }
+   ],
+   "sigma_p_per_K": null,
+   "T_ref_K": 293.0
+  },
+  {
+   "id": "KNDX (Nakka)",
+   "name": "KNDX, strand burner (R. Nakka)",
+   "propellant": "KNDX",
+   "source": "R. Nakka, Experimental Rocketry Web Site, 'KN-Dextrose & KN-Sorbitol Propellants - Burn rate Experimentation', nakka-rocketry.net/bntest.html (strand burner measurements): Table 1, values of a and n for various pressure regimes, KNDX.",
+   "note": "Table 1 is an image on the source page. All five ranges were written from memory of the table and agree in range limits and to about 2 % in burn rate with the KNDX table openMotor attributes to the same source; they need the owner's eyes on the page before use beyond screening. No sigma_p value is published.",
+   "ranges": [
+    {
+     "p_min_Pa": 100000.0,
+     "p_max_Pa": 779000.0,
+     "a_mm_s_MPa_n": 8.875,
+     "n": 0.619,
+     "a_m_s_Pa_n": 1.7146218813525202e-06,
+     "verified": false
+    },
+    {
+     "p_min_Pa": 779000.0,
+     "p_max_Pa": 2572000.0,
+     "a_mm_s_MPa_n": 7.553,
+     "n": -0.009,
+     "a_m_s_Pa_n": 0.008553019943518161,
+     "verified": false
+    },
+    {
+     "p_min_Pa": 2572000.0,
+     "p_max_Pa": 5930000.0,
+     "a_mm_s_MPa_n": 3.841,
+     "n": 0.688,
+     "a_m_s_Pa_n": 2.860515511772906e-07,
+     "verified": false
+    },
+    {
+     "p_min_Pa": 5930000.0,
+     "p_max_Pa": 8502000.0,
+     "a_mm_s_MPa_n": 17.2,
+     "n": -0.148,
+     "a_m_s_Pa_n": 0.1329010606364608,
+     "verified": false
+    },
+    {
+     "p_min_Pa": 8502000.0,
+     "p_max_Pa": 11200000.0,
+     "a_mm_s_MPa_n": 4.775,
+     "n": 0.442,
+     "a_m_s_Pa_n": 1.06407778377657e-05,
+     "verified": false
+    }
+   ],
+   "sigma_p_per_K": null,
+   "T_ref_K": 293.0
+  },
+  {
+   "id": "KNSU (Nakka)",
+   "name": "KNSU (potassium nitrate / sucrose), R. Nakka",
+   "propellant": "KNSU",
+   "source": "R. Nakka, Experimental Rocketry Web Site, 'Rocket Motor Design Charts - Chamber Pressure', nakka-rocketry.net/design1.html: KNSU a = 0.0665 in/s (8.26 mm/s with pressure in MPa), n = 0.319; the same values are used in 'Solid Rocket Motor Theory - Two-phase Flow', Example 2 (nakka-rocketry.net/th_2phf_ex2.htm).",
+   "note": "One range for all pressures on the source page; the limits here (0.1 to 10.3 MPa) are the span of the design chart, not a stated validity range. KNSU is not a pair of the propellant library: use it with entered reference values. No sigma_p value is published.",
+   "ranges": [
+    {
+     "p_min_Pa": 101325.0,
+     "p_max_Pa": 10300000.0,
+     "a_mm_s_MPa_n": 8.26,
+     "n": 0.319,
+     "a_m_s_Pa_n": 0.00010068854087119397,
+     "verified": true
+    }
+   ],
+   "sigma_p_per_K": null,
+   "T_ref_K": 293.0
+  },
+  {
+   "id": "KNER",
+   "name": "KNER (potassium nitrate / erythritol)",
+   "propellant": "KNER",
+   "status": "unavailable",
+   "source": "No burn-rate table was checked at its source in T8 (2026-11-11).",
+   "reason": "no burn-rate law with a checked source yet; enter measured values (a, n by pressure range) with their source"
+  },
+  {
+   "id": "APCP generic",
+   "name": "APCP generic",
+   "propellant": "APCP generic",
+   "status": "unavailable",
+   "source": "Not a single propellant: the library record is a generic oxidizer/binder pair for thermochemistry screening (data/propellants/library.json).",
+   "reason": "the burn rate of an ammonium perchlorate composite depends on the specific commercial or measured propellant; enter the supplier's or measured values (a, n by pressure range) with their source"
+  }
+ ]
+}

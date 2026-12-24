@@ -1,0 +1,61 @@
+{
+ "schema": "rocketstudio.rao-angles/1",
+ "description": "Wall angles of the parabolic (Rao) bell approximation at the inflection point and at the exit, and the nozzle correction factor, for the area ratios and length fractions the source tabulates. The app interpolates in ln(area ratio) and length fraction inside this range and holds the nearest tabulated value outside it, flagged.",
+ "source": "G. P. Sutton and O. Biblarz, Rocket Propulsion Elements, 7th ed., Wiley 2001, Table 3-4 'Data on Several Bell-Shaped Nozzles'",
+ "construction": "G. V. R. Rao, Approximation of Optimum Thrust Nozzle Contour, ARS Journal 30(6), 1960, p. 561: throat arc of 0.382 rt downstream (1.5 rt upstream), then a parabola from the inflection point to the exit; length as a fraction of the 15 degree cone of the same area ratio",
+ "verified": false,
+ "note": "Read in T9 from two web copies of the 7th edition text that agree, not from the book. The source calls the angles approximate. The printed 60 % length at area ratio 25 (9.96) contradicts the table's own definition (8.96) and is not used; lengths are computed, not tabulated here.",
+ "length_fractions": [
+  0.6,
+  0.8
+ ],
+ "area_ratios": [
+  10,
+  25,
+  50
+ ],
+ "rows": [
+  {
+   "fraction": 0.8,
+   "eps": 10,
+   "theta_n_deg": 25.0,
+   "theta_e_deg": 10.0,
+   "lambda": 0.985
+  },
+  {
+   "fraction": 0.8,
+   "eps": 25,
+   "theta_n_deg": 30.0,
+   "theta_e_deg": 8.0,
+   "lambda": 0.987
+  },
+  {
+   "fraction": 0.8,
+   "eps": 50,
+   "theta_n_deg": 32.0,
+   "theta_e_deg": 7.5,
+   "lambda": 0.988
+  },
+  {
+   "fraction": 0.6,
+   "eps": 10,
+   "theta_n_deg": 32.5,
+   "theta_e_deg": 17.0,
+   "lambda": 0.961
+  },
+  {
+   "fraction": 0.6,
+   "eps": 25,
+   "theta_n_deg": 36.0,
+   "theta_e_deg": 14.0,
+   "lambda": 0.968
+  },
+  {
+   "fraction": 0.6,
+   "eps": 50,
+   "theta_n_deg": 39.0,
+   "theta_e_deg": 18.0,
+   "lambda": 0.974
+  }
+ ]
+}

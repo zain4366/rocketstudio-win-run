@@ -1,0 +1,43 @@
+{
+  "id": "V-NOZ-01",
+  "title": "Nozzle: quasi-1D isentropic area ratio and pressure ratio against the printed tables of NACA Report 1135",
+  "kind": "nozzle_isentropic",
+  "gamma": 1.4,
+  "tolerance": {
+    "rel": 0.001,
+    "inverse_rel": 1e-09
+  },
+  "rows": [
+    {
+      "quantity": "area",
+      "mach": 1.5,
+      "printed": 1.176
+    },
+    {
+      "quantity": "area",
+      "mach": 2.0,
+      "printed": 1.688
+    },
+    {
+      "quantity": "area",
+      "mach": 3.0,
+      "printed": 4.235
+    },
+    {
+      "quantity": "area",
+      "mach": 4.0,
+      "printed": 10.72
+    },
+    {
+      "quantity": "pressure",
+      "mach": 2.0,
+      "printed": 0.1278
+    },
+    {
+      "quantity": "pressure",
+      "mach": 3.0,
+      "printed": 0.02722
+    }
+  ],
+  "reference": "Ames Research Staff, Equations, Tables, and Charts for Compressible Flow, NACA Report 1135 (1953), Table II (gamma = 1.4): A/A* and p/pt at M = 1.5, 2, 3, 4"
+}

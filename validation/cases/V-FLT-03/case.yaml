@@ -1,0 +1,108 @@
+{
+  "id": "V-FLT-03",
+  "name": "Valetudo (Projeto Jupiter, LASC 2019)",
+  "kind": "validation",
+  "source": "RocketPy docs/examples/valetudo_flight_sim.ipynb at v1.13.0 (commit 9bd6ad3); see source.md",
+  "environment": {
+    "latitude_deg": -23.363611,
+    "longitude_deg": -48.011389,
+    "elevation_m": 668.0,
+    "date_utc": [
+      2019,
+      8,
+      10,
+      21
+    ],
+    "gravity_m_s2": null,
+    "atmosphere": {
+      "model": "standard"
+    }
+  },
+  "launch": {
+    "rail_length_m": 5.7,
+    "inclination_deg": 84.7,
+    "heading_deg": 53.0
+  },
+  "rocket": {
+    "radius_m": 0.04045,
+    "mass_kg": 8.257,
+    "cg_m": 1.134,
+    "inertia_kg_m2": [
+      3.675,
+      3.675,
+      0.007
+    ],
+    "drag": {
+      "power_off": {
+        "file": "Cd_PowerOff_RASAero.csv"
+      },
+      "power_on": {
+        "file": "Cd_PowerOn_RASAero.csv"
+      }
+    },
+    "nose": {
+      "length_m": 0.274,
+      "kind": "tangent"
+    },
+    "fins": [
+      {
+        "n": 3,
+        "span_m": 0.077,
+        "root_chord_m": 0.058,
+        "tip_chord_m": 0.018,
+        "le_root_m": 2.04
+      }
+    ],
+    "rail_buttons": {
+      "upper_m": 0.91,
+      "lower_m": 2.064,
+      "angle_deg": 30.0
+    },
+    "parachutes": [
+      {
+        "name": "Drogue",
+        "cd_s_m2": 0.4537,
+        "trigger": "apogee",
+        "sampling_rate_hz": 105,
+        "lag_s": 1.0,
+        "noise": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "motor": {
+    "kind": "solid",
+    "thrust": {
+      "file": "keron_thrust_curve.csv"
+    },
+    "burn_time_s": 5.274,
+    "nozzle_m": 2.158,
+    "interpolation": "linear",
+    "dry_mass_kg": 0.001,
+    "dry_inertia_kg_m2": [
+      0,
+      0,
+      0
+    ],
+    "dry_cg_fwd_of_nozzle_m": 0.42,
+    "grains": {
+      "number": 6,
+      "separation_m": 0.006,
+      "density_kg_m3": 1707.0,
+      "outer_radius_m": 0.0214,
+      "initial_inner_radius_m": 0.00965,
+      "initial_height_m": 0.12,
+      "cg_fwd_of_nozzle_m": 0.42
+    },
+    "nozzle_radius_m": 0.021642,
+    "throat_radius_m": 0.008
+  },
+  "measured": {
+    "apogee_agl_m": 860.0,
+    "max_vz_m_s": null,
+    "method": "flight recordings were lost; the team recovered the apogee (860 m AGL) only, as stated in the notebook"
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "id": "V-HYB-03",
+  "title": "N2O saturation properties: CoolProp through the engine vs NIST WebBook (Lemmon and Span 2006)",
+  "kind": "hybrid_n2o_saturation",
+  "tolerance": {
+    "p_rel": 0.001,
+    "rho_l_rel": 0.001,
+    "rho_v_rel": 0.001,
+    "dh_lv_rel": 0.001,
+    "ds_lv_rel": 0.001,
+    "table_vs_direct_rel": 0.0001
+  },
+  "reference_status": "transcribed",
+  "points": [
+    {
+      "T_K": 245,
+      "p_MPa": 1.39793,
+      "rho_l_kg_m3": 1030.63,
+      "rho_v_kg_m3": 36.1542,
+      "h_l_kJ_kg": 108.073,
+      "h_v_kJ_kg": 399.53,
+      "s_l_kJ_kgK": 0.499863,
+      "s_v_kJ_kgK": 1.68948
+    },
+    {
+      "T_K": 255,
+      "p_MPa": 1.89818,
+      "rho_l_kg_m3": 990.383,
+      "rho_v_kg_m3": 49.4642,
+      "h_l_kJ_kg": 127.621,
+      "h_v_kJ_kg": 400.561,
+      "s_l_kJ_kgK": 0.576076,
+      "s_v_kJ_kgK": 1.64643
+    },
+    {
+      "T_K": 265,
+      "p_MPa": 2.51769,
+      "rho_l_kg_m3": 946.485,
+      "rho_v_kg_m3": 66.8803,
+      "h_l_kJ_kg": 148.049,
+      "h_v_kJ_kg": 400.087,
+      "s_l_kJ_kgK": 0.652182,
+      "s_v_kJ_kgK": 1.60327
+    },
+    {
+      "T_K": 275,
+      "p_MPa": 3.2728,
+      "rho_l_kg_m3": 897.536,
+      "rho_v_kg_m3": 89.9752,
+      "h_l_kJ_kg": 169.683,
+      "h_v_kJ_kg": 397.604,
+      "s_l_kJ_kgK": 0.729268,
+      "s_v_kJ_kgK": 1.55807
+    },
+    {
+      "T_K": 285,
+      "p_MPa": 4.18196,
+      "rho_l_kg_m3": 840.918,
+      "rho_v_kg_m3": 121.618,
+      "h_l_kJ_kg": 193.11,
+      "h_v_kJ_kg": 392.206,
+      "s_l_kJ_kgK": 0.809186,
+      "s_v_kJ_kgK": 1.50777
+    },
+    {
+      "T_K": 295,
+      "p_MPa": 5.26809,
+      "rho_l_kg_m3": 770.462,
+      "rho_v_kg_m3": 168.359,
+      "h_l_kJ_kg": 219.663,
+      "h_v_kJ_kg": 381.848,
+      "s_l_kJ_kgK": 0.896068,
+      "s_v_kJ_kgK": 1.44585
+    },
+    {
+      "T_K": 305,
+      "p_MPa": 6.56631,
+      "rho_l_kg_m3": 661.156,
+      "rho_v_kg_m3": 255.742,
+      "h_l_kJ_kg": 254.595,
+      "h_v_kJ_kg": 358.785,
+      "s_l_kJ_kgK": 1.00636,
+      "s_v_kJ_kgK": 1.34797
+    }
+  ],
+  "compare": "absolute p, rho_l, rho_v; h_v - h_l and s_v - s_l (reference-state independent: NIST uses h = s = 0 for the saturated liquid at the normal boiling point)",
+  "reference": "NIST Chemistry WebBook, SRD 69, nitrous oxide, saturation properties (temperature increments)"
+}

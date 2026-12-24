@@ -1,0 +1,984 @@
+{
+  "schema_version": 1,
+  "project": {
+    "name": "Three-stage model rocket",
+    "created_utc": "2026-12-23T00:00:00.000Z",
+    "description": "A small cardboard rocket with three stages. Watch the event bar: each stage burns out, drops away and lights the next one; the dropped stages tumble down on their own (estimate) and the last stage lands on its parachute. Change a stage's ignition delay or separation in the Designer and fly it again."
+  },
+  "settings": {
+    "mode": "full",
+    "solver": {}
+  },
+  "modules": {
+    "motor_library": {
+      "inputs": {
+        "motors": {
+          "example:first": {
+            "designation": "EX-12",
+            "manufacturer": "Example",
+            "diameter_m": 0.018,
+            "length_m": 0.07,
+            "total_mass_kg": 0.026,
+            "propellant_mass_kg": 0.014,
+            "delays": "",
+            "points": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.05,
+                18.0
+              ],
+              [
+                0.2,
+                13.0
+              ],
+              [
+                0.95,
+                11.0
+              ],
+              [
+                1.0,
+                0.0
+              ]
+            ],
+            "origin": "user",
+            "licence": "app",
+            "source": "Example motor made up for this project; not a real product",
+            "badge": null
+          },
+          "example:middle": {
+            "designation": "EX-8",
+            "manufacturer": "Example",
+            "diameter_m": 0.018,
+            "length_m": 0.07,
+            "total_mass_kg": 0.0205,
+            "propellant_mass_kg": 0.0095,
+            "delays": "",
+            "points": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.05,
+                12.0
+              ],
+              [
+                0.2,
+                8.5
+              ],
+              [
+                0.95,
+                7.5
+              ],
+              [
+                1.0,
+                0.0
+              ]
+            ],
+            "origin": "user",
+            "licence": "app",
+            "source": "Example motor made up for this project; not a real product",
+            "badge": null
+          },
+          "example:top": {
+            "designation": "EX-6",
+            "manufacturer": "Example",
+            "diameter_m": 0.018,
+            "length_m": 0.07,
+            "total_mass_kg": 0.019,
+            "propellant_mass_kg": 0.008,
+            "delays": "",
+            "points": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.05,
+                9.0
+              ],
+              [
+                0.2,
+                6.0
+              ],
+              [
+                1.15,
+                5.5
+              ],
+              [
+                1.2,
+                0.0
+              ]
+            ],
+            "origin": "user",
+            "licence": "app",
+            "source": "Example motor made up for this project; not a real product",
+            "badge": null
+          }
+        },
+        "configurations": [
+          {
+            "id": "default",
+            "name": "EX-12, EX-8, EX-6",
+            "stages": [
+              {
+                "name": "First stage",
+                "mounts": [
+                  {
+                    "motor": "example:first",
+                    "count": 1,
+                    "ejection_delay": 0.0,
+                    "ignition_delay_s": 0.0,
+                    "name": "3s-14"
+                  }
+                ]
+              },
+              {
+                "name": "Second stage",
+                "mounts": [
+                  {
+                    "motor": "example:middle",
+                    "count": 1,
+                    "ejection_delay": 0.0,
+                    "ignition_delay_s": 0.0,
+                    "name": "3s-10"
+                  }
+                ]
+              },
+              {
+                "name": "Third stage",
+                "mounts": [
+                  {
+                    "motor": "example:top",
+                    "count": 1,
+                    "ejection_delay": 5.0,
+                    "ignition_delay_s": 0.0,
+                    "name": "3s-04"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "active": "default"
+      }
+    },
+    "design": {
+      "inputs": {
+        "schema": 1,
+        "rocket": {
+          "id": "3s-00",
+          "type": "rocket",
+          "name": "Three-stage model rocket",
+          "overrides": {
+            "mass_kg": null,
+            "mass_subtree": false,
+            "cg_m": null,
+            "cg_subtree": false,
+            "cd": null,
+            "cd_subtree": false
+          },
+          "comment": "",
+          "preset": null,
+          "hidden": false,
+          "locked": false,
+          "appearance": {
+            "color": "",
+            "opacity": 1.0
+          },
+          "designer": "",
+          "revision": "",
+          "reference": {
+            "type": "maximum",
+            "length_m": 0.0
+          },
+          "children": [
+            {
+              "id": "3s-01",
+              "type": "stage",
+              "name": "Third stage",
+              "overrides": {
+                "mass_kg": null,
+                "mass_subtree": false,
+                "cg_m": null,
+                "cg_subtree": false,
+                "cd": null,
+                "cd_subtree": false
+              },
+              "comment": "",
+              "preset": null,
+              "hidden": false,
+              "locked": false,
+              "appearance": {
+                "color": "",
+                "opacity": 1.0
+              },
+              "separation": {
+                "event": "upperignition",
+                "delay_s": 0.0
+              },
+              "children": [
+                {
+                  "id": "3s-02",
+                  "type": "nose_cone",
+                  "name": "Nose cone",
+                  "overrides": {
+                    "mass_kg": null,
+                    "mass_subtree": false,
+                    "cg_m": null,
+                    "cg_subtree": false,
+                    "cd": null,
+                    "cd_subtree": false
+                  },
+                  "comment": "",
+                  "preset": null,
+                  "hidden": false,
+                  "locked": false,
+                  "appearance": {
+                    "color": "",
+                    "opacity": 1.0
+                  },
+                  "length_m": 0.075,
+                  "shape": "ogive",
+                  "shape_param": 1.0,
+                  "aft_radius_m": 0.0125,
+                  "aft_radius_auto": false,
+                  "thickness_m": 0.002,
+                  "filled": false,
+                  "aft_shoulder": {
+                    "radius": 0.0,
+                    "length": 0.0,
+                    "thickness": 0.0,
+                    "capped": false
+                  },
+                  "flipped": false,
+                  "clipped": true,
+                  "material": {
+                    "name": "Balsa, bulk, 8 lb/ft3",
+                    "type": "bulk",
+                    "density": 128.1,
+                    "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+                  },
+                  "finish": "normal",
+                  "children": []
+                },
+                {
+                  "id": "3s-03",
+                  "type": "body_tube",
+                  "name": "Upper tube",
+                  "overrides": {
+                    "mass_kg": null,
+                    "mass_subtree": false,
+                    "cg_m": null,
+                    "cg_subtree": false,
+                    "cd": null,
+                    "cd_subtree": false
+                  },
+                  "comment": "",
+                  "preset": null,
+                  "hidden": false,
+                  "locked": false,
+                  "appearance": {
+                    "color": "",
+                    "opacity": 1.0
+                  },
+                  "length_m": 0.3,
+                  "outer_radius_m": 0.0125,
+                  "outer_radius_auto": false,
+                  "thickness_m": 0.0005,
+                  "filled": false,
+                  "motor_mount": null,
+                  "material": {
+                    "name": "Cardboard, 0.689 g/cm3, bulk",
+                    "type": "bulk",
+                    "density": 689.0,
+                    "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+                  },
+                  "finish": "normal",
+                  "children": [
+                    {
+                      "id": "3s-04",
+                      "type": "inner_tube",
+                      "name": "Third motor tube",
+                      "overrides": {
+                        "mass_kg": null,
+                        "mass_subtree": false,
+                        "cg_m": null,
+                        "cg_subtree": false,
+                        "cd": null,
+                        "cd_subtree": false
+                      },
+                      "comment": "",
+                      "preset": null,
+                      "hidden": false,
+                      "locked": false,
+                      "appearance": {
+                        "color": "",
+                        "opacity": 1.0
+                      },
+                      "position": {
+                        "method": "bottom",
+                        "offset": 0.0
+                      },
+                      "instance_count": 1,
+                      "instance_separation_m": 0.0,
+                      "radial_position_m": 0.0,
+                      "radial_direction_rad": 0.0,
+                      "length_m": 0.07,
+                      "outer_radius_m": 0.0095,
+                      "thickness_m": 0.0004,
+                      "cluster": "single",
+                      "cluster_scale": 1.0,
+                      "cluster_rotation_rad": 0.0,
+                      "motor_mount": {
+                        "overhang_m": 0.003,
+                        "ignition_event": "automatic",
+                        "ignition_delay_s": 0.0,
+                        "motors": {}
+                      },
+                      "material": {
+                        "name": "Cardboard, 0.689 g/cm3, bulk",
+                        "type": "bulk",
+                        "density": 689.0,
+                        "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+                      },
+                      "children": []
+                    },
+                    {
+                      "id": "3s-05",
+                      "type": "trapezoid_fins",
+                      "name": "Fins",
+                      "overrides": {
+                        "mass_kg": null,
+                        "mass_subtree": false,
+                        "cg_m": null,
+                        "cg_subtree": false,
+                        "cd": null,
+                        "cd_subtree": false
+                      },
+                      "comment": "",
+                      "preset": null,
+                      "hidden": false,
+                      "locked": false,
+                      "appearance": {
+                        "color": "",
+                        "opacity": 1.0
+                      },
+                      "position": {
+                        "method": "bottom",
+                        "offset": 0.0
+                      },
+                      "fin_count": 4,
+                      "thickness_m": 0.0016,
+                      "cross_section": "square",
+                      "airfoil": null,
+                      "cant_rad": 0.0,
+                      "angle_offset_rad": 0.0,
+                      "tab": {
+                        "height": 0.0,
+                        "length": 0.0,
+                        "position": {
+                          "method": "middle",
+                          "offset": 0.0
+                        }
+                      },
+                      "fillet_radius_m": 0.0,
+                      "fillet_material": {
+                        "name": "",
+                        "type": "bulk",
+                        "density": 0.0,
+                        "source": ""
+                      },
+                      "material": {
+                        "name": "Balsa, bulk, 8 lb/ft3",
+                        "type": "bulk",
+                        "density": 128.1,
+                        "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+                      },
+                      "finish": "normal",
+                      "instance_count": 1,
+                      "root_chord_m": 0.05,
+                      "tip_chord_m": 0.03,
+                      "sweep_m": 0.025,
+                      "span_m": 0.04,
+                      "children": []
+                    },
+                    {
+                      "id": "3s-06",
+                      "type": "mass_component",
+                      "name": "Shock cord and wadding",
+                      "overrides": {
+                        "mass_kg": null,
+                        "mass_subtree": false,
+                        "cg_m": null,
+                        "cg_subtree": false,
+                        "cd": null,
+                        "cd_subtree": false
+                      },
+                      "comment": "",
+                      "preset": null,
+                      "hidden": false,
+                      "locked": false,
+                      "appearance": {
+                        "color": "",
+                        "opacity": 1.0
+                      },
+                      "position": {
+                        "method": "top",
+                        "offset": 0.04
+                      },
+                      "packed_length_m": 0.03,
+                      "packed_radius_m": 0.009,
+                      "packed_radius_auto": false,
+                      "radial_position_m": 0.0,
+                      "radial_direction_rad": 0.0,
+                      "mass_kg": 0.004,
+                      "kind": "masscomponent",
+                      "children": []
+                    },
+                    {
+                      "id": "3s-07",
+                      "type": "parachute",
+                      "name": "Parachute",
+                      "overrides": {
+                        "mass_kg": null,
+                        "mass_subtree": false,
+                        "cg_m": null,
+                        "cg_subtree": false,
+                        "cd": null,
+                        "cd_subtree": false
+                      },
+                      "comment": "",
+                      "preset": null,
+                      "hidden": false,
+                      "locked": false,
+                      "appearance": {
+                        "color": "",
+                        "opacity": 1.0
+                      },
+                      "position": {
+                        "method": "top",
+                        "offset": 0.08
+                      },
+                      "packed_length_m": 0.0,
+                      "packed_radius_m": 0.0,
+                      "packed_radius_auto": false,
+                      "radial_position_m": 0.0,
+                      "radial_direction_rad": 0.0,
+                      "diameter_m": 0.35,
+                      "cd": 0.8,
+                      "cd_auto": false,
+                      "material": {
+                        "name": "",
+                        "type": "bulk",
+                        "density": 0.0,
+                        "source": ""
+                      },
+                      "line_count": 6,
+                      "line_length_m": 0.3,
+                      "line_material": {
+                        "name": "",
+                        "type": "bulk",
+                        "density": 0.0,
+                        "source": ""
+                      },
+                      "deploy": {
+                        "event": "apogee",
+                        "altitude_m": 100.0,
+                        "delay_s": 0.5
+                      },
+                      "deploy_by_config": {},
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "3s-08",
+              "type": "stage",
+              "name": "Second stage",
+              "overrides": {
+                "mass_kg": null,
+                "mass_subtree": false,
+                "cg_m": null,
+                "cg_subtree": false,
+                "cd": null,
+                "cd_subtree": false
+              },
+              "comment": "",
+              "preset": null,
+              "hidden": false,
+              "locked": false,
+              "appearance": {
+                "color": "",
+                "opacity": 1.0
+              },
+              "separation": {
+                "event": "upperignition",
+                "delay_s": 0.0
+              },
+              "children": [
+                {
+                  "id": "3s-09",
+                  "type": "body_tube",
+                  "name": "Second stage tube",
+                  "overrides": {
+                    "mass_kg": null,
+                    "mass_subtree": false,
+                    "cg_m": null,
+                    "cg_subtree": false,
+                    "cd": null,
+                    "cd_subtree": false
+                  },
+                  "comment": "",
+                  "preset": null,
+                  "hidden": false,
+                  "locked": false,
+                  "appearance": {
+                    "color": "",
+                    "opacity": 1.0
+                  },
+                  "length_m": 0.075,
+                  "outer_radius_m": 0.0125,
+                  "outer_radius_auto": false,
+                  "thickness_m": 0.0005,
+                  "filled": false,
+                  "motor_mount": null,
+                  "material": {
+                    "name": "Cardboard, 0.689 g/cm3, bulk",
+                    "type": "bulk",
+                    "density": 689.0,
+                    "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+                  },
+                  "finish": "normal",
+                  "children": [
+                    {
+                      "id": "3s-10",
+                      "type": "inner_tube",
+                      "name": "Second motor tube",
+                      "overrides": {
+                        "mass_kg": null,
+                        "mass_subtree": false,
+                        "cg_m": null,
+                        "cg_subtree": false,
+                        "cd": null,
+                        "cd_subtree": false
+                      },
+                      "comment": "",
+                      "preset": null,
+                      "hidden": false,
+                      "locked": false,
+                      "appearance": {
+                        "color": "",
+                        "opacity": 1.0
+                      },
+                      "position": {
+                        "method": "bottom",
+                        "offset": 0.0
+                      },
+                      "instance_count": 1,
+                      "instance_separation_m": 0.0,
+                      "radial_position_m": 0.0,
+                      "radial_direction_rad": 0.0,
+                      "length_m": 0.07,
+                      "outer_radius_m": 0.0095,
+                      "thickness_m": 0.0004,
+                      "cluster": "single",
+                      "cluster_scale": 1.0,
+                      "cluster_rotation_rad": 0.0,
+                      "motor_mount": {
+                        "overhang_m": 0.003,
+                        "ignition_event": "automatic",
+                        "ignition_delay_s": 0.0,
+                        "motors": {}
+                      },
+                      "material": {
+                        "name": "Cardboard, 0.689 g/cm3, bulk",
+                        "type": "bulk",
+                        "density": 689.0,
+                        "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+                      },
+                      "children": []
+                    },
+                    {
+                      "id": "3s-11",
+                      "type": "trapezoid_fins",
+                      "name": "Fins",
+                      "overrides": {
+                        "mass_kg": null,
+                        "mass_subtree": false,
+                        "cg_m": null,
+                        "cg_subtree": false,
+                        "cd": null,
+                        "cd_subtree": false
+                      },
+                      "comment": "",
+                      "preset": null,
+                      "hidden": false,
+                      "locked": false,
+                      "appearance": {
+                        "color": "",
+                        "opacity": 1.0
+                      },
+                      "position": {
+                        "method": "bottom",
+                        "offset": 0.0
+                      },
+                      "fin_count": 4,
+                      "thickness_m": 0.0016,
+                      "cross_section": "square",
+                      "airfoil": null,
+                      "cant_rad": 0.0,
+                      "angle_offset_rad": 0.0,
+                      "tab": {
+                        "height": 0.0,
+                        "length": 0.0,
+                        "position": {
+                          "method": "middle",
+                          "offset": 0.0
+                        }
+                      },
+                      "fillet_radius_m": 0.0,
+                      "fillet_material": {
+                        "name": "",
+                        "type": "bulk",
+                        "density": 0.0,
+                        "source": ""
+                      },
+                      "material": {
+                        "name": "Balsa, bulk, 8 lb/ft3",
+                        "type": "bulk",
+                        "density": 128.1,
+                        "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+                      },
+                      "finish": "normal",
+                      "instance_count": 1,
+                      "root_chord_m": 0.055,
+                      "tip_chord_m": 0.033,
+                      "sweep_m": 0.0275,
+                      "span_m": 0.048,
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "3s-12",
+              "type": "stage",
+              "name": "First stage",
+              "overrides": {
+                "mass_kg": null,
+                "mass_subtree": false,
+                "cg_m": null,
+                "cg_subtree": false,
+                "cd": null,
+                "cd_subtree": false
+              },
+              "comment": "",
+              "preset": null,
+              "hidden": false,
+              "locked": false,
+              "appearance": {
+                "color": "",
+                "opacity": 1.0
+              },
+              "separation": {
+                "event": "upperignition",
+                "delay_s": 0.0
+              },
+              "children": [
+                {
+                  "id": "3s-13",
+                  "type": "body_tube",
+                  "name": "First stage tube",
+                  "overrides": {
+                    "mass_kg": null,
+                    "mass_subtree": false,
+                    "cg_m": null,
+                    "cg_subtree": false,
+                    "cd": null,
+                    "cd_subtree": false
+                  },
+                  "comment": "",
+                  "preset": null,
+                  "hidden": false,
+                  "locked": false,
+                  "appearance": {
+                    "color": "",
+                    "opacity": 1.0
+                  },
+                  "length_m": 0.075,
+                  "outer_radius_m": 0.0125,
+                  "outer_radius_auto": false,
+                  "thickness_m": 0.0005,
+                  "filled": false,
+                  "motor_mount": null,
+                  "material": {
+                    "name": "Cardboard, 0.689 g/cm3, bulk",
+                    "type": "bulk",
+                    "density": 689.0,
+                    "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+                  },
+                  "finish": "normal",
+                  "children": [
+                    {
+                      "id": "3s-14",
+                      "type": "inner_tube",
+                      "name": "First motor tube",
+                      "overrides": {
+                        "mass_kg": null,
+                        "mass_subtree": false,
+                        "cg_m": null,
+                        "cg_subtree": false,
+                        "cd": null,
+                        "cd_subtree": false
+                      },
+                      "comment": "",
+                      "preset": null,
+                      "hidden": false,
+                      "locked": false,
+                      "appearance": {
+                        "color": "",
+                        "opacity": 1.0
+                      },
+                      "position": {
+                        "method": "bottom",
+                        "offset": 0.0
+                      },
+                      "instance_count": 1,
+                      "instance_separation_m": 0.0,
+                      "radial_position_m": 0.0,
+                      "radial_direction_rad": 0.0,
+                      "length_m": 0.07,
+                      "outer_radius_m": 0.0095,
+                      "thickness_m": 0.0004,
+                      "cluster": "single",
+                      "cluster_scale": 1.0,
+                      "cluster_rotation_rad": 0.0,
+                      "motor_mount": {
+                        "overhang_m": 0.003,
+                        "ignition_event": "automatic",
+                        "ignition_delay_s": 0.0,
+                        "motors": {}
+                      },
+                      "material": {
+                        "name": "Cardboard, 0.689 g/cm3, bulk",
+                        "type": "bulk",
+                        "density": 689.0,
+                        "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+                      },
+                      "children": []
+                    },
+                    {
+                      "id": "3s-15",
+                      "type": "trapezoid_fins",
+                      "name": "Fins",
+                      "overrides": {
+                        "mass_kg": null,
+                        "mass_subtree": false,
+                        "cg_m": null,
+                        "cg_subtree": false,
+                        "cd": null,
+                        "cd_subtree": false
+                      },
+                      "comment": "",
+                      "preset": null,
+                      "hidden": false,
+                      "locked": false,
+                      "appearance": {
+                        "color": "",
+                        "opacity": 1.0
+                      },
+                      "position": {
+                        "method": "bottom",
+                        "offset": 0.0
+                      },
+                      "fin_count": 4,
+                      "thickness_m": 0.0016,
+                      "cross_section": "square",
+                      "airfoil": null,
+                      "cant_rad": 0.0,
+                      "angle_offset_rad": 0.0,
+                      "tab": {
+                        "height": 0.0,
+                        "length": 0.0,
+                        "position": {
+                          "method": "middle",
+                          "offset": 0.0
+                        }
+                      },
+                      "fillet_radius_m": 0.0,
+                      "fillet_material": {
+                        "name": "",
+                        "type": "bulk",
+                        "density": 0.0,
+                        "source": ""
+                      },
+                      "material": {
+                        "name": "Balsa, bulk, 8 lb/ft3",
+                        "type": "bulk",
+                        "density": 128.1,
+                        "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+                      },
+                      "finish": "normal",
+                      "instance_count": 1,
+                      "root_chord_m": 0.062,
+                      "tip_chord_m": 0.0372,
+                      "sweep_m": 0.031,
+                      "span_m": 0.065,
+                      "children": []
+                    },
+                    {
+                      "id": "3s-16",
+                      "type": "rail_button",
+                      "name": "Rail button, upper",
+                      "overrides": {
+                        "mass_kg": null,
+                        "mass_subtree": false,
+                        "cg_m": null,
+                        "cg_subtree": false,
+                        "cd": null,
+                        "cd_subtree": false
+                      },
+                      "comment": "",
+                      "preset": null,
+                      "hidden": false,
+                      "locked": false,
+                      "appearance": {
+                        "color": "",
+                        "opacity": 1.0
+                      },
+                      "position": {
+                        "method": "top",
+                        "offset": 0.01
+                      },
+                      "instance_count": 1,
+                      "instance_separation_m": 0.0,
+                      "radial_position_m": 0.0,
+                      "radial_direction_rad": 0.0,
+                      "outer_diameter_m": 0.0097,
+                      "inner_diameter_m": 0.008,
+                      "height_m": 0.0097,
+                      "base_height_m": 0.002,
+                      "flange_height_m": 0.002,
+                      "screw_height_m": 0.0,
+                      "angle_offset_rad": 0.0,
+                      "material": {
+                        "name": "",
+                        "type": "bulk",
+                        "density": 0.0,
+                        "source": ""
+                      },
+                      "finish": "normal",
+                      "children": []
+                    },
+                    {
+                      "id": "3s-17",
+                      "type": "rail_button",
+                      "name": "Rail button, lower",
+                      "overrides": {
+                        "mass_kg": null,
+                        "mass_subtree": false,
+                        "cg_m": null,
+                        "cg_subtree": false,
+                        "cd": null,
+                        "cd_subtree": false
+                      },
+                      "comment": "",
+                      "preset": null,
+                      "hidden": false,
+                      "locked": false,
+                      "appearance": {
+                        "color": "",
+                        "opacity": 1.0
+                      },
+                      "position": {
+                        "method": "bottom",
+                        "offset": -0.01
+                      },
+                      "instance_count": 1,
+                      "instance_separation_m": 0.0,
+                      "radial_position_m": 0.0,
+                      "radial_direction_rad": 0.0,
+                      "outer_diameter_m": 0.0097,
+                      "inner_diameter_m": 0.008,
+                      "height_m": 0.0097,
+                      "base_height_m": 0.002,
+                      "flange_height_m": 0.002,
+                      "screw_height_m": 0.0,
+                      "angle_offset_rad": 0.0,
+                      "material": {
+                        "name": "",
+                        "type": "bulk",
+                        "density": 0.0,
+                        "source": ""
+                      },
+                      "finish": "normal",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "configurations": [],
+        "source": {
+          "kind": "new"
+        }
+      }
+    },
+    "aero": {
+      "inputs": {}
+    },
+    "environment": {
+      "inputs": {
+        "site": {
+          "elevation_m": 400.0,
+          "latitude_deg": 39.5,
+          "longitude_deg": -8.3
+        },
+        "rail": {
+          "length_m": 1.2,
+          "inclination_deg": 88.0,
+          "heading_deg": 270.0
+        },
+        "wind": {
+          "levels": [
+            {
+              "height_agl_m": 0.0,
+              "speed_m_s": 1.5,
+              "from_deg": 270.0
+            },
+            {
+              "height_agl_m": 300.0,
+              "speed_m_s": 3.0,
+              "from_deg": 260.0
+            },
+            {
+              "height_agl_m": 1000.0,
+              "speed_m_s": 5.0,
+              "from_deg": 250.0
+            }
+          ]
+        }
+      }
+    },
+    "recovery": {
+      "inputs": {}
+    },
+    "flight": {
+      "inputs": {
+        "failure": {
+          "enabled": false
+        }
+      }
+    }
+  },
+  "results": {}
+}

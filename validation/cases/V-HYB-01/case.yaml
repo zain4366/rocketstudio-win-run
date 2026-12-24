@@ -1,0 +1,44 @@
+{
+  "id": "V-HYB-01",
+  "title": "Hybrid: single circular port at constant oxidizer flow vs the closed-form regression",
+  "kind": "hybrid_regression_closed_form",
+  "tolerance": {
+    "port_radius_rel": 0.005,
+    "mdot_fuel_rel": 0.005,
+    "fuel_burned_rel": 0.005
+  },
+  "dt_s": 0.001,
+  "cases": [
+    {
+      "name": "HDPE/GOX law, n 0.498",
+      "law_id": "ZK06-07",
+      "mdot_ox_kg_s": 0.08,
+      "port_diameter_m": 0.012,
+      "grain_od_m": 0.05,
+      "length_m": 0.3,
+      "fuel_density_kg_m3": 950.0,
+      "duration_s": 6.0
+    },
+    {
+      "name": "Paraffin SP1A/GOX law, n 0.62",
+      "law_id": "ZK06-01",
+      "mdot_ox_kg_s": 0.2,
+      "port_diameter_m": 0.025,
+      "grain_od_m": 0.09,
+      "length_m": 0.4,
+      "fuel_density_kg_m3": 920.0,
+      "duration_s": 5.0
+    },
+    {
+      "name": "PE wax Marcus 200/GOX law, n 0.781",
+      "law_id": "ZK06-08",
+      "mdot_ox_kg_s": 0.05,
+      "port_diameter_m": 0.015,
+      "grain_od_m": 0.06,
+      "length_m": 0.25,
+      "fuel_density_kg_m3": 930.0,
+      "duration_s": 6.0
+    }
+  ],
+  "reference": "closed form R(t) = [R0^(2n+1) + (2n+1) a (mdot_ox/pi)^n t]^(1/(2n+1)) (rocketstudio.hybrid.regression.closed_form_radius)"
+}
