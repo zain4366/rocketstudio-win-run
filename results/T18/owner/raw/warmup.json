@@ -1,0 +1,36 @@
+{
+ "ran_at": "install",
+ "date_utc": "2026-12-24T05:34:23Z",
+ "imports": {
+  "numpy": 0.053,
+  "scipy": 0.008,
+  "scipy.integrate": 0.381,
+  "scipy.interpolate": 0.036,
+  "pydantic": 0.024,
+  "matplotlib": 0.09,
+  "matplotlib.font_manager": 3.013,
+  "matplotlib.pyplot": 0.28,
+  "netCDF4": 0.024,
+  "cftime": 0.0,
+  "rocketpy": 0.537,
+  "cea": 0.006,
+  "reportlab.platypus": 0.085,
+  "reportlab.pdfbase.ttfonts": 0.0,
+  "yaml": 0.014,
+  "skfmm": 0.003,
+  "rocketstudio.flight.module": 0.073,
+  "rocketstudio.solid.motor": 0.014,
+  "rocketstudio.reports.pdf": 0.008,
+  "rocketstudio.aero.barrowman": 0.011
+ },
+ "failed": [],
+ "frozen": true,
+ "executable": "C:\\Users\\runneradmin\\AppData\\Local\\Programs\\rocketstudio-T18-clean\\sidecar\\rocketstudio-sidecar.exe",
+ "mplconfigdir": "C:\\Users\\runneradmin\\AppData\\Local\\dev.rocketstudio.desktop\\mplconfig",
+ "font_cache_s": 0.002,
+ "font_cache_files": [
+  "fontlist-v3.11.0.json"
+ ],
+ "font_cache_dir": "C:\\Users\\runneradmin\\AppData\\Local\\dev.rocketstudio.desktop\\mplconfig",
+ "seconds": 4.662
+}

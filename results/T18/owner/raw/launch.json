@@ -1,0 +1,138 @@
+{
+    "run":  1,
+    "first_after_install":  true,
+    "exe":  "C:\\Users\\runneradmin\\AppData\\Local\\Programs\\rocketstudio-T18-clean\\rocketstudio.exe",
+    "launch_epoch_ms":  1798090471213,
+    "report_epoch_ms":  1798090478627,
+    "kill_epoch_ms":  1798090478849,
+    "timed_out":  false,
+    "shell_exited_early":  false,
+    "network":  {
+                    "default_routes":  1,
+                    "default_routes_listed":  1
+                },
+    "report_file":  "launch_report.json",
+    "shell_timing":  {
+                         "job_assigned_ms":  1798090471290,
+                         "navigate_ms":  1798090477924,
+                         "pid":  5932,
+                         "port":  50026,
+                         "sidecar_ready_ms":  1798090471668,
+                         "sidecar_spawned_ms":  1798090471290,
+                         "t0_ms":  1798090471279,
+                         "window_built_ms":  1798090477924
+                     },
+    "ram":  {
+                "app_working_set_bytes":  319619072,
+                "total_working_set_bytes":  640159744,
+                "app_private_bytes":  683085824,
+                "total_private_bytes":  807419904,
+                "processes":  13
+            },
+    "tree":  [
+                 {
+                     "pid":  5932,
+                     "parent":  8964,
+                     "name":  "rocketstudio.exe",
+                     "working_set_bytes":  31027200,
+                     "private_bytes":  4538368
+                 },
+                 {
+                     "pid":  2500,
+                     "parent":  5932,
+                     "name":  "rocketstudio-sidecar.exe",
+                     "working_set_bytes":  61849600,
+                     "private_bytes":  179142656
+                 },
+                 {
+                     "pid":  9524,
+                     "parent":  5932,
+                     "name":  "msedgewebview2.exe",
+                     "working_set_bytes":  100229120,
+                     "private_bytes":  28385280
+                 },
+                 {
+                     "pid":  8348,
+                     "parent":  2500,
+                     "name":  "conhost.exe",
+                     "working_set_bytes":  7311360,
+                     "private_bytes":  1302528
+                 },
+                 {
+                     "pid":  2388,
+                     "parent":  2500,
+                     "name":  "rocketstudio-sidecar.exe",
+                     "working_set_bytes":  49901568,
+                     "private_bytes":  135548928
+                 },
+                 {
+                     "pid":  8712,
+                     "parent":  2500,
+                     "name":  "rocketstudio-sidecar.exe",
+                     "working_set_bytes":  154865664,
+                     "private_bytes":  359931904
+                 },
+                 {
+                     "pid":  8952,
+                     "parent":  9524,
+                     "name":  "msedgewebview2.exe",
+                     "working_set_bytes":  9703424,
+                     "private_bytes":  2654208
+                 },
+                 {
+                     "pid":  3616,
+                     "parent":  9524,
+                     "name":  "msedgewebview2.exe",
+                     "working_set_bytes":  38658048,
+                     "private_bytes":  11972608
+                 },
+                 {
+                     "pid":  4272,
+                     "parent":  9524,
+                     "name":  "msedgewebview2.exe",
+                     "working_set_bytes":  55701504,
+                     "private_bytes":  20578304
+                 },
+                 {
+                     "pid":  9872,
+                     "parent":  9524,
+                     "name":  "msedgewebview2.exe",
+                     "working_set_bytes":  19968000,
+                     "private_bytes":  7643136
+                 },
+                 {
+                     "pid":  1808,
+                     "parent":  9524,
+                     "name":  "msedgewebview2.exe",
+                     "working_set_bytes":  96280576,
+                     "private_bytes":  53100544
+                 },
+                 {
+                     "pid":  8284,
+                     "parent":  2388,
+                     "name":  "conhost.exe",
+                     "working_set_bytes":  7331840,
+                     "private_bytes":  1306624
+                 },
+                 {
+                     "pid":  8816,
+                     "parent":  8712,
+                     "name":  "conhost.exe",
+                     "working_set_bytes":  7331840,
+                     "private_bytes":  1314816
+                 }
+             ],
+    "sidecar_pids":  [
+                         2500,
+                         2388,
+                         8712
+                     ],
+    "orphans_after_kill":  0,
+    "orphan_pids":  [
+
+                    ],
+    "orphan_names":  [
+
+                     ],
+    "webview_left":  0
+}

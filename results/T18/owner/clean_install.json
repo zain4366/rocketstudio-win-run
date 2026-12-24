@@ -1,0 +1,177 @@
+{
+ "source": "github-actions",
+ "date": "2026-12-24T05:35:57",
+ "account": "UAVKIhYwKeeH",
+ "code_hash": null,
+ "installer": "build/T2/installer/<APP_NAME>_0.1.0_x64-setup.exe",
+ "installer_sha256": "fcdf84aedf673bc9e8e96595a8fc02a04c52067a089f70b5b31007e033619a49",
+ "install_dir": "C:\\Users\\runneradmin\\AppData\\Local\\Programs\\rocketstudio-T18-clean",
+ "fresh_folder": true,
+ "install_seconds": 24.2,
+ "app_data_absent_before": true,
+ "dev_paths_in_env": [],
+ "warmup": {
+  "ran_at": "install",
+  "date_utc": "2026-12-24T05:34:23Z",
+  "imports": {
+   "numpy": 0.053,
+   "scipy": 0.008,
+   "scipy.integrate": 0.381,
+   "scipy.interpolate": 0.036,
+   "pydantic": 0.024,
+   "matplotlib": 0.09,
+   "matplotlib.font_manager": 3.013,
+   "matplotlib.pyplot": 0.28,
+   "netCDF4": 0.024,
+   "cftime": 0.0,
+   "rocketpy": 0.537,
+   "cea": 0.006,
+   "reportlab.platypus": 0.085,
+   "reportlab.pdfbase.ttfonts": 0.0,
+   "yaml": 0.014,
+   "skfmm": 0.003,
+   "rocketstudio.flight.module": 0.073,
+   "rocketstudio.solid.motor": 0.014,
+   "rocketstudio.reports.pdf": 0.008,
+   "rocketstudio.aero.barrowman": 0.011
+  },
+  "failed": [],
+  "frozen": true,
+  "executable": "C:\\Users\\runneradmin\\AppData\\Local\\Programs\\rocketstudio-T18-clean\\sidecar\\rocketstudio-sidecar.exe",
+  "mplconfigdir": "C:\\Users\\runneradmin\\AppData\\Local\\dev.rocketstudio.desktop\\mplconfig",
+  "font_cache_s": 0.002,
+  "font_cache_files": [
+   "fontlist-v3.11.0.json"
+  ],
+  "font_cache_dir": "C:\\Users\\runneradmin\\AppData\\Local\\dev.rocketstudio.desktop\\mplconfig",
+  "seconds": 4.662
+ },
+ "engines_ready_s": {
+  "thermo": 0.807,
+  "flight": 2.066
+ },
+ "sidecar_frozen": true,
+ "ui_bundled": true,
+ "sidecar_executable": "C:\\Users\\runneradmin\\AppData\\Local\\Programs\\rocketstudio-T18-clean\\sidecar\\rocketstudio-sidecar.exe",
+ "ui_dir": "C:\\Users\\runneradmin\\AppData\\Local\\Programs\\rocketstudio-T18-clean\\sidecar\\_internal\\ui",
+ "examples": {
+  "l1-generic-h": {
+   "jobs": {
+    "flight": "done",
+    "recovery": "done"
+   },
+   "values": 214,
+   "max_rel": 0,
+   "worst": null,
+   "bad": [],
+   "missing": [],
+   "extra": [],
+   "equal_golden": true
+  },
+  "l2-generic-j": {
+   "jobs": {
+    "flight": "done",
+    "recovery": "done"
+   },
+   "values": 218,
+   "max_rel": 0,
+   "worst": null,
+   "bad": [],
+   "missing": [],
+   "extra": [],
+   "equal_golden": true
+  },
+  "l3-generic-m": {
+   "jobs": {
+    "flight": "done",
+    "recovery": "done"
+   },
+   "values": 218,
+   "max_rel": 0,
+   "worst": null,
+   "bad": [],
+   "missing": [],
+   "extra": [],
+   "equal_golden": true
+  },
+  "knsb-dual-deploy": {
+   "jobs": {
+    "solid": "done",
+    "flight": "done",
+    "recovery": "done"
+   },
+   "values": 325,
+   "max_rel": 0,
+   "worst": null,
+   "bad": [],
+   "missing": [],
+   "extra": [],
+   "equal_golden": true
+  },
+  "rocketpy-valetudo": {
+   "jobs": {
+    "flight": "done",
+    "recovery": "done"
+   },
+   "values": 214,
+   "max_rel": 0,
+   "worst": null,
+   "bad": [],
+   "missing": [],
+   "extra": [],
+   "equal_golden": true
+  }
+ },
+ "pdf_sha256": "40c3ba6d076c5a4e39c98b0c0f84b8753496befc278fef5fc0f4c8c3b089aa67",
+ "bundled_motors": {
+  "online_enabled": false,
+  "downloaded_files": 0,
+  "snapshot": {
+   "records": 1941,
+   "files": 1944,
+   "snapshot_utc": "2026-12-23T15:59:41Z",
+   "licence_counts": {
+    "PD": 662,
+    "free": 34,
+    "unknown": 1248
+   },
+   "permission": "you can use the data and anything you like to do",
+   "shown": true
+  },
+  "listed": 1941,
+  "flight": {
+   "job": "done",
+   "apogee_agl_m": 784.6755076825907,
+   "max_speed_m_s": 166.91981394494627,
+   "embedded": {
+    "origin": "thrustcurve",
+    "licence": "PD",
+    "points": 26
+   }
+  },
+  "errors": [],
+  "total": 1944,
+  "state": "shown",
+  "motor": {
+   "key": "tc:5f4294d20002e90000000025",
+   "designation": "H73J",
+   "manufacturer": "AeroTech",
+   "class": "H",
+   "diameter_mm": 38,
+   "licence": "PD"
+  },
+  "ok": true
+ },
+ "errors": [],
+ "ci": {
+  "run_id": "51518715609",
+  "run_attempt": "1",
+  "commit": "ef9d3bd459acc19b9ebe2c6bcb5e368a5ddc140f",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "maths_code_path": "the laptop's (OPENBLAS_CORETYPE=Haswell, NumPy AVX-512 off); raw/native_cpu_check.json has the examples without these",
+  "keyboard": "operating-system keystrokes sent by tools/ci/keyboard_driver.ps1"
+ }
+}

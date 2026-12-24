@@ -1,0 +1,97 @@
+{
+ "source": "github-actions",
+ "date": "2026-12-24T05:35:57",
+ "account": "UAVKIhYwKeeH",
+ "code_hash": null,
+ "pointer_events": 0,
+ "key_events": 100,
+ "steps_done": [
+  "open_example",
+  "solve_motor",
+  "design",
+  "flight",
+  "pdf"
+ ],
+ "pointer_detail": {},
+ "events": [
+  {
+   "t_ms": 14486,
+   "step": "open_example",
+   "note": "knsb-dual-deploy"
+  },
+  {
+   "t_ms": 18504,
+   "step": "solve_motor",
+   "note": "solid"
+  },
+  {
+   "t_ms": 20548,
+   "step": "design",
+   "note": "Rocket Designer shown with the solved motor"
+  },
+  {
+   "t_ms": 29006,
+   "step": "flight",
+   "note": "flight solved"
+  },
+  {
+   "t_ms": 33523,
+   "step": "pdf",
+   "note": "KNSB_motor_with_dual_deployment_flight.pdf"
+  }
+ ],
+ "pdf": "keyboard_walkthrough.pdf",
+ "pdf_sha256": "15abfe9adef54818d4bb765af8876da9fd4923c8d9cfa873ead076b21ce399ef",
+ "cursor": [
+  {
+   "parked": true,
+   "x": 512,
+   "y": 744,
+   "before": {
+    "y": 384,
+    "x": 512
+   },
+   "inside_before": false,
+   "process": "",
+   "windows": [],
+   "reason": "moved to the taskbar (bottom)"
+  },
+  {
+   "parked": false,
+   "x": 512,
+   "y": 744,
+   "before": {
+    "y": 744,
+    "x": 512
+   },
+   "inside_before": true,
+   "process": "rocketstudio",
+   "windows": [
+    {
+     "left": 0,
+     "right": 1044,
+     "bottom": 788,
+     "top": 0
+    },
+    {
+     "left": 0,
+     "right": 16,
+     "bottom": 16,
+     "top": 0
+    }
+   ],
+   "reason": "every candidate point is under a window of the app (full screen on every screen?); cursor not moved"
+  }
+ ],
+ "ci": {
+  "run_id": "51518715609",
+  "run_attempt": "1",
+  "commit": "ef9d3bd459acc19b9ebe2c6bcb5e368a5ddc140f",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "maths_code_path": "the laptop's (OPENBLAS_CORETYPE=Haswell, NumPy AVX-512 off); raw/native_cpu_check.json has the examples without these",
+  "keyboard": "operating-system keystrokes sent by tools/ci/keyboard_driver.ps1"
+ }
+}

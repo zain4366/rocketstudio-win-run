@@ -1,0 +1,49 @@
+{
+ "pointer_events": 0,
+ "key_events": 100,
+ "steps_done": [
+  "open_example",
+  "solve_motor",
+  "design",
+  "flight",
+  "pdf"
+ ],
+ "events": [
+  {
+   "t_ms": 14486,
+   "step": "open_example",
+   "note": "knsb-dual-deploy"
+  },
+  {
+   "t_ms": 18504,
+   "step": "solve_motor",
+   "note": "solid"
+  },
+  {
+   "t_ms": 20548,
+   "step": "design",
+   "note": "Rocket Designer shown with the solved motor"
+  },
+  {
+   "t_ms": 29006,
+   "step": "flight",
+   "note": "flight solved"
+  },
+  {
+   "t_ms": 33523,
+   "step": "pdf",
+   "note": "KNSB_motor_with_dual_deployment_flight.pdf"
+  }
+ ],
+ "pages": [
+  "solid",
+  "designer",
+  "flight",
+  "reports"
+ ],
+ "pdf": "KNSB_motor_with_dual_deployment_flight.pdf",
+ "pdf_path": "C:\\Users\\runneradmin\\Downloads\\KNSB_motor_with_dual_deployment_flight.pdf",
+ "started_ms": 1798090518977,
+ "ended_ms": 1798090552500,
+ "pointer_detail": {}
+}

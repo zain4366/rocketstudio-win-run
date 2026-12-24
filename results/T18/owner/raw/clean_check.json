@@ -1,0 +1,129 @@
+{
+ "source": "github-actions",
+ "date": "2026-12-24T05:34:42.878Z",
+ "examples": {
+  "l1-generic-h": {
+   "jobs": {
+    "flight": "done",
+    "recovery": "done"
+   },
+   "values": 214,
+   "max_rel": 0,
+   "worst": null,
+   "bad": [],
+   "missing": [],
+   "extra": [],
+   "equal_golden": true
+  },
+  "l2-generic-j": {
+   "jobs": {
+    "flight": "done",
+    "recovery": "done"
+   },
+   "values": 218,
+   "max_rel": 0,
+   "worst": null,
+   "bad": [],
+   "missing": [],
+   "extra": [],
+   "equal_golden": true
+  },
+  "l3-generic-m": {
+   "jobs": {
+    "flight": "done",
+    "recovery": "done"
+   },
+   "values": 218,
+   "max_rel": 0,
+   "worst": null,
+   "bad": [],
+   "missing": [],
+   "extra": [],
+   "equal_golden": true
+  },
+  "knsb-dual-deploy": {
+   "jobs": {
+    "solid": "done",
+    "flight": "done",
+    "recovery": "done"
+   },
+   "values": 325,
+   "max_rel": 0,
+   "worst": null,
+   "bad": [],
+   "missing": [],
+   "extra": [],
+   "equal_golden": true
+  },
+  "rocketpy-valetudo": {
+   "jobs": {
+    "flight": "done",
+    "recovery": "done"
+   },
+   "values": 214,
+   "max_rel": 0,
+   "worst": null,
+   "bad": [],
+   "missing": [],
+   "extra": [],
+   "equal_golden": true
+  }
+ },
+ "errors": [],
+ "sidecar_executable": "C:\\Users\\runneradmin\\AppData\\Local\\Programs\\rocketstudio-T18-clean\\sidecar\\rocketstudio-sidecar.exe",
+ "sidecar_frozen": true,
+ "ui_dir": "C:\\Users\\runneradmin\\AppData\\Local\\Programs\\rocketstudio-T18-clean\\sidecar\\_internal\\ui",
+ "ui_bundled": true,
+ "pdf_path": "C:\\Users\\runneradmin\\Downloads\\Valetudo__Projeto_Jupiter__2019___a_RocketPy_validated_flight_flight.pdf",
+ "pdf_sha256": "40c3ba6d076c5a4e39c98b0c0f84b8753496befc278fef5fc0f4c8c3b089aa67",
+ "bundled_motors": {
+  "online_enabled": false,
+  "downloaded_files": 0,
+  "snapshot": {
+   "records": 1941,
+   "files": 1944,
+   "snapshot_utc": "2026-12-23T15:59:41Z",
+   "licence_counts": {
+    "PD": 662,
+    "free": 34,
+    "unknown": 1248
+   },
+   "permission": "you can use the data and anything you like to do",
+   "shown": true
+  },
+  "listed": 1941,
+  "flight": {
+   "job": "done",
+   "apogee_agl_m": 784.6755076825907,
+   "max_speed_m_s": 166.91981394494627,
+   "embedded": {
+    "origin": "thrustcurve",
+    "licence": "PD",
+    "points": 26
+   }
+  },
+  "errors": [],
+  "total": 1944,
+  "state": "shown",
+  "motor": {
+   "key": "tc:5f4294d20002e90000000025",
+   "designation": "H73J",
+   "manufacturer": "AeroTech",
+   "class": "H",
+   "diameter_mm": 38,
+   "licence": "PD"
+  },
+  "ok": true
+ },
+ "ci": {
+  "run_id": "51518715609",
+  "run_attempt": "1",
+  "commit": "ef9d3bd459acc19b9ebe2c6bcb5e368a5ddc140f",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "maths_code_path": "the laptop's (OPENBLAS_CORETYPE=Haswell, NumPy AVX-512 off); raw/native_cpu_check.json has the examples without these",
+  "keyboard": "operating-system keystrokes sent by tools/ci/keyboard_driver.ps1"
+ }
+}
