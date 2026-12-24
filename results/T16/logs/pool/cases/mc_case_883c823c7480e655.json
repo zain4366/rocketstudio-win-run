@@ -1,0 +1,3477 @@
+{
+ "aero": {
+  "badge": "VERIFIED",
+  "cn": 0.0,
+  "cna": 7.321941625910817,
+  "cna_alpha0": 7.321941625910817,
+  "condition": {
+   "alpha_deg": 0.0,
+   "altitude_m": 0.0,
+   "mach": 0.3,
+   "roll_rate_rad_s": 0.0
+  },
+  "configuration": null,
+  "cp_x_alpha0_m": 1.7865107552363009,
+  "cp_x_m": 1.7865107552363009,
+  "drag": {
+   "power_off": {
+    "badge": [
+     "VERIFIED",
+     "VERIFIED",
+     "VERIFIED",
+     "VERIFIED",
+     "VERIFIED",
+     "VERIFIED",
+     "VERIFIED",
+     "VERIFIED",
+     "VERIFIED",
+     "VERIFIED",
+     "VERIFIED",
+     "VERIFIED",
+     "VERIFIED",
+     "VERIFIED",
+     "VERIFIED",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE"
+    ],
+    "base": [
+     0.056465988281976555,
+     0.05692353524707048,
+     0.05768611352222703,
+     0.058753723107446205,
+     0.06012636400272799,
+     0.0618040362080724,
+     0.06378673972347944,
+     0.06607447454894909,
+     0.06866724068448135,
+     0.07156503813007625,
+     0.07476786688573375,
+     0.07827572695145388,
+     0.08208861832723664,
+     0.08620654101308199,
+     0.09062949500899,
+     0.09535748031496062,
+     0.10039049693099383,
+     0.1057285448570897,
+     0.11137162409324818,
+     0.11731973463946926,
+     0.11173308060901833,
+     0.10665430421769934,
+     0.10201716055606024,
+     0.09776644553289106,
+     0.09385578771157542,
+     0.09024594972266865,
+     0.0869035071403476,
+     0.08379981045676377,
+     0.08091016182032362,
+     0.07821315642631282,
+     0.07569015138030274,
+     0.07332483414966828,
+     0.07110286947846622,
+     0.0690116086114525,
+     0.06703984836541099,
+     0.06517763035526071,
+     0.06341607277809148,
+     0.061747228757615395,
+     0.060163966481779116,
+     0.05865986731973463
+    ],
+    "cd": [
+     0.42335477526187115,
+     0.4243576124326664,
+     0.4256285592868614,
+     0.42724940769334024,
+     0.42925942723583077,
+     0.4317005223882725,
+     0.43455178474454553,
+     0.43784385242530927,
+     0.44156290077583854,
+     0.44577287669298193,
+     0.4504604730386646,
+     0.4556133391434516,
+     0.4612852035824644,
+     0.4676309960284905,
+     0.4750148852290395,
+     0.4842727721250428,
+     0.49706586447486184,
+     0.5165513819801264,
+     0.5463396319793955,
+     0.5964816494723455,
+     0.6216980654482057,
+     0.6174641219948211,
+     0.5941278405533467,
+     0.5596012334950521,
+     0.5246029132127639,
+     0.499820054783876,
+     0.48447530158253177,
+     0.47041568200394834,
+     0.4573638627635244,
+     0.44513560979563693,
+     0.4336010173404024,
+     0.42266403964033983,
+     0.4122512340214196,
+     0.40231795889128685,
+     0.39285164940603373,
+     0.38381875890833633,
+     0.3751968284321658,
+     0.3669399841262717,
+     0.3590148385096122,
+     0.35139410075024086
+    ],
+    "friction": [
+     0.31009926638313723,
+     0.3098666337751979,
+     0.30947891276196565,
+     0.30893610334344057,
+     0.30823820551962255,
+     0.3073852192905116,
+     0.3063771446561078,
+     0.3052139816164111,
+     0.3038957301714216,
+     0.3024223903211391,
+     0.3007939620655637,
+     0.29901044540469546,
+     0.29707184033853434,
+     0.29497814686708024,
+     0.29272936499033336,
+     0.29032549470829355,
+     0.2877665360209608,
+     0.28505248892833523,
+     0.2797844292012289,
+     0.2710104167067313,
+     0.26149698426991425,
+     0.25470258711264876,
+     0.25053657815579644,
+     0.24632847092263638,
+     0.2420892180181726,
+     0.23782917542231535,
+     0.23355808183862334,
+     0.22928504626388502,
+     0.22501854299088372,
+     0.22076641322831578,
+     0.21653587251616718,
+     0.2123335231282747,
+     0.20816537068271784,
+     0.2040368442216706,
+     0.19995281907222154,
+     0.19591764185559857,
+     0.19193515707173894,
+     0.188008734747111,
+     0.18414129869440096,
+     0.18033535499173473
+    ],
+    "mach": [
+     0.05,
+     0.1,
+     0.15,
+     0.2,
+     0.25,
+     0.3,
+     0.35,
+     0.4,
+     0.45,
+     0.5,
+     0.55,
+     0.6,
+     0.65,
+     0.7,
+     0.75,
+     0.8,
+     0.85,
+     0.9,
+     0.95,
+     1.0,
+     1.05,
+     1.1,
+     1.15,
+     1.2,
+     1.25,
+     1.3,
+     1.35,
+     1.4,
+     1.45,
+     1.5,
+     1.55,
+     1.6,
+     1.65,
+     1.7,
+     1.75,
+     1.8,
+     1.85,
+     1.9,
+     1.95,
+     2.0
+    ],
+    "power_on": false,
+    "pressure": [
+     0.05678952059675734,
+     0.05756744341039802,
+     0.05846353300266866,
+     0.059559581242453453,
+     0.06089485771348021,
+     0.06251126688968844,
+     0.06438790036495826,
+     0.06655539625994904,
+     0.06899992991993566,
+     0.07178544824176658,
+     0.07489864408736713,
+     0.07832716678730227,
+     0.08212474491669339,
+     0.0864463081483283,
+     0.09165602522971614,
+     0.09858979710178863,
+     0.10890883152290722,
+     0.12577034819470154,
+     0.1551835786849184,
+     0.20815149812614495,
+     0.24846800056927307,
+     0.256107230664473,
+     0.24157410184149009,
+     0.2155063170395247,
+     0.18865790748301586,
+     0.17174492963889199,
+     0.16401371260356082,
+     0.1573308252832995,
+     0.15143515795231707,
+     0.14615604014100828,
+     0.1413749934439325,
+     0.13700568236239682,
+     0.13298299386023554,
+     0.12926950605816373,
+     0.1258589819684012,
+     0.12272348669747707,
+     0.11984559858233539,
+     0.11718402062154533,
+     0.11470957333343212,
+     0.11239887843877149
+    ]
+   },
+   "power_on": {
+    "badge": [
+     "VERIFIED",
+     "VERIFIED",
+     "VERIFIED",
+     "VERIFIED",
+     "VERIFIED",
+     "VERIFIED",
+     "VERIFIED",
+     "VERIFIED",
+     "VERIFIED",
+     "VERIFIED",
+     "VERIFIED",
+     "VERIFIED",
+     "VERIFIED",
+     "VERIFIED",
+     "VERIFIED",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE"
+    ],
+    "base": [
+     0.023969509889019767,
+     0.024163736127472243,
+     0.02448744652489304,
+     0.024940641081282154,
+     0.025523319796639583,
+     0.02623548267096533,
+     0.0270771297042594,
+     0.028048260896521786,
+     0.02914887624775248,
+     0.030378975757951503,
+     0.03173855942711884,
+     0.0332276272552545,
+     0.03484617924235847,
+     0.03659421538843076,
+     0.03847173569347137,
+     0.0404787401574803,
+     0.042615228780457544,
+     0.044881201562403106,
+     0.04727665850331699,
+     0.04980159960319919,
+     0.0474300948601897,
+     0.04527418145745381,
+     0.0433057387853906,
+     0.041501333002665994,
+     0.03984127968255936,
+     0.03830892277169168,
+     0.036890073780147546,
+     0.03557257114514228,
+     0.03434593076082703,
+     0.033201066402132794,
+     0.03213006426012851,
+     0.031125999751999492,
+     0.03018278763830254,
+     0.02929505859011717,
+     0.02845805691611382,
+     0.02766755533511066,
+     0.026919783569296852,
+     0.026211368212210095,
+     0.025539281847794457,
+     0.024900799801599593
+    ],
+    "cd": [
+     0.3908582968689144,
+     0.39159781331306814,
+     0.3924298922895274,
+     0.3934363256671762,
+     0.3946563830297424,
+     0.3961319688511654,
+     0.39784217472532546,
+     0.39981763877288196,
+     0.4020445363391097,
+     0.4045868143208572,
+     0.40743116558004966,
+     0.4105652394472522,
+     0.4140427644975862,
+     0.41801867040383933,
+     0.42285712591352087,
+     0.4293940319675625,
+     0.43929059632432554,
+     0.45570403868543985,
+     0.4822446663894643,
+     0.5289635144360755,
+     0.5573950796993771,
+     0.5560839992345756,
+     0.5354164187826771,
+     0.503336120964827,
+     0.4705884051837478,
+     0.447883027832899,
+     0.4344618682223317,
+     0.4221884426923268,
+     0.41079963170402783,
+     0.4001235197714569,
+     0.3900409302202282,
+     0.380465205242671,
+     0.3713311521812559,
+     0.3626014088699515,
+     0.35426985795673654,
+     0.3463086838881863,
+     0.3387005392233712,
+     0.3314041235808664,
+     0.32439015387562753,
+     0.3176350332321058
+    ],
+    "friction": [
+     0.31009926638313723,
+     0.3098666337751979,
+     0.30947891276196565,
+     0.30893610334344057,
+     0.30823820551962255,
+     0.3073852192905116,
+     0.3063771446561078,
+     0.3052139816164111,
+     0.3038957301714216,
+     0.3024223903211391,
+     0.3007939620655637,
+     0.29901044540469546,
+     0.29707184033853434,
+     0.29497814686708024,
+     0.29272936499033336,
+     0.29032549470829355,
+     0.2877665360209608,
+     0.28505248892833523,
+     0.2797844292012289,
+     0.2710104167067313,
+     0.26149698426991425,
+     0.25470258711264876,
+     0.25053657815579644,
+     0.24632847092263638,
+     0.2420892180181726,
+     0.23782917542231535,
+     0.23355808183862334,
+     0.22928504626388502,
+     0.22501854299088372,
+     0.22076641322831578,
+     0.21653587251616718,
+     0.2123335231282747,
+     0.20816537068271784,
+     0.2040368442216706,
+     0.19995281907222154,
+     0.19591764185559857,
+     0.19193515707173894,
+     0.188008734747111,
+     0.18414129869440096,
+     0.18033535499173473
+    ],
+    "mach": [
+     0.05,
+     0.1,
+     0.15,
+     0.2,
+     0.25,
+     0.3,
+     0.35,
+     0.4,
+     0.45,
+     0.5,
+     0.55,
+     0.6,
+     0.65,
+     0.7,
+     0.75,
+     0.8,
+     0.85,
+     0.9,
+     0.95,
+     1.0,
+     1.05,
+     1.1,
+     1.15,
+     1.2,
+     1.25,
+     1.3,
+     1.35,
+     1.4,
+     1.45,
+     1.5,
+     1.55,
+     1.6,
+     1.65,
+     1.7,
+     1.75,
+     1.8,
+     1.85,
+     1.9,
+     1.95,
+     2.0
+    ],
+    "power_on": true,
+    "pressure": [
+     0.05678952059675734,
+     0.05756744341039802,
+     0.05846353300266866,
+     0.059559581242453453,
+     0.06089485771348021,
+     0.06251126688968844,
+     0.06438790036495826,
+     0.06655539625994904,
+     0.06899992991993566,
+     0.07178544824176658,
+     0.07489864408736713,
+     0.07832716678730227,
+     0.08212474491669339,
+     0.0864463081483283,
+     0.09165602522971614,
+     0.09858979710178863,
+     0.10890883152290722,
+     0.12577034819470154,
+     0.1551835786849184,
+     0.20815149812614495,
+     0.24846800056927307,
+     0.256107230664473,
+     0.24157410184149009,
+     0.2155063170395247,
+     0.18865790748301586,
+     0.17174492963889199,
+     0.16401371260356082,
+     0.1573308252832995,
+     0.15143515795231707,
+     0.14615604014100828,
+     0.1413749934439325,
+     0.13700568236239682,
+     0.13298299386023554,
+     0.12926950605816373,
+     0.1258589819684012,
+     0.12272348669747707,
+     0.11984559858233539,
+     0.11718402062154533,
+     0.11470957333343212,
+     0.11239887843877149
+    ]
+   },
+   "regimes": {
+    "subsonic": [
+     0,
+     0.8
+    ],
+    "supersonic": [
+     1.2,
+     null
+    ],
+    "transonic": [
+     0.8,
+     1.2
+    ]
+   }
+  },
+  "dynamic": {
+   "c1_N_m_per_rad": 170.34902465680676,
+   "c2_N_m_s_per_rad": 5.417023803443751,
+   "damping_ratio": 0.06780896103889683,
+   "omega_n_rad_s": 4.264773718965044,
+   "roll_rate_rad_s": 0.0,
+   "speed_m_s": 102.08821952458568
+  },
+  "fineness": 19.94217322834646,
+  "flight_source": {
+   "cd": "builtin",
+   "cna": "builtin"
+  },
+  "length_m": 2.5326560000000002,
+  "margin_cal": {
+   "burnout": 3.2222399517040063,
+   "launch": 2.265453659973933,
+   "launch_alpha0": 2.265453659973933
+  },
+  "mass": {
+   "burnout": {
+    "cg_x_m": 1.377286281369892,
+    "mass_kg": 16.241,
+    "pitch_inertia_kg_m2": 7.675296273055205
+   },
+   "launch": {
+    "cg_x_m": 1.4987981404196113,
+    "mass_kg": 19.196911961392022,
+    "pitch_inertia_kg_m2": 9.365860067540137
+   },
+   "with_motors": true
+  },
+  "method": {
+   "effects_left_out": [
+    "fin-tip vortices and fin-body interference drag (Niskanen 3.4)",
+    "nonlinear body lift beyond Galejs' sin^2 term (AER-09: on the High angle tab only)",
+    "transonic and supersonic body CN_alpha changes (assumed equal to subsonic, Niskanen p. 22)",
+    "Mach above 0.8: interpolations and correlations, ESTIMATE"
+   ],
+   "name": "extended Barrowman and Niskanen drag build-up (rocketstudio.aero)",
+   "references": [
+    "Niskanen, OpenRocket technical documentation 13.05 (2013), sections 3.2-3.4, App. B",
+    "Barrowman and Barrowman, The theoretical prediction of the center of pressure, NARAM-8 (1966)",
+    "Box, Bishop and Hunt, Estimating the dynamic and aerodynamic parameters of passively controlled high power rockets for flight simulation (2009)"
+   ]
+  },
+  "ref_area_m2": 0.012667686977437444,
+  "ref_length_m": 0.127,
+  "regime": "subsonic",
+  "table": {
+   "approximate": false,
+   "badge": "VERIFIED",
+   "ref_area_m2": 0.012667686977437444,
+   "ref_length_m": 0.127,
+   "regime": "subsonic",
+   "reynolds": 17700481.765640438,
+   "rows": [
+    {
+     "badge": "VERIFIED",
+     "cd": 0.044441024031640124,
+     "cd_base": 0.0,
+     "cd_friction": 0.04444027347869423,
+     "cd_pressure": 7.505529458881848e-07,
+     "cna": 2.0,
+     "count": 1,
+     "cp_x_m": 0.2791450378396907,
+     "id": "90e1764c-27a5-4a84-bef6-7ff380007fb3",
+     "name": "Nose",
+     "note": "",
+     "roll_damping": 0.0,
+     "roll_forcing": 0.0,
+     "type": "nose_cone"
+    },
+    {
+     "badge": "VERIFIED",
+     "cd": 0.23290266840056284,
+     "cd_base": 0.0,
+     "cd_friction": 0.23290266840056284,
+     "cd_pressure": 0.0,
+     "cna": 0.0,
+     "count": 1,
+     "cp_x_m": 1.515473,
+     "id": "d7cae214-6251-481d-bbe4-654297516ea3",
+     "name": "Body 1",
+     "note": "",
+     "roll_damping": 0.0,
+     "roll_forcing": 0.0,
+     "type": "body_tube"
+    },
+    {
+     "badge": "VERIFIED",
+     "cd": 0.1207087630894833,
+     "cd_base": 0.0618040362080724,
+     "cd_friction": 0.006482754037465249,
+     "cd_pressure": 0.052421972843945654,
+     "cna": -1.0614421228842459,
+     "count": 1,
+     "cp_x_m": 2.5007868411214957,
+     "id": "6c47b7ff-471a-4ad0-b8c7-7187f6ad671a",
+     "name": "Tail",
+     "note": "",
+     "roll_damping": 0.0,
+     "roll_forcing": 0.0,
+     "type": "transition"
+    },
+    {
+     "badge": "VERIFIED",
+     "cd": 0.0235595233737893,
+     "cd_base": 0.0,
+     "cd_friction": 0.0235595233737893,
+     "cd_pressure": 0.0,
+     "cna": 6.383383748795063,
+     "count": 4,
+     "cp_x_m": 2.3775600025,
+     "id": "c4296a25-3ccc-4c00-a04e-b0c7d147f2fb",
+     "name": "Fins 1",
+     "note": "",
+     "roll_damping": 0.0,
+     "roll_forcing": 0.0721770511519003,
+     "type": "trapezoid_fins"
+    },
+    {
+     "badge": "VERIFIED",
+     "cd": 0.0053179234550950185,
+     "cd_base": 0.0,
+     "cd_friction": 0.0,
+     "cd_pressure": 0.0053179234550950185,
+     "cna": 0.0,
+     "count": 1,
+     "cp_x_m": null,
+     "id": "b8987e6b-8afa-404c-a233-a87327333f79",
+     "name": "Upper button",
+     "note": "",
+     "roll_damping": 0.0,
+     "roll_forcing": 0.0,
+     "type": "rail_button"
+    },
+    {
+     "badge": "VERIFIED",
+     "cd": 0.0047706200377018865,
+     "cd_base": 0.0,
+     "cd_friction": 0.0,
+     "cd_pressure": 0.0047706200377018865,
+     "cna": 0.0,
+     "count": 1,
+     "cp_x_m": null,
+     "id": "8cbbc86a-e290-4b83-8377-048b02256847",
+     "name": "Lower button",
+     "note": "",
+     "roll_damping": 0.0,
+     "roll_forcing": 0.0,
+     "type": "rail_button"
+    }
+   ],
+   "total": {
+    "alpha_deg": 0.0,
+    "badge": "VERIFIED",
+    "cd": 0.4317005223882725,
+    "cd_base": 0.0618040362080724,
+    "cd_friction": 0.3073852192905116,
+    "cd_power_on": 0.3961319688511654,
+    "cd_pressure": 0.06251126688968844,
+    "cn": 0.0,
+    "cna": 7.321941625910817,
+    "cp_x_m": 1.7865107552363009,
+    "mach": 0.3,
+    "roll_damping": 0.0,
+    "roll_forcing": 0.0721770511519003,
+    "roll_rate": 0.0
+   },
+   "warnings": []
+  },
+  "through_burn": {
+   "min_margin_cal": 2.265453659973933,
+   "min_margin_t_s": 0.0,
+   "ref_length_m": 0.127,
+   "rows": [
+    {
+     "badge": "VERIFIED",
+     "burnt_fraction": 0.0,
+     "cg_x_m": 1.4987981404196113,
+     "cna": 7.321941625910817,
+     "cp_x_m": 1.7865107552363009,
+     "mach": 0.3,
+     "margin_cal": 2.265453659973933,
+     "mass_kg": 19.196911961392022,
+     "pitch_inertia_kg_m2": 9.365860067540137,
+     "t_s": 0.0
+    },
+    {
+     "badge": "VERIFIED",
+     "burnt_fraction": 0.05,
+     "cg_x_m": 1.4936181780917361,
+     "cna": 7.321941625910817,
+     "cp_x_m": 1.7865107552363009,
+     "mach": 0.3,
+     "margin_cal": 2.3062407649178325,
+     "mass_kg": 19.04911636332242,
+     "pitch_inertia_kg_m2": 9.292810777091551,
+     "t_s": 0.05
+    },
+    {
+     "badge": "VERIFIED",
+     "burnt_fraction": 0.1,
+     "cg_x_m": 1.4883572081306127,
+     "cna": 7.321941625910817,
+     "cp_x_m": 1.7865107552363009,
+     "mach": 0.3,
+     "margin_cal": 2.3476657252416393,
+     "mass_kg": 18.90132076525282,
+     "pitch_inertia_kg_m2": 9.218723247845565,
+     "t_s": 0.1
+    },
+    {
+     "badge": "VERIFIED",
+     "burnt_fraction": 0.15,
+     "cg_x_m": 1.483013315284869,
+     "cna": 7.321941625910817,
+     "cp_x_m": 1.7865107552363009,
+     "mach": 0.3,
+     "margin_cal": 2.3897436216648176,
+     "mass_kg": 18.75352516718322,
+     "pitch_inertia_kg_m2": 9.143572932877376,
+     "t_s": 0.15
+    },
+    {
+     "badge": "VERIFIED",
+     "burnt_fraction": 0.2,
+     "cg_x_m": 1.4775845234475304,
+     "cna": 7.321941625910817,
+     "cp_x_m": 1.7865107552363009,
+     "mach": 0.3,
+     "margin_cal": 2.4324900140848067,
+     "mass_kg": 18.605729569113617,
+     "pitch_inertia_kg_m2": 9.067334505302998,
+     "t_s": 0.2
+    },
+    {
+     "badge": "VERIFIED",
+     "burnt_fraction": 0.25,
+     "cg_x_m": 1.472068793219616,
+     "cna": 7.321941625910817,
+     "cp_x_m": 1.7865107552363009,
+     "mach": 0.3,
+     "margin_cal": 2.475920960761299,
+     "mass_kg": 18.457933971044017,
+     "pitch_inertia_kg_m2": 8.989981827052972,
+     "t_s": 0.25
+    },
+    {
+     "badge": "VERIFIED",
+     "burnt_fraction": 0.3,
+     "cg_x_m": 1.4664640193557423,
+     "cna": 7.321941625910817,
+     "cp_x_m": 1.7865107552363009,
+     "mach": 0.3,
+     "margin_cal": 2.520053038429595,
+     "mass_kg": 18.310138372974414,
+     "pitch_inertia_kg_m2": 8.911487916133773,
+     "t_s": 0.3
+    },
+    {
+     "badge": "VERIFIED",
+     "burnt_fraction": 0.35,
+     "cg_x_m": 1.4607680280850042,
+     "cna": 7.321941625910817,
+     "cp_x_m": 1.7865107552363009,
+     "mach": 0.3,
+     "margin_cal": 2.564903363396037,
+     "mass_kg": 18.162342774904815,
+     "pitch_inertia_kg_m2": 8.831824912290758,
+     "t_s": 0.35
+    },
+    {
+     "badge": "VERIFIED",
+     "burnt_fraction": 0.4,
+     "cg_x_m": 1.4549785742999775,
+     "cna": 7.321941625910817,
+     "cp_x_m": 1.7865107552363009,
+     "mach": 0.3,
+     "margin_cal": 2.610489613671838,
+     "mass_kg": 18.01454717683521,
+     "pitch_inertia_kg_m2": 8.750964040980858,
+     "t_s": 0.4
+    },
+    {
+     "badge": "VERIFIED",
+     "burnt_fraction": 0.45,
+     "cg_x_m": 1.4490933386062044,
+     "cna": 7.321941625910817,
+     "cp_x_m": 1.7865107552363009,
+     "mach": 0.3,
+     "margin_cal": 2.656830052205484,
+     "mass_kg": 17.866751578765612,
+     "pitch_inertia_kg_m2": 8.668875575557136,
+     "t_s": 0.45
+    },
+    {
+     "badge": "VERIFIED",
+     "burnt_fraction": 0.5,
+     "cg_x_m": 1.4431099242240155,
+     "cna": 7.321941625910817,
+     "cp_x_m": 1.7865107552363009,
+     "mach": 0.3,
+     "margin_cal": 2.7039435512778374,
+     "mass_kg": 17.71895598069601,
+     "pitch_inertia_kg_m2": 8.585528797560826,
+     "t_s": 0.5
+    },
+    {
+     "badge": "VERIFIED",
+     "burnt_fraction": 0.55,
+     "cg_x_m": 1.4370258537339935,
+     "cna": 7.321941625910817,
+     "cp_x_m": 1.7865107552363009,
+     "mach": 0.3,
+     "margin_cal": 2.7518496181284045,
+     "mass_kg": 17.57116038262641,
+     "pitch_inertia_kg_m2": 8.50089195500939,
+     "t_s": 0.55
+    },
+    {
+     "badge": "VERIFIED",
+     "burnt_fraction": 0.6,
+     "cg_x_m": 1.4308385656567957,
+     "cna": 7.321941625910817,
+     "cp_x_m": 1.7865107552363009,
+     "mach": 0.3,
+     "margin_cal": 2.8005684218858677,
+     "mass_kg": 17.42336478455681,
+     "pitch_inertia_kg_m2": 8.41493221856162,
+     "t_s": 0.6
+    },
+    {
+     "badge": "VERIFIED",
+     "burnt_fraction": 0.65,
+     "cg_x_m": 1.4245454108574165,
+     "cna": 7.321941625910817,
+     "cp_x_m": 1.7865107552363009,
+     "mach": 0.3,
+     "margin_cal": 2.8501208218809793,
+     "mass_kg": 17.275569186487207,
+     "pitch_inertia_kg_m2": 8.32761563543267,
+     "t_s": 0.65
+    },
+    {
+     "badge": "VERIFIED",
+     "burnt_fraction": 0.7,
+     "cg_x_m": 1.4181436487632808,
+     "cna": 7.321941625910817,
+     "cp_x_m": 1.7865107552363009,
+     "mach": 0.3,
+     "margin_cal": 2.900528397425355,
+     "mass_kg": 17.127773588417607,
+     "pitch_inertia_kg_m2": 8.238907080923049,
+     "t_s": 0.7
+    },
+    {
+     "badge": "VERIFIED",
+     "burnt_fraction": 0.75,
+     "cg_x_m": 1.4116304433848326,
+     "cna": 7.321941625910817,
+     "cp_x_m": 1.7865107552363009,
+     "mach": 0.3,
+     "margin_cal": 2.95181347914542,
+     "mass_kg": 16.979977990348004,
+     "pitch_inertia_kg_m2": 8.14877020741626,
+     "t_s": 0.75
+    },
+    {
+     "badge": "VERIFIED",
+     "burnt_fraction": 0.8,
+     "cg_x_m": 1.4050028591264712,
+     "cna": 7.321941625910817,
+     "cp_x_m": 1.7865107552363009,
+     "mach": 0.3,
+     "margin_cal": 3.003999181967163,
+     "mass_kg": 16.832182392278405,
+     "pitch_inertia_kg_m2": 8.05716739068946,
+     "t_s": 0.8
+    },
+    {
+     "badge": "VERIFIED",
+     "burnt_fraction": 0.85,
+     "cg_x_m": 1.398257856374844,
+     "cna": 7.321941625910817,
+     "cp_x_m": 1.7865107552363009,
+     "mach": 0.3,
+     "margin_cal": 3.057109439853991,
+     "mass_kg": 16.6843867942088,
+     "pitch_inertia_kg_m2": 7.964059673370537,
+     "t_s": 0.85
+    },
+    {
+     "badge": "VERIFIED",
+     "burnt_fraction": 0.9,
+     "cg_x_m": 1.3913922868505568,
+     "cna": 7.321941625910817,
+     "cp_x_m": 1.7865107552363009,
+     "mach": 0.3,
+     "margin_cal": 3.1111690424074334,
+     "mass_kg": 16.536591196139202,
+     "pitch_inertia_kg_m2": 7.869406705363076,
+     "t_s": 0.9
+    },
+    {
+     "badge": "VERIFIED",
+     "burnt_fraction": 0.95,
+     "cg_x_m": 1.3844028887083757,
+     "cna": 7.321941625910817,
+     "cp_x_m": 1.7865107552363009,
+     "mach": 0.3,
+     "margin_cal": 3.16620367344823,
+     "mass_kg": 16.3887955980696,
+     "pitch_inertia_kg_m2": 7.77316668104781,
+     "t_s": 0.95
+    },
+    {
+     "badge": "VERIFIED",
+     "burnt_fraction": 1.0,
+     "cg_x_m": 1.377286281369892,
+     "cna": 7.321941625910817,
+     "cp_x_m": 1.7865107552363009,
+     "mach": 0.3,
+     "margin_cal": 3.2222399517040063,
+     "mass_kg": 16.241,
+     "pitch_inertia_kg_m2": 7.675296273055205,
+     "t_s": 1.0
+    }
+   ]
+  },
+  "warnings": []
+ },
+ "design": {
+  "configurations": [],
+  "rocket": {
+   "appearance": {
+    "color": "",
+    "opacity": 1.0
+   },
+   "children": [
+    {
+     "appearance": {
+      "color": "",
+      "opacity": 1.0
+     },
+     "children": [
+      {
+       "aft_radius_auto": false,
+       "aft_radius_m": 0.0635,
+       "aft_shoulder": {
+        "capped": false,
+        "length": 0.0,
+        "radius": 0.0,
+        "thickness": 0.0
+       },
+       "appearance": {
+        "color": "",
+        "opacity": 1.0
+       },
+       "children": [],
+       "clipped": true,
+       "comment": "",
+       "filled": false,
+       "finish": "normal",
+       "flipped": false,
+       "hidden": false,
+       "id": "90e1764c-27a5-4a84-bef6-7ff380007fb3",
+       "length_m": 0.55829,
+       "locked": false,
+       "material": {
+        "density": 0.0,
+        "name": "massless (rebuild)",
+        "source": "rebuild",
+        "type": "bulk"
+       },
+       "name": "Nose",
+       "overrides": {
+        "cd": null,
+        "cd_subtree": false,
+        "cg_m": null,
+        "cg_subtree": false,
+        "mass_kg": null,
+        "mass_subtree": false
+       },
+       "preset": null,
+       "shape": "haack",
+       "shape_param": 0.0,
+       "thickness_m": 0.001,
+       "type": "nose_cone"
+      },
+      {
+       "appearance": {
+        "color": "",
+        "opacity": 1.0
+       },
+       "children": [
+        {
+         "airfoil": null,
+         "angle_offset_rad": 0.0,
+         "appearance": {
+          "color": "",
+          "opacity": 1.0
+         },
+         "cant_rad": 0.008726646259971648,
+         "children": [],
+         "comment": "",
+         "cross_section": "square",
+         "fillet_material": {
+          "density": 0.0,
+          "name": "",
+          "source": "",
+          "type": "bulk"
+         },
+         "fillet_radius_m": 0.0,
+         "fin_count": 4,
+         "finish": "normal",
+         "hidden": false,
+         "id": "c4296a25-3ccc-4c00-a04e-b0c7d147f2fb",
+         "instance_count": 1,
+         "locked": false,
+         "material": {
+          "density": 0.0,
+          "name": "massless (rebuild)",
+          "source": "rebuild",
+          "type": "bulk"
+         },
+         "name": "Fins 1",
+         "overrides": {
+          "cd": null,
+          "cd_subtree": false,
+          "cg_m": null,
+          "cg_subtree": false,
+          "mass_kg": null,
+          "mass_subtree": false
+         },
+         "position": {
+          "method": "absolute",
+          "offset": 2.32756
+         },
+         "preset": null,
+         "root_chord_m": 0.12,
+         "span_m": 0.11,
+         "sweep_m": 0.06,
+         "tab": {
+          "height": 0.0,
+          "length": 0.0,
+          "position": {
+           "method": "middle",
+           "offset": 0.0
+          }
+         },
+         "thickness_m": 0.0,
+         "tip_chord_m": 0.06,
+         "type": "trapezoid_fins"
+        },
+        {
+         "appearance": {
+          "color": "",
+          "opacity": 1.0
+         },
+         "children": [],
+         "cluster": "single",
+         "cluster_rotation_rad": 0.0,
+         "cluster_scale": 1.0,
+         "comment": "",
+         "hidden": false,
+         "id": "80a4b2d2-ce49-4c9d-879a-859bb352b206",
+         "instance_count": 1,
+         "instance_separation_m": 0.0,
+         "length_m": 0.7331311341835641,
+         "locked": false,
+         "material": {
+          "density": 0.0,
+          "name": "massless (rebuild)",
+          "source": "rebuild",
+          "type": "bulk"
+         },
+         "motor_mount": {
+          "ignition_delay_s": 0.0,
+          "ignition_event": "automatic",
+          "motors": {},
+          "overhang_m": 0.06034399999999973
+         },
+         "name": "Motor mount",
+         "outer_radius_m": 0.034,
+         "overrides": {
+          "cd": null,
+          "cd_subtree": false,
+          "cg_m": null,
+          "cg_subtree": false,
+          "mass_kg": null,
+          "mass_subtree": false
+         },
+         "position": {
+          "method": "bottom",
+          "offset": 0.0
+         },
+         "preset": null,
+         "radial_direction_rad": 0.0,
+         "radial_position_m": 0.0,
+         "thickness_m": 0.0005,
+         "type": "inner_tube"
+        },
+        {
+         "angle_offset_rad": 0.7853981633974483,
+         "appearance": {
+          "color": "",
+          "opacity": 1.0
+         },
+         "base_height_m": 0.002,
+         "children": [],
+         "comment": "",
+         "finish": "normal",
+         "flange_height_m": 0.002,
+         "height_m": 0.0097,
+         "hidden": false,
+         "id": "b8987e6b-8afa-404c-a233-a87327333f79",
+         "inner_diameter_m": 0.008,
+         "instance_count": 1,
+         "instance_separation_m": 0.0,
+         "locked": false,
+         "material": {
+          "density": 0.0,
+          "name": "massless (rebuild)",
+          "source": "rebuild",
+          "type": "bulk"
+         },
+         "name": "Upper button",
+         "outer_diameter_m": 0.0097,
+         "overrides": {
+          "cd": null,
+          "cd_subtree": false,
+          "cg_m": null,
+          "cg_subtree": false,
+          "mass_kg": null,
+          "mass_subtree": false
+         },
+         "position": {
+          "method": "absolute",
+          "offset": 1.19135
+         },
+         "preset": null,
+         "radial_direction_rad": 0.0,
+         "radial_position_m": 0.0,
+         "screw_height_m": 0.0,
+         "type": "rail_button"
+        },
+        {
+         "angle_offset_rad": 0.7853981633974483,
+         "appearance": {
+          "color": "",
+          "opacity": 1.0
+         },
+         "base_height_m": 0.002,
+         "children": [],
+         "comment": "",
+         "finish": "normal",
+         "flange_height_m": 0.002,
+         "height_m": 0.0097,
+         "hidden": false,
+         "id": "8cbbc86a-e290-4b83-8377-048b02256847",
+         "inner_diameter_m": 0.008,
+         "instance_count": 1,
+         "instance_separation_m": 0.0,
+         "locked": false,
+         "material": {
+          "density": 0.0,
+          "name": "massless (rebuild)",
+          "source": "rebuild",
+          "type": "bulk"
+         },
+         "name": "Lower button",
+         "outer_diameter_m": 0.0097,
+         "overrides": {
+          "cd": null,
+          "cd_subtree": false,
+          "cg_m": null,
+          "cg_subtree": false,
+          "mass_kg": null,
+          "mass_subtree": false
+         },
+         "position": {
+          "method": "absolute",
+          "offset": 1.89135
+         },
+         "preset": null,
+         "radial_direction_rad": 0.0,
+         "radial_position_m": 0.0,
+         "screw_height_m": 0.0,
+         "type": "rail_button"
+        },
+        {
+         "appearance": {
+          "color": "",
+          "opacity": 1.0
+         },
+         "cd": 1.0,
+         "cd_auto": false,
+         "children": [],
+         "comment": "",
+         "deploy": {
+          "altitude_m": 800.0,
+          "delay_s": 1.5,
+          "event": "altitude"
+         },
+         "deploy_by_config": {},
+         "diameter_m": 3.5682482323055424,
+         "hidden": false,
+         "id": "7313bbb4-7e21-40d5-9e82-7ddea266b705",
+         "line_count": 0,
+         "line_length_m": 0.3,
+         "line_material": {
+          "density": 0.0,
+          "name": "massless (rebuild)",
+          "source": "rebuild",
+          "type": "bulk"
+         },
+         "locked": false,
+         "material": {
+          "density": 0.0,
+          "name": "massless (rebuild)",
+          "source": "rebuild",
+          "type": "bulk"
+         },
+         "name": "Main",
+         "overrides": {
+          "cd": null,
+          "cd_subtree": false,
+          "cg_m": null,
+          "cg_subtree": false,
+          "mass_kg": null,
+          "mass_subtree": false
+         },
+         "packed_length_m": 0.0,
+         "packed_radius_auto": false,
+         "packed_radius_m": 0.0,
+         "position": {
+          "method": "top",
+          "offset": 0.01
+         },
+         "preset": null,
+         "radial_direction_rad": 0.0,
+         "radial_position_m": 0.0,
+         "type": "parachute"
+        },
+        {
+         "appearance": {
+          "color": "",
+          "opacity": 1.0
+         },
+         "cd": 1.0,
+         "cd_auto": false,
+         "children": [],
+         "comment": "",
+         "deploy": {
+          "altitude_m": 0.0,
+          "delay_s": 1.5,
+          "event": "apogee"
+         },
+         "deploy_by_config": {},
+         "diameter_m": 1.1283791670955126,
+         "hidden": false,
+         "id": "50dd1d9a-eb9e-47eb-b82e-af0e227214b9",
+         "line_count": 0,
+         "line_length_m": 0.3,
+         "line_material": {
+          "density": 0.0,
+          "name": "massless (rebuild)",
+          "source": "rebuild",
+          "type": "bulk"
+         },
+         "locked": false,
+         "material": {
+          "density": 0.0,
+          "name": "massless (rebuild)",
+          "source": "rebuild",
+          "type": "bulk"
+         },
+         "name": "Drogue",
+         "overrides": {
+          "cd": null,
+          "cd_subtree": false,
+          "cg_m": null,
+          "cg_subtree": false,
+          "mass_kg": null,
+          "mass_subtree": false
+         },
+         "packed_length_m": 0.0,
+         "packed_radius_auto": false,
+         "packed_radius_m": 0.0,
+         "position": {
+          "method": "top",
+          "offset": 0.01
+         },
+         "preset": null,
+         "radial_direction_rad": 0.0,
+         "radial_position_m": 0.0,
+         "type": "parachute"
+        },
+        {
+         "appearance": {
+          "color": "",
+          "opacity": 1.0
+         },
+         "children": [],
+         "comment": "",
+         "hidden": false,
+         "id": "cd5d1fa4-1b91-4549-918c-a14fe5209074",
+         "kind": "masscomponent",
+         "locked": false,
+         "mass_kg": 14.426,
+         "name": "Measured mass (rocket without motor)",
+         "overrides": {
+          "cd": null,
+          "cd_subtree": false,
+          "cg_m": null,
+          "cg_subtree": false,
+          "mass_kg": null,
+          "mass_subtree": false
+         },
+         "packed_length_m": 2.2899487425072835,
+         "packed_radius_auto": false,
+         "packed_radius_m": 0.06865647350759302,
+         "position": {
+          "method": "absolute",
+          "offset": 0.13302562874635826
+         },
+         "preset": null,
+         "radial_direction_rad": 0.0,
+         "radial_position_m": 0.0,
+         "type": "mass_component"
+        }
+       ],
+       "comment": "",
+       "filled": false,
+       "finish": "normal",
+       "hidden": false,
+       "id": "d7cae214-6251-481d-bbe4-654297516ea3",
+       "length_m": 1.9143660000000002,
+       "locked": false,
+       "material": {
+        "density": 0.0,
+        "name": "massless (rebuild)",
+        "source": "rebuild",
+        "type": "bulk"
+       },
+       "motor_mount": null,
+       "name": "Body 1",
+       "outer_radius_auto": false,
+       "outer_radius_m": 0.0635,
+       "overrides": {
+        "cd": null,
+        "cd_subtree": false,
+        "cg_m": null,
+        "cg_subtree": false,
+        "mass_kg": null,
+        "mass_subtree": false
+       },
+       "preset": null,
+       "thickness_m": 0.001,
+       "type": "body_tube"
+      },
+      {
+       "aft_radius_auto": false,
+       "aft_radius_m": 0.0435,
+       "aft_shoulder": {
+        "capped": false,
+        "length": 0.0,
+        "radius": 0.0,
+        "thickness": 0.0
+       },
+       "appearance": {
+        "color": "",
+        "opacity": 1.0
+       },
+       "children": [],
+       "clipped": true,
+       "comment": "",
+       "filled": false,
+       "finish": "normal",
+       "fore_radius_auto": false,
+       "fore_radius_m": 0.0635,
+       "fore_shoulder": {
+        "capped": false,
+        "length": 0.0,
+        "radius": 0.0,
+        "thickness": 0.0
+       },
+       "hidden": false,
+       "id": "6c47b7ff-471a-4ad0-b8c7-7187f6ad671a",
+       "length_m": 0.06000000000000005,
+       "locked": false,
+       "material": {
+        "density": 0.0,
+        "name": "massless (rebuild)",
+        "source": "rebuild",
+        "type": "bulk"
+       },
+       "name": "Tail",
+       "overrides": {
+        "cd": null,
+        "cd_subtree": false,
+        "cg_m": null,
+        "cg_subtree": false,
+        "mass_kg": null,
+        "mass_subtree": false
+       },
+       "preset": null,
+       "shape": "conical",
+       "shape_param": 0.0,
+       "thickness_m": 0.001,
+       "type": "transition"
+      }
+     ],
+     "comment": "",
+     "hidden": false,
+     "id": "69e62f85-4dcc-45c3-a979-ccc5c8a1112e",
+     "locked": false,
+     "name": "Stage",
+     "overrides": {
+      "cd": null,
+      "cd_subtree": false,
+      "cg_m": null,
+      "cg_subtree": false,
+      "mass_kg": null,
+      "mass_subtree": false
+     },
+     "preset": null,
+     "separation": {
+      "delay_s": 0.0,
+      "event": "upperignition"
+     },
+     "type": "stage"
+    }
+   ],
+   "comment": "",
+   "designer": "",
+   "hidden": false,
+   "id": "02502520-f2ad-431b-a070-62e2d1dccfae",
+   "locked": false,
+   "name": "Calisto (RocketPy example rocket)",
+   "overrides": {
+    "cd": null,
+    "cd_subtree": false,
+    "cg_m": null,
+    "cg_subtree": false,
+    "mass_kg": null,
+    "mass_subtree": false
+   },
+   "preset": null,
+   "reference": {
+    "length_m": 0.0,
+    "type": "maximum"
+   },
+   "revision": "",
+   "type": "rocket"
+  },
+  "schema": 1,
+  "source": {
+   "case": "V-FLT-21",
+   "kind": "rebuild"
+  }
+ },
+ "device_ids": [
+  "7313bbb4-7e21-40d5-9e82-7ddea266b705",
+  "50dd1d9a-eb9e-47eb-b82e-af0e227214b9"
+ ],
+ "engine": "6dof",
+ "env": {
+  "atmosphere": {
+   "model": "isa"
+  },
+  "rail": {
+   "heading_deg": 0.0,
+   "inclination_deg": 85.0,
+   "length_m": 5.2
+  },
+  "site": {
+   "elevation_m": 1400.0,
+   "latitude_deg": 32.990254,
+   "longitude_deg": -106.974998
+  },
+  "wind": {
+   "levels": [
+    {
+     "from_deg": 225.0,
+     "height_agl_m": 0.0,
+     "speed_m_s": 3.0
+    },
+    {
+     "from_deg": 240.0,
+     "height_agl_m": 1000.0,
+     "speed_m_s": 6.0
+    },
+    {
+     "from_deg": 260.0,
+     "height_agl_m": 3000.0,
+     "speed_m_s": 10.0
+    },
+    {
+     "from_deg": 270.0,
+     "height_agl_m": 6000.0,
+     "speed_m_s": 14.0
+    }
+   ]
+  }
+ },
+ "flight_inputs": {
+  "configuration": null,
+  "drag": {
+   "cd": null,
+   "power_off": [
+    [
+     0.01,
+     0.333865758
+    ],
+    [
+     0.02,
+     0.394981721
+    ],
+    [
+     0.03,
+     0.407756063
+    ],
+    [
+     0.04,
+     0.410692705
+    ],
+    [
+     0.05,
+     0.410540353
+    ],
+    [
+     0.06,
+     0.409240293
+    ],
+    [
+     0.07,
+     0.407500874
+    ],
+    [
+     0.08,
+     0.405617853
+    ],
+    [
+     0.09,
+     0.403724114
+    ],
+    [
+     0.1,
+     0.401881596
+    ],
+    [
+     0.11,
+     0.400118527
+    ],
+    [
+     0.12,
+     0.398446442
+    ],
+    [
+     0.13,
+     0.396868616
+    ],
+    [
+     0.14,
+     0.395383943
+    ],
+    [
+     0.15,
+     0.393989178
+    ],
+    [
+     0.16,
+     0.392680199
+    ],
+    [
+     0.17,
+     0.391452432
+    ],
+    [
+     0.18,
+     0.390301526
+    ],
+    [
+     0.19,
+     0.389222867
+    ],
+    [
+     0.2,
+     0.388212693
+    ],
+    [
+     0.21,
+     0.3872672
+    ],
+    [
+     0.22,
+     0.386382809
+    ],
+    [
+     0.23,
+     0.385556609
+    ],
+    [
+     0.24,
+     0.384785814
+    ],
+    [
+     0.25,
+     0.3840677
+    ],
+    [
+     0.26,
+     0.383461808
+    ],
+    [
+     0.27,
+     0.382904488
+    ],
+    [
+     0.28,
+     0.38239367
+    ],
+    [
+     0.29,
+     0.381927906
+    ],
+    [
+     0.3,
+     0.381505764
+    ],
+    [
+     0.31,
+     0.38112576
+    ],
+    [
+     0.32,
+     0.380786983
+    ],
+    [
+     0.33,
+     0.380488401
+    ],
+    [
+     0.34,
+     0.380229069
+    ],
+    [
+     0.35,
+     0.380008442
+    ],
+    [
+     0.36,
+     0.379825864
+    ],
+    [
+     0.37,
+     0.379680781
+    ],
+    [
+     0.38,
+     0.379572948
+    ],
+    [
+     0.39,
+     0.379502053
+    ],
+    [
+     0.4,
+     0.379467845
+    ],
+    [
+     0.41,
+     0.379470462
+    ],
+    [
+     0.42,
+     0.379509762
+    ],
+    [
+     0.43,
+     0.379585951
+    ],
+    [
+     0.44,
+     0.379699307
+    ],
+    [
+     0.45,
+     0.379850119
+    ],
+    [
+     0.46,
+     0.380038814
+    ],
+    [
+     0.47,
+     0.38026598
+    ],
+    [
+     0.48,
+     0.380532207
+    ],
+    [
+     0.49,
+     0.380838218
+    ],
+    [
+     0.5,
+     0.381184986
+    ],
+    [
+     0.51,
+     0.381573462
+    ],
+    [
+     0.52,
+     0.382004786
+    ],
+    [
+     0.53,
+     0.382480279
+    ],
+    [
+     0.54,
+     0.383061789
+    ],
+    [
+     0.55,
+     0.384021453
+    ],
+    [
+     0.56,
+     0.385021508
+    ],
+    [
+     0.57,
+     0.386064151
+    ],
+    [
+     0.58,
+     0.387151683
+    ],
+    [
+     0.59,
+     0.388286902
+    ],
+    [
+     0.6,
+     0.38947261
+    ],
+    [
+     0.61,
+     0.390823679
+    ],
+    [
+     0.62,
+     0.392227749
+    ],
+    [
+     0.63,
+     0.393692485
+    ],
+    [
+     0.64,
+     0.395222008
+    ],
+    [
+     0.65,
+     0.396820939
+    ],
+    [
+     0.66,
+     0.398494134
+    ],
+    [
+     0.67,
+     0.400247115
+    ],
+    [
+     0.68,
+     0.402086103
+    ],
+    [
+     0.69,
+     0.404017654
+    ],
+    [
+     0.7,
+     0.406049491
+    ],
+    [
+     0.71,
+     0.405692833
+    ],
+    [
+     0.72,
+     0.405182938
+    ],
+    [
+     0.73,
+     0.404673127
+    ],
+    [
+     0.74,
+     0.404163299
+    ],
+    [
+     0.75,
+     0.403653676
+    ],
+    [
+     0.76,
+     0.403144115
+    ],
+    [
+     0.77,
+     0.402634536
+    ],
+    [
+     0.78,
+     0.402125162
+    ],
+    [
+     0.79,
+     0.401615748
+    ],
+    [
+     0.8,
+     0.401106515
+    ],
+    [
+     0.81,
+     0.406691886
+    ],
+    [
+     0.82,
+     0.412277217
+    ],
+    [
+     0.83,
+     0.417862728
+    ],
+    [
+     0.84,
+     0.423448342
+    ],
+    [
+     0.85,
+     0.429033915
+    ],
+    [
+     0.86,
+     0.434619667
+    ],
+    [
+     0.87,
+     0.440205521
+    ],
+    [
+     0.88,
+     0.445791433
+    ],
+    [
+     0.89,
+     0.451377325
+    ],
+    [
+     0.9,
+     0.456963416
+    ],
+    [
+     0.91,
+     0.460070768
+    ],
+    [
+     0.92,
+     0.469392821
+    ],
+    [
+     0.93,
+     0.486455115
+    ],
+    [
+     0.94,
+     0.506596622
+    ],
+    [
+     0.95,
+     0.526738129
+    ],
+    [
+     0.96,
+     0.546879635
+    ],
+    [
+     0.97,
+     0.567021142
+    ],
+    [
+     0.98,
+     0.587162649
+    ],
+    [
+     0.99,
+     0.607304156
+    ],
+    [
+     1.0,
+     0.627445662
+    ],
+    [
+     1.01,
+     0.647587169
+    ],
+    [
+     1.02,
+     0.667728676
+    ],
+    [
+     1.03,
+     0.687870183
+    ],
+    [
+     1.04,
+     0.708011689
+    ],
+    [
+     1.05,
+     0.728153196
+    ],
+    [
+     1.06,
+     0.724823841
+    ],
+    [
+     1.07,
+     0.721573639
+    ],
+    [
+     1.08,
+     0.718399539
+    ],
+    [
+     1.09,
+     0.715298768
+    ],
+    [
+     1.1,
+     0.712269521
+    ],
+    [
+     1.11,
+     0.709309845
+    ],
+    [
+     1.12,
+     0.706418312
+    ],
+    [
+     1.13,
+     0.703593424
+    ],
+    [
+     1.14,
+     0.700834081
+    ],
+    [
+     1.15,
+     0.698139003
+    ],
+    [
+     1.16,
+     0.695198562
+    ],
+    [
+     1.17,
+     0.692310349
+    ],
+    [
+     1.18,
+     0.689484944
+    ],
+    [
+     1.19,
+     0.686649695
+    ],
+    [
+     1.2,
+     0.683689234
+    ],
+    [
+     1.21,
+     0.680791411
+    ],
+    [
+     1.22,
+     0.677955453
+    ],
+    [
+     1.23,
+     0.675180983
+    ],
+    [
+     1.24,
+     0.672467031
+    ],
+    [
+     1.25,
+     0.669813183
+    ],
+    [
+     1.26,
+     0.667218931
+    ],
+    [
+     1.27,
+     0.664683659
+    ],
+    [
+     1.28,
+     0.662207006
+    ],
+    [
+     1.29,
+     0.658958242
+    ],
+    [
+     1.3,
+     0.655696788
+    ],
+    [
+     1.31,
+     0.652482071
+    ],
+    [
+     1.32,
+     0.649313067
+    ],
+    [
+     1.33,
+     0.646188665
+    ],
+    [
+     1.34,
+     0.643107891
+    ],
+    [
+     1.35,
+     0.640069748
+    ],
+    [
+     1.36,
+     0.63707329
+    ],
+    [
+     1.37,
+     0.634117922
+    ],
+    [
+     1.38,
+     0.631202794
+    ],
+    [
+     1.39,
+     0.628327073
+    ],
+    [
+     1.4,
+     0.625490308
+    ],
+    [
+     1.41,
+     0.622691519
+    ],
+    [
+     1.42,
+     0.619930492
+    ],
+    [
+     1.43,
+     0.617206358
+    ],
+    [
+     1.44,
+     0.614518793
+    ],
+    [
+     1.45,
+     0.611867277
+    ],
+    [
+     1.46,
+     0.609251142
+    ],
+    [
+     1.47,
+     0.606670082
+    ],
+    [
+     1.48,
+     0.604123714
+    ],
+    [
+     1.49,
+     0.601611411
+    ],
+    [
+     1.5,
+     0.599132922
+    ],
+    [
+     1.51,
+     0.596687849
+    ],
+    [
+     1.52,
+     0.594275965
+    ],
+    [
+     1.53,
+     0.591896725
+    ],
+    [
+     1.54,
+     0.589549659
+    ],
+    [
+     1.55,
+     0.587234882
+    ],
+    [
+     1.56,
+     0.584951742
+    ],
+    [
+     1.57,
+     0.582700041
+    ],
+    [
+     1.58,
+     0.580479567
+    ],
+    [
+     1.59,
+     0.578289812
+    ],
+    [
+     1.6,
+     0.576130805
+    ],
+    [
+     1.61,
+     0.574002135
+    ],
+    [
+     1.62,
+     0.571903631
+    ],
+    [
+     1.63,
+     0.569835013
+    ],
+    [
+     1.64,
+     0.567796001
+    ],
+    [
+     1.65,
+     0.565786432
+    ],
+    [
+     1.66,
+     0.563806137
+    ],
+    [
+     1.67,
+     0.561854848
+    ],
+    [
+     1.68,
+     0.559932409
+    ],
+    [
+     1.69,
+     0.558038559
+    ],
+    [
+     1.7,
+     0.556173065
+    ],
+    [
+     1.71,
+     0.554336047
+    ],
+    [
+     1.72,
+     0.552526984
+    ],
+    [
+     1.73,
+     0.550745911
+    ],
+    [
+     1.74,
+     0.548992581
+    ],
+    [
+     1.75,
+     0.547266786
+    ],
+    [
+     1.76,
+     0.545568552
+    ],
+    [
+     1.77,
+     0.543897563
+    ],
+    [
+     1.78,
+     0.542253679
+    ],
+    [
+     1.79,
+     0.54063688
+    ],
+    [
+     1.8,
+     0.539046907
+    ],
+    [
+     1.81,
+     0.53764434
+    ],
+    [
+     1.82,
+     0.536217646
+    ],
+    [
+     1.83,
+     0.534799494
+    ],
+    [
+     1.84,
+     0.53338978
+    ],
+    [
+     1.85,
+     0.531988364
+    ],
+    [
+     1.86,
+     0.530595145
+    ],
+    [
+     1.87,
+     0.529209996
+    ],
+    [
+     1.88,
+     0.527832797
+    ],
+    [
+     1.89,
+     0.526463462
+    ],
+    [
+     1.9,
+     0.525101881
+    ],
+    [
+     1.91,
+     0.523747949
+    ],
+    [
+     1.92,
+     0.52240154
+    ],
+    [
+     1.93,
+     0.521062597
+    ],
+    [
+     1.94,
+     0.519730988
+    ],
+    [
+     1.95,
+     0.51840665
+    ],
+    [
+     1.96,
+     0.517089486
+    ],
+    [
+     1.97,
+     0.515779376
+    ],
+    [
+     1.98,
+     0.514476265
+    ],
+    [
+     1.99,
+     0.513180047
+    ],
+    [
+     2.0,
+     0.511890654
+    ]
+   ],
+   "power_on": [
+    [
+     0.01,
+     0.333865758
+    ],
+    [
+     0.02,
+     0.394981721
+    ],
+    [
+     0.03,
+     0.407756063
+    ],
+    [
+     0.04,
+     0.410692705
+    ],
+    [
+     0.05,
+     0.410540353
+    ],
+    [
+     0.06,
+     0.409240293
+    ],
+    [
+     0.07,
+     0.407500874
+    ],
+    [
+     0.08,
+     0.405617853
+    ],
+    [
+     0.09,
+     0.403724114
+    ],
+    [
+     0.1,
+     0.401881596
+    ],
+    [
+     0.11,
+     0.400118527
+    ],
+    [
+     0.12,
+     0.398446442
+    ],
+    [
+     0.13,
+     0.396868616
+    ],
+    [
+     0.14,
+     0.395383943
+    ],
+    [
+     0.15,
+     0.393989178
+    ],
+    [
+     0.16,
+     0.392680199
+    ],
+    [
+     0.17,
+     0.391452432
+    ],
+    [
+     0.18,
+     0.390301526
+    ],
+    [
+     0.19,
+     0.389222867
+    ],
+    [
+     0.2,
+     0.388212693
+    ],
+    [
+     0.21,
+     0.3872672
+    ],
+    [
+     0.22,
+     0.386382809
+    ],
+    [
+     0.23,
+     0.385556609
+    ],
+    [
+     0.24,
+     0.384785814
+    ],
+    [
+     0.25,
+     0.3840677
+    ],
+    [
+     0.26,
+     0.383461808
+    ],
+    [
+     0.27,
+     0.382904488
+    ],
+    [
+     0.28,
+     0.38239367
+    ],
+    [
+     0.29,
+     0.381927906
+    ],
+    [
+     0.3,
+     0.381505764
+    ],
+    [
+     0.31,
+     0.38112576
+    ],
+    [
+     0.32,
+     0.380786983
+    ],
+    [
+     0.33,
+     0.380488401
+    ],
+    [
+     0.34,
+     0.380229069
+    ],
+    [
+     0.35,
+     0.380008442
+    ],
+    [
+     0.36,
+     0.379825864
+    ],
+    [
+     0.37,
+     0.379680781
+    ],
+    [
+     0.38,
+     0.379572948
+    ],
+    [
+     0.39,
+     0.379502053
+    ],
+    [
+     0.4,
+     0.379467845
+    ],
+    [
+     0.41,
+     0.379470462
+    ],
+    [
+     0.42,
+     0.379509762
+    ],
+    [
+     0.43,
+     0.379585951
+    ],
+    [
+     0.44,
+     0.379699307
+    ],
+    [
+     0.45,
+     0.379850119
+    ],
+    [
+     0.46,
+     0.380038814
+    ],
+    [
+     0.47,
+     0.38026598
+    ],
+    [
+     0.48,
+     0.380532207
+    ],
+    [
+     0.49,
+     0.380838218
+    ],
+    [
+     0.5,
+     0.381184986
+    ],
+    [
+     0.51,
+     0.381573462
+    ],
+    [
+     0.52,
+     0.382004786
+    ],
+    [
+     0.53,
+     0.382480279
+    ],
+    [
+     0.54,
+     0.383061789
+    ],
+    [
+     0.55,
+     0.384021453
+    ],
+    [
+     0.56,
+     0.385021508
+    ],
+    [
+     0.57,
+     0.386064151
+    ],
+    [
+     0.58,
+     0.387151683
+    ],
+    [
+     0.59,
+     0.388286902
+    ],
+    [
+     0.6,
+     0.38947261
+    ],
+    [
+     0.61,
+     0.390823679
+    ],
+    [
+     0.62,
+     0.392227749
+    ],
+    [
+     0.63,
+     0.393692485
+    ],
+    [
+     0.64,
+     0.395222008
+    ],
+    [
+     0.65,
+     0.396820939
+    ],
+    [
+     0.66,
+     0.398494134
+    ],
+    [
+     0.67,
+     0.400247115
+    ],
+    [
+     0.68,
+     0.402086103
+    ],
+    [
+     0.69,
+     0.404017654
+    ],
+    [
+     0.7,
+     0.406049491
+    ],
+    [
+     0.71,
+     0.405692833
+    ],
+    [
+     0.72,
+     0.405182938
+    ],
+    [
+     0.73,
+     0.404673127
+    ],
+    [
+     0.74,
+     0.404163299
+    ],
+    [
+     0.75,
+     0.403653676
+    ],
+    [
+     0.76,
+     0.403144115
+    ],
+    [
+     0.77,
+     0.402634536
+    ],
+    [
+     0.78,
+     0.402125162
+    ],
+    [
+     0.79,
+     0.401615748
+    ],
+    [
+     0.8,
+     0.401106515
+    ],
+    [
+     0.81,
+     0.406691886
+    ],
+    [
+     0.82,
+     0.412277217
+    ],
+    [
+     0.83,
+     0.417862728
+    ],
+    [
+     0.84,
+     0.423448342
+    ],
+    [
+     0.85,
+     0.429033915
+    ],
+    [
+     0.86,
+     0.434619667
+    ],
+    [
+     0.87,
+     0.440205521
+    ],
+    [
+     0.88,
+     0.445791433
+    ],
+    [
+     0.89,
+     0.451377325
+    ],
+    [
+     0.9,
+     0.456963416
+    ],
+    [
+     0.91,
+     0.460070768
+    ],
+    [
+     0.92,
+     0.469392821
+    ],
+    [
+     0.93,
+     0.486455115
+    ],
+    [
+     0.94,
+     0.506596622
+    ],
+    [
+     0.95,
+     0.526738129
+    ],
+    [
+     0.96,
+     0.546879635
+    ],
+    [
+     0.97,
+     0.567021142
+    ],
+    [
+     0.98,
+     0.587162649
+    ],
+    [
+     0.99,
+     0.607304156
+    ],
+    [
+     1.0,
+     0.627445662
+    ],
+    [
+     1.01,
+     0.647587169
+    ],
+    [
+     1.02,
+     0.667728676
+    ],
+    [
+     1.03,
+     0.687870183
+    ],
+    [
+     1.04,
+     0.708011689
+    ],
+    [
+     1.05,
+     0.728153196
+    ],
+    [
+     1.06,
+     0.724823841
+    ],
+    [
+     1.07,
+     0.721573639
+    ],
+    [
+     1.08,
+     0.718399539
+    ],
+    [
+     1.09,
+     0.715298768
+    ],
+    [
+     1.1,
+     0.712269521
+    ],
+    [
+     1.11,
+     0.709309845
+    ],
+    [
+     1.12,
+     0.706418312
+    ],
+    [
+     1.13,
+     0.703593424
+    ],
+    [
+     1.14,
+     0.700834081
+    ],
+    [
+     1.15,
+     0.698139003
+    ],
+    [
+     1.16,
+     0.695198562
+    ],
+    [
+     1.17,
+     0.692310349
+    ],
+    [
+     1.18,
+     0.689484944
+    ],
+    [
+     1.19,
+     0.686649695
+    ],
+    [
+     1.2,
+     0.683689234
+    ],
+    [
+     1.21,
+     0.680791411
+    ],
+    [
+     1.22,
+     0.677955453
+    ],
+    [
+     1.23,
+     0.675180983
+    ],
+    [
+     1.24,
+     0.672467031
+    ],
+    [
+     1.25,
+     0.669813183
+    ],
+    [
+     1.26,
+     0.667218931
+    ],
+    [
+     1.27,
+     0.664683659
+    ],
+    [
+     1.28,
+     0.662207006
+    ],
+    [
+     1.29,
+     0.658958242
+    ],
+    [
+     1.3,
+     0.655696788
+    ],
+    [
+     1.31,
+     0.652482071
+    ],
+    [
+     1.32,
+     0.649313067
+    ],
+    [
+     1.33,
+     0.646188665
+    ],
+    [
+     1.34,
+     0.643107891
+    ],
+    [
+     1.35,
+     0.640069748
+    ],
+    [
+     1.36,
+     0.63707329
+    ],
+    [
+     1.37,
+     0.634117922
+    ],
+    [
+     1.38,
+     0.631202794
+    ],
+    [
+     1.39,
+     0.628327073
+    ],
+    [
+     1.4,
+     0.625490308
+    ],
+    [
+     1.41,
+     0.622691519
+    ],
+    [
+     1.42,
+     0.619930492
+    ],
+    [
+     1.43,
+     0.617206358
+    ],
+    [
+     1.44,
+     0.614518793
+    ],
+    [
+     1.45,
+     0.611867277
+    ],
+    [
+     1.46,
+     0.609251142
+    ],
+    [
+     1.47,
+     0.606670082
+    ],
+    [
+     1.48,
+     0.604123714
+    ],
+    [
+     1.49,
+     0.601611411
+    ],
+    [
+     1.5,
+     0.599132922
+    ],
+    [
+     1.51,
+     0.596687849
+    ],
+    [
+     1.52,
+     0.594275965
+    ],
+    [
+     1.53,
+     0.591896725
+    ],
+    [
+     1.54,
+     0.589549659
+    ],
+    [
+     1.55,
+     0.587234882
+    ],
+    [
+     1.56,
+     0.584951742
+    ],
+    [
+     1.57,
+     0.582700041
+    ],
+    [
+     1.58,
+     0.580479567
+    ],
+    [
+     1.59,
+     0.578289812
+    ],
+    [
+     1.6,
+     0.576130805
+    ],
+    [
+     1.61,
+     0.574002135
+    ],
+    [
+     1.62,
+     0.571903631
+    ],
+    [
+     1.63,
+     0.569835013
+    ],
+    [
+     1.64,
+     0.567796001
+    ],
+    [
+     1.65,
+     0.565786432
+    ],
+    [
+     1.66,
+     0.563806137
+    ],
+    [
+     1.67,
+     0.561854848
+    ],
+    [
+     1.68,
+     0.559932409
+    ],
+    [
+     1.69,
+     0.558038559
+    ],
+    [
+     1.7,
+     0.556173065
+    ],
+    [
+     1.71,
+     0.554336047
+    ],
+    [
+     1.72,
+     0.552526984
+    ],
+    [
+     1.73,
+     0.550745911
+    ],
+    [
+     1.74,
+     0.548992581
+    ],
+    [
+     1.75,
+     0.547266786
+    ],
+    [
+     1.76,
+     0.545568552
+    ],
+    [
+     1.77,
+     0.543897563
+    ],
+    [
+     1.78,
+     0.542253679
+    ],
+    [
+     1.79,
+     0.54063688
+    ],
+    [
+     1.8,
+     0.539046907
+    ],
+    [
+     1.81,
+     0.53764434
+    ],
+    [
+     1.82,
+     0.536217646
+    ],
+    [
+     1.83,
+     0.534799494
+    ],
+    [
+     1.84,
+     0.53338978
+    ],
+    [
+     1.85,
+     0.531988364
+    ],
+    [
+     1.86,
+     0.530595145
+    ],
+    [
+     1.87,
+     0.529209996
+    ],
+    [
+     1.88,
+     0.527832797
+    ],
+    [
+     1.89,
+     0.526463462
+    ],
+    [
+     1.9,
+     0.525101881
+    ],
+    [
+     1.91,
+     0.523747949
+    ],
+    [
+     1.92,
+     0.52240154
+    ],
+    [
+     1.93,
+     0.521062597
+    ],
+    [
+     1.94,
+     0.519730988
+    ],
+    [
+     1.95,
+     0.51840665
+    ],
+    [
+     1.96,
+     0.517089486
+    ],
+    [
+     1.97,
+     0.515779376
+    ],
+    [
+     1.98,
+     0.514476265
+    ],
+    [
+     1.99,
+     0.513180047
+    ],
+    [
+     2.0,
+     0.511890654
+    ]
+   ],
+   "source": "table"
+  },
+  "engine": "6dof",
+  "failure": {
+   "early_deploy_t_s": null,
+   "enabled": false,
+   "modes": null,
+   "motor_fail_t_s": null
+  },
+  "integrator": {
+   "max_step_s": null,
+   "max_time_s": 600.0,
+   "rtol": 1e-06
+  },
+  "motor": {
+   "source": "motor_library"
+  },
+  "sensors": {
+   "noise_corr": 0.0,
+   "noise_mean_Pa": 0.0,
+   "noise_sd_Pa": 0.0,
+   "sampling_rate_hz": 105.0,
+   "seed": 42
+  }
+ },
+ "ml": {
+  "active": "c1",
+  "class_implementation": "rocketstudio.units.format.motor_class",
+  "configurations": [
+   {
+    "class": "M",
+    "id": "c1",
+    "name": "Calisto (RocketPy example rocket)",
+    "stages": [
+     {
+      "class": "M",
+      "index": 1,
+      "mounts": [
+       {
+        "average_thrust_N": 1545.217948717949,
+        "badge": null,
+        "burn_time_s": 3.9,
+        "class": "M",
+        "class_designation": "M 1545",
+        "count": 1,
+        "designation": "V-FLT-21 motor",
+        "diameter_m": 0.066,
+        "ejection_delay": null,
+        "ignition_delay_s": 0.0,
+        "length_m": 0.7331311341835641,
+        "licence": "unknown",
+        "manufacturer": "case",
+        "motor": "case",
+        "motor_class": "M",
+        "motor_total_impulse_Ns": 6026.35,
+        "name": "80a4b2d2-ce49-4c9d-879a-859bb352b206",
+        "origin": "user",
+        "peak_thrust_N": 2200.0,
+        "propellant_mass_kg": 2.9559119613920224,
+        "thrust_curve": [
+         [
+          0.0,
+          0.0
+         ],
+         [
+          0.055,
+          100.0
+         ],
+         [
+          0.092,
+          1500.0
+         ],
+         [
+          0.1,
+          2000.0
+         ],
+         [
+          0.15,
+          2200.0
+         ],
+         [
+          0.2,
+          1800.0
+         ],
+         [
+          0.5,
+          1950.0
+         ],
+         [
+          1.0,
+          2034.0
+         ],
+         [
+          1.5,
+          2000.0
+         ],
+         [
+          2.0,
+          1900.0
+         ],
+         [
+          2.5,
+          1760.0
+         ],
+         [
+          2.9,
+          1700.0
+         ],
+         [
+          3.0,
+          1650.0
+         ],
+         [
+          3.3,
+          530.0
+         ],
+         [
+          3.4,
+          350.0
+         ],
+         [
+          3.9,
+          0.0
+         ]
+        ],
+        "total_impulse_Ns": 6026.35,
+        "total_mass_kg": 4.770911961392022
+       }
+      ],
+      "name": "Stage 1",
+      "total_impulse_Ns": 6026.35
+     }
+    ],
+    "total_impulse_Ns": 6026.35
+   }
+  ],
+  "note": "Cluster thrust = count x motor thrust (identical motors lit together); stage and configuration totals add the clusters. Burn times and delays are per mount."
+ },
+ "n_layers": 4,
+ "rows": [
+  {
+   "dist": "normal",
+   "help": "every wind layer's speed times a factor: one factor for all layers (scale) or one per layer",
+   "id": "wind_speed",
+   "items": "layers",
+   "kind": "scale",
+   "label": "Wind speed",
+   "mode": "scale",
+   "nominal": [
+    "3 m/s at 0 m",
+    "6 m/s at 1000 m",
+    "10 m/s at 3000 m",
+    "14 m/s at 6000 m"
+   ],
+   "on": true,
+   "sd": 0.2,
+   "unit": "1"
+  },
+  {
+   "dist": "normal",
+   "help": "degrees added to every layer's direction: one offset for all layers (scale) or one per layer",
+   "id": "wind_direction",
+   "items": "layers",
+   "kind": "delta",
+   "label": "Wind direction",
+   "mode": "scale",
+   "nominal": [
+    "225 deg at 0 m",
+    "240 deg at 1000 m",
+    "260 deg at 3000 m",
+    "270 deg at 6000 m"
+   ],
+   "on": true,
+   "sd": 10.0,
+   "unit": "deg"
+  },
+  {
+   "dist": "normal",
+   "help": "the thrust curve times a factor: total impulse times the factor, the same propellant",
+   "id": "thrust_scale",
+   "items": null,
+   "kind": "scale",
+   "label": "Thrust (total impulse)",
+   "nominal": "6026.4 N s",
+   "on": true,
+   "sd": 0.02,
+   "unit": "1"
+  },
+  {
+   "dist": "normal",
+   "help": "the burn stretched by a factor with the thrust divided by it: the same total impulse",
+   "id": "burn_time",
+   "items": null,
+   "kind": "scale",
+   "label": "Burn time",
+   "nominal": "3.9 s",
+   "on": true,
+   "sd": 0.03,
+   "unit": "1"
+  },
+  {
+   "dist": "normal",
+   "help": "both Cd(Mach) tables (power off and on) times a factor",
+   "id": "drag_scale",
+   "items": null,
+   "kind": "scale",
+   "label": "Drag",
+   "nominal": "aerodynamics' Cd(Mach)",
+   "on": true,
+   "sd": 0.05,
+   "unit": "1"
+  },
+  {
+   "dist": "normal",
+   "help": "kilograms added to the rocket without its motors; its inertia about its own CG is kept",
+   "id": "structure_mass",
+   "items": null,
+   "kind": "delta",
+   "label": "Mass (without motors)",
+   "nominal": "14.43 kg",
+   "on": true,
+   "sd": 0.28852,
+   "sd_rule": "2 % of the structure mass",
+   "unit": "kg"
+  },
+  {
+   "dist": "normal",
+   "help": "metres the CG of the rocket without its motors moves aft (+) or forward (-)",
+   "id": "structure_cg",
+   "items": null,
+   "kind": "delta",
+   "label": "CG (without motors)",
+   "nominal": "1.278 m",
+   "on": true,
+   "sd": 0.01266328,
+   "sd_rule": "0.5 % of the rocket length",
+   "unit": "m"
+  },
+  {
+   "dist": "normal",
+   "help": "degrees added to the rail's inclination (past 90 deg it leans the other way)",
+   "id": "rail_inclination",
+   "items": null,
+   "kind": "delta",
+   "label": "Rail inclination",
+   "nominal": "85 deg",
+   "on": true,
+   "sd": 0.5,
+   "unit": "deg"
+  },
+  {
+   "dist": "normal",
+   "help": "degrees added to the rail's heading, clockwise from North",
+   "id": "rail_heading",
+   "items": null,
+   "kind": "delta",
+   "label": "Launch heading (rail)",
+   "nominal": "0 deg",
+   "on": true,
+   "sd": 2.0,
+   "unit": "deg"
+  },
+  {
+   "dist": "normal",
+   "help": "degrees added to every fin set's cant",
+   "id": "fin_cant",
+   "items": null,
+   "kind": "delta",
+   "label": "Fin cant",
+   "nominal": "each fin set's cant",
+   "on": false,
+   "sd": 0.1,
+   "unit": "deg"
+  },
+  {
+   "dist": "normal",
+   "help": "each recovery device's drag area times its own factor",
+   "id": "chute_cd",
+   "items": "devices",
+   "kind": "scale",
+   "label": "Parachute Cd",
+   "nominal": [
+    "Main: Cd S 10 m2",
+    "Drogue: Cd S 1 m2"
+   ],
+   "on": true,
+   "sd": 0.05,
+   "unit": "1"
+  },
+  {
+   "dist": "normal",
+   "help": "seconds added to each device's delay (never below 0)",
+   "id": "chute_delay",
+   "items": "devices",
+   "kind": "delta",
+   "label": "Deployment delay",
+   "nominal": [
+    "Main: 1.5 s",
+    "Drogue: 1.5 s"
+   ],
+   "on": true,
+   "sd": 0.1,
+   "unit": "s"
+  }
+ ],
+ "seed": 42,
+ "version": 1,
+ "ci": {
+  "run_id": "51601306045",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "941894766ba38743cc5e2c746d8eddce844a443f",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}

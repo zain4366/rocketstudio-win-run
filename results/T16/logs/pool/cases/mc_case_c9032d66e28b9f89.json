@@ -1,0 +1,1773 @@
+{
+ "aero": {
+  "badge": "VERIFIED",
+  "cn": 0.0,
+  "cna": 20.39820377054547,
+  "cna_alpha0": 20.39820377054547,
+  "condition": {
+   "alpha_deg": 0.0,
+   "altitude_m": 0.0,
+   "mach": 0.3,
+   "roll_rate_rad_s": 0.0
+  },
+  "configuration": null,
+  "cp_x_alpha0_m": 1.2605072592691426,
+  "cp_x_m": 1.2605072592691426,
+  "drag": {
+   "power_off": {
+    "badge": [
+     "VERIFIED",
+     "VERIFIED",
+     "VERIFIED",
+     "VERIFIED",
+     "VERIFIED",
+     "VERIFIED",
+     "VERIFIED",
+     "VERIFIED",
+     "VERIFIED",
+     "VERIFIED",
+     "VERIFIED",
+     "VERIFIED",
+     "VERIFIED",
+     "VERIFIED",
+     "VERIFIED",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE"
+    ],
+    "base": [
+     0.120325,
+     0.12129999999999999,
+     0.12292499999999999,
+     0.1252,
+     0.128125,
+     0.13169999999999998,
+     0.135925,
+     0.1408,
+     0.14632499999999998,
+     0.1525,
+     0.159325,
+     0.1668,
+     0.174925,
+     0.18369999999999997,
+     0.193125,
+     0.2032,
+     0.213925,
+     0.22530000000000003,
+     0.23732499999999998,
+     0.25,
+     0.23809523809523805,
+     0.2272727272727273,
+     0.2173913043478261,
+     0.20833333333333334,
+     0.2,
+     0.1923076923076923,
+     0.18518518518518517,
+     0.17857142857142858,
+     0.1724137931034483,
+     0.16666666666666666,
+     0.16129032258064516,
+     0.15625,
+     0.15151515151515152,
+     0.14705882352941177,
+     0.14285714285714285,
+     0.1388888888888889,
+     0.13513513513513511,
+     0.13157894736842105,
+     0.12820512820512822,
+     0.125
+    ],
+    "cd": [
+     0.8764658550951003,
+     0.8776806241250212,
+     0.8797062467295099,
+     0.8825442344099379,
+     0.8861967056602413,
+     0.8906664036963989,
+     0.8959567896253835,
+     0.902072414903911,
+     0.9090201395267193,
+     0.9168125534358789,
+     0.9254765086180291,
+     0.9350724658980216,
+     0.945735088403035,
+     0.9577530985546681,
+     0.9717180700176382,
+     0.9887891000555371,
+     1.0111451406463745,
+     1.0427315431130453,
+     1.0861883474648804,
+     1.1525190621059436,
+     1.1786179573720188,
+     1.1711130540431836,
+     1.1423404667853456,
+     1.10013718058378,
+     1.0571688991419488,
+     1.0261409342955135,
+     1.0063021392728708,
+     0.9880646312471598,
+     0.9710528563590582,
+     0.9550213358045923,
+     0.9398015625826424,
+     0.9252733042943948,
+     0.9113480070818967,
+     0.8979586675657341,
+     0.8850533772451943,
+     0.8725910581319631,
+     0.860538561038413,
+     0.8488686413815411,
+     0.8375585171798814,
+     0.8265888233370335
+    ],
+    "friction": [
+     0.5515302641942129,
+     0.5511165130582832,
+     0.5504269278317339,
+     0.5494615085145648,
+     0.5482202551067759,
+     0.5467031676083671,
+     0.5449102460193387,
+     0.5428414903396904,
+     0.5404969005694225,
+     0.5378764767085347,
+     0.5349802187570272,
+     0.5318081267149,
+     0.5283602005821529,
+     0.5246364403587862,
+     0.5206368460447997,
+     0.5163614176401933,
+     0.5118101551449672,
+     0.5069830585591214,
+     0.497613496331612,
+     0.48200838547283736,
+     0.4650881716120642,
+     0.45300392612869333,
+     0.4455944277206276,
+     0.4381100549869146,
+     0.4305702877967007,
+     0.42299354488538776,
+     0.41539714712512543,
+     0.40779729541656035,
+     0.4002090618009524,
+     0.3926463923412974,
+     0.38512212031102155,
+     0.3776479882526854,
+     0.3702346775205683,
+     0.36289184399389735,
+     0.3556281587361952,
+     0.34845135247569653,
+     0.3413682628876104,
+     0.3343848837674402,
+     0.32750641529254226,
+     0.3207373146741412
+    ],
+    "mach": [
+     0.05,
+     0.1,
+     0.15,
+     0.2,
+     0.25,
+     0.3,
+     0.35,
+     0.4,
+     0.45,
+     0.5,
+     0.55,
+     0.6,
+     0.65,
+     0.7,
+     0.75,
+     0.8,
+     0.85,
+     0.9,
+     0.95,
+     1.0,
+     1.05,
+     1.1,
+     1.15,
+     1.2,
+     1.25,
+     1.3,
+     1.35,
+     1.4,
+     1.45,
+     1.5,
+     1.55,
+     1.6,
+     1.65,
+     1.7,
+     1.75,
+     1.8,
+     1.85,
+     1.9,
+     1.95,
+     2.0
+    ],
+    "power_on": false,
+    "pressure": [
+     0.2046105909008873,
+     0.20526411106673792,
+     0.20635431889777603,
+     0.20788272589537318,
+     0.20985145055346557,
+     0.2122632360880318,
+     0.21512154360604482,
+     0.21843092456422056,
+     0.22219823895729687,
+     0.22643607672734423,
+     0.23117128986100188,
+     0.23646433918312174,
+     0.24244988782088206,
+     0.2494166581958819,
+     0.2579562239728386,
+     0.2692276824153439,
+     0.28540998550140745,
+     0.3104484845539239,
+     0.3512498511332684,
+     0.4205106766331062,
+     0.47543454766471643,
+     0.49083640064176287,
+     0.479354734716892,
+     0.45369379226353224,
+     0.426598611345248,
+     0.4108396971024334,
+     0.4057198069625601,
+     0.4016959072591709,
+     0.3984300014546576,
+     0.39570827679662823,
+     0.3933891196909757,
+     0.39137531604170944,
+     0.3895981780461768,
+     0.38800800004242486,
+     0.3865680756518563,
+     0.3852508167673777,
+     0.3840351630156674,
+     0.38290481024567985,
+     0.3818469736822109,
+     0.3808515086628923
+    ]
+   },
+   "power_on": {
+    "badge": [
+     "VERIFIED",
+     "VERIFIED",
+     "VERIFIED",
+     "VERIFIED",
+     "VERIFIED",
+     "VERIFIED",
+     "VERIFIED",
+     "VERIFIED",
+     "VERIFIED",
+     "VERIFIED",
+     "VERIFIED",
+     "VERIFIED",
+     "VERIFIED",
+     "VERIFIED",
+     "VERIFIED",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE",
+     "ESTIMATE"
+    ],
+    "base": [
+     0.06288721487603306,
+     0.06339679338842975,
+     0.0642460909090909,
+     0.06543510743801653,
+     0.06696384297520662,
+     0.06883229752066115,
+     0.07104047107438018,
+     0.07358836363636365,
+     0.07647597520661156,
+     0.07970330578512397,
+     0.08327035537190082,
+     0.08717712396694216,
+     0.09142361157024793,
+     0.09600981818181818,
+     0.10093574380165289,
+     0.10620138842975206,
+     0.11180675206611569,
+     0.11775183471074381,
+     0.12403663636363638,
+     0.1306611570247934,
+     0.1244391971664699,
+     0.11878287002253944,
+     0.11361839741286385,
+     0.10888429752066117,
+     0.10452892561983472,
+     0.10050858232676414,
+     0.09678604224058769,
+     0.09332939787485242,
+     0.09011114277571959,
+     0.08710743801652894,
+     0.08429752066115703,
+     0.08166322314049589,
+     0.0791885800150263,
+     0.07685950413223142,
+     0.07466351829988194,
+     0.07258953168044079,
+     0.07062765244583426,
+     0.06876903001304915,
+     0.06700572155117611,
+     0.0653305785123967
+    ],
+    "cd": [
+     0.8190280699711333,
+     0.8197774175134509,
+     0.8210273376386008,
+     0.8227793418479544,
+     0.8250355486354479,
+     0.8277987012170601,
+     0.8310722606997637,
+     0.8348607785402746,
+     0.8391711147333308,
+     0.8440158592210029,
+     0.8494218639899299,
+     0.8554495898649638,
+     0.8622336999732829,
+     0.8700629167364863,
+     0.879528813819291,
+     0.8917904884852892,
+     0.9090268927124903,
+     0.9351833778237891,
+     0.9728999838285168,
+     1.0331802191307369,
+     1.0649619164432507,
+     1.0626231967929956,
+     1.0385675598503834,
+     1.000688144771108,
+     0.9616978247617834,
+     0.9343418243145853,
+     0.9179029963282732,
+     0.9028226005505837,
+     0.8887502060313296,
+     0.8754621071544546,
+     0.8628087606631543,
+     0.8506865274348907,
+     0.8390214355817714,
+     0.8277593481685537,
+     0.8168597526879334,
+     0.8062917009235151,
+     0.7960310783491121,
+     0.7860587240261692,
+     0.7763591105259292,
+     0.7669194018494302
+    ],
+    "friction": [
+     0.5515302641942129,
+     0.5511165130582832,
+     0.5504269278317339,
+     0.5494615085145648,
+     0.5482202551067759,
+     0.5467031676083671,
+     0.5449102460193387,
+     0.5428414903396904,
+     0.5404969005694225,
+     0.5378764767085347,
+     0.5349802187570272,
+     0.5318081267149,
+     0.5283602005821529,
+     0.5246364403587862,
+     0.5206368460447997,
+     0.5163614176401933,
+     0.5118101551449672,
+     0.5069830585591214,
+     0.497613496331612,
+     0.48200838547283736,
+     0.4650881716120642,
+     0.45300392612869333,
+     0.4455944277206276,
+     0.4381100549869146,
+     0.4305702877967007,
+     0.42299354488538776,
+     0.41539714712512543,
+     0.40779729541656035,
+     0.4002090618009524,
+     0.3926463923412974,
+     0.38512212031102155,
+     0.3776479882526854,
+     0.3702346775205683,
+     0.36289184399389735,
+     0.3556281587361952,
+     0.34845135247569653,
+     0.3413682628876104,
+     0.3343848837674402,
+     0.32750641529254226,
+     0.3207373146741412
+    ],
+    "mach": [
+     0.05,
+     0.1,
+     0.15,
+     0.2,
+     0.25,
+     0.3,
+     0.35,
+     0.4,
+     0.45,
+     0.5,
+     0.55,
+     0.6,
+     0.65,
+     0.7,
+     0.75,
+     0.8,
+     0.85,
+     0.9,
+     0.95,
+     1.0,
+     1.05,
+     1.1,
+     1.15,
+     1.2,
+     1.25,
+     1.3,
+     1.35,
+     1.4,
+     1.45,
+     1.5,
+     1.55,
+     1.6,
+     1.65,
+     1.7,
+     1.75,
+     1.8,
+     1.85,
+     1.9,
+     1.95,
+     2.0
+    ],
+    "power_on": true,
+    "pressure": [
+     0.2046105909008873,
+     0.20526411106673792,
+     0.20635431889777603,
+     0.20788272589537318,
+     0.20985145055346557,
+     0.2122632360880318,
+     0.21512154360604482,
+     0.21843092456422056,
+     0.22219823895729687,
+     0.22643607672734423,
+     0.23117128986100188,
+     0.23646433918312174,
+     0.24244988782088206,
+     0.2494166581958819,
+     0.2579562239728386,
+     0.2692276824153439,
+     0.28540998550140745,
+     0.3104484845539239,
+     0.3512498511332684,
+     0.4205106766331062,
+     0.47543454766471643,
+     0.49083640064176287,
+     0.479354734716892,
+     0.45369379226353224,
+     0.426598611345248,
+     0.4108396971024334,
+     0.4057198069625601,
+     0.4016959072591709,
+     0.3984300014546576,
+     0.39570827679662823,
+     0.3933891196909757,
+     0.39137531604170944,
+     0.3895981780461768,
+     0.38800800004242486,
+     0.3865680756518563,
+     0.3852508167673777,
+     0.3840351630156674,
+     0.38290481024567985,
+     0.3818469736822109,
+     0.3808515086628923
+    ]
+   },
+   "regimes": {
+    "subsonic": [
+     0,
+     0.8
+    ],
+    "supersonic": [
+     1.2,
+     null
+    ],
+    "transonic": [
+     0.8,
+     1.2
+    ]
+   }
+  },
+  "dynamic": {
+   "c1_N_m_per_rad": 22.268395652515085,
+   "c2_N_m_s_per_rad": 0.45771195916603524,
+   "damping_ratio": 0.1623121909314386,
+   "omega_n_rad_s": 15.793478909633246,
+   "roll_rate_rad_s": 0.0,
+   "speed_m_s": 102.08821952458568
+  },
+  "fineness": 26.727272727272727,
+  "flight_source": {
+   "cd": "builtin",
+   "cna": "builtin"
+  },
+  "length_m": 1.47,
+  "margin_cal": {
+   "burnout": 2.2874022476449065,
+   "launch": 1.30876566036839,
+   "launch_alpha0": 1.30876566036839
+  },
+  "mass": {
+   "burnout": {
+    "cg_x_m": 1.1347001356486728,
+    "mass_kg": 0.514838895969906,
+    "pitch_inertia_kg_m2": 0.08223248625899933
+   },
+   "launch": {
+    "cg_x_m": 1.1885251479488812,
+    "mass_kg": 0.6675388959699059,
+    "pitch_inertia_kg_m2": 0.08927571136641133
+   },
+   "with_motors": true
+  },
+  "method": {
+   "effects_left_out": [
+    "fin-tip vortices and fin-body interference drag (Niskanen 3.4)",
+    "nonlinear body lift beyond Galejs' sin^2 term (AER-09: on the High angle tab only)",
+    "transonic and supersonic body CN_alpha changes (assumed equal to subsonic, Niskanen p. 22)",
+    "Mach above 0.8: interpolations and correlations, ESTIMATE"
+   ],
+   "name": "extended Barrowman and Niskanen drag build-up (rocketstudio.aero)",
+   "references": [
+    "Niskanen, OpenRocket technical documentation 13.05 (2013), sections 3.2-3.4, App. B",
+    "Barrowman and Barrowman, The theoretical prediction of the center of pressure, NARAM-8 (1966)",
+    "Box, Bishop and Hunt, Estimating the dynamic and aerodynamic parameters of passively controlled high power rockets for flight simulation (2009)"
+   ]
+  },
+  "ref_area_m2": 0.002375829444277281,
+  "ref_length_m": 0.055,
+  "regime": "subsonic",
+  "table": {
+   "approximate": false,
+   "badge": "VERIFIED",
+   "ref_area_m2": 0.002375829444277281,
+   "ref_length_m": 0.055,
+   "regime": "subsonic",
+   "reynolds": 10273684.304339573,
+   "rows": [
+    {
+     "badge": "VERIFIED",
+     "cd": 0.04607937059227219,
+     "cd_base": 0.0,
+     "cd_friction": 0.04607933860684791,
+     "cd_pressure": 3.19854242801501e-08,
+     "cna": 2.0,
+     "count": 1,
+     "cp_x_m": 0.1021442348345135,
+     "id": "b569676e-7374-4a76-bd10-3420fdaf8175",
+     "name": "Nose cone",
+     "note": "",
+     "roll_damping": 0.0,
+     "roll_forcing": 0.0,
+     "type": "nose_cone"
+    },
+    {
+     "badge": "VERIFIED",
+     "cd": 0.09338098890491452,
+     "cd_base": 0.0,
+     "cd_friction": 0.09338098890491452,
+     "cd_pressure": 0.0,
+     "cna": 0.0,
+     "count": 1,
+     "cp_x_m": 0.37,
+     "id": "4bea9be7-6f26-47fe-ad28-2502fb52a72a",
+     "name": "Drogue bay",
+     "note": "",
+     "roll_damping": 0.0,
+     "roll_forcing": 0.0,
+     "type": "body_tube"
+    },
+    {
+     "badge": "VERIFIED",
+     "cd": 0.4274064648655626,
+     "cd_base": 0.13169999999999998,
+     "cd_friction": 0.2957064648655626,
+     "cd_pressure": 0.0,
+     "cna": 0.0,
+     "count": 1,
+     "cp_x_m": 0.995,
+     "id": "697602aa-bbf0-4830-87d8-5de455d1ae7d",
+     "name": "Body tube",
+     "note": "",
+     "roll_damping": 0.0,
+     "roll_forcing": 0.0,
+     "type": "body_tube"
+    },
+    {
+     "badge": "VERIFIED",
+     "cd": 0.32379957933364967,
+     "cd_base": 0.0,
+     "cd_friction": 0.11153637523104212,
+     "cd_pressure": 0.21226320410260752,
+     "cna": 18.39820377054547,
+     "count": 3,
+     "cp_x_m": 1.3864285762499997,
+     "id": "5ff2931e-73af-4dcf-96bd-54c2a403fdb0",
+     "name": "Trapezoidal fins",
+     "note": "",
+     "roll_damping": 0.0,
+     "roll_forcing": 0.0,
+     "type": "trapezoid_fins"
+    }
+   ],
+   "total": {
+    "alpha_deg": 0.0,
+    "badge": "VERIFIED",
+    "cd": 0.8906664036963989,
+    "cd_base": 0.13169999999999998,
+    "cd_friction": 0.5467031676083671,
+    "cd_power_on": 0.8277987012170601,
+    "cd_pressure": 0.2122632360880318,
+    "cn": 0.0,
+    "cna": 20.39820377054547,
+    "cp_x_m": 1.2605072592691426,
+    "mach": 0.3,
+    "roll_damping": 0.0,
+    "roll_forcing": 0.0,
+    "roll_rate": 0.0
+   },
+   "warnings": []
+  },
+  "through_burn": {
+   "min_margin_cal": 1.30876566036839,
+   "min_margin_t_s": 0.0,
+   "ref_length_m": 0.055,
+   "rows": [
+    {
+     "badge": "VERIFIED",
+     "burnt_fraction": 0.0,
+     "cg_x_m": 1.1885251479488812,
+     "cna": 20.39820377054547,
+     "cp_x_m": 1.2605072592691426,
+     "mach": 0.3,
+     "margin_cal": 1.30876566036839,
+     "mass_kg": 0.6675388959699059,
+     "pitch_inertia_kg_m2": 0.08927571136641133,
+     "t_s": 0.0
+    },
+    {
+     "badge": "VERIFIED",
+     "burnt_fraction": 0.05,
+     "cg_x_m": 1.186425508131823,
+     "cna": 20.39820377054547,
+     "cp_x_m": 1.2605072592691426,
+     "mach": 0.3,
+     "margin_cal": 1.34694092976945,
+     "mass_kg": 0.659903895969906,
+     "pitch_inertia_kg_m2": 0.08899521874376376,
+     "t_s": 0.05
+    },
+    {
+     "badge": "VERIFIED",
+     "burnt_fraction": 0.1,
+     "cg_x_m": 1.1842767145068727,
+     "cna": 20.39820377054547,
+     "cp_x_m": 1.2605072592691426,
+     "mach": 0.3,
+     "margin_cal": 1.386009904768545,
+     "mass_kg": 0.6522688959699059,
+     "pitch_inertia_kg_m2": 0.08870877155399716,
+     "t_s": 0.1
+    },
+    {
+     "badge": "VERIFIED",
+     "burnt_fraction": 0.15,
+     "cg_x_m": 1.1820770205509623,
+     "cna": 20.39820377054547,
+     "cp_x_m": 1.2605072592691426,
+     "mach": 0.3,
+     "margin_cal": 1.4260043403305516,
+     "mass_kg": 0.6446338959699058,
+     "pitch_inertia_kg_m2": 0.08841615822064816,
+     "t_s": 0.15
+    },
+    {
+     "badge": "VERIFIED",
+     "burnt_fraction": 0.2,
+     "cg_x_m": 1.1798245960064757,
+     "cna": 20.39820377054547,
+     "cp_x_m": 1.2605072592691426,
+     "mach": 0.3,
+     "margin_cal": 1.4669575138666715,
+     "mass_kg": 0.6369988959699059,
+     "pitch_inertia_kg_m2": 0.08811715702352285,
+     "t_s": 0.2
+    },
+    {
+     "badge": "VERIFIED",
+     "burnt_fraction": 0.25,
+     "cg_x_m": 1.1775175218022063,
+     "cna": 20.39820377054547,
+     "cp_x_m": 1.2605072592691426,
+     "mach": 0.3,
+     "margin_cal": 1.5089043175806616,
+     "mass_kg": 0.6293638959699059,
+     "pitch_inertia_kg_m2": 0.08781153548341364,
+     "t_s": 0.25
+    },
+    {
+     "badge": "VERIFIED",
+     "burnt_fraction": 0.3,
+     "cg_x_m": 1.1751537846000815,
+     "cna": 20.39820377054547,
+     "cp_x_m": 1.2605072592691426,
+     "mach": 0.3,
+     "margin_cal": 1.5518813576192942,
+     "mass_kg": 0.6217288959699059,
+     "pitch_inertia_kg_m2": 0.08749904970148134,
+     "t_s": 0.3
+    },
+    {
+     "badge": "VERIFIED",
+     "burnt_fraction": 0.35,
+     "cg_x_m": 1.1727312709350846,
+     "cna": 20.39820377054547,
+     "cp_x_m": 1.2605072592691426,
+     "mach": 0.3,
+     "margin_cal": 1.595927060619238,
+     "mass_kg": 0.6140938959699058,
+     "pitch_inertia_kg_m2": 0.08717944364935633,
+     "t_s": 0.35
+    },
+    {
+     "badge": "VERIFIED",
+     "burnt_fraction": 0.4,
+     "cg_x_m": 1.1702477609125266,
+     "cna": 20.39820377054547,
+     "cp_x_m": 1.2605072592691426,
+     "mach": 0.3,
+     "margin_cal": 1.6410817883021103,
+     "mass_kg": 0.6064588959699059,
+     "pitch_inertia_kg_m2": 0.08685244840561648,
+     "t_s": 0.4
+    },
+    {
+     "badge": "VERIFIED",
+     "burnt_fraction": 0.45,
+     "cg_x_m": 1.167700921423159,
+     "cna": 20.39820377054547,
+     "cp_x_m": 1.2605072592691426,
+     "mach": 0.3,
+     "margin_cal": 1.6873879608360651,
+     "mass_kg": 0.5988238959699059,
+     "pitch_inertia_kg_m2": 0.08651778133385557,
+     "t_s": 0.45
+    },
+    {
+     "badge": "VERIFIED",
+     "burnt_fraction": 0.5,
+     "cg_x_m": 1.1650882988325402,
+     "cna": 20.39820377054547,
+     "cp_x_m": 1.2605072592691426,
+     "mach": 0.3,
+     "margin_cal": 1.7348901897564086,
+     "mass_kg": 0.5911888959699059,
+     "pitch_inertia_kg_m2": 0.0861751451970618,
+     "t_s": 0.5
+    },
+    {
+     "badge": "VERIFIED",
+     "burnt_fraction": 0.55,
+     "cg_x_m": 1.1624073110965003,
+     "cna": 20.39820377054547,
+     "cp_x_m": 1.2605072592691426,
+     "mach": 0.3,
+     "margin_cal": 1.7836354213207697,
+     "mass_kg": 0.5835538959699058,
+     "pitch_inertia_kg_m2": 0.08582422720247376,
+     "t_s": 0.55
+    },
+    {
+     "badge": "VERIFIED",
+     "burnt_fraction": 0.6,
+     "cg_x_m": 1.1596552392494583,
+     "cna": 20.39820377054547,
+     "cp_x_m": 1.2605072592691426,
+     "mach": 0.3,
+     "margin_cal": 1.8336730912669872,
+     "mass_kg": 0.575918895969906,
+     "pitch_inertia_kg_m2": 0.08546469797046156,
+     "t_s": 0.6
+    },
+    {
+     "badge": "VERIFIED",
+     "burnt_fraction": 0.65,
+     "cg_x_m": 1.156829218206597,
+     "cna": 20.39820377054547,
+     "cp_x_m": 1.2605072592691426,
+     "mach": 0.3,
+     "margin_cal": 1.8850552920462862,
+     "mass_kg": 0.5682838959699059,
+     "pitch_inertia_kg_m2": 0.08509621042028864,
+     "t_s": 0.65
+    },
+    {
+     "badge": "VERIFIED",
+     "burnt_fraction": 0.7,
+     "cg_x_m": 1.153926226814494,
+     "cna": 20.39820377054547,
+     "cp_x_m": 1.2605072592691426,
+     "mach": 0.3,
+     "margin_cal": 1.9378369537208828,
+     "mass_kg": 0.5606488959699059,
+     "pitch_inertia_kg_m2": 0.08471839856483018,
+     "t_s": 0.7
+    },
+    {
+     "badge": "VERIFIED",
+     "burnt_fraction": 0.75,
+     "cg_x_m": 1.150943077077582,
+     "cna": 20.39820377054547,
+     "cp_x_m": 1.2605072592691426,
+     "mach": 0.3,
+     "margin_cal": 1.9920760398465587,
+     "mass_kg": 0.5530138959699059,
+     "pitch_inertia_kg_m2": 0.08433087620544971,
+     "t_s": 0.75
+    },
+    {
+     "badge": "VERIFIED",
+     "burnt_fraction": 0.8,
+     "cg_x_m": 1.1478764024796615,
+     "cna": 20.39820377054547,
+     "cp_x_m": 1.2605072592691426,
+     "mach": 0.3,
+     "margin_cal": 2.047833759808748,
+     "mass_kg": 0.545378895969906,
+     "pitch_inertia_kg_m2": 0.08393323551724978,
+     "t_s": 0.8
+    },
+    {
+     "badge": "VERIFIED",
+     "burnt_fraction": 0.85,
+     "cg_x_m": 1.1447226453105375,
+     "cna": 20.39820377054547,
+     "cp_x_m": 1.2605072592691426,
+     "mach": 0.3,
+     "margin_cal": 2.105174799247367,
+     "mass_kg": 0.5377438959699059,
+     "pitch_inertia_kg_m2": 0.08352504551380105,
+     "t_s": 0.85
+    },
+    {
+     "badge": "VERIFIED",
+     "burnt_fraction": 0.9,
+     "cg_x_m": 1.1414780428974671,
+     "cna": 20.39820377054547,
+     "cp_x_m": 1.2605072592691426,
+     "mach": 0.3,
+     "margin_cal": 2.1641675703941003,
+     "mass_kg": 0.5301088959699058,
+     "pitch_inertia_kg_m2": 0.08310585037919925,
+     "t_s": 0.9
+    },
+    {
+     "badge": "VERIFIED",
+     "burnt_fraction": 0.95,
+     "cg_x_m": 1.1381386126293982,
+     "cna": 20.39820377054547,
+     "cp_x_m": 1.2605072592691426,
+     "mach": 0.3,
+     "margin_cal": 2.22488448435899,
+     "mass_kg": 0.5224738959699059,
+     "pitch_inertia_kg_m2": 0.08267516765387847,
+     "t_s": 0.95
+    },
+    {
+     "badge": "VERIFIED",
+     "burnt_fraction": 1.0,
+     "cg_x_m": 1.1347001356486728,
+     "cna": 20.39820377054547,
+     "cp_x_m": 1.2605072592691426,
+     "mach": 0.3,
+     "margin_cal": 2.2874022476449065,
+     "mass_kg": 0.514838895969906,
+     "pitch_inertia_kg_m2": 0.08223248625899933,
+     "t_s": 1.0
+    }
+   ]
+  },
+  "warnings": []
+ },
+ "design": {
+  "configurations": [],
+  "rocket": {
+   "appearance": {
+    "color": "",
+    "opacity": 1.0
+   },
+   "children": [
+    {
+     "appearance": {
+      "color": "",
+      "opacity": 1.0
+     },
+     "children": [
+      {
+       "aft_radius_auto": false,
+       "aft_radius_m": 0.0275,
+       "aft_shoulder": {
+        "capped": false,
+        "length": 0.055,
+        "radius": 0.027,
+        "thickness": 0.001
+       },
+       "appearance": {
+        "color": "",
+        "opacity": 1.0
+       },
+       "children": [],
+       "clipped": true,
+       "comment": "",
+       "filled": false,
+       "finish": "normal",
+       "flipped": false,
+       "hidden": false,
+       "id": "b569676e-7374-4a76-bd10-3420fdaf8175",
+       "length_m": 0.22,
+       "locked": false,
+       "material": {
+        "density": 689.0,
+        "name": "Cardboard, 0.689 g/cm3, bulk",
+        "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database",
+        "type": "bulk"
+       },
+       "name": "Nose cone",
+       "overrides": {
+        "cd": null,
+        "cd_subtree": false,
+        "cg_m": null,
+        "cg_subtree": false,
+        "mass_kg": null,
+        "mass_subtree": false
+       },
+       "preset": null,
+       "shape": "ogive",
+       "shape_param": 1.0,
+       "thickness_m": 0.002,
+       "type": "nose_cone"
+      },
+      {
+       "appearance": {
+        "color": "",
+        "opacity": 1.0
+       },
+       "children": [
+        {
+         "appearance": {
+          "color": "",
+          "opacity": 1.0
+         },
+         "cd": 0.8,
+         "cd_auto": true,
+         "children": [],
+         "comment": "",
+         "deploy": {
+          "altitude_m": 0.0,
+          "delay_s": 0.0,
+          "event": "apogee"
+         },
+         "deploy_by_config": {},
+         "diameter_m": 0.3,
+         "hidden": false,
+         "id": "e64259ef-8d79-4a9d-a3db-c2c421a617b4",
+         "line_count": 6,
+         "line_length_m": 0.3,
+         "line_material": {
+          "density": 0.0,
+          "name": "",
+          "source": "",
+          "type": "bulk"
+         },
+         "locked": false,
+         "material": {
+          "density": 0.0,
+          "name": "",
+          "source": "",
+          "type": "bulk"
+         },
+         "name": "Drogue",
+         "overrides": {
+          "cd": null,
+          "cd_subtree": false,
+          "cg_m": null,
+          "cg_subtree": false,
+          "mass_kg": null,
+          "mass_subtree": false
+         },
+         "packed_length_m": 0.053,
+         "packed_radius_auto": false,
+         "packed_radius_m": 0.02385,
+         "position": {
+          "method": "top",
+          "offset": 0.0
+         },
+         "preset": null,
+         "radial_direction_rad": 0.0,
+         "radial_position_m": 0.0,
+         "type": "parachute"
+        }
+       ],
+       "comment": "",
+       "filled": false,
+       "finish": "normal",
+       "hidden": false,
+       "id": "4bea9be7-6f26-47fe-ad28-2502fb52a72a",
+       "length_m": 0.3,
+       "locked": false,
+       "material": {
+        "density": 0.0,
+        "name": "",
+        "source": "",
+        "type": "bulk"
+       },
+       "motor_mount": null,
+       "name": "Drogue bay",
+       "outer_radius_auto": false,
+       "outer_radius_m": 0.0275,
+       "overrides": {
+        "cd": null,
+        "cd_subtree": false,
+        "cg_m": null,
+        "cg_subtree": false,
+        "mass_kg": null,
+        "mass_subtree": false
+       },
+       "preset": null,
+       "thickness_m": 0.001,
+       "type": "body_tube"
+      },
+      {
+       "appearance": {
+        "color": "",
+        "opacity": 1.0
+       },
+       "children": [
+        {
+         "appearance": {
+          "color": "",
+          "opacity": 1.0
+         },
+         "children": [],
+         "cluster": "single",
+         "cluster_rotation_rad": 0.0,
+         "cluster_scale": 1.0,
+         "comment": "",
+         "hidden": false,
+         "id": "7add017e-00cf-4083-83ee-a4d2557229c7",
+         "instance_count": 1,
+         "instance_separation_m": 0.0,
+         "length_m": 0.25,
+         "locked": false,
+         "material": {
+          "density": 689.0,
+          "name": "Cardboard, 0.689 g/cm3, bulk",
+          "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database",
+          "type": "bulk"
+         },
+         "motor_mount": {
+          "ignition_delay_s": 0.0,
+          "ignition_event": "automatic",
+          "motors": {},
+          "overhang_m": 0.0
+         },
+         "name": "Motor mount",
+         "outer_radius_m": 0.0195,
+         "overrides": {
+          "cd": null,
+          "cd_subtree": false,
+          "cg_m": null,
+          "cg_subtree": false,
+          "mass_kg": null,
+          "mass_subtree": false
+         },
+         "position": {
+          "method": "bottom",
+          "offset": 0.0
+         },
+         "preset": null,
+         "radial_direction_rad": 0.0,
+         "radial_position_m": 0.0,
+         "thickness_m": 0.0005,
+         "type": "inner_tube"
+        },
+        {
+         "airfoil": null,
+         "angle_offset_rad": 0.0,
+         "appearance": {
+          "color": "",
+          "opacity": 1.0
+         },
+         "cant_rad": 0.0,
+         "children": [],
+         "comment": "",
+         "cross_section": "square",
+         "fillet_material": {
+          "density": 0.0,
+          "name": "",
+          "source": "",
+          "type": "bulk"
+         },
+         "fillet_radius_m": 0.0,
+         "fin_count": 3,
+         "finish": "normal",
+         "hidden": false,
+         "id": "5ff2931e-73af-4dcf-96bd-54c2a403fdb0",
+         "instance_count": 1,
+         "locked": false,
+         "material": {
+          "density": 680.8,
+          "name": "Birch, bulk",
+          "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database",
+          "type": "bulk"
+         },
+         "name": "Trapezoidal fins",
+         "overrides": {
+          "cd": null,
+          "cd_subtree": false,
+          "cg_m": null,
+          "cg_subtree": false,
+          "mass_kg": null,
+          "mass_subtree": false
+         },
+         "position": {
+          "method": "bottom",
+          "offset": 0.0
+         },
+         "preset": null,
+         "root_chord_m": 0.15,
+         "span_m": 0.095,
+         "sweep_m": 0.09,
+         "tab": {
+          "height": 0.0,
+          "length": 0.0,
+          "position": {
+           "method": "middle",
+           "offset": 0.0
+          }
+         },
+         "thickness_m": 0.003,
+         "tip_chord_m": 0.06,
+         "type": "trapezoid_fins"
+        },
+        {
+         "appearance": {
+          "color": "",
+          "opacity": 1.0
+         },
+         "cd": 0.8,
+         "cd_auto": true,
+         "children": [],
+         "comment": "",
+         "deploy": {
+          "altitude_m": 150.0,
+          "delay_s": 0.0,
+          "event": "altitude"
+         },
+         "deploy_by_config": {},
+         "diameter_m": 0.9,
+         "hidden": false,
+         "id": "359e6138-ca87-4c1f-9a03-8c13a5444af4",
+         "line_count": 6,
+         "line_length_m": 0.3,
+         "line_material": {
+          "density": 0.0,
+          "name": "",
+          "source": "",
+          "type": "bulk"
+         },
+         "locked": false,
+         "material": {
+          "density": 0.067,
+          "name": "Ripstop nylon",
+          "source": "OpenRocket 24.12 default material, value as stored in its .ork files (read as data)",
+          "type": "surface"
+         },
+         "name": "Main",
+         "overrides": {
+          "cd": null,
+          "cd_subtree": false,
+          "cg_m": null,
+          "cg_subtree": false,
+          "mass_kg": null,
+          "mass_subtree": false
+         },
+         "packed_length_m": 0.053,
+         "packed_radius_auto": false,
+         "packed_radius_m": 0.02385,
+         "position": {
+          "method": "top",
+          "offset": 0.03
+         },
+         "preset": null,
+         "radial_direction_rad": 0.0,
+         "radial_position_m": 0.0,
+         "type": "parachute"
+        }
+       ],
+       "comment": "",
+       "filled": false,
+       "finish": "normal",
+       "hidden": false,
+       "id": "697602aa-bbf0-4830-87d8-5de455d1ae7d",
+       "length_m": 0.95,
+       "locked": false,
+       "material": {
+        "density": 689.0,
+        "name": "Cardboard, 0.689 g/cm3, bulk",
+        "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database",
+        "type": "bulk"
+       },
+       "motor_mount": null,
+       "name": "Body tube",
+       "outer_radius_auto": false,
+       "outer_radius_m": 0.0275,
+       "overrides": {
+        "cd": null,
+        "cd_subtree": false,
+        "cg_m": null,
+        "cg_subtree": false,
+        "mass_kg": null,
+        "mass_subtree": false
+       },
+       "preset": null,
+       "thickness_m": 0.001,
+       "type": "body_tube"
+      }
+     ],
+     "comment": "",
+     "hidden": false,
+     "id": "5b8dc1bc-61e5-4ccf-8e60-d5f98cfbef00",
+     "locked": false,
+     "name": "Sustainer",
+     "overrides": {
+      "cd": null,
+      "cd_subtree": false,
+      "cg_m": null,
+      "cg_subtree": false,
+      "mass_kg": null,
+      "mass_subtree": false
+     },
+     "preset": null,
+     "separation": {
+      "delay_s": 0.0,
+      "event": "upperignition"
+     },
+     "type": "stage"
+    }
+   ],
+   "comment": "",
+   "designer": "",
+   "hidden": false,
+   "id": "8d67e4fe-6d5d-4759-81cc-4a60a6a57d1a",
+   "locked": false,
+   "name": "New rocket",
+   "overrides": {
+    "cd": null,
+    "cd_subtree": false,
+    "cg_m": null,
+    "cg_subtree": false,
+    "mass_kg": null,
+    "mass_subtree": false
+   },
+   "preset": null,
+   "reference": {
+    "length_m": 0.0,
+    "type": "maximum"
+   },
+   "revision": "",
+   "type": "rocket"
+  },
+  "schema": 1,
+  "source": {
+   "kind": "new"
+  }
+ },
+ "device_ids": [
+  "e64259ef-8d79-4a9d-a3db-c2c421a617b4",
+  "359e6138-ca87-4c1f-9a03-8c13a5444af4"
+ ],
+ "engine": "6dof",
+ "env": {
+  "atmosphere": {
+   "model": "isa"
+  },
+  "rail": {
+   "heading_deg": 0.0,
+   "inclination_deg": 88.0,
+   "length_m": 2.0
+  },
+  "site": {
+   "elevation_m": 0.0,
+   "latitude_deg": null,
+   "longitude_deg": null
+  },
+  "wind": {
+   "levels": [
+    {
+     "from_deg": 270.0,
+     "height_agl_m": 0.0,
+     "speed_m_s": 4.0
+    },
+    {
+     "from_deg": 260.0,
+     "height_agl_m": 300.0,
+     "speed_m_s": 6.0
+    },
+    {
+     "from_deg": 250.0,
+     "height_agl_m": 1000.0,
+     "speed_m_s": 9.0
+    }
+   ]
+  }
+ },
+ "flight_inputs": {
+  "configuration": null,
+  "drag": {
+   "cd": null,
+   "power_off": null,
+   "power_on": null,
+   "source": "aero"
+  },
+  "engine": "6dof",
+  "failure": {
+   "early_deploy_t_s": null,
+   "enabled": false,
+   "modes": null,
+   "motor_fail_t_s": null
+  },
+  "integrator": {
+   "max_step_s": null,
+   "max_time_s": 600.0,
+   "rtol": 1e-06
+  },
+  "motor": {
+   "source": "motor_library"
+  },
+  "sensors": {
+   "noise_corr": 0.0,
+   "noise_mean_Pa": 0.0,
+   "noise_sd_Pa": 0.0,
+   "sampling_rate_hz": 100.0,
+   "seed": 42
+  }
+ },
+ "ml": {
+  "active": "c1",
+  "class_implementation": "rocketstudio.units.format.motor_class",
+  "configurations": [
+   {
+    "class": "H",
+    "id": "c1",
+    "name": "Default",
+    "stages": [
+     {
+      "class": "H",
+      "index": 1,
+      "mounts": [
+       {
+        "average_thrust_N": 149.35742384846847,
+        "badge": null,
+        "burn_time_s": 1.2961,
+        "class": "H",
+        "class_designation": "H 149",
+        "count": 1,
+        "designation": "GEN-H",
+        "diameter_m": 0.038,
+        "ejection_delay": 6.0,
+        "ignition_delay_s": 0.0,
+        "length_m": 0.2,
+        "licence": "app",
+        "manufacturer": "Generic",
+        "motor": "generic-h",
+        "motor_class": "H",
+        "motor_total_impulse_Ns": 193.58215705,
+        "name": "7add017e-00cf-4083-83ee-a4d2557229c7",
+        "origin": "generic",
+        "peak_thrust_N": 157.866,
+        "propellant_mass_kg": 0.1527,
+        "thrust_curve": [
+         [
+          0.0,
+          0.0
+         ],
+         [
+          0.0004,
+          12.422
+         ],
+         [
+          0.001,
+          86.175
+         ],
+         [
+          0.0017,
+          112.604
+         ],
+         [
+          0.0027,
+          124.261
+         ],
+         [
+          0.0078,
+          129.102
+         ],
+         [
+          0.054,
+          132.487
+         ],
+         [
+          0.1388,
+          138.131
+         ],
+         [
+          0.2288,
+          143.337
+         ],
+         [
+          0.3214,
+          147.859
+         ],
+         [
+          0.4114,
+          151.448
+         ],
+         [
+          0.5015,
+          154.242
+         ],
+         [
+          0.5864,
+          156.149
+         ],
+         [
+          0.6765,
+          157.403
+         ],
+         [
+          0.7743,
+          157.866
+         ],
+         [
+          0.8515,
+          157.573
+         ],
+         [
+          0.9338,
+          156.618
+         ],
+         [
+          1.0188,
+          154.941
+         ],
+         [
+          1.0676,
+          153.655
+         ],
+         [
+          1.1165,
+          152.136
+         ],
+         [
+          1.2066,
+          148.725
+         ],
+         [
+          1.2786,
+          145.424
+         ],
+         [
+          1.2837,
+          145.169
+         ],
+         [
+          1.2863,
+          145.04
+         ],
+         [
+          1.2868,
+          128.209
+         ],
+         [
+          1.2879,
+          99.198
+         ],
+         [
+          1.2889,
+          75.446
+         ],
+         [
+          1.29,
+          56.0
+         ],
+         [
+          1.291,
+          40.079
+         ],
+         [
+          1.2921,
+          27.044
+         ],
+         [
+          1.2931,
+          16.371
+         ],
+         [
+          1.2948,
+          3.157
+         ],
+         [
+          1.2961,
+          0.0
+         ]
+        ],
+        "total_impulse_Ns": 193.58215705,
+        "total_mass_kg": 0.4027
+       }
+      ],
+      "name": "Stage 1",
+      "total_impulse_Ns": 193.58215705
+     }
+    ],
+    "total_impulse_Ns": 193.58215705
+   }
+  ],
+  "note": "Cluster thrust = count x motor thrust (identical motors lit together); stage and configuration totals add the clusters. Burn times and delays are per mount."
+ },
+ "n_layers": 3,
+ "rows": [
+  {
+   "dist": "normal",
+   "help": "every wind layer's speed times a factor: one factor for all layers (scale) or one per layer",
+   "id": "wind_speed",
+   "items": "layers",
+   "kind": "scale",
+   "label": "Wind speed",
+   "mode": "scale",
+   "nominal": [
+    "4 m/s at 0 m",
+    "6 m/s at 300 m",
+    "9 m/s at 1000 m"
+   ],
+   "on": true,
+   "sd": 0.2,
+   "unit": "1"
+  },
+  {
+   "dist": "normal",
+   "help": "degrees added to every layer's direction: one offset for all layers (scale) or one per layer",
+   "id": "wind_direction",
+   "items": "layers",
+   "kind": "delta",
+   "label": "Wind direction",
+   "mode": "scale",
+   "nominal": [
+    "270 deg at 0 m",
+    "260 deg at 300 m",
+    "250 deg at 1000 m"
+   ],
+   "on": true,
+   "sd": 10.0,
+   "unit": "deg"
+  },
+  {
+   "dist": "normal",
+   "help": "the thrust curve times a factor: total impulse times the factor, the same propellant",
+   "id": "thrust_scale",
+   "items": null,
+   "kind": "scale",
+   "label": "Thrust (total impulse)",
+   "nominal": "193.58 N s",
+   "on": true,
+   "sd": 0.02,
+   "unit": "1"
+  },
+  {
+   "dist": "normal",
+   "help": "the burn stretched by a factor with the thrust divided by it: the same total impulse",
+   "id": "burn_time",
+   "items": null,
+   "kind": "scale",
+   "label": "Burn time",
+   "nominal": "1.296 s",
+   "on": true,
+   "sd": 0.03,
+   "unit": "1"
+  },
+  {
+   "dist": "normal",
+   "help": "both Cd(Mach) tables (power off and on) times a factor",
+   "id": "drag_scale",
+   "items": null,
+   "kind": "scale",
+   "label": "Drag",
+   "nominal": "aerodynamics' Cd(Mach)",
+   "on": true,
+   "sd": 0.05,
+   "unit": "1"
+  },
+  {
+   "dist": "normal",
+   "help": "kilograms added to the rocket without its motors; its inertia about its own CG is kept",
+   "id": "structure_mass",
+   "items": null,
+   "kind": "delta",
+   "label": "Mass (without motors)",
+   "nominal": "0.2648 kg",
+   "on": true,
+   "sd": 0.005296777919398118,
+   "sd_rule": "2 % of the structure mass",
+   "unit": "kg"
+  },
+  {
+   "dist": "normal",
+   "help": "metres the CG of the rocket without its motors moves aft (+) or forward (-)",
+   "id": "structure_cg",
+   "items": null,
+   "kind": "delta",
+   "label": "CG (without motors)",
+   "nominal": "0.9126 m",
+   "on": true,
+   "sd": 0.00735,
+   "sd_rule": "0.5 % of the rocket length",
+   "unit": "m"
+  },
+  {
+   "dist": "normal",
+   "help": "degrees added to the rail's inclination (past 90 deg it leans the other way)",
+   "id": "rail_inclination",
+   "items": null,
+   "kind": "delta",
+   "label": "Rail inclination",
+   "nominal": "88 deg",
+   "on": true,
+   "sd": 0.5,
+   "unit": "deg"
+  },
+  {
+   "dist": "normal",
+   "help": "degrees added to the rail's heading, clockwise from North",
+   "id": "rail_heading",
+   "items": null,
+   "kind": "delta",
+   "label": "Launch heading (rail)",
+   "nominal": "0 deg",
+   "on": true,
+   "sd": 2.0,
+   "unit": "deg"
+  },
+  {
+   "dist": "normal",
+   "help": "degrees added to every fin set's cant",
+   "id": "fin_cant",
+   "items": null,
+   "kind": "delta",
+   "label": "Fin cant",
+   "nominal": "each fin set's cant",
+   "on": false,
+   "sd": 0.1,
+   "unit": "deg"
+  },
+  {
+   "dist": "normal",
+   "help": "each recovery device's drag area times its own factor",
+   "id": "chute_cd",
+   "items": "devices",
+   "kind": "scale",
+   "label": "Parachute Cd",
+   "nominal": [
+    "Drogue: Cd S 0.0565 m2",
+    "Main: Cd S 0.509 m2"
+   ],
+   "on": true,
+   "sd": 0.05,
+   "unit": "1"
+  },
+  {
+   "dist": "normal",
+   "help": "seconds added to each device's delay (never below 0)",
+   "id": "chute_delay",
+   "items": "devices",
+   "kind": "delta",
+   "label": "Deployment delay",
+   "nominal": [
+    "Drogue: 0 s",
+    "Main: 0 s"
+   ],
+   "on": true,
+   "sd": 0.1,
+   "unit": "s"
+  }
+ ],
+ "seed": 42,
+ "test": {
+  "hang": [
+   3
+  ]
+ },
+ "version": 1,
+ "watchdog_s": 30.0,
+ "ci": {
+  "run_id": "51601306045",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "941894766ba38743cc5e2c746d8eddce844a443f",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
