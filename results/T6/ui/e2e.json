@@ -1,0 +1,1627 @@
+{
+ "source": "github-windows-webview2",
+ "date": "2026-12-24T06:41:54.855Z",
+ "origin_port": 56670,
+ "screenshots": [
+  {
+   "theme": "dark",
+   "w": 1280,
+   "h": 720,
+   "dpr": 1,
+   "file": "gallery_dark_1280x720.png",
+   "components_visible": {
+    "UX-C1": true,
+    "UX-C2": true,
+    "UX-C3": true,
+    "UX-C4": true,
+    "UX-C5": true,
+    "UX-C6": true,
+    "UX-C7": true,
+    "UX-C8": true,
+    "UX-C9": true,
+    "UX-C10": true,
+    "UX-C11": true,
+    "UX-C12": true,
+    "UX-C13": true,
+    "UX-C14": true,
+    "UX-C15": true,
+    "UX-C16": true,
+    "UX-C17": true,
+    "UX-C18": true,
+    "UX-C19": true
+   },
+   "sidebar_px": 64,
+   "overflow_x": false,
+   "kpi_font_px": 28,
+   "inner": [
+    1280,
+    720
+   ],
+   "console_errors": [],
+   "full_height": 5412
+  },
+  {
+   "theme": "dark",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "file": "gallery_dark_1536x864.png",
+   "components_visible": {
+    "UX-C1": true,
+    "UX-C2": true,
+    "UX-C3": true,
+    "UX-C4": true,
+    "UX-C5": true,
+    "UX-C6": true,
+    "UX-C7": true,
+    "UX-C8": true,
+    "UX-C9": true,
+    "UX-C10": true,
+    "UX-C11": true,
+    "UX-C12": true,
+    "UX-C13": true,
+    "UX-C14": true,
+    "UX-C15": true,
+    "UX-C16": true,
+    "UX-C17": true,
+    "UX-C18": true,
+    "UX-C19": true
+   },
+   "sidebar_px": 240,
+   "overflow_x": false,
+   "kpi_font_px": 28,
+   "inner": [
+    1536,
+    864
+   ],
+   "console_errors": [],
+   "full_height": 4798
+  },
+  {
+   "theme": "dark",
+   "w": 1920,
+   "h": 1080,
+   "dpr": 1,
+   "file": "gallery_dark_1920x1080.png",
+   "components_visible": {
+    "UX-C1": true,
+    "UX-C2": true,
+    "UX-C3": true,
+    "UX-C4": true,
+    "UX-C5": true,
+    "UX-C6": true,
+    "UX-C7": true,
+    "UX-C8": true,
+    "UX-C9": true,
+    "UX-C10": true,
+    "UX-C11": true,
+    "UX-C12": true,
+    "UX-C13": true,
+    "UX-C14": true,
+    "UX-C15": true,
+    "UX-C16": true,
+    "UX-C17": true,
+    "UX-C18": true,
+    "UX-C19": true
+   },
+   "sidebar_px": 240,
+   "overflow_x": false,
+   "kpi_font_px": 28,
+   "inner": [
+    1920,
+    1080
+   ],
+   "console_errors": [],
+   "full_height": 4764
+  },
+  {
+   "theme": "light",
+   "w": 1280,
+   "h": 720,
+   "dpr": 1,
+   "file": "gallery_light_1280x720.png",
+   "components_visible": {
+    "UX-C1": true,
+    "UX-C2": true,
+    "UX-C3": true,
+    "UX-C4": true,
+    "UX-C5": true,
+    "UX-C6": true,
+    "UX-C7": true,
+    "UX-C8": true,
+    "UX-C9": true,
+    "UX-C10": true,
+    "UX-C11": true,
+    "UX-C12": true,
+    "UX-C13": true,
+    "UX-C14": true,
+    "UX-C15": true,
+    "UX-C16": true,
+    "UX-C17": true,
+    "UX-C18": true,
+    "UX-C19": true
+   },
+   "sidebar_px": 64,
+   "overflow_x": false,
+   "kpi_font_px": 28,
+   "inner": [
+    1280,
+    720
+   ],
+   "console_errors": [],
+   "full_height": 5412
+  },
+  {
+   "theme": "light",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "file": "gallery_light_1536x864.png",
+   "components_visible": {
+    "UX-C1": true,
+    "UX-C2": true,
+    "UX-C3": true,
+    "UX-C4": true,
+    "UX-C5": true,
+    "UX-C6": true,
+    "UX-C7": true,
+    "UX-C8": true,
+    "UX-C9": true,
+    "UX-C10": true,
+    "UX-C11": true,
+    "UX-C12": true,
+    "UX-C13": true,
+    "UX-C14": true,
+    "UX-C15": true,
+    "UX-C16": true,
+    "UX-C17": true,
+    "UX-C18": true,
+    "UX-C19": true
+   },
+   "sidebar_px": 240,
+   "overflow_x": false,
+   "kpi_font_px": 28,
+   "inner": [
+    1536,
+    864
+   ],
+   "console_errors": [],
+   "full_height": 4798
+  },
+  {
+   "theme": "light",
+   "w": 1920,
+   "h": 1080,
+   "dpr": 1,
+   "file": "gallery_light_1920x1080.png",
+   "components_visible": {
+    "UX-C1": true,
+    "UX-C2": true,
+    "UX-C3": true,
+    "UX-C4": true,
+    "UX-C5": true,
+    "UX-C6": true,
+    "UX-C7": true,
+    "UX-C8": true,
+    "UX-C9": true,
+    "UX-C10": true,
+    "UX-C11": true,
+    "UX-C12": true,
+    "UX-C13": true,
+    "UX-C14": true,
+    "UX-C15": true,
+    "UX-C16": true,
+    "UX-C17": true,
+    "UX-C18": true,
+    "UX-C19": true
+   },
+   "sidebar_px": 240,
+   "overflow_x": false,
+   "kpi_font_px": 28,
+   "inner": [
+    1920,
+    1080
+   ],
+   "console_errors": [],
+   "full_height": 4764
+  },
+  {
+   "theme": "hc-dark",
+   "w": 1280,
+   "h": 720,
+   "dpr": 1,
+   "file": "gallery_hc-dark_1280x720.png",
+   "components_visible": {
+    "UX-C1": true,
+    "UX-C2": true,
+    "UX-C3": true,
+    "UX-C4": true,
+    "UX-C5": true,
+    "UX-C6": true,
+    "UX-C7": true,
+    "UX-C8": true,
+    "UX-C9": true,
+    "UX-C10": true,
+    "UX-C11": true,
+    "UX-C12": true,
+    "UX-C13": true,
+    "UX-C14": true,
+    "UX-C15": true,
+    "UX-C16": true,
+    "UX-C17": true,
+    "UX-C18": true,
+    "UX-C19": true
+   },
+   "sidebar_px": 64,
+   "overflow_x": false,
+   "kpi_font_px": 28,
+   "inner": [
+    1280,
+    720
+   ],
+   "console_errors": [],
+   "full_height": 5412
+  },
+  {
+   "theme": "hc-dark",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "file": "gallery_hc-dark_1536x864.png",
+   "components_visible": {
+    "UX-C1": true,
+    "UX-C2": true,
+    "UX-C3": true,
+    "UX-C4": true,
+    "UX-C5": true,
+    "UX-C6": true,
+    "UX-C7": true,
+    "UX-C8": true,
+    "UX-C9": true,
+    "UX-C10": true,
+    "UX-C11": true,
+    "UX-C12": true,
+    "UX-C13": true,
+    "UX-C14": true,
+    "UX-C15": true,
+    "UX-C16": true,
+    "UX-C17": true,
+    "UX-C18": true,
+    "UX-C19": true
+   },
+   "sidebar_px": 240,
+   "overflow_x": false,
+   "kpi_font_px": 28,
+   "inner": [
+    1536,
+    864
+   ],
+   "console_errors": [],
+   "full_height": 4798
+  },
+  {
+   "theme": "hc-dark",
+   "w": 1920,
+   "h": 1080,
+   "dpr": 1,
+   "file": "gallery_hc-dark_1920x1080.png",
+   "components_visible": {
+    "UX-C1": true,
+    "UX-C2": true,
+    "UX-C3": true,
+    "UX-C4": true,
+    "UX-C5": true,
+    "UX-C6": true,
+    "UX-C7": true,
+    "UX-C8": true,
+    "UX-C9": true,
+    "UX-C10": true,
+    "UX-C11": true,
+    "UX-C12": true,
+    "UX-C13": true,
+    "UX-C14": true,
+    "UX-C15": true,
+    "UX-C16": true,
+    "UX-C17": true,
+    "UX-C18": true,
+    "UX-C19": true
+   },
+   "sidebar_px": 240,
+   "overflow_x": false,
+   "kpi_font_px": 28,
+   "inner": [
+    1920,
+    1080
+   ],
+   "console_errors": [],
+   "full_height": 4764
+  },
+  {
+   "theme": "hc-light",
+   "w": 1280,
+   "h": 720,
+   "dpr": 1,
+   "file": "gallery_hc-light_1280x720.png",
+   "components_visible": {
+    "UX-C1": true,
+    "UX-C2": true,
+    "UX-C3": true,
+    "UX-C4": true,
+    "UX-C5": true,
+    "UX-C6": true,
+    "UX-C7": true,
+    "UX-C8": true,
+    "UX-C9": true,
+    "UX-C10": true,
+    "UX-C11": true,
+    "UX-C12": true,
+    "UX-C13": true,
+    "UX-C14": true,
+    "UX-C15": true,
+    "UX-C16": true,
+    "UX-C17": true,
+    "UX-C18": true,
+    "UX-C19": true
+   },
+   "sidebar_px": 64,
+   "overflow_x": false,
+   "kpi_font_px": 28,
+   "inner": [
+    1280,
+    720
+   ],
+   "console_errors": [],
+   "full_height": 5412
+  },
+  {
+   "theme": "hc-light",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "file": "gallery_hc-light_1536x864.png",
+   "components_visible": {
+    "UX-C1": true,
+    "UX-C2": true,
+    "UX-C3": true,
+    "UX-C4": true,
+    "UX-C5": true,
+    "UX-C6": true,
+    "UX-C7": true,
+    "UX-C8": true,
+    "UX-C9": true,
+    "UX-C10": true,
+    "UX-C11": true,
+    "UX-C12": true,
+    "UX-C13": true,
+    "UX-C14": true,
+    "UX-C15": true,
+    "UX-C16": true,
+    "UX-C17": true,
+    "UX-C18": true,
+    "UX-C19": true
+   },
+   "sidebar_px": 240,
+   "overflow_x": false,
+   "kpi_font_px": 28,
+   "inner": [
+    1536,
+    864
+   ],
+   "console_errors": [],
+   "full_height": 4798
+  },
+  {
+   "theme": "hc-light",
+   "w": 1920,
+   "h": 1080,
+   "dpr": 1,
+   "file": "gallery_hc-light_1920x1080.png",
+   "components_visible": {
+    "UX-C1": true,
+    "UX-C2": true,
+    "UX-C3": true,
+    "UX-C4": true,
+    "UX-C5": true,
+    "UX-C6": true,
+    "UX-C7": true,
+    "UX-C8": true,
+    "UX-C9": true,
+    "UX-C10": true,
+    "UX-C11": true,
+    "UX-C12": true,
+    "UX-C13": true,
+    "UX-C14": true,
+    "UX-C15": true,
+    "UX-C16": true,
+    "UX-C17": true,
+    "UX-C18": true,
+    "UX-C19": true
+   },
+   "sidebar_px": 240,
+   "overflow_x": false,
+   "kpi_font_px": 28,
+   "inner": [
+    1920,
+    1080
+   ],
+   "console_errors": [],
+   "full_height": 4764
+  }
+ ],
+ "extras": [
+  "page_home_dark_1536x864.png",
+  "page_solid_dark_1536x864.png",
+  "page_flight_dark_1536x864.png",
+  "page_hybrid_dark_1536x864.png",
+  "page_home_light_1536x864.png",
+  "page_solid_light_1536x864.png",
+  "page_flight_light_1536x864.png",
+  "page_hybrid_light_1536x864.png"
+ ],
+ "keyboard": {
+  "focusables": 101,
+  "reached": 101,
+  "no_ring": [],
+  "order_violations": [],
+  "steps": [
+   {
+    "name": "skip link moves focus to the content",
+    "ok": true
+   },
+   {
+    "name": "typed unit converts: '300 psi' -> 2.068 MPa",
+    "ok": true,
+    "detail": "2.068"
+   },
+   {
+    "name": "arrow keys step the value (Up +0.1, Shift+Up +1.0 MPa)",
+    "ok": true,
+    "detail": "3.168"
+   },
+   {
+    "name": "Escape reverts an unsaved edit",
+    "ok": true,
+    "detail": "3.168"
+   },
+   {
+    "name": "out-of-range value is refused with a message",
+    "ok": true,
+    "detail": [
+     true,
+     "Out of range: allowed 0.1000 to 30.00 MPa"
+    ]
+   },
+   {
+    "name": "slider moves with arrow keys and updates its box",
+    "ok": true,
+    "detail": [
+     "5",
+     "5.5",
+     "5.5"
+    ]
+   },
+   {
+    "name": "segmented control: arrow selects the next mode",
+    "ok": true,
+    "detail": "Grain definition"
+   },
+   {
+    "name": "combobox: search and pick with the keyboard",
+    "ok": true,
+    "detail": "N2O / paraffin"
+   },
+   {
+    "name": "card collapses and expands from its chevron",
+    "ok": true,
+    "detail": [
+     "false",
+     "true"
+    ]
+   },
+   {
+    "name": "card menu opens, arrows move, Esc closes and returns focus",
+    "ok": true
+   },
+   {
+    "name": "KPI number opens Show calculation; Esc closes",
+    "ok": true,
+    "detail": "Show calculation: Characteristic velocity"
+   },
+   {
+    "name": "verification badge opens the credibility popover (Enter); Esc closes",
+    "ok": true,
+    "detail": "VerifiedThe method has a validation case passing its tolerance, and every input is inside that case's validated range.Me"
+   },
+   {
+    "name": "plot: arrows move the cursor, + zooms, 0 resets",
+    "ok": true,
+    "detail": {
+     "idx": 24,
+     "z": [
+      0.21999999999999997,
+      1.9800000000000002
+     ],
+     "r": [
+      0,
+      2.2
+     ]
+    }
+   },
+   {
+    "name": "plot menu: View as table opens the data table",
+    "ok": true,
+    "detail": {
+     "title": "Thrust: data",
+     "rows": "2,000 of 2,000 rows · 0 selected"
+    }
+   },
+   {
+    "name": "data table: arrows select, Shift extends, header sorts",
+    "ok": true,
+    "detail": [
+     "10,000 of 10,000 rows · 2 selected",
+     "descending"
+    ]
+   },
+   {
+    "name": "editable table: Alt+Down moves a row; paste from Excel adds rows",
+    "ok": true,
+    "detail": {
+     "firstAlt": "300",
+     "n": 4
+    }
+   },
+   {
+    "name": "toasts: error stays, success leaves after 4 s (A15)",
+    "ok": true,
+    "detail": {
+     "err": 1,
+     "ok": 0,
+     "role": "alert"
+    }
+   },
+   {
+    "name": "confirm modal traps focus; Esc closes and returns focus",
+    "ok": true
+   },
+   {
+    "name": "progress: Ctrl+Enter runs the page's primary action, Esc cancels it",
+    "ok": true
+   },
+   {
+    "name": "empty state's primary button is reachable and labelled",
+    "ok": true
+   },
+   {
+    "name": "inspector drawer opens and closes from the keyboard",
+    "ok": true
+   },
+   {
+    "name": "tooltip appears on focus after 400 ms, not over its field",
+    "ok": true,
+    "detail": {
+     "overlap": false,
+     "text": "Throat diameter DtDiameter of the nozzle"
+    }
+   },
+   {
+    "name": "warnings panel: 'Go to' jumps to the input",
+    "ok": true,
+    "detail": "g-throat"
+   },
+   {
+    "name": "± 1σ hides (not dims) when the Monte Carlo result is stale",
+    "ok": true
+   },
+   {
+    "name": "colormap picker: choose a map and reverse it from the keyboard",
+    "ok": true,
+    "detail": "Magma colour scale, reversed"
+   },
+   {
+    "name": "units: Imperial shows psi, SI shows MPa (UX-X5)",
+    "ok": true,
+    "detail": "1,015"
+   },
+   {
+    "name": "? opens the shortcut cheat sheet; Esc closes",
+    "ok": true,
+    "detail": "Keyboard shortcuts"
+   },
+   {
+    "name": "Ctrl+K palette navigates to Settings and back to the gallery",
+    "ok": true,
+    "detail": "#/settings"
+   },
+   {
+    "name": "Ctrl+B collapses and expands the sidebar",
+    "ok": true,
+    "detail": [
+     64,
+     240
+    ]
+   },
+   {
+    "name": "Alt+2 goes to the second module",
+    "ok": true,
+    "detail": "#/propellants"
+   }
+  ],
+  "mouse_used": false
+ },
+ "requests": {
+  "total": 465,
+  "external": [],
+  "pages_visited": 24,
+  "websocket_seen": true
+ },
+ "page_switch": {
+  "rounds": 3,
+  "pages": 22,
+  "samples_ms": [
+   40.5,
+   10.700000000011642,
+   28.20000000001164,
+   41.80000000001746,
+   30.89999999999418,
+   38.40000000002328,
+   46.39999999999418,
+   28.29999999998836,
+   28.89999999999418,
+   34.79999999998836,
+   23.5,
+   20.79999999998836,
+   13.5,
+   30.10000000000582,
+   28.10000000000582,
+   31.29999999998836,
+   12.89999999999418,
+   26.89999999999418,
+   31.39999999999418,
+   18.20000000001164,
+   23,
+   23.29999999998836,
+   17,
+   27,
+   33.29999999998836,
+   22.099999999976717,
+   22.199999999982538,
+   17.900000000023283,
+   37.59999999997672,
+   28.20000000001164,
+   13.39999999999418,
+   13.700000000011642,
+   21.39999999999418,
+   30.699999999982538,
+   26.699999999982538,
+   20.39999999999418,
+   11.799999999988358,
+   18.70000000001164,
+   13.199999999982538,
+   26.60000000000582,
+   27.89999999999418,
+   13.39999999999418,
+   12.39999999999418,
+   21.10000000000582,
+   27.39999999999418,
+   15.60000000000582,
+   14.60000000000582,
+   16.300000000017462,
+   14.60000000000582,
+   13.300000000017462,
+   20.099999999976717,
+   13.60000000000582,
+   14.300000000017462,
+   15.299999999988358,
+   15.299999999988358,
+   19.599999999976717,
+   14.800000000017462,
+   11.700000000011642,
+   18.5,
+   14.400000000023283,
+   10.800000000017462,
+   24.300000000017462,
+   28.89999999999418,
+   29.60000000000582,
+   30.60000000000582
+  ],
+  "max_ms": 46.39999999999418,
+  "slow_over_100ms": []
+ },
+ "jobs": {
+  "job_id": "668ad14e9afc49ad9d244e0e041febfc",
+  "events": [
+   "queued",
+   "started",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "progress",
+   "cancelled"
+  ],
+  "events_in_order": true,
+  "server_in_order": true,
+  "ui_in_order": true,
+  "cancel_ok": true,
+  "progress_events": 6,
+  "progress_after_cancel": 0,
+  "cancel_ms": 59.89999999999418
+ },
+ "stale": {
+  "before": {
+   "solid": "solved",
+   "flight": "solved",
+   "mc": "solved",
+   "structures": "solved",
+   "design": "solved",
+   "aero": "solved"
+  },
+  "after": {
+   "solid": "stale",
+   "flight": "stale",
+   "mc": "stale",
+   "structures": "stale",
+   "design": "solved",
+   "aero": "solved"
+  },
+  "after_undo": {
+   "solid": "solved",
+   "flight": "solved",
+   "mc": "solved",
+   "structures": "solved",
+   "design": "solved",
+   "aero": "solved"
+  },
+  "aria": {
+   "solid": "Solid Motor — stale",
+   "flight": "Flight — stale",
+   "mc": "Monte Carlo — stale",
+   "structures": "Structures & Recovery — stale",
+   "design": "Rocket Designer — solved",
+   "aero": "Aerodynamics — solved"
+  },
+  "aria_ok": true,
+  "badge_shown": true,
+  "primary_text": "Solve again",
+  "results_dimmed": true,
+  "edited_by_input": true
+ },
+ "coverage": {
+  "UX-S2": [
+   {
+    "what": "engine status dots with labels in the sidebar footer",
+    "ok": true,
+    "detail": [
+     "Thermochemistry — ready",
+     "Flight engine — ready",
+     "GPU — unavailable: no WebGPU adapter"
+    ]
+   },
+   {
+    "what": "shell_visible mark recorded by the sidecar",
+    "ok": true
+   }
+  ],
+  "UX-S3": [
+   {
+    "what": "sidebar groups Home, Propulsion, Vehicle, Flight, Fly day, CFD, Workspace (Full mode)",
+    "ok": true,
+    "detail": [
+     "Home",
+     "Propulsion",
+     "Vehicle",
+     "Flight",
+     "Fly day",
+     "CFD",
+     "Workspace"
+    ]
+   },
+   {
+    "what": "footer card 'All calculations stay on this device'",
+    "ok": true
+   },
+   {
+    "what": "keyboard task: Ctrl+B collapses and expands the sidebar",
+    "ok": true
+   }
+  ],
+  "UX-S4": [
+   {
+    "what": "top bar: breadcrumb, open, save, save as, undo, redo, mode switch, unit pill, badge legend, primary slot",
+    "ok": true,
+    "detail": [
+     "Breadcrumb",
+     "New project (wizard)",
+     "Open project (Ctrl+O)",
+     "Save (Ctrl+S)",
+     "Save as (Ctrl+Shift+S)",
+     "Undo (Ctrl+Z): nothing to undo",
+     "Redo (Ctrl+Y): nothing to redo",
+     "Simple or Full mode",
+     "Unit system SI: change",
+     "Verification badges legend"
+    ]
+   }
+  ],
+  "UX-S5": [
+   {
+    "what": "status bar: last action, warnings, GPU, units, autosave, offline",
+    "ok": true,
+    "detail": "Ready0 warningsno WebGPU adapterUnits SIAutosave —Offline"
+   }
+  ],
+  "UX-X4": [
+   {
+    "what": "undo history keeps the last 100 edits (105 made)",
+    "ok": true,
+    "detail": 100
+   }
+  ],
+  "UX-X1": [
+   {
+    "what": "throat edit -> solid, flight, MC, structures stale; designer, aero solved; Stale badge; Solve again; undo -> solved",
+    "ok": true,
+    "detail": {
+     "before": {
+      "solid": "solved",
+      "flight": "solved",
+      "mc": "solved",
+      "structures": "solved",
+      "design": "solved",
+      "aero": "solved"
+     },
+     "after": {
+      "solid": "stale",
+      "flight": "stale",
+      "mc": "stale",
+      "structures": "stale",
+      "design": "solved",
+      "aero": "solved"
+     },
+     "after_undo": {
+      "solid": "solved",
+      "flight": "solved",
+      "mc": "solved",
+      "structures": "solved",
+      "design": "solved",
+      "aero": "solved"
+     },
+     "aria": {
+      "solid": "Solid Motor — stale",
+      "flight": "Flight — stale",
+      "mc": "Monte Carlo — stale",
+      "structures": "Structures & Recovery — stale",
+      "design": "Rocket Designer — solved",
+      "aero": "Aerodynamics — solved"
+     },
+     "aria_ok": true,
+     "badge_shown": true,
+     "primary_text": "Solve again",
+     "results_dimmed": true,
+     "edited_by_input": true
+    }
+   }
+  ],
+  "UX-P3": [
+   {
+    "what": "a stale result shows a Stale badge and dimmed values",
+    "ok": true
+   },
+   {
+    "what": "keyboard task: verification badge opens the credibility popover (Enter); Esc closes",
+    "ok": true
+   }
+  ],
+  "UX-A3": [
+   {
+    "what": "sidebar dots carry their state in text (aria-label), not colour only",
+    "ok": true
+   },
+   {
+    "what": "every badge has an icon and text (colour never alone)",
+    "ok": true,
+    "detail": 26
+   }
+  ],
+  "UX-C1": [
+   {
+    "what": "typed '14 mm' in the throat field changed the project (exact SI through the T5 parser)",
+    "ok": true
+   },
+   {
+    "what": "rendered and visible in the gallery in 4 themes x 3 sizes",
+    "ok": true
+   },
+   {
+    "what": "keyboard task: typed unit converts: '300 psi' -> 2.068 MPa",
+    "ok": true
+   },
+   {
+    "what": "keyboard task: arrow keys step the value (Up +0.1, Shift+Up +1.0 MPa)",
+    "ok": true
+   },
+   {
+    "what": "keyboard task: Escape reverts an unsaved edit",
+    "ok": true
+   },
+   {
+    "what": "keyboard task: out-of-range value is refused with a message",
+    "ok": true
+   }
+  ],
+  "UX-P1": [
+   {
+    "what": "inputs left, results right, primary action at the top right",
+    "ok": true,
+    "detail": {
+     "inputLeft": 240,
+     "resLeft": 626,
+     "primRight": 1520,
+     "W": 1536,
+     "inputW": 380,
+     "tabs": [
+      "Define",
+      "Review",
+      "Burnback",
+      "Port flow",
+      "Drawings"
+     ],
+     "sel": 0
+    }
+   }
+  ],
+  "UX-S6": [
+   {
+    "what": "splitter resizes the input column from the keyboard (380 -> 396 px) within 320-520",
+    "ok": true,
+    "detail": 396
+   },
+   {
+    "what": "layout presets menu present",
+    "ok": true
+   },
+   {
+    "what": "keyboard task: inspector drawer opens and closes from the keyboard",
+    "ok": true
+   }
+  ],
+  "UX-S7": [
+   {
+    "what": "Solid Motor sub-tabs Define, Review, Burnback, Port flow, Drawings",
+    "ok": true,
+    "detail": [
+     "Define",
+     "Review",
+     "Burnback",
+     "Port flow",
+     "Drawings"
+    ]
+   },
+   {
+    "what": "Ctrl+Tab moves to the next sub-tab",
+    "ok": true,
+    "detail": 1
+   }
+  ],
+  "UX-P4": [
+   {
+    "what": "a page without data shows an empty state with a button",
+    "ok": true,
+    "detail": [
+     {
+      "id": "liquid",
+      "empty": 1,
+      "button": 1
+     },
+     {
+      "id": "hybrid",
+      "empty": 0,
+      "button": 0
+     },
+     {
+      "id": "optimize",
+      "empty": 1,
+      "button": 1
+     },
+     {
+      "id": "flowfield",
+      "empty": 1,
+      "button": 1
+     }
+    ]
+   }
+  ],
+  "UX-S9": [
+   {
+    "what": "Simple hides the propulsion design pages, CFD, Optimize and Explorer and shows Fly day; Full shows all again",
+    "ok": true,
+    "detail": {
+     "simplePages": [
+      "home",
+      "motor-library",
+      "designer",
+      "aero",
+      "structures",
+      "flight",
+      "monte-carlo",
+      "simple",
+      "certification",
+      "flight-card",
+      "reports",
+      "settings",
+      "help"
+     ],
+     "fullBack": 22
+    }
+   }
+  ],
+  "UX-C2": [
+   {
+    "what": "rendered and visible in the gallery in 4 themes x 3 sizes",
+    "ok": true
+   },
+   {
+    "what": "keyboard task: slider moves with arrow keys and updates its box",
+    "ok": true
+   }
+  ],
+  "UX-C3": [
+   {
+    "what": "rendered and visible in the gallery in 4 themes x 3 sizes",
+    "ok": true
+   },
+   {
+    "what": "keyboard task: segmented control: arrow selects the next mode",
+    "ok": true
+   }
+  ],
+  "UX-C4": [
+   {
+    "what": "rendered and visible in the gallery in 4 themes x 3 sizes",
+    "ok": true
+   },
+   {
+    "what": "keyboard task: combobox: search and pick with the keyboard",
+    "ok": true
+   }
+  ],
+  "UX-C5": [
+   {
+    "what": "rendered and visible in the gallery in 4 themes x 3 sizes",
+    "ok": true
+   },
+   {
+    "what": "keyboard task: card collapses and expands from its chevron",
+    "ok": true
+   },
+   {
+    "what": "keyboard task: card menu opens, arrows move, Esc closes and returns focus",
+    "ok": true
+   }
+  ],
+  "UX-C6": [
+   {
+    "what": "rendered and visible in the gallery in 4 themes x 3 sizes",
+    "ok": true
+   },
+   {
+    "what": "keyboard task: KPI number opens Show calculation; Esc closes",
+    "ok": true
+   }
+  ],
+  "UX-C7": [
+   {
+    "what": "rendered and visible in the gallery in 4 themes x 3 sizes",
+    "ok": true
+   },
+   {
+    "what": "badges: solve state, verification, warning count, source tag",
+    "ok": true
+   }
+  ],
+  "UX-C8": [
+   {
+    "what": "rendered and visible in the gallery in 4 themes x 3 sizes",
+    "ok": true
+   },
+   {
+    "what": "keyboard task: data table: arrows select, Shift extends, header sorts",
+    "ok": true
+   }
+  ],
+  "UX-C9": [
+   {
+    "what": "rendered and visible in the gallery in 4 themes x 3 sizes",
+    "ok": true
+   },
+   {
+    "what": "keyboard task: editable table: Alt+Down moves a row; paste from Excel adds rows",
+    "ok": true
+   }
+  ],
+  "UX-C10": [
+   {
+    "what": "rendered and visible in the gallery in 4 themes x 3 sizes",
+    "ok": true
+   },
+   {
+    "what": "keyboard task: plot: arrows move the cursor, + zooms, 0 resets",
+    "ok": true
+   },
+   {
+    "what": "keyboard task: plot menu: View as table opens the data table",
+    "ok": true
+   }
+  ],
+  "UX-C11": [
+   {
+    "what": "rendered and visible in the gallery in 4 themes x 3 sizes",
+    "ok": true
+   },
+   {
+    "what": "keyboard task: toasts: error stays, success leaves after 4 s (A15)",
+    "ok": true
+   },
+   {
+    "what": "keyboard task: confirm modal traps focus; Esc closes and returns focus",
+    "ok": true
+   }
+  ],
+  "UX-C12": [
+   {
+    "what": "rendered and visible in the gallery in 4 themes x 3 sizes",
+    "ok": true
+   },
+   {
+    "what": "progress bar fills from job events; Cancel stops the job",
+    "ok": true,
+    "detail": {
+     "job_id": "668ad14e9afc49ad9d244e0e041febfc",
+     "events": [
+      "queued",
+      "started",
+      "progress",
+      "progress",
+      "progress",
+      "progress",
+      "progress",
+      "progress",
+      "cancelled"
+     ],
+     "events_in_order": true,
+     "server_in_order": true,
+     "ui_in_order": true,
+     "cancel_ok": true,
+     "progress_events": 6,
+     "progress_after_cancel": 0,
+     "cancel_ms": 59.89999999999418
+    }
+   },
+   {
+    "what": "keyboard task: progress: Ctrl+Enter runs the page's primary action, Esc cancels it",
+    "ok": true
+   }
+  ],
+  "UX-C13": [
+   {
+    "what": "rendered and visible in the gallery in 4 themes x 3 sizes",
+    "ok": true
+   },
+   {
+    "what": "keyboard task: empty state's primary button is reachable and labelled",
+    "ok": true
+   }
+  ],
+  "UX-C14": [
+   {
+    "what": "rendered and visible in the gallery in 4 themes x 3 sizes",
+    "ok": true
+   },
+   {
+    "what": "keyboard task: inspector drawer opens and closes from the keyboard",
+    "ok": true
+   }
+  ],
+  "UX-C15": [
+   {
+    "what": "rendered and visible in the gallery in 4 themes x 3 sizes",
+    "ok": true
+   },
+   {
+    "what": "keyboard task: tooltip appears on focus after 400 ms, not over its field",
+    "ok": true
+   }
+  ],
+  "UX-C16": [
+   {
+    "what": "rendered and visible in the gallery in 4 themes x 3 sizes",
+    "ok": true
+   },
+   {
+    "what": "keyboard task: warnings panel: 'Go to' jumps to the input",
+    "ok": true
+   }
+  ],
+  "UX-C17": [
+   {
+    "what": "rendered and visible in the gallery in 4 themes x 3 sizes",
+    "ok": true
+   },
+   {
+    "what": "keyboard task: verification badge opens the credibility popover (Enter); Esc closes",
+    "ok": true
+   }
+  ],
+  "UX-C18": [
+   {
+    "what": "rendered and visible in the gallery in 4 themes x 3 sizes",
+    "ok": true
+   },
+   {
+    "what": "keyboard task: plot menu: View as table opens the data table",
+    "ok": true
+   }
+  ],
+  "UX-C19": [
+   {
+    "what": "rendered and visible in the gallery in 4 themes x 3 sizes",
+    "ok": true
+   },
+   {
+    "what": "keyboard task: ± 1σ hides (not dims) when the Monte Carlo result is stale",
+    "ok": true
+   }
+  ],
+  "UX-S8": [
+   {
+    "what": "sidebar 64 px below 1440 px, 240 px at or above; no horizontal overflow; KPI font constant",
+    "ok": true
+   }
+  ],
+  "UX-S1": [
+   {
+    "what": "designed (1536x864) and verified (1280x720, 1920x1080) sizes render without overflow",
+    "ok": true
+   }
+  ],
+  "UX-T1": [
+   {
+    "what": "four themes switch live (canvas colour per UI_SPEC 2.1)",
+    "ok": true,
+    "detail": {
+     "dark": "#0b0f17",
+     "light": "#f8fafc",
+     "hc-dark": "#000000",
+     "hc-light": "#ffffff"
+    }
+   }
+  ],
+  "UX-A1": [
+   {
+    "what": "text >= 4.5:1 on the canvas and muted text >= 4.5:1 on surfaces, 4 themes (in-page check; full pair list in contrast_check.py)",
+    "ok": true,
+    "detail": {
+     "dark": {
+      "bg": "#0b0f17",
+      "accent": "#3B82F6",
+      "success": "#10B981",
+      "text_bg": 15.491016306879146,
+      "muted_s1": 6.9186546948218375,
+      "muted_s2": 6.434840015467142,
+      "plot": [
+       "#56B4E9",
+       "#E69F00",
+       "#2DBE91",
+       "#F07F3C",
+       "#5C9FE0",
+       "#D98FBA",
+       "#F0E442"
+      ],
+      "dom": [
+       "#3B82F6",
+       "#F97316",
+       "#94A3B8",
+       "#D946EF",
+       "#3B82F6",
+       "#EF4444"
+      ]
+     },
+     "light": {
+      "bg": "#f8fafc",
+      "accent": "#2563EB",
+      "success": "#05704F",
+      "text_bg": 17.062933971317335,
+      "muted_s1": 7.577663953533317,
+      "muted_s2": 6.916973995632248,
+      "plot": [
+       "#0072B2",
+       "#A86A00",
+       "#00865F",
+       "#D55E00",
+       "#2C7DB5",
+       "#B05A8C",
+       "#857A00"
+      ],
+      "dom": [
+       "#3B82F6",
+       "#F97316",
+       "#94A3B8",
+       "#D946EF",
+       "#3B82F6",
+       "#EF4444"
+      ]
+     },
+     "hc-dark": {
+      "bg": "#000000",
+      "accent": "#4DA3FF",
+      "success": "#3DFFA8",
+      "text_bg": 21,
+      "muted_s1": 14.997646132614666,
+      "muted_s2": 13.955583562377914,
+      "plot": [
+       "#66C2FF",
+       "#FFB429",
+       "#3DE0A8",
+       "#FF8A3D",
+       "#A6D8FF",
+       "#FF9AD5",
+       "#FFF04D"
+      ],
+      "dom": [
+       "#3B82F6",
+       "#F97316",
+       "#94A3B8",
+       "#D946EF",
+       "#3B82F6",
+       "#EF4444"
+      ]
+     },
+     "hc-light": {
+      "bg": "#ffffff",
+      "accent": "#0047B3",
+      "success": "#006B3C",
+      "text_bg": 21,
+      "muted_s1": 16.48297747532879,
+      "muted_s2": 14.723586310132,
+      "plot": [
+       "#005A8C",
+       "#8A4F00",
+       "#006B4F",
+       "#A33A00",
+       "#1F4FA0",
+       "#8C2E6B",
+       "#5E5600"
+      ],
+      "dom": [
+       "#3B82F6",
+       "#F97316",
+       "#94A3B8",
+       "#D946EF",
+       "#3B82F6",
+       "#EF4444"
+      ]
+     }
+    }
+   }
+  ],
+  "UX-T3": [
+   {
+    "what": "domain colours defined (oxidizer, fuel, pressurant, recovery, CG, CP)",
+    "ok": true
+   }
+  ],
+  "UX-T4": [
+   {
+    "what": "Okabe-Ito plot palette (7 tokens) in every theme",
+    "ok": true
+   },
+   {
+    "what": "baseline series grey dashed, current solid accent",
+    "ok": true,
+    "detail": {
+     "dash": [
+      6,
+      4
+     ]
+    }
+   }
+  ],
+  "UX-T2": [
+   {
+    "what": "accent choice changes the accent only (status colours unchanged)",
+    "ok": true,
+    "detail": [
+     "#14B8A6",
+     "#10B981"
+    ]
+   }
+  ],
+  "UX-T6": [
+   {
+    "what": "Inter and JetBrains Mono load from the bundle; numbers use the mono font",
+    "ok": true,
+    "detail": {
+     "inter": true,
+     "mono": true,
+     "num": "\"JetBrains Mono\", \"Cascadia Mono\", Consolas, monospace"
+    }
+   }
+  ],
+  "UX-P2": [
+   {
+    "what": "KPI numbers are large mono numbers with units",
+    "ok": true
+   }
+  ],
+  "UX-T7": [
+   {
+    "what": "Ctrl+= zooms the UI to 110 % (KPI 28 -> 30.8 px), Ctrl+0 resets",
+    "ok": true,
+    "detail": {
+     "z1": [
+      "1.1",
+      30.8
+     ],
+     "z0": [
+      "1",
+      28
+     ]
+    }
+   }
+  ],
+  "UX-T8": [
+   {
+    "what": "density Compact 26 px rows, Comfortable 32 px",
+    "ok": true,
+    "detail": [
+     "26px",
+     "32px"
+    ]
+   }
+  ],
+  "UX-A4": [
+   {
+    "what": "every control in the gallery has an accessible name; reduce motion sets motion to 0",
+    "ok": true,
+    "detail": {
+     "unnamed": [],
+     "motion": "0"
+    }
+   }
+  ],
+  "UX-P6": [
+   {
+    "what": "a long job shows progress and is cancellable",
+    "ok": true
+   }
+  ],
+  "UX-X2": [
+   {
+    "what": "hover on one plot shows the same instant on the 3 others and highlights the linked table row",
+    "ok": true,
+    "detail": {
+     "idx": [
+      896,
+      896,
+      896,
+      896
+     ],
+     "row": true
+    }
+   }
+  ],
+  "UX-P5": [
+   {
+    "what": "keyboard task: skip link moves focus to the content",
+    "ok": true
+   },
+   {
+    "what": "keyboard walkthrough: every control reached in visual order, every task passed",
+    "ok": true
+   }
+  ],
+  "UX-X7": [
+   {
+    "what": "keyboard task: KPI number opens Show calculation; Esc closes",
+    "ok": true
+   }
+  ],
+  "UX-X6": [
+   {
+    "what": "keyboard task: editable table: Alt+Down moves a row; paste from Excel adds rows",
+    "ok": true
+   }
+  ],
+  "UX-A2": [
+   {
+    "what": "keyboard task: confirm modal traps focus; Esc closes and returns focus",
+    "ok": true
+   },
+   {
+    "what": "every focused control shows a >= 2 px focus indicator",
+    "ok": true,
+    "detail": []
+   }
+  ],
+  "UX-K1": [
+   {
+    "what": "keyboard task: progress: Ctrl+Enter runs the page's primary action, Esc cancels it",
+    "ok": true
+   },
+   {
+    "what": "keyboard task: ? opens the shortcut cheat sheet; Esc closes",
+    "ok": true
+   },
+   {
+    "what": "keyboard task: Ctrl+K palette navigates to Settings and back to the gallery",
+    "ok": true
+   },
+   {
+    "what": "keyboard task: Ctrl+B collapses and expands the sidebar",
+    "ok": true
+   },
+   {
+    "what": "keyboard task: Alt+2 goes to the second module",
+    "ok": true
+   },
+   {
+    "what": "30 scripted keyboard tasks passed",
+    "ok": true
+   }
+  ],
+  "UX-T5": [
+   {
+    "what": "keyboard task: colormap picker: choose a map and reverse it from the keyboard",
+    "ok": true
+   }
+  ],
+  "UX-X5": [
+   {
+    "what": "keyboard task: units: Imperial shows psi, SI shows MPa (UX-X5)",
+    "ok": true
+   }
+  ],
+  "UX-X3": [
+   {
+    "what": "send-to buttons (Use in flight, Send to Aerodynamics, Open in CFD, Add to report)",
+    "ok": true
+   }
+  ]
+ },
+ "notes": [
+  "copy diagnostic info: ok"
+ ],
+ "app_version": "0.1.0",
+ "engines": {
+  "thermo": "ready",
+  "flight": "ready"
+ },
+ "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+ "diagnostics": {
+  "ok": true,
+  "token": false
+ },
+ "console_errors_total": 5,
+ "console_errors_sample": [
+  "Failed to load resource: the server responded with a status of 409 (Conflict)",
+  "Failed to load resource: the server responded with a status of 409 (Conflict)",
+  "Failed to load resource: the server responded with a status of 409 (Conflict)",
+  "Failed to load resource: the server responded with a status of 409 (Conflict)",
+  "Failed to load resource: the server responded with a status of 409 (Conflict)"
+ ],
+ "coverage_missing": [],
+ "ci": {
+  "run_id": "51523593647",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "b90a1efebf9545b9e05d12e7b0bf27eb44dc8633",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "chosen by the libraries"
+ }
+}

@@ -1,0 +1,18 @@
+launch_T6 e2e: app pid 8672, CDP port 9333
+06:46:56 page switch to the Designer: first 32.6 ms, later 26.6 ms
+06:46:58 keyboard only: rocket, stage, nose_cone, body_tube, trapezoid_fins, parachute; pointer events 0
+06:47:21 QA-04 fin drag: 40 steps, worst 75.1 ms; mass edit 12 edits, worst 55.6 ms; drag = 1 undo step(s)
+06:47:26 RD8: point drag done; CSV import next
+06:47:27 RD8: CSV imported
+06:47:27 RD8: CSV read back
+06:47:27 RD8: SVG feed
+06:47:27 RD8: SVG fed
+06:47:28 RD8: SVG idle
+06:47:28 RD8: scale
+06:47:28 RD8: image
+06:47:29 RD8: shot
+06:47:30 RD8: done
+06:48:28 undo/redo: 100 steps; A==C true, B==D true
+06:48:45 2-D view: 509, 519, 523 fps (203 components) on ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11)
+06:48:53 e2e_T13: 12 screenshots, 44 assertions, 0 failed; 0 console errors
+launch_T6 e2e: node exit 0, 14 app processes seen
