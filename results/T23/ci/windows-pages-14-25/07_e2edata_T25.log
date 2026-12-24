@@ -1,0 +1,5 @@
+D:\a\_temp\w\venv\Lib\site-packages\rocketpy\mathutils\_calc\polation_1d.py:119: RuntimeWarning: invalid value encountered in divide
+  self._slopes = np.diff(self._y) / np.diff(self._x)
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+e2e inputs: a copy of a killed app (2 files), one rocket, one static fire

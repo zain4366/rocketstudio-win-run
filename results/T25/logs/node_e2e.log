@@ -1,0 +1,18 @@
+18:01:52 -- switch
+18:02:17 -- home
+18:02:31 -- settings
+18:03:10 -- palette
+18:03:31 -- tree
+18:03:39 -- autosave
+18:03:54 -- cert
+18:04:21 -- reports
+18:04:28 -- plugins
+18:05:09 -- agent
+18:05:16 -- fit
+18:05:35 -- contrast
+18:06:09 contrast dark: 3434 texts, worst text 4.53 (home, violet: button.seg "Full"), worst line 3.41 (home: button#home-new.btn "New project…")
+18:06:39 contrast light: 3434 texts, worst text 5.02 (home, green: button.seg "Full"), worst line 3.33 (settings/Appearance: input#set-search.text-field "")
+18:07:10 contrast hc-dark: 3434 texts, worst text 7.13 (certification/Document packs: span "Missing"), worst line 7.13 (settings/Advanced: button#set-reset-all.btn.danger "Reset all settings")
+18:07:40 contrast hc-light: 3434 texts, worst text 5.92 (home: span#home-offline.pill.success "Offline ready"), worst line 7.38 (settings/Advanced: button#set-reset-all.btn.danger "Reset all settings")
+18:07:40 -- keyboard
+18:08:07 e2e_T25: 93 assertions, 0 failed; features failed: none; 0 console errors, 0 stray words, 0 external requests
