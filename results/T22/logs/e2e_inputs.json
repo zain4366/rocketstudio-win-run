@@ -1,0 +1,363 @@
+{
+ "example": "l1-generic-h",
+ "design": {
+  "schema": 1,
+  "rocket": {
+   "id": "30e24093-1d15-4ccc-b22f-3c35b8400b6d",
+   "type": "rocket",
+   "name": "Generic L1 rocket (54 mm, H)",
+   "overrides": {
+    "mass_kg": null,
+    "mass_subtree": false,
+    "cg_m": null,
+    "cg_subtree": false,
+    "cd": null,
+    "cd_subtree": false
+   },
+   "comment": "",
+   "preset": null,
+   "hidden": false,
+   "locked": false,
+   "appearance": {
+    "color": "",
+    "opacity": 1.0
+   },
+   "designer": "",
+   "revision": "",
+   "reference": {
+    "type": "maximum",
+    "length_m": 0.0
+   },
+   "children": [
+    {
+     "id": "2e79bf6d-24a8-40f3-918e-9b53eb2b117c",
+     "type": "stage",
+     "name": "Sustainer",
+     "overrides": {
+      "mass_kg": null,
+      "mass_subtree": false,
+      "cg_m": null,
+      "cg_subtree": false,
+      "cd": null,
+      "cd_subtree": false
+     },
+     "comment": "",
+     "preset": null,
+     "hidden": false,
+     "locked": false,
+     "appearance": {
+      "color": "",
+      "opacity": 1.0
+     },
+     "separation": {
+      "event": "upperignition",
+      "delay_s": 0.0
+     },
+     "children": [
+      {
+       "id": "1c0d3512-9d41-4c5c-b81b-d81da5d8d2d9",
+       "type": "nose_cone",
+       "name": "Nose cone",
+       "overrides": {
+        "mass_kg": null,
+        "mass_subtree": false,
+        "cg_m": null,
+        "cg_subtree": false,
+        "cd": null,
+        "cd_subtree": false
+       },
+       "comment": "",
+       "preset": null,
+       "hidden": false,
+       "locked": false,
+       "appearance": {
+        "color": "",
+        "opacity": 1.0
+       },
+       "length_m": 0.26,
+       "shape": "ogive",
+       "shape_param": 1.0,
+       "aft_radius_m": 0.0275,
+       "aft_radius_auto": false,
+       "thickness_m": 0.0015,
+       "filled": false,
+       "aft_shoulder": {
+        "radius": 0.026,
+        "length": 0.055,
+        "thickness": 0.0015,
+        "capped": true
+       },
+       "flipped": false,
+       "clipped": true,
+       "material": {
+        "name": "Fiberglass, G12, filament wound generic, bulk",
+        "type": "bulk",
+        "density": 1850.0,
+        "source": "run_T22"
+       },
+       "finish": "normal",
+       "children": []
+      },
+      {
+       "id": "32765fad-575c-4e7d-80a1-baf33b9d2b76",
+       "type": "body_tube",
+       "name": "Airframe",
+       "overrides": {
+        "mass_kg": null,
+        "mass_subtree": false,
+        "cg_m": null,
+        "cg_subtree": false,
+        "cd": null,
+        "cd_subtree": false
+       },
+       "comment": "",
+       "preset": null,
+       "hidden": false,
+       "locked": false,
+       "appearance": {
+        "color": "",
+        "opacity": 1.0
+       },
+       "length_m": 0.95,
+       "outer_radius_m": 0.0275,
+       "outer_radius_auto": false,
+       "thickness_m": 0.0015,
+       "filled": false,
+       "motor_mount": null,
+       "material": {
+        "name": "Fiberglass, G12, filament wound generic, bulk",
+        "type": "bulk",
+        "density": 1850.0,
+        "source": "run_T22"
+       },
+       "finish": "normal",
+       "children": [
+        {
+         "id": "2ddb9d43-0d6e-4a31-a6b6-93447792380e",
+         "type": "inner_tube",
+         "name": "Motor mount",
+         "overrides": {
+          "mass_kg": null,
+          "mass_subtree": false,
+          "cg_m": null,
+          "cg_subtree": false,
+          "cd": null,
+          "cd_subtree": false
+         },
+         "comment": "",
+         "preset": null,
+         "hidden": false,
+         "locked": false,
+         "appearance": {
+          "color": "",
+          "opacity": 1.0
+         },
+         "position": {
+          "method": "bottom",
+          "offset": 0.0
+         },
+         "instance_count": 1,
+         "instance_separation_m": 0.0,
+         "radial_position_m": 0.0,
+         "radial_direction_rad": 0.0,
+         "length_m": 0.25,
+         "outer_radius_m": 0.0195,
+         "thickness_m": 0.0015,
+         "cluster": "single",
+         "cluster_scale": 1.0,
+         "cluster_rotation_rad": 0.0,
+         "motor_mount": {
+          "overhang_m": 0.01,
+          "ignition_event": "automatic",
+          "ignition_delay_s": 0.0,
+          "motors": {}
+         },
+         "material": {
+          "name": "Phenolic, bulk",
+          "type": "bulk",
+          "density": 1905.0,
+          "source": "openrocket-database generic_materials.orc by Dave Cook (Apache-2.0), commit c2e7c29 (2026-10-10), bundled in data/parts/openrocket-database"
+         },
+         "children": []
+        },
+        {
+         "id": "b7c8c8fa-33dd-42d4-bea2-f8784e544b15",
+         "type": "trapezoid_fins",
+         "name": "Fins",
+         "overrides": {
+          "mass_kg": null,
+          "mass_subtree": false,
+          "cg_m": null,
+          "cg_subtree": false,
+          "cd": null,
+          "cd_subtree": false
+         },
+         "comment": "",
+         "preset": null,
+         "hidden": false,
+         "locked": false,
+         "appearance": {
+          "color": "",
+          "opacity": 1.0
+         },
+         "position": {
+          "method": "bottom",
+          "offset": 0.0
+         },
+         "fin_count": 3,
+         "thickness_m": 0.003,
+         "cross_section": "square",
+         "airfoil": null,
+         "cant_rad": 0.0,
+         "angle_offset_rad": 0.0,
+         "tab": {
+          "height": 0.0,
+          "length": 0.0,
+          "position": {
+           "method": "middle",
+           "offset": 0.0
+          }
+         },
+         "fillet_radius_m": 0.0,
+         "fillet_material": {
+          "name": "",
+          "type": "bulk",
+          "density": 0.0,
+          "source": ""
+         },
+         "material": {
+          "name": "Fiberglass, G10, bulk",
+          "type": "bulk",
+          "density": 1820.0,
+          "source": "run_T22"
+         },
+         "finish": "normal",
+         "instance_count": 1,
+         "root_chord_m": 0.15,
+         "tip_chord_m": 0.06,
+         "sweep_m": 0.09,
+         "span_m": 0.095,
+         "children": []
+        },
+        {
+         "id": "69741329-6402-4e7f-8335-eb07bf812d4b",
+         "type": "mass_component",
+         "name": "Shock cord and nomex",
+         "overrides": {
+          "mass_kg": null,
+          "mass_subtree": false,
+          "cg_m": null,
+          "cg_subtree": false,
+          "cd": null,
+          "cd_subtree": false
+         },
+         "comment": "",
+         "preset": null,
+         "hidden": false,
+         "locked": false,
+         "appearance": {
+          "color": "",
+          "opacity": 1.0
+         },
+         "position": {
+          "method": "top",
+          "offset": 0.05
+         },
+         "packed_length_m": 0.052,
+         "packed_radius_m": 0.0234,
+         "packed_radius_auto": false,
+         "radial_position_m": 0.0,
+         "radial_direction_rad": 0.0,
+         "mass_kg": 0.06,
+         "kind": "masscomponent",
+         "children": []
+        },
+        {
+         "id": "81b9c65e-d702-4d11-8c6b-25e313cab69f",
+         "type": "parachute",
+         "name": "Main parachute",
+         "overrides": {
+          "mass_kg": null,
+          "mass_subtree": false,
+          "cg_m": null,
+          "cg_subtree": false,
+          "cd": null,
+          "cd_subtree": false
+         },
+         "comment": "",
+         "preset": null,
+         "hidden": false,
+         "locked": false,
+         "appearance": {
+          "color": "",
+          "opacity": 1.0
+         },
+         "position": {
+          "method": "top",
+          "offset": 0.08
+         },
+         "packed_length_m": 0.052,
+         "packed_radius_m": 0.0234,
+         "packed_radius_auto": false,
+         "radial_position_m": 0.0,
+         "radial_direction_rad": 0.0,
+         "diameter_m": 0.9,
+         "cd": 0.8,
+         "cd_auto": true,
+         "material": {
+          "name": "Ripstop nylon",
+          "type": "surface",
+          "density": 0.067,
+          "source": "OpenRocket 24.12 default material, value as stored in its .ork files (read as data)"
+         },
+         "line_count": 6,
+         "line_length_m": 0.3,
+         "line_material": {
+          "name": "",
+          "type": "bulk",
+          "density": 0.0,
+          "source": ""
+         },
+         "deploy": {
+          "event": "apogee",
+          "altitude_m": 0.0,
+          "delay_s": 0.0
+         },
+         "deploy_by_config": {},
+         "children": []
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "configurations": [],
+  "source": {
+   "kind": "new"
+  }
+ },
+ "table": {
+  "name": "cd_up_20.csv",
+  "text": "Mach,CD Power-Off,CD Power-On,CNalpha (0 to 4 deg) (per rad)\n0.05,0.97260101,0.90367567,20.159242\n0.1,0.97411812,0.90463427,20.179275\n0.15,0.97664784,0.90623315,20.212846\n0.2,0.98019198,0.90847411,20.260236\n0.25,0.9847531,0.91135971,20.321844\n0.3,0.99033444,0.9148932,20.398204\n0.35,0.99694002,0.91907858,20.489995\n0.4,1.0045746,0.92392067,20.598063\n0.45,1.0132442,0.92942533,20.723446\n0.5,1.0229566,0.93560057,20.867404\n0.55,1.0337256,0.94246004,21.031466\n0.6,1.0455805,0.95003307,21.217484\n0.65,1.058593,0.95839131,21.427709\n0.7,1.0729412,0.96771302,21.664888\n0.75,1.0890554,0.97842834,21.932403\n0.8,1.1079263,0.99152798,22.234453\n0.85,1.1317282,1.0091863,22.576324\n0.9,1.1650212,1.0359634,22.964763\n0.95,1.2124706,1.0765246,23.235109\n1,1.2912203,1.1480137,23.239085\n1.05,1.3253043,1.188917,23.009266\n1.1,1.3174752,1.1872874,22.578226\n1.15,1.2830351,1.1585076,21.97854\n1.2,1.2325455,1.1132067,21.242783\n1.25,1.1816782,1.0671129,20.403529\n1.3,1.1461525,1.0359935,19.493353\n1.35,1.1245811,1.0185022,18.544829\n1.4,1.1047146,1.0024242,17.590532\n1.45,1.0861614,0.98739826,16.663036\n1.5,1.0686646,0.9731935,15.794916\n1.55,1.0520466,0.95965527,15.023348\n1.6,1.0361804,0.94667629,14.348431\n1.65,1.0209718,0.93417994,13.751531\n1.7,1.0063493,0.92211007,13.218716\n1.75,0.992257,0.91042465,12.739328\n1.8,0.97865077,0.89909154,12.305049\n1.85,0.96549462,0.88808564,11.909282\n1.9,0.95275891,0.87738701,11.546712\n1.95,0.94041873,0.86697944,11.213004\n2,0.92845282,0.85684952,10.90458\n",
+  "rows": 40
+ },
+ "bad": {
+  "name": "bad.csv",
+  "text": "Mach,Cd\n0.1,x\n0.2,3\n",
+  "code": "AERO_TABLE_NOT_A_NUMBER"
+ },
+ "code_hash": "8eb95e1f86202ab0a35fce1e0a41a5f16f66e0be1721bc18e6aad7648c1ddd46",
+ "ci": {
+  "run_id": "51523593647",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "b90a1efebf9545b9e05d12e7b0bf27eb44dc8633",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "chosen by the libraries"
+ }
+}

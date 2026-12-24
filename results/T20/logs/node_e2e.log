@@ -1,0 +1,8 @@
+06:42:57   FEATURE burn_handles_drag failed {"s0":0.2940830704881985,"s1":{}}
+06:43:06   FAILED UX-TD2: raw vs filtered with burn handles you drag (pointer and keys); KPIs with residuals 
+06:44:05 contrast dark: 572 texts, worst text 5.21 (hybrid/Define: button.seg "Full"), worst line 3.17
+06:44:13 contrast light: 572 texts, worst text 5.17 (hybrid/Define: button.seg "Full"), worst line 3.18
+06:44:20 contrast hc-dark: 572 texts, worst text 8.00 (hybrid/Define: button.seg "Full"), worst line 18.42
+06:44:27 contrast hc-light: 572 texts, worst text 6.63 (hybrid/Define: span "Solved"), worst line 18.76
+06:44:58 e2e_T20: 44 assertions, 1 failed; features failed: burn_handles_drag; 0 console errors
+06:44:58   failed: UX-TD2: raw vs filtered with burn handles you drag (pointer and keys); KPIs with residuals

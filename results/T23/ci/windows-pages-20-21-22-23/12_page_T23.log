@@ -1,0 +1,13 @@
+node: C:\Program Files\nodejs\node.exe; playwright-core: D:\a\_temp\node\node_modules\playwright-core
+== e2e_e2e_T23 ==  (powershell -NoProfile -ExecutionPolicy Bypass -File D:\a\rocketstudio-win-run\rocketstudio-win-run\tools\t6\launch_T6.ps1 -Mode e2e -Port 9333 -Script D:\a\rocketstudio-win-run\rocketstudio-win-run\tools\t23\e2e_T23.cjs -OutDir D:\a\rocketstudio-win-run\rocketstudio-win-run\results\T23)
+launch_T6 e2e: app pid 4024, CDP port 9333
+06:53:43   FEATURE simtable_fits failed {"need":824,"have":518}
+06:53:43   FAILED UX-F6: the whole table with its buttons fits the page 
+06:55:16 contrast dark: 391 texts, worst text 4.82 (designer/Rocket: span.rd-motor-tag "C 6"), worst line 3.41
+06:55:21 contrast light: 387 texts, worst text 5.17 (flight/Summary: button.seg "Full"), worst line 3.33
+06:55:27 contrast hc-dark: 383 texts, worst text 7.54 (designer/Rocket: span.rd-motor-tag "C 6"), worst line 19.80
+06:55:33 contrast hc-light: 387 texts, worst text 6.63 (flight/Summary: span "Solved"), worst line 21.00
+06:56:25 e2e_T23: 27 assertions, 1 failed; features failed: simtable_fits; 0 console errors
+06:56:25   failed: UX-F6: the whole table with its buttons fits the page
+launch_T6 e2e: node exit 0, 14 app processes seen
+run_T6 e2e: done
