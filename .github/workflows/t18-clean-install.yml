@@ -1,0 +1,34 @@
+# T18: the clean install and the keyboard-only walkthrough on a fresh Windows machine (ADR-018 decision 24).
+# Runs only for a temporary branch ci/t<n>-clean-install, which carries the installer that task's laptop round built. The results go to
+# the branch ci/t<n>-clean-install-results.
+name: T18 clean install
+on:
+  push:
+    branches: ['ci/t*-clean-install']
+permissions:
+  contents: write
+jobs:
+  clean-install:
+    runs-on: windows-2025
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - name: playwright-core (the version of the laptop rounds)
+        shell: pwsh
+        run: |
+          npm install --prefix "$env:RUNNER_TEMP\pw" --no-audit --no-fund --ignore-scripts playwright-core@1.58.2
+          "PLAYWRIGHT_CORE=$env:RUNNER_TEMP\pw\node_modules\playwright-core" >> $env:GITHUB_ENV
+      - name: Clean install, examples and keyboard-only walkthrough
+        shell: powershell
+        timeout-minutes: 35
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File tools\ci\t18_clean_install.ps1
+      - name: Results to their own branch
+        if: always()
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p results/T18/owner && echo "${{ job.status }}" > results/T18/owner/ci_status.txt
+          git checkout --orphan ci-results && git rm -rq --cached .
+          git add -f results/T18/owner && git commit -qm "T18: clean install on GitHub Actions, run $GITHUB_RUN_ID (${{ job.status }})"
+          git push -f origin "ci-results:refs/heads/${GITHUB_REF_NAME}-results"

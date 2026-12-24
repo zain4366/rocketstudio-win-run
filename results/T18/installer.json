@@ -1,0 +1,26 @@
+{
+ "source": "laptop",
+ "date": "2026-12-23T23:27:20",
+ "code_hash": "ae32a45e64e1d8d44dca7a04020a5918387d9befa2197f51430b3f47ef699a69",
+ "installer": "build/T2/installer/<APP_NAME>_0.1.0_x64-setup.exe",
+ "sha256": "fcdf84aedf673bc9e8e96595a8fc02a04c52067a089f70b5b31007e033619a49",
+ "bytes": 80011239,
+ "install_dir": "D:\\rocket\\install\\T2",
+ "exe": "D:\\rocket\\install\\T2\\rocketstudio.exe",
+ "installed_date": "2026-12-23T21:32:45",
+ "fresh_folder": true,
+ "tc_snapshot": {
+  "ok": true,
+  "problems": [],
+  "files": 1944,
+  "records": 1941,
+  "snapshot_utc": "2026-12-23T15:59:41Z",
+  "licence_counts": {
+   "PD": 662,
+   "free": 34,
+   "unknown": 1248
+  },
+  "dir": "_internal/data/motors/thrustcurve",
+  "bundle_json_sha256": "701a4b774de543f5d903181f6193eb629158d96022ef81b3c4b69bfe78746798"
+ }
+}
