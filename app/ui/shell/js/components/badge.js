@@ -42,4 +42,10 @@ export function warningBadge(n, onOpen) {
     onclick: onOpen }, icon("triangle-exclamation-point"), h("span", text));
 }
 
+/** T25 (FLT-16, UX-C20): "modified by plugin <name> <hash>" for each mark of a result; null when no plugin had a hand in it. */
+export function pluginMarks(marks, small = false) {
+  if (!marks || !marks.length) return null;
+  return h(`span.plugin-marks${small ? ".small" : ""}`, marks.map((m) => pill(m, "triangle-exclamation-point", "warning", { dataset: { plugin: m }, title: `${m}: a Python plugin changed this result` })));
+}
+
 export const sourceTag = (text) => pill(text, "file", "neutral", { dataset: { source: text } });

@@ -7,6 +7,7 @@
 // the page as a command (rocketstudio.design.edit), so it is undoable (UX-X4).
 import { h, icon, announce } from "../dom.js";
 import { menu } from "../components/overlay.js";
+import { openMenuAt } from "../components/context_menu.js";
 import { glyph, TYPE_LABEL } from "./glyphs.js";
 
 const CONTAINERS = new Set(["rocket", "stage", "booster", "pod_set", "nose_cone", "body_tube", "transition", "inner_tube", "tube_coupler"]);
@@ -55,7 +56,7 @@ export function createTree({ onSelect, onCommand, onContext, canHold, onCopy, on
     if (kids.length) li.setAttribute("aria-expanded", String(open));
     if (kids.length && open) li.append(h("ul", { role: "group" }, kids.map((k) => item(k, level + 1, c.id))));
     row.addEventListener("click", (e) => clickSelect(c.id, e));
-    row.addEventListener("contextmenu", (e) => { e.preventDefault(); if (!S.sel.includes(c.id)) select([c.id], c.id); openMenu(row, c.id); });
+    row.addEventListener("contextmenu", (e) => { e.preventDefault(); if (!S.sel.includes(c.id)) select([c.id], c.id); openMenu(row, c.id, e); });
     row.addEventListener("dblclick", () => toggle(c.id));
     dragHandlers(row, c);
     return li;
@@ -112,24 +113,31 @@ export function createTree({ onSelect, onCommand, onContext, canHold, onCopy, on
     applyFocus(true);
   }
 
-  // ------------------------------------------------------------------ context menu (UX-RD1)
-  function openMenu(anchor, id) {
+  // ------------------------------------------------------------------ context menu (UX-RD1; T25 SH-07: at the pointer, and for several parts at once)
+  const sameKind = (id) => S.order.filter((x) => S.byId.get(x).type === S.byId.get(id).type);
+
+  function openMenu(anchor, id, e = null) {
     const c = S.byId.get(id);
     const ids = targetIds(id);
     const isRoot = c.type === "rocket";
+    const many = ids.length > 1, alike = sameKind(id);
     const items = [
+      ...(many ? [{ label: `Edit ${ids.length} parts together`, onSelect: () => onContext("edit", ids, id) }, "-"] : []),
       { label: "Add child…", disabled: !CONTAINERS.has(c.type), reason: "this part holds nothing", onSelect: () => onContext("add-child", ids, id) },
       { label: "Duplicate (Ctrl+D)", disabled: isRoot, onSelect: () => onCommand({ op: "duplicate", ids }) },
       { label: "Copy (Ctrl+C)", disabled: isRoot, onSelect: () => onCopy(ids) },
+      { label: "Cut (Ctrl+X)", disabled: isRoot, onSelect: () => { onCopy(ids); onCommand({ op: "delete", ids }); } },
       { label: "Paste into (Ctrl+V)", onSelect: () => onPaste(id) },
       { label: "Delete (Delete)", disabled: isRoot, onSelect: () => onCommand({ op: "delete", ids }) },
       "-",
       { label: c.hidden ? "Show in the views" : "Hide in the views", disabled: isRoot || c.type === "stage", onSelect: () => onCommand({ op: "hide", ids, value: !c.hidden }) },
       { label: c.locked ? "Unlock" : "Lock", disabled: isRoot, onSelect: () => onCommand({ op: "lock", ids, value: !c.locked }) },
       { label: "Rename (F2)", onSelect: () => rename(id) },
-      { label: "Save as preset", disabled: true, reason: "user presets arrive with the parts library editor (T24)" },
+      { label: `Select every ${(TYPE_LABEL[c.type] || c.type).toLowerCase()} (${alike.length})`, disabled: alike.length < 2, reason: "there is only this one", onSelect: () => select([...alike.filter((x) => x !== id), id], id) },
+      { label: "Save as preset", disabled: true, reason: "the parts library holds the parts that come with the app" },
     ];
-    menu(anchor, items, { label: `Actions for ${c.name}`, side: "right" });
+    const label = many ? `Actions for ${ids.length} parts` : `Actions for ${c.name}`;
+    if (e && Number.isFinite(e.clientX)) openMenuAt(e, items, label); else menu(anchor, items, { label, side: "right" });
   }
 
   function rename(id) {

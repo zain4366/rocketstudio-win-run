@@ -40,9 +40,10 @@ def _round_sig(x: float, sig: int) -> Decimal:
     return r
 
 
-def format_number(x: float, sig: int = DEFAULT_SIG, sci: bool = True, sep: bool = True) -> str:
+def format_number(x: float, sig: int = DEFAULT_SIG, sci: bool = True, sep: bool = True, decimals: int | None = None) -> str:
     """UX-NF1: `sig` significant figures, thousands separator, scientific notation outside
-    [1e-3, 1e6] when `sci` (e.g. 1.230e-4, 2.500e7)."""
+    [1e-3, 1e6] when `sci` (e.g. 1.230e-4, 2.500e7). `decimals` (SET-01, T25): that many decimals instead, unless they would
+    leave fewer than two figures of a number that has them (0.0042 with one decimal stays 0.0042)."""
     if sig < 1:
         raise UnitError("BAD_SIG", "significant figures must be >= 1")
     if math.isnan(x):
@@ -51,6 +52,11 @@ def format_number(x: float, sig: int = DEFAULT_SIG, sci: bool = True, sep: bool 
         return "inf" if x > 0 else "-inf"
     if x == 0:
         return "0"
+    if decimals is not None and not (sci and not SCI_LOW <= abs(x) <= SCI_HIGH):
+        r = Decimal(x).quantize(Decimal(1).scaleb(-decimals), rounding=ROUND_HALF_EVEN)
+        if r == Decimal(x) or (r != 0 and r.adjusted() + decimals >= 1):
+            return f"{r:{',' if sep else ''}.{decimals}f}"
+        sig = 2
     r = _round_sig(x, sig)
     e = r.adjusted()
     if sci and (abs(r) < Decimal(str(SCI_LOW)) or abs(r) > Decimal(str(SCI_HIGH))):
@@ -70,13 +76,13 @@ def _kind(kind: str) -> tuple[str, int]:
 
 def format_quantity(value_si: float, kind: str, system: str = "SI", unit: str | None = None,
                     sig: int | None = None, sci: bool = True,
-                    overrides: dict[str, str] | None = None) -> str:
+                    overrides: dict[str, str] | None = None, decimals: int | None = None) -> str:
     """UX-NF1: SI value -> "245.3 s", "1,840 m", "7.000 MPa" (units always shown, except for
     dimensionless ratios such as Mach and O/F)."""
     quantity, n = _kind(kind)
     sym = unit or display_unit(quantity, system, overrides)
     v = from_si(value_si, sym, quantity)
-    num = format_number(v, sig or n, sci=sci)
+    num = format_number(v, sig or n, sci=sci, decimals=decimals)
     text = display_text(sym)
     if not text:
         return num

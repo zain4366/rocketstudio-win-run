@@ -2,6 +2,7 @@
 // always come from the T5 stale graph in the sidecar (GET /v1/project/status); the UI only shows
 // them. Every edit returns the new status, so dots and badges update in the same round trip.
 import { api } from "./api.js";
+import { PAGES } from "./nav.js";
 
 export const project = { status: null, busy: false };
 const subs = new Set();
@@ -41,5 +42,17 @@ export function pageState(modules) {
   }
   return best;
 }
+
+/** T25 (FLT-16): the plugin marks of these modules' results, each once ("modified by plugin <name> <hash>"). */
+export function marksOf(modules) {
+  const st = project.status;
+  return [...new Set((modules || []).flatMap((m) => (st && st.modules[m] && st.modules[m].marks) || []))];
+}
+/** The marks of the open page: they head every CSV that a plot or a table of it writes. */
+export function pageMarks() {
+  const p = PAGES[location.hash.replace(/^#\/?/, "").split("?")[0]];
+  return marksOf(p && p.modules);
+}
+export const csvHead = () => pageMarks().map((m) => `# ${m}\n`).join("");
 
 export const STATE_TEXT = { solved: "solved", stale: "stale", unsolved: "unsolved", failed: "error", absent: "not started", solving: "solving" };

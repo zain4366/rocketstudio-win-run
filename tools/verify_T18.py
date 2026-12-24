@@ -571,6 +571,9 @@ def expected_rows(root: Path = ROOT) -> dict[str, dict]:
     tir = _thresholds("verify_T12").get("TIR33_TOL")
     for r in ((t12.get("barrowman_example") or {}).get("rows") or []):
         rows[f"V-AERO-01|{r['example']}"] = {"error": abs(_num(r.get("err_rel_length"))), "tolerance": tir}
+    lift = getattr(__import__("verify_T12"), "FIN_LIFT_TOL", {})
+    for r in ((t12.get("fin_lift") or {}).get("rows") or []):
+        rows[f"V-AERO-05|{r['kind']}|{r['name']}|{r['mach']}"] = {"error": abs(_num(r.get("rel"))), "tolerance": lift.get(r["kind"]) if r.get("judged") else None}
     t14 = load("engine.json", root / "results" / "T14") or {}
     for r in ((t14.get("worked") or {}).get("rows") or []):
         key = f"{r['case']}|{r['example']}|{r['quantity']}"
