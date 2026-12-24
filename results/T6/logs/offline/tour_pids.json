@@ -1,0 +1,118 @@
+{
+ "root_pid": 8628,
+ "start_epoch_ms": 1798094586550,
+ "pids": [
+  {
+   "pid": 8656,
+   "name": "msedgewebview2.exe",
+   "type": "renderer"
+  },
+  {
+   "pid": 7508,
+   "name": "conhost.exe",
+   "type": ""
+  },
+  {
+   "pid": 4360,
+   "name": "msedgewebview2.exe",
+   "type": "crashpad-handler"
+  },
+  {
+   "pid": 4728,
+   "name": "conhost.exe",
+   "type": ""
+  },
+  {
+   "pid": 8464,
+   "name": "conhost.exe",
+   "type": ""
+  },
+  {
+   "pid": 5000,
+   "name": "rocketstudio-sidecar.exe",
+   "type": ""
+  },
+  {
+   "pid": 5904,
+   "name": "rocketstudio-sidecar.exe",
+   "type": ""
+  },
+  {
+   "pid": 10048,
+   "name": "msedgewebview2.exe",
+   "type": "gpu-process"
+  },
+  {
+   "pid": 5644,
+   "name": "conhost.exe",
+   "type": ""
+  },
+  {
+   "pid": 4940,
+   "name": "rocketstudio-sidecar.exe",
+   "type": ""
+  },
+  {
+   "pid": 3600,
+   "name": "msedgewebview2.exe",
+   "type": "browser"
+  },
+  {
+   "pid": 7620,
+   "name": "msedgewebview2.exe",
+   "type": "utility:storage.mojom.StorageService"
+  },
+  {
+   "pid": 7372,
+   "name": "rocketstudio-sidecar.exe",
+   "type": ""
+  },
+  {
+   "pid": 8,
+   "name": "conhost.exe",
+   "type": ""
+  },
+  {
+   "pid": 8628,
+   "name": "rocketstudio.exe",
+   "type": ""
+  },
+  {
+   "pid": 1576,
+   "name": "rocketstudio-sidecar.exe",
+   "type": ""
+  },
+  {
+   "pid": 5032,
+   "name": "msedgewebview2.exe",
+   "type": "utility:network.mojom.NetworkService"
+  },
+  {
+   "pid": 6848,
+   "name": "conhost.exe",
+   "type": ""
+  },
+  {
+   "pid": 10084,
+   "name": "msedgewebview2.exe",
+   "type": "renderer"
+  },
+  {
+   "pid": 3552,
+   "name": "rocketstudio-sidecar.exe",
+   "type": ""
+  }
+ ],
+ "ci": {
+  "run_id": "51523593647",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "b90a1efebf9545b9e05d12e7b0bf27eb44dc8633",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "Intel64 Family 6 Model 106 Stepping 6, GenuineIntel",
+  "cpus": 4,
+  "maths_code_path": "chosen by the libraries"
+ }
+}
