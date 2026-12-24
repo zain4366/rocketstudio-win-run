@@ -1,0 +1,8 @@
+Running tour: tools\t6\tour_T6.ps1
+tour_T6: app pid 6216; the UI tours itself for at least 100 s
+tour_T6: report yes after 117 s, 19 app processes seen
+Whole machine (pktmon): 6554 non-loopback packets of 6570
+App (19 processes): 0 non-loopback events, 0 non-local DNS queries, 3919 loopback events (control)
+  process number 6456 of the ended msedgewebview2.exe went to TiWorker.exe: from then on not counted as the app
+Details: D:\a\rocketstudio-win-run\rocketstudio-win-run\results\T6\logs\offline\offline_check_app.json
+offline_check: PASS
