@@ -1,0 +1,62 @@
+........................................................................ [  5%]
+........................................................................ [ 10%]
+........................................................................ [ 15%]
+........................................................................ [ 20%]
+........................................................................ [ 25%]
+........................................................................ [ 30%]
+........................................................................ [ 35%]
+........................................................................ [ 40%]
+........................................................................ [ 45%]
+........................................................................ [ 50%]
+........................................................................ [ 55%]
+........................................................................ [ 60%]
+........................................................................ [ 65%]
+........................................................................ [ 70%]
+........................................................................ [ 76%]
+........................................................................ [ 81%]
+........................................................................ [ 86%]
+........................................................................ [ 91%]
+........................................................................ [ 96%]
+....................................................                     [100%]
+============================== warnings summary ===============================
+engine/tests/unit/test_flight_rocketpy_adapter.py::test_nose_tip_axis_reproduces_notebook_mass_and_margin
+  D:\a\_temp\w\venv\Lib\site-packages\rocketpy\environment\environment.py:687: UserWarning: Provided weather mapping does not match dataset variables. Falling back to built-in mapping 'ECMWF_v0'.
+    warnings.warn(
+
+engine/tests/unit/test_mc_crosscheck.py::test_zero_dispersion_and_a_short_rocketpy_mc
+  D:\a\_temp\w\venv\Lib\site-packages\rocketpy\simulation\monte_carlo.py:139: UserWarning: This class is still under testing and some attributes may be changed in next versions
+    warnings.warn(
+
+engine/tests/unit/test_t25_mcp.py::test_no_answer_holds_a_formulation[knsb-dual-deploy]
+engine/tests/unit/test_t25_mcp.py::test_no_answer_holds_a_formulation[l3-generic-m]
+  D:\a\_temp\w\venv\Lib\site-packages\rocketpy\mathutils\_calc\polation_1d.py:119: RuntimeWarning: invalid value encountered in divide
+    self._slopes = np.diff(self._y) / np.diff(self._x)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================ slowest 25 durations =============================
+24.76s call     engine/tests/unit/test_mc_runner.py::test_watchdog_stops_a_hung_run
+16.53s call     engine/tests/unit/test_mc_crosscheck.py::test_zero_dispersion_and_a_short_rocketpy_mc
+15.95s call     engine/tests/unit/test_hybrid_motor.py::test_time_step_convergence_constant_and_gox
+15.16s call     engine/tests/unit/test_api_t10_routes.py::test_download_refused_while_off_then_runs_from_the_button
+8.77s call     engine/tests/unit/test_hybrid_motor.py::test_HYB_02_every_feed_runs_and_conserves_mass[n2o_blowdown]
+7.44s call     engine/tests/unit/test_t23a_api.py::test_a_flight_from_entry_to_correction
+6.36s call     engine/tests/unit/test_mc_runner.py::test_pool_equals_serial[1]
+6.31s setup    engine/tests/unit/test_t17_diff.py::test_changed_equals_independent_comparison
+6.03s call     engine/tests/unit/test_hybrid_motor.py::test_HYB_02_blowdown_vapour_phase_after_runout
+6.00s call     engine/tests/unit/test_t24_aids.py::test_motor_and_vehicle_for_an_apogee[2500.0]
+5.90s call     engine/tests/unit/test_hybrid_motor.py::test_HYB_05_outputs_and_peak_instant_and_export
+5.36s call     engine/tests/unit/test_t23a_api.py::test_a_downloaded_profile_is_flown_and_its_age_counts
+5.31s call     engine/tests/unit/test_t24_aids.py::test_motor_and_vehicle_for_an_apogee[250.0]
+5.29s setup    engine/tests/unit/test_mc_runner.py::test_pool_equals_serial[1]
+5.21s call     engine/tests/unit/test_mc_runner.py::test_cancel_keeps_finished_runs
+5.14s call     engine/tests/unit/test_solid_project.py::test_cancel_reaches_every_long_step
+4.71s call     engine/tests/unit/test_t25_search.py::test_solve_everything_solves_what_needs_it_and_only_that
+4.63s call     engine/tests/unit/test_t23a_api.py::test_the_field_day_check
+4.56s call     engine/tests/unit/test_t23a_api.py::test_use_a_motor_is_one_undo_step
+4.56s call     engine/tests/unit/test_t25_mcp.py::test_the_study_changes_nothing
+4.55s call     engine/tests/unit/test_t25_mcp.py::test_no_answer_holds_a_formulation[knsb-dual-deploy]
+4.47s call     engine/tests/unit/test_mc_runner.py::test_pool_equals_serial[2]
+4.45s call     engine/tests/unit/test_t25_mcp.py::test_no_answer_holds_a_formulation[l3-generic-m]
+4.40s call     engine/tests/unit/test_t18_packaging.py::test_runtime_imports_scan_and_check
+4.22s call     engine/tests/unit/test_solid_project.py::test_cli_commands
+1420 passed, 3 deselected, 4 warnings in 357.50s (0:05:57)
