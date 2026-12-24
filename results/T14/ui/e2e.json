@@ -1,0 +1,322 @@
+{
+ "source": "github-windows-webview2",
+ "date": "2026-12-24T08:03:40.741Z",
+ "screenshots": [
+  {
+   "page": "structures",
+   "name": "recovery",
+   "theme": "dark",
+   "file": "T14_structures_recovery_dark_1536x864.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "structures",
+   "name": "recovery",
+   "theme": "light",
+   "file": "T14_structures_recovery_light_1536x864.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "structures",
+   "name": "safety",
+   "theme": "dark",
+   "file": "T14_structures_safety_dark_1536x864.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "structures",
+   "name": "safety",
+   "theme": "light",
+   "file": "T14_structures_safety_light_1536x864.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "settings",
+   "name": "safety",
+   "theme": "dark",
+   "file": "T14_settings_safety_dark_1536x864.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "settings",
+   "name": "safety",
+   "theme": "light",
+   "file": "T14_settings_safety_light_1536x864.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "designer",
+   "name": "stability_limit",
+   "theme": "dark",
+   "file": "T14_designer_stability_limit_dark_1536x864.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "designer",
+   "name": "stability_limit",
+   "theme": "light",
+   "file": "T14_designer_stability_limit_light_1536x864.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  }
+ ],
+ "coverage": {
+  "UX-SR3": [
+   {
+    "name": "empty state without a rocket says what to do",
+    "ok": true
+   },
+   {
+    "name": "recovery solves from the page (job project.solve through /v1/recovery/solve)",
+    "ok": true
+   },
+   {
+    "name": "event timeline bar: lift-off, burnout, apogee, drogue, main, landing in order",
+    "ok": true,
+    "detail": [
+     "launch",
+     "rail_exit",
+     "burnout",
+     "apogee",
+     "drogue",
+     "main",
+     "landing"
+    ]
+   },
+   {
+    "name": "descent-rate readouts and KPIs equal the solved result (apogee, drogue, main, main deployment speed, parts)",
+    "ok": true,
+    "detail": {
+     "equal": true,
+     "checked": {
+      "apogee": true,
+      "drogue": true,
+      "main": true,
+      "deploy": true,
+      "parts": true
+     },
+     "mismatch": []
+    }
+   },
+   {
+    "name": "parachute sizing calculator card: diameter for a 5 m/s target from the sizing route, with the guideline's verdict",
+    "ok": true,
+    "detail": {
+     "shown": "0.7244 m",
+     "route": 0.7244078085926065
+    }
+   },
+   {
+    "name": "ejection-charge estimate card with the ground-test note",
+    "ok": true,
+    "detail": {
+     "bpShown": [
+      "0.312 g",
+      "0.990 g"
+     ]
+    }
+   }
+  ],
+  "STR-04": [
+   {
+    "name": "dual deployment shown: drogue and main descent rates",
+    "ok": true,
+    "detail": {
+     "rates": {
+      "d": "12.2 m/s",
+      "m": "3.82 m/s"
+     },
+     "deployment": "dual"
+    }
+   },
+   {
+    "name": "main deployment altitude edited on the page (this configuration) deploys at 200 m",
+    "ok": true,
+    "detail": {
+     "id": "6e0e6772-0b4f-4f53-8314-8568e1eecbd4",
+     "name": "Main",
+     "role": "main",
+     "event": "altitude",
+     "t_s": 54.48048668108172,
+     "altitude_agl_m": 200,
+     "speed_m_s": 12.195150948521414,
+     "phase": "descent",
+     "status": "deployed"
+    }
+   }
+  ],
+  "STR-05": [
+   {
+    "name": "each bay's black-powder and CO2 charge shown, labelled 'estimate — ground-test it'",
+    "ok": true,
+    "detail": [
+     "0.312 g",
+     "0.990 g"
+    ]
+   }
+  ],
+  "UX-SR4": [
+   {
+    "name": "a card per guideline with value, limit, pass/warn badge and an Edit limit link",
+    "ok": true,
+    "detail": [
+     "stability",
+     "rail_exit",
+     "thrust_weight",
+     "max_mach",
+     "max_q",
+     "main_descent",
+     "drogue_descent",
+     "landing_ke",
+     "main_deploy_speed",
+     "altitude_ceiling",
+     "motor_class"
+    ]
+   },
+   {
+    "name": "verdicts on the page equal the sidecar's",
+    "ok": true
+   }
+  ],
+  "STR-08": [
+   {
+    "name": "labelled 'guidance — follow your club's safety code'",
+    "ok": true
+   },
+   {
+    "name": "max-Q and motor class against the flyer's level are checks",
+    "ok": true
+   }
+  ],
+  "SET-09": [
+   {
+    "name": "Edit limit opens Settings > Safety checks at that check",
+    "ok": true
+   },
+   {
+    "name": "the limit is stored in the project (only what was changed)",
+    "ok": true,
+    "detail": {
+     "rail_exit": {
+      "min_m_s": 29
+     }
+    }
+   },
+   {
+    "name": "rail-exit verdict follows the changed limit without a solve (warn), motor class checked for L1",
+    "ok": true,
+    "detail": {
+     "stability": "pass",
+     "rail_exit": "warn",
+     "thrust_weight": "pass",
+     "max_mach": "pass",
+     "max_q": "na",
+     "main_descent": "warn",
+     "drogue_descent": "warn",
+     "landing_ke": "pass",
+     "main_deploy_speed": "pass",
+     "altitude_ceiling": "na",
+     "motor_class": "pass"
+    }
+   },
+   {
+    "name": "a limit out of range is refused with the field named",
+    "ok": true,
+    "detail": {
+     "code": "BAD_LIMIT",
+     "message": "rail_exit.min_m_s must be 0 to 500",
+     "why": "",
+     "fix": "",
+     "field": "rail_exit.min_m_s"
+    }
+   },
+   {
+    "name": "Rocket Designer stability bar: zones and colour from the changed SET-09 limit (amber below its minimum)",
+    "ok": true,
+    "detail": {
+     "label": "Stability margin against the guideline (1.71 to 3.31 calibers)",
+     "status": "amber",
+     "text": "1.31 cal · 4.9 % of length · below the 1.71 cal guideline"
+    }
+   },
+   {
+    "name": "Reset section: no safety limits left in the project file",
+    "ok": true
+   }
+  ]
+ },
+ "perf": {
+  "page_switch": {
+   "first_ms": 27.89999999999418,
+   "later_ms": [
+    26.699999999982538,
+    26,
+    23.89999999999418,
+    26.20000000001164,
+    33.90000000002328
+   ]
+  }
+ },
+ "notes": [],
+ "numbers": {
+  "equal": true,
+  "checked": {
+   "apogee": true,
+   "drogue": true,
+   "main": true,
+   "deploy": true,
+   "parts": true
+  },
+  "mismatch": []
+ },
+ "all_console_errors": [],
+ "console_errors": 0,
+ "requests": {
+  "total": 209,
+  "external": 0,
+  "external_urls": []
+ },
+ "ci": {
+  "run_id": "51535368614",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "a77c6a3ff89f2ea3d24a6ffda1e6e6356291ee38",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
