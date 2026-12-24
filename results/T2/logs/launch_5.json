@@ -1,0 +1,146 @@
+{
+ "run": 5,
+ "first_after_install": false,
+ "exe": "D:\\rocket\\install\\T2\\rocketstudio.exe",
+ "launch_epoch_ms": 1798118785237,
+ "report_epoch_ms": 1798118787933,
+ "kill_epoch_ms": 1798118788138,
+ "timed_out": false,
+ "shell_exited_early": false,
+ "network": {
+  "default_routes": 0,
+  "default_routes_listed": 0
+ },
+ "report_file": "launch_5_report.json",
+ "shell_timing": {
+  "job_assigned_ms": 1798118785287,
+  "navigate_ms": 1798118785737,
+  "pid": 8120,
+  "port": 62432,
+  "sidecar_ready_ms": 1798118785736,
+  "sidecar_spawned_ms": 1798118785287,
+  "t0_ms": 1798118785277,
+  "window_built_ms": 1798118785648
+ },
+ "ram": {
+  "app_working_set_bytes": 320069632,
+  "total_working_set_bytes": 672305152,
+  "app_private_bytes": 684515328,
+  "total_private_bytes": 819150848,
+  "processes": 13
+ },
+ "tree": [
+  {
+   "pid": 8120,
+   "parent": 8440,
+   "name": "rocketstudio.exe",
+   "working_set_bytes": 30150656,
+   "private_bytes": 4354048
+  },
+  {
+   "pid": 7488,
+   "parent": 8120,
+   "name": "rocketstudio-sidecar.exe",
+   "working_set_bytes": 63746048,
+   "private_bytes": 180932608
+  },
+  {
+   "pid": 6044,
+   "parent": 8120,
+   "name": "msedgewebview2.exe",
+   "working_set_bytes": 114495488,
+   "private_bytes": 34693120
+  },
+  {
+   "pid": 1600,
+   "parent": 7488,
+   "name": "conhost.exe",
+   "working_set_bytes": 7307264,
+   "private_bytes": 1359872
+  },
+  {
+   "pid": 2484,
+   "parent": 7488,
+   "name": "rocketstudio-sidecar.exe",
+   "working_set_bytes": 50499584,
+   "private_bytes": 136216576
+  },
+  {
+   "pid": 5776,
+   "parent": 7488,
+   "name": "rocketstudio-sidecar.exe",
+   "working_set_bytes": 153751552,
+   "private_bytes": 358948864
+  },
+  {
+   "pid": 5552,
+   "parent": 6044,
+   "name": "msedgewebview2.exe",
+   "working_set_bytes": 9760768,
+   "private_bytes": 2789376
+  },
+  {
+   "pid": 6316,
+   "parent": 6044,
+   "name": "msedgewebview2.exe",
+   "working_set_bytes": 65347584,
+   "private_bytes": 23797760
+  },
+  {
+   "pid": 3996,
+   "parent": 6044,
+   "name": "msedgewebview2.exe",
+   "working_set_bytes": 38715392,
+   "private_bytes": 12042240
+  },
+  {
+   "pid": 9140,
+   "parent": 6044,
+   "name": "msedgewebview2.exe",
+   "working_set_bytes": 20090880,
+   "private_bytes": 7786496
+  },
+  {
+   "pid": 2900,
+   "parent": 6044,
+   "name": "msedgewebview2.exe",
+   "working_set_bytes": 103825408,
+   "private_bytes": 53526528
+  },
+  {
+   "pid": 9060,
+   "parent": 2484,
+   "name": "conhost.exe",
+   "working_set_bytes": 7307264,
+   "private_bytes": 1351680
+  },
+  {
+   "pid": 7704,
+   "parent": 5776,
+   "name": "conhost.exe",
+   "working_set_bytes": 7307264,
+   "private_bytes": 1351680
+  }
+ ],
+ "sidecar_pids": [
+  7488,
+  2484,
+  5776
+ ],
+ "orphans_after_kill": 0,
+ "orphan_pids": [],
+ "orphan_names": [],
+ "webview_left": 0,
+ "ci": {
+  "run_id": "51587437539",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "a0c81ef1cefc6620f6f370e9aa11632028768470",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
