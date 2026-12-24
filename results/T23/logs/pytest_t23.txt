@@ -1,0 +1,19 @@
+........................................................................ [ 39%]
+........................................................................ [ 79%]
+......................................                                   [100%]
+============================== warnings summary ===============================
+engine/tests/unit/test_t23_control.py::test_target_apogee_is_held
+engine/tests/unit/test_t23_control.py::test_sensors_equal_rocketpys_own
+  D:\a\_temp\w\venv\Lib\site-packages\rocketpy\mathutils\_calc\polation_1d.py:119: RuntimeWarning: invalid value encountered in divide
+    self._slopes = np.diff(self._y) / np.diff(self._x)
+
+engine/tests/unit/test_t23_control.py::test_sensors_equal_rocketpys_own
+  D:\a\_temp\w\venv\Lib\site-packages\rocketpy\sensors\sensor.py:129: UserWarning: The Sensor class (and all its subclasses) is still under experimental development. Some features may be changed in future versions, although we will try to keep the changes to a minimum.
+    warnings.warn(
+
+engine/tests/unit/test_t23_staging.py::test_solved_flight_reports_the_stages
+  D:\a\_temp\w\venv\Lib\site-packages\rocketpy\simulation\flight.py:610: UnstableRocketWarning: The rocket has a negative static margin (-0.09 cal) at motor ignition (t=0), indicating an aerodynamically unstable configuration. Check the placement of fins and nose cone relative to the center of mass.
+    self.rocket.warn_if_unstable()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+182 passed, 4 warnings in 48.64s

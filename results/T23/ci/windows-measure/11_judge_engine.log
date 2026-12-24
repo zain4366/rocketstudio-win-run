@@ -1,0 +1,22 @@
+PASS B1 RocketPy's air-brake example (V-FLT-30, FLT-07) | apogee 3013.43 m against 3013.504 m: 0.003 % (<= 1 %)
+PASS B2 air-brake control laws (FLT-07) | 3 laws inside their limits; target apogee met within 0.02 % (<= 2 %)
+PASS S1 staging against the closed form (FLT-05) | 8 flights: worst 0.0131 % (<= 0.1 %)
+PASS S2 staging bookkeeping, dropped parts (FLT-05) | 3 separations continuous, mass kept; 4 dropped parts followed to the ground
+PASS G1 KML valid and equal (FLT-11) | 3 files valid (.NET 4.0.30319.42000 System.Xml 4.0.0.0, OGC KML 2.2 (ogckml22.xsd)); a broken file refused; read back within the digits written
+PASS L1 real altimeter logs of every maker (FLT-22) | 11 real files of 6 makers, all rows read; 3 agree with the unit's own apogee
+PASS L2 re-saved logs give identical traces (FLT-22) | 44 re-saved files give identical traces; every maker recognised without a header
+PASS L3 paired log files (FLT-22) | 2 pairs: offset within half a low-rate sample, no rows lost
+PASS L4 tracker tracks (FLT-22) | 4 tracks: landing point within 1 m
+PASS W1 HRRR profile equal to the source file, flown offline (FLT-02) | 14 levels equal ecCodes 2.51.0 at the nearest grid point; flown with the network blocked
+PASS W2 GFS, ERA5, sounding, terrain (FLT-02) | GFS and ERA5 equal their independent readers; sounding flown; terrain tile equal
+PASS W3 refusals and hosts (FLT-02, ADR-003) | outside the domain: OUTSIDE_HRRR_DOMAIN, 0 requests; switch off: 0 requests; 5 buttons, one host each
+PASS E1 magnetic declination, WMM2025 (FLT-20) | 100 NCEI test points: 0.0050 degree, 0.001 nT
+PASS E2 Coriolis and geodesy (FLT-08) | Coriolis drift within 0.00 %; 4 WGS84 distances
+PASS A1 avionics export (FLT-21) | 4 sensors as RocketPy's own; noise as set; repeatable
+PASS C1 flight comparison (FLT-13) | no difference from itself; a shifted log put back within one sample
+PASS T2 simulation table (FLT-14) | 4 rows equal the single flights; 3 states right; CSV reads back equal
+PASS Q1 sequence of events (FLT-19) | 13 events in order, equal to the flight's own
+PASS M1 module and API | 14 API features answered as they should
+PASS X2 three-stage example (SH-09) | three-stage-model: three stages flown, every part lands, golden equal
+PASS X1 case V-FLT-30, pinned logs, WMM2025 | 1 case, 11 pinned logs (5 in the repository, MIT), WMM2025
+FAIL K1 one way out, buttons as ADR-003 lists them | ADR-003 does not list weather.hrrr with noaa-hrrr-bdp-pds.s3.amazonaws.com; ADR-003 does not list weather.gfs with noaa-gfs-bdp-pds.s3.amazonaws.com; ADR-003 does not list weather.era5 with storage.googleapis.com; ADR-003 does not list weather.sounding with mesonet.agron.iastate.edu (+1 more)

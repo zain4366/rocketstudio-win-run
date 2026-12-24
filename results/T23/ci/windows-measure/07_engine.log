@@ -1,0 +1,48 @@
+-- airbrakes
+   2.4 s
+-- control_laws
+D:\a\_temp\w\venv\Lib\site-packages\rocketpy\mathutils\_calc\polation_1d.py:119: RuntimeWarning: invalid value encountered in divide
+  self._slopes = np.diff(self._y) / np.diff(self._x)
+   16.1 s
+-- staging_analytic
+   16.1 s
+-- staging_bookkeeping
+D:\a\_temp\w\venv\Lib\site-packages\rocketpy\simulation\flight.py:610: UnstableRocketWarning: The rocket has a negative static margin (-0.09 cal) at motor ignition (t=0), indicating an aerodynamically unstable configuration. Check the placement of fins and nose cone relative to the center of mass.
+  self.rocket.warn_if_unstable()
+   1.9 s
+-- unstaged_identical
+   0.0 s ERROR RuntimeError: the commit 'T23: checks' was not found
+-- pods
+   0.1 s
+-- kml
+   4.5 s
+-- logs
+   1.5 s
+-- log_variants
+   12.1 s
+-- log_pairs
+   0.1 s
+-- trackers
+   0.1 s
+-- wmm
+   0.0 s
+-- earth
+   0.1 s
+-- avionics
+D:\a\_temp\w\venv\Lib\site-packages\rocketpy\sensors\sensor.py:129: UserWarning: The Sensor class (and all its subclasses) is still under experimental development. Some features may be changed in future versions, although we will try to keep the changes to a minimum.
+  warnings.warn(
+   12.7 s
+-- compare
+   0.4 s
+-- timeline
+   0.0 s
+-- refusals
+05:51:38 engines: {'thermo': 'ready', 'flight': 'ready'}
+   1.2 s
+-- simtable
+   5.1 s
+-- api
+   8.9 s
+-- example
+   2.3 s
+engine: 19 parts measured, failed: unstaged_identical

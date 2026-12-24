@@ -1,0 +1,35 @@
+[FAIL] B1 RocketPy's air-brake example (V-FLT-30, FLT-07): engine.json measured in 'github-actions', only 'laptop' counts
+[FAIL] B2 air-brake control laws (FLT-07): engine.json measured in 'github-actions', only 'laptop' counts
+[FAIL] S1 staging against the closed form (FLT-05): engine.json measured in 'github-actions', only 'laptop' counts
+[FAIL] S2 staging bookkeeping, dropped parts (FLT-05): engine.json measured in 'github-actions', only 'laptop' counts
+[FAIL] S3 OpenRocket's three-stage example (dev-only): engine.json measured in 'github-actions', only 'laptop' counts
+[FAIL] Z1 unstaged flights as before T23, bit for bit: engine.json measured in 'github-actions', only 'laptop' counts
+[FAIL] D1 pods and boosters (DES-01): engine.json measured in 'github-actions', only 'laptop' counts
+[FAIL] G1 KML valid and equal (FLT-11): engine.json measured in 'github-actions', only 'laptop' counts
+[FAIL] L1 real altimeter logs of every maker (FLT-22): engine.json measured in 'github-actions', only 'laptop' counts
+[FAIL] L2 re-saved logs give identical traces (FLT-22): engine.json measured in 'github-actions', only 'laptop' counts
+[FAIL] L3 paired log files (FLT-22): engine.json measured in 'github-actions', only 'laptop' counts
+[FAIL] L4 tracker tracks (FLT-22): engine.json measured in 'github-actions', only 'laptop' counts
+[FAIL] W1 HRRR profile equal to the source file, flown offline (FLT-02): online.json measured in 'github-actions-online', only 'laptop-online' counts
+[FAIL] W2 GFS, ERA5, sounding, terrain (FLT-02): online.json measured in 'github-actions-online', only 'laptop-online' counts
+[FAIL] W3 refusals and hosts (FLT-02, ADR-003): engine.json measured in 'github-actions', only 'laptop' counts
+[FAIL] E1 magnetic declination, WMM2025 (FLT-20): engine.json measured in 'github-actions', only 'laptop' counts
+[FAIL] E2 Coriolis and geodesy (FLT-08): engine.json measured in 'github-actions', only 'laptop' counts
+[FAIL] A1 avionics export (FLT-21): engine.json measured in 'github-actions', only 'laptop' counts
+[FAIL] C1 flight comparison (FLT-13): engine.json measured in 'github-actions', only 'laptop' counts
+[FAIL] T2 simulation table (FLT-14): engine.json measured in 'github-actions', only 'laptop' counts
+[FAIL] Q1 sequence of events (FLT-19): engine.json measured in 'github-actions', only 'laptop' counts
+[FAIL] M1 module and API: engine.json measured in 'github-actions', only 'laptop' counts
+[FAIL] X2 three-stage example (SH-09): engine.json measured in 'github-actions', only 'laptop' counts
+[FAIL] P1 page run: T23 IDs and features, 0 console errors: results/T23/ui.json not measured yet (laptop: tools\run_T23.ps1 -Stage all)
+[FAIL] P2 page switch < 150 ms on every new tab: results/T23/ui.json not measured yet (laptop: tools\run_T23.ps1 -Stage all)
+[FAIL] P3 contrast in four themes: results/T23/ui.json not measured yet (laptop: tools\run_T23.ps1 -Stage all)
+[FAIL] P4 keyboard reachable: results/T23/ui.json not measured yet (laptop: tools\run_T23.ps1 -Stage all)
+[FAIL] O1 offline capture of the page run: capture of the page run not made (laptop: tools\run_T23.ps1 -Stage all)
+[PASS] X1 case V-FLT-30, pinned logs, WMM2025: 1 case, 11 pinned logs (5 in the repository, MIT), WMM2025
+[FAIL] K1 one way out, buttons as ADR-003 lists them: ADR-003 does not list weather.hrrr with noaa-hrrr-bdp-pds.s3.amazonaws.com; ADR-003 does not list weather.gfs with noaa-gfs-bdp-pds.s3.amazonaws.com; ADR-003 does not list weather.era5 with storage.googleapis.com; ADR-003 does not list weather.sounding with mesonet.agron.iastate.edu (+1 more)
+[FAIL] Q2 carry-overs and frozen rows: check crashed: FileNotFoundError: [Errno 2] No such file or directory: 'D:\\a\\rocketstudio-win-run\\rocketstudio-win-run\\PLAN.md'
+[PASS] U1 T23 unit tests: 182 passed, 4 warnings in 48.64s
+[FAIL] T1 only laptop measurements count: engine.json from 'github-actions' (only 'laptop' counts); online.json from 'github-actions-online' (only 'laptop-online' counts); ui.json not measured
+[PASS] H2 results current: metrics 5723fd363431 vs code 5723fd363431
+verify_T23: FAIL

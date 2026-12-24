@@ -1,0 +1,67 @@
+{
+ "source": "github-actions",
+ "run": "51520944037",
+ "commit": "b4442193adb733f3fd0fb3c6231a7a2de4ae883d",
+ "job": "measure",
+ "system": "Windows-2025Server-10.0.26100-SP0",
+ "cpu": "AMD64 Family 26 Model 2 Stepping 1, AuthenticAMD",
+ "logical_cpus": 4,
+ "steps": [
+  {
+   "name": "venv",
+   "exit": 0,
+   "seconds": 3.9
+  },
+  {
+   "name": "pip",
+   "exit": 0,
+   "seconds": 30.0
+  },
+  {
+   "name": "pip_freeze",
+   "exit": 0,
+   "seconds": 0.3
+  },
+  {
+   "name": "env",
+   "exit": 0,
+   "seconds": 0.1
+  },
+  {
+   "name": "devdata",
+   "exit": 0,
+   "seconds": 15.3
+  },
+  {
+   "name": "golden",
+   "exit": 0,
+   "seconds": 9.0
+  },
+  {
+   "name": "engine",
+   "exit": 1,
+   "seconds": 86.7
+  },
+  {
+   "name": "online",
+   "exit": 0,
+   "seconds": 89.4
+  },
+  {
+   "name": "report",
+   "exit": 0,
+   "seconds": 4.5
+  },
+  {
+   "name": "verify_T23",
+   "exit": 1,
+   "seconds": 54.0,
+   "informative": true
+  },
+  {
+   "name": "judge_engine",
+   "exit": 1,
+   "seconds": 4.5
+  }
+ ]
+}

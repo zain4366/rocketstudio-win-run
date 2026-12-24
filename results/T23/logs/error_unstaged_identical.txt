@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "D:\a\rocketstudio-win-run\rocketstudio-win-run\tools\run_T23.py", line 111, in stage_engine
+    eng[name] = fn()
+                ^^^^
+  File "D:\a\rocketstudio-win-run\rocketstudio-win-run\tools\t23\parts.py", line 184, in p_unstaged_identical
+    c = _base_commit()
+        ^^^^^^^^^^^^^^
+  File "D:\a\rocketstudio-win-run\rocketstudio-win-run\tools\t23\parts.py", line 169, in _base_commit
+    raise RuntimeError("the commit 'T23: checks' was not found")
+RuntimeError: the commit 'T23: checks' was not found
