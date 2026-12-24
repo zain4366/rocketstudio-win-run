@@ -1,0 +1,46 @@
+{
+ "source": "github-windows",
+ "pass": true,
+ "cases": [
+  {
+   "id": "V-SOL-01",
+   "reference": "pass",
+   "golden": "pass",
+   "summary": "3 values, worst Rod and tube 75/50/30 0.080% of 0.50% allowed",
+   "seconds": 1.1056700999999975
+  },
+  {
+   "id": "V-SOL-02",
+   "reference": "pass",
+   "golden": "pass",
+   "summary": "10 values, worst nakka-kn350-knsb chamber pressure, Pa 0.418% of 1.00% allowed",
+   "seconds": 0.016443000000037955
+  },
+  {
+   "id": "V-SOL-03",
+   "reference": "pass",
+   "golden": "pass",
+   "summary": "8 values, worst Rod and tube transients on 0.132% of 0.50% allowed",
+   "seconds": 0.45346530000000485
+  },
+  {
+   "id": "V-SOL-12",
+   "reference": "pass",
+   "golden": "pass",
+   "summary": "rate 0 bit for bit; constant-rate area 1.8e-16 (<= 1e-09); noise-free inversion 2.1e-11 (<= 0.0001)",
+   "seconds": 0.2847447999999986
+  }
+ ],
+ "ci": {
+  "run_id": "51535787502",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "1dff05c96bffb0970f5370013f2468c240168744",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "Intel64 Family 6 Model 106 Stepping 6, GenuineIntel",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
