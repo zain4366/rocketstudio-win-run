@@ -1,0 +1,97 @@
+{
+ "source": "github-actions",
+ "date": "2026-12-24T11:35:08",
+ "account": "UAVKIhYwKeeH",
+ "code_hash": "f5737a5b8736e5bdd1d9040e2f4458d3bd6cd84f173145f56afef7a7657f88f2",
+ "pointer_events": 0,
+ "key_events": 97,
+ "steps_done": [
+  "open_example",
+  "solve_motor",
+  "design",
+  "flight",
+  "pdf"
+ ],
+ "pointer_detail": {},
+ "events": [
+  {
+   "t_ms": 16360,
+   "step": "open_example",
+   "note": "knsb-dual-deploy"
+  },
+  {
+   "t_ms": 20506,
+   "step": "solve_motor",
+   "note": "solid"
+  },
+  {
+   "t_ms": 22901,
+   "step": "design",
+   "note": "Rocket Designer shown with the solved motor"
+  },
+  {
+   "t_ms": 31515,
+   "step": "flight",
+   "note": "flight solved"
+  },
+  {
+   "t_ms": 36436,
+   "step": "pdf",
+   "note": "KNSB_motor_with_dual_deployment_flight.pdf"
+  }
+ ],
+ "pdf": "keyboard_walkthrough.pdf",
+ "pdf_sha256": "dbc251f34ac4ecf22c939327286e76104fa238778a27c63029065831f3b92767",
+ "cursor": [
+  {
+   "parked": true,
+   "x": 960,
+   "y": 1056,
+   "before": {
+    "y": 540,
+    "x": 960
+   },
+   "inside_before": false,
+   "process": "",
+   "windows": [],
+   "reason": "moved to the taskbar (bottom)"
+  },
+  {
+   "parked": true,
+   "x": 960,
+   "y": 1056,
+   "before": {
+    "y": 1056,
+    "x": 960
+   },
+   "inside_before": false,
+   "process": "rocketstudio",
+   "windows": [
+    {
+     "left": 52,
+     "right": 1508,
+     "bottom": 951,
+     "top": 52
+    },
+    {
+     "left": 0,
+     "right": 16,
+     "bottom": 16,
+     "top": 0
+    }
+   ],
+   "reason": "the cursor is already away from the app window; not moved"
+  }
+ ],
+ "ci": {
+  "run_id": "51576100596",
+  "run_attempt": "1",
+  "commit": "18612bc3305b7b6945c51b9559c7f6f866dd957d",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "maths_code_path": "the laptop's (OPENBLAS_CORETYPE=Haswell, NumPy AVX-512 off); raw/native_cpu_check.json has the examples without these",
+  "keyboard": "operating-system keystrokes sent by tools/ci/keyboard_driver.ps1"
+ }
+}

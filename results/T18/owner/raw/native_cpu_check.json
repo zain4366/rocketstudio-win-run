@@ -1,0 +1,128 @@
+{
+ "source": "github-actions",
+ "date": "2026-12-24T11:35:11.439Z",
+ "examples": {
+  "l1-generic-h": {
+   "jobs": {
+    "flight": "done",
+    "recovery": "done"
+   },
+   "values": 214,
+   "max_rel": 0.00010308984567028757,
+   "worst": "flight.landing.impact_speed_m_s",
+   "bad": [
+    "flight.landing.bearing_deg",
+    "flight.landing.distance_m",
+    "flight.landing.impact_speed_m_s",
+    "flight.landing.t_s",
+    "flight.landing.vertical_m_s"
+   ],
+   "missing": [],
+   "extra": [],
+   "equal_golden": false
+  },
+  "l2-generic-j": {
+   "jobs": {
+    "flight": "done",
+    "recovery": "done"
+   },
+   "values": 218,
+   "max_rel": 0.0004365534291395439,
+   "worst": "flight.summary.max_mach_t_s",
+   "bad": [
+    "flight.landing.bearing_deg",
+    "flight.landing.distance_m",
+    "flight.landing.impact_speed_m_s",
+    "flight.landing.t_s",
+    "flight.landing.x_m"
+   ],
+   "missing": [],
+   "extra": [],
+   "equal_golden": false
+  },
+  "l3-generic-m": {
+   "jobs": {
+    "flight": "done",
+    "recovery": "done"
+   },
+   "values": 218,
+   "max_rel": 0.0006153305501929271,
+   "worst": "flight.summary.main_deploy_altitude_m",
+   "bad": [
+    "flight.landing.bearing_deg",
+    "flight.landing.distance_m",
+    "flight.landing.impact_speed_m_s",
+    "flight.landing.t_s",
+    "flight.landing.vertical_m_s"
+   ],
+   "missing": [],
+   "extra": [],
+   "equal_golden": false
+  },
+  "knsb-dual-deploy": {
+   "jobs": {
+    "solid": "done",
+    "flight": "done",
+    "recovery": "done"
+   },
+   "values": 325,
+   "max_rel": 0.0005636766227769542,
+   "worst": "flight.summary.main_deploy_altitude_m",
+   "bad": [
+    "flight.landing.bearing_deg",
+    "flight.landing.distance_m",
+    "flight.landing.impact_speed_m_s",
+    "flight.landing.t_s",
+    "flight.landing.vertical_m_s"
+   ],
+   "missing": [],
+   "extra": [],
+   "equal_golden": false
+  },
+  "rocketpy-valetudo": {
+   "jobs": {
+    "flight": "done",
+    "recovery": "done"
+   },
+   "values": 214,
+   "max_rel": 6.9410551365221335e-09,
+   "worst": "flight.summary.apogee_t_s",
+   "bad": [
+    "flight.measures.main_deploy_m_s",
+    "flight.summary.apogee_t_s",
+    "flight.summary.main_deploy_speed_m_s"
+   ],
+   "missing": [],
+   "extra": [],
+   "equal_golden": false
+  }
+ },
+ "errors": [],
+ "sidecar_executable": "C:\\Users\\runneradmin\\AppData\\Local\\Programs\\rocketstudio-T18-clean\\sidecar\\rocketstudio-sidecar.exe",
+ "sidecar_frozen": true,
+ "ui_dir": "C:\\Users\\runneradmin\\AppData\\Local\\Programs\\rocketstudio-T18-clean\\sidecar\\_internal\\ui",
+ "ui_bundled": true,
+ "pdf_path": "C:\\Users\\runneradmin\\Downloads\\Valetudo__Projeto_Jupiter__2019___a_RocketPy_validated_flight_flight (1).pdf",
+ "pdf_sha256": "4f545d3569bf79203bd633ff93c750a6ee02c273c2af881b4835fa2c915a313e",
+ "bundled_motors": {
+  "online_enabled": false,
+  "downloaded_files": 0,
+  "snapshot": null,
+  "listed": 0,
+  "flight": null,
+  "errors": [],
+  "total": 3,
+  "state": "no snapshot in this build"
+ },
+ "ci": {
+  "run_id": "51576100596",
+  "run_attempt": "1",
+  "commit": "18612bc3305b7b6945c51b9559c7f6f866dd957d",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "maths_code_path": "the laptop's (OPENBLAS_CORETYPE=Haswell, NumPy AVX-512 off); raw/native_cpu_check.json has the examples without these",
+  "keyboard": "operating-system keystrokes sent by tools/ci/keyboard_driver.ps1"
+ }
+}
