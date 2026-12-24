@@ -1,0 +1,25 @@
+{
+ "root_pid": 8104,
+ "pids": [
+  {
+   "name": "powershell (tour)",
+   "pid": 8104
+  },
+  {
+   "name": "python (RocketPy flights)",
+   "pid": 2952
+  }
+ ],
+ "ci": {
+  "run_id": "51587437539",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "a0c81ef1cefc6620f6f370e9aa11632028768470",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "Intel64 Family 6 Model 106 Stepping 6, GenuineIntel",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}

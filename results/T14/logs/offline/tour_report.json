@@ -1,0 +1,56 @@
+{
+ "written_ms": 1798119015937.5305,
+ "app": {
+  "name_status": "codename; product name chosen at G1 (ADR-005)",
+  "version": "0.1.0"
+ },
+ "sidecar": {
+  "pid": 9984,
+  "started_ms": 1798118951270.316,
+  "frozen": true,
+  "executable": "D:\\a\\_temp\\w\\install\\sidecar\\rocketstudio-sidecar.exe",
+  "parent_pid": 9232,
+  "in_job": true,
+  "shell_t0_ms": 1798118950844.0,
+  "log_dir": "C:\\Users\\runneradmin\\AppData\\Local\\dev.rocketstudio.desktop\\logs"
+ },
+ "tour": {
+  "kind": "structures",
+  "errors": [],
+  "steps": [
+   [
+    1798118952164,
+    "rocket, motor, wind"
+   ],
+   [
+    1798118953053,
+    "recovery done"
+   ],
+   [
+    1798119015931,
+    "done"
+   ]
+  ],
+  "pages": [
+   "structures",
+   "settings",
+   "designer"
+  ],
+  "recovery_status": "solved",
+  "external": [],
+  "net_requests": 0,
+  "duration_s": 64.17559999999997
+ },
+ "ci": {
+  "run_id": "51587437539",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "a0c81ef1cefc6620f6f370e9aa11632028768470",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "Intel64 Family 6 Model 106 Stepping 6, GenuineIntel",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
