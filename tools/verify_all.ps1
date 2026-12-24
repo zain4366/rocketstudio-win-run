@@ -3,8 +3,8 @@
 # Usage (repo root):  powershell -ExecutionPolicy Bypass -File tools\verify_all.ps1
 $ErrorActionPreference = 'Continue'
 $scripts = Get-ChildItem -Path $PSScriptRoot -Filter 'verify_T*.ps1' |
-    Where-Object { $_.BaseName -match '^verify_T(\d+)$' } |
-    Sort-Object { [int]($_.BaseName -replace '^verify_T', '') }
+    Where-Object { $_.BaseName -match '^verify_T\d+a?$' } |
+    Sort-Object { [int]($_.BaseName -replace '\D', '') }, BaseName          # T21a, T23a and T24a after T21, T23 and T24
 
 if (-not $scripts) { Write-Host 'verify_all: FAIL (no verify_T<n>.ps1 found)'; exit 1 }
 

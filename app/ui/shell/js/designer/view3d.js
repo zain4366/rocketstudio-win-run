@@ -10,7 +10,7 @@
 //
 // Frame: x from the nose aft, y to the right and z up as seen from behind. Nothing is drawn unless something changed. Without WebGL 2 the view
 // says so and the Side view goes on working.
-import { h, icon, cssVar, clamp, announce, nextFrame } from "../dom.js";
+import { h, icon, cssVar, clamp, announce, nextFrame, SVG_NS } from "../dom.js";
 import { segmented } from "../components/inputs.js";
 import { tooltip } from "../components/overlay.js";
 import { textDecal, cutOutline, triangulate } from "./decals.js";
@@ -458,12 +458,11 @@ export function createView3d({ onSelect, onHover }) {
   }
 
   // ------------------------------------------------------------------ view cube (SVG): faces and corners are buttons
-  const NS = "http://www.w3.org/2000/svg";
-  const svg = document.createElementNS(NS, "svg");
+  const svg = document.createElementNS(SVG_NS, "svg");
   svg.setAttribute("viewBox", "-50 -50 100 100");
   cube.append(svg);
   const cubeEls = {};
-  const el = (tag, attrs, parent = svg) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); parent.append(e); return e; };
+  const el = (tag, attrs, parent = svg) => { const e = document.createElementNS(SVG_NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); parent.append(e); return e; };
   function press(e, fn) { e.addEventListener("click", (ev) => { ev.stopPropagation(); fn(); }); e.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); ev.stopPropagation(); fn(); } }); }
   FACES.forEach(([key, label, az, elv, n], i) => {
     const g = el("g", { class: "rd3-face", role: "button", tabindex: "0", id: `rd3-face-${key}`, "aria-label": `Look at the ${key === "bottom" ? "underside" : key} (${i + 1})` });

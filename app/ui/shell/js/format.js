@@ -30,7 +30,7 @@ export function quantityOf(kind) {
 
 function systemOpts() {
   return { system: prefs.unit_system === "Imperial" ? "Imperial" : "SI", overrides: prefs.unit_overrides || {},
-    sci: prefs.sci_notation !== false };
+    sci: prefs.sci_notation !== false, ...(prefs.decimals >= 0 ? { decimals: prefs.decimals } : {}) };       // SET-01 (T25)
 }
 
 function key(item) {
@@ -105,7 +105,7 @@ export function refreshAll(root = document) {
 }
 
 onPrefs((p, changed) => {
-  if (changed.some((k) => ["unit_system", "unit_overrides", "sci_notation"].includes(k))) {
+  if (changed.some((k) => ["unit_system", "unit_overrides", "sci_notation", "decimals"].includes(k))) {
     refreshAll();
     for (const fn of unitSubs) fn();
   }
