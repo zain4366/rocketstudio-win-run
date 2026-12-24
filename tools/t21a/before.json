@@ -1,0 +1,122 @@
+{
+ "cases": {
+  "BATES x3": {
+   "inputs": "9dfa5ae57f08b0d7503792b9d5ca2166a0186046914f9e1b8db95dd5d5e87fd3",
+   "solid": "34002c24297f6496a97c234a45e9417ea73180232fb5ae69200eff87603aa1a2"
+  },
+  "BATES x3, classic": {
+   "inputs": "9dfa5ae57f08b0d7503792b9d5ca2166a0186046914f9e1b8db95dd5d5e87fd3",
+   "solid": "d16016d3c16653834c27c5132e3be822a97c9e519d04e5561c454fddb4d88661"
+  },
+  "BATES x3, erosive screening and case": {
+   "inputs": "fea4f8281af3af4f974a8caa96d2558d54e31f06d3c811ec69294763a32a46a6",
+   "solid": "d5427ab2866c344d8003f105f50187ba9aa249db1b7292dd4010740314da795c"
+  },
+  "BATES x3, throat erosion (constant)": {
+   "inputs": "dd359b61aa3b012ca965c725a7c4d1198e091102324f41b663330d0753791086",
+   "solid": "0fd4e246fff93dcca974fb6162e977f2e2e7d2d4c3dd3d57655bb37c88016a32"
+  },
+  "BATES x3, throat erosion (pressure)": {
+   "inputs": "5d9e2fe95127bb6e13339d7d2707c0a25dea29ce08711ef972777f4687d73033",
+   "solid": "cb563e452fea11064d3a8ddcb37029ca3a995d11db61a66b55e6db852fc68e68"
+  },
+  "End burner": {
+   "inputs": "9081153f31f6f73a260cedb34ff4ed15de7070d695d424ba5742e227ac5c3b5d",
+   "solid": "0024e992f116e59883839c6afa351f7b4e0977013f8d7c125c8842170ffbeb19"
+  },
+  "End burner, classic": {
+   "inputs": "9081153f31f6f73a260cedb34ff4ed15de7070d695d424ba5742e227ac5c3b5d",
+   "solid": "a0e27773e0f6c5c116605cd1b7516596977ba7df7ecf6948b8139dea39b2d65f"
+  },
+  "Finocyl": {
+   "inputs": "f97f3cada870fc41edd43148544d46800b244bb5a11d6191e36955bed03d8315",
+   "solid": "6f78586394aa39f726cc2355b93a22f32978fb8d601daa4ba9145a700727692f"
+  },
+  "Finocyl, classic": {
+   "inputs": "f97f3cada870fc41edd43148544d46800b244bb5a11d6191e36955bed03d8315",
+   "solid": "3f587102f5761e9f1b17820573f39fc32db1d34177da49ee75a6b21348c1bd0d"
+  },
+  "Moon": {
+   "inputs": "45badfce44cd91e89664edfe53cb3e27d8990b7ba001e0bfec5d84bb677b0cfd",
+   "solid": "f5a146fb5c4060c94ac11fc1a20697cb852c83799fe026bffddeaec7673d9a5d"
+  },
+  "Moon, classic": {
+   "inputs": "45badfce44cd91e89664edfe53cb3e27d8990b7ba001e0bfec5d84bb677b0cfd",
+   "solid": "ebf9ec779da9f808d4804a49f581bdbf97fffb7f2c954c8632aa82454ba13035"
+  },
+  "Rod and tube": {
+   "inputs": "520de64ecc0edaf795d1b8bdbd0564f53a5c1c498c71cd2493c408f6b355bd49",
+   "solid": "c7a9a8f6ca0e2a0a8cd6d61b027b74db57cb4fcbef3de967284d87797321481f"
+  },
+  "Rod and tube, classic": {
+   "inputs": "520de64ecc0edaf795d1b8bdbd0564f53a5c1c498c71cd2493c408f6b355bd49",
+   "solid": "9a038a6f6618e34eeca9e664feaa2710d85094460061ae12301c1e53857c4746"
+  },
+  "Star": {
+   "inputs": "60657488476b97796b51d2c5eae07374790ff7329731059ba3474984cbe8ee7d",
+   "solid": "f55873fb676caf9f286bb79affa25c8ee7003ca65f3f230acf9ecaab97173fba"
+  },
+  "Star, classic": {
+   "inputs": "60657488476b97796b51d2c5eae07374790ff7329731059ba3474984cbe8ee7d",
+   "solid": "022dad4e302169396d161c1e30de13569e5fd9d9475597bab12f07ff24446918"
+  },
+  "Tubular": {
+   "inputs": "9f38790a88420d00cd48890321bfd0564ac43444e4362ddee8a3b655685efd65",
+   "solid": "2ca109af5a40c3209bda586a6af7a8892874fdb5af4a93ee9b274e4ec72c2cc5"
+  },
+  "Tubular, classic": {
+   "inputs": "9f38790a88420d00cd48890321bfd0564ac43444e4362ddee8a3b655685efd65",
+   "solid": "40d9c3cdbeaef416286f3f5e20b969abb9f55d9bbdf0955c509a6858b552b1ad"
+  },
+  "bates_knsb.ric": {
+   "inputs": "1eaa5358a03222408822fcbe9cdf1f2fc28f18d14ee3deb7f4c38a7e60cc99a5",
+   "solid": "10d6054b9797d3435ab702dc1a3d89904fab06d4b0d1c7838f09cc3bf8b99492"
+  },
+  "bates_knsb_erosion.ric": {
+   "inputs": "eb5aac4ca1faeba58e3722d912b1afc26df692e3907d1b5b81827a7d58cc8b29",
+   "solid": "6bc0352eced95ac33df0dd4211b5379bbfc9743bd3a57c76744fb225d22cb47e"
+  },
+  "finocyl_apcp.ric": {
+   "inputs": "e207dd0b02434f75153c402bddc1ee93eea5fe5eb54e0039045a3d84935ebc66",
+   "solid": "32081cbe5937c44171cb1f7528b8feb1cdaaf5af0d2693002606d0dce6fbae60"
+  },
+  "knsb-dual-deploy": {
+   "file": "221e6aea5819b97e552bac1caa4d4afdd498e30b96aec3f23c0e24f2427b9485",
+   "input_hash": "d6778f8752f5a4ec04c7bf2169426e856f0ff006c4994407555d6dd0800bd2c1"
+  },
+  "l1-generic-h": {
+   "file": "94cc91af86cbc5efca49b6e01eee74d7f59516f66abdba16f7502a1d0c07abaf",
+   "input_hash": "d0a72db707a4ebe9df6b803d842e25d39ed655e7aec8fa25fc1847234ff510a5"
+  },
+  "l2-generic-j": {
+   "file": "735227983de04173d4c44735a0d81b4903bdb3e44a3b9d52f169b1e4081bc01d",
+   "input_hash": "56b3c517fd5d34f2b3a08f1d9a060f07bc32b2d15db540977a5cfb6c4d6a98ac"
+  },
+  "l3-generic-m": {
+   "file": "4181821ad04bb77c59f7ffbbc68f9cbf00f51c0cb40daf9a50b6b0b5390bbdb6",
+   "input_hash": "de164b44a6ea9179af3caf8c5b6ca26f3ea133f2b11d65c169a3e8d7948546b5"
+  },
+  "moon_apcp.ric": {
+   "inputs": "84efebed5298adb483ed8aeb2ff53d891b9737b761a7d2967a8138a1b07da5de",
+   "solid": "ef545fde32e28155263649775bdac752bd423cc342ea403f05a7937b46e8f727"
+  },
+  "rocketpy-valetudo": {
+   "file": "7580faac02921c858b933fe23a0c8fbc2f96a50e40e495d937aa7aee20efd5b9",
+   "input_hash": "caa1b90bb168d49c1ca62a02d1e8133a5d9d8d34082a1a06a0f8c56ccd14f4fb"
+  },
+  "sizing": {
+   "inputs": "ea37167cf61db2895fe7291ca2d6742906bffb5d3e3bd7d309f77534907ded68",
+   "solid": "f029f5cbd236da212293694f4f45b4e33040b2f3d1b5fecdb5fd4f2eeebfd737"
+  },
+  "star_apcp.ric": {
+   "inputs": "d788a47a06089a5600d9f5ce08a7cc2f100c8da1ade0ca6e658edbdcda2c54ae",
+   "solid": "836b0b391e405ef6000aef1da3637909bf7bbeff51b4f918a28c3199377cef32"
+  },
+  "three-stage-model": {
+   "file": "a4f6713243a11fe9e38b32b5b98cca085f56c0db1368d3f5eab2c312657999d5",
+   "input_hash": "47005d4ad162e1b545feeb1a37271093cf6731e65b057fe644ca183cdc5f01ff"
+  }
+ },
+ "commit": "9c2365c14d42d17946aa1c83fa81dd9a5495d177",
+ "system": "Linux x86_64"
+}

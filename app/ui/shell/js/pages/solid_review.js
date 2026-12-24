@@ -2,7 +2,9 @@
 // rocketstudio.solid.view from the solver's result). KPI row with credibility badges (motor
 // results are ESTIMATE as a whole in v0.1), thermo source, the motor class card, the
 // peak-pressure card, thrust and chamber pressure against time (linked cursors, event markers,
-// hot and cold grain), targets table in sizing mode, items not checked at source, warnings.
+// hot and cold grain), targets table in sizing mode, items not checked at source, warnings. T21a: the
+// core Mach card (SOL-15) and, for a motor whose segments burn different propellants, each segment's
+// share of the mass, impulse, pressure, thrust and Kn (UX-SM8, SOL-14).
 import { h, icon } from "../dom.js";
 import { openDrawer, setLastAction } from "../shell.js";
 import { kpi } from "../components/kpi.js";
@@ -16,13 +18,14 @@ import { api } from "../api.js";
 import { format, onUnits } from "../format.js";
 import { project, refresh, STATE_TEXT } from "../project.js";
 import { prefs } from "../prefs.js";
+import { coreMachCard } from "./solid_portflow.js";
 import { figureFrame, titleBlock, sourceRow, notCheckedBadge, factList, seriesInUnit, errText } from "./sheet.js";
 
 const SYNC = "solid-review";
 
 export function reviewTab(ctx) {
   const { S, sheets } = ctx;
-  const R = { view: null, plots: [], seq: 0 };
+  const R = { view: null, plots: [], seq: 0, segPlots: [], segSeq: 0 };
   const sheet = sheets.Review;
 
   const bannerHost = h("div.sheet-banner");
@@ -34,10 +37,11 @@ export function reviewTab(ctx) {
   const unverHost = h("div.unverified-host", { id: "solid-unverified" });
   const cards = h("div.sheet-cards");
   const curves = figureFrame("Thrust and chamber pressure against time", null, "solid-curves");
+  const bySeg = figureFrame("Share of each segment", null, "solid-by-segment");
   const targets = figureFrame("Targets and result", null, "solid-targets");
   const warnFig = figureFrame("Warnings and notes", null, "solid-warnings");
   const title = h("table.title-block", { "aria-label": "Title block" });
-  sheet.append(bannerHost, kpiRow, srcHost, unverHost, cards, curves.el, targets.el, warnFig.el, title);
+  sheet.append(bannerHost, kpiRow, srcHost, unverHost, cards, curves.el, bySeg.el, targets.el, warnFig.el, title);
 
   const credOf = (v) => (v.credibility || [])[0] || null;
 
@@ -71,7 +75,7 @@ export function reviewTab(ctx) {
     return infoCard("solid-temperature-card", "Grain temperature", [
       factList([["Nominal", t.T_nominal_K, "temperature"], ["Offset for hot and cold", t.delta_K, "temperature"],
         ["Peak pressure, hot", t.peak_pc_Pa.hot, "pressure"], ["Peak pressure, nominal", t.peak_pc_Pa.nominal, "pressure"], ["Peak pressure, cold", t.peak_pc_Pa.cold, "pressure"]]),
-      h("p.small.muted", `Temperature sensitivity of burn rate ${t.sigma_p_per_K} 1/K${t.sigma_p_source ? ` (${t.sigma_p_source})` : ""}. The case check uses the ${t.case_check_uses} run.`)]);
+      h("p.small.muted", `${t.sigma_p_per_K === null || t.sigma_p_per_K === undefined ? "No temperature sensitivity of the burn rate is given" : `Temperature sensitivity of burn rate ${+Number(t.sigma_p_per_K).toPrecision(4)} 1/K${t.sigma_p_source ? ` (${t.sigma_p_source})` : ""}`}. The case check uses the ${t.case_check_uses} run.`)]);
   }
 
   function screeningCard(v) {
@@ -136,6 +140,36 @@ export function reviewTab(ctx) {
       tail.length ? ` The ${tail.map((x) => `${x.grain_temperature_K} K`).join(" and ")} run burns past the end of this axis; its full curve is in the CSV export.` : ""));
   }
 
+  function destroySegmentPlots() { for (const p of R.segPlots) { try { p.destroy(); } catch (_) { /* gone */ } } R.segPlots = []; }
+
+  /** UX-SM8: where the pressure, thrust and Kn of a motor of several propellants come from. Every number is the engine's. */
+  async function renderSegments(v) {
+    const seq = ++R.segSeq;
+    const b = v.by_segment;
+    destroySegmentPlots();
+    bySeg.el.hidden = !(b && b.mixed);
+    if (bySeg.el.hidden) { bySeg.body.replaceChildren(); return; }
+    const text = async (x, kind) => (x === null || x === undefined ? "—" : (await format({ value: x, kind })).text);
+    const rows = await Promise.all(b.segments.map(async (s) => ({ segment: String(s.segment), propellant: s.propellant, mass: await text(s.propellant_mass_kg, "mass"), mass_pct: 100 * s.mass_fraction,
+      impulse: await text(s.total_impulse_Ns, "impulse"), impulse_pct: 100 * s.impulse_fraction, burnout: await text(s.t_burnout_s, "time"), kn0: s.kn_initial, kn: s.kn_max, mach: s.core_mach_max })));
+    const T = await seriesInUnit([b.curves.t_s], "time");
+    const P = await seriesInUnit(b.curves.pc_Pa, "pressure");
+    if (seq !== R.segSeq) return;
+    const x = { label: "Time", unit: T.unit, values: T.arrays[0] };
+    const name = (s) => `Segment ${s.segment} (${s.propellant})`;
+    const pc = plot({ title: "Share of the chamber pressure", id: "solid-plot-seg-pc", x, y: { label: "Chamber pressure", unit: P.unit }, series: b.segments.map((s, i) => ({ label: name(s), values: P.arrays[i] })),
+      height: 220, syncKey: SYNC, filename: "motor_pressure_by_segment.csv" });
+    const kn = plot({ title: "Kn of each segment", id: "solid-plot-seg-kn", x, y: { label: "Kn", unit: "" }, series: b.segments.map((s, i) => ({ label: name(s), values: b.curves.kn[i] })),
+      height: 220, syncKey: SYNC, filename: "motor_kn_by_segment.csv" });
+    R.segPlots = [pc, kn];
+    bySeg.body.replaceChildren(dataTable({ id: "solid-segments-table", label: "Share of each segment in the motor", height: Math.min(360, 96 + 32 * rows.length), filename: "motor_by_segment.csv",
+      columns: [{ key: "segment", label: "Segment", width: 110 }, { key: "propellant", label: "Propellant", width: 170 }, { key: "mass", label: "Propellant mass", width: 150 },
+        { key: "mass_pct", label: "Of the mass", unit: "%", numeric: true, sig: 3, width: 150 }, { key: "impulse", label: "Total impulse", width: 140 }, { key: "impulse_pct", label: "Of the impulse", unit: "%", numeric: true, sig: 3, width: 160 },
+        { key: "burnout", label: "Burns out at", width: 130 }, { key: "kn0", label: "Kn at ignition", numeric: true, sig: 4, width: 150 }, { key: "kn", label: "Highest Kn", numeric: true, sig: 4, width: 140 },
+        { key: "mach", label: "Core Mach", numeric: true, sig: 3, width: 130 }], rows }),
+    pc, kn, h("p.small.muted", b.method), b.mixture ? h("p.small.muted", b.mixture) : "");
+  }
+
   function renderTargets(v) {
     if (!v.targets) { targets.el.hidden = true; return; }
     targets.el.hidden = false;
@@ -157,7 +191,7 @@ export function reviewTab(ctx) {
       : h("p.small.muted", "No warnings from the solver."),
     h("button.btn.small", { type: "button", onclick: () => openDrawer("warnings", warningsPanel({ warnings: list.map((w) => ({ severity: "warning", what: w, why: "reported by the solid motor solver" })),
       methods: ["Quasi-steady 0-D chamber, burn rate a p^n by pressure range", "Ideal nozzle with the divergence factor and the entered efficiency"],
-      leftOut: ["flow along the port (T29)", "erosive burning correction (screening only)", "nozzle erosion"] })) }, icon("info"), "Warnings and basis"));
+      leftOut: ["flow inside the port (CFD, T29); the core Mach number is one-dimensional", "erosive burning correction (screening only)", "nozzle erosion"] })) }, icon("info"), "Warnings and basis"));
   }
 
   function renderTitle(v) {
@@ -177,6 +211,8 @@ export function reviewTab(ctx) {
       for (const k of Object.values(kpis)) k.update({ value: null, credibility: undefined, stale: false });
       srcHost.replaceChildren(); unverHost.replaceChildren(); cards.replaceChildren();
       destroyPlots();
+      destroySegmentPlots();
+      bySeg.el.hidden = true;
       curves.body.replaceChildren(emptyState({ iconName: "activity", text: `Thrust and chamber pressure appear here after you ${S.inp && S.inp.mode === "sizing" ? "size" : "simulate"} the motor.`,
         action: "Open Define", onAction: () => ctx.go("Define") }));
       targets.el.hidden = true;
@@ -189,25 +225,27 @@ export function reviewTab(ctx) {
     srcHost.replaceChildren(sourceRow("Thermo source", v.thermo_source, v.badge, cred, v.source_kind),
       v.thermo_note ? h("p.small.muted", v.thermo_note) : "");
     unverHost.replaceChildren(...(v.unverified || []).map(notCheckedBadge));
-    cards.replaceChildren(...[classCard(v), peakCard(v), proposalCard(v), temperatureCard(v), screeningCard(v)].filter(Boolean));
+    cards.replaceChildren(...[classCard(v), peakCard(v), proposalCard(v), temperatureCard(v), coreMachCard(v.core_mach, { id: "solid-core-mach-card", open: () => ctx.go("Port flow") }), screeningCard(v)].filter(Boolean));
     const pkEl = cards.querySelector("#solid-peak-value span");
     if (pkEl) format({ value: v.peak.pc_Pa, kind: "pressure" }).then((r) => { pkEl.textContent = r.text; }).catch(() => {});
     renderCurves(v).catch((e) => curves.body.replaceChildren(banner("error", errText(e))));
+    renderSegments(v).catch((e) => bySeg.body.replaceChildren(banner("error", errText(e))));
     renderTargets(v);
     renderWarnings(v);
     renderTitle(v);
   }
 
-  onUnits(() => { if (R.view && R.view.kpis.length && !sheet.hidden) render(R.view); });
+  onUnits(() => { if (!R.view || !R.view.kpis.length) return; if (sheet.hidden) R.redraw = true; else render(R.view); });
 
   return {
     dirty: true,
     async load() {
       R.view = (S.reviewP && (await S.reviewP)) || (await api.get("/v1/solid/review"));
       S.warnings = R.view.warnings || [];
+      R.redraw = false;
       render(R.view);
     },
-    onShow() {},
+    onShow() { if (R.redraw) { R.redraw = false; render(R.view); } },             // the units changed while another tab was open
     onHide() {},
     get view() { return R.view; },
   };

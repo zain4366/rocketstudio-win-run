@@ -47,6 +47,8 @@ class Formatter:
         self.system = "Imperial" if p.get("unit_system") == "Imperial" else ("Custom" if p.get("unit_system") == "Custom" else "SI")
         self.prefs_overrides = dict(p.get("unit_overrides") or {})
         self.sci = p.get("sci_notation") is not False
+        d = p.get("decimals")                                # SET-01 (T25): in the items only when the user chose a number of decimals
+        self.dec = {"decimals": d} if isinstance(d, int) and not isinstance(d, bool) and d >= 0 else {}
         self.nums: list[Num] = []
 
     # format.js systemOpts() + format(): SI/Imperial ignore the per-quantity overrides unless the item brings its own;
@@ -54,7 +56,7 @@ class Formatter:
     def item(self, value: float, kind: str, opts: dict | None = None) -> dict:
         o = dict(opts or {})
         full = {"system": "Imperial" if self.system == "Imperial" else "SI", "overrides": self.prefs_overrides, "sci": self.sci,
-                "value": float(value), "kind": kind, **o}
+                "value": float(value), "kind": kind, **self.dec, **o}
         if self.system != "Custom":
             full["overrides"] = o.get("overrides") or {}
         else:
@@ -123,10 +125,18 @@ class Block:
 
 
 @dataclass
+class Part:
+    """T25: one document inside a report of several (a pack, the combined review); each starts on a page of its own."""
+    id: str
+    title: str
+
+
+@dataclass
 class Section:
     id: str
     title: str
     blocks: list[Block] = field(default_factory=list)
+    part: Part | None = None
 
     def para(self, *runs: Run, style: str = "body") -> "Section":
         self.blocks.append(Block("para", {"runs": list(runs), "style": style}))
@@ -147,6 +157,16 @@ class Section:
 
     def plot(self, spec: dict) -> "Section":
         self.blocks.append(Block("plot", spec))
+        return self
+
+    def picture(self, spec: dict) -> "Section":
+        """T25: an outline drawing to scale (reports.pictures)."""
+        self.blocks.append(Block("picture", spec))
+        return self
+
+    def contents(self, rows: list[dict]) -> "Section":
+        """T25: the list of contents; each row {text: runs, of: Section or Part, num: Num}. The PDF writer sets the page numbers."""
+        self.blocks.append(Block("contents", {"rows": rows}))
         return self
 
     def callout(self, tone: str, *runs: Run) -> "Section":
@@ -177,9 +197,25 @@ class Document:
     cover: dict = field(default_factory=dict)           # UX-RP1 cover fields: title, author, organisation, date
     sections: list[Section] = field(default_factory=list)
     page_size: str = "A4"
+    marks: list[str] = field(default_factory=list)      # T25 (FLT-16): "modified by plugin <name> <hash>", printed on every page
+    logo: str = ""                                      # T25 (SET-08): a PNG or JPEG data URI for the first page
+    diff_docs: dict | None = None                       # the two versions a design diff compares (for its marks)
+    _part: Part | None = None
+
+    def part(self, pid: str, title: str) -> Part:
+        """T25: what is added from here on belongs to this part."""
+        self._part = Part(pid, title)
+        return self._part
+
+    def parts(self) -> list[Part]:
+        return list({id(s.part): s.part for s in self.sections if s.part is not None}.values())
+
+    def repeats_part(self, s: Section) -> bool:
+        """A section that opens a part of the same name: its heading is not printed twice."""
+        return s.part is not None and s.title == s.part.title and next(x for x in self.sections if x.part is s.part) is s
 
     def section(self, sid: str, title: str) -> Section:
-        s = Section(sid, title)
+        s = Section(sid, title, part=self._part)
         self.sections.append(s)
         return s
 
@@ -208,6 +244,9 @@ class Document:
             elif b.type == "plot":
                 d = {k: v for k, v in d.items() if k not in ("series_si",)}
                 d["ticks"] = {ax: [{"pos": t["pos"], "n": idx[id(t["num"])]} for t in ts] for ax, ts in (b.data.get("ticks") or {}).items()}
+            elif b.type == "contents":
+                d["rows"] = [{"text": runs(r["text"]), "num": {"n": idx[id(r["num"])]}, "to": f"{'part' if isinstance(r['of'], Part) else 'sec'}-{r['of'].id}",
+                              "level": 0 if isinstance(r["of"], Part) else 1} for r in d["rows"]]
             return {"type": b.type, **d, "page": b.data.get("_page", 0)}
 
         def clean(d):
@@ -216,8 +255,10 @@ class Document:
         return {"kind": self.kind, "title": self.title, "subtitle": self.subtitle, "page_size": self.page_size,
                 "meta": {k: (runs([v]) if isinstance(v, Num) else v) for k, v in self.meta.items()},
                 "cover": {k: (runs([v]) if isinstance(v, Num) else v) for k, v in self.cover.items()},
-                "status": self.status,
-                "sections": [{"id": s.id, "title": s.title, "page": getattr(s, "_page", 0),
+                "status": self.status, **({"marks": list(self.marks)} if self.marks else {}),
+                **({"logo": self.logo} if self.logo else {}),
+                **({"parts": [{"id": p.id, "title": p.title, "page": getattr(p, "_page", 0)} for p in self.parts()]} if self.parts() else {}),
+                "sections": [{"id": s.id, "title": s.title, "page": getattr(s, "_page", 0), **({"part": s.part.id} if s.part else {}), **({"no_heading": True} if self.repeats_part(s) else {}),
                               "blocks": [clean(block(b)) for b in s.blocks]} for s in self.sections],
                 "numbers": [{"text": n.text, "page": n.page, "key": n.key, "role": n.role, **({"screen": n.screen} if n.screen else {})}
                             for n in self.fmt.nums]}

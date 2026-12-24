@@ -21,9 +21,11 @@ Files on disk (<data folder> = the user's data folder, core.appinfo.user_data_di
   cache/thrustcurve/...     see thrustcurve.py
   .trash/                   staging folders and replaced files waiting for the background delete
 Writes go through `commit`: everything is prepared in a staging folder (the new index written there
-too), then applied by renames only (`Swap`) under a lock, and a cancel that arrives after the apply
+too), then applied by renames only (`Swap`) under a lock, and a cancel that arrives during the apply
 rolls it back by renames, so a cancelled job stores nothing and its "cancelled" never waits for disk
-work (T10 carry-over; verify_T10 J1, P2). Staging folders are moved to .trash at once and deleted
+work (T10 carry-over; verify_T10 J1, P2). Once the change is in, a cancel is refused and the job ends
+"done" (JobContext.seal): the staging folder with the backups is about to go, so nothing could be
+taken back any more. Staging folders are moved to .trash at once and deleted
 in the background (`discard`); T10 laptop round 1 measured a UI cancel of 432 ms while a 5,000-file
 import's staging folder was deleted before the job could end.
 """
@@ -132,12 +134,11 @@ def summary(rec: dict[str, Any], favourites: set[str]) -> dict[str, Any]:
 # ------------------------------------------------------------------------------ commit protocol
 
 def commit(ctx: Any, apply: Callable[[], Any], rollback: Callable[[], None]) -> Any:
-    """Apply a prepared change unless the job was cancelled; a cancel that arrives after the apply
-    rolls it back (the job ends "cancelled" with nothing stored). When the cancel is seen before the
-    job function returns, the function waits for the rollback, so the "cancelled" event is never
-    announced while the change is still visible."""
+    """Apply a prepared change unless the job was cancelled. A cancel that arrives during the apply rolls it back: the function
+    waits for the rollback and the job ends "cancelled" with nothing stored. A cancel that arrives later is refused (ctx.seal) and the
+    job ends "done" with the change in. A rollback that fails is an error of its own, never a "cancelled"."""
     lock = threading.Lock()
-    st = {"cancel": False, "committed": False}
+    st: dict[str, Any] = {"cancel": False, "committed": False, "error": None}
     rolled = threading.Event()
 
     def hook() -> None:
@@ -147,6 +148,8 @@ def commit(ctx: Any, apply: Callable[[], Any], rollback: Callable[[], None]) -> 
                 if st["committed"]:
                     rollback()
                     st["committed"] = False
+        except Exception as exc:  # noqa: BLE001 - told by the job itself, below
+            st["error"] = exc
         finally:
             rolled.set()
 
@@ -157,9 +160,15 @@ def commit(ctx: Any, apply: Callable[[], Any], rollback: Callable[[], None]) -> 
             raise JobCancelled(getattr(ctx, "job_id", ""))
         out = apply()
         st["committed"] = True
-    if ctx is not None and ctx.cancelled:
-        rolled.wait(60)
-        raise JobCancelled(getattr(ctx, "job_id", ""))
+    if ctx is not None:
+        try:
+            ctx.seal()
+        except JobCancelled:
+            if not rolled.wait(60) or st["error"] is not None:
+                raise LibraryError("ROLLBACK_FAILED", "the job was cancelled while it stored its motors, and they could not be taken out again",
+                                   why=str(st["error"] or "the rollback did not end within 60 s")[:200],
+                                   fix="look at the imported motors and remove those you do not want, or re-index the library", status=500) from None
+            raise
     return out
 
 
