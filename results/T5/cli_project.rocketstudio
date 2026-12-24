@@ -1,0 +1,268 @@
+{
+  "schema_version": 1,
+  "project": {
+    "name": "LOX/RP-1 at 7 MPa",
+    "created_utc": "2026-11-10T09:15:30.250Z",
+    "description": "PRP-01 point used by T2's first button"
+  },
+  "settings": {
+    "mode": "full",
+    "solver": {}
+  },
+  "modules": {
+    "thermo": {
+      "inputs": {
+        "propellants": {
+          "fuel": [
+            {
+              "name": "RP-1",
+              "fraction": 1.0,
+              "T_K": 298.15
+            }
+          ],
+          "oxidizer": [
+            {
+              "name": "O2(L)",
+              "fraction": 1.0,
+              "T_K": 90.17
+            }
+          ]
+        },
+        "of": 2.6,
+        "pc_Pa": 7000000.0,
+        "eps": 20.0,
+        "pe_Pa": null,
+        "model": "shifting",
+        "ambient_p_Pa": 101325.0,
+        "options": {
+          "only": null,
+          "omit": null,
+          "insert": null,
+          "ions": false,
+          "transport": true
+        }
+      }
+    }
+  },
+  "results": {
+    "thermo": {
+      "status": "solved",
+      "input_hash": "514d178cbc420206d128f3d522b878d7735d7fd06e9b4af929fa15744a6d8414",
+      "own_input_hash": "1fedf52c8d1aed0ebeb15fe1846ada426d6b5d82e57f1970481a9c6b36105498",
+      "upstream": {},
+      "values": {
+        "Tc_K": 3672.331578907021,
+        "M_kg_mol": 0.023490351825894547,
+        "gamma": 1.1372249523625526,
+        "gamma_eq": 1.1372249523625526,
+        "gamma_fr": 1.2106373185662094,
+        "Cp_J_kgK": 6358.366548915888,
+        "mu_Pa_s": 0.00011278550832414078,
+        "k_W_mK": 1.435132718376567,
+        "Pr": 0.4996970622632839,
+        "cstar_m_s": 1793.631995410762,
+        "Cf_vac": 1.8771793756350528,
+        "Cf_amb": 1.587679375572923,
+        "Isp_vac_s": 343.33528669466415,
+        "Isp_amb_s": 290.3858633153396,
+        "pe_Pa": 41760.16016612151,
+        "Me": 3.5138269015013748,
+        "Te_K": 2065.5241823479023,
+        "eps": 20.00000000429221,
+        "source": "NASA CEA 3.3.4",
+        "c_e_m_s": 3152.962217315058,
+        "c_vac_m_s": 3366.968989264228,
+        "stations": {
+          "chamber": {
+            "p_Pa": 7000000.0,
+            "T_K": 3672.331578907021,
+            "rho_kg_m3": 5.385288996377132,
+            "h_J_kg": -784205.8892880455,
+            "s_J_kgK": 11253.447527961604,
+            "M_kg_mol": 0.023490351825894547,
+            "MW_kg_mol": 0.023490351825894547,
+            "gamma_s": 1.1372249523625526,
+            "cp_eq_J_kgK": 6358.366548915888,
+            "cp_fr_J_kgK": 2034.350959765463,
+            "cv_eq_J_kgK": 5371.019299362764,
+            "cv_fr_J_kgK": 1680.396703923517,
+            "mu_Pa_s": 0.00011278550832414078,
+            "k_eq_W_mK": 1.435132718376567,
+            "k_fr_W_mK": 0.35437492443320084,
+            "Pr_eq": 0.4996970622632839,
+            "Pr_fr": 0.6474648494778064,
+            "a_m_s": 1215.815576189793,
+            "mach": 0.0,
+            "eps": null,
+            "frozen": false,
+            "mole_fractions": {
+              "CO": 0.31596598347837473,
+              "CO2": 0.15085440594379443,
+              "COOH": 2.0823249747401044e-05,
+              "H": 0.029128430585474846,
+              "H2": 0.08064108119317563,
+              "H2O": 0.32803935335467427,
+              "H2O2": 1.5227300770049993e-05,
+              "HCO": 2.7858103444409204e-05,
+              "HO2": 0.00010238848470955401,
+              "O": 0.012335307863744465,
+              "O2": 0.019141737571393952,
+              "OH": 0.06372368405674374
+            }
+          },
+          "throat": {
+            "p_Pa": 4044296.729593492,
+            "T_K": 3487.7412387698573,
+            "rho_kg_m3": 3.3217577906947553,
+            "h_J_kg": -1474387.6451387946,
+            "s_J_kgK": 11253.447591863533,
+            "M_kg_mol": 0.023818031563349794,
+            "MW_kg_mol": 0.023818031563349794,
+            "gamma_s": 1.1337580888549044,
+            "cp_eq_J_kgK": 6154.449068550124,
+            "cp_fr_J_kgK": 2026.0442929552105,
+            "cv_eq_J_kgK": 5241.998246725513,
+            "cv_fr_J_kgK": 1676.9596098702311,
+            "mu_Pa_s": 0.00010895668944755678,
+            "k_eq_W_mK": 1.3297400965253396,
+            "k_fr_W_mK": 0.3384740476293011,
+            "Pr_eq": 0.5042853093134825,
+            "Pr_fr": 0.6521949921439282,
+            "a_m_s": 1174.8913984314975,
+            "mach": 0.9999975561277835,
+            "eps": 1.0,
+            "frozen": false,
+            "mole_fractions": {
+              "CO": 0.3099727470420002,
+              "CO2": 0.16338233012255157,
+              "COOH": 1.2445019842333668e-05,
+              "H": 0.025381063002355056,
+              "H2": 0.07876685236206059,
+              "H2O": 0.34297172498655265,
+              "H2O2": 9.039466428134185e-06,
+              "HCO": 1.5735089201781403e-05,
+              "HO2": 6.252570466667525e-05,
+              "O": 0.00945355612230059,
+              "O2": 0.015839611128529708,
+              "OH": 0.05413024549293907
+            }
+          },
+          "exit": {
+            "p_Pa": 41760.16016612151,
+            "T_K": 2065.5241823479023,
+            "rho_kg_m3": 0.06188934308134172,
+            "h_J_kg": -5754791.261196189,
+            "s_J_kgK": 11253.447713820617,
+            "M_kg_mol": 0.02545192654213139,
+            "MW_kg_mol": 0.02545192654213139,
+            "gamma_s": 1.1932474181223502,
+            "cp_eq_J_kgK": 2066.4364684245047,
+            "cp_fr_J_kgK": 1899.8880040653164,
+            "cv_eq_J_kgK": 1730.9589531620538,
+            "cv_fr_J_kgK": 1573.2129295385716,
+            "mu_Pa_s": 7.590986095320453e-05,
+            "k_eq_W_mK": 0.25497680009987245,
+            "k_fr_W_mK": 0.21049703980653975,
+            "Pr_eq": 0.6152046183232873,
+            "Pr_fr": 0.685141388913626,
+            "a_m_s": 897.3014985298565,
+            "mach": 3.5138269015013748,
+            "eps": 20.00000000429221,
+            "frozen": false,
+            "mole_fractions": {
+              "CO": 0.26452216475378226,
+              "CO2": 0.2413368749278517,
+              "H": 0.0011741374886191543,
+              "H2": 0.09125804645776277,
+              "H2O": 0.4010416296770002,
+              "O": 5.33108725464712e-06,
+              "O2": 1.0017787509866795e-05,
+              "OH": 0.0006517021189504478
+            }
+          }
+        }
+      },
+      "warnings": [],
+      "error": null,
+      "credibility": [
+        {
+          "method_id": "thermo.cea.rocket.shifting",
+          "badge": "VERIFIED",
+          "validation_case": "V-THERMO-10",
+          "reference": "Cantera 3.2.0, independent HP equilibrium + isentropic expansion (tools/thermo_ref/cantera_ref.py)",
+          "error": {
+            "Tc_K": 0.0008806479013500512,
+            "M_kg_mol": 0.0004013249792365562,
+            "gamma_s": 0.000216481609695722,
+            "cstar_m_s": 0.0002581038640740318,
+            "Isp_vac_s": 0.00025557014966342325
+          },
+          "tolerance": {
+            "Tc_K": 0.005,
+            "M_kg_mol": 0.005,
+            "gamma_s": 0.01,
+            "cstar_m_s": 0.005,
+            "Isp_vac_s": 0.01
+          },
+          "validated_range": {
+            "propellants": [
+              "fuel=RP-1@298.15;oxidizer=O2(L)@90.17"
+            ],
+            "of": [
+              2.0,
+              3.0
+            ],
+            "pc_Pa": [
+              2000000.0,
+              20000000.0
+            ],
+            "eps": [
+              20.0,
+              20.0
+            ],
+            "species_options": [
+              "default"
+            ]
+          },
+          "out_of_range": [],
+          "verification": [
+            "V-THERMO-01",
+            "V-THERMO-02",
+            "V-THERMO-04",
+            "V-THERMO-05",
+            "V-THERMO-06"
+          ],
+          "input_sources": {
+            "fuel RP-1": "NASA CEA database species (thermo.lib from NASA/TP-2002-211556, as shipped with the pinned cea package)",
+            "oxidizer O2(L)": "NASA CEA database species (thermo.lib from NASA/TP-2002-211556, as shipped with the pinned cea package)",
+            "of": "user input",
+            "pc_Pa": "user input",
+            "eps": "user input",
+            "ambient_p_Pa": "user input"
+          }
+        }
+      ],
+      "provenance": {
+        "app": {
+          "name": "RocketStudio",
+          "version": "0.1.0"
+        },
+        "engines": {
+          "rocketstudio": "0.0.0",
+          "python": "3.12.10",
+          "pydantic": "2.14.3",
+          "NASA CEA": "3.3.4"
+        },
+        "settings": {},
+        "started_utc": "2026-12-24T07:25:21.259Z",
+        "finished_utc": "2026-12-24T07:25:21.292Z",
+        "duration_s": 0.03388580000000729,
+        "cache": {
+          "hit": false,
+          "key": "4a4d65d6aa9a22a3ee93988901f9084397801a6603f8f4eff16868416c1323ad",
+          "run_id": 2
+        }
+      }
+    }
+  }
+}

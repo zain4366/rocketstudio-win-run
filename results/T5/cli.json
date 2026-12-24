@@ -1,0 +1,72 @@
+{
+ "first_exit": 0,
+ "second_exit": 0,
+ "no_cache_exit": 0,
+ "first_s": 0.5365467000000024,
+ "second_s": 0.33986349999997856,
+ "no_cache_s": 0.37266139999999837,
+ "first_cache_hit": false,
+ "second_cache_hit": true,
+ "no_cache_hit": false,
+ "values_identical": true,
+ "no_cache_identical": true,
+ "badge": "VERIFIED",
+ "validation_case": "V-THERMO-10",
+ "out_of_range": [],
+ "status": {
+  "thermo": {
+   "status": "solved",
+   "why": []
+  }
+ },
+ "runs_listed": 2,
+ "rerun": {
+  "run_id": 3,
+  "of": 1,
+  "identical": true,
+  "engines_changed": false,
+  "duration_s": 0.021238699999997834
+ },
+ "headline": {
+  "Tc_K": 3672.331578907021,
+  "cstar_m_s": 1793.631995410762,
+  "Isp_vac_s": 343.33528669466415,
+  "Isp_amb_s": 290.3858633153396,
+  "eps": 20.00000000429221,
+  "source": "NASA CEA 3.3.4"
+ },
+ "provenance": {
+  "app": {
+   "name": "<APP_NAME>",
+   "version": "0.1.0"
+  },
+  "engines": {
+   "rocketstudio": "0.0.0",
+   "python": "3.12.10",
+   "pydantic": "2.14.3",
+   "NASA CEA": "3.3.4"
+  },
+  "settings": {},
+  "started_utc": "2026-12-24T07:25:20.551Z",
+  "finished_utc": "2026-12-24T07:25:20.578Z",
+  "duration_s": 0.027722100000005412,
+  "cache": {
+   "hit": false,
+   "key": "4a4d65d6aa9a22a3ee93988901f9084397801a6603f8f4eff16868416c1323ad",
+   "run_id": 1
+  }
+ },
+ "stderr": [],
+ "ci": {
+  "run_id": "51535368614",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "a77c6a3ff89f2ea3d24a6ffda1e6e6356291ee38",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
