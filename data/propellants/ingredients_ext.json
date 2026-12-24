@@ -1,0 +1,52 @@
+{
+ "schema": "rocketstudio.ingredients/1",
+ "description": "Reactants added in T7 that are not in the NASA CEA database (PRP-04, PRP-05). Same record format as ingredients.json, which stays untouched because the T1 validation results are tied to its bytes. Performance data only (PRP-07): formula, enthalpy of formation at T_K, phase.",
+ "date": "2026-11-10",
+ "ingredients": [
+  {
+   "id": "dextrose",
+   "name": "Dextrose (alpha-D-glucose), anhydrous",
+   "phase": "solid",
+   "formula": {
+    "C": 6,
+    "H": 12,
+    "O": 6
+   },
+   "dHf_kJ_per_mol": -1273.3,
+   "T_K": 298.15,
+   "status": "verified",
+   "source": "CRC Handbook of Chemistry and Physics, 'Standard Thermodynamic Properties of Chemical Substances': alpha-D-glucose C6H12O6(cr), dfH(298.15 K) = -1273.3 kJ/mol.",
+   "note": "T7 transcription: the value was read from secondary reproductions of the CRC table (general-chemistry data appendices give the same -1273.3 kJ/mol); the handbook page itself was not opened from the session. NIST WebBook entries for glucose isomers lie within 0.4 % (beta-D-glucopyranose -1268.3 kJ/mol)."
+  },
+  {
+   "id": "erythritol",
+   "name": "meso-Erythritol",
+   "phase": "solid",
+   "formula": {
+    "C": 4,
+    "H": 10,
+    "O": 4
+   },
+   "dHf_kJ_per_mol": -910.48,
+   "T_K": 298.15,
+   "status": "verified",
+   "source": "NIST Chemistry WebBook, erythritol (CAS 149-32-6), condensed-phase thermochemistry: dfH = -910.48 +/- 0.54 kJ/mol, as indexed by Chemeo (chemeo.com, Erythritol, cid 57-892-9).",
+   "note": "Chemeo labels this WebBook entry 'liquid' (it pairs with a combustion enthalpy of -2092.8 +/- 1.3 kJ/mol); erythritol is a crystalline solid at 298.15 K and the value is used for the solid. The other WebBook combustion value (-2118.0 kJ/mol) corresponds to about -885 kJ/mol; the 25 kJ/mol spread is an input uncertainty."
+  },
+  {
+   "id": "IPA",
+   "name": "Isopropyl alcohol (2-propanol), liquid",
+   "phase": "liquid",
+   "formula": {
+    "C": 3,
+    "H": 8,
+    "O": 1
+   },
+   "dHf_kJ_per_mol": -317.0,
+   "T_K": 298.15,
+   "status": "verified",
+   "source": "NIST Chemistry WebBook, Isopropyl Alcohol (CAS 67-63-0), condensed-phase thermochemistry: dfH(liquid) = -317.0 +/- 0.3 kJ/mol (combustion calorimetry, Chao and Rossini, 1965).",
+   "note": "The same WebBook page lists -318.2 +/- 0.71 (Snelson and Skinner, 1961) and -318.7 kJ/mol (Parks, Mosley et al., 1950). The NASA CEA database holds 2-propanol as a gas only, so the liquid is a custom reactant."
+  }
+ ]
+}

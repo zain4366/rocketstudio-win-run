@@ -1,0 +1,201 @@
+{
+  "id": "V-FLT-24",
+  "name": "Sustainer-75 (long burn, supersonic)",
+  "kind": "set",
+  "source": "tools/flight_ref/make_set_cases.py (our design; motor curve from RocketPy data); see source.md",
+  "environment": {
+    "latitude_deg": 32.99,
+    "longitude_deg": -106.97,
+    "elevation_m": 1400.0,
+    "gravity_m_s2": null,
+    "atmosphere": {
+      "model": "layered",
+      "levels": [
+        {
+          "z_m": 0,
+          "wind_speed_m_s": 2.0,
+          "wind_from_deg": 20.0
+        },
+        {
+          "z_m": 3000,
+          "wind_speed_m_s": 12.0,
+          "wind_from_deg": 30.0
+        }
+      ]
+    }
+  },
+  "launch": {
+    "rail_length_m": 5.2,
+    "inclination_deg": 86.0,
+    "heading_deg": 20.0
+  },
+  "rocket": {
+    "radius_m": 0.041,
+    "mass_kg": 4.0,
+    "cg_m": 1.144,
+    "inertia_kg_m2": [
+      1.6133,
+      1.6133,
+      0.00336
+    ],
+    "drag": {
+      "power_off": {
+        "mach_cd": [
+          [
+            0.0,
+            0.55
+          ],
+          [
+            0.3,
+            0.48
+          ],
+          [
+            0.6,
+            0.47
+          ],
+          [
+            0.8,
+            0.5
+          ],
+          [
+            0.95,
+            0.62
+          ],
+          [
+            1.05,
+            0.75
+          ],
+          [
+            1.2,
+            0.72
+          ],
+          [
+            1.5,
+            0.62
+          ],
+          [
+            2.0,
+            0.52
+          ],
+          [
+            2.5,
+            0.46
+          ],
+          [
+            3.0,
+            0.42
+          ],
+          [
+            4.0,
+            0.38
+          ]
+        ]
+      },
+      "power_on": {
+        "mach_cd": [
+          [
+            0.0,
+            0.495
+          ],
+          [
+            0.3,
+            0.432
+          ],
+          [
+            0.6,
+            0.423
+          ],
+          [
+            0.8,
+            0.45
+          ],
+          [
+            0.95,
+            0.558
+          ],
+          [
+            1.05,
+            0.675
+          ],
+          [
+            1.2,
+            0.648
+          ],
+          [
+            1.5,
+            0.558
+          ],
+          [
+            2.0,
+            0.468
+          ],
+          [
+            2.5,
+            0.414
+          ],
+          [
+            3.0,
+            0.378
+          ],
+          [
+            4.0,
+            0.342
+          ]
+        ]
+      }
+    },
+    "nose": {
+      "length_m": 0.4,
+      "kind": "von karman"
+    },
+    "fins": [
+      {
+        "n": 3,
+        "span_m": 0.09,
+        "root_chord_m": 0.16,
+        "tip_chord_m": 0.06,
+        "le_root_m": 2.03
+      }
+    ],
+    "rail_buttons": {
+      "upper_m": 1.21,
+      "lower_m": 2.15,
+      "angle_deg": 45.0
+    },
+    "parachutes": [
+      {
+        "name": "Drogue",
+        "cd_s_m2": 0.8,
+        "trigger": "apogee",
+        "sampling_rate_hz": 100,
+        "lag_s": 1.0,
+        "noise": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "motor": {
+    "kind": "generic",
+    "thrust": {
+      "file": "AeroTech_M650W.eng"
+    },
+    "burn_time_s": 11.5,
+    "nozzle_m": 2.2,
+    "interpolation": "linear",
+    "dry_mass_kg": 1.774,
+    "dry_inertia_kg_m2": [
+      0,
+      0,
+      0
+    ],
+    "dry_cg_fwd_of_nozzle_m": 0.4005,
+    "propellant_mass_kg": 3.351,
+    "chamber_radius_m": 0.0338,
+    "chamber_height_m": 0.7209,
+    "chamber_cg_fwd_of_nozzle_m": 0.4005,
+    "nozzle_radius_m": 0.0225
+  }
+}

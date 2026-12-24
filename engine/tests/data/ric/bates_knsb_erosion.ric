@@ -1,0 +1,24 @@
+data:
+  config: {ambPressure: 101325.0, burnoutThrustThres: 0.1, burnoutWebThres: 2.54e-05, flowSeparationWarnPercent: 0.05,
+    mapDim: 750, maxMachNumber: 0.8, maxMassFlux: 1400.0, maxPressure: 10000000.0, minPortThroat: 2.0, sepPressureRatio: 0.4,
+    timestep: 0.005}
+  grains:
+  - properties: {coreDiameter: 0.022, diameter: 0.075, inhibitedEnds: Neither, length: 0.1}
+    type: BATES
+  - properties: {coreDiameter: 0.022, diameter: 0.075, inhibitedEnds: Neither, length: 0.1}
+    type: BATES
+  - properties: {coreDiameter: 0.022, diameter: 0.075, inhibitedEnds: Neither, length: 0.1}
+    type: BATES
+  nozzle: {convAngle: 45.0, divAngle: 15.0, efficiency: 0.95, erosionCoeff: 1.0e-10, exit: 0.0396, slagCoeff: 0.0, throat: 0.014,
+    throatLength: 0.0028000000000000004}
+  propellant:
+    density: 1841.0
+    name: KNSB test (throat erosion)
+    tabs:
+    - {a: 1.9041815922696786e-06, k: 1.136, m: 39.86, maxPressure: 807000.0, minPressure: 103000.0, n: 0.625, t: 1600.0}
+    - {a: 0.6708923066363339, k: 1.136, m: 39.86, maxPressure: 1503000.0, minPressure: 807000.0, n: -0.314, t: 1600.0}
+    - {a: 0.009396, k: 1.136, m: 39.86, maxPressure: 3792000.0, minPressure: 1503000.0, n: -0.013, t: 1600.0}
+    - {a: 2.409e-06, k: 1.136, m: 39.86, maxPressure: 7033000.0, minPressure: 3792000.0, n: 0.535, t: 1600.0}
+    - {a: 0.003987, k: 1.136, m: 39.86, maxPressure: 10670000.0, minPressure: 7033000.0, n: 0.064, t: 1600.0}
+type: !!python/object/apply:uilib.fileIO.fileTypes [3]
+version: !!python/tuple [0, 6, 2]

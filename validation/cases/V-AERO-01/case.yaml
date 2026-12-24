@@ -1,0 +1,47 @@
+{
+  "id": "V-AERO-01",
+  "name": "Barrowman worked examples, Centuri TIR-33 (ARCON-HI two configurations, Recruiter)",
+  "kind": "validation",
+  "method": "rocketstudio.aero.barrowman (extended Barrowman) at Mach 0 (TIR-33 is incompressible)",
+  "tolerance": {"cp_rel_length": 0.005, "basis": "PLAN 8.6: Barrowman textbook example CP <= 0.5 % of length"},
+  "units": "inches as printed (converted to metres by the run; CN_alpha and CP ratios do not depend on the unit)",
+  "length_rule": "TIR-33 does not print the overall lengths; the length used is the distance from the nose tip to the last fin trailing edge (the shortest rocket the printed numbers allow), which makes the tolerance the tightest possible",
+  "examples": [
+    {
+      "example": "ARCON-HI booster + sustainer",
+      "page": "pp. 27-30",
+      "nose": {"shape": "ogive", "shape_param": 1.0, "length_in": 5.25, "base_diameter_in": 1.04},
+      "body_diameter_in": 1.04,
+      "fin_sets": [
+        {"name": "sustainer fins", "n": 4, "root_chord_in": 1.9, "tip_chord_in": 1.05, "sweep_in": 0.85, "span_in": 2.2, "root_le_in": 18.1},
+        {"name": "booster fins", "n": 4, "root_chord_in": 2.45, "tip_chord_in": 1.25, "sweep_in": 0.6, "span_in": 3.45, "root_le_in": 21.55}
+      ],
+      "printed": {"cp_in": 20.8, "cna": 96.2},
+      "length_in": 24.0
+    },
+    {
+      "example": "ARCON-HI sustainer alone",
+      "page": "pp. 27-30",
+      "nose": {"shape": "ogive", "shape_param": 1.0, "length_in": 5.25, "base_diameter_in": 1.04},
+      "body_diameter_in": 1.04,
+      "fin_sets": [
+        {"name": "sustainer fins", "n": 4, "root_chord_in": 1.9, "tip_chord_in": 1.05, "sweep_in": 0.85, "span_in": 2.2, "root_le_in": 18.1}
+      ],
+      "printed": {"cp_in": 17.9, "cna": 32.2},
+      "length_in": 20.0
+    },
+    {
+      "example": "Recruiter",
+      "page": "pp. 23-26",
+      "nose": {"shape": "conical", "shape_param": 0.0, "length_in": 4.15, "base_diameter_in": 0.908, "imaginary_tip_ahead_in": 0.8,
+               "note": "TIR-33 idealises the nose as a cone whose imaginary tip lies 0.8 in ahead of the real tip; positions are from the real tip"},
+      "body_diameter_in": 0.908,
+      "shoulder": {"front_in": 8.6, "length_in": 1.0, "fore_diameter_in": 0.908, "aft_diameter_in": 1.34},
+      "fin_sets": [
+        {"name": "fins", "n": 6, "root_chord_in": 1.75, "tip_chord_in": 0.85, "sweep_in": 0.95, "span_in": 1.56, "root_le_in": 16.25}
+      ],
+      "printed": {"cp_in": 15.6, "cna": 35.4},
+      "length_in": 18.0
+    }
+  ]
+}

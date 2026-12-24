@@ -1,0 +1,83 @@
+{
+  "id": "V-THERMO-13",
+  "title": "N2O/HTPB: NASA CEA vs independent Cantera equilibrium + isentropic expansion",
+  "kind": "cantera_rocket",
+  "pair": "N2O/HTPB",
+  "grid": {
+    "of": [
+      5.0,
+      7.0,
+      9.0
+    ],
+    "pc_Pa": [
+      1000000.0,
+      3000000.0,
+      6000000.0
+    ],
+    "eps": 8.0,
+    "models": [
+      "shifting",
+      "frozen_chamber"
+    ]
+  },
+  "cea": {
+    "propellants": {
+      "fuel": [
+        [
+          "HTPB",
+          1.0,
+          298.15
+        ]
+      ],
+      "oxidizer": [
+        [
+          "N2O",
+          1.0,
+          298.15
+        ]
+      ]
+    }
+  },
+  "cantera": {
+    "reactants": [
+      {
+        "role": "fuel",
+        "fraction": 1.0,
+        "cea_name": "HTPB",
+        "formula": {
+          "C": 7.075,
+          "H": 10.65,
+          "O": 0.223,
+          "N": 0.063
+        },
+        "h_J_per_mol": -31050.60533,
+        "T_K": 298.15,
+        "source": "data/propellants/ingredients.json: Okninski, A., 'HTPB-based Binder Surrogates and their Effects on Preliminary Rocket Motor Analyses', Central European Journal of Energetic Materials 19(3):209-230, 2022, Table 1 p.213, model K (its ref. [35])."
+      },
+      {
+        "role": "oxidizer",
+        "fraction": 1.0,
+        "cea_name": "N2O",
+        "formula": {
+          "N": 2.0,
+          "O": 1.0
+        },
+        "h_J_per_mol": 81600.0,
+        "T_K": 298.15,
+        "source": "thermo.inp N2O gas (Gurvich 1989), dHf(298.15) = 81600.000 J/mol"
+      }
+    ],
+    "condensed": [
+      "C(gr)"
+    ],
+    "multiphase": "auto"
+  },
+  "tolerance": {
+    "Tc_K": 0.005,
+    "M_kg_mol": 0.005,
+    "gamma_s": 0.01,
+    "cstar_m_s": 0.005,
+    "Isp_vac_s": 0.01
+  },
+  "tolerance_source": "PLAN 8.3 'VERIFIED vs Cantera (independent)', proposed, frozen at G1"
+}

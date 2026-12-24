@@ -1,0 +1,94 @@
+{
+  "schema": "rocketstudio.ingredients/1",
+  "description": "Custom reactants not taken from the NASA CEA database (PRP-05, RQ3). Performance data only (PRP-07): formula, enthalpy of formation at T_K, phase. No formulation or manufacturing data.",
+  "date": "2026-11-06",
+  "conventions": {
+    "formula": "element symbol -> atoms per formula unit, as CEA's exploded formula",
+    "dHf_kJ_per_mol": "standard enthalpy of formation of one formula unit at T_K (CEA reactant enthalpy at that temperature)",
+    "T_K": "temperature at which the enthalpy applies; the reactant can only be used at this temperature (no heat capacity stored)",
+    "status": "verified = value read from the cited source in T1; unresolved = sources disagree, ingredient refuses to load until a value is chosen"
+  },
+  "ingredients": [
+    {
+      "id": "HTPB",
+      "name": "Hydroxyl-terminated polybutadiene (binder/fuel)",
+      "phase": "solid",
+      "formula": {"C": 7.075, "H": 10.65, "O": 0.223, "N": 0.063},
+      "dHf_kJ_per_kg": -310.0,
+      "T_K": 298.15,
+      "status": "verified",
+      "source": "Okninski, A., 'HTPB-based Binder Surrogates and their Effects on Preliminary Rocket Motor Analyses', Central European Journal of Energetic Materials 19(3):209-230, 2022, Table 1 p.213, model K (its ref. [35]).",
+      "note": "Okninski's Table 1 lists 18 HTPB models from -2083.6 to +1002.5 kJ/kg; the same formula appears with -310.0 (model K) and -579.1 kJ/kg (model P). Model K chosen; the spread is an input uncertainty, not a solver error. dHf converted to kJ/mol with the formula weight at load time."
+    },
+    {
+      "id": "paraffin",
+      "name": "Paraffin wax, represented as n-dotriacontane C32H66",
+      "phase": "solid",
+      "formula": {"C": 32, "H": 66},
+      "dHf_kJ_per_mol": -967.8,
+      "T_K": 298.15,
+      "status": "verified",
+      "source": "NIST Chemistry WebBook, dotriacontane, condensed-phase thermochemistry, dfH(solid) = -967.80 +/- 8.80 kJ/mol, as reproduced by Cheméo (chemeo.com, Dotriacontane, cid 26-742-9).",
+      "note": "Real paraffin waxes are mixtures (about C20 to C40); C32H66 is the usual single-species model in hybrid literature."
+    },
+    {
+      "id": "ABS",
+      "name": "Acrylonitrile butadiene styrene (3-D printed fuel), ensemble mean composition",
+      "phase": "solid",
+      "formula": {"C": 5.342, "H": 6.036, "N": 0.254},
+      "dHf_kJ_per_mol": 66.92,
+      "T_K": 298.15,
+      "status": "verified",
+      "source": "Whitmore, S.A., Thibaudeau, R.J., Wilkey, A.T., 'Energetic Characterization of 3-D Printed Acrylonitrile Butadiene Styrene Fuels for Hybrid Rocket Propulsion Applications', Fire 9(5):177, 2026, doi:10.3390/fire9050177, Section 5: dHf = 66.92 +/- 1.33 kJ/mol for C5.342H6.036N0.254.",
+      "note": "ABS composition varies by manufacturer; the paper's +/-1.33 kJ/mol is the spread over five materials."
+    },
+    {
+      "id": "PMMA",
+      "name": "Poly(methyl methacrylate), per C5H8O2 repeat unit",
+      "phase": "solid",
+      "formula": {"C": 5, "H": 8, "O": 2},
+      "dHf_kJ_per_mol": null,
+      "T_K": 298.15,
+      "status": "unresolved",
+      "candidates": [
+        {"dHf_kJ_per_mol": -172.0, "source": "Nguyen, C., Thomas, J.C., 'Performance of Additively Manufactured Fuels for Hybrid Rockets', Aerospace 10(6):500, 2023, doi:10.3390/aerospace10060500, Table 2 (column read as 'theoretical')"},
+        {"dHf_kJ_per_mol": -622.0, "source": "same Table 2 (column read as 'literature', citing Zheng et al.)"}
+      ],
+      "source": "No single value confirmed in T1; see candidates. Decision deferred to T7 (propellant library) with a primary source.",
+      "note": "The two candidates differ by 450 kJ/mol, far beyond what a tolerance could absorb. The loader refuses PMMA until dHf_kJ_per_mol is set, rather than silently picking one."
+    },
+    {
+      "id": "sorbitol",
+      "name": "D-sorbitol (D-glucitol)",
+      "phase": "solid",
+      "formula": {"C": 6, "H": 14, "O": 6},
+      "dHf_kJ_per_mol": -1353.69,
+      "T_K": 298.15,
+      "status": "verified",
+      "source": "NIST Chemistry WebBook, Sorbitol (CAS 50-70-4), condensed-phase thermochemistry: dfH(solid) = -323.54 +/- 0.33 kcal/mol (combustion calorimetry, Gerasimov, Blokh et al., 1985); converted with 4.184 kJ/kcal."
+    },
+    {
+      "id": "sucrose",
+      "name": "Sucrose",
+      "phase": "solid",
+      "formula": {"C": 12, "H": 22, "O": 11},
+      "dHf_kJ_per_mol": -2221.2,
+      "T_K": 298.15,
+      "status": "verified",
+      "source": "NIST Chemistry WebBook, Sucrose (CAS 57-50-1), condensed-phase thermochemistry: dfH(solid) = -2221.2 kJ/mol (Clarke and Stegeman, 1939).",
+      "note": "Other NIST entries from older combustion data span -2228.9 to -2201.9 kJ/mol."
+    },
+    {
+      "id": "KNO3",
+      "name": "Potassium nitrate (oxidizer), custom definition",
+      "phase": "solid",
+      "formula": {"K": 1, "N": 1, "O": 3},
+      "dHf_kJ_per_mol": -494.0,
+      "T_K": 298.15,
+      "status": "verified",
+      "source": "NASA Glenn thermo.inp (McBride, Zehe, Gordon, NASA/TP-2002-211556, as shipped with NASA CEA 3.3.4), species KNO3(a): dHf(298.15) = -494000.000 J/mol, from Gurvich 1982 pt1 p407.",
+      "cea_database_equivalent": "KNO3(a)",
+      "note": "Deliberately defined as a custom reactant so V-THERMO-30 can compare it with CEA's own KNO3(a): same formula and enthalpy must give the same answer (RQ3 evidence)."
+    }
+  ]
+}
