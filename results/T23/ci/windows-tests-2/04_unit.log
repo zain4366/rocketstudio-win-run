@@ -1,0 +1,47 @@
+........................................................................ [  7%]
+........................................................................ [ 15%]
+........................................................................ [ 22%]
+........................................................................ [ 30%]
+........................................................................ [ 38%]
+........................................................................ [ 45%]
+........................................................................ [ 53%]
+........................................................................ [ 60%]
+........................................................................ [ 68%]
+........................................................................ [ 76%]
+........................................................................ [ 83%]
+........................................................................ [ 91%]
+........................................................................ [ 98%]
+..........                                                               [100%]
+============================== warnings summary ===============================
+engine/tests/unit/test_mc_crosscheck.py::test_zero_dispersion_and_a_short_rocketpy_mc
+  D:\a\_temp\w\venv\Lib\site-packages\rocketpy\simulation\monte_carlo.py:139: UserWarning: This class is still under testing and some attributes may be changed in next versions
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================ slowest 25 durations =============================
+22.97s call     engine/tests/unit/test_mc_runner.py::test_watchdog_stops_a_hung_run
+15.11s call     engine/tests/unit/test_api_t10_routes.py::test_download_refused_while_off_then_runs_from_the_button
+9.74s call     engine/tests/unit/test_mc_crosscheck.py::test_zero_dispersion_and_a_short_rocketpy_mc
+7.31s call     engine/tests/unit/test_hybrid_motor.py::test_time_step_convergence_constant_and_gox
+3.54s call     engine/tests/unit/test_mc_runner.py::test_pool_equals_serial[1]
+3.17s call     engine/tests/unit/test_mc_runner.py::test_cancel_keeps_finished_runs
+3.02s call     engine/tests/unit/test_t24_aids.py::test_motor_and_vehicle_for_an_apogee[2500.0]
+2.93s setup    engine/tests/unit/test_mc_runner.py::test_pool_equals_serial[1]
+2.92s call     engine/tests/unit/test_hybrid_motor.py::test_HYB_05_outputs_and_peak_instant_and_export
+2.89s call     engine/tests/unit/test_hybrid_motor.py::test_HYB_02_every_feed_runs_and_conserves_mass[n2o_blowdown]
+2.87s call     engine/tests/unit/test_hybrid_motor.py::test_HYB_02_blowdown_vapour_phase_after_runout
+2.84s call     engine/tests/unit/test_solid_project.py::test_cli_commands
+2.66s call     engine/tests/unit/test_t24_aids.py::test_motor_and_vehicle_for_an_apogee[250.0]
+2.63s call     engine/tests/unit/test_solid_project.py::test_cancel_reaches_every_long_step
+2.62s call     engine/tests/unit/test_mc_runner.py::test_pool_equals_serial[2]
+2.02s call     engine/tests/unit/test_t17_help.py::test_calc_from_the_solved_result
+1.72s call     engine/tests/unit/test_hybrid_motor.py::test_HYB_02_pressurant_ends_at_runout_and_regulated_holds_pressure
+1.62s call     engine/tests/unit/test_t23_logs.py::test_real_file_and_every_resaved_form[altus-telemega]
+1.52s call     engine/tests/unit/test_solid_project.py::test_cancel_is_fast_and_stores_nothing[burnback]
+1.51s call     engine/tests/unit/test_motors_library.py::test_cancel_ends_within_200_ms_whatever_the_job_was_doing[0.8]
+1.51s call     engine/tests/unit/test_hybrid_injector.py::test_HYB_08_spi_formula_and_single_phase_region
+1.45s call     engine/tests/unit/test_hybrid_motor.py::test_HYB_02_every_feed_runs_and_conserves_mass[n2o_pressurant]
+1.34s call     engine/tests/unit/test_motors_library.py::test_cancel_stores_nothing[reindex]
+1.34s call     engine/tests/unit/test_t23_logs.py::test_real_file_and_every_resaved_form[altus-telemetrum]
+1.28s call     engine/tests/unit/test_t24_aids.py::test_motor_and_vehicle_for_an_apogee[600.0]
+946 passed, 2 deselected, 1 warning in 165.84s (0:02:45)
