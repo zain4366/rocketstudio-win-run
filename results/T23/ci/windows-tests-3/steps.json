@@ -1,0 +1,43 @@
+{
+ "source": "github-actions",
+ "run": "51533217605",
+ "commit": "2274747ba6927b6c16ae90b20e0c392f6415f6a9",
+ "job": "tests",
+ "system": "Windows-2025Server-10.0.26100-SP0",
+ "cpu": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+ "logical_cpus": 4,
+ "steps": [
+  {
+   "name": "venv",
+   "exit": 0,
+   "seconds": 4.2
+  },
+  {
+   "name": "pip",
+   "exit": 0,
+   "seconds": 26.0
+  },
+  {
+   "name": "pip_freeze",
+   "exit": 0,
+   "seconds": 0.3
+  },
+  {
+   "name": "unit",
+   "exit": 0,
+   "seconds": 218.0
+  }
+ ],
+ "ci": {
+  "run_id": "51533217605",
+  "run_attempt": "1",
+  "job": "tests",
+  "commit": "2274747ba6927b6c16ae90b20e0c392f6415f6a9",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "chosen by the libraries"
+ }
+}
