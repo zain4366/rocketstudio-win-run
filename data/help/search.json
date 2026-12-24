@@ -1,0 +1,1724 @@
+{
+ "schema_version": 1,
+ "note": "What the command palette and the Settings search find besides the parts of the open rocket and the glossary (A16; rocketstudio.help.search). Pages and tabs are checked against nav.js by a test.",
+ "pages": [
+  {
+   "id": "home",
+   "title": "Home",
+   "tabs": [],
+   "words": "start recent examples"
+  },
+  {
+   "id": "propellants",
+   "title": "Propellants",
+   "tabs": [
+    "Point",
+    "Sweeps",
+    "Library"
+   ],
+   "words": "chemistry CEA Isp"
+  },
+  {
+   "id": "liquid",
+   "title": "Liquid Engine",
+   "tabs": [
+    "Define",
+    "Injector",
+    "Feed",
+    "Thermal"
+   ],
+   "words": "engine"
+  },
+  {
+   "id": "solid",
+   "title": "Solid Motor",
+   "tabs": [
+    "Define",
+    "Review",
+    "Burnback",
+    "Port flow",
+    "Drawings"
+   ],
+   "words": "grain burn"
+  },
+  {
+   "id": "hybrid",
+   "title": "Hybrid Motor",
+   "tabs": [
+    "Define",
+    "Review",
+    "Tank",
+    "Drawings"
+   ],
+   "words": "nitrous"
+  },
+  {
+   "id": "nozzle",
+   "title": "Nozzle",
+   "tabs": [
+    "Contour",
+    "Export"
+   ],
+   "words": "contour expansion"
+  },
+  {
+   "id": "test-data",
+   "title": "Test Data",
+   "tabs": [
+    "Import",
+    "Results",
+    "Calibration",
+    "Erosion"
+   ],
+   "words": "static fire hot fire"
+  },
+  {
+   "id": "motor-library",
+   "title": "Motor Library",
+   "tabs": [
+    "Browse",
+    "Finder",
+    "Compare",
+    "Configurations"
+   ],
+   "words": "thrustcurve engines motors which motor best finder"
+  },
+  {
+   "id": "designer",
+   "title": "Rocket Designer",
+   "tabs": [
+    "Side view",
+    "3D view",
+    "Design aids",
+    "Budgets",
+    "Parts & build",
+    "Export",
+    "Photo studio"
+   ],
+   "words": "design rocket cad"
+  },
+  {
+   "id": "aero",
+   "title": "Aerodynamics",
+   "tabs": [
+    "Components",
+    "Sweep",
+    "Drag breakdown",
+    "High angle",
+    "Roll and wind"
+   ],
+   "words": "drag lift stability"
+  },
+  {
+   "id": "structures",
+   "title": "Structures & Recovery",
+   "tabs": [
+    "Loads",
+    "Fin flutter",
+    "Recovery",
+    "Safety checks",
+    "Heating",
+    "Charge & vents"
+   ],
+   "words": "parachute recovery loads strength ejection"
+  },
+  {
+   "id": "flight",
+   "title": "Flight",
+   "tabs": [
+    "Summary",
+    "Trajectory",
+    "Plots",
+    "Replay",
+    "Simulations",
+    "Compare"
+   ],
+   "words": "fly launch simulate trajectory"
+  },
+  {
+   "id": "monte-carlo",
+   "title": "Monte Carlo",
+   "tabs": [
+    "Landing",
+    "Distributions",
+    "Convergence",
+    "Runs",
+    "Sensitivity"
+   ],
+   "words": "dispersion spread random"
+  },
+  {
+   "id": "optimize",
+   "title": "Optimize",
+   "tabs": [
+    "Setup",
+    "Progress",
+    "Results"
+   ],
+   "words": "optimise"
+  },
+  {
+   "id": "simple",
+   "title": "Simple flight wizard",
+   "tabs": [],
+   "words": "beginner kit wizard"
+  },
+  {
+   "id": "certification",
+   "title": "Certification & Competition",
+   "tabs": [
+    "Level",
+    "Checklist",
+    "Documents",
+    "IREC checks",
+    "Rocketry Challenge",
+    "FMEA",
+    "Document packs"
+   ],
+   "words": "NAR Tripoli level competition TARC ARC"
+  },
+  {
+   "id": "go-no-go",
+   "title": "Go / No-go",
+   "tabs": [],
+   "words": "launch today weather wind field safe caution verdict"
+  },
+  {
+   "id": "flight-card",
+   "title": "Flight Card",
+   "tabs": [
+    "Card",
+    "Print preview"
+   ],
+   "words": "range safety officer print"
+  },
+  {
+   "id": "logbook",
+   "title": "Flight Logbook",
+   "tabs": [
+    "Flights",
+    "Predicted and measured",
+    "Drag correction"
+   ],
+   "words": "flown history diary record photos altimeter apogee"
+  },
+  {
+   "id": "flowfield",
+   "title": "Flowfield Studio",
+   "tabs": [
+    "Field",
+    "Residuals",
+    "Export"
+   ],
+   "words": "CFD flow"
+  },
+  {
+   "id": "reports",
+   "title": "Reports",
+   "tabs": [
+    "Builder",
+    "Preview"
+   ],
+   "words": "pdf print export"
+  },
+  {
+   "id": "explorer",
+   "title": "Explorer & Provenance",
+   "tabs": [
+    "Runs",
+    "Correlogram",
+    "Design diff"
+   ],
+   "words": "history runs compare"
+  },
+  {
+   "id": "settings",
+   "title": "Settings",
+   "tabs": [
+    "Appearance",
+    "Units",
+    "Solvers",
+    "Launch site defaults",
+    "Libraries & data folder",
+    "Online data",
+    "GPU",
+    "Reports",
+    "Safety checks",
+    "Plugins",
+    "AI agents",
+    "Shortcuts",
+    "Advanced"
+   ],
+   "words": "preferences options"
+  },
+  {
+   "id": "help",
+   "title": "Help",
+   "tabs": [
+    "Docs",
+    "Glossary",
+    "Validation",
+    "About",
+    "Tutorials"
+   ],
+   "words": "docs documentation manual"
+  },
+  {
+   "id": "gallery",
+   "title": "UI gallery",
+   "tabs": [],
+   "hidden": true,
+   "words": ""
+  },
+  {
+   "id": "diagnostics",
+   "title": "Diagnostics",
+   "tabs": [],
+   "hidden": true,
+   "words": ""
+  }
+ ],
+ "actions": [
+  {
+   "id": "new",
+   "title": "New project",
+   "keys": "Ctrl+N",
+   "words": "empty start"
+  },
+  {
+   "id": "open",
+   "title": "Open a project",
+   "keys": "Ctrl+O",
+   "words": "file load"
+  },
+  {
+   "id": "save",
+   "title": "Save the project",
+   "keys": "Ctrl+S",
+   "words": ""
+  },
+  {
+   "id": "save_as",
+   "title": "Save the project as another file",
+   "keys": "Ctrl+Shift+S",
+   "words": "copy"
+  },
+  {
+   "id": "undo",
+   "title": "Undo",
+   "keys": "Ctrl+Z",
+   "words": "back"
+  },
+  {
+   "id": "redo",
+   "title": "Redo",
+   "keys": "Ctrl+Y",
+   "words": "again"
+  },
+  {
+   "id": "solve_page",
+   "title": "Solve this page",
+   "keys": "Ctrl+Enter",
+   "words": "run calculate"
+  },
+  {
+   "id": "solve_all",
+   "title": "Solve everything that needs it",
+   "keys": "",
+   "words": "run calculate all stale"
+  },
+  {
+   "id": "import_ork",
+   "title": "Import a rocket file",
+   "keys": "",
+   "words": "openrocket rocksim rasaero ork rkt cdx1"
+  },
+  {
+   "id": "report_full",
+   "title": "Export the combined design review",
+   "keys": "",
+   "words": "pdf report"
+  },
+  {
+   "id": "report_html",
+   "title": "Export a report as one HTML file",
+   "keys": "",
+   "words": "web page share"
+  },
+  {
+   "id": "toggle_units",
+   "title": "Switch between SI and Imperial",
+   "keys": "",
+   "words": "units feet metres"
+  },
+  {
+   "id": "toggle_theme",
+   "title": "Switch the theme",
+   "keys": "",
+   "words": "dark light"
+  },
+  {
+   "id": "zoom_in",
+   "title": "Zoom in",
+   "keys": "Ctrl++",
+   "words": "bigger"
+  },
+  {
+   "id": "zoom_out",
+   "title": "Zoom out",
+   "keys": "Ctrl+-",
+   "words": "smaller"
+  },
+  {
+   "id": "toggle_sidebar",
+   "title": "Show or hide the sidebar",
+   "keys": "",
+   "words": "collapse"
+  },
+  {
+   "id": "shortcuts",
+   "title": "Show the keyboard shortcuts",
+   "keys": "?",
+   "words": "help keys"
+  },
+  {
+   "id": "settings_export",
+   "title": "Export the settings",
+   "keys": "",
+   "words": "backup"
+  },
+  {
+   "id": "settings_import",
+   "title": "Import settings",
+   "keys": "",
+   "words": "restore"
+  },
+  {
+   "id": "diagnostics",
+   "title": "Copy diagnostic information",
+   "keys": "",
+   "words": "bug crash log"
+  }
+ ],
+ "settings": [
+  {
+   "section": "Appearance",
+   "id": "theme",
+   "title": "Theme",
+   "words": "dark light high contrast colours night"
+  },
+  {
+   "section": "Appearance",
+   "id": "accent",
+   "title": "Accent colour",
+   "words": "blue green purple orange pink color"
+  },
+  {
+   "section": "Appearance",
+   "id": "font_size",
+   "title": "Font size",
+   "words": "text larger smaller"
+  },
+  {
+   "section": "Appearance",
+   "id": "zoom",
+   "title": "Zoom",
+   "words": "scale bigger smaller"
+  },
+  {
+   "section": "Appearance",
+   "id": "density",
+   "title": "Spacing",
+   "words": "density comfortable compact"
+  },
+  {
+   "section": "Appearance",
+   "id": "plot_style",
+   "title": "Plot style",
+   "words": "line width grid markers curves chart"
+  },
+  {
+   "section": "Appearance",
+   "id": "reduce_motion",
+   "title": "Reduce motion",
+   "words": "animation"
+  },
+  {
+   "section": "Appearance",
+   "id": "language",
+   "title": "Language",
+   "words": "english"
+  },
+  {
+   "section": "Units",
+   "id": "unit_system",
+   "title": "Unit system",
+   "words": "SI imperial metric feet custom"
+  },
+  {
+   "section": "Units",
+   "id": "unit_overrides",
+   "title": "Unit of one quantity",
+   "words": "millimetre inch bar psi pounds newton"
+  },
+  {
+   "section": "Units",
+   "id": "decimals",
+   "title": "Decimal places",
+   "words": "digits rounding figures"
+  },
+  {
+   "section": "Units",
+   "id": "sci_notation",
+   "title": "Scientific notation",
+   "words": "exponent powers of ten"
+  },
+  {
+   "section": "Solvers",
+   "id": "solver.thermo",
+   "title": "Thermochemistry model",
+   "words": "equilibrium frozen CEA"
+  },
+  {
+   "section": "Solvers",
+   "id": "solver.flight",
+   "title": "Flight tolerance and time step",
+   "words": "integrator accuracy rtol"
+  },
+  {
+   "section": "Solvers",
+   "id": "solver.mc",
+   "title": "Monte Carlo runs and seed",
+   "words": "number of runs random"
+  },
+  {
+   "section": "Launch site defaults",
+   "id": "launch_site",
+   "title": "Launch site of a new project",
+   "words": "latitude longitude elevation height rail length inclination angle heading direction"
+  },
+  {
+   "section": "Launch site defaults",
+   "id": "atmosphere_default",
+   "title": "Atmosphere of a new project",
+   "words": "ISA temperature"
+  },
+  {
+   "section": "Libraries & data folder",
+   "id": "data_folder",
+   "title": "Data folder",
+   "words": "location move files"
+  },
+  {
+   "section": "Libraries & data folder",
+   "id": "libraries",
+   "title": "Where the libraries are",
+   "words": "materials motors propellants parts"
+  },
+  {
+   "section": "Libraries & data folder",
+   "id": "settings_file",
+   "title": "Export and import settings",
+   "words": "backup file share json"
+  },
+  {
+   "section": "Online data",
+   "id": "online",
+   "title": "Online data switch",
+   "words": "internet download offline network"
+  },
+  {
+   "section": "Online data",
+   "id": "sources",
+   "title": "Sources to download from",
+   "words": "thrustcurve weather maps cache"
+  },
+  {
+   "section": "GPU",
+   "id": "gpu",
+   "title": "Graphics card",
+   "words": "webgpu high performance low power"
+  },
+  {
+   "section": "GPU",
+   "id": "gpu_memory",
+   "title": "Memory limit for the flow solver",
+   "words": "CFD VRAM"
+  },
+  {
+   "section": "Reports",
+   "id": "report_defaults",
+   "title": "Name, organisation and logo on reports",
+   "words": "cover title page"
+  },
+  {
+   "section": "Reports",
+   "id": "report_page",
+   "title": "Page size and sections of reports",
+   "words": "A4 letter"
+  },
+  {
+   "section": "Safety checks",
+   "id": "safety",
+   "title": "Safety checks and their limits",
+   "words": "stability rail speed thrust to weight"
+  },
+  {
+   "section": "Plugins",
+   "id": "plugins",
+   "title": "Python plugins",
+   "words": "scripts extension air brakes trust"
+  },
+  {
+   "section": "Plugins",
+   "id": "plugins_limit",
+   "title": "Time limit of a plugin",
+   "words": "seconds timeout"
+  },
+  {
+   "section": "AI agents",
+   "id": "mcp",
+   "title": "Server for AI agents",
+   "words": "MCP claude model context protocol key"
+  },
+  {
+   "section": "Shortcuts",
+   "id": "shortcuts",
+   "title": "Keyboard shortcuts",
+   "words": "keys hotkeys"
+  },
+  {
+   "section": "Advanced",
+   "id": "autosave",
+   "title": "Autosave",
+   "words": "every minute recovery crash"
+  },
+  {
+   "section": "Advanced",
+   "id": "cache",
+   "title": "Stored runs",
+   "words": "history database"
+  },
+  {
+   "section": "Advanced",
+   "id": "reset_all",
+   "title": "Reset all settings",
+   "words": "defaults"
+  },
+  {
+   "section": "Advanced",
+   "id": "diagnostics",
+   "title": "Diagnostics",
+   "words": "log copy crash report"
+  }
+ ],
+ "features": [
+  {
+   "id": "SH-01",
+   "title": "Sidebar with groups and state dots",
+   "page": "home"
+  },
+  {
+   "id": "SH-02",
+   "title": "Top bar: open, save, undo, units, engine state",
+   "page": "home"
+  },
+  {
+   "id": "SH-03",
+   "title": "One project file for everything",
+   "page": "home"
+  },
+  {
+   "id": "SH-04",
+   "title": "Solved, stale and unsolved marks on every module",
+   "page": "home"
+  },
+  {
+   "id": "SH-05",
+   "title": "Warnings and what a result stands on",
+   "page": "flight",
+   "tab": "Summary"
+  },
+  {
+   "id": "SH-06",
+   "title": "One pipeline: a solved motor flies in the rocket",
+   "page": "home"
+  },
+  {
+   "id": "SH-07",
+   "title": "Command palette, shortcuts, right-click menus, editing several parts at once",
+   "page": "settings",
+   "tab": "Shortcuts"
+  },
+  {
+   "id": "SH-08",
+   "title": "Autosave, recovery after a crash, recent projects",
+   "page": "home"
+  },
+  {
+   "id": "SH-09",
+   "title": "Example projects",
+   "page": "home"
+  },
+  {
+   "id": "SH-10",
+   "title": "Status bar",
+   "page": "home"
+  },
+  {
+   "id": "SH-12",
+   "title": "Project file that works with Git",
+   "page": "help",
+   "tab": "Docs"
+  },
+  {
+   "id": "SH-13",
+   "title": "Typing units and sums into a field",
+   "page": "settings",
+   "tab": "Units"
+  },
+  {
+   "id": "UI-01",
+   "title": "Dark, light and high-contrast themes",
+   "page": "settings",
+   "tab": "Appearance"
+  },
+  {
+   "id": "UI-02",
+   "title": "Accent colour, font size and zoom",
+   "page": "settings",
+   "tab": "Appearance"
+  },
+  {
+   "id": "UI-03",
+   "title": "Fonts inside the app",
+   "page": "help",
+   "tab": "About"
+  },
+  {
+   "id": "UI-04",
+   "title": "Plot colours that stay readable",
+   "page": "settings",
+   "tab": "Appearance"
+  },
+  {
+   "id": "UI-05",
+   "title": "Comfortable or compact spacing",
+   "page": "settings",
+   "tab": "Appearance"
+  },
+  {
+   "id": "UI-06",
+   "title": "Cards and the question mark at every input",
+   "page": "home"
+  },
+  {
+   "id": "UI-07",
+   "title": "Contrast of all text",
+   "page": "settings",
+   "tab": "Appearance"
+  },
+  {
+   "id": "SET-01",
+   "title": "Units, decimals, scientific notation",
+   "page": "settings",
+   "tab": "Units"
+  },
+  {
+   "id": "SET-02",
+   "title": "Theme, accent, font size, spacing, plot style",
+   "page": "settings",
+   "tab": "Appearance"
+  },
+  {
+   "id": "SET-03",
+   "title": "Default solver settings",
+   "page": "settings",
+   "tab": "Solvers"
+  },
+  {
+   "id": "SET-04",
+   "title": "Default launch site and atmosphere",
+   "page": "settings",
+   "tab": "Launch site defaults"
+  },
+  {
+   "id": "SET-05",
+   "title": "Data folder, libraries, settings file",
+   "page": "settings",
+   "tab": "Libraries & data folder"
+  },
+  {
+   "id": "SET-06",
+   "title": "Online data switch and sources",
+   "page": "settings",
+   "tab": "Online data"
+  },
+  {
+   "id": "SET-07",
+   "title": "Graphics card and memory limit",
+   "page": "settings",
+   "tab": "GPU"
+  },
+  {
+   "id": "SET-08",
+   "title": "Report defaults and logo",
+   "page": "settings",
+   "tab": "Reports"
+  },
+  {
+   "id": "SET-09",
+   "title": "Safety checks and their limits",
+   "page": "settings",
+   "tab": "Safety checks"
+  },
+  {
+   "id": "HOME-01",
+   "title": "Versions of every engine, Offline ready",
+   "page": "home"
+  },
+  {
+   "id": "HOME-02",
+   "title": "Quick launch, recent projects, examples",
+   "page": "home"
+  },
+  {
+   "id": "HOME-03",
+   "title": "Views of the motor and the rocket on Home",
+   "page": "home"
+  },
+  {
+   "id": "PRP-01",
+   "title": "Chemical equilibrium of a propellant pair",
+   "page": "propellants",
+   "tab": "Point"
+  },
+  {
+   "id": "PRP-02",
+   "title": "Nozzle flow frozen or in equilibrium, Isp",
+   "page": "propellants",
+   "tab": "Point"
+  },
+  {
+   "id": "PRP-03",
+   "title": "Mixture ratio and pressure sweeps",
+   "page": "propellants",
+   "tab": "Sweeps"
+  },
+  {
+   "id": "PRP-04",
+   "title": "Propellant library",
+   "page": "propellants",
+   "tab": "Library"
+  },
+  {
+   "id": "PRP-05",
+   "title": "Your own propellants and ingredients",
+   "page": "propellants",
+   "tab": "Library"
+  },
+  {
+   "id": "PRP-06",
+   "title": "What answers when a propellant is not in the database",
+   "page": "propellants",
+   "tab": "Point"
+  },
+  {
+   "id": "PRP-07",
+   "title": "Performance data only, no recipes",
+   "page": "help",
+   "tab": "About"
+  },
+  {
+   "id": "PRP-08",
+   "title": "Losses from ideal to delivered performance",
+   "page": "solid",
+   "tab": "Review"
+  },
+  {
+   "id": "SOL-01",
+   "title": "Sizing or simulating a solid motor",
+   "page": "solid",
+   "tab": "Define"
+  },
+  {
+   "id": "SOL-02",
+   "title": "Grain shapes",
+   "page": "solid",
+   "tab": "Define"
+  },
+  {
+   "id": "SOL-03",
+   "title": "Burnback of the grain",
+   "page": "solid",
+   "tab": "Burnback"
+  },
+  {
+   "id": "SOL-04",
+   "title": "Burn rate law with pressure ranges",
+   "page": "solid",
+   "tab": "Define"
+  },
+  {
+   "id": "SOL-05",
+   "title": "Pressure and thrust against time",
+   "page": "solid",
+   "tab": "Review"
+  },
+  {
+   "id": "SOL-06",
+   "title": "Erosive burning",
+   "page": "solid",
+   "tab": "Port flow"
+  },
+  {
+   "id": "SOL-07",
+   "title": "Strength of the motor case",
+   "page": "solid",
+   "tab": "Review"
+  },
+  {
+   "id": "SOL-08",
+   "title": "Review of the solid motor",
+   "page": "solid",
+   "tab": "Review"
+  },
+  {
+   "id": "SOL-10",
+   "title": "Motor files: .eng, .rse, .csv, .dxf",
+   "page": "solid",
+   "tab": "Drawings"
+  },
+  {
+   "id": "SOL-11",
+   "title": "Grain temperature, hot and cold motor",
+   "page": "solid",
+   "tab": "Review"
+  },
+  {
+   "id": "SOL-12",
+   "title": "Throat erosion during the burn",
+   "page": "solid",
+   "tab": "Define"
+  },
+  {
+   "id": "HYB-01",
+   "title": "Sizing a hybrid motor",
+   "page": "hybrid",
+   "tab": "Define"
+  },
+  {
+   "id": "HYB-02",
+   "title": "Tank and feed of a hybrid motor",
+   "page": "hybrid",
+   "tab": "Tank"
+  },
+  {
+   "id": "HYB-03",
+   "title": "Regression laws",
+   "page": "hybrid",
+   "tab": "Define"
+  },
+  {
+   "id": "HYB-04",
+   "title": "Hybrid chamber pressure and mixture ratio",
+   "page": "hybrid",
+   "tab": "Review"
+  },
+  {
+   "id": "HYB-05",
+   "title": "Hybrid results against time",
+   "page": "hybrid",
+   "tab": "Review"
+  },
+  {
+   "id": "HYB-06",
+   "title": "Hybrid motor files",
+   "page": "hybrid",
+   "tab": "Drawings"
+  },
+  {
+   "id": "HYB-08",
+   "title": "Two-phase injector flow",
+   "page": "hybrid",
+   "tab": "Tank"
+  },
+  {
+   "id": "HYB-09",
+   "title": "Nitrous oxide hazard warnings",
+   "page": "hybrid",
+   "tab": "Review"
+  },
+  {
+   "id": "NOZ-01",
+   "title": "Conical and bell contours",
+   "page": "nozzle",
+   "tab": "Contour"
+  },
+  {
+   "id": "NOZ-02",
+   "title": "Throat, exit, length and area ratio",
+   "page": "nozzle",
+   "tab": "Contour"
+  },
+  {
+   "id": "NOZ-03",
+   "title": "Over-expansion and flow separation",
+   "page": "nozzle",
+   "tab": "Contour"
+  },
+  {
+   "id": "NOZ-04",
+   "title": "Thrust and Isp against altitude",
+   "page": "nozzle",
+   "tab": "Contour"
+  },
+  {
+   "id": "NOZ-05",
+   "title": "Contour as a DXF drawing",
+   "page": "nozzle",
+   "tab": "Export"
+  },
+  {
+   "id": "TST-01",
+   "title": "Import a static fire",
+   "page": "test-data",
+   "tab": "Import"
+  },
+  {
+   "id": "TST-02",
+   "title": "Filter, burn start and end, tare",
+   "page": "test-data",
+   "tab": "Import"
+  },
+  {
+   "id": "TST-03",
+   "title": "Reduce a test to c*, Cf and Isp",
+   "page": "test-data",
+   "tab": "Results"
+  },
+  {
+   "id": "TST-04",
+   "title": "Calibrate the model to the test",
+   "page": "test-data",
+   "tab": "Calibration"
+  },
+  {
+   "id": "TST-05",
+   "title": "Measured curve as a motor file",
+   "page": "test-data",
+   "tab": "Results"
+  },
+  {
+   "id": "TST-06",
+   "title": "Cold flow and injector coefficients",
+   "page": "test-data",
+   "tab": "Results"
+  },
+  {
+   "id": "TST-07",
+   "title": "Uncertainty of a calibration",
+   "page": "test-data",
+   "tab": "Calibration"
+  },
+  {
+   "id": "TST-08",
+   "title": "Throat erosion from a test",
+   "page": "test-data",
+   "tab": "Erosion"
+  },
+  {
+   "id": "TST-09",
+   "title": "Trim a thrust curve to few points",
+   "page": "test-data",
+   "tab": "Results"
+  },
+  {
+   "id": "MOT-01",
+   "title": "Motor library with search and filters",
+   "words": "eng rse thrustcurve",
+   "page": "motor-library",
+   "tab": "Browse"
+  },
+  {
+   "id": "MOT-02",
+   "title": "Import .eng and .rse motor files",
+   "page": "motor-library",
+   "tab": "Browse"
+  },
+  {
+   "id": "MOT-03",
+   "title": "Compare thrust curves",
+   "page": "motor-library",
+   "tab": "Compare"
+  },
+  {
+   "id": "MOT-04",
+   "title": "Motors of the rocket, clusters, ejection delays",
+   "page": "motor-library",
+   "tab": "Configurations"
+  },
+  {
+   "id": "MOT-05",
+   "title": "Motor finder: every motor that fits, ranked",
+   "words": "best motor recommend choose apogee target",
+   "page": "motor-library",
+   "tab": "Finder"
+  },
+  {
+   "id": "MOT-06",
+   "title": "Recommended ejection delay",
+   "words": "seconds charge parachute drill",
+   "page": "flight",
+   "tab": "Summary"
+  },
+  {
+   "id": "MOT-07",
+   "title": "The ThrustCurve.org motor database",
+   "page": "motor-library",
+   "tab": "Browse"
+  },
+  {
+   "id": "DES-01",
+   "title": "Parts of the rocket, the component tree",
+   "page": "designer",
+   "tab": "Side view"
+  },
+  {
+   "id": "DES-02",
+   "title": "Nose cone shapes",
+   "page": "designer",
+   "tab": "Side view"
+  },
+  {
+   "id": "DES-03",
+   "title": "Fins and their sections",
+   "page": "designer",
+   "tab": "Side view"
+  },
+  {
+   "id": "DES-04",
+   "title": "Materials and finishes",
+   "page": "designer",
+   "tab": "Side view"
+  },
+  {
+   "id": "DES-05",
+   "title": "Mass and CG, with overrides",
+   "page": "designer",
+   "tab": "Side view"
+  },
+  {
+   "id": "DES-06",
+   "title": "Library of ready parts",
+   "page": "designer",
+   "tab": "Side view"
+  },
+  {
+   "id": "DES-07",
+   "title": "Clusters and pods",
+   "page": "designer",
+   "tab": "Side view"
+  },
+  {
+   "id": "DES-08",
+   "title": "Side view, back view and 3D view",
+   "page": "designer",
+   "tab": "3D view"
+  },
+  {
+   "id": "DES-09",
+   "title": "CG, CP and stability while you edit",
+   "page": "designer",
+   "tab": "Side view"
+  },
+  {
+   "id": "DES-10",
+   "title": "Quick mode: mass, diameter and drag only",
+   "page": "designer",
+   "tab": "Side view"
+  },
+  {
+   "id": "DES-11",
+   "title": "Design aids: sizing fins and motor",
+   "page": "designer",
+   "tab": "Design aids"
+  },
+  {
+   "id": "DES-12",
+   "title": "Warnings about the shape",
+   "page": "designer",
+   "tab": "Side view"
+  },
+  {
+   "id": "DES-13",
+   "title": "Import and export of other rocket programs' files",
+   "words": "openrocket ork rocksim rkt rasaero cdx1 stl obj svg dxf",
+   "page": "designer",
+   "tab": "Export"
+  },
+  {
+   "id": "DES-14",
+   "title": "Mass, impulse and margin budgets",
+   "page": "designer",
+   "tab": "Budgets"
+  },
+  {
+   "id": "DES-15",
+   "title": "Parts list, cost and build checklist",
+   "page": "designer",
+   "tab": "Parts & build"
+  },
+  {
+   "id": "DES-16",
+   "title": "Notes and design log",
+   "page": "designer",
+   "tab": "Parts & build"
+  },
+  {
+   "id": "AER-01",
+   "title": "Centre of pressure",
+   "page": "aero",
+   "tab": "Components"
+  },
+  {
+   "id": "AER-02",
+   "title": "Drag against Mach number",
+   "page": "aero",
+   "tab": "Drag breakdown"
+  },
+  {
+   "id": "AER-03",
+   "title": "Aerodynamics by part, sweeps",
+   "page": "aero",
+   "tab": "Components"
+  },
+  {
+   "id": "AER-04",
+   "title": "Drag and lift tables from other programs",
+   "page": "aero",
+   "tab": "Sweep"
+  },
+  {
+   "id": "AER-05",
+   "title": "Stability at an angle and through the burn",
+   "page": "aero",
+   "tab": "Components"
+  },
+  {
+   "id": "AER-06",
+   "title": "Limits of the aerodynamic methods",
+   "page": "aero",
+   "tab": "Components"
+  },
+  {
+   "id": "AER-07",
+   "title": "Base drag with the motor burning",
+   "page": "aero",
+   "tab": "Drag breakdown"
+  },
+  {
+   "id": "AER-08",
+   "title": "Pitch frequency, damping and roll resonance",
+   "page": "aero",
+   "tab": "Roll and wind"
+  },
+  {
+   "id": "AER-09",
+   "title": "Lift at high angles",
+   "page": "aero",
+   "tab": "High angle"
+  },
+  {
+   "id": "AER-10",
+   "title": "Roll from crooked fins",
+   "page": "aero",
+   "tab": "Roll and wind"
+  },
+  {
+   "id": "AER-11",
+   "title": "Turning into the wind",
+   "page": "aero",
+   "tab": "Roll and wind"
+  },
+  {
+   "id": "AER-12",
+   "title": "Heating in fast flight",
+   "page": "structures",
+   "tab": "Heating"
+  },
+  {
+   "id": "AER-13",
+   "title": "Drag of cameras, rail guides and other add-ons",
+   "page": "designer",
+   "tab": "Side view"
+  },
+  {
+   "id": "STR-01",
+   "title": "Bending, shear and axial loads",
+   "page": "structures",
+   "tab": "Loads"
+  },
+  {
+   "id": "STR-02",
+   "title": "Fin flutter",
+   "page": "structures",
+   "tab": "Fin flutter"
+  },
+  {
+   "id": "STR-03",
+   "title": "Strength of the motor case at pressure",
+   "page": "solid",
+   "tab": "Review"
+  },
+  {
+   "id": "STR-04",
+   "title": "Parachute sizes and dual deployment",
+   "page": "structures",
+   "tab": "Recovery"
+  },
+  {
+   "id": "STR-05",
+   "title": "Ejection charge size",
+   "page": "structures",
+   "tab": "Recovery"
+  },
+  {
+   "id": "STR-06",
+   "title": "Drift and descent rate",
+   "page": "structures",
+   "tab": "Recovery"
+  },
+  {
+   "id": "STR-07",
+   "title": "Build drawings and templates",
+   "page": "designer",
+   "tab": "Export"
+  },
+  {
+   "id": "STR-08",
+   "title": "Safety checks",
+   "page": "structures",
+   "tab": "Safety checks"
+  },
+  {
+   "id": "STR-09",
+   "title": "Shear pins",
+   "page": "structures",
+   "tab": "Recovery"
+  },
+  {
+   "id": "STR-10",
+   "title": "Buckling of tubes, couplers",
+   "page": "structures",
+   "tab": "Loads"
+  },
+  {
+   "id": "STR-11",
+   "title": "Parachute opening force and shock cords",
+   "page": "structures",
+   "tab": "Recovery"
+  },
+  {
+   "id": "STR-12",
+   "title": "Drift layer by layer in the wind",
+   "page": "structures",
+   "tab": "Recovery"
+  },
+  {
+   "id": "STR-13",
+   "title": "Landing energy of every part",
+   "page": "structures",
+   "tab": "Recovery"
+  },
+  {
+   "id": "STR-14",
+   "title": "Ejection charge, shear pins and vent holes",
+   "page": "structures",
+   "tab": "Charge & vents",
+   "words": "black powder ejection charge vent hole port altimeter bay ground test"
+  },
+  {
+   "id": "FLT-01",
+   "title": "Flight in six or three degrees of freedom",
+   "page": "flight",
+   "tab": "Summary"
+  },
+  {
+   "id": "FLT-02",
+   "title": "Atmosphere, wind and weather",
+   "words": "forecast sounding rawinsonde gust isa",
+   "page": "flight",
+   "tab": "Summary"
+  },
+  {
+   "id": "FLT-03",
+   "title": "Launch site and rail",
+   "page": "flight",
+   "tab": "Summary"
+  },
+  {
+   "id": "FLT-04",
+   "title": "Which motor flies",
+   "page": "flight",
+   "tab": "Summary"
+  },
+  {
+   "id": "FLT-05",
+   "title": "Stages, boosters and air starts",
+   "page": "flight",
+   "tab": "Summary"
+  },
+  {
+   "id": "FLT-06",
+   "title": "When parachutes open",
+   "page": "structures",
+   "tab": "Recovery"
+  },
+  {
+   "id": "FLT-07",
+   "title": "Air brakes, sensors and controllers",
+   "page": "flight",
+   "tab": "Summary"
+  },
+  {
+   "id": "FLT-08",
+   "title": "Turning of the Earth",
+   "page": "flight",
+   "tab": "Summary"
+  },
+  {
+   "id": "FLT-09",
+   "title": "Flight summary",
+   "page": "flight",
+   "tab": "Summary"
+  },
+  {
+   "id": "FLT-10",
+   "title": "Plot anything against anything",
+   "page": "flight",
+   "tab": "Plots"
+  },
+  {
+   "id": "FLT-11",
+   "title": "Trajectory in 2D, 3D and on the ground",
+   "words": "kml google earth map ground track export",
+   "page": "flight",
+   "tab": "Trajectory"
+  },
+  {
+   "id": "FLT-13",
+   "title": "Compare with a flight log",
+   "page": "flight",
+   "tab": "Compare"
+  },
+  {
+   "id": "FLT-14",
+   "title": "Table of simulations",
+   "page": "flight",
+   "tab": "Simulations"
+  },
+  {
+   "id": "FLT-15",
+   "title": "Flight warnings and stops",
+   "page": "flight",
+   "tab": "Summary"
+  },
+  {
+   "id": "FLT-16",
+   "title": "Python plugins",
+   "page": "settings",
+   "tab": "Plugins"
+  },
+  {
+   "id": "FLT-17",
+   "title": "Failure flights: no parachute, main at apogee",
+   "page": "flight",
+   "tab": "Trajectory"
+  },
+  {
+   "id": "FLT-18",
+   "title": "Altitude ceiling",
+   "page": "structures",
+   "tab": "Safety checks"
+  },
+  {
+   "id": "FLT-19",
+   "title": "Timeline of the flight",
+   "page": "flight",
+   "tab": "Summary"
+  },
+  {
+   "id": "FLT-20",
+   "title": "Launch site library and magnetic declination",
+   "page": "flight",
+   "tab": "Summary"
+  },
+  {
+   "id": "FLT-21",
+   "title": "Expected sensor readings as a file",
+   "page": "flight",
+   "tab": "Compare"
+  },
+  {
+   "id": "FLT-22",
+   "title": "Altimeter logs",
+   "page": "flight",
+   "tab": "Compare"
+  },
+  {
+   "id": "FLT-23",
+   "title": "Flight logbook and drag correction",
+   "words": "calibrate cd calibration predicted actual record",
+   "page": "logbook",
+   "tab": "Flights"
+  },
+  {
+   "id": "FLT-24",
+   "title": "Field-day go / no-go",
+   "words": "launch today wind weather field ellipse",
+   "page": "go-no-go"
+  },
+  {
+   "id": "MC-01",
+   "title": "Uncertain inputs",
+   "page": "monte-carlo",
+   "tab": "Distributions"
+  },
+  {
+   "id": "MC-02",
+   "title": "Number of runs and seed",
+   "page": "monte-carlo",
+   "tab": "Convergence"
+  },
+  {
+   "id": "MC-03",
+   "title": "Landing area and apogee spread",
+   "page": "monte-carlo",
+   "tab": "Landing"
+  },
+  {
+   "id": "MC-04",
+   "title": "Which inputs matter most",
+   "page": "monte-carlo",
+   "tab": "Sensitivity"
+  },
+  {
+   "id": "MC-05",
+   "title": "Does the landing area fit the field",
+   "page": "monte-carlo",
+   "tab": "Landing"
+  },
+  {
+   "id": "MC-06",
+   "title": "Motor uncertainty in the spread",
+   "page": "monte-carlo",
+   "tab": "Distributions"
+  },
+  {
+   "id": "MC-07",
+   "title": "Latin hypercube and correlated inputs",
+   "page": "monte-carlo",
+   "tab": "Distributions"
+  },
+  {
+   "id": "MC-08",
+   "title": "Convergence of the Monte Carlo",
+   "page": "monte-carlo",
+   "tab": "Convergence"
+  },
+  {
+   "id": "MC-09",
+   "title": "Stop the Monte Carlo by itself",
+   "page": "monte-carlo",
+   "tab": "Convergence"
+  },
+  {
+   "id": "RPT-01",
+   "title": "PDF reports and the combined design review",
+   "page": "reports",
+   "tab": "Builder"
+  },
+  {
+   "id": "RPT-02",
+   "title": "File formats the app writes",
+   "words": "pdf html csv png svg dxf eng rse kml",
+   "page": "reports",
+   "tab": "Builder"
+  },
+  {
+   "id": "RPT-04",
+   "title": "Copy a plot or a table",
+   "page": "help",
+   "tab": "Docs"
+  },
+  {
+   "id": "RPT-05",
+   "title": "Report as one HTML file",
+   "words": "html web page offline",
+   "page": "reports",
+   "tab": "Builder"
+  },
+  {
+   "id": "RPT-06",
+   "title": "Flight card",
+   "page": "flight-card",
+   "tab": "Card"
+  },
+  {
+   "id": "EXP-01",
+   "title": "Every run is kept",
+   "page": "explorer",
+   "tab": "Runs"
+  },
+  {
+   "id": "EXP-03",
+   "title": "A case solved before is not solved again",
+   "page": "settings",
+   "tab": "Solvers"
+  },
+  {
+   "id": "EXP-04",
+   "title": "Compare two designs",
+   "page": "explorer",
+   "tab": "Design diff"
+  },
+  {
+   "id": "HLP-01",
+   "title": "Methods and assumptions",
+   "page": "help",
+   "tab": "Docs"
+  },
+  {
+   "id": "HLP-02",
+   "title": "Show calculation",
+   "page": "help",
+   "tab": "Docs"
+  },
+  {
+   "id": "HLP-03",
+   "title": "Tutorials and validation",
+   "page": "help",
+   "tab": "Tutorials"
+  },
+  {
+   "id": "HLP-04",
+   "title": "Licences and sources",
+   "page": "help",
+   "tab": "About"
+  },
+  {
+   "id": "HLP-05",
+   "title": "References behind every equation",
+   "page": "help",
+   "tab": "Docs"
+  },
+  {
+   "id": "HLP-07",
+   "title": "Credibility badges",
+   "page": "help",
+   "tab": "Validation"
+  },
+  {
+   "id": "API-01",
+   "title": "Command line",
+   "page": "help",
+   "tab": "Docs"
+  },
+  {
+   "id": "API-02",
+   "title": "Results in a notebook",
+   "page": "help",
+   "tab": "Docs"
+  },
+  {
+   "id": "API-03",
+   "title": "Parameter study from a CSV file",
+   "page": "help",
+   "tab": "Docs"
+  },
+  {
+   "id": "API-04",
+   "title": "Server for AI agents",
+   "page": "settings",
+   "tab": "AI agents"
+  },
+  {
+   "id": "QA-01",
+   "title": "Validation cases",
+   "page": "help",
+   "tab": "Validation"
+  },
+  {
+   "id": "QA-02",
+   "title": "Damaged files are refused with a reason",
+   "page": "help",
+   "tab": "Validation"
+  },
+  {
+   "id": "QA-03",
+   "title": "Diagnostics and crash logs",
+   "page": "diagnostics"
+  },
+  {
+   "id": "QA-04",
+   "title": "Speed while editing",
+   "page": "help",
+   "tab": "Validation"
+  },
+  {
+   "id": "CERT-01",
+   "title": "Certification level check",
+   "page": "certification",
+   "tab": "Checklist"
+  },
+  {
+   "id": "CERT-02",
+   "title": "Level 3 documentation package",
+   "page": "certification",
+   "tab": "Document packs"
+  },
+  {
+   "id": "CERT-03",
+   "title": "Competition report pack",
+   "page": "certification",
+   "tab": "Document packs"
+  },
+  {
+   "id": "CERT-05",
+   "title": "Compared with OpenRocket's own examples",
+   "page": "help",
+   "tab": "Validation"
+  },
+  {
+   "id": "CERT-06",
+   "title": "Manufacturers' parts",
+   "page": "designer",
+   "tab": "Side view"
+  },
+  {
+   "id": "CERT-07",
+   "title": "Simple flight wizard",
+   "page": "simple"
+  },
+  {
+   "id": "CERT-08",
+   "title": "American Rocketry Challenge: rules, eggs and score",
+   "page": "certification",
+   "tab": "Rocketry Challenge",
+   "words": "TARC ARC rocketry challenge egg payload student altitude duration"
+  },
+  {
+   "id": "CERT-09",
+   "title": "Automatic checks against the IREC guide",
+   "page": "certification",
+   "tab": "IREC checks"
+  },
+  {
+   "id": "CERT-10",
+   "title": "Failure modes table (FMEA)",
+   "page": "certification",
+   "tab": "FMEA"
+  }
+ ]
+}

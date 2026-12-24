@@ -33,7 +33,7 @@ const INPUTS = path.resolve(args.inputs || path.join(OUT, "logs", "e2e_inputs.js
 const SOURCE = args.source || "unknown";
 const QUICK = !!args.quick;
 if (process.env.ROCKET_T24_FPS) args.fps = true;                               // run_T24.ps1 -Stage laptopfps: the launcher passes no options of its own
-const W = 1536, H = 864;
+const W = 1440, H = 860;
 const THEMES = ["dark", "light", "hc-dark", "hc-light"];
 // the tabs T24 added (verify_T24 NEW_TABS)
 const NEW_PAGES = { designer: ["3D view", "Design aids", "Budgets", "Parts & build", "Export"] };
@@ -74,7 +74,7 @@ async function getPage(pw) {
     }
     throw new Error("the app window never reached the sidecar page");
   }
-  const browser = await chromium.launch({ executablePath: args.chrome || undefined, headless: true, args: ["--no-sandbox", "--disable-background-networking", "--no-first-run", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
+  const browser = await chromium.launch({ executablePath: args.chrome || undefined, headless: true, ignoreDefaultArgs: ["--hide-scrollbars"], args: ["--no-sandbox", "--disable-background-networking", "--no-first-run", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
   const page = await browser.newPage({ viewport: { width: W, height: H } });
   await page.goto(args.url);
   return { page, close: () => browser.close() };
@@ -103,7 +103,9 @@ async function run(page, IN) {
     const t0 = performance.now(); pg.frame.setTab(i); await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); return performance.now() - t0; }, [pid, name]);
   const job = async (route, body = {}, ms = 900000) => { const r = await api("POST", route, body); if (r.status !== 202 && r.status !== 200) return { state: "failed", why: r.body }; const id = r.body && r.body.job_id; if (!id) return { state: "done" };
     const end = Date.now() + ms; while (Date.now() < end) { const s = (await api("GET", `/v1/jobs/${id}`)).body || {}; if (["done", "failed", "cancelled"].includes(s.state)) return s; await sleep(400); } return { state: "timeout" }; };
-  const shot = async (name) => { const f = `T24_${name}.png`; await page.screenshot({ path: path.join(OUT, "ui", f) }); R.screenshots.push(f); await stray(name); };
+  const shot = async (name) => { const f = `T24_${name}.png`; await page.screenshot({ path: path.join(OUT, "ui", f) }); R.screenshots.push(f); await stray(name); await wide(name); };
+  const wides = [];                                                           // a table that is wider than its box: its last columns are out of sight
+  const wide = async (where) => { const bad = await ev(() => (innerWidth < 1280 ? [] : [...document.querySelectorAll(".layout[data-page=designer] .table-scroll")].filter((e) => e.offsetParent && e.scrollWidth > e.clientWidth + 1).map((e) => `${e.getAttribute("aria-label")} ${e.scrollWidth} px in ${e.clientWidth} px`))); wides.push(...bad.map((b) => `${where}: ${b}`)); };
   const strays = [];                                                          // a bare "null" or "undefined" that a page prints as text
   const stray = async (where) => { const bad = await ev(() => { const out = [], w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); while (w.nextNode()) { const n = w.currentNode, e = n.parentElement; if (/^(null|undefined|NaN|\[object Object\])$/.test(n.nodeValue.trim()) && e && e.offsetParent && !/^(SCRIPT|STYLE)$/.test(e.tagName)) out.push(e.id || e.className || e.tagName); } return out; }); strays.push(...bad.map((b) => `${where}: ${b}`)); };
   const text = (sel) => ev((s) => { const e = document.querySelector(s); return e ? e.innerText : null; }, sel);
@@ -389,6 +391,7 @@ async function run(page, IN) {
     feat("bom_costs", near(p1.total.cost, want, 1e-9) && foot.includes(want.toFixed(2)) && p1.stages.length === 3 && near(p1.stages.reduce((a, s) => a + (s.cost || 0), 0), want, 1e-9) && p1.rows.find((r) => r.id === x.id).supplier === "Balsa shop", { want, total: p1.total, foot });
     cov("DES-15", "costs and suppliers are typed in; each stage and the whole have totals", R.features.bom_costs);
     await shot("parts");
+    if (!args.cdp) { await page.setViewportSize({ width: 1280, height: 720 }); await settle(500); await wide("parts, smallest window"); await page.setViewportSize({ width: W, height: H }); await settle(500); }
     await click("#rd-bom-csv"); const f = await waitFor(() => { const e = document.querySelector("#rd-bom-saved [data-path]"); return e && e.dataset.path; }, null, 20000);
     const csv = f && fs.existsSync(f) ? fs.readFileSync(f, "utf8") : "";
     feat("bom_csv", csv.includes("Balsa shop") && csv.includes("Cost (EUR)") && csv.split(/\r?\n/).length > p1.rows.length, { file: !!f, head: csv.slice(0, 160) });
@@ -529,6 +532,7 @@ async function run(page, IN) {
         }
       }
     }
+    cov("DES-15", "no table is wider than its box", !wides.length, wides);
     cov("UX-RD4", "no page shows a bare 'null', 'undefined' or 'NaN'", !strays.length, strays.slice(0, 12));
   });
 

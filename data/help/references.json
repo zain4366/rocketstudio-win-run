@@ -9,6 +9,7 @@
     "rp1311": {"source": "S. Gordon and B. J. McBride, Computer Program for Calculation of Complex Chemical Equilibrium Compositions and Applications, NASA RP-1311, Part I, 1994", "section": "Chapters 2 and 3: equilibrium by Gibbs-energy minimisation, thermodynamic derivatives, rocket performance"},
     "anderson_mcf": {"source": "J. D. Anderson, Modern Compressible Flow, 3rd ed., McGraw-Hill, 2003", "section": "Chapter 5, Quasi-one-dimensional flow: the area-Mach number relation"},
     "barrowman1967": {"source": "J. S. Barrowman, The Practical Calculation of the Aerodynamic Characteristics of Slender Finned Vehicles, M.S. thesis, The Catholic University of America, 1967", "section": "Normal force and centre of pressure of the nose, body transitions and fins (the Barrowman equations)"},
+    "barrowman1966_fin": {"source": "J. S. Barrowman, FIN, a computer program for calculating the aerodynamic characteristics of fins at supersonic speeds, NASA Goddard Space Flight Center X-721-66-162, 1966", "section": "Theory: third-order pressure on both sides of the fin, half of it behind the Mach line from the tip"},
     "niskanen2013_ch3": {"source": "S. Niskanen, OpenRocket technical documentation, version 13.05, 2013", "section": "Chapter 3, Aerodynamic properties: extended Barrowman normal force and centre of pressure (3.2), pitch damping (3.3), drag build-up (3.4)"},
     "niskanen2013_ch4": {"source": "S. Niskanen, OpenRocket technical documentation, version 13.05, 2013", "section": "Chapter 4, Flight simulation: mass and inertia, atmosphere, recovery"},
     "knacke1992": {"source": "T. W. Knacke, Parachute Recovery Systems Design Manual, NWC TP 6575, Para Publishing, 1992", "section": "Chapter 5, Parachute performance: drag coefficient on the nominal area, rate of descent"},
@@ -28,6 +29,12 @@
     "tillmann1951": {"source": "W. Tillmann, Additional Measurements of the Drag of Surface Irregularities in Turbulent Boundary Layers, NACA TM 1299, 1951", "section": "Drag of small items on a wall on the mean dynamic pressure over their height"},
     "jorgensen1977": {"source": "L. H. Jorgensen, Prediction of Static Aerodynamic Characteristics for Slender Bodies Alone and with Lifting Surfaces to Very High Angles of Attack, NASA TR R-474, 1977", "section": "Equations 2.12 and 2.22, Figures 4 and 5: slender-body and crossflow normal force"},
     "nasa_weathercock": {"source": "Beginner's Guide to Rockets, NASA Glenn Research Center", "section": "Rocket Weather Cocking: the flight path's angle from the wind and the speed off the rail"},
+    "nar_hpr_code": {"source": "National Association of Rocketry, High Power Rocket Safety Code (nar.org), read 24 December 2026", "section": "Flight safety (no launch in wind above 20 miles per hour) and launcher (within 20 degrees of vertical)"},
+    "arc_rules2027": {"source": "2027 Rules of the American Rocketry Challenge (ARC-1, revision 27), Aerospace Industries Association; and the 2027 handbook of the competition", "section": "Sections 4.3 to 4.12: the rocket, the eggs, duration, altitude and scoring; handbook, appendix 9: altimeter readings on warm and cold days"},
+    "knowles_ejection": {"source": "V. Knowles, Ejection Charge Sizing, vernk.com", "section": "Ideal-gas sizing, pressure for small and force for large tubes, table of ground tests"},
+    "infocentral_powder": {"source": "D. A. Roth, J. Jannuzzo, D. McDonald and T. Apke, Black Powder Sizing, Info Central", "section": "Worked example, number of shear pins, ground testing"},
+    "perfectflite_manual": {"source": "StratoLogger SL100 Users Manual, PerfectFlite", "section": "Page 9, static ports of the altimeter bay: rule and table"},
+    "freecad_vents": {"source": "Rocket Vent Hole Size Calculator, FreeCAD documentation, after V. Knowles, Altimeter Port Sizing", "section": "Area of a quarter-inch hole for every 100 cubic inches"},
     "app_methods": {"source": "This application's methods note (Help > Methods), with the validation cases listed on the Validation page", "section": "The page that produces the number: method, effects left out and validated range"}
   }
 }
