@@ -1,0 +1,51 @@
+........................................................................ [  7%]
+........................................................................ [ 15%]
+........................................................................ [ 23%]
+........................................................................ [ 30%]
+........................................................................ [ 38%]
+........................................................................ [ 46%]
+........................................................................ [ 54%]
+........................................................................ [ 61%]
+........................................................................ [ 69%]
+........................................................................ [ 77%]
+........................................................................ [ 85%]
+........................................................................ [ 92%]
+...................................................................      [100%]
+============================== warnings summary ===============================
+engine/tests/unit/test_t23_control.py::test_target_apogee_is_held
+engine/tests/unit/test_t23_control.py::test_sensors_equal_rocketpys_own
+  D:\a\_temp\w\venv\Lib\site-packages\rocketpy\mathutils\_calc\polation_1d.py:119: RuntimeWarning: invalid value encountered in divide
+    self._slopes = np.diff(self._y) / np.diff(self._x)
+
+engine/tests/unit/test_t23_control.py::test_sensors_equal_rocketpys_own
+  D:\a\_temp\w\venv\Lib\site-packages\rocketpy\sensors\sensor.py:129: UserWarning: The Sensor class (and all its subclasses) is still under experimental development. Some features may be changed in future versions, although we will try to keep the changes to a minimum.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================ slowest 25 durations =============================
+24.60s call     engine/tests/unit/test_mc_module.py::test_solve_cancel_resume_extend
+5.95s call     engine/tests/unit/test_t23_control.py::test_sensors_equal_rocketpys_own
+5.38s call     tools/t20/test_verify_T20.py::test_run_every_exported_column_has_a_unit_or_is_a_known_ratio
+5.37s call     engine/tests/unit/test_t23_control.py::test_target_apogee_is_held
+5.16s call     engine/tests/unit/test_mc_module.py::test_read_time_checks
+4.23s call     engine/tests/unit/test_mc_module.py::test_project_files_stay_byte_identical
+4.03s call     engine/tests/unit/test_mc_module.py::test_field_on_a_project_without_a_site_stales_nothing
+3.60s call     engine/tests/unit/test_mc_module.py::test_stale_propagation
+3.41s call     engine/tests/unit/test_mc_module.py::test_failed_run_is_reported_and_left_out
+3.10s call     engine/tests/unit/test_t21_propulsion_api.py::test_motor_only_monte_carlo_and_linearised
+3.03s call     engine/tests/unit/test_hybrid_hazards_sizing.py::test_HYB_01_sizing_round_trip[n2o_pressurant]
+2.69s call     engine/tests/unit/test_api_t9_routes.py::test_cancel_within_200_ms_and_nothing_stored[solid.simulate-inputs0]
+2.34s call     engine/tests/unit/test_api_t9_routes.py::test_solid_simulate_runs_in_the_engine_worker_and_stores_the_result
+1.82s call     engine/tests/unit/test_api_t9_routes.py::test_fallback_in_the_sidecar_when_the_engine_is_down_is_cancellable
+1.73s call     engine/tests/unit/test_solid_contours.py::test_map_shapes_store_polylines_and_the_view_makes_no_fast_marching_call[Star]
+1.66s setup    engine/tests/unit/test_t17_reports.py::test_numbers_are_the_formatters_on_their_page[solid_motor]
+1.59s call     engine/tests/unit/test_hybrid_hazards_sizing.py::test_HYB_09_fill_ullage
+1.53s call     engine/tests/unit/test_t23_control.py::test_avionics_file
+1.48s call     engine/tests/unit/test_flight_module.py::test_rebuilt_calisto_against_rocketpys_own
+1.42s setup    engine/tests/unit/test_flight_module.py::test_summary_events_series
+1.21s call     engine/tests/unit/test_mc_stats.py::test_field_fit_is_exact_against_a_dense_test[concave_notch]
+1.12s call     engine/tests/unit/test_t23_control.py::test_published_air_brake_example
+1.11s call     engine/tests/unit/test_api_t9_routes.py::test_cancel_within_200_ms_and_nothing_stored[solid.size-inputs1]
+1.01s call     engine/tests/unit/test_hybrid_hazards_sizing.py::test_HYB_01_sizing_round_trip[constant]
+0.92s call     engine/tests/unit/test_api_t6_jobs.py::test_project_solve_with_real_thermo_worker
+931 passed, 1 deselected, 3 warnings in 144.86s (0:02:24)
