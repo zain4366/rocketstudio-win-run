@@ -14,6 +14,8 @@ import { banner, toast, toastError } from "../components/toast.js";
 import { api } from "../api.js";
 import { onProject } from "../project.js";
 import { renderDoc, thumbnails } from "./report_view.js";
+import { openPage } from "../search.js";
+import { TABS as PACK_TABS } from "./packs.js";
 
 const note = (kind, text, id) => { const b = banner(kind, text); if (id) b.id = id; return b; };   // a banner with an id (e2e)
 const put = (el, ...xs) => el.replaceChildren(...xs.flat(Infinity).filter((x) => x !== null && x !== undefined && x !== false));
@@ -24,6 +26,10 @@ const STATUS = { done: ["Done", "circle-check", "success"], ready: ["Ready to ex
   stale: ["Stale", "triangle-exclamation-point", "warning"] };
 const VERDICT = { pass: ["Certification motor for this level", "circle-check", "success"], below: ["Below this level", "triangle-exclamation-point", "warning"],
   above: ["Above this level", "triangle-exclamation-point", "warning"] };
+
+const DOCS = [["Flight card", "What the range safety officer reads and signs", "flight-card", null], ["Design review", "The rocket, its flight and its checks", "reports", "Builder"],
+  ["Checks against the competition's guide", "IREC: each point with its limit and a verdict", "certification", "IREC checks"], ["Failure modes and effects", "What can fail and what is done about it", "certification", "FMEA"],
+  ["Document packs", "Level 1, 2 and 3 and the competition pack: the documents you choose in one PDF with a cover and contents", "certification", "Document packs"]];
 
 function chip([text, ic, tone]) { return h(`span.badge.${tone}`, icon(ic), h("span", text)); }
 function figure(caption) { const body = h("div.figure-fill"); return { el: h("figure.sheet-figure.sheet-figure-auto", h("figcaption.figure-cap", h("span", caption)), body), body }; }
@@ -47,8 +53,11 @@ export function certPage(id, p) {
   const listFig = figure("What this level usually needs (CE2)");
   sheets.Level.append(kpis, checkFig.el);
   sheets.Checklist.append(listFig.el);
-  sheets.Documents.append(emptyState({ iconName: "file-text", text: "The documentation and competition pack builder (UX-CE3: chosen documents in one PDF with a cover and contents) arrives in v0.5 (T25). Today, export the design review and the flight card from Reports.",
-    action: "Open Reports", onAction: () => { location.hash = "#/reports"; } }));
+  // T25: the documents one by one (each on its own page) and the packs that bind them (UX-CE3 to CE5, packs.js)
+  sheets.Documents.append(card({ title: "Documents for this flight", collapsible: false, body: h("ul.cert-docs", { id: "cert-docs" }, DOCS.map(([title, what, page, tab]) => h("li.cert-item", h("div.cert-item-text", h("div", title), h("div.small.muted", what)),
+    h("button.btn.small", { type: "button", onclick: () => openPage(page, tab) }, icon("arrow-right"), "Open")))) }));
+  const more = Object.fromEntries(Object.entries(PACK_TABS).filter(([t]) => sheets[t]).map(([t, make]) => [t, make(sheets[t])]));
+  const loadMore = (t) => { if (more[t]) more[t].load().catch((e) => put(sheets[t], banner("error", errText(e)))); };
 
   async function post(path, body, what) {
     try { S.st = await api.post(path, body); render(); setLastAction(what); } catch (e) { toastError("Not changed", e); }
@@ -101,12 +110,12 @@ export function certPage(id, p) {
   async function load() {
     try { S.st = await api.get("/v1/cert/state"); render(); } catch (e) { put(guideHost, banner("error", errText(e))); }
   }
-  function show(t) { for (const [k, el] of Object.entries(sheets)) el.hidden = k !== t; }
+  function show(t) { for (const [k, el] of Object.entries(sheets)) el.hidden = k !== t; loadMore(t); }
   load();
-  const reloadSoon = debounce(() => { if (!frame.el.hidden) load(); }, 250);
+  const reloadSoon = debounce(() => { if (!frame.el.hidden) { load(); if (!sheets[pg.tab] || !sheets[pg.tab].contains(document.activeElement) || document.activeElement.tagName !== "TEXTAREA") loadMore(pg.tab); } }, 250);
   onProject(() => reloadSoon());
-  const pg = { el: frame.el, frame, tab: "Level", state: S, reload: load, select: (org, level) => post("/v1/cert/select", { org, level }, "Level chosen"),
-    onVisible: (on) => { if (on) load(); } };
+  const pg = { el: frame.el, frame, tab: "Level", state: S, reload: load, more, select: (org, level) => post("/v1/cert/select", { org, level }, "Level chosen"),
+    onVisible: (on) => { if (on) { load(); loadMore(pg.tab); } } };
   window.__cert = pg;
   return pg;
 }

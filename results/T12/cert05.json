@@ -1,7 +1,7 @@
 {
- "source": "laptop",
- "date": "2026-12-23T21:17:46",
- "code_hash": "ea5d9e26e0646645c5e51fd37506a314a0d80397df05c915a9bea9d346a7910e",
+ "source": "github-windows",
+ "date": "2026-12-24T11:46:49",
+ "code_hash": "fcceb018d685892449f17e6f5ebced2d018047d51d5c4ea202042ced0a257c04",
  "rows": [
   {
    "file": "3D printable nose cone and fins.ork",
@@ -2229,5 +2229,17 @@
    }
   }
  ],
- "conditions": "Mach 0.3, alpha 0 (OpenRocket's CP defaults); margin with OpenRocket's motor masses and CGs as data; Cd in OpenRocket's atmosphere"
+ "conditions": "Mach 0.3, alpha 0 (OpenRocket's CP defaults); margin with OpenRocket's motor masses and CGs as data; Cd in OpenRocket's atmosphere",
+ "ci": {
+  "run_id": "51577738529",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "837e149dfb3efb7419fc375cb35dc3cda38d858f",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
 }

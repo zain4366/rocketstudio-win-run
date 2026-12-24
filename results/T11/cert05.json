@@ -1,7 +1,7 @@
 {
- "source": "laptop",
- "date": "2026-12-23T21:14:19",
- "code_hash": "0be0075d37ee9fa461ffb36e368bf9167eb08902da4943b50b1382b049ebaf4f",
+ "source": "github-windows",
+ "date": "2026-12-24T11:46:47",
+ "code_hash": "cb0b3f1c30280117b8f10112379af803001f8bdd9d97c1507f958de53922d27a",
  "rows": [
   {
    "file": "3D printable nose cone and fins.ork",
@@ -429,5 +429,17 @@
    "motors": 2
   }
  ],
- "configuration": "OpenRocket's default configuration; OpenRocket's motor masses, lengths and CGs as data"
+ "configuration": "OpenRocket's default configuration; OpenRocket's motor masses, lengths and CGs as data",
+ "ci": {
+  "run_id": "51577738529",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "837e149dfb3efb7419fc375cb35dc3cda38d858f",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
 }

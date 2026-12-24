@@ -47,6 +47,8 @@ from typing import Any
 
 import numpy as np
 
+from .. import plugins
+
 G_ALTIMETER = 9.80665              # the g an accelerometer altimeter subtracts (PLAN 8.1 g0)
 CALM_WIND_M_S = 0.1                # below this everywhere, with the rail above CALM_INCLINATION_DEG, the 6-DOF flies the rail at
 CALM_INCLINATION_DEG = 89.5        # CALM_INCLINATION_DEG (ADR-015 decision 9; measured: 0.4 s instead of > 3 min, apogee 0.01 %)
@@ -481,6 +483,8 @@ def _one_motor(link: dict, mp: dict, places: dict, var: Variant, warns: list):
     if thrust[0][0] > 0.0:
         thrust.insert(0, (0.0, 0.0))
     thrust = dispersed_thrust(thrust, var)                  # T16: thrust and burn-time scales (neutral: unchanged)
+    if plugins.active() is not None:                        # T25 (FLT-16)
+        thrust = plugins.active().thrust(thrust)
     if var.motor_fail_t_s is not None:
         tf = float(var.motor_fail_t_s)
         ts = np.array([p[0] for p in thrust])
@@ -534,6 +538,9 @@ def build(design: dict, ml_values: dict | None, aero_values: dict, env_values: d
     off, on, drag_src = _drag_tables(aero_values, inputs)
     off, on = _with_zero(off), _with_zero(on)
     off, on = dispersed_drag(off, var), dispersed_drag(on, var)          # T16: drag scale (neutral: unchanged)
+    if plugins.active() is not None:                                     # T25 (FLT-16)
+        plugins.active().new_flight()
+        off, on = plugins.active().drag(off, False), plugins.active().drag(on, True)
     aref = float(aero_values["ref_area_m2"])
     radius = math.sqrt(aref / math.pi)
     ri = struct["rocketpy_inertia"]

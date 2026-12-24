@@ -1,0 +1,1181 @@
+{
+ "source": "github-windows",
+ "code_hash": "7787018087617c8cdc6a43729334aaca2dc2e303b84c7bbe84715a47ba1dfdb6",
+ "date": "2026-12-24T13:11:06",
+ "airbrakes": {
+  "case": "V-FLT-30",
+  "apogee_agl_m": 3013.4282127548704,
+  "published_m": 3013.504,
+  "tolerance_rel": 0.01,
+  "apogee_shut_m": 3320.375005391258,
+  "max_deployment": 1.0,
+  "burnout_time_s": 3.9
+ },
+ "control_laws": {
+  "rows": [
+   {
+    "law": "deploy_at",
+    "settings": {
+     "kind": "deploy_at",
+     "altitude_agl_m": 300,
+     "deployment": 0.6
+    },
+    "min_deployment": 0.0,
+    "max_deployment": 0.6,
+    "max_step": 0.10000000000000003,
+    "step_limit": 0.1,
+    "apogee_m": 604.9121150243311,
+    "target_m": null
+   },
+   {
+    "law": "target_apogee",
+    "settings": {
+     "kind": "target_apogee",
+     "target_agl_m": 600
+    },
+    "min_deployment": 0.0,
+    "max_deployment": 1.0,
+    "max_step": 0.10000000000000003,
+    "step_limit": 0.1,
+    "apogee_m": 600.1221243472595,
+    "target_m": 600.0
+   },
+   {
+    "law": "expression",
+    "settings": {
+     "kind": "expression",
+     "expression": "(apogee - 620*m)/(20*m)"
+    },
+    "min_deployment": 0.0,
+    "max_deployment": 0.30000000000000004,
+    "max_step": 0.10000000000000003,
+    "step_limit": 0.1,
+    "apogee_m": 624.5804881505583,
+    "target_m": null
+   }
+  ]
+ },
+ "staging_analytic": {
+  "rows": [
+   {
+    "id": "two_stage 6dof",
+    "engine": "6dof",
+    "features": [
+     "two_stage"
+    ],
+    "quantities": [
+     {
+      "name": "apogee",
+      "ours": 25827.129124436575,
+      "exact": 25830.020028397736
+     },
+     {
+      "name": "burnout_speed_last",
+      "ours": 704.9401718066937,
+      "exact": 704.9603538486332
+     }
+    ]
+   },
+   {
+    "id": "two_stage 3dof",
+    "engine": "3dof",
+    "features": [
+     "two_stage"
+    ],
+    "quantities": [
+     {
+      "name": "apogee",
+      "ours": 25830.020028399063,
+      "exact": 25830.020028397736
+     },
+     {
+      "name": "burnout_speed_last",
+      "ours": 704.9603538486624,
+      "exact": 704.9603538486332
+     }
+    ]
+   },
+   {
+    "id": "three_stage 6dof",
+    "engine": "6dof",
+    "features": [
+     "three_stage"
+    ],
+    "quantities": [
+     {
+      "name": "apogee",
+      "ours": 40193.36157137516,
+      "exact": 40198.47464027621
+     },
+     {
+      "name": "burnout_speed_last",
+      "ours": 878.3356703609363,
+      "exact": 878.3689252002499
+     }
+    ]
+   },
+   {
+    "id": "three_stage 3dof",
+    "engine": "3dof",
+    "features": [
+     "three_stage"
+    ],
+    "quantities": [
+     {
+      "name": "apogee",
+      "ours": 40198.47464028092,
+      "exact": 40198.47464027621
+     },
+     {
+      "name": "burnout_speed_last",
+      "ours": 878.3689252003384,
+      "exact": 878.3689252002499
+     }
+    ]
+   },
+   {
+    "id": "coast_then_air_start 6dof",
+    "engine": "6dof",
+    "features": [
+     "two_stage",
+     "delay"
+    ],
+    "quantities": [
+     {
+      "name": "apogee",
+      "ours": 25407.54303248771,
+      "exact": 25410.430320818723
+     },
+     {
+      "name": "burnout_speed_last",
+      "ours": 695.1316208812159,
+      "exact": 695.1537038486332
+     }
+    ]
+   },
+   {
+    "id": "coast_then_air_start 3dof",
+    "engine": "3dof",
+    "features": [
+     "two_stage",
+     "delay"
+    ],
+    "quantities": [
+     {
+      "name": "apogee",
+      "ours": 25410.430320820164,
+      "exact": 25410.430320818723
+     },
+     {
+      "name": "burnout_speed_last",
+      "ours": 695.1537038486625,
+      "exact": 695.1537038486332
+     }
+    ]
+   },
+   {
+    "id": "two_boosters 6dof",
+    "engine": "6dof",
+    "features": [
+     "boosters"
+    ],
+    "quantities": [
+     {
+      "name": "apogee",
+      "ours": 35283.28344996779,
+      "exact": 35287.91596433845
+     },
+     {
+      "name": "burnout_speed_last",
+      "ours": 821.6429173835044,
+      "exact": 821.6686256353836
+     }
+    ]
+   },
+   {
+    "id": "two_boosters 3dof",
+    "engine": "3dof",
+    "features": [
+     "boosters"
+    ],
+    "quantities": [
+     {
+      "name": "apogee",
+      "ours": 35287.91596433759,
+      "exact": 35287.91596433845
+     },
+     {
+      "name": "burnout_speed_last",
+      "ours": 821.6686256353994,
+      "exact": 821.6686256353836
+     }
+    ]
+   }
+  ]
+ },
+ "staging_bookkeeping": {
+  "separations": [
+   {
+    "id": "three_stage: First",
+    "mass_before_kg": 0.35706647219643195,
+    "mass_after_kg": 0.35706647219643195,
+    "position_jump_m": 0.0,
+    "velocity_jump_m_s": 0.0,
+    "t_separation_s": 0.8,
+    "t_upper_ignition_s": 0.8
+   },
+   {
+    "id": "three_stage: Middle",
+    "mass_before_kg": 0.20855337630783163,
+    "mass_after_kg": 0.20855337630783163,
+    "position_jump_m": 3.552713678800501e-15,
+    "velocity_jump_m_s": 5.684341886080802e-14,
+    "t_separation_s": 1.6,
+    "t_upper_ignition_s": 1.6
+   },
+   {
+    "id": "coast_then_air_start: Lower",
+    "mass_before_kg": 0.23240910233568157,
+    "mass_after_kg": 0.23240910233668155,
+    "position_jump_m": 0.0,
+    "velocity_jump_m_s": 8.881784197001252e-16,
+    "t_separation_s": 1.0,
+    "t_upper_ignition_s": 1.7
+   }
+  ],
+  "boosters": [
+   {
+    "id": "two_boosters: Boosters",
+    "mass_before_kg": 0.2872505484033221,
+    "mass_after_kg": 0.2872505484033221,
+    "position_jump_m": 8.881784197001252e-16,
+    "velocity_jump_m_s": 0.0,
+    "t_separation_s": 0.8,
+    "t_upper_ignition_s": null
+   }
+  ],
+  "dropped": [
+   {
+    "id": "three_stage: First",
+    "end_height_m": 0.0,
+    "points": 129,
+    "how": "tumbling"
+   },
+   {
+    "id": "three_stage: Middle",
+    "end_height_m": 0.0,
+    "points": 300,
+    "how": "tumbling"
+   },
+   {
+    "id": "coast_then_air_start: Lower",
+    "end_height_m": -3.885780586188048e-16,
+    "points": 183,
+    "how": "tumbling"
+   },
+   {
+    "id": "two_boosters: Boosters",
+    "end_height_m": -1.9984014443252818e-15,
+    "points": 169,
+    "how": "tumbling"
+   }
+  ]
+ },
+ "openrocket_three_stage": {
+  "file": "Three stage low power rocket.ork",
+  "sha256": "01658f55a89cfa3722b0b7c499b4f25c6562bfdfe885fe7a2511f8a4c5abca9a",
+  "openrocket_version": "24.12",
+  "warnings": [],
+  "rows": [
+   {
+    "name": "[A8-5; B6-0; B6-0]",
+    "ours_m": 252.90756496445795,
+    "openrocket_m": 268.8180143588435,
+    "ours_max_speed_m_s": 76.69668745040632,
+    "openrocket_max_speed_m_s": 78.26962913333327,
+    "ours_apogee_t_s": 7.5712932497359615,
+    "openrocket_apogee_t_s": 7.642906714077862
+   },
+   {
+    "name": "[C6-5; B6-0; B6-0]",
+    "ours_m": 458.71238599023883,
+    "openrocket_m": 476.45702651268067,
+    "ours_max_speed_m_s": 120.23619316284736,
+    "openrocket_max_speed_m_s": 119.70696643513524,
+    "ours_apogee_t_s": 9.02701091173159,
+    "openrocket_apogee_t_s": 8.981529932961145
+   },
+   {
+    "name": "[C6-7; C6-0; C6-0]",
+    "ours_m": 609.1955423886008,
+    "openrocket_m": 643.3081550942557,
+    "ours_max_speed_m_s": 131.50953667896047,
+    "openrocket_max_speed_m_s": 129.79724801683676,
+    "ours_apogee_t_s": 11.634281271145355,
+    "openrocket_apogee_t_s": 11.943387331432177
+   }
+  ]
+ },
+ "unstaged_identical": {
+  "before_commit": "c63ec4f8594dc732b8b3df608c4e98ce908452e0",
+  "rows": [
+   {
+    "id": "dual_deploy",
+    "engine": "6dof",
+    "now": "1c9676b629c67f9f1af5485a17e64d19e83c06d16c5fb3415dfd882f4ce883bd",
+    "before": "1c9676b629c67f9f1af5485a17e64d19e83c06d16c5fb3415dfd882f4ce883bd"
+   },
+   {
+    "id": "constant_drag",
+    "engine": "6dof",
+    "now": "3e5337c51067af0482bc64b71125396ba52911333df14bd9576a85a8c5357377",
+    "before": "3e5337c51067af0482bc64b71125396ba52911333df14bd9576a85a8c5357377"
+   },
+   {
+    "id": "l1-generic-h",
+    "engine": "6dof",
+    "now": "b573c56322f8e47367700822ee98ed14c05cd43b62e9dbb7b8f95c08ad59bbbb",
+    "before": "b573c56322f8e47367700822ee98ed14c05cd43b62e9dbb7b8f95c08ad59bbbb"
+   },
+   {
+    "id": "l2-generic-j",
+    "engine": "6dof",
+    "now": "b49f5b9bf7baaf759610349ca6b3c23d3adaea49a4b0df1ab454b8c45d27477d",
+    "before": "b49f5b9bf7baaf759610349ca6b3c23d3adaea49a4b0df1ab454b8c45d27477d"
+   },
+   {
+    "id": "dual_deploy",
+    "engine": "3dof",
+    "now": "548090cfa4a6bab00ef757b2dc2cb4de8ad66a379aaed0d5d6dc037d9ea0ec08",
+    "before": "548090cfa4a6bab00ef757b2dc2cb4de8ad66a379aaed0d5d6dc037d9ea0ec08"
+   },
+   {
+    "id": "constant_drag",
+    "engine": "3dof",
+    "now": "2874750443db0b018c4a90c7b8ef9356764ccc9ecdf5722be6611537e091157f",
+    "before": "2874750443db0b018c4a90c7b8ef9356764ccc9ecdf5722be6611537e091157f"
+   },
+   {
+    "id": "l1-generic-h",
+    "engine": "3dof",
+    "now": "031aee34fe1fe0731261888738bf60210327ffa3d859272025d23a01ae7242a5",
+    "before": "031aee34fe1fe0731261888738bf60210327ffa3d859272025d23a01ae7242a5"
+   },
+   {
+    "id": "l2-generic-j",
+    "engine": "3dof",
+    "now": "ec3f81da936c13c84ea94a86137d431625540d5e27c6027c6170e8f00a1a6390",
+    "before": "ec3f81da936c13c84ea94a86137d431625540d5e27c6027c6170e8f00a1a6390"
+   }
+  ]
+ },
+ "pods": {
+  "instances": 2,
+  "mass_kg": {
+   "ours": 0.3223967151981232,
+   "by_hand": 0.32239671519812324
+  },
+  "cg_m": {
+   "ours": 0.5611495234519778,
+   "by_hand": 0.5611495234519778
+  },
+  "cna": {
+   "ours": 15.304263362023375,
+   "by_hand": 15.304263362023375
+  },
+  "total_impulse_ns": {
+   "ours": 120.0,
+   "by_hand": 120.0
+  }
+ },
+ "kml": {
+  "validator": ".NET 4.0.30319.42000 System.Xml 4.0.0.0, OGC KML 2.2 (ogckml22.xsd)",
+  "broken_file_errors": 1,
+  "broken_file_first_error": "line 10: Error: The element 'Placemark' in namespace 'http://www.opengis.net/kml/2.2' has invalid child element 'speed' in namespace 'http://www.opengis.net/kml/2.2'. List of possible elements expected: 'AbstractStyleSelectorGroup, Style, StyleMap, Region, Metadata, ExtendedData, AbstractFeatureSimpleExtensionGroup, AbstractFeatureObjectExtensionGroup, AbstractGeometryGroup, MultiGeometry, Point, LineString, LinearRing, Polygon, Model, PlacemarkSimpleExtensionGroup, PlacemarkObjectExtensionGroup' in namespace 'http://www.opengis.net/kml/2.2'.",
+  "rows": [
+   {
+    "id": "three_stage_kansas",
+    "schema_errors": 0,
+    "first_error": null,
+    "max_deg": 4.999805014449521e-10,
+    "max_alt_m": 0.0004999471949531653
+   },
+   {
+    "id": "dual_deploy_chile",
+    "schema_errors": 0,
+    "first_error": null,
+    "max_deg": 4.998099711883697e-10,
+    "max_alt_m": 0.0004955710102763078
+   },
+   {
+    "id": "date_line_fiji",
+    "schema_errors": 0,
+    "first_error": null,
+    "max_deg": 4.979767709301086e-10,
+    "max_alt_m": 0.0004995631271924594
+   }
+  ]
+ },
+ "logs": {
+  "rows": [
+   {
+    "id": "altus-telemetrum",
+    "sha256": "9fe8d17a25e7944267b34a45ed955303afd5818b3f18479a5f7ffb31a574cecf",
+    "maker": "Altus Metrum",
+    "rows_in_file": 7081,
+    "rows_read": 7081,
+    "max_height_m": 3903.77,
+    "stated_apogee_m": null
+   },
+   {
+    "id": "altus-telemega",
+    "sha256": "befe40714e6b88b3bd5af8cd51b569a94544c486ced299878f66ab264f9105a6",
+    "maker": "Altus Metrum",
+    "rows_in_file": 6234,
+    "rows_read": 6234,
+    "max_height_m": 3898.37,
+    "stated_apogee_m": null
+   },
+   {
+    "id": "raven-ndrt",
+    "sha256": "5e64b446199988ac183b2f3965d76da27e57496bb2a33f78df73aa23fd18d7b8",
+    "maker": "Featherweight",
+    "rows_in_file": 1819,
+    "rows_read": 1819,
+    "max_height_m": 1320.3570240000001,
+    "stated_apogee_m": null
+   },
+   {
+    "id": "rrc3-juno3",
+    "sha256": "eef81b3bcc4c285667727c1e2c9ca502a67cb374f5e31bc4f87ed76b8a04c1ee",
+    "maker": "Missile Works",
+    "rows_in_file": 611,
+    "rows_read": 611,
+    "max_height_m": 3213.375,
+    "stated_apogee_m": null
+   },
+   {
+    "id": "cats-camoes",
+    "sha256": "8ceb1a196901569e32a6e9f09067feebb5ca1406d686e402f726e715a1be1dcc",
+    "maker": "CATS",
+    "rows_in_file": 14346,
+    "rows_read": 14346,
+    "max_height_m": 3015.996337890625,
+    "stated_apogee_m": null
+   },
+   {
+    "id": "rrc3-carl2",
+    "sha256": "bc062b34affee518447e4006a23916664dfb2b3cf6f13785e0dc8c8b4f7981c4",
+    "maker": "Missile Works",
+    "rows_in_file": 2838,
+    "rows_read": 2838,
+    "max_height_m": 2779.953,
+    "stated_apogee_m": null
+   },
+   {
+    "id": "eggtimer-euler",
+    "sha256": "cda3fcdb9d634cd0afd0c17974ec0a48c1be633e1fa3e7d9c2d7c06657df4fc1",
+    "maker": "Eggtimer",
+    "rows_in_file": 1191,
+    "rows_read": 1191,
+    "max_height_m": 297.4848,
+    "stated_apogee_m": 297.4848
+   },
+   {
+    "id": "eggtimer-lynx",
+    "sha256": "862b7e934dbbc78bbf34c4116cc1d438db177f7db5b1e45e3ba660bfc9d24233",
+    "maker": "Eggtimer",
+    "rows_in_file": 1877,
+    "rows_read": 1877,
+    "max_height_m": 3076.6512000000002,
+    "stated_apogee_m": 3076.6512000000002
+   },
+   {
+    "id": "altus-telemega-2021",
+    "sha256": "a6bcdb0a61d5b644c33933f7e840c1434a92475fcabf79ce771a4ec3ace623b1",
+    "maker": "Altus Metrum",
+    "rows_in_file": 4330,
+    "rows_read": 4330,
+    "max_height_m": 5964.87,
+    "stated_apogee_m": null
+   },
+   {
+    "id": "perfectflite-slcf",
+    "sha256": "adc711b0653c3d30e0956bea6b665a006ab5ba451e78318b142772889090d3ec",
+    "maker": "PerfectFlite",
+    "rows_in_file": 4832,
+    "rows_read": 4832,
+    "max_height_m": 3188.5128,
+    "stated_apogee_m": 3187.5984000000003
+   },
+   {
+    "id": "raven-adventurer",
+    "sha256": "3b04634b092fdde87b2a67f8394a4b869f3fa6938f5f5394f292d7c92529c0c0",
+    "maker": "Featherweight",
+    "rows_in_file": 95520,
+    "rows_read": 95520,
+    "max_height_m": 3197.29104,
+    "stated_apogee_m": null
+   }
+  ]
+ },
+ "log_variants": {
+  "rows": [
+   {
+    "id": "altus-telemetrum",
+    "variant": "semicolon",
+    "digest": "672d27ecb10b215ffdb72cf508b287e85046e2befa277e57d1f453801a3df112",
+    "original_digest": "672d27ecb10b215ffdb72cf508b287e85046e2befa277e57d1f453801a3df112",
+    "mapping": "automatic"
+   },
+   {
+    "id": "altus-telemetrum",
+    "variant": "decimal_comma",
+    "digest": "672d27ecb10b215ffdb72cf508b287e85046e2befa277e57d1f453801a3df112",
+    "original_digest": "672d27ecb10b215ffdb72cf508b287e85046e2befa277e57d1f453801a3df112",
+    "mapping": "automatic"
+   },
+   {
+    "id": "altus-telemetrum",
+    "variant": "semicolon_decimal_comma",
+    "digest": "672d27ecb10b215ffdb72cf508b287e85046e2befa277e57d1f453801a3df112",
+    "original_digest": "672d27ecb10b215ffdb72cf508b287e85046e2befa277e57d1f453801a3df112",
+    "mapping": "automatic"
+   },
+   {
+    "id": "altus-telemetrum",
+    "variant": "no_header",
+    "digest": "672d27ecb10b215ffdb72cf508b287e85046e2befa277e57d1f453801a3df112",
+    "original_digest": "672d27ecb10b215ffdb72cf508b287e85046e2befa277e57d1f453801a3df112",
+    "mapping": "automatic"
+   },
+   {
+    "id": "altus-telemega",
+    "variant": "semicolon",
+    "digest": "cc924778bd5ee220630baabb9e4b7861703de5403c4ef7f5b1a5f0e13818273b",
+    "original_digest": "cc924778bd5ee220630baabb9e4b7861703de5403c4ef7f5b1a5f0e13818273b",
+    "mapping": "automatic"
+   },
+   {
+    "id": "altus-telemega",
+    "variant": "decimal_comma",
+    "digest": "cc924778bd5ee220630baabb9e4b7861703de5403c4ef7f5b1a5f0e13818273b",
+    "original_digest": "cc924778bd5ee220630baabb9e4b7861703de5403c4ef7f5b1a5f0e13818273b",
+    "mapping": "automatic"
+   },
+   {
+    "id": "altus-telemega",
+    "variant": "semicolon_decimal_comma",
+    "digest": "cc924778bd5ee220630baabb9e4b7861703de5403c4ef7f5b1a5f0e13818273b",
+    "original_digest": "cc924778bd5ee220630baabb9e4b7861703de5403c4ef7f5b1a5f0e13818273b",
+    "mapping": "automatic"
+   },
+   {
+    "id": "altus-telemega",
+    "variant": "no_header",
+    "digest": "cc924778bd5ee220630baabb9e4b7861703de5403c4ef7f5b1a5f0e13818273b",
+    "original_digest": "cc924778bd5ee220630baabb9e4b7861703de5403c4ef7f5b1a5f0e13818273b",
+    "mapping": "automatic"
+   },
+   {
+    "id": "raven-ndrt",
+    "variant": "semicolon",
+    "digest": "fde5228031ea9153ab0a2d298b95c2e2e8603d3922d43e8b7acc8648acf62ff7",
+    "original_digest": "fde5228031ea9153ab0a2d298b95c2e2e8603d3922d43e8b7acc8648acf62ff7",
+    "mapping": "automatic"
+   },
+   {
+    "id": "raven-ndrt",
+    "variant": "decimal_comma",
+    "digest": "fde5228031ea9153ab0a2d298b95c2e2e8603d3922d43e8b7acc8648acf62ff7",
+    "original_digest": "fde5228031ea9153ab0a2d298b95c2e2e8603d3922d43e8b7acc8648acf62ff7",
+    "mapping": "automatic"
+   },
+   {
+    "id": "raven-ndrt",
+    "variant": "semicolon_decimal_comma",
+    "digest": "fde5228031ea9153ab0a2d298b95c2e2e8603d3922d43e8b7acc8648acf62ff7",
+    "original_digest": "fde5228031ea9153ab0a2d298b95c2e2e8603d3922d43e8b7acc8648acf62ff7",
+    "mapping": "automatic"
+   },
+   {
+    "id": "raven-ndrt",
+    "variant": "no_header",
+    "digest": "fde5228031ea9153ab0a2d298b95c2e2e8603d3922d43e8b7acc8648acf62ff7",
+    "original_digest": "fde5228031ea9153ab0a2d298b95c2e2e8603d3922d43e8b7acc8648acf62ff7",
+    "mapping": "by hand"
+   },
+   {
+    "id": "rrc3-juno3",
+    "variant": "semicolon",
+    "digest": "8188e1d45861d2abb1778d8859cd7c889a7a13ed140f9b52d497b7187602279c",
+    "original_digest": "8188e1d45861d2abb1778d8859cd7c889a7a13ed140f9b52d497b7187602279c",
+    "mapping": "automatic"
+   },
+   {
+    "id": "rrc3-juno3",
+    "variant": "decimal_comma",
+    "digest": "8188e1d45861d2abb1778d8859cd7c889a7a13ed140f9b52d497b7187602279c",
+    "original_digest": "8188e1d45861d2abb1778d8859cd7c889a7a13ed140f9b52d497b7187602279c",
+    "mapping": "automatic"
+   },
+   {
+    "id": "rrc3-juno3",
+    "variant": "semicolon_decimal_comma",
+    "digest": "8188e1d45861d2abb1778d8859cd7c889a7a13ed140f9b52d497b7187602279c",
+    "original_digest": "8188e1d45861d2abb1778d8859cd7c889a7a13ed140f9b52d497b7187602279c",
+    "mapping": "automatic"
+   },
+   {
+    "id": "rrc3-juno3",
+    "variant": "no_header",
+    "digest": "8188e1d45861d2abb1778d8859cd7c889a7a13ed140f9b52d497b7187602279c",
+    "original_digest": "8188e1d45861d2abb1778d8859cd7c889a7a13ed140f9b52d497b7187602279c",
+    "mapping": "automatic"
+   },
+   {
+    "id": "cats-camoes",
+    "variant": "semicolon",
+    "digest": "e9df9599080946c5a3af3aa0add269fffc698033d8a407a4ab649011787e0b33",
+    "original_digest": "e9df9599080946c5a3af3aa0add269fffc698033d8a407a4ab649011787e0b33",
+    "mapping": "automatic"
+   },
+   {
+    "id": "cats-camoes",
+    "variant": "decimal_comma",
+    "digest": "e9df9599080946c5a3af3aa0add269fffc698033d8a407a4ab649011787e0b33",
+    "original_digest": "e9df9599080946c5a3af3aa0add269fffc698033d8a407a4ab649011787e0b33",
+    "mapping": "automatic"
+   },
+   {
+    "id": "cats-camoes",
+    "variant": "semicolon_decimal_comma",
+    "digest": "e9df9599080946c5a3af3aa0add269fffc698033d8a407a4ab649011787e0b33",
+    "original_digest": "e9df9599080946c5a3af3aa0add269fffc698033d8a407a4ab649011787e0b33",
+    "mapping": "automatic"
+   },
+   {
+    "id": "cats-camoes",
+    "variant": "no_header",
+    "digest": "e9df9599080946c5a3af3aa0add269fffc698033d8a407a4ab649011787e0b33",
+    "original_digest": "e9df9599080946c5a3af3aa0add269fffc698033d8a407a4ab649011787e0b33",
+    "mapping": "by hand"
+   },
+   {
+    "id": "rrc3-carl2",
+    "variant": "semicolon",
+    "digest": "e20b9c15c578f3555b7f30b38e877e1f8fc112310d173edbdf4fd250606892b4",
+    "original_digest": "e20b9c15c578f3555b7f30b38e877e1f8fc112310d173edbdf4fd250606892b4",
+    "mapping": "automatic"
+   },
+   {
+    "id": "rrc3-carl2",
+    "variant": "decimal_comma",
+    "digest": "e20b9c15c578f3555b7f30b38e877e1f8fc112310d173edbdf4fd250606892b4",
+    "original_digest": "e20b9c15c578f3555b7f30b38e877e1f8fc112310d173edbdf4fd250606892b4",
+    "mapping": "automatic"
+   },
+   {
+    "id": "rrc3-carl2",
+    "variant": "semicolon_decimal_comma",
+    "digest": "e20b9c15c578f3555b7f30b38e877e1f8fc112310d173edbdf4fd250606892b4",
+    "original_digest": "e20b9c15c578f3555b7f30b38e877e1f8fc112310d173edbdf4fd250606892b4",
+    "mapping": "automatic"
+   },
+   {
+    "id": "rrc3-carl2",
+    "variant": "no_header",
+    "digest": "e20b9c15c578f3555b7f30b38e877e1f8fc112310d173edbdf4fd250606892b4",
+    "original_digest": "e20b9c15c578f3555b7f30b38e877e1f8fc112310d173edbdf4fd250606892b4",
+    "mapping": "automatic"
+   },
+   {
+    "id": "eggtimer-euler",
+    "variant": "semicolon",
+    "digest": "2d026722ecc87cb1e78bc6b3ba084ab99089f54bb657ef8eab722e05f2966ecb",
+    "original_digest": "2d026722ecc87cb1e78bc6b3ba084ab99089f54bb657ef8eab722e05f2966ecb",
+    "mapping": "automatic"
+   },
+   {
+    "id": "eggtimer-euler",
+    "variant": "decimal_comma",
+    "digest": "2d026722ecc87cb1e78bc6b3ba084ab99089f54bb657ef8eab722e05f2966ecb",
+    "original_digest": "2d026722ecc87cb1e78bc6b3ba084ab99089f54bb657ef8eab722e05f2966ecb",
+    "mapping": "automatic"
+   },
+   {
+    "id": "eggtimer-euler",
+    "variant": "semicolon_decimal_comma",
+    "digest": "2d026722ecc87cb1e78bc6b3ba084ab99089f54bb657ef8eab722e05f2966ecb",
+    "original_digest": "2d026722ecc87cb1e78bc6b3ba084ab99089f54bb657ef8eab722e05f2966ecb",
+    "mapping": "automatic"
+   },
+   {
+    "id": "eggtimer-euler",
+    "variant": "no_header",
+    "digest": "2d026722ecc87cb1e78bc6b3ba084ab99089f54bb657ef8eab722e05f2966ecb",
+    "original_digest": "2d026722ecc87cb1e78bc6b3ba084ab99089f54bb657ef8eab722e05f2966ecb",
+    "mapping": "automatic"
+   },
+   {
+    "id": "eggtimer-lynx",
+    "variant": "semicolon",
+    "digest": "e994f2a8e010b353093326077c197758d64173169dedee214897670d08f9c730",
+    "original_digest": "e994f2a8e010b353093326077c197758d64173169dedee214897670d08f9c730",
+    "mapping": "automatic"
+   },
+   {
+    "id": "eggtimer-lynx",
+    "variant": "decimal_comma",
+    "digest": "e994f2a8e010b353093326077c197758d64173169dedee214897670d08f9c730",
+    "original_digest": "e994f2a8e010b353093326077c197758d64173169dedee214897670d08f9c730",
+    "mapping": "automatic"
+   },
+   {
+    "id": "eggtimer-lynx",
+    "variant": "semicolon_decimal_comma",
+    "digest": "e994f2a8e010b353093326077c197758d64173169dedee214897670d08f9c730",
+    "original_digest": "e994f2a8e010b353093326077c197758d64173169dedee214897670d08f9c730",
+    "mapping": "automatic"
+   },
+   {
+    "id": "eggtimer-lynx",
+    "variant": "no_header",
+    "digest": "e994f2a8e010b353093326077c197758d64173169dedee214897670d08f9c730",
+    "original_digest": "e994f2a8e010b353093326077c197758d64173169dedee214897670d08f9c730",
+    "mapping": "automatic"
+   },
+   {
+    "id": "altus-telemega-2021",
+    "variant": "semicolon",
+    "digest": "b82e54f0ed377e43139e19511f258f51ebdb796dd708e4827b538a48f1b5748d",
+    "original_digest": "b82e54f0ed377e43139e19511f258f51ebdb796dd708e4827b538a48f1b5748d",
+    "mapping": "automatic"
+   },
+   {
+    "id": "altus-telemega-2021",
+    "variant": "decimal_comma",
+    "digest": "b82e54f0ed377e43139e19511f258f51ebdb796dd708e4827b538a48f1b5748d",
+    "original_digest": "b82e54f0ed377e43139e19511f258f51ebdb796dd708e4827b538a48f1b5748d",
+    "mapping": "automatic"
+   },
+   {
+    "id": "altus-telemega-2021",
+    "variant": "semicolon_decimal_comma",
+    "digest": "b82e54f0ed377e43139e19511f258f51ebdb796dd708e4827b538a48f1b5748d",
+    "original_digest": "b82e54f0ed377e43139e19511f258f51ebdb796dd708e4827b538a48f1b5748d",
+    "mapping": "automatic"
+   },
+   {
+    "id": "altus-telemega-2021",
+    "variant": "no_header",
+    "digest": "b82e54f0ed377e43139e19511f258f51ebdb796dd708e4827b538a48f1b5748d",
+    "original_digest": "b82e54f0ed377e43139e19511f258f51ebdb796dd708e4827b538a48f1b5748d",
+    "mapping": "automatic"
+   },
+   {
+    "id": "perfectflite-slcf",
+    "variant": "semicolon",
+    "digest": "ea3230dcc2e03ec3563a3cc320d1fa0426666769ee996f36c29dce03afb8c19d",
+    "original_digest": "ea3230dcc2e03ec3563a3cc320d1fa0426666769ee996f36c29dce03afb8c19d",
+    "mapping": "automatic"
+   },
+   {
+    "id": "perfectflite-slcf",
+    "variant": "decimal_comma",
+    "digest": "ea3230dcc2e03ec3563a3cc320d1fa0426666769ee996f36c29dce03afb8c19d",
+    "original_digest": "ea3230dcc2e03ec3563a3cc320d1fa0426666769ee996f36c29dce03afb8c19d",
+    "mapping": "automatic"
+   },
+   {
+    "id": "perfectflite-slcf",
+    "variant": "semicolon_decimal_comma",
+    "digest": "ea3230dcc2e03ec3563a3cc320d1fa0426666769ee996f36c29dce03afb8c19d",
+    "original_digest": "ea3230dcc2e03ec3563a3cc320d1fa0426666769ee996f36c29dce03afb8c19d",
+    "mapping": "automatic"
+   },
+   {
+    "id": "perfectflite-slcf",
+    "variant": "no_header",
+    "digest": "ea3230dcc2e03ec3563a3cc320d1fa0426666769ee996f36c29dce03afb8c19d",
+    "original_digest": "ea3230dcc2e03ec3563a3cc320d1fa0426666769ee996f36c29dce03afb8c19d",
+    "mapping": "automatic"
+   },
+   {
+    "id": "raven-adventurer",
+    "variant": "semicolon",
+    "digest": "0cce0331432b481e7a7e19cd22ed690a0fad3a05938b2dc2a7885a57b18797e0",
+    "original_digest": "0cce0331432b481e7a7e19cd22ed690a0fad3a05938b2dc2a7885a57b18797e0",
+    "mapping": "automatic"
+   },
+   {
+    "id": "raven-adventurer",
+    "variant": "decimal_comma",
+    "digest": "0cce0331432b481e7a7e19cd22ed690a0fad3a05938b2dc2a7885a57b18797e0",
+    "original_digest": "0cce0331432b481e7a7e19cd22ed690a0fad3a05938b2dc2a7885a57b18797e0",
+    "mapping": "automatic"
+   },
+   {
+    "id": "raven-adventurer",
+    "variant": "semicolon_decimal_comma",
+    "digest": "0cce0331432b481e7a7e19cd22ed690a0fad3a05938b2dc2a7885a57b18797e0",
+    "original_digest": "0cce0331432b481e7a7e19cd22ed690a0fad3a05938b2dc2a7885a57b18797e0",
+    "mapping": "automatic"
+   },
+   {
+    "id": "raven-adventurer",
+    "variant": "no_header",
+    "digest": "0cce0331432b481e7a7e19cd22ed690a0fad3a05938b2dc2a7885a57b18797e0",
+    "original_digest": "0cce0331432b481e7a7e19cd22ed690a0fad3a05938b2dc2a7885a57b18797e0",
+    "mapping": "automatic"
+   }
+  ]
+ },
+ "log_pairs": {
+  "rows": [
+   {
+    "id": "raven-ndrt",
+    "offset_found_s": 0.4374800000000007,
+    "offset_true_s": 0.4375,
+    "low_step_s": 0.04999999999999999,
+    "rows_low": 91,
+    "rows_low_kept": 91,
+    "rows_high": 1819,
+    "rows_high_kept": 1819
+   },
+   {
+    "id": "made-up",
+    "offset_found_s": 0.31252000000000013,
+    "offset_true_s": 0.3125,
+    "low_step_s": 0.05000000000000071,
+    "rows_low": 600,
+    "rows_low_kept": 600,
+    "rows_high": 4058,
+    "rows_high_kept": 4058
+   }
+  ]
+ },
+ "trackers": {
+  "rows": [
+   {
+    "id": "new_mexico",
+    "format": "gpx",
+    "error_m": 0.0048172894380073
+   },
+   {
+    "id": "new_mexico",
+    "format": "kml",
+    "error_m": 0.0048172894380073
+   },
+   {
+    "id": "date_line",
+    "format": "gpx",
+    "error_m": 0.0029118212692103036
+   },
+   {
+    "id": "date_line",
+    "format": "kml",
+    "error_m": 0.0029118212692103036
+   }
+  ]
+ },
+ "wmm": {
+  "values": 100,
+  "max_declination_deg": 0.004973006265487356,
+  "max_field_nt": 0.0007182206063589547,
+  "model": "WMM2025"
+ },
+ "earth": {
+  "coriolis": {
+   "fall_s": 17.0,
+   "east_m": 0.8281092757690932,
+   "exact_east_m": 0.8281037471552514,
+   "east_off_m": 0.0
+  },
+  "geodesic": [
+   {
+    "id": "Flinders Peak to Buninyong",
+    "ours_m": 54972.27113933613,
+    "published_m": 54972.271,
+    "source": "Geoscience Australia, GDA technical manual, worked example"
+   },
+   {
+    "id": "Wellington to Salamanca",
+    "ours_m": 19959679.26735628,
+    "published_m": 19959679.267,
+    "source": "GeographicLib documentation, examples (Karney)"
+   },
+   {
+    "id": "JFK to Singapore Changi",
+    "ours_m": 15347627.659632772,
+    "published_m": 15347628.0,
+    "source": "GeographicLib, GeodSolve manual page (to 1 m)"
+   },
+   {
+    "id": "Equator to the pole",
+    "ours_m": 10001965.729311792,
+    "published_m": 10001965.729,
+    "source": "the WGS84 quarter meridian"
+   }
+  ]
+ },
+ "avionics": {
+  "digest": "70a3adf6e13ec6c668b0d2e82cb758054041ba29359e2201071178265e9ea16b",
+  "repeat_digest": "70a3adf6e13ec6c668b0d2e82cb758054041ba29359e2201071178265e9ea16b",
+  "other_seed_digest": "6ad10c0404bcf55b8dd148927ab71df70509fbc01a59049ff2a8abe5b040feeb",
+  "rows": [
+   {
+    "sensor": "accelerometer",
+    "samples": 4744,
+    "rms_vs_rocketpy_rel": 6.057194810382068e-06,
+    "noise_sd": 0.29709386475858224,
+    "noise_sd_set": 0.3
+   },
+   {
+    "sensor": "gyroscope",
+    "samples": 4744,
+    "rms_vs_rocketpy_rel": 5.9376669447343225e-05,
+    "noise_sd": 0.004974022405661611,
+    "noise_sd_set": 0.005
+   },
+   {
+    "sensor": "barometer",
+    "samples": 4744,
+    "rms_vs_rocketpy_rel": 1.4402304280308121e-06,
+    "noise_sd": 5.040144383325755,
+    "noise_sd_set": 5.0
+   },
+   {
+    "sensor": "gnss",
+    "samples": 4744,
+    "rms_vs_rocketpy_rel": 1.2221220531613044e-05,
+    "noise_sd": 1.9595772751716245,
+    "noise_sd_set": 2.0
+   }
+  ]
+ },
+ "compare": {
+  "self_max_difference": 0.0,
+  "shift_found_s": -1.7300799999999998,
+  "shift_true_s": -1.73,
+  "step_s": 0.05,
+  "curves": 3,
+  "real_log": "altus-telemetrum",
+  "after_the_shift_max_m": 0.15436157908527548
+ },
+ "timeline": {
+  "events": [
+   {
+    "kind": "ignition",
+    "label": "First: T110 lit",
+    "t_s": 0.0,
+    "flight_t_s": 0.0
+   },
+   {
+    "kind": "rail_exit",
+    "label": "Rail exit",
+    "t_s": 0.11911523310464038,
+    "flight_t_s": 0.11911523310464038
+   },
+   {
+    "kind": "burnout",
+    "label": "First: burnout",
+    "t_s": 0.8,
+    "flight_t_s": 0.8
+   },
+   {
+    "kind": "separation",
+    "label": "First separates",
+    "t_s": 0.8,
+    "flight_t_s": 0.8
+   },
+   {
+    "kind": "ignition",
+    "label": "Middle: T80 lit",
+    "t_s": 0.8,
+    "flight_t_s": 0.8
+   },
+   {
+    "kind": "burnout",
+    "label": "Middle: burnout",
+    "t_s": 1.6,
+    "flight_t_s": 1.6
+   },
+   {
+    "kind": "separation",
+    "label": "Middle separates",
+    "t_s": 1.6,
+    "flight_t_s": 1.6
+   },
+   {
+    "kind": "ignition",
+    "label": "Sustainer: T60 lit",
+    "t_s": 1.6,
+    "flight_t_s": 1.6
+   },
+   {
+    "kind": "max_q",
+    "label": "Max-Q",
+    "t_s": 2.3867829326787775,
+    "flight_t_s": 2.3867829326787775
+   },
+   {
+    "kind": "burnout",
+    "label": "Sustainer: burnout",
+    "t_s": 2.4000000000000004,
+    "flight_t_s": 2.4000000000000004
+   },
+   {
+    "kind": "apogee",
+    "label": "Apogee",
+    "t_s": 9.170869089929793,
+    "flight_t_s": 9.170869089929793
+   },
+   {
+    "kind": "deployment",
+    "label": "Sustainer chute open",
+    "t_s": 9.18,
+    "flight_t_s": 9.18
+   },
+   {
+    "kind": "landing",
+    "label": "Landing",
+    "t_s": 284.15113234878487,
+    "flight_t_s": 284.15113234878487
+   }
+  ]
+ },
+ "refusals": {
+  "outside_domain": {
+   "status": 422,
+   "code": "OUTSIDE_HRRR_DOMAIN",
+   "message": "this launch site is outside the area HRRR covers",
+   "requests": 0
+  },
+  "switch_off": {
+   "weather.hrrr": {
+    "code": "ONLINE_OFF",
+    "requests": 0
+   },
+   "weather.gfs": {
+    "code": "ONLINE_OFF",
+    "requests": 0
+   },
+   "weather.era5": {
+    "code": "ONLINE_OFF",
+    "requests": 0
+   },
+   "weather.sounding": {
+    "code": "ONLINE_OFF",
+    "requests": 0
+   },
+   "terrain.dem": {
+    "code": "ONLINE_OFF",
+    "requests": 0
+   }
+  }
+ },
+ "simtable": {
+  "rows": [
+   {
+    "id": "as_it_is",
+    "digest": "bdb654eb1974413f17b126d51fb83f2b12d4b1aed85cb8ff6672ec34d55c2990",
+    "single_digest": "bdb654eb1974413f17b126d51fb83f2b12d4b1aed85cb8ff6672ec34d55c2990"
+   },
+   {
+    "id": "windy",
+    "digest": "cb46d431c61c48a9fdb3b8389b0d967b3ac446e8e72e8eb16f87897ee72f1203",
+    "single_digest": "cb46d431c61c48a9fdb3b8389b0d967b3ac446e8e72e8eb16f87897ee72f1203"
+   },
+   {
+    "id": "long_rail",
+    "digest": "52b62021fa09b5c19101fd93925c13c1fc458d2947998114cde854934b593750",
+    "single_digest": "52b62021fa09b5c19101fd93925c13c1fc458d2947998114cde854934b593750"
+   },
+   {
+    "id": "point_mass",
+    "digest": "40994b77298a892082880a9b03a0f3e5c58df1cadd5bdfe9c56a5a7c9219d4cb",
+    "single_digest": "40994b77298a892082880a9b03a0f3e5c58df1cadd5bdfe9c56a5a7c9219d4cb"
+   }
+  ],
+  "states": {
+   "up_to_date": true,
+   "aborted": true,
+   "outdated": true
+  },
+  "csv_equal": true
+ },
+ "api": {
+  "sites_library": true,
+  "declination": true,
+  "kml": true,
+  "avionics_csv": true,
+  "logs_import": true,
+  "logs_mapping": true,
+  "compare": true,
+  "simtable": true,
+  "timeline": true,
+  "track3d": true,
+  "weather_status": true,
+  "weather_apply_one_undo": true,
+  "airbrakes_input": true,
+  "staged_flight": true
+ },
+ "example": {
+  "id": "three-stage-model",
+  "stages": 3,
+  "solved": true,
+  "errors": [],
+  "landed_parts": 3,
+  "landed": [
+   "First stage",
+   "Second stage",
+   "the rest"
+  ],
+  "golden": "pass",
+  "golden_source": "github-windows",
+  "summary": {
+   "apogee_agl_m": 470.6097999171652,
+   "apogee_t_s": 7.4039335584872195,
+   "max_speed_m_s": 140.67323419568686,
+   "max_speed_t_s": 3.0292512727678886,
+   "max_mach": 0.41814390435102167,
+   "max_mach_t_s": 3.0556210130067014,
+   "max_acceleration_m_s2": 210.33548693091652,
+   "max_acceleration_t_s": 3.2001210308746884,
+   "max_q_Pa": 11390.812591697246,
+   "max_q_t_s": 2.971705623454236,
+   "rail_exit_speed_m_s": 19.50014226097785,
+   "rail_exit_t_s": 0.13730413551448187,
+   "burnout_t_s": 3.2,
+   "min_stability_margin_cal": 1.3540866066081692,
+   "min_stability_margin_t_s": 1.0001057588446616,
+   "static_margin_t0_cal": 1.4385041338983084,
+   "landing_distance_m": 452.826156019586,
+   "landing_bearing_deg": 79.74710213659303,
+   "landing_x_m": 445.5952905235048,
+   "landing_y_m": 80.60002877634615,
+   "impact_speed_m_s": 2.8182466598565523,
+   "impact_vertical_m_s": 2.383107989749158,
+   "flight_time_s": 202.58022060250715,
+   "liftoff_mass_kg": 0.091401687521606,
+   "burnout_mass_kg": 0.026295044248839182,
+   "main_descent_m_s": 2.383107989749158,
+   "drogue_descent_m_s": null,
+   "main_deploy_speed_m_s": 4.706811003539966,
+   "main_deploy_altitude_m": 469.46111687121584
+  }
+ },
+ "ci": {
+  "run_id": "51591369673",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "603dee52db481ea8f4eb1ee468c82411f3f14b02",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}

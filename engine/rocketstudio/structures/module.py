@@ -31,6 +31,7 @@ from typing import Any
 import numpy as np
 from pydantic import ConfigDict, Field
 
+from .. import plugins
 from ..aero import barrowman as bm
 from ..design.inputs import AsGiven
 from . import buckling, flutter, heating, loads
@@ -278,6 +279,10 @@ class Case:
             best = max(rows, key=lambda d: _one_fin(d, f, self.rocket.model.ref_area))
             force = _one_fin(best, f, self.rocket.model.ref_area)
             c = self.comp[f.id]
+            if not float(c.get("thickness_m") or 0.0) > 0:                      # a design imported without it (T25: was a division by zero)
+                out.append({"id": f.id, "name": f.name, "material": "", "margin": None, "verdict": None,
+                            "message": "no fin thickness is entered: the root stress is not worked out"})
+                continue
             r = loads.fin_root(force, f.mac_span, f.root_chord, float(c["thickness_m"]))
             m = self.material(c)
             mt = self._margin(r["root_stress_Pa"], mats.value(m, "tension_Pa"))
@@ -492,6 +497,9 @@ def compute(upstream: dict, inputs: StructuresInputs) -> dict:
     unknown = sorted({m["name"] for m in c.materials.values() if any(m[p] is None for p in ("tension_Pa", "compression_Pa", "E_Pa"))})
     if unknown:
         w.append("strength or stiffness not known for: " + "; ".join(n or "a part without a material" for n in unknown) + ". Enter your own values to get a margin")
+    if c.fv.get("plugins"):                                                                    # T25 (FLT-16): the loads of a flight that plugins changed
+        out["plugins"] = [{"name": p["name"], "sha256": p["sha256"], "mark": plugins.mark(p)} for p in c.fv["plugins"]]
+        w.extend(plugins.marks_of(c.fv))
     out["warnings"] = w
     return _finite(out)
 

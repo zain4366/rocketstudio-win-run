@@ -1,0 +1,4 @@
+# API-02 (T25): what the notebook interface needs beside engine/requirements.txt. Not part of the app and never shipped in the sidecar.
+# pandas: BSD-3-Clause (docs/licences.md). 3.1.2 is the newest release on PyPI on 2026-12-24; it brings python-dateutil (BSD-3-Clause) and,
+# on Windows, tzdata (Apache-2.0). Jupyter itself is the user's choice and is not named here.
+pandas==3.1.2
