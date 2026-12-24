@@ -72,7 +72,7 @@ def build(fmt: Formatter, key: str, title: str, x: dict, y: dict, series: list[d
              "y": [{"pos": t, "num": fmt.tick(t, f"{key}.ytick{i}", ysig)} for i, t in enumerate(yt)]}
     xl = f"{x['label']}" + (f" ({xu})" if xu else "")
     yl = f"{y['label']}" + (f" ({yu})" if yu else "")
-    styled = []
+    styled, legend = [], []
     k = 0
     for s, p in zip(series, pts):
         if s.get("baseline"):
@@ -82,10 +82,11 @@ def build(fmt: Formatter, key: str, title: str, x: dict, y: dict, series: list[d
             k += 1
         name = s["name"]
         if any(ch.isdigit() for ch in str(name)):                 # a digit in a legend is a number of the manifest too
-            name = fmt.label(str(name), f"{key}.legend{len(styled)}").text
+            legend.append(fmt.label(str(name), f"{key}.legend{len(styled)}"))
+            name = legend[-1].text
         styled.append({"name": name, "points": p, "color": col, "dashed": s.get("style") == "dashed" or bool(s.get("baseline"))})
     spec = {"key": key, "title": title, "xlabel": xl, "ylabel": yl, "xr": (xt[0], xt[-1]), "yr": (yt[0], yt[-1]),
-            "ticks": ticks, "series": styled}
+            "ticks": ticks, "series": styled, "_legend": legend}
     spec["svg"] = svg(spec)
     return spec
 
@@ -115,7 +116,7 @@ def svg(spec: dict) -> str:
     """The preview picture: same ticks, labels and lines as the PDF drawing. Tick labels carry data-n (manifest index set by the
     caller through data-key) so the preview can list them as on-screen numbers."""
     mx, my, pw, ph = _mapper(spec)
-    o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W:g} {H:g}" class="rp-plot" role="img" aria-label="{escape(spec["title"])}">',
+    o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W:g} {H:g}" class="rp-plot" role="img" aria-label="{escape(spec["title"], {chr(34): "&quot;"})}">',
          f'<rect x="0" y="0" width="{W:g}" height="{H:g}" fill="#ffffff"/>']
     for t in spec["ticks"]["x"]:
         X = mx(t["pos"])

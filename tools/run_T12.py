@@ -47,8 +47,8 @@ def code_hash() -> str:
     """Hash of everything T12's measured numbers depend on (verify_T12 H1). POSIX path order, LF."""
     pats = ["engine/rocketstudio/aero/*.py", "engine/rocketstudio/design/*.py", "engine/rocketstudio/flight/fast3dof.py",
             "engine/rocketstudio/flight/rocketpy_adapter.py", "engine/rocketstudio/flight/cases.py",
-            "engine/rocketstudio/api/t12.py", "data/aero/*.json", "validation/cases/V-AERO-01/*",
-            "engine/tests/unit/test_aero_*.py", "tools/run_T12.py", "tools/or_aero_reference/src/*.java",
+            "engine/rocketstudio/api/t12.py", "data/aero/*.json", "validation/cases/V-AERO-01/*", "validation/cases/V-AERO-05/*",
+            "tools/t12/linear_fin_theory.py", "engine/tests/unit/test_aero_*.py", "tools/run_T12.py", "tools/or_aero_reference/src/*.java",
             "tools/or_aero_reference/dist/manifest.json", "app/ui/shell/js/pages/aero*.js", "tools/t12/*.cjs"]
     files = sorted({f for p in pats for f in ROOT.glob(p) if f.is_file() and "__pycache__" not in f.parts},
                    key=lambda f: f.relative_to(ROOT).as_posix())
@@ -235,14 +235,26 @@ def _cna1_sub_closed(span, area, cos_gc, aref, mach):
     return 2 * math.pi * span ** 2 / aref / (1 + math.sqrt(1 + (b * span ** 2 / (area * cos_gc)) ** 2))
 
 
-def _cna1_sup_closed(area, aref, mach, alpha=0.0):
-    """Niskanen eqs. 3.42-3.44, 3.49."""
-    g = 1.4
+def _cna1_sup_fin(root, tip, span, sweep, aref, mach, alpha=1e-6):
+    """One flat fin above Mach 1.5 by Barrowman's FIN (X-721-66-162, 1966), typed from the report: the local pressure coefficient of
+    each side (Busemann, eqs. 1-2, K3 with its term -12 M^2) at + alpha and - alpha, their difference on every strip (eq. 8, both
+    sides carry lift), halved behind the Mach line from the tip (p. 5). FR-T12-01: Niskanen's eqs. 3.45-3.49 count one side only."""
+    g, n = 1.4, 1000
     b = math.sqrt(mach * mach - 1)
     k1 = 2 / b
     k2 = ((g + 1) * mach ** 4 - 4 * b ** 2) / (4 * b ** 4)
-    k3 = ((g + 1) * mach ** 8 + (2 * g ** 2 - 7 * g - 5) * mach ** 6 + 10 * (g + 1) * mach ** 4 + 8) / (6 * b ** 7)
-    return area / aref * (k1 + k2 * alpha + k3 * alpha ** 2)
+    k3 = ((g + 1) * mach ** 8 + (2 * g ** 2 - 7 * g - 5) * mach ** 6 + 10 * (g + 1) * mach ** 4 - 12 * mach ** 2 + 8) / (6 * b ** 7)
+
+    def cp(eta):
+        return k1 * eta + k2 * eta ** 2 + k3 * eta ** 3
+    tot = 0.0
+    for i in range(n):
+        y = (i + 0.5) * span / n
+        le = sweep * y / span
+        te = le + root + (tip - root) * y / span
+        cone = max(te - max(sweep + b * (span - y), le), 0.0)
+        tot += (cp(alpha) - cp(-alpha)) * ((te - le) - cone / 2) * span / n
+    return tot / (aref * alpha)
 
 
 def m_compressibility() -> dict:
@@ -253,7 +265,8 @@ def m_compressibility() -> dict:
     f = m.fins[0]
     sub = [rel(bm.fin_cna1(f, M, m.ref_area), _cna1_sub_closed(f.span, f.area, f.cos_gamma_c, m.ref_area, M))
            for M in np.arange(0.05, 0.9001, 0.05)]
-    sup = [rel(bm.fin_cna1(f, M, m.ref_area), _cna1_sup_closed(f.area, m.ref_area, M)) for M in np.arange(1.5, 3.001, 0.1)]
+    sup = [rel(bm.fin_cna1(f, float(M), m.ref_area, a), _cna1_sup_fin(0.08, 0.04, 0.06, 0.04, m.ref_area, float(M), a or 1e-6))
+           for M in np.arange(1.5, 3.001, 0.1) for a in (0.0, math.radians(5), math.radians(10))]
     machs = np.arange(0.01, 3.0005, 0.001)
     ser = {k: [] for k in ("cna", "cp", "cd_total", "cd_friction", "cd_pressure", "cd_base")}
     air = dg.isa(0.0)
@@ -280,6 +293,50 @@ def m_compressibility() -> dict:
             "supersonic_samples": len(sup), "max_step": steps, "max_step_at_mach": worst_at,
             "step_definition": "largest jump between samples 0.001 apart: |increment - mean of the two neighbouring increments|, as a "
                                "fraction of the curve's largest value (a slope is not a step)"}
+
+
+def m_fin_lift() -> dict:
+    """V-AERO-05: the lift of one fin at Mach 1.5 and above against a wind-tunnel wing, the exact flat plate and linear theory."""
+    from rocketstudio.aero import barrowman as bm, geometry as geo
+    from rocketstudio.design.model import component
+    sys.path.insert(0, str(ROOT / "tools" / "t12"))
+    import linear_fin_theory as lt
+    case = json.loads((ROOT / "validation/cases/V-AERO-05/case.yaml").read_text(encoding="utf-8"))
+    rows = []
+
+    def slope(cr, ct, span, sweep, mach, alpha=0.0):
+        """Our slope per radian on the fin's own area."""
+        fins = component("trapezoid_fins", "f", fin_count=4, root_chord_m=cr, tip_chord_m=ct, sweep_m=sweep, span_m=span, thickness_m=0.0)
+        body = component("body_tube", "b", length_m=2 * cr + abs(sweep), outer_radius_m=0.1 * cr, children=[fins])
+        d = {"schema": 1, "rocket": component("rocket", "r", children=[component("stage", "s", children=[body])]), "configurations": []}
+        f = geo.build(d).fins[0]
+        return bm.fin_cna1(f, mach, f.area, alpha)
+
+    def put(kind, name, mach, ours, reference, judged=True, **kw):
+        rows.append({"kind": kind, "name": name, "mach": mach, "ours": ours, "reference": reference, "rel": ours / reference - 1.0,
+                     "judged": judged, **kw})
+
+    w = case["wind_tunnel"]
+    cr, ct, sp = w["root_chord_in"], w["tip_chord_in"], w["span_in"] / 2
+    put("wind_tunnel", f"{w['report']} wing {w['wing']}", w["mach"], math.radians(slope(cr, ct, sp, (cr - ct) / 2, w["mach"])),
+        w["lift_slope_per_deg_measured"], unit="per degree")
+    for pt in case["shock_expansion"]["points"]:                        # no area behind the tip's Mach line: the two-dimensional value
+        al = math.radians(pt["alpha_deg"])
+        put("shock_expansion", f"flat plate at {pt['alpha_deg']:g} deg", pt["mach"], slope(1.0, 0.0, 1.0, 1.0, pt["mach"], al),
+            lt.shock_expansion(pt["mach"], al), unit="per radian")
+    ex = case["exact_linear"]
+    for M in ex["machs"]:
+        b = math.sqrt(M * M - 1)
+        for ar in ex["rectangular_aspect_ratios"]:
+            put("exact_linear", f"rectangular, aspect ratio {ar:g}", M, slope(1.0, 1.0, ar / 2, 0.0, M), 4 / b * (1 - 1 / (2 * ar * b)),
+                unit="per radian")
+        put("exact_linear", "triangular, 45 deg", M, slope(1.0, 0.0, 1.0, 1.0, M), 4 / b, unit="per radian")
+    sl = case["swept_linear"]
+    for q in sl["fins"]:
+        g_ = (q["root_chord"], q["tip_chord"], q["span"], q["sweep"])
+        for M in sl["machs_reported"] + sl["machs_judged"]:
+            put("swept_linear", q["name"], M, slope(*g_, M), lt.fin_slope(*g_, M), M in sl["machs_judged"], unit="per radian")
+    return {"case": "V-AERO-05", "rows": rows}
 
 
 def m_drag_closed() -> dict:
@@ -503,7 +560,7 @@ def m_pitch_term() -> dict:
             "no_wind_vertical_rel": rel(rp.apogee_agl_m, rv.apogee_agl_m), "pitch_run_ms": 1e3 * tp}
 
 
-PARTS = {"barrowman_example": m_tir33, "badges": m_badges, "compressibility": m_compressibility, "drag": m_drag_closed,
+PARTS = {"barrowman_example": m_tir33, "badges": m_badges, "compressibility": m_compressibility, "fin_lift": m_fin_lift, "drag": m_drag_closed,
          "roll": m_roll, "dynamics": m_dynamics, "stability": m_stability, "warnings": m_warnings, "sweep": m_sweep,
          "pitch_term": m_pitch_term}
 
