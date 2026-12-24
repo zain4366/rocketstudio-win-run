@@ -1,0 +1,536 @@
+{
+ "source": "github-windows-webview2",
+ "date": "2026-12-24T06:42:06.476Z",
+ "screenshots": [
+  {
+   "page": "settings",
+   "name": "launch_site",
+   "theme": "dark",
+   "file": "T15_settings_launch_site_dark_1536x864.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "settings",
+   "name": "launch_site",
+   "theme": "light",
+   "file": "T15_settings_launch_site_light_1536x864.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "flight",
+   "name": "summary",
+   "theme": "dark",
+   "file": "T15_flight_summary_dark_1536x864.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "flight",
+   "name": "summary",
+   "theme": "light",
+   "file": "T15_flight_summary_light_1536x864.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "flight",
+   "name": "plots",
+   "theme": "dark",
+   "file": "T15_flight_plots_dark_1536x864.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "flight",
+   "name": "plots",
+   "theme": "light",
+   "file": "T15_flight_plots_light_1536x864.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "flight",
+   "name": "trajectory",
+   "theme": "dark",
+   "file": "T15_flight_trajectory_dark_1536x864.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "flight",
+   "name": "trajectory",
+   "theme": "light",
+   "file": "T15_flight_trajectory_light_1536x864.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "flight",
+   "name": "inputs",
+   "theme": "dark",
+   "file": "T15_flight_inputs_dark_1536x864.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "flight",
+   "name": "inputs",
+   "theme": "light",
+   "file": "T15_flight_inputs_light_1536x864.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "flight",
+   "name": "summary",
+   "theme": "dark",
+   "file": "T15_flight_summary_dark_1280x720.png",
+   "w": 1280,
+   "h": 720,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  }
+ ],
+ "coverage": {
+  "UX-F1": [
+   {
+    "name": "empty state without a rocket says what to do",
+    "ok": true
+   },
+   {
+    "name": "left cards: Motor, Launch site, Rail, Atmosphere, Wind layers, Recovery events, Advanced",
+    "ok": true
+   },
+   {
+    "name": "editing the site and wind marks the flight Stale",
+    "ok": true,
+    "detail": "stale"
+   },
+   {
+    "name": "atmosphere: a custom CSV imported from the card (rows and its wind columns)",
+    "ok": true,
+    "detail": "t15_sounding.csv"
+   },
+   {
+    "name": "online atmospheres greyed with \"download first\"",
+    "ok": true,
+    "detail": [
+     {
+      "k": "sounding",
+      "greyed": true,
+      "why": "Download first: Online data is off."
+     },
+     {
+      "k": "gfs",
+      "greyed": true,
+      "why": "Download first: Online data is off."
+     },
+     {
+      "k": "hrrr",
+      "greyed": true,
+      "why": "Download first: Online data is off."
+     },
+     {
+      "k": "era5",
+      "greyed": true,
+      "why": "Download first: Online data is off."
+     }
+    ]
+   },
+   {
+    "name": "wind layers: editable table, wind rose and profile",
+    "ok": true
+   }
+  ],
+  "SET-04": [
+   {
+    "name": "Settings > Launch site defaults saves the site and rail (a user preference)",
+    "ok": true,
+    "detail": {
+     "elevation_m": 1400,
+     "latitude_deg": 32.99,
+     "longitude_deg": -106.97,
+     "rail_length_m": 5.2,
+     "inclination_deg": 85,
+     "heading_deg": 10
+    }
+   },
+   {
+    "name": "a new project's launch environment starts from the default",
+    "ok": true,
+    "detail": {
+     "site": {
+      "elevation_m": 1400,
+      "latitude_deg": 32.99,
+      "longitude_deg": -106.97
+     },
+     "rail": {
+      "length_m": 5.2,
+      "inclination_deg": 85,
+      "heading_deg": 10
+     }
+    }
+   }
+  ],
+  "UX-F2": [
+   {
+    "name": "the flight runs from the page (job project.solve through /v1/flight/solve)",
+    "ok": true
+   },
+   {
+    "name": "cards coloured by the safety checks' verdicts (rail exit, stability, max-Q, main descent, Mach)",
+    "ok": true,
+    "detail": {
+     "kp": {
+      "apogee": {
+       "si": "802.3700241626161",
+       "verdict": "na"
+      },
+      "vmax": {
+       "si": "256.1641350634179",
+       "verdict": "pass"
+      },
+      "accel": {
+       "si": "223.96536480265752",
+       "verdict": null
+      },
+      "rail": {
+       "si": "45.85385667631597",
+       "verdict": "pass"
+      },
+      "margin": {
+       "si": "1.4150069042255675",
+       "verdict": "pass"
+      },
+      "maxq": {
+       "si": "34500.26146567306",
+       "verdict": "na"
+      },
+      "landing": {
+       "si": "519.8699314862123",
+       "verdict": null
+      },
+      "descent": {
+       "si": "4.307172436166717",
+       "verdict": "warn"
+      },
+      "time": {
+       "si": "94.99687002717745",
+       "verdict": null
+      }
+     },
+     "cards": [
+      [
+       "stability",
+       "pass"
+      ],
+      [
+       "rail_exit",
+       "pass"
+      ],
+      [
+       "thrust_weight",
+       "pass"
+      ],
+      [
+       "max_mach",
+       "pass"
+      ],
+      [
+       "max_q",
+       "na"
+      ],
+      [
+       "main_descent",
+       "warn"
+      ],
+      [
+       "drogue_descent",
+       "warn"
+      ],
+      [
+       "landing_ke",
+       "pass"
+      ],
+      [
+       "main_deploy_speed",
+       "pass"
+      ],
+      [
+       "altitude_ceiling",
+       "na"
+      ],
+      [
+       "motor_class",
+       "na"
+      ]
+     ]
+    }
+   },
+   {
+    "name": "card colours labelled as guidance",
+    "ok": true
+   },
+   {
+    "name": "a changed input shows Stale until the flight runs again",
+    "ok": true,
+    "detail": "solved"
+   }
+  ],
+  "FLT-09": [
+   {
+    "name": "summary cards equal the solved result (apogee, max speed, acceleration, rail exit, min margin, max-Q, landing, descent, flight time)",
+    "ok": true,
+    "detail": {
+     "equal": true,
+     "checked": {
+      "apogee": true,
+      "vmax": true,
+      "accel": true,
+      "rail": true,
+      "margin": true,
+      "maxq": true,
+      "landing": true,
+      "descent": true,
+      "time": true,
+      "failure_rows": true
+     },
+     "mismatch": []
+    }
+   }
+  ],
+  "UX-F8": [
+   {
+    "name": "warnings and basis panel: methods and effects left out",
+    "ok": true
+   }
+  ],
+  "FLT-17": [
+   {
+    "name": "failure modes table: five modes with impact distance and speed (6-DOF and 3-DOF)",
+    "ok": true,
+    "detail": 5
+   }
+  ],
+  "FLT-18": [
+   {
+    "name": "site ceiling below the apogee: warn, with no new solve (flight stays Solved)",
+    "ok": true,
+    "detail": {
+     "verdict": "warn",
+     "status": "solved"
+    }
+   },
+   {
+    "name": "Monte Carlo 3-sigma apogee: n/a until Monte Carlo (T16)",
+    "ok": true
+   }
+  ],
+  "FLT-15": [
+   {
+    "name": "a warning with its time appears when the limit is crossed (no new solve)",
+    "ok": true,
+    "detail": {
+     "kind": "mach",
+     "t_s": 0.6088651134789091,
+     "message": "above Mach 0.38 at t = 0.61 s (transonic: drag and stability are estimates)",
+     "value": 0.38447060242995895,
+     "limit": 0.38
+    }
+   },
+   {
+    "name": "the warning is a plot marker",
+    "ok": true
+   }
+  ],
+  "UX-F4": [
+   {
+    "name": "presets: altitude/velocity/acceleration, stability, aero, forces, motor, recovery",
+    "ok": true,
+    "detail": [
+     "altitude",
+     "stability",
+     "aero",
+     "forces",
+     "motor",
+     "recovery",
+     "trajectory"
+    ]
+   }
+  ],
+  "FLT-10": [
+   {
+    "name": "variables organised by category (>= 6)",
+    "ok": true,
+    "detail": [
+     "Time",
+     "Position",
+     "Velocity",
+     "Acceleration",
+     "Aerodynamics",
+     "Stability",
+     "Attitude",
+     "Forces",
+     "Motor and mass",
+     "Atmosphere",
+     "Recovery"
+    ]
+   },
+   {
+    "name": "search narrows the list (\"pressure\": dynamic pressure, air pressure)",
+    "ok": true,
+    "detail": [
+     "dynamic_pressure",
+     "pressure"
+    ]
+   },
+   {
+    "name": "expression editor: syntax check with unit inference (0.5 * density * airspeed**2 -> Pa)",
+    "ok": true,
+    "detail": {
+     "text": "Unit: Pa",
+     "ok": "1"
+    }
+   },
+   {
+    "name": "the expression's values are plotted (equal to the dynamic pressure series where both exist)",
+    "ok": true,
+    "detail": {
+     "unit": "Pa",
+     "maxRel": 0
+    }
+   },
+   {
+    "name": "a syntax error says where",
+    "ok": true,
+    "detail": {
+     "text": "syntax error: '(' was never closed (at character 9)",
+     "ok": "0"
+    }
+   },
+   {
+    "name": "any variable against any other (altitude against range)",
+    "ok": true
+   }
+  ],
+  "UX-F3": [
+   {
+    "name": "2-D altitude against range to scale, with events",
+    "ok": true,
+    "detail": "Trajectory to scale: apogee 802.4 m, landing 519.9 m from the pad"
+   }
+  ],
+  "FLT-11": [
+   {
+    "name": "ground track with landing point and failure-mode impact points",
+    "ok": true,
+    "detail": "Ground track, North up: landing 519.9 m at bearing 66.1 deg; 5 failure-mode impact points; range rings every 500 m"
+   }
+  ],
+  "UX-MP1": [
+   {
+    "name": "offline grid with range rings, compass and scale bar; no map tiles",
+    "ok": true,
+    "detail": "Ground track, North up: landing 519.9 m at bearing 66.1 deg; 5 failure-mode impact points; range rings every 500 m"
+   },
+   {
+    "name": "launch-site card: small ground view on the offline grid",
+    "ok": true
+   },
+   {
+    "name": "no request left the sidecar's origin during the page run (no tiles, no fonts, no CDNs)",
+    "ok": true,
+    "detail": {
+     "total": 276,
+     "external": 0,
+     "external_urls": []
+    }
+   }
+  ]
+ },
+ "perf": {
+  "page_switch": {
+   "first_ms": 25.20000000001164,
+   "later_ms": [
+    28.39999999999418,
+    29.5,
+    28.5,
+    28.60000000000582
+   ]
+  },
+  "plot": {
+   "fps": 64.51150455164613,
+   "points": 10000,
+   "frames": 90
+  }
+ },
+ "notes": [],
+ "numbers": {
+  "equal": true,
+  "checked": {
+   "apogee": true,
+   "vmax": true,
+   "accel": true,
+   "rail": true,
+   "margin": true,
+   "maxq": true,
+   "landing": true,
+   "descent": true,
+   "time": true,
+   "failure_rows": true
+  },
+  "mismatch": []
+ },
+ "all_console_errors": [],
+ "console_errors": 0,
+ "requests": {
+  "total": 276,
+  "external": 0,
+  "external_urls": []
+ },
+ "ci": {
+  "run_id": "51523593647",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "b90a1efebf9545b9e05d12e7b0bf27eb44dc8633",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 26 Model 2 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "chosen by the libraries"
+ }
+}
