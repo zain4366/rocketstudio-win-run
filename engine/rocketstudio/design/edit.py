@@ -417,10 +417,21 @@ def _set_path(c: dict, path: str, value: Any) -> None:
         c[f"{key}_auto"] = False                       # a typed value replaces "automatic" (OpenRocket's behaviour)
 
 
+# T23 (FLT-05, DES-01): the choices of the events and places the page edits, and how long a delay may be. Only a typed value is held to
+# them: a file may bring an event of another program, which the flight names in a warning and replaces.
+CHOICES = {"separation.event": model.SEPARATION_EVENTS, "motor_mount.ignition_event": model.IGNITION_EVENTS, "radius_offset.method": model.RADIUS_METHODS}
+DELAYS = {"separation.delay_s": 600.0, "motor_mount.ignition_delay_s": 600.0}
+
+
 def _set(design: dict, cmd: dict) -> tuple[dict, dict]:
     path = cmd.get("path")
     if not isinstance(path, str):
         raise EditError("BAD_COMMAND", "set needs 'path'", field="path")
+    v = cmd.get("value")
+    if path in CHOICES and v not in CHOICES[path]:
+        raise EditError("BAD_VALUE", f"{str(v)[:40]!r} is not a choice for {path}", fix=f"choose one of {', '.join(CHOICES[path])}", field=path)
+    if path in DELAYS and not (isinstance(v, (int, float)) and not isinstance(v, bool) and 0.0 <= v <= DELAYS[path]):
+        raise EditError("BAD_VALUE", f"{path} must be between 0 and {DELAYS[path]:g} s", fix="enter a delay in that range", field=path)
     if isinstance(cmd.get("value"), float) and not math.isfinite(cmd["value"]):
         raise EditError("BAD_VALUE", f"{path} must be a finite number", field=path)
     rocket = copy.deepcopy(design["rocket"])
@@ -540,7 +551,7 @@ def _target_for(t: str, idx: dict, rocket: dict, sel: dict | None, sel_parent: d
     allowed = _allowed_parents(real)
     if not has_body:
         return None, "add a body tube first"
-    if sel is None or sel["type"] in ("rocket", "stage"):
+    if sel is None or sel["type"] == "rocket" or (sel["type"] == "stage" and "stage" not in allowed):
         return None, f"select {_where(real)} first"
     if sel["type"] in allowed:
         return sel, ""

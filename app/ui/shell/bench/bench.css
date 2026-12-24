@@ -1,0 +1,7 @@
+body { margin: 0; font: 13px "Segoe UI", system-ui, sans-serif; background: #fff; color: #0F172A; }
+header { padding: 8px 16px; border-bottom: 1px solid #E2E8F0; }
+h1 { font-size: 16px; margin: 0; }
+#status { margin: 4px 0 0; font-family: Consolas, monospace; }
+#stage { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 8px; }
+.cell { height: 260px; min-width: 0; position: relative; }
+.cell.field { height: 320px; }
