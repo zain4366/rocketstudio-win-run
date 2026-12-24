@@ -9,10 +9,13 @@ Project inputs (modules.test_data.inputs)
   calibration   {record_id, model "solid_bates" | "hybrid_single_port", fixed {...}, init {...}, free [...], level,
                  fuel_mass {kg, sigma_kg}, target "solid" | "hybrid" (the design module "Apply to design" writes)}
   coldflow      {record_id | points [{dp_Pa, mdot_kg_s}], area_m2 | holes + hole_diameter_m, density_kg_m3, level}
+  erosion       {record_id, throat_pre_m, throat_post_m, diameter_sd_m, pressure_cal_rel, level} (TST-08, T21)
 Result values
   records {id: {burn, kpis, residuals, missing, series (decimated raw and processed channels), notes, tare, filter}}
   calibration {parameters [value, std_error, ci, level, ...], correlation, overlay, ...}; coldflow {parameters, residuals}
-  uncertainty  the calibrated parameters with their uncertainties, the form Monte Carlo reads (MC-06)
+  uncertainty  the calibrated parameters with their uncertainties, the form Monte Carlo reads (MC-06); TST-08's
+               erosion coefficient among them (T21)
+  erosion      the TST-08 fit: coefficient, uncertainty, window, integral, calculation (T21)
 """
 
 from __future__ import annotations
@@ -21,7 +24,7 @@ import math
 from typing import Any, Literal
 
 import numpy as np
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, model_serializer, model_validator
 
 from ..core import credibility as cr
 from ..core.modules import SolverOutput
@@ -84,12 +87,31 @@ class ColdFlow(_M):
         return self
 
 
+class ErosionFit(_M):
+    """TST-08 (T21; rocketstudio.testdata.erosion): the throat erosion coefficient from a hot fire's pressure trace and the throat
+    measured before and after it."""
+    record_id: str
+    throat_pre_m: float = Field(gt=0, le=1.0)
+    throat_post_m: float = Field(gt=0, le=1.0)
+    diameter_sd_m: float = Field(gt=0, le=0.01)
+    pressure_cal_rel: float = Field(0.0, ge=0, le=0.5)
+    level: float = Field(0.95, gt=0.5, lt=1.0)
+
+
 class TestDataInputs(_M):
     __test__ = False
     records: list[RecordIn] = Field(default_factory=list)
     active: str | None = None
     calibration: Calibration | None = None
     coldflow: ColdFlow | None = None
+    erosion: ErosionFit | None = None          # TST-08 (T21); left out of the dump when absent (T20 projects unchanged)
+
+    @model_serializer(mode="wrap")
+    def _drop_absent(self, handler):
+        d = handler(self)
+        if isinstance(d, dict) and d.get("erosion") is None:
+            d.pop("erosion", None)
+        return d
 
     @model_validator(mode="after")
     def _ids(self):
@@ -97,7 +119,7 @@ class TestDataInputs(_M):
         if len(set(ids)) != len(ids):
             raise ValueError("record ids must be unique")
         for what, rid in (("active", self.active), ("calibration", self.calibration and self.calibration.record_id),
-                          ("coldflow", self.coldflow and self.coldflow.record_id)):
+                          ("coldflow", self.coldflow and self.coldflow.record_id), ("erosion", self.erosion and self.erosion.record_id)):
             if rid and rid not in ids:
                 raise ValueError(f"{what} names record {rid!r}, which is not in the project")
         return self
@@ -189,6 +211,23 @@ def solve(inputs: TestDataInputs, upstream: dict, settings: dict, ctx: Any) -> S
             msg = exc.message if isinstance(exc, TestDataError) else f"record {cf.record_id} could not be reduced"
             warnings.append(f"cold flow: {msg}")
             vals["errors"]["coldflow"] = exc.as_dict() if isinstance(exc, TestDataError) else {"code": "NO_RECORD", "message": msg}
+    er = inputs.erosion
+    if er is not None:                                                  # TST-08 (T21)
+        from . import erosion as erosion_fit
+        if er.record_id not in prepared:
+            warnings.append(f"erosion fit: record {er.record_id} could not be reduced")
+        else:
+            try:
+                res = erosion_fit.fit(prepared[er.record_id], er.throat_pre_m, er.throat_post_m, er.diameter_sd_m, er.pressure_cal_rel,
+                                      er.level)
+                res["record_id"] = er.record_id
+                vals["erosion"] = res
+                warnings += [f"erosion fit: {n}" for n in res["notes"]]
+                for rec in res["parameters"]:
+                    vals["uncertainty"].append(dict(rec, source=f"test_data:erosion:{er.record_id}", target="solid"))
+            except TestDataError as exc:
+                warnings.append(f"erosion fit: {exc.message}")
+                vals["errors"]["erosion"] = exc.as_dict()
     vals["active"] = inputs.active or inputs.records[0].id
     creds = [cr.CredibilityRecord(method_id="testdata.reduction", badge=cr.ESTIMATE, validation_case="V-TST-01",
                                   reference="V-TST-01 (doubtful: FR-T20-01) and planted records (verify_T20 R2)",
@@ -197,6 +236,11 @@ def solve(inputs: TestDataInputs, upstream: dict, settings: dict, ctx: Any) -> S
         creds.append(cr.CredibilityRecord(method_id=f"testdata.calibration.{vals['calibration']['model']}", badge=cr.ESTIMATE,
                                           reference="synthetic recovery (verify_T20 C1)", verification=["verify_T20 C1"],
                                           input_sources={"record": vals["calibration"]["record_id"]}))
+    if vals.get("erosion"):
+        creds.append(cr.CredibilityRecord(method_id="testdata.erosion.pressure", badge=cr.ESTIMATE, validation_case="V-SOL-12",
+                                          reference="openMotor's erosion model inverted (V-SOL-12); synthetic recovery (verify_T21 F1)",
+                                          verification=["verify_T21 F1"], input_sources={"record": vals["erosion"]["record_id"],
+                                                                                         "throat diameters": "user input"}))
     return SolverOutput(values=vals, warnings=warnings, credibility=creds)
 
 

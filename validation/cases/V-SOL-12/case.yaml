@@ -1,0 +1,41 @@
+{
+  "id": "V-SOL-12",
+  "title": "Nozzle throat erosion (SOL-12) and its fit from a static fire (TST-08): openMotor's pressure-linked erosion model, its closed-form inversion, and the dev-only openMotor cross-check with an erosion coefficient set",
+  "kind": "solid_throat_erosion",
+  "reference_status": "accepted",
+  "models": {
+    "pressure": {
+      "what": "openMotor's model (motorlib/motor.py, runSimulation): erosionRate = Pc x erosionCoeff; each time step the throat diameter grows by dt x 2 x erosionRate (the surface recedes at erosionRate, the diameter at twice it)",
+      "equation": "d(D_t)/dt = 2 c_e Pc(t)",
+      "coefficient_unit": "m/(s Pa)  (radial recession rate per pascal of chamber pressure)",
+      "integral": "D_t(t) = D_t0 + 2 c_e integral_0^t Pc dt"
+    },
+    "constant": {
+      "what": "a constant radial recession rate (a material's rate at its operating condition, entered directly)",
+      "equation": "d(D_t)/dt = 2 r_e",
+      "coefficient_unit": "m/s",
+      "integral": "D_t(t) = D_t0 + 2 r_e t, A_t(t) = (pi/4) D_t(t)^2"
+    },
+    "fit_from_a_static_fire": {
+      "what": "TST-08: the pressure model inverted with the measured pre- and post-fire throat diameters and the measured chamber-pressure trace",
+      "equation": "c_e = (D_post - D_pre) / (2 integral Pc dt)",
+      "integral_rule": "trapezoid over the record's own samples, from the first to the last sample of the processed record",
+      "uncertainty": "GUM propagation: u(D_post - D_pre)^2 = 2 u_D^2 (each diameter measured with standard uncertainty u_D); u(I)^2 = (u_noise^2 sum w_i^2) + (u_cal I)^2 with w_i the trapezoid weights, u_noise the record's noise sigma and u_cal the transducer's relative calibration uncertainty; u(c_e)/c_e = sqrt((u_dD/dD)^2 + (u_I/I)^2); 95 % interval c_e +/- 1.96 u(c_e) (normal: type B diameters, many samples)"
+    }
+  },
+  "slag": "openMotor also has a slag coefficient (throat shrinking as slagCoeff / Pc); it is not part of SOL-12 and stays a .ric import warning",
+  "tolerance": {
+    "zero_erosion": "bit-identical to the solver before SOL-12 (every channel and summary value)",
+    "constant_rate_area_rel": 1e-9,
+    "openmotor_crosscheck": {"pc_max_rel": 0.03, "total_impulse_rel": 0.02, "burn_time_rel": 0.03, "source": "PLAN 8.4 (frozen at G1)"},
+    "tst08_synthetic": {"level": 0.95, "realisations": 100, "coverage_min": 0.90, "noise_free_rel": 1e-4, "median_half_width_rel_max": 0.25},
+    "note": "written in 'T21: checks' before any run (ADR-021); never loosened"
+  },
+  "openmotor_crosscheck_motors": [
+    {"file": "bates_knsb_erosion.ric", "base": "bates_knsb.ric (T8)", "erosionCoeff_m_s_Pa": 1e-10},
+    {"file": "finocyl_apcp_erosion.ric", "base": "finocyl_apcp.ric (T8)", "erosionCoeff_m_s_Pa": 5e-11}
+  ],
+  "sources_looked_at_not_used": [
+    "R. J. Thibaudeau and S. A. Whitmore, Aerospace 13(7) 575 (2026), doi 10.3390/aerospace13070575: GOX/ABS hybrid firings with pin-gauge pre- and post-test throat diameters and chamber-pressure traces; the per-firing diameters are in tables published as images and the traces in figures, neither readable here (no download, no figure access); the prose gives only group means (e.g. high-pressure group mean throat-diameter change 0.374 mm, SD 0.174 mm; median Pc 1.86 MPa; burn 6.68 s). Not a same-firing record we could transcribe: PLAN 15 backlog row 'TST-08 real-firing case'"
+  ]
+}

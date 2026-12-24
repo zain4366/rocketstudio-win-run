@@ -277,7 +277,7 @@ def view(sc: Any) -> dict:
                     | {"channels": sorted(ch), "rows": len(ch.get("time") or [])})
     res = m.get("result") or {}
     return {"module": TD, "status": m["status"], "why": m.get("why") or [], "records": recs, "active": (inp or {}).get("active"),
-            "calibration": (inp or {}).get("calibration"), "coldflow": (inp or {}).get("coldflow"),
+            "calibration": (inp or {}).get("calibration"), "coldflow": (inp or {}).get("coldflow"), "erosion": (inp or {}).get("erosion"),
             "values": res.get("values") if res.get("status") == "solved" else None, "warnings": res.get("warnings") or [],
             "credibility": res.get("credibility") or [], "error": res.get("error"), "design": design(sc)}
 

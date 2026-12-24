@@ -4,6 +4,7 @@
                       fast-marching map against the closed form (PLAN 8.4: <= 0.5 %)
   solid_hand_calc     V-SOL-02: the three published hand calculations of R. Nakka (checks.py)
   solid_impulse       V-SOL-03: vacuum impulse = c* x Cf,vac x propellant mass (<= 0.5 %)
+  solid_throat_erosion  V-SOL-12 (T21): throat erosion, zero / constant rate / TST-08 inversion (runner in erosion.py)
 Golden values are taken only from results that do not depend on the fast-marching backend or
 on the ODE integrator (closed-form geometry, classic quasi-steady march), so the stored numbers
 are the same with scikit-fmm or without it; the map and the transient runs are checked against
@@ -75,3 +76,5 @@ def register_golden(register) -> None:
     register("solid_kn_analytic", run_kn)
     register("solid_hand_calc", run_hand)
     register("solid_impulse", run_impulse)
+    from .erosion import golden_run as run_erosion                # T21 (SOL-12, TST-08)
+    register("solid_throat_erosion", run_erosion)

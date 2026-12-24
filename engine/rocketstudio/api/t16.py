@@ -205,6 +205,11 @@ def run_job(sc: Any, ctx: Any, resume: bool = False) -> dict:
     from .ui_routes import make_solve_job
     reg = Registry.default()
     proj = project_file.loads(sc.session.document())
+    for extra in [m for m in reg.deps_of(proj, "mc") if m not in UP and m in proj.modules]:     # T21 (MC-06): test data, solid
+        if state.status(proj, extra, reg) != "solved":
+            make_solve_job(sc)(ctx, module=extra)
+            ctx.check_cancelled()
+            proj = project_file.loads(sc.session.document())
     if not _upstream_solved(proj, reg):
         ctx.progress(0.01, "flying the nominal flight first")
         if getattr(sc, "mc_live", None) is not None and sc.mc_live.job_id == ctx.job_id:
@@ -240,6 +245,7 @@ def run_job(sc: Any, ctx: Any, resume: bool = False) -> dict:
     ctx.mc_workers = n_workers
     ctx.mc_previous = M.records_from_values(prev_v) if prev_v else {}
     ctx.mc_previous_key = (prev_v or {}).get("case_key")
+    ctx.mc_previous_values = prev_v                                 # T21: the sensitivity's runs are reused by their own key
     live.reused = len([i for i in ctx.mc_previous if i < inp.runs]) if ctx.mc_previous else 0
     ctx.mc_on_result = live.add
     try:

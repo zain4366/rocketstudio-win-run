@@ -166,9 +166,18 @@ def simulate(geo: MotorGeometry, law: BurnRateLaw, gas: Gas, rho_p: float, nozzl
              grain_T: float | None = None, transients: bool = True, combustion_efficiency: float = 1.0,
              ignition_fraction: float = IGNITION_FRACTION, burn_end_fraction: float = BURN_END_FRACTION,
              separation_ratio: float = SEPARATION_RATIO, igniter_mass: float = 0.0, igniter_time: float = 0.05,
-             cancel: Callable[[], None] | None = None) -> Result:
+             cancel: Callable[[], None] | None = None, erosion: dict | None = None) -> Result:
     """Chamber pressure, thrust and the other SOL-05 channels against time for one grain
-    temperature. All SI."""
+    temperature. All SI. `erosion` (SOL-12, T21): the nozzle's throat_erosion input; absent or a zero rate runs the code
+    below unchanged, otherwise rocketstudio.solid.erosion solves the motor with an eroding throat."""
+    if erosion:
+        from . import erosion as _er
+        if _er.active(erosion):
+            return _er.simulate_eroding(geo, law, gas, rho_p, nozzle, erosion=erosion, ambient_p=ambient_p, grain_T=grain_T,
+                                        transients=transients, combustion_efficiency=combustion_efficiency,
+                                        ignition_fraction=ignition_fraction, burn_end_fraction=burn_end_fraction,
+                                        separation_ratio=separation_ratio, igniter_mass=igniter_mass, igniter_time=igniter_time,
+                                        cancel=cancel)
     At, Ae, eps = nozzle.At, nozzle.Ae, nozzle.eps
     pa = float(ambient_p)
     Tg = law.T_ref if grain_T is None else float(grain_T)

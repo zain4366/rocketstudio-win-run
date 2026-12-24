@@ -64,6 +64,8 @@ class ModuleSpec:
     # T15: the inputs as the stale hash sees them (core.state.own_hash): a module may leave out fields that never change its
     # solved result and are read only when a result is read (the site's altitude ceiling, FLT-18). None: all inputs
     hash_view: Callable[[dict], dict] | None = None
+    # T21: modules whose (normalised) inputs the solver reads, given as upstream["_inputs"] (MC-06 re-solves the solid motor)
+    reads_inputs: Callable[[Mapping[str, Any]], list[str]] | None = None
 
 
 def _motor_source(inputs: Mapping[str, Any]) -> list[str]:
@@ -87,6 +89,12 @@ def _design_motors(inputs: Mapping[str, Any]) -> list[str]:
     """T13: a rocket with a motor mount takes its motors from the motor configurations (ADR-011 decision 8)."""
     from ..design.module import has_motor_mount
     return ["motor_library"] if has_motor_mount(inputs) else []
+
+
+def _mc_sources(inputs: Mapping[str, Any]) -> list[str]:
+    """T21 (MC-06): with its motor rows on, the Monte Carlo reads Test Data and the solid motor's inputs."""
+    from ..mc.module import uses_motor_rows
+    return ["test_data", "solid"] if uses_motor_rows(inputs) else []
 
 
 def _cfd_sources(inputs: Mapping[str, Any]) -> list[str]:
@@ -116,7 +124,8 @@ DECLARED: tuple[ModuleSpec, ...] = (
     ModuleSpec("flight", "Flight", "T15", ("design", "motor_library", "aero", "environment", "recovery"), _motor_source),
     # T16: Monte Carlo reads the flight (its flown inputs, nominal track and failure points) and the modules the flight reads,
     # whose solved values every run flies (ADR-016 decision 1); any change upstream of the flight marks it Stale (UX-X1)
-    ModuleSpec("mc", "Monte Carlo", "T16", ("design", "motor_library", "aero", "environment", "recovery", "flight")),
+    ModuleSpec("mc", "Monte Carlo", "T16", ("design", "motor_library", "aero", "environment", "recovery", "flight"), _mc_sources,
+               reads_inputs=_mc_sources),
     ModuleSpec("structures", "Structures and loads", "T22", ("flight",)),
     ModuleSpec("opt", "Optimise", "T30", ("flight",)),
     ModuleSpec("cfd", "Flowfield Studio", "T28", (), _cfd_sources),

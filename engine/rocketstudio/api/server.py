@@ -44,6 +44,8 @@ Routes (T2, T6)
   -- T18: examples, recent projects, validation page, tutorials, About licences, walkthrough recorder (t18.py): /v1/examples[/open|/values],
      /v1/recent[/open], /v1/help/validation, /v1/help/tutorials, /v1/help/licences, /v1/walkthrough/report
   -- T20: Test Data module and hybrid pages (t20.py): /v1/testdata/*, GET /v1/hybrid/drawings, POST /v1/hybrid/export, apply-proposal
+  -- T21: Monte Carlo advanced and the erosion fit (t21.py): GET /v1/mc/advanced; POST /v1/mc/correlation/check,
+     /v1/testdata/erosion, /v1/testdata/apply-erosion
   -- T19: hybrid motor engine (t19.py): GET /v1/hybrid/defaults, laws, review; POST /v1/hybrid/law_curve, law_check, injector, n2o,
      inputs (solving: POST /v1/project/solve {module: "hybrid"})
   -- T10: Motor Library and Online data (t10.py): /v1/motors/*, /v1/online/*, job kinds motors.import,
@@ -557,6 +559,10 @@ class Handler(BaseHTTPRequestHandler):
         if path.startswith(("/v1/solid/", "/v1/nozzle/")):
             from . import t9
             t9.handle(self, method, path)
+            return None
+        if path in ("/v1/mc/advanced", "/v1/mc/correlation/check", "/v1/testdata/erosion", "/v1/testdata/apply-erosion"):
+            from . import t21                    # T21: Monte Carlo advanced, throat erosion fit (MC-04, MC-06, MC-07, MC-09, TST-08)
+            t21.handle(self, method, path)
             return None
         if path.startswith("/v1/testdata/") or path in ("/v1/hybrid/drawings", "/v1/hybrid/export", "/v1/hybrid/apply-proposal",
                                                            "/v1/hybrid/tank"):

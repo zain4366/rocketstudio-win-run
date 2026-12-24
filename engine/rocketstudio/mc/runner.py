@@ -149,7 +149,7 @@ def run_one(case: dict, index: int) -> dict:
     hooks = os.environ.get(TEST_HOOKS_ENV) == "1"
     if hooks and index in ((case.get("test") or {}).get("hang") or []):
         time.sleep(1e6)                                # verify_T16 K1: a hung run for the watchdog (test hook only)
-    s = sampling.sample(case["rows"], int(case["seed"]), int(index), int(case["n_layers"]), list(case["device_ids"]))
+    s = sampling.sample_run(case, int(index))                     # T21: T16's sampling.sample when the case has no design
     rec = {"index": int(index), "ok": False, "out": None, "sample": _plain({k: v for k, v in s.items() if not k.startswith("_")}),
            "redraws": int(s["_redraws"]), "sensor_seed": int(s["_sensor_seed"]), "attempts": 0, "error": None}
     guard = NetworkGuard()
@@ -159,12 +159,14 @@ def run_one(case: dict, index: int) -> dict:
         env = perturb.environment(case["env"], s)
         inp = perturb.flight_inputs(fm.FlightInputs.model_validate(case["flight_inputs"]), s)
         var = perturb.variant(s)
+        from . import propulsion
+        ml = propulsion.ml_for(case, s) or case["ml"]           # T21 (MC-06): the run's re-solved motor; else the case's own
         with guard:
             if case.get("engine") == "3dof":
-                r3 = fm.run_3dof(case["design"], case["ml"], case["aero"], env, inp, var)
-                _, sm, _, _, _, _ = fm.summary_3dof(r3, case["design"], case["ml"], inp, float(env["site"]["elevation_m"]))
+                r3 = fm.run_3dof(case["design"], ml, case["aero"], env, inp, var)
+                _, sm, _, _, _, _ = fm.summary_3dof(r3, case["design"], ml, inp, float(env["site"]["elevation_m"]))
             else:
-                fl, built, _ = fm.run_6dof(case["design"], case["ml"], case["aero"], env, inp, var, guard)
+                fl, built, _ = fm.run_6dof(case["design"], ml, case["aero"], env, inp, var, guard)
                 _, sm, _, _, _ = fm.summary_6dof(fl, built, SUMMARY_VARS)
         rec["out"] = {k: _plain(sm.get(k)) for k in OUT_KEYS}
         rec["ok"] = True
@@ -221,10 +223,34 @@ def watchdog_s(case: dict, done_s: list[float]) -> float:
 
 def run_serial(case: dict, indices: list[int], on_result: Callable[[dict], None], cancel: threading.Event | None = None) -> None:
     """In this process, one after another (tests, the CLI). No watchdog: a run here cannot be stopped from outside."""
+    key = case_key(case) if _DRAIN else None
     for i in indices:
         if cancel is not None and cancel.is_set():
             return
+        if key is not None and draining(key):
+            return
         on_result(run_one(case, i))
+
+
+# T21 (MC-09): runs of a case stop being started once its auto-stop has found the stop; the runs in flight finish (no worker is
+# restarted, unlike a cancel). Keyed by the case key, so the T16 closures that start the pool need no new argument.
+_DRAIN: dict[str, threading.Event] = {}
+
+
+def drain_event(key: str) -> threading.Event:
+    ev = _DRAIN.get(key)
+    if ev is None:
+        ev = _DRAIN[key] = threading.Event()
+    return ev
+
+
+def drain_done(key: str) -> None:
+    _DRAIN.pop(key, None)
+
+
+def draining(key: str) -> bool:
+    ev = _DRAIN.get(key)
+    return ev is not None and ev.is_set()
 
 
 def failed_record(index: int, why: str, run_s: float = 0.0) -> dict:
@@ -248,6 +274,8 @@ def run_pool(workers: list, case: dict, case_path: str, key: str, indices: list[
 
     def work(k: int, w) -> None:
         while not cancel.is_set():
+            if draining(key):                                       # T21 (MC-09): auto-stop drains the pool
+                return
             try:
                 i = q.get_nowait()
             except queue.Empty:

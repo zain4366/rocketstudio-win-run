@@ -19,9 +19,10 @@ Mapping to our solid motor inputs (SI on both sides)
                custom. inhibitedEnds: Top = forward, Bottom = aft.
                Conical grains and inverted fins have no equivalent here and are refused by name
                (RIC_UNSUPPORTED_GRAIN), never approximated.
-  nozzle       throat, exit, divergence half angle, efficiency. openMotor also applies fixed
-               throat and skin-friction factors and optional slag and erosion coefficients:
-               these are not imported and the warnings say so.
+  nozzle       throat, exit, divergence half angle, efficiency; the erosion coefficient -> the
+               pressure-linked throat erosion (SOL-12, T21). openMotor also applies fixed throat and
+               skin-friction factors and an optional slag coefficient: these are not imported and
+               the warnings say so.
   config       ambient pressure -> ambient_p_Pa; burnout thrust threshold and map dimension ->
                suggested solver settings (returned beside the inputs, not applied silently).
 """
@@ -268,10 +269,19 @@ def read(data: bytes | str, name: str = "") -> dict[str, Any]:
     nozzle = {"throat_diameter_m": throat, "exit_diameter_m": exit_,
               "half_angle_rad": math.radians(_num(nz, "divAngle", "nozzle", 0.0, 45.0, default=15.0)),
               "efficiency": _num(nz, "efficiency", "nozzle", 1e-3, 1.0, default=1.0)}
-    for key, what in (("slagCoeff", "slag build-up"), ("erosionCoeff", "throat erosion")):
-        v = nz.get(key, 0.0)
-        if isinstance(v, (int, float)) and not isinstance(v, bool) and v != 0:
-            warnings.append(f"nozzle {what} coefficient ({v:g}) not imported: the throat is constant here (SOL-12 comes later)")
+    v = nz.get("slagCoeff", 0.0)
+    if isinstance(v, (int, float)) and not isinstance(v, bool) and v != 0:
+        warnings.append(f"nozzle slag build-up coefficient ({v:g}) not imported: slag is not modelled here (throat erosion is, SOL-12)")
+    v = nz.get("erosionCoeff", 0.0)
+    if isinstance(v, (int, float)) and not isinstance(v, bool) and v != 0:
+        if math.isfinite(float(v)) and 0.0 < float(v) <= 1e-3:
+            # SOL-12 (T21): openMotor's coefficient is the pressure model's rate, m/(s Pa) (V-SOL-12)
+            nozzle["throat_erosion"] = {"material": "other", "model": "pressure", "rate": float(v),
+                                        "source": "openMotor .ric nozzle erosionCoeff (pressure-linked erosion, m/(s Pa))"}
+            warnings.append(f"nozzle throat erosion coefficient {float(v):g} m/(s Pa) imported (pressure-linked erosion, SOL-12); "
+                            "set the throat material on the Solid Motor page")
+        else:
+            warnings.append(f"nozzle throat erosion coefficient ({v:g}) not imported: outside 0 to 1e-3 m/(s Pa)")
     warnings.append("openMotor multiplies thrust by fixed throat-length and skin-friction factors as well as the efficiency "
                     "and divergence factors; only the last two are imported, so thrust here is 1 to 3 % higher for the same motor")
 

@@ -791,6 +791,45 @@
       ],
       "validation": [],
       "notes": "As the solid calibration; a and n from one firing are correlated (multi-firing fits are in the backlog)."
+    },
+    {
+      "method_id": "mc.sobol",
+      "title": "Sensitivity: Sobol first-order and total indices",
+      "module": "mc",
+      "kind": "estimate",
+      "reference": "First order: A. Saltelli et al., Computer Physics Communications 181 (2010) 259-270; total: M. J. W. Jansen, Computer Physics Communications 117 (1999) 35-43; outputs centred on their mean; percentile bootstrap over the base rows; inputs joined by a correlation form one group",
+      "verification": [
+        "V-MC-01",
+        "verify_T21 E1",
+        "verify_T21 S1"
+      ],
+      "validation": [],
+      "notes": "The estimators are checked on the Ishigami function with 65,536 base samples; a project's indices come from far fewer flights: read each one with its 95 % interval."
+    },
+    {
+      "method_id": "mc.split",
+      "title": "Monte Carlo: variance split by source",
+      "module": "mc",
+      "kind": "estimate",
+      "reference": "Least squares of each output on every draw (a linear and a quadratic term each); a source's share = Cov(fitted part, output) / Var(output); the rest (interactions) = 1 - R^2 (ADR-021 decision 7)",
+      "verification": [
+        "verify_T21 M6"
+      ],
+      "validation": [],
+      "notes": "The shares add up to 1 exactly. The motor's part is compared with a linearised estimate (verify_T21 M6). Correlated inputs of two sources share the variance they have in common."
+    },
+    {
+      "method_id": "testdata.erosion.pressure",
+      "title": "Test data: throat erosion coefficient from a static fire",
+      "module": "test_data",
+      "kind": "estimate",
+      "reference": "openMotor's pressure-linked erosion inverted, c_e = (D_post - D_pre) / (2 integral Pc dt); uncertainty from the diameters, the pressure noise and the transducer calibration (GUM)",
+      "verification": [
+        "V-SOL-12",
+        "verify_T21 F1"
+      ],
+      "validation": [],
+      "notes": "Checked on synthetic static fires made by the app's own solver; no published firing with both throat diameters and a readable pressure trace was found (backlog)."
     }
   ]
 }

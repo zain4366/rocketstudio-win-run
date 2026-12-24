@@ -77,13 +77,53 @@ class ParamSetting(AsGiven):
         return self
 
 
+class Correlation(AsGiven):
+    """MC-07 (T21): a rank (Spearman) correlation matrix over single-value inputs (rocketstudio.mc.design)."""
+    model_config = ConfigDict(extra="forbid")
+    ids: list[str] = Field(default_factory=list, max_length=24)
+    matrix: list[list[float]] = Field(default_factory=list, max_length=24)
+
+
+class AutoStop(AsGiven):
+    """MC-09 (T21; PLAN 8.9): stop when apogee and landing distance have settled; N stays the cap. The band is editable."""
+    model_config = ConfigDict(extra="forbid")
+    on: bool = True
+    band: float = Field(0.005, ge=1e-6, le=0.2)
+
+
+class MotorRow(AsGiven):
+    model_config = ConfigDict(extra="forbid")
+    on: bool | None = None
+    sd: float | None = Field(None, ge=0.0, le=1e4)
+
+
+class Propulsion(AsGiven):
+    """MC-06 (T21): the motor rows from Test Data (TST-07, TST-08) and the grain temperature (SOL-11)."""
+    model_config = ConfigDict(extra="forbid")
+    on: bool = True
+    rows: dict[str, MotorRow] | None = None
+
+
+class Sensitivity(AsGiven):
+    """MC-04 (T21): Sobol indices of the Monte Carlo's outputs; N base rows, N (k + 2) runs."""
+    model_config = ConfigDict(extra="forbid")
+    on: bool = True
+    base_runs: int = Field(128, ge=16, le=4096)
+    bootstrap: int = Field(1000, ge=100, le=10000)
+
+
 class McInputs(AsGiven):
-    """MC-01, MC-02: modules.mc.inputs."""
+    """MC-01, MC-02: modules.mc.inputs. T21 adds sampling, correlation, auto_stop, propulsion and sensitivity (absent: T16's)."""
     model_config = ConfigDict(extra="forbid")
     runs: int = Field(PRESETS["default"], ge=RUNS_MIN, le=RUNS_MAX)
     seed: int = Field(42, ge=0, le=2**31 - 1)
     workers: int | None = Field(None, ge=1, le=64)
     parameters: dict[str, ParamSetting] | None = None
+    sampling: Literal["random", "lhs"] | None = None            # MC-07 (T21); None = random (T16)
+    correlation: Correlation | None = None                      # MC-07 (T21)
+    auto_stop: AutoStop | None = None                           # MC-09 (T21)
+    propulsion: Propulsion | None = None                        # MC-06 (T21)
+    sensitivity: Sensitivity | None = None                      # MC-04 (T21)
 
     @field_validator("parameters")
     @classmethod
@@ -97,6 +137,15 @@ class McInputs(AsGiven):
             if s.mode is not None and P.SPECS[k]["items"] != "layers":
                 raise ValueError(f"{k}: mode is for the wind parameters only")
         return v
+
+
+def uses_motor_rows(inputs: Any) -> bool:
+    """T21: the Monte Carlo reads Test Data and the solid motor's inputs only when its motor rows are on (MC-06)."""
+    try:
+        p = (inputs or {}).get("propulsion")
+        return isinstance(p, dict) and p.get("on", True) is not False
+    except AttributeError:
+        return False
 
 
 def hash_view(inputs: dict) -> dict:
@@ -148,7 +197,54 @@ def build_case(upstream: dict, inputs: McInputs) -> dict:
     rows = P.resolve({k: v.model_dump(mode="python") for k, v in (inputs.parameters or {}).items()}, nom)
     case = {"version": 1, "seed": int(inputs.seed), "engine": finp.get("engine", "6dof"), "rows": rows, "design": design, "ml": ml,
             "aero": aero, "env": env, "flight_inputs": finp, "device_ids": nom["device_ids"], "n_layers": len(env["wind"]["levels"])}
+    _t21_case(case, upstream, inputs)
     return runner._plain(case)
+
+
+def _t21_case(case: dict, upstream: dict, inputs: McInputs) -> None:
+    """T21 (MC-06, MC-07): motor rows, the motor block, the design (Latin hypercube, correlation). Nothing is added for a
+    Monte Carlo with T16's settings, so its case, key and runs stay T16's (verify_T21 D1)."""
+    from ..core.modules import ModuleError
+    from . import design as D
+    from . import propulsion as PR
+    motor_corr = None
+    if inputs.propulsion is not None and inputs.propulsion.on:
+        ins = (upstream.get("_inputs") or {}).get("solid")
+        given = inputs.propulsion.model_dump(mode="python")
+        mrows, motor_corr, notes = PR.rows(upstream.get("test_data"), ins, upstream.get("solid"), given)
+        case["motor_notes"] = notes
+        if mrows:
+            case["rows"] = case["rows"] + mrows
+            if any(r["on"] for r in mrows):
+                blk = PR.case_block(ins, upstream.get("solid") or {})
+                rr = next((r for r in mrows if r["id"] == "motor_rate"), None)
+                if rr is not None:
+                    blk["x_ref_Pa"] = rr["x_ref_Pa"]
+                case["propulsion"] = blk
+    if motor_corr and case.get("propulsion"):
+        on = {r["id"]: r for r in case["rows"] if r["id"].startswith("motor_") and r.get("on")}
+        ids = [i for i in motor_corr["ids"] if i in on]
+        if len(ids) >= 2:
+            idx = [motor_corr["ids"].index(i) for i in ids]
+            import numpy as np
+            Pm = np.asarray(motor_corr["pearson"], dtype=float)[np.ix_(idx, idx)]
+            case["motor_block"] = {"ids": ids, "pearson": Pm.tolist(), "L": D._sqrt_psd(Pm).tolist(), "sd": [float(on[i]["sd"]) for i in ids],
+                                   "lo": [on[i].get("min_delta") for i in ids], "hi": [on[i].get("max_delta") for i in ids],
+                                   "from": motor_corr.get("from")}
+    user_corr = inputs.correlation.model_dump(mode="python") if inputs.correlation is not None and inputs.correlation.ids else None
+    corr = user_corr
+    cols = D.columns(case["rows"], case["n_layers"], case["device_ids"])
+    try:
+        D.check_block(corr, (case.get("motor_block") or {}).get("ids"))
+        D.validate(corr, cols)
+    except D.DesignError as exc:
+        raise ModuleError(exc.code, exc.message, exc.why, exc.fix, "correlation") from None
+    samp = inputs.sampling or "random"
+    if samp == "lhs" or corr:
+        spec = {"kind": "matrix", "N": int(inputs.runs), "sampling": samp, "correlation": corr}
+        spec["key"] = runner.case_key({"rows": case["rows"], "seed": case["seed"], "n_layers": case["n_layers"],
+                                       "device_ids": case["device_ids"], "mc_design": spec, "motor_block": case.get("motor_block")})
+        case["mc_design"] = spec
 
 
 # ----------------------------------------------------------------------------- runs <-> values
@@ -209,8 +305,7 @@ def method(engine: str, rocketpy_version: str | None) -> dict:
             "sampling": "independent draws, one stream per run and parameter (PCG64); per-run seed = hash(master seed, run index)",
             "statistics": "sample mean and standard deviation (n - 1), linear percentiles; ellipses of Mahalanobis radius 1, 2, 3 "
                           "and 2.4477 from the landing points' own mean and covariance (2-D Gaussian: 39.35, 86.47, 98.89, 95 %)",
-            "effects_left_out": ["correlated inputs and Latin hypercube sampling (T21)", "sensitivity (T21)", "motor uncertainty from "
-                                 "test data and grain temperature (T21)"] + [x for x in m6["effects_left_out"] if "dispersion" not in x],
+            "effects_left_out": [x for x in m6["effects_left_out"] if "dispersion" not in x],
             "known_issues": list(m6["known_issues"]) if engine == "6dof" else []}
 
 
@@ -316,24 +411,40 @@ def card_sigmas(values: dict | None) -> dict:
 def solve(inputs: Any, upstream: dict, settings: dict, ctx: Any):
     """MC-01..MC-03, MC-08 through the pipeline. The runs fly on ctx.mc_runner (the sidecar's warm pool, or a tool's pool)
     when the context has one, else here, one after another. ctx.mc_previous: runs of an earlier result of the same case
-    (resume, extend); ctx.mc_cancel: an Event that stops the Monte Carlo and keeps what it has flown."""
+    (resume, extend); ctx.mc_cancel: an Event that stops the Monte Carlo and keeps what it has flown.
+    T21: the auto-stop (MC-09) watches the runs in index order and drains the pool at the stop; the variance split by source
+    (MC-06); the sensitivity runs (MC-04) after the Monte Carlo's own."""
     from ..core.modules import SolverOutput
+    from . import autostop
     inp = inputs if isinstance(inputs, McInputs) else McInputs.model_validate(inputs or {})
     case = build_case(upstream, inp)
     key = runner.case_key(case)
     prev = getattr(ctx, "mc_previous", None) or {}
     n = int(inp.runs)
     records = {i: r for i, r in prev.items() if i < n} if getattr(ctx, "mc_previous_key", None) == key else {}
-    todo = [i for i in range(n) if i not in records]
     cancel = getattr(ctx, "mc_cancel", None) or threading.Event()
     lock = threading.Lock()
     t0 = time.perf_counter()
     reused = len(records)
+    cfg = autostop.settings(inp.auto_stop.model_dump(mode="python") if inp.auto_stop is not None else None)
+    watch = autostop.Watch(cfg) if cfg else None
+    drain = runner.drain_event(key) if cfg else None
+    if watch is not None:
+        for i in sorted(records):
+            if watch.feed(records[i]):
+                break
+        if watch.stop:
+            drain.set()
+    todo = [i for i in range(n) if i not in records and not (watch is not None and watch.stop and i >= watch.stop[1])]
 
     def on_result(r: dict) -> None:
         with lock:
+            if watch is not None and watch.stop and int(r["index"]) >= watch.stop[1]:
+                return                                          # flown after the stop: not kept (MC-09)
             records[int(r["index"])] = r
             k = len(records)
+            if watch is not None and not watch.stop and watch.feed(r):
+                drain.set()
         cb = getattr(ctx, "mc_on_result", None)
         if cb:
             cb(r, k, n)
@@ -341,25 +452,161 @@ def solve(inputs: Any, upstream: dict, settings: dict, ctx: Any):
             el = time.perf_counter() - t0
             done_now = k - reused
             eta = el / done_now * (n - k) if done_now > 0 else None
-            ctx.progress(k / n, f"{k} of {n} runs" + (f" · about {eta / 60:.1f} min left" if eta and eta >= 60 else
-                                                      f" · about {eta:.0f} s left" if eta is not None else ""))
+            ctx.progress(min(k / n, 0.999) if inp.sensitivity is not None and inp.sensitivity.on else k / n,
+                         f"{k} of {n} runs" + (f" · about {eta / 60:.1f} min left" if eta and eta >= 60 else
+                                               f" · about {eta:.0f} s left" if eta is not None else ""))
         if ctx is not None and getattr(ctx, "cancelled", False):
             cancel.set()
 
     run = getattr(ctx, "mc_runner", None)
     st: dict = {}
-    if todo:
-        if run is not None:
-            st = run(case, todo, on_result, cancel) or {}
-        else:
-            runner.run_serial(case, todo, on_result, cancel)
+    try:
+        if todo:
+            if run is not None:
+                st = run(case, todo, on_result, cancel) or {}
+            else:
+                runner.run_serial(case, todo, on_result, cancel)
+    finally:
+        if drain is not None:
+            runner.drain_done(key)
+    stop = watch.stop if watch is not None else None
+    n_kept = stop[1] if stop else n
+    if stop:
+        records = {i: r for i, r in records.items() if i < n_kept}
     workers = getattr(ctx, "mc_workers", None) if run is not None else 0
     from ..flight.module import engines as _fe
-    v = assemble(case, records, n, cancelled=cancel.is_set() and len(records) < n, wall_s=time.perf_counter() - t0, workers=workers,
-                 lost=st.get("lost"), fv=upstream.get("flight"), rocketpy_version=_fe().get("rocketpy"))
+    v = assemble(case, records, n_kept, cancelled=cancel.is_set() and len(records) < n_kept, wall_s=time.perf_counter() - t0,
+                 workers=workers, lost=st.get("lost"), fv=upstream.get("flight"), rocketpy_version=_fe().get("rocketpy"))
     v["timing"]["reused_runs"] = reused
     v["timing"]["watchdog_stops"] = int(st.get("watchdog") or 0)
+    _t21_values(v, case, inp, records, n, cfg, stop)
+    if inp.sensitivity is not None and inp.sensitivity.on and not cancel.is_set():
+        v["sensitivity"] = sensitivity_run(case, inp, ctx, cancel, (getattr(ctx, "mc_previous_values", None) or {}).get("sensitivity"))
+        if v["sensitivity"].get("warnings"):
+            v["warnings"] += v["sensitivity"]["warnings"]
     return SolverOutput(values=v, warnings=list(v["warnings"]))
+
+
+def _t21_values(v: dict, case: dict, inp: McInputs, records: dict, cap: int, cfg: dict | None, stop) -> None:
+    """T21 additions to the result (absent for a T16 Monte Carlo: verify_T21 D1)."""
+    from . import autostop
+    from . import propulsion as PR
+    if cfg is not None:
+        v["runs_requested"] = int(cap)
+        v["autostop"] = autostop.mark(cfg, stop, cap)
+        v["convergence"]["stop"] = {"k": stop[0], "runs": stop[1]} if stop else None
+        v["complete"] = bool(stop) or v["complete"]
+        if stop:
+            v["warnings"] = [w for w in v["warnings"] if not w.endswith("runs flown") and " runs flown" not in w]
+            v["warnings"].append(f"auto-stop: apogee and landing distance settled after {stop[0]} runs (band "
+                                 f"{cfg['band'] * 100:g} %, run {stop[1]} of the cap {cap})")
+    if case.get("mc_design"):
+        d = case["mc_design"]
+        v["mc_design"] = {"sampling": d.get("sampling", "random"), "correlation": d.get("correlation"), "N": d.get("N")}
+        if d.get("sampling") == "lhs":
+            v["method"]["sampling"] = ("Latin hypercube: one sample in each of N equal-probability strata of every input (ADR-021 "
+                                       "decision 2)")
+            if stop:
+                v["warnings"].append("the Latin hypercube was built for the cap N; stopped early, the runs kept are not stratified")
+        if d.get("correlation"):
+            v["method"]["correlation"] = ("Iman-Conover rank correlation (van der Waerden scores, Cholesky correction); the marginals "
+                                          "are unchanged (ADR-021 decision 3)")
+    if case.get("motor_notes") is not None:
+        v["motor_rows"] = {"rows": [r for r in case["rows"] if r["id"].startswith("motor_")], "notes": case["motor_notes"],
+                           "block": {k: (case.get("motor_block") or {}).get(k) for k in ("ids", "pearson", "from")} if case.get("motor_block") else None}
+        v["warnings"] += [f"motor rows: {x}" for x in case["motor_notes"]]
+    ok = [records[i] for i in sorted(records) if records[i].get("ok")]
+    sp = PR.split(ok)
+    if sp:
+        for o, b in sp.items():
+            lab, unit = OUT_TEXT.get(o, (o, ""))
+            b["text"] = PR.split_text(lab, unit, b, "motor")
+        v["split"] = sp
+
+
+OUT_TEXT = {"apogee_agl_m": ("apogee", "m"), "landing_distance_m": ("landing distance", "m"), "max_speed_m_s": ("max speed", "m/s"),
+            "max_mach": ("max Mach", ""), "rail_exit_speed_m_s": ("rail-exit speed", "m/s"), "flight_time_s": ("flight time", "s")}
+SENS_OUTPUTS = ("apogee_agl_m", "landing_distance_m", "max_speed_m_s", "max_mach", "rail_exit_speed_m_s", "min_stability_margin_cal",
+                "flight_time_s", "impact_speed_m_s")
+
+
+def sensitivity_case(case: dict, inp: McInputs) -> tuple[dict, list[list[str]]]:
+    """The Sobol design's case (MC-04): the Monte Carlo's own case with design "sobol" (groups: rocketstudio.mc.design.groups)."""
+    from . import design as D
+    corr = (case.get("mc_design") or {}).get("correlation")
+    cols = D.columns(case["rows"], case["n_layers"], case["device_ids"])
+    from . import propulsion as PR
+    mb = case.get("motor_block")
+    groups = D.groups(cols, PR.merge_corr(corr, {"ids": mb["ids"], "matrix": mb["pearson"]} if mb else None))
+    nb = int(inp.sensitivity.base_runs)
+    c = {k: v for k, v in case.items() if k != "mc_design"}
+    spec = {"kind": "sobol", "N": nb, "groups": groups, "correlation": corr}
+    spec["key"] = runner.case_key({"rows": case["rows"], "seed": case["seed"], "n_layers": case["n_layers"],
+                                   "device_ids": case["device_ids"], "mc_design": spec, "motor_block": mb})
+    c["mc_design"] = spec
+    return c, groups
+
+
+def sensitivity_run(case: dict, inp: McInputs, ctx: Any, cancel: threading.Event, prev: dict | None) -> dict:
+    """MC-04: fly the Sobol design and estimate the indices of every output (UX-MC4's tornado, table and scatter)."""
+    from . import design as D
+    from . import sobol
+    sc, groups = sensitivity_case(case, inp)
+    nb = int(inp.sensitivity.base_runs)
+    names = ["+".join(g) for g in groups]
+    total = nb * (len(groups) + 2)
+    skey = runner.case_key(sc)
+    recs: dict[int, dict] = {}
+    if prev and prev.get("key") == skey:
+        R = prev.get("runs") or {}
+        for j, i in enumerate(R.get("index") or []):
+            recs[int(i)] = {"index": int(i), "ok": bool(R["ok"][j]), "out": {o: R["out"][o][j] for o in R.get("out") or {}}}
+    todo = [i for i in range(total) if i not in recs]
+    lock = threading.Lock()
+    t0 = time.perf_counter()
+
+    def on_result(r: dict) -> None:
+        with lock:
+            recs[int(r["index"])] = {"index": int(r["index"]), "ok": bool(r.get("ok")),
+                                     "out": {o: (r.get("out") or {}).get(o) for o in SENS_OUTPUTS} if r.get("ok") else {}}
+            k = len(recs)
+        if ctx is not None and hasattr(ctx, "progress"):
+            el = time.perf_counter() - t0
+            ctx.progress(min(0.999, k / total), f"sensitivity: {k} of {total} runs" + (f" · about {el / max(k - (total - len(todo)), 1) * (total - k):.0f} s left" if k < total else ""))
+        if ctx is not None and getattr(ctx, "cancelled", False):
+            cancel.set()
+
+    run = getattr(ctx, "mc_runner", None)
+    if todo:
+        if run is not None:
+            run(sc, todo, on_result, cancel)
+        else:
+            runner.run_serial(sc, todo, on_result, cancel)
+    warns = []
+    if len(recs) < total:
+        warns.append(f"sensitivity: {len(recs)} of {total} runs flown (cancelled); the indices use the complete base rows only")
+    outs = sobol.from_runs(recs, nb, names, SENS_OUTPUTS, bootstrap=int(inp.sensitivity.bootstrap), seed=int(case["seed"]))
+    failed = sum(1 for r in recs.values() if not r["ok"])
+    if failed:
+        warns.append(f"sensitivity: {failed} of {len(recs)} runs failed; their base rows are left out")
+    cols, VA, _ = D.cached("sa|" + sc["mc_design"]["key"], lambda: D.matrix(sc["rows"], int(sc["seed"]), nb, sc["n_layers"],
+                                                                          sc["device_ids"], corr=sc["mc_design"]["correlation"], tag="sobol-A|",
+                                                                          block=sc.get("motor_block")))
+    scatter_x = {D.col_key(p, it): [float(x) for x in VA[:, c]] for c, (p, it, _) in enumerate(cols)}
+    idx = sorted(recs)
+    runs = {"index": idx, "ok": [recs[i]["ok"] for i in idx], "out": {o: [recs[i]["out"].get(o) for i in idx] for o in SENS_OUTPUTS}}
+    dropped = max((b.get("dropped") or 0) for b in outs.values()) if outs else nb
+    import hashlib
+    import json as _json
+    dig = hashlib.sha256(_json.dumps([runs, outs], sort_keys=True, separators=(",", ":"), allow_nan=True).encode()).hexdigest()
+    return {"key": skey, "N": nb, "runs_total": total, "runs_done": len(recs), "groups": groups, "inputs": names,
+            "outputs": outs, "level": sobol.LEVEL, "bootstrap": int(inp.sensitivity.bootstrap), "dropped": int(dropped),
+            "estimators": sobol.ESTIMATORS, "scatter": {"x": scatter_x, "columns": [{"key": D.col_key(p, it), "input": p,
+                                                                                         "group": next(nm for g, nm in zip(groups, names) if p in g)}
+                                                                                        for p, it, _ in cols]},
+            "runs": runs, "digest": dig, "warnings": warns,
+            "method": "Sobol indices (Saltelli 2010 first order, Jansen 1999 total) from N (k + 2) flights of the Monte Carlo's "
+                      "inputs; inputs joined by a correlation form one group; 95 % percentile bootstrap intervals (ADR-021 decision 1)"}
 
 
 def engines() -> dict[str, str]:

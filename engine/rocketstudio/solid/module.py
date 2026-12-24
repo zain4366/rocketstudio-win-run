@@ -11,7 +11,8 @@ Project inputs (modules.solid.inputs)
                combustion_efficiency, thermo_pressure_Pa (None: burn-average)
   segments     forward to aft: shape, outer_diameter_m, length_m, the shape's own dimensions,
                inhibited {forward, aft, port}
-  nozzle       throat_diameter_m, exit_diameter_m, half_angle_rad, efficiency
+  nozzle       throat_diameter_m, exit_diameter_m, half_angle_rad, efficiency, throat_erosion {material, model, rate,
+               source} (SOL-12, T21; absent = no erosion)
   ambient_p_Pa, grain_temperature {nominal_K, delta_K}, free_volume_m3, igniter {mass_kg, burn_time_s}
   case         inner_diameter_m, wall_thickness_m, material, yield_strength_Pa, ultimate_strength_Pa,
                strength_factor, sf_target, sf_warn, density_kg_m3, retention {...}
@@ -32,7 +33,7 @@ from __future__ import annotations
 import math
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, model_serializer, model_validator
 
 from ..core.modules import SolverOutput
 
@@ -127,17 +128,33 @@ class Segment(_M):
         return d
 
 
+class ThroatErosion(_M):
+    """SOL-12 (T21; rocketstudio.solid.erosion): the throat insert's erosion. rate 0 = no erosion."""
+    material: Literal["graphite", "phenolic", "steel", "aluminium", "copper", "ceramic", "other"] = "graphite"
+    model: Literal["pressure", "constant"] = "pressure"
+    rate: float = Field(0.0, ge=0, le=1e-3)
+    source: str = Field("", max_length=600)
+
+
 class NozzleIn(_M):
     throat_diameter_m: float = Field(gt=0)
     exit_diameter_m: float = Field(gt=0)
     half_angle_rad: float = Field(math.radians(15.0), ge=0, le=math.radians(45.0))
     efficiency: float = Field(1.0, gt=0, le=1.0)
+    throat_erosion: ThroatErosion | None = None          # SOL-12 (T21); left out of the dump when absent (old projects unchanged)
 
     @model_validator(mode="after")
     def _exit(self):
         if self.exit_diameter_m < self.throat_diameter_m:
             raise ValueError("exit_diameter_m must not be smaller than throat_diameter_m")
         return self
+
+    @model_serializer(mode="wrap")
+    def _drop_absent(self, handler):
+        d = handler(self)
+        if isinstance(d, dict) and d.get("throat_erosion") is None:
+            d.pop("throat_erosion", None)
+        return d
 
 
 class GrainTemperature(_M):

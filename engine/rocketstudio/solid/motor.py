@@ -243,6 +243,8 @@ def simulate_all(d: Mapping[str, Any], geo: burnback.MotorGeometry, s: Mapping[s
               ignition_fraction=float(s["ignition_fraction"]), burn_end_fraction=float(s["burn_end_fraction"]),
               separation_ratio=float(s["separation_ratio"]), igniter_mass=float(ign.get("mass_kg", 0.0)),
               igniter_time=float(ign.get("burn_time_s", 0.05)), cancel=cancel)
+    if d["nozzle"].get("throat_erosion"):
+        kw["erosion"] = dict(d["nozzle"]["throat_erosion"])      # SOL-12 (T21); absent: kw as before
     rho = float(prop["density_kg_m3"])
     runs: dict[str, ballistics.Result] = {}
     if progress is not None:
@@ -309,7 +311,10 @@ def run(d: Mapping[str, Any], settings: Mapping[str, Any] | None = None, ctx: An
     values["nozzle"] = {"throat_diameter_m": nozzle.throat_diameter, "exit_diameter_m": float(d["nozzle"]["exit_diameter_m"]),
                         "half_angle_rad": nozzle.half_angle, "efficiency": float(d["nozzle"].get("efficiency", 1.0)),
                         "inlet_diameter_m": max(t.seg["outer_diameter_m"] for t in geo.segments)}
-    values["nominal"] = dict(nominal.summary, curves=_curves(nominal, STORED_CHANNELS))
+    if "throat_erosion" in nominal.summary:                       # SOL-12 (T21)
+        values["nozzle"]["throat_erosion"] = dict(nominal.summary["throat_erosion"])
+    erosion_ch = ("throat_diameter_m", "throat_area_m2") if "throat_diameter_m" in nominal.channels else ()   # SOL-12 (T21)
+    values["nominal"] = dict(nominal.summary, curves=_curves(nominal, STORED_CHANNELS + erosion_ch))
     temp: dict[str, Any] = {"T_nominal_K": sim["T_nominal_K"], "delta_K": sim["delta_K"],
                             "sigma_p_per_K": law.sigma_p if law.sigma_given else None,
                             "pi_K_per_K": law.pi_k(nominal.summary["pc_average_Pa"]) if law.sigma_given else None,
@@ -346,7 +351,11 @@ def run(d: Mapping[str, Any], settings: Mapping[str, Any] | None = None, ctx: An
         if grain_od > d["case"]["inner_diameter_m"] * (1 + 1e-9):
             warnings.append(f"grain outer diameter {grain_od * 1e3:.2f} mm is larger than the case inner diameter "
                             f"{d['case']['inner_diameter_m'] * 1e3:.2f} mm")
-    li, delivered, notes = delivered_block(gas, nozzle, nominal.summary, sim["ambient_p_Pa"], d.get("losses") or {})
+    extras = d.get("losses") or {}
+    if "throat_erosion" in nominal.summary and not extras.get("throat_diameter_mean_m"):
+        # SOL-12 (T21): the PRP-08 erosion term uses the solved throat history's mean diameter
+        extras = dict(extras, throat_diameter_mean_m=nominal.summary["throat_erosion"]["throat_diameter_mean_m"])
+    li, delivered, notes = delivered_block(gas, nozzle, nominal.summary, sim["ambient_p_Pa"], extras)
     values["loss_inputs"] = li
     values["delivered"] = delivered
     warnings += notes

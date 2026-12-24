@@ -111,7 +111,7 @@ def test_preview_and_export_routes(box):
     assert st == 200 and p["doc"]["sections"] and p["pages"] >= 1
     nums = {n["key"]: n["text"] for n in p["doc"]["numbers"]}
     from rocketstudio import reports
-    r = reports.build("flight", box.sc, {})
+    r = reports.build("flight", box.sc, {"now": nums["meta.date"]})      # the preview's minute: the clock may pass one between the two
     assert nums == {m["key"]: m["text"] for m in r["manifest"]}, "the preview prints the PDF's numbers"
 
 

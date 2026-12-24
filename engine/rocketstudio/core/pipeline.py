@@ -120,6 +120,10 @@ def _solve_one(project: Any, mid: str, reg: Registry, store: Any, use_cache: boo
     up = state.upstream_hashes(project, mid, reg, memo)
     upstream_values = {d: project.results[d].values for d in up
                        if d in project.results and project.results[d].status == "solved"}
+    if spec.reads_inputs is not None:                  # T21: inputs of the modules the solver reads (MC-06); none: unchanged
+        wanted = [m for m in spec.reads_inputs(project.modules[mid].inputs or {}) if m in project.modules]
+        if wanted:
+            upstream_values = dict(upstream_values, _inputs={m: state.normalised_inputs(project, m, reg) for m in wanted})
     settings_used = dict(project.settings.solver.get(mid, {}) or {})
     settings_used.update(settings or {})
     t0 = time.perf_counter()
