@@ -1,0 +1,2245 @@
+{
+ "source": "github-windows",
+ "date": "2026-12-24T07:30:05",
+ "code_hash": "0fb86f25b5ac51a675136112ea7c2b2790ddbb9f237c94698baa8c278a296992",
+ "rows": [
+  {
+   "file": "3D printable nose cone and fins.ork",
+   "config": "da326836-0959-4c94-bcd5-49dee07235a4",
+   "config_name": "[A8-3]",
+   "default": false,
+   "sha256": "f7805f774a5374b09a05332b945e154690da317025f8ece644786e0154ebc3dd",
+   "ours_cp_m": 0.2608495265760286,
+   "or_cp_m": 0.2608497500776432,
+   "cp_rel_length": -6.313604932333456e-07,
+   "ours_cna": 12.125807638358069,
+   "or_cna": 12.125807638358063,
+   "ours_ref_m": 0.024790399999999997,
+   "or_ref_m": 0.024790399999999997,
+   "ours_margin_cal": 1.088249580262597,
+   "or_margin_cal": 1.0890350600271488,
+   "margin_diff_cal": -0.0007854797645516776,
+   "ours_cg_m": 0.23387138418148673,
+   "length_m": 0.3539999999999999
+  },
+  {
+   "file": "3D printable nose cone and fins.ork",
+   "config": "05896b5a-71a7-48ac-b7ae-eadeb267975b",
+   "config_name": "[B6-4]",
+   "default": true,
+   "sha256": "f7805f774a5374b09a05332b945e154690da317025f8ece644786e0154ebc3dd",
+   "ours_cp_m": 0.2608495265760286,
+   "or_cp_m": 0.2608497500776432,
+   "cp_rel_length": -6.313604932333456e-07,
+   "ours_cna": 12.125807638358069,
+   "or_cna": 12.125807638358063,
+   "ours_ref_m": 0.024790399999999997,
+   "or_ref_m": 0.024790399999999997,
+   "ours_margin_cal": 1.0207224693095425,
+   "or_margin_cal": 1.0214727584762873,
+   "margin_diff_cal": -0.0007502891667447997,
+   "ours_cg_m": 0.23554540827285733,
+   "length_m": 0.3539999999999999
+  },
+  {
+   "file": "3D printable nose cone and fins.ork",
+   "config": "b13e8ca2-f54d-4ca8-9b23-06c6c9eb237a",
+   "config_name": "[C6-3]",
+   "default": false,
+   "sha256": "f7805f774a5374b09a05332b945e154690da317025f8ece644786e0154ebc3dd",
+   "ours_cp_m": 0.2608495265760286,
+   "or_cp_m": 0.2608497500776432,
+   "cp_rel_length": -6.313604932333456e-07,
+   "ours_cna": 12.125807638358069,
+   "or_cna": 12.125807638358063,
+   "ours_ref_m": 0.024790399999999997,
+   "or_ref_m": 0.024790399999999997,
+   "ours_margin_cal": 0.8592713549971837,
+   "or_margin_cal": 0.8599407946458764,
+   "margin_diff_cal": -0.0006694396486927046,
+   "ours_cg_m": 0.23954784597710643,
+   "length_m": 0.3539999999999999
+  },
+  {
+   "file": "3D printable nose cone and fins.ork",
+   "config": "e1dc7488-77c0-403a-b54f-c01db07aba2f",
+   "config_name": "[C6-5]",
+   "default": false,
+   "sha256": "f7805f774a5374b09a05332b945e154690da317025f8ece644786e0154ebc3dd",
+   "ours_cp_m": 0.2608495265760286,
+   "or_cp_m": 0.2608497500776432,
+   "cp_rel_length": -6.313604932333456e-07,
+   "ours_cna": 12.125807638358069,
+   "or_cna": 12.125807638358063,
+   "ours_ref_m": 0.024790399999999997,
+   "or_ref_m": 0.024790399999999997,
+   "ours_margin_cal": 0.8592713549971837,
+   "or_margin_cal": 0.8599407946458764,
+   "margin_diff_cal": -0.0006694396486927046,
+   "ours_cg_m": 0.23954784597710643,
+   "length_m": 0.3539999999999999
+  },
+  {
+   "file": "3D printable nose cone and fins.ork",
+   "config": "5d9a2765-395d-4d9c-9678-38eed0988c72",
+   "config_name": "[C6-7]",
+   "default": false,
+   "sha256": "f7805f774a5374b09a05332b945e154690da317025f8ece644786e0154ebc3dd",
+   "ours_cp_m": 0.2608495265760286,
+   "or_cp_m": 0.2608497500776432,
+   "cp_rel_length": -6.313604932333456e-07,
+   "ours_cna": 12.125807638358069,
+   "or_cna": 12.125807638358063,
+   "ours_ref_m": 0.024790399999999997,
+   "or_ref_m": 0.024790399999999997,
+   "ours_margin_cal": 0.8592713549971837,
+   "or_margin_cal": 0.8599407946458764,
+   "margin_diff_cal": -0.0006694396486927046,
+   "ours_cg_m": 0.23954784597710643,
+   "length_m": 0.3539999999999999
+  },
+  {
+   "file": "A simple model rocket.ork",
+   "config": "da326836-0959-4c94-bcd5-49dee07235a4",
+   "config_name": "[A8-3]",
+   "default": false,
+   "sha256": "53369c1707ca2f7959c0a2df2ef5af5d508806c7d0d3010026843905de18f4ae",
+   "ours_cp_m": 0.3197685789066895,
+   "or_cp_m": 0.3197688053381357,
+   "cp_rel_length": -5.322789049098378e-07,
+   "ours_cna": 11.970173152706648,
+   "or_cna": 11.970173152706643,
+   "ours_ref_m": 0.025,
+   "or_ref_m": 0.025,
+   "ours_margin_cal": 2.871179273145341,
+   "or_margin_cal": 2.8720015795814113,
+   "margin_diff_cal": -0.0008223064360701748,
+   "ours_cg_m": 0.247989097078056,
+   "length_m": 0.42539999999999994
+  },
+  {
+   "file": "A simple model rocket.ork",
+   "config": "05896b5a-71a7-48ac-b7ae-eadeb267975b",
+   "config_name": "[B4-4]",
+   "default": false,
+   "sha256": "53369c1707ca2f7959c0a2df2ef5af5d508806c7d0d3010026843905de18f4ae",
+   "ours_cp_m": 0.3197685789066895,
+   "or_cp_m": 0.3197688053381357,
+   "cp_rel_length": -5.322789049098378e-07,
+   "ours_cna": 11.970173152706648,
+   "or_cna": 11.970173152706643,
+   "ours_ref_m": 0.025,
+   "or_ref_m": 0.025,
+   "ours_margin_cal": 2.681059785388291,
+   "or_margin_cal": 2.681823362426472,
+   "margin_diff_cal": -0.0007635770381808626,
+   "ours_cg_m": 0.25274208427198225,
+   "length_m": 0.42539999999999994
+  },
+  {
+   "file": "A simple model rocket.ork",
+   "config": "b13e8ca2-f54d-4ca8-9b23-06c6c9eb237a",
+   "config_name": "[C6-3]",
+   "default": false,
+   "sha256": "53369c1707ca2f7959c0a2df2ef5af5d508806c7d0d3010026843905de18f4ae",
+   "ours_cp_m": 0.3197685789066895,
+   "or_cp_m": 0.3197688053381357,
+   "cp_rel_length": -5.322789049098378e-07,
+   "ours_cna": 11.970173152706648,
+   "or_cna": 11.970173152706643,
+   "ours_ref_m": 0.025,
+   "or_ref_m": 0.025,
+   "ours_margin_cal": 2.3975796260465643,
+   "or_margin_cal": 2.3982597168680275,
+   "margin_diff_cal": -0.0006800908214632528,
+   "ours_cg_m": 0.2598290882555254,
+   "length_m": 0.42539999999999994
+  },
+  {
+   "file": "A simple model rocket.ork",
+   "config": "e1dc7488-77c0-403a-b54f-c01db07aba2f",
+   "config_name": "[C6-5]",
+   "default": true,
+   "sha256": "53369c1707ca2f7959c0a2df2ef5af5d508806c7d0d3010026843905de18f4ae",
+   "ours_cp_m": 0.3197685789066895,
+   "or_cp_m": 0.3197688053381357,
+   "cp_rel_length": -5.322789049098378e-07,
+   "ours_cna": 11.970173152706648,
+   "or_cna": 11.970173152706643,
+   "ours_ref_m": 0.025,
+   "or_ref_m": 0.025,
+   "ours_margin_cal": 2.3975796260465643,
+   "or_margin_cal": 2.3982597168680275,
+   "margin_diff_cal": -0.0006800908214632528,
+   "ours_cg_m": 0.2598290882555254,
+   "length_m": 0.42539999999999994
+  },
+  {
+   "file": "A simple model rocket.ork",
+   "config": "5d9a2765-395d-4d9c-9678-38eed0988c72",
+   "config_name": "[C6-7]",
+   "default": false,
+   "sha256": "53369c1707ca2f7959c0a2df2ef5af5d508806c7d0d3010026843905de18f4ae",
+   "ours_cp_m": 0.3197685789066895,
+   "or_cp_m": 0.3197688053381357,
+   "cp_rel_length": -5.322789049098378e-07,
+   "ours_cna": 11.970173152706648,
+   "or_cna": 11.970173152706643,
+   "ours_ref_m": 0.025,
+   "or_ref_m": 0.025,
+   "ours_margin_cal": 2.3975796260465643,
+   "or_margin_cal": 2.3982597168680275,
+   "margin_diff_cal": -0.0006800908214632528,
+   "ours_cg_m": 0.2598290882555254,
+   "length_m": 0.42539999999999994
+  },
+  {
+   "file": "ARC payload rocket.ork",
+   "config": "c2a3649d-3248-44e0-a5be-d50d73490c56",
+   "config_name": "[None; F50T-9]",
+   "default": true,
+   "sha256": "3f6be2f1c6a7228f988471fb7707fc34afb67e209e646d1d13302e33cef2b026",
+   "ours_cp_m": 0.7863748283656169,
+   "or_cp_m": 0.7863417400186605,
+   "cp_rel_length": 3.101644821556712e-05,
+   "ours_cna": 8.324989010688302,
+   "or_cna": 8.3249890106883,
+   "ours_ref_m": 0.0563118,
+   "or_ref_m": 0.0563118,
+   "ours_margin_cal": 2.6478426628115663,
+   "or_margin_cal": 2.6472378084765342,
+   "margin_diff_cal": 0.0006048543350321012,
+   "ours_cg_m": 0.6372700419059045,
+   "length_m": 1.066799999999999
+  },
+  {
+   "file": "Airstart timing.ork",
+   "config": "99b8d6a6-1379-4621-8b01-5d6dd55d686f",
+   "config_name": "[3× I211W-P, K550W-P]",
+   "default": false,
+   "sha256": "254f5251fbd66540c5b8529e10edb20edc851ed87528d59ea8f7779c3a2c5f40",
+   "ours_cp_m": 1.5428778697068972,
+   "or_cp_m": 1.542627668209391,
+   "cp_rel_length": 9.749872414319106e-05,
+   "ours_cna": 5.121598306361627,
+   "or_cna": 5.1215983063616255,
+   "ours_ref_m": 0.19486879999999998,
+   "or_ref_m": 0.19486879999999998,
+   "ours_margin_cal": 1.4780389630139652,
+   "or_margin_cal": 1.4767485090127543,
+   "margin_diff_cal": 0.0012904540012108612,
+   "ours_cg_m": 1.2548541906311215,
+   "length_m": 2.5662027857806846
+  },
+  {
+   "file": "Airstart timing.ork",
+   "config": "bbf39580-3dab-4987-9c86-4b3932934a28",
+   "config_name": "Airstart @2s",
+   "default": false,
+   "sha256": "254f5251fbd66540c5b8529e10edb20edc851ed87528d59ea8f7779c3a2c5f40",
+   "ours_cp_m": 1.5428778697068972,
+   "or_cp_m": 1.542627668209391,
+   "cp_rel_length": 9.749872414319106e-05,
+   "ours_cna": 5.121598306361627,
+   "or_cna": 5.1215983063616255,
+   "ours_ref_m": 0.19486879999999998,
+   "or_ref_m": 0.19486879999999998,
+   "ours_margin_cal": 1.4780389630139652,
+   "or_margin_cal": 1.4767485090127543,
+   "margin_diff_cal": 0.0012904540012108612,
+   "ours_cg_m": 1.2548541906311215,
+   "length_m": 2.5662027857806846
+  },
+  {
+   "file": "Airstart timing.ork",
+   "config": "bc7de2d0-b362-463a-9853-0200700175c7",
+   "config_name": "Airstart @1s",
+   "default": false,
+   "sha256": "254f5251fbd66540c5b8529e10edb20edc851ed87528d59ea8f7779c3a2c5f40",
+   "ours_cp_m": 1.5428778697068972,
+   "or_cp_m": 1.542627668209391,
+   "cp_rel_length": 9.749872414319106e-05,
+   "ours_cna": 5.121598306361627,
+   "or_cna": 5.1215983063616255,
+   "ours_ref_m": 0.19486879999999998,
+   "or_ref_m": 0.19486879999999998,
+   "ours_margin_cal": 1.4780389630139652,
+   "or_margin_cal": 1.4767485090127543,
+   "margin_diff_cal": 0.0012904540012108612,
+   "ours_cg_m": 1.2548541906311215,
+   "length_m": 2.5662027857806846
+  },
+  {
+   "file": "Airstart timing.ork",
+   "config": "37647ba6-86f6-423d-a08c-4c68a3215fc0",
+   "config_name": "airstart @4s",
+   "default": false,
+   "sha256": "254f5251fbd66540c5b8529e10edb20edc851ed87528d59ea8f7779c3a2c5f40",
+   "ours_cp_m": 1.5428778697068972,
+   "or_cp_m": 1.542627668209391,
+   "cp_rel_length": 9.749872414319106e-05,
+   "ours_cna": 5.121598306361627,
+   "or_cna": 5.1215983063616255,
+   "ours_ref_m": 0.19486879999999998,
+   "or_ref_m": 0.19486879999999998,
+   "ours_margin_cal": 1.4780389630139652,
+   "or_margin_cal": 1.4767485090127543,
+   "margin_diff_cal": 0.0012904540012108612,
+   "ours_cg_m": 1.2548541906311215,
+   "length_m": 2.5662027857806846
+  },
+  {
+   "file": "Airstart timing.ork",
+   "config": "7c4d659a-a836-434a-acd4-66e27ae5e053",
+   "config_name": "airstart @6s",
+   "default": true,
+   "sha256": "254f5251fbd66540c5b8529e10edb20edc851ed87528d59ea8f7779c3a2c5f40",
+   "ours_cp_m": 1.5428778697068972,
+   "or_cp_m": 1.542627668209391,
+   "cp_rel_length": 9.749872414319106e-05,
+   "ours_cna": 5.121598306361627,
+   "or_cna": 5.1215983063616255,
+   "ours_ref_m": 0.19486879999999998,
+   "or_ref_m": 0.19486879999999998,
+   "ours_margin_cal": 1.4780389630139652,
+   "or_margin_cal": 1.4767485090127543,
+   "margin_diff_cal": 0.0012904540012108612,
+   "ours_cg_m": 1.2548541906311215,
+   "length_m": 2.5662027857806846
+  },
+  {
+   "file": "Base drag hack (short-wide).ork",
+   "config": "ffffffff-f4f2-f1f0-0000-00000000162c",
+   "config_name": "[No motors]",
+   "default": true,
+   "sha256": "0163087515b5880c9753b8d07de93cce29de83545516d8b4507d33aa115a23a5",
+   "ours_cp_m": 0.1663912354692832,
+   "or_cp_m": 0.1662250014799451,
+   "cp_rel_length": 0.0004015072415092276,
+   "ours_cna": 8.296891648798567,
+   "or_cna": 8.298868496539546,
+   "ours_ref_m": 0.07874,
+   "or_ref_m": 0.07874,
+   "ours_margin_cal": 1.2177331067069483,
+   "or_margin_cal": 1.2150834778459019,
+   "margin_diff_cal": 0.0026496288610464713,
+   "ours_cg_m": 0.07050693064717808,
+   "length_m": 0.41402488461538456
+  },
+  {
+   "file": "Base drag hack (short-wide).ork",
+   "config": "3395a1eb-40f9-475e-beb5-ae1d46ea1b4e",
+   "config_name": "[C11-5]",
+   "default": false,
+   "sha256": "0163087515b5880c9753b8d07de93cce29de83545516d8b4507d33aa115a23a5",
+   "ours_cp_m": 0.1663912354692832,
+   "or_cp_m": 0.1662250014799451,
+   "cp_rel_length": 0.0004015072415092276,
+   "ours_cna": 8.296891648798567,
+   "or_cna": 8.298868496539546,
+   "ours_ref_m": 0.07874,
+   "or_ref_m": 0.07874,
+   "ours_margin_cal": 1.0177620712407451,
+   "or_margin_cal": 1.015281995758582,
+   "margin_diff_cal": 0.0024800754821632243,
+   "ours_cg_m": 0.08625264997978692,
+   "length_m": 0.41402488461538456
+  },
+  {
+   "file": "Base drag hack (short-wide).ork",
+   "config": "8c7cc3ca-4560-49c7-878b-5cefc81319ef",
+   "config_name": "[D12-3]",
+   "default": false,
+   "sha256": "0163087515b5880c9753b8d07de93cce29de83545516d8b4507d33aa115a23a5",
+   "ours_cp_m": 0.1663912354692832,
+   "or_cp_m": 0.1662250014799451,
+   "cp_rel_length": 0.0004015072415092276,
+   "ours_cna": 8.296891648798567,
+   "or_cna": 8.298868496539546,
+   "ours_ref_m": 0.07874,
+   "or_ref_m": 0.07874,
+   "ours_margin_cal": 0.9870520420885344,
+   "or_margin_cal": 0.9845954917474699,
+   "margin_diff_cal": 0.0024565503410645118,
+   "ours_cg_m": 0.088670757675232,
+   "length_m": 0.41402488461538456
+  },
+  {
+   "file": "Base drag hack (short-wide).ork",
+   "config": "2d02768e-0dbe-40cd-98d8-7de14669b911",
+   "config_name": "[E12-4]",
+   "default": false,
+   "sha256": "0163087515b5880c9753b8d07de93cce29de83545516d8b4507d33aa115a23a5",
+   "ours_cp_m": 0.1663912354692832,
+   "or_cp_m": 0.1662250014799451,
+   "cp_rel_length": 0.0004015072415092276,
+   "ours_cna": 8.296891648798567,
+   "or_cna": 8.298868496539546,
+   "ours_ref_m": 0.07874,
+   "or_ref_m": 0.07874,
+   "ours_margin_cal": 0.9760827945476235,
+   "or_margin_cal": 0.9736612682522895,
+   "margin_diff_cal": 0.0024215262953339867,
+   "ours_cg_m": 0.08953447622660332,
+   "length_m": 0.41402488461538456
+  },
+  {
+   "file": "Chute release.ork",
+   "config": "95aac292-c018-4713-8660-bd1a4714a0c2",
+   "config_name": "[G40W-7]",
+   "default": false,
+   "sha256": "3e7d7d4910ff45fbf045faeb74d3c49fade958fad78b69a238b20759826c91c5",
+   "ours_cp_m": 0.8337960048367645,
+   "or_cp_m": 0.8337965328595104,
+   "cp_rel_length": -4.790857465757827e-07,
+   "ours_cna": 12.716439057615725,
+   "or_cna": 12.71643905761572,
+   "ours_ref_m": 0.0635,
+   "or_ref_m": 0.0635,
+   "ours_margin_cal": 5.4280230359936805,
+   "or_margin_cal": 5.444783320719558,
+   "margin_diff_cal": -0.016760284725877206,
+   "ours_cg_m": 0.4891165420511658,
+   "length_m": 1.10214664
+  },
+  {
+   "file": "Chute release.ork",
+   "config": "3c6373fb-a84b-4dd3-8b84-bfc96c7233d5",
+   "config_name": "[G80T-10]",
+   "default": true,
+   "sha256": "3e7d7d4910ff45fbf045faeb74d3c49fade958fad78b69a238b20759826c91c5",
+   "ours_cp_m": 0.8337960048367645,
+   "or_cp_m": 0.8337965328595104,
+   "cp_rel_length": -4.790857465757827e-07,
+   "ours_cna": 12.716439057615725,
+   "or_cna": 12.71643905761572,
+   "ours_ref_m": 0.0635,
+   "or_ref_m": 0.0635,
+   "ours_margin_cal": 5.385369862314699,
+   "or_margin_cal": 5.401918856545701,
+   "margin_diff_cal": -0.016548994231002645,
+   "ours_cg_m": 0.49182501857978117,
+   "length_m": 1.10214664
+  },
+  {
+   "file": "Clustered motors.ork",
+   "config": "da326836-0959-4c94-bcd5-49dee07235a4",
+   "config_name": "[4× A8-3]",
+   "default": false,
+   "sha256": "676c83198308d0d44efbc280a97275b07783225aaaeab29c58100a8686af5a46",
+   "ours_cp_m": 0.5230001318466765,
+   "or_cp_m": 0.5229075080364362,
+   "cp_rel_length": 0.00013138129112103998,
+   "ours_cna": 9.293898080470594,
+   "or_cna": 9.28903560817416,
+   "ours_ref_m": 0.055,
+   "or_ref_m": 0.055,
+   "ours_margin_cal": 1.5079824185295843,
+   "or_margin_cal": 1.5066396125906827,
+   "margin_diff_cal": 0.00134280593890157,
+   "ours_cg_m": 0.44006109882754935,
+   "length_m": 0.705
+  },
+  {
+   "file": "Clustered motors.ork",
+   "config": "05896b5a-71a7-48ac-b7ae-eadeb267975b",
+   "config_name": "[4× B4-4]",
+   "default": false,
+   "sha256": "676c83198308d0d44efbc280a97275b07783225aaaeab29c58100a8686af5a46",
+   "ours_cp_m": 0.5230001318466765,
+   "or_cp_m": 0.5229075080364362,
+   "cp_rel_length": 0.00013138129112103998,
+   "ours_cna": 9.293898080470594,
+   "or_cna": 9.28903560817416,
+   "ours_ref_m": 0.055,
+   "or_ref_m": 0.055,
+   "ours_margin_cal": 1.332083991591195,
+   "or_margin_cal": 1.3306996998651899,
+   "margin_diff_cal": 0.0013842917260051824,
+   "ours_cg_m": 0.44973551230916076,
+   "length_m": 0.705
+  },
+  {
+   "file": "Clustered motors.ork",
+   "config": "b13e8ca2-f54d-4ca8-9b23-06c6c9eb237a",
+   "config_name": "[4× C6-3]",
+   "default": false,
+   "sha256": "676c83198308d0d44efbc280a97275b07783225aaaeab29c58100a8686af5a46",
+   "ours_cp_m": 0.5230001318466765,
+   "or_cp_m": 0.5229075080364362,
+   "cp_rel_length": 0.00013138129112103998,
+   "ours_cna": 9.293898080470594,
+   "or_cna": 9.28903560817416,
+   "ours_ref_m": 0.055,
+   "or_ref_m": 0.055,
+   "ours_margin_cal": 1.0721802495277453,
+   "or_margin_cal": 1.0707389924723876,
+   "margin_diff_cal": 0.001441257055357692,
+   "ours_cg_m": 0.4640302181226505,
+   "length_m": 0.705
+  },
+  {
+   "file": "Clustered motors.ork",
+   "config": "e1dc7488-77c0-403a-b54f-c01db07aba2f",
+   "config_name": "[4× C6-5]",
+   "default": false,
+   "sha256": "676c83198308d0d44efbc280a97275b07783225aaaeab29c58100a8686af5a46",
+   "ours_cp_m": 0.5230001318466765,
+   "or_cp_m": 0.5229075080364362,
+   "cp_rel_length": 0.00013138129112103998,
+   "ours_cna": 9.293898080470594,
+   "or_cna": 9.28903560817416,
+   "ours_ref_m": 0.055,
+   "or_ref_m": 0.055,
+   "ours_margin_cal": 1.0721802495277453,
+   "or_margin_cal": 1.0707389924723876,
+   "margin_diff_cal": 0.001441257055357692,
+   "ours_cg_m": 0.4640302181226505,
+   "length_m": 0.705
+  },
+  {
+   "file": "Clustered motors.ork",
+   "config": "5d9a2765-395d-4d9c-9678-38eed0988c72",
+   "config_name": "[4× C6-7]",
+   "default": true,
+   "sha256": "676c83198308d0d44efbc280a97275b07783225aaaeab29c58100a8686af5a46",
+   "ours_cp_m": 0.5230001318466765,
+   "or_cp_m": 0.5229075080364362,
+   "cp_rel_length": 0.00013138129112103998,
+   "ours_cna": 9.293898080470594,
+   "or_cna": 9.28903560817416,
+   "ours_ref_m": 0.055,
+   "or_ref_m": 0.055,
+   "ours_margin_cal": 1.0721802495277453,
+   "or_margin_cal": 1.0707389924723876,
+   "margin_diff_cal": 0.001441257055357692,
+   "ours_cg_m": 0.4640302181226505,
+   "length_m": 0.705
+  },
+  {
+   "file": "Deployable payload.ork",
+   "config": "da326836-0959-4c94-bcd5-49dee07235a4",
+   "config_name": "[None; A8-3]",
+   "default": false,
+   "sha256": "1fa8005a9f9ac17570f07f605c388305d0e804de81a2f5a79a5e97adf2151e41",
+   "ours_cp_m": 0.39606197915390345,
+   "or_cp_m": 0.3960064330714629,
+   "cp_rel_length": 0.00010964485282386854,
+   "ours_cna": 11.476681173194315,
+   "or_cna": 11.476681173194311,
+   "ours_ref_m": 0.025,
+   "or_ref_m": 0.025,
+   "ours_margin_cal": 4.6604564555691175,
+   "or_margin_cal": 4.656883238779354,
+   "margin_diff_cal": 0.0035732167897633005,
+   "ours_cg_m": 0.2795505677646755,
+   "length_m": 0.5065999999999999
+  },
+  {
+   "file": "Deployable payload.ork",
+   "config": "05896b5a-71a7-48ac-b7ae-eadeb267975b",
+   "config_name": "[None; B4-4]",
+   "default": false,
+   "sha256": "1fa8005a9f9ac17570f07f605c388305d0e804de81a2f5a79a5e97adf2151e41",
+   "ours_cp_m": 0.39606197915390345,
+   "or_cp_m": 0.3960064330714629,
+   "cp_rel_length": 0.00010964485282386854,
+   "ours_cna": 11.476681173194315,
+   "or_cna": 11.476681173194311,
+   "ours_ref_m": 0.025,
+   "or_ref_m": 0.025,
+   "ours_margin_cal": 4.424311610340907,
+   "or_margin_cal": 4.420817150675691,
+   "margin_diff_cal": 0.0034944596652159987,
+   "ours_cg_m": 0.28545418889538077,
+   "length_m": 0.5065999999999999
+  },
+  {
+   "file": "Deployable payload.ork",
+   "config": "b13e8ca2-f54d-4ca8-9b23-06c6c9eb237a",
+   "config_name": "[None; C6-3]",
+   "default": false,
+   "sha256": "1fa8005a9f9ac17570f07f605c388305d0e804de81a2f5a79a5e97adf2151e41",
+   "ours_cp_m": 0.39606197915390345,
+   "or_cp_m": 0.3960064330714629,
+   "cp_rel_length": 0.00010964485282386854,
+   "ours_cna": 11.476681173194315,
+   "or_cna": 11.476681173194311,
+   "ours_ref_m": 0.025,
+   "or_ref_m": 0.025,
+   "ours_margin_cal": 4.065049412585564,
+   "or_margin_cal": 4.0616702396342586,
+   "margin_diff_cal": 0.00337917295130552,
+   "ours_cg_m": 0.29443574383926435,
+   "length_m": 0.5065999999999999
+  },
+  {
+   "file": "Deployable payload.ork",
+   "config": "e1dc7488-77c0-403a-b54f-c01db07aba2f",
+   "config_name": "[None; C6-5]",
+   "default": false,
+   "sha256": "1fa8005a9f9ac17570f07f605c388305d0e804de81a2f5a79a5e97adf2151e41",
+   "ours_cp_m": 0.39606197915390345,
+   "or_cp_m": 0.3960064330714629,
+   "cp_rel_length": 0.00010964485282386854,
+   "ours_cna": 11.476681173194315,
+   "or_cna": 11.476681173194311,
+   "ours_ref_m": 0.025,
+   "or_ref_m": 0.025,
+   "ours_margin_cal": 4.065049412585564,
+   "or_margin_cal": 4.0616702396342586,
+   "margin_diff_cal": 0.00337917295130552,
+   "ours_cg_m": 0.29443574383926435,
+   "length_m": 0.5065999999999999
+  },
+  {
+   "file": "Deployable payload.ork",
+   "config": "5d9a2765-395d-4d9c-9678-38eed0988c72",
+   "config_name": "[None; C6-7]",
+   "default": true,
+   "sha256": "1fa8005a9f9ac17570f07f605c388305d0e804de81a2f5a79a5e97adf2151e41",
+   "ours_cp_m": 0.39606197915390345,
+   "or_cp_m": 0.3960064330714629,
+   "cp_rel_length": 0.00010964485282386854,
+   "ours_cna": 11.476681173194315,
+   "or_cna": 11.476681173194311,
+   "ours_ref_m": 0.025,
+   "or_ref_m": 0.025,
+   "ours_margin_cal": 4.065049412585564,
+   "or_margin_cal": 4.0616702396342586,
+   "margin_diff_cal": 0.00337917295130552,
+   "ours_cg_m": 0.29443574383926435,
+   "length_m": 0.5065999999999999
+  },
+  {
+   "file": "Dual parachute deployment.ork",
+   "config": "b38ea08b-626b-4abf-97a2-2dfc56fd69df",
+   "config_name": "[H669N-P]",
+   "default": false,
+   "sha256": "3b484264187f7867cfad875dcb16ba6b9e0aa4830f926414fb622c04c72f45dc",
+   "ours_cp_m": 1.2047076879615706,
+   "or_cp_m": 1.2046628616558455,
+   "cp_rel_length": 3.0349358315183853e-05,
+   "ours_cna": 14.71130607754556,
+   "or_cna": 14.711306077545547,
+   "ours_ref_m": 0.056642,
+   "or_ref_m": 0.056642,
+   "ours_margin_cal": 4.283373932438973,
+   "or_margin_cal": 4.282692498243888,
+   "margin_diff_cal": 0.0006814341950853731,
+   "ours_cg_m": 0.9620888216803622,
+   "length_m": 1.4770100000000002
+  },
+  {
+   "file": "Dual parachute deployment.ork",
+   "config": "db9b08a1-6330-45b0-b43a-27c75784989e",
+   "config_name": "[H242T-P]",
+   "default": false,
+   "sha256": "3b484264187f7867cfad875dcb16ba6b9e0aa4830f926414fb622c04c72f45dc",
+   "ours_cp_m": 1.2047076879615706,
+   "or_cp_m": 1.2046628616558455,
+   "cp_rel_length": 3.0349358315183853e-05,
+   "ours_cna": 14.71130607754556,
+   "or_cna": 14.711306077545547,
+   "ours_ref_m": 0.056642,
+   "or_ref_m": 0.056642,
+   "ours_margin_cal": 4.217871630507413,
+   "or_margin_cal": 4.217189332599364,
+   "margin_diff_cal": 0.0006822979080487457,
+   "ours_cg_m": 0.9657990030663697,
+   "length_m": 1.4770100000000002
+  },
+  {
+   "file": "Dual parachute deployment.ork",
+   "config": "de88d3eb-091c-4f62-9a0e-2240b7c3560d",
+   "config_name": "[J570W-P]",
+   "default": false,
+   "sha256": "3b484264187f7867cfad875dcb16ba6b9e0aa4830f926414fb622c04c72f45dc",
+   "ours_cp_m": 1.2047076879615706,
+   "or_cp_m": 1.2046628616558455,
+   "cp_rel_length": 3.0349358315183853e-05,
+   "ours_cna": 14.71130607754556,
+   "or_cna": 14.711306077545547,
+   "ours_ref_m": 0.056642,
+   "or_ref_m": 0.056642,
+   "ours_margin_cal": 3.1714999695005943,
+   "or_margin_cal": 3.1707875007411697,
+   "margin_diff_cal": 0.0007124687594246559,
+   "ours_cg_m": 1.025067586689118,
+   "length_m": 1.4770100000000002
+  },
+  {
+   "file": "Dual parachute deployment.ork",
+   "config": "098d8c95-54c4-4552-bf81-e65e1de4796b",
+   "config_name": "[H999N-P]",
+   "default": true,
+   "sha256": "3b484264187f7867cfad875dcb16ba6b9e0aa4830f926414fb622c04c72f45dc",
+   "ours_cp_m": 1.2047076879615706,
+   "or_cp_m": 1.2046628616558455,
+   "cp_rel_length": 3.0349358315183853e-05,
+   "ours_cna": 14.71130607754556,
+   "or_cna": 14.711306077545547,
+   "ours_ref_m": 0.056642,
+   "or_ref_m": 0.056642,
+   "ours_margin_cal": 3.9991329571379532,
+   "or_margin_cal": 3.9984463880718755,
+   "margin_diff_cal": 0.0006865690660777801,
+   "ours_cg_m": 0.9781887990033626,
+   "length_m": 1.4770100000000002
+  },
+  {
+   "file": "Dual parachute deployment.ork",
+   "config": "1654d8fb-f69f-43de-984a-d55765ad8a9d",
+   "config_name": "[I1299N-P]",
+   "default": false,
+   "sha256": "3b484264187f7867cfad875dcb16ba6b9e0aa4830f926414fb622c04c72f45dc",
+   "ours_cp_m": 1.2047076879615706,
+   "or_cp_m": 1.2046628616558455,
+   "cp_rel_length": 3.0349358315183853e-05,
+   "ours_cna": 14.71130607754556,
+   "or_cna": 14.711306077545547,
+   "ours_ref_m": 0.056642,
+   "or_ref_m": 0.056642,
+   "ours_margin_cal": 3.725752955004561,
+   "or_margin_cal": 3.7250610351086566,
+   "margin_diff_cal": 0.000691919895904558,
+   "ours_cg_m": 0.9936735890842022,
+   "length_m": 1.4770100000000002
+  },
+  {
+   "file": "Dual parachute deployment.ork",
+   "config": "e4cf5b98-e53c-40da-8fa6-3a9354ad28d1",
+   "config_name": "[G64W-P]",
+   "default": false,
+   "sha256": "3b484264187f7867cfad875dcb16ba6b9e0aa4830f926414fb622c04c72f45dc",
+   "ours_cp_m": 1.2047076879615706,
+   "or_cp_m": 1.2046628616558455,
+   "cp_rel_length": 3.0349358315183853e-05,
+   "ours_cna": 14.71130607754556,
+   "or_cna": 14.711306077545547,
+   "ours_ref_m": 0.056642,
+   "or_ref_m": 0.056642,
+   "ours_margin_cal": 4.790215378581739,
+   "or_margin_cal": 4.789541275347595,
+   "margin_diff_cal": 0.0006741032341439634,
+   "ours_cg_m": 0.9333803084879437,
+   "length_m": 1.4770100000000002
+  },
+  {
+   "file": "Parallel booster staging.ork",
+   "config": "6e2539fb-efe5-43e4-8c58-601dd9b5dc12",
+   "config_name": "[I115W-10; 2× E12-0]",
+   "default": false,
+   "sha256": "999a7af8aacd4a27dc3f24b0a5c06a34bd8907139412299def0f91081227d570",
+   "ours_cp_m": 0.9785903319693288,
+   "or_cp_m": 0.9785687542281717,
+   "cp_rel_length": 1.887816374197288e-05,
+   "ours_cna": 17.758118155417414,
+   "or_cna": 17.758118155417414,
+   "ours_ref_m": 0.05740399999999999,
+   "or_ref_m": 0.05740399999999999,
+   "ours_margin_cal": 2.418658099365137,
+   "or_margin_cal": 2.4182685488278013,
+   "margin_diff_cal": 0.00038955053733591427,
+   "ours_cg_m": 0.8397496824333724,
+   "length_m": 1.143
+  },
+  {
+   "file": "Parallel booster staging.ork",
+   "config": "61807321-6072-430e-87cd-91fd258cb161",
+   "config_name": "[I115W-10; None]",
+   "default": true,
+   "sha256": "999a7af8aacd4a27dc3f24b0a5c06a34bd8907139412299def0f91081227d570",
+   "ours_cp_m": 0.9785903319693288,
+   "or_cp_m": 0.9785687542281717,
+   "cp_rel_length": 1.887816374197288e-05,
+   "ours_cna": 17.758118155417414,
+   "or_cna": 17.758118155417414,
+   "ours_ref_m": 0.05740399999999999,
+   "or_ref_m": 0.05740399999999999,
+   "ours_margin_cal": 2.8845406549746904,
+   "or_margin_cal": 2.8841502976923,
+   "margin_diff_cal": 0.00039035728239023015,
+   "ours_cg_m": 0.8130061602111617,
+   "length_m": 1.143
+  },
+  {
+   "file": "Pods--airframes and winglets.ork",
+   "config": "5f9084c7-fb2c-4635-8540-bf065626e673",
+   "config_name": "[A8-3]",
+   "default": false,
+   "sha256": "0237cd9d96054164b9026ffc5a182949ac2cd7c4fbd87785ead3862cb87a1ba0",
+   "ours_cp_m": 0.3436478766512444,
+   "or_cp_m": 0.3423797988920419,
+   "cp_rel_length": 0.002873342228975274,
+   "ours_cna": 23.070156117938453,
+   "or_cna": 23.07015884388762,
+   "ours_ref_m": 0.033655,
+   "or_ref_m": 0.033655,
+   "ours_margin_cal": 2.7661736238271013,
+   "or_margin_cal": 2.727502718317094,
+   "margin_diff_cal": 0.03867090551000718,
+   "ours_cg_m": 0.2505523033413433,
+   "length_m": 0.44132499999999997
+  },
+  {
+   "file": "Pods--airframes and winglets.ork",
+   "config": "a11cb733-2b6c-40cf-9aae-4e1079b681ae",
+   "config_name": "[B6-4]",
+   "default": false,
+   "sha256": "0237cd9d96054164b9026ffc5a182949ac2cd7c4fbd87785ead3862cb87a1ba0",
+   "ours_cp_m": 0.3436478766512444,
+   "or_cp_m": 0.3423797988920419,
+   "cp_rel_length": 0.002873342228975274,
+   "ours_cna": 23.070156117938453,
+   "or_cna": 23.07015884388762,
+   "ours_ref_m": 0.033655,
+   "or_ref_m": 0.033655,
+   "ours_margin_cal": 2.4951310618290807,
+   "or_margin_cal": 2.456420414724816,
+   "margin_diff_cal": 0.03871064710426486,
+   "ours_cg_m": 0.2596742407653867,
+   "length_m": 0.44132499999999997
+  },
+  {
+   "file": "Pods--airframes and winglets.ork",
+   "config": "ebe43947-e8b6-486a-aaea-07077ea9b8b7",
+   "config_name": "[C6-5]",
+   "default": true,
+   "sha256": "0237cd9d96054164b9026ffc5a182949ac2cd7c4fbd87785ead3862cb87a1ba0",
+   "ours_cp_m": 0.3436478766512444,
+   "or_cp_m": 0.3423797988920419,
+   "cp_rel_length": 0.002873342228975274,
+   "ours_cna": 23.070156117938453,
+   "or_cna": 23.07015884388762,
+   "ours_ref_m": 0.033655,
+   "or_ref_m": 0.033655,
+   "ours_margin_cal": 2.224038621922154,
+   "or_margin_cal": 2.185299628263399,
+   "margin_diff_cal": 0.03873899365875477,
+   "ours_cg_m": 0.2687978568304543,
+   "length_m": 0.44132499999999997
+  },
+  {
+   "file": "Pods--airframes and winglets.ork",
+   "config": "417f165a-5045-491f-9a43-20d9c79e1d01",
+   "config_name": "[C12-6]",
+   "default": false,
+   "sha256": "0237cd9d96054164b9026ffc5a182949ac2cd7c4fbd87785ead3862cb87a1ba0",
+   "ours_cp_m": 0.3436478766512444,
+   "or_cp_m": 0.3423797988920419,
+   "cp_rel_length": 0.002873342228975274,
+   "ours_cna": 23.070156117938453,
+   "or_cna": 23.07015884388762,
+   "ours_ref_m": 0.033655,
+   "or_ref_m": 0.033655,
+   "ours_margin_cal": 2.2305098104376464,
+   "or_margin_cal": 2.1917806666447985,
+   "margin_diff_cal": 0.038729143792847864,
+   "ours_cg_m": 0.2685800689809654,
+   "length_m": 0.44132499999999997
+  },
+  {
+   "file": "Pods--airframes and winglets.ork",
+   "config": "cb521292-0567-4736-8291-ab66f750931f",
+   "config_name": "[D16-6]",
+   "default": false,
+   "sha256": "0237cd9d96054164b9026ffc5a182949ac2cd7c4fbd87785ead3862cb87a1ba0",
+   "ours_cp_m": 0.3436478766512444,
+   "or_cp_m": 0.3423797988920419,
+   "cp_rel_length": 0.002873342228975274,
+   "ours_cna": 23.070156117938453,
+   "or_cna": 23.07015884388762,
+   "ours_ref_m": 0.033655,
+   "or_ref_m": 0.033655,
+   "ours_margin_cal": 2.141236030091076,
+   "or_margin_cal": 2.1025030812596692,
+   "margin_diff_cal": 0.038732948831406766,
+   "ours_cg_m": 0.27158457805852926,
+   "length_m": 0.44132499999999997
+  },
+  {
+   "file": "Pods--powered with recovery deployment.ork",
+   "config": "a35cf276-8728-4d11-bc67-8acc7f955b2c",
+   "config_name": "[C6-7; 2× A3-4, B6-0]",
+   "default": false,
+   "sha256": "7bd35ad89a4c55ca3b5398290020558b07af98ac68dd009bc26f635f49d18fa6",
+   "ours_cp_m": 0.6670498607500247,
+   "or_cp_m": 0.6668818456959559,
+   "cp_rel_length": 0.00020846704104922283,
+   "ours_cna": 26.29604846577234,
+   "or_cna": 26.296048465772333,
+   "ours_ref_m": 0.034036000000000004,
+   "or_ref_m": 0.034036000000000004,
+   "ours_margin_cal": 2.836431504656765,
+   "or_margin_cal": 2.8230133251838456,
+   "margin_diff_cal": 0.013418179472919345,
+   "ours_cg_m": 0.570509078057527,
+   "length_m": 0.8059549999999998
+  },
+  {
+   "file": "Pods--powered with recovery deployment.ork",
+   "config": "797c5e3c-8d2d-470c-9102-0a02bf65723d",
+   "config_name": "[C6-7; B6-0]",
+   "default": false,
+   "sha256": "7bd35ad89a4c55ca3b5398290020558b07af98ac68dd009bc26f635f49d18fa6",
+   "ours_cp_m": 0.6670498607500247,
+   "or_cp_m": 0.6668818456959559,
+   "cp_rel_length": 0.00020846704104922283,
+   "ours_cna": 26.29604846577234,
+   "or_cna": 26.296048465772333,
+   "ours_ref_m": 0.034036000000000004,
+   "or_ref_m": 0.034036000000000004,
+   "ours_margin_cal": 3.656533413776771,
+   "or_margin_cal": 3.640509529656837,
+   "margin_diff_cal": 0.016023884119934273,
+   "ours_cg_m": 0.5425960894787185,
+   "length_m": 0.8059549999999998
+  },
+  {
+   "file": "Pods--powered with recovery deployment.ork",
+   "config": "98b9db2a-f24c-4c4b-81a9-6aec09596f9d",
+   "config_name": "[C6-5; None]",
+   "default": false,
+   "sha256": "7bd35ad89a4c55ca3b5398290020558b07af98ac68dd009bc26f635f49d18fa6",
+   "ours_cp_m": 0.6670498607500247,
+   "or_cp_m": 0.6668818456959559,
+   "cp_rel_length": 0.00020846704104922283,
+   "ours_cna": 26.29604846577234,
+   "or_cna": 26.296048465772333,
+   "ours_ref_m": 0.034036000000000004,
+   "or_ref_m": 0.034036000000000004,
+   "ours_margin_cal": 4.7758993019922125,
+   "or_margin_cal": 4.755696489170565,
+   "margin_diff_cal": 0.020202812821647598,
+   "ours_cg_m": 0.5044973521074178,
+   "length_m": 0.8059549999999998
+  },
+  {
+   "file": "Pods--powered with recovery deployment.ork",
+   "config": "5f878145-5c0a-4f42-8e1a-215f92c1abbd",
+   "config_name": "[None; 2× A10-3, B6-4]",
+   "default": true,
+   "sha256": "7bd35ad89a4c55ca3b5398290020558b07af98ac68dd009bc26f635f49d18fa6",
+   "ours_cp_m": 0.6670498607500247,
+   "or_cp_m": 0.6668818456959559,
+   "cp_rel_length": 0.00020846704104922283,
+   "ours_cna": 26.29604846577234,
+   "or_cna": 26.296048465772333,
+   "ours_ref_m": 0.034036000000000004,
+   "or_ref_m": 0.034036000000000004,
+   "ours_margin_cal": 3.8148574874117718,
+   "or_margin_cal": 3.7973297177668077,
+   "margin_diff_cal": 0.017527769644964053,
+   "ours_cg_m": 0.5372073713084776,
+   "length_m": 0.8059549999999998
+  },
+  {
+   "file": "Simulation extensions.ork",
+   "config": "487170d2-211b-49a5-b58b-9c222d926522",
+   "config_name": "[2800CC172L-L540-P]",
+   "default": true,
+   "sha256": "ed66db65f26f21ff722640e5ff3930d80109fbed662bd0f0ec3d60aa32f6bb8b",
+   "ours_cp_m": 1.8202858699940905,
+   "or_cp_m": 1.8197417599004624,
+   "cp_rel_length": 0.00020114975734864763,
+   "ours_cna": 17.747603424465805,
+   "or_cna": 17.74793296084855,
+   "ours_ref_m": 0.14,
+   "or_ref_m": 0.14,
+   "ours_margin_cal": 1.2725259035331138,
+   "or_margin_cal": 1.2730030412487785,
+   "margin_diff_cal": -0.0004771377156647105,
+   "ours_cg_m": 1.6421322434994545,
+   "length_m": 2.705
+  },
+  {
+   "file": "Simulation scripting.ork",
+   "config": "487170d2-211b-49a5-b58b-9c222d926522",
+   "config_name": "[2800CC172L-L540-P]",
+   "default": true,
+   "sha256": "8119275c9f81dc538572fd89c9ed0861a6617c5b6fb88effd64d2c9b5a205a03",
+   "ours_cp_m": 1.8202858699940905,
+   "or_cp_m": 1.8197372677459274,
+   "cp_rel_length": 0.00020281044294384853,
+   "ours_cna": 17.747603424465805,
+   "or_cna": 17.747791774126352,
+   "ours_ref_m": 0.14,
+   "or_ref_m": 0.14,
+   "ours_margin_cal": 1.2725259035331138,
+   "or_margin_cal": 1.2729693381120604,
+   "margin_diff_cal": -0.0004434345789465777,
+   "ours_cg_m": 1.6421322434994545,
+   "length_m": 2.705
+  },
+  {
+   "file": "Three stage low power rocket.ork",
+   "config": "da326836-0959-4c94-bcd5-49dee07235a4",
+   "config_name": "[A8-5; B6-0; B6-0]",
+   "default": false,
+   "sha256": "01658f55a89cfa3722b0b7c499b4f25c6562bfdfe885fe7a2511f8a4c5abca9a",
+   "ours_cp_m": 0.43167255373668895,
+   "or_cp_m": 0.4315805343263098,
+   "cp_rel_length": 0.0001643203756770961,
+   "ours_cna": 45.49098874907118,
+   "or_cna": 45.49098874907114,
+   "ours_ref_m": 0.025,
+   "or_ref_m": 0.025,
+   "ours_margin_cal": 2.70628539511806,
+   "or_margin_cal": 2.7047257170031935,
+   "margin_diff_cal": 0.0015596781148663474,
+   "ours_cg_m": 0.36401541885873745,
+   "length_m": 0.56
+  },
+  {
+   "file": "Three stage low power rocket.ork",
+   "config": "05896b5a-71a7-48ac-b7ae-eadeb267975b",
+   "config_name": "[C6-5; B6-0; B6-0]",
+   "default": true,
+   "sha256": "01658f55a89cfa3722b0b7c499b4f25c6562bfdfe885fe7a2511f8a4c5abca9a",
+   "ours_cp_m": 0.43167255373668895,
+   "or_cp_m": 0.4315805343263098,
+   "cp_rel_length": 0.0001643203756770961,
+   "ours_cna": 45.49098874907118,
+   "or_cna": 45.49098874907114,
+   "ours_ref_m": 0.025,
+   "or_ref_m": 0.025,
+   "ours_margin_cal": 2.6982721738130566,
+   "or_margin_cal": 2.6966017614215243,
+   "margin_diff_cal": 0.0016704123915323166,
+   "ours_cg_m": 0.36421574939136253,
+   "length_m": 0.56
+  },
+  {
+   "file": "Three stage low power rocket.ork",
+   "config": "b13e8ca2-f54d-4ca8-9b23-06c6c9eb237a",
+   "config_name": "[C6-7; C6-0; C6-0]",
+   "default": false,
+   "sha256": "01658f55a89cfa3722b0b7c499b4f25c6562bfdfe885fe7a2511f8a4c5abca9a",
+   "ours_cp_m": 0.43167255373668895,
+   "or_cp_m": 0.4315805343263098,
+   "cp_rel_length": 0.0001643203756770961,
+   "ours_cna": 45.49098874907118,
+   "or_cna": 45.49098874907114,
+   "ours_ref_m": 0.025,
+   "or_ref_m": 0.025,
+   "ours_margin_cal": 2.212732496791272,
+   "or_margin_cal": 2.2106398160707563,
+   "margin_diff_cal": 0.002092680720515716,
+   "ours_cg_m": 0.37635424131690715,
+   "length_m": 0.56
+  },
+  {
+   "file": "Tube fin rocket.ork",
+   "config": "f58f38e4-0cb4-45b3-9899-8b5e561d1b73",
+   "config_name": "[D12-7]",
+   "default": true,
+   "sha256": "dc184622d49050c259b82effb72fd0177da9fddeef2e378335bcc55935dc240f",
+   "ours_cp_m": 0.4662093628177917,
+   "or_cp_m": 0.4966396436201798,
+   "cp_rel_length": -0.05273074609485578,
+   "ours_cna": 17.278874536821952,
+   "or_cna": 39.846894036880514,
+   "ours_ref_m": 0.024790399999999997,
+   "or_ref_m": 0.024790399999999997,
+   "ours_margin_cal": 0.5398435255195875,
+   "or_margin_cal": 1.7673215681628076,
+   "margin_diff_cal": -1.2274780426432201,
+   "ours_cg_m": 0.4528264258827509,
+   "length_m": 0.577088
+  },
+  {
+   "file": "Two stage high power rocket.ork",
+   "config": "cf7a0b8c-19e9-4112-912f-505bc8e01067",
+   "config_name": "[H148R-0; H148R-0]",
+   "default": true,
+   "sha256": "db41442eed06169e7757564e29dba47a83366b955688cf6802f0ada84c4e9d5b",
+   "ours_cp_m": 1.5423324854040983,
+   "or_cp_m": 1.542289952473054,
+   "cp_rel_length": 2.0737149774155306e-05,
+   "ours_cna": 29.06398014658009,
+   "or_cna": 29.063980146580064,
+   "ours_ref_m": 0.1016,
+   "or_ref_m": 0.1016,
+   "ours_margin_cal": 2.0874579312118784,
+   "or_margin_cal": 2.087032435298878,
+   "margin_diff_cal": 0.00042549591300033995,
+   "ours_cg_m": 1.3302467595929715,
+   "length_m": 2.05105
+  },
+  {
+   "file": "Two stage high power rocket.ork",
+   "config": "fadeeef3-4aa4-49e9-9581-71e14fa91c14",
+   "config_name": "[I59WN-P; I357T-14]",
+   "default": false,
+   "sha256": "db41442eed06169e7757564e29dba47a83366b955688cf6802f0ada84c4e9d5b",
+   "ours_cp_m": 1.5423324854040983,
+   "or_cp_m": 1.542289952473054,
+   "cp_rel_length": 2.0737149774155306e-05,
+   "ours_cna": 29.06398014658009,
+   "or_cna": 29.063980146580064,
+   "ours_ref_m": 0.1016,
+   "or_ref_m": 0.1016,
+   "ours_margin_cal": 2.0897434829118025,
+   "or_margin_cal": 2.0893185246444848,
+   "margin_diff_cal": 0.0004249582673176988,
+   "ours_cg_m": 1.3300145475402592,
+   "length_m": 2.05105
+  }
+ ],
+ "cd_rows": [
+  {
+   "file": "3D printable nose cone and fins.ork",
+   "config": "da326836-0959-4c94-bcd5-49dee07235a4",
+   "config_name": "[A8-3]",
+   "mach": 0.3,
+   "ours_cd": 0.8070258485301072,
+   "or_cd": 0.7666150226762058,
+   "cd_rel": 0.052713323713419566,
+   "ours": {
+    "friction_cd": 0.57274619675355,
+    "pressure_cd": 0.10257965177655713,
+    "base_cd": 0.13169999999999998,
+    "reynolds": 2246717.3011718085
+   },
+   "or": {
+    "friction_cd": 0.5438282263176069,
+    "pressure_cd": 0.09108679635859909,
+    "base_cd": 0.13169999999999998
+   }
+  },
+  {
+   "file": "3D printable nose cone and fins.ork",
+   "config": "05896b5a-71a7-48ac-b7ae-eadeb267975b",
+   "config_name": "[B6-4]",
+   "mach": 0.3,
+   "ours_cd": 0.8070258485301072,
+   "or_cd": 0.7666150226762058,
+   "cd_rel": 0.052713323713419566,
+   "ours": {
+    "friction_cd": 0.57274619675355,
+    "pressure_cd": 0.10257965177655713,
+    "base_cd": 0.13169999999999998,
+    "reynolds": 2246717.3011718085
+   },
+   "or": {
+    "friction_cd": 0.5438282263176069,
+    "pressure_cd": 0.09108679635859909,
+    "base_cd": 0.13169999999999998
+   }
+  },
+  {
+   "file": "3D printable nose cone and fins.ork",
+   "config": "b13e8ca2-f54d-4ca8-9b23-06c6c9eb237a",
+   "config_name": "[C6-3]",
+   "mach": 0.3,
+   "ours_cd": 0.8070258485301072,
+   "or_cd": 0.7666150226762058,
+   "cd_rel": 0.052713323713419566,
+   "ours": {
+    "friction_cd": 0.57274619675355,
+    "pressure_cd": 0.10257965177655713,
+    "base_cd": 0.13169999999999998,
+    "reynolds": 2246717.3011718085
+   },
+   "or": {
+    "friction_cd": 0.5438282263176069,
+    "pressure_cd": 0.09108679635859909,
+    "base_cd": 0.13169999999999998
+   }
+  },
+  {
+   "file": "3D printable nose cone and fins.ork",
+   "config": "e1dc7488-77c0-403a-b54f-c01db07aba2f",
+   "config_name": "[C6-5]",
+   "mach": 0.3,
+   "ours_cd": 0.8070258485301072,
+   "or_cd": 0.7666150226762058,
+   "cd_rel": 0.052713323713419566,
+   "ours": {
+    "friction_cd": 0.57274619675355,
+    "pressure_cd": 0.10257965177655713,
+    "base_cd": 0.13169999999999998,
+    "reynolds": 2246717.3011718085
+   },
+   "or": {
+    "friction_cd": 0.5438282263176069,
+    "pressure_cd": 0.09108679635859909,
+    "base_cd": 0.13169999999999998
+   }
+  },
+  {
+   "file": "3D printable nose cone and fins.ork",
+   "config": "5d9a2765-395d-4d9c-9678-38eed0988c72",
+   "config_name": "[C6-7]",
+   "mach": 0.3,
+   "ours_cd": 0.8070258485301072,
+   "or_cd": 0.7666150226762058,
+   "cd_rel": 0.052713323713419566,
+   "ours": {
+    "friction_cd": 0.57274619675355,
+    "pressure_cd": 0.10257965177655713,
+    "base_cd": 0.13169999999999998,
+    "reynolds": 2246717.3011718085
+   },
+   "or": {
+    "friction_cd": 0.5438282263176069,
+    "pressure_cd": 0.09108679635859909,
+    "base_cd": 0.13169999999999998
+   }
+  },
+  {
+   "file": "A simple model rocket.ork",
+   "config": "da326836-0959-4c94-bcd5-49dee07235a4",
+   "config_name": "[A8-3]",
+   "mach": 0.3,
+   "ours_cd": 0.6809607418755016,
+   "or_cd": 0.6339366471575991,
+   "cd_rel": 0.07417790867391218,
+   "ours": {
+    "friction_cd": 0.4483939305165668,
+    "pressure_cd": 0.10086681135893481,
+    "base_cd": 0.13169999999999998,
+    "reynolds": 2734896.2887057927
+   },
+   "or": {
+    "friction_cd": 0.4295190446741085,
+    "pressure_cd": 0.07271760248349067,
+    "base_cd": 0.13169999999999998
+   }
+  },
+  {
+   "file": "A simple model rocket.ork",
+   "config": "05896b5a-71a7-48ac-b7ae-eadeb267975b",
+   "config_name": "[B4-4]",
+   "mach": 0.3,
+   "ours_cd": 0.6809607418755016,
+   "or_cd": 0.6339366471575991,
+   "cd_rel": 0.07417790867391218,
+   "ours": {
+    "friction_cd": 0.4483939305165668,
+    "pressure_cd": 0.10086681135893481,
+    "base_cd": 0.13169999999999998,
+    "reynolds": 2734896.2887057927
+   },
+   "or": {
+    "friction_cd": 0.4295190446741085,
+    "pressure_cd": 0.07271760248349067,
+    "base_cd": 0.13169999999999998
+   }
+  },
+  {
+   "file": "A simple model rocket.ork",
+   "config": "b13e8ca2-f54d-4ca8-9b23-06c6c9eb237a",
+   "config_name": "[C6-3]",
+   "mach": 0.3,
+   "ours_cd": 0.6809607418755016,
+   "or_cd": 0.6339366471575991,
+   "cd_rel": 0.07417790867391218,
+   "ours": {
+    "friction_cd": 0.4483939305165668,
+    "pressure_cd": 0.10086681135893481,
+    "base_cd": 0.13169999999999998,
+    "reynolds": 2734896.2887057927
+   },
+   "or": {
+    "friction_cd": 0.4295190446741085,
+    "pressure_cd": 0.07271760248349067,
+    "base_cd": 0.13169999999999998
+   }
+  },
+  {
+   "file": "A simple model rocket.ork",
+   "config": "e1dc7488-77c0-403a-b54f-c01db07aba2f",
+   "config_name": "[C6-5]",
+   "mach": 0.3,
+   "ours_cd": 0.6809607418755016,
+   "or_cd": 0.6339366471575991,
+   "cd_rel": 0.07417790867391218,
+   "ours": {
+    "friction_cd": 0.4483939305165668,
+    "pressure_cd": 0.10086681135893481,
+    "base_cd": 0.13169999999999998,
+    "reynolds": 2734896.2887057927
+   },
+   "or": {
+    "friction_cd": 0.4295190446741085,
+    "pressure_cd": 0.07271760248349067,
+    "base_cd": 0.13169999999999998
+   }
+  },
+  {
+   "file": "A simple model rocket.ork",
+   "config": "5d9a2765-395d-4d9c-9678-38eed0988c72",
+   "config_name": "[C6-7]",
+   "mach": 0.3,
+   "ours_cd": 0.6809607418755016,
+   "or_cd": 0.6339366471575991,
+   "cd_rel": 0.07417790867391218,
+   "ours": {
+    "friction_cd": 0.4483939305165668,
+    "pressure_cd": 0.10086681135893481,
+    "base_cd": 0.13169999999999998,
+    "reynolds": 2734896.2887057927
+   },
+   "or": {
+    "friction_cd": 0.4295190446741085,
+    "pressure_cd": 0.07271760248349067,
+    "base_cd": 0.13169999999999998
+   }
+  },
+  {
+   "file": "ARC payload rocket.ork",
+   "config": "c2a3649d-3248-44e0-a5be-d50d73490c56",
+   "config_name": "[None; F50T-9]",
+   "mach": 0.3,
+   "ours_cd": 0.6654892478664028,
+   "or_cd": 0.6627826916519044,
+   "cd_rel": 0.004083625370108394,
+   "ours": {
+    "friction_cd": 0.3628326644523227,
+    "pressure_cd": 0.1709565834140802,
+    "base_cd": 0.13169999999999998,
+    "reynolds": 7293968.401978343
+   },
+   "or": {
+    "friction_cd": 0.3585824184363286,
+    "pressure_cd": 0.17250027321557584,
+    "base_cd": 0.13169999999999998
+   }
+  },
+  {
+   "file": "Airstart timing.ork",
+   "config": "99b8d6a6-1379-4621-8b01-5d6dd55d686f",
+   "config_name": "[3× I211W-P, K550W-P]",
+   "mach": 0.3,
+   "ours_cd": 0.36024632343226193,
+   "or_cd": 0.35848374109477477,
+   "cd_rel": 0.004916770652148422,
+   "ours": {
+    "friction_cd": 0.21471288394148882,
+    "pressure_cd": 0.013833439490773142,
+    "base_cd": 0.13169999999999998,
+    "reynolds": 17540257.347614598
+   },
+   "or": {
+    "friction_cd": 0.21118954173091006,
+    "pressure_cd": 0.015594199363864709,
+    "base_cd": 0.13169999999999998
+   }
+  },
+  {
+   "file": "Airstart timing.ork",
+   "config": "bbf39580-3dab-4987-9c86-4b3932934a28",
+   "config_name": "Airstart @2s",
+   "mach": 0.3,
+   "ours_cd": 0.36024632343226193,
+   "or_cd": 0.35848374109477477,
+   "cd_rel": 0.004916770652148422,
+   "ours": {
+    "friction_cd": 0.21471288394148882,
+    "pressure_cd": 0.013833439490773142,
+    "base_cd": 0.13169999999999998,
+    "reynolds": 17540257.347614598
+   },
+   "or": {
+    "friction_cd": 0.21118954173091006,
+    "pressure_cd": 0.015594199363864709,
+    "base_cd": 0.13169999999999998
+   }
+  },
+  {
+   "file": "Airstart timing.ork",
+   "config": "bc7de2d0-b362-463a-9853-0200700175c7",
+   "config_name": "Airstart @1s",
+   "mach": 0.3,
+   "ours_cd": 0.36024632343226193,
+   "or_cd": 0.35848374109477477,
+   "cd_rel": 0.004916770652148422,
+   "ours": {
+    "friction_cd": 0.21471288394148882,
+    "pressure_cd": 0.013833439490773142,
+    "base_cd": 0.13169999999999998,
+    "reynolds": 17540257.347614598
+   },
+   "or": {
+    "friction_cd": 0.21118954173091006,
+    "pressure_cd": 0.015594199363864709,
+    "base_cd": 0.13169999999999998
+   }
+  },
+  {
+   "file": "Airstart timing.ork",
+   "config": "37647ba6-86f6-423d-a08c-4c68a3215fc0",
+   "config_name": "airstart @4s",
+   "mach": 0.3,
+   "ours_cd": 0.36024632343226193,
+   "or_cd": 0.35848374109477477,
+   "cd_rel": 0.004916770652148422,
+   "ours": {
+    "friction_cd": 0.21471288394148882,
+    "pressure_cd": 0.013833439490773142,
+    "base_cd": 0.13169999999999998,
+    "reynolds": 17540257.347614598
+   },
+   "or": {
+    "friction_cd": 0.21118954173091006,
+    "pressure_cd": 0.015594199363864709,
+    "base_cd": 0.13169999999999998
+   }
+  },
+  {
+   "file": "Airstart timing.ork",
+   "config": "7c4d659a-a836-434a-acd4-66e27ae5e053",
+   "config_name": "airstart @6s",
+   "mach": 0.3,
+   "ours_cd": 0.36024632343226193,
+   "or_cd": 0.35848374109477477,
+   "cd_rel": 0.004916770652148422,
+   "ours": {
+    "friction_cd": 0.21471288394148882,
+    "pressure_cd": 0.013833439490773142,
+    "base_cd": 0.13169999999999998,
+    "reynolds": 17540257.347614598
+   },
+   "or": {
+    "friction_cd": 0.21118954173091006,
+    "pressure_cd": 0.015594199363864709,
+    "base_cd": 0.13169999999999998
+   }
+  },
+  {
+   "file": "Base drag hack (short-wide).ork",
+   "config": "ffffffff-f4f2-f1f0-0000-00000000162c",
+   "config_name": "[No motors]",
+   "mach": 0.3,
+   "ours_cd": 0.2799365059832854,
+   "or_cd": 0.2740156064430488,
+   "cd_rel": 0.021607891671189206,
+   "ours": {
+    "friction_cd": 0.06516899280145799,
+    "pressure_cd": 0.08306753266407595,
+    "base_cd": 0.13169998051775147,
+    "reynolds": 2830787.800916148
+   },
+   "or": {
+    "friction_cd": 0.06564846483255665,
+    "pressure_cd": 0.0766671610927407,
+    "base_cd": 0.13169998051775147
+   }
+  },
+  {
+   "file": "Base drag hack (short-wide).ork",
+   "config": "3395a1eb-40f9-475e-beb5-ae1d46ea1b4e",
+   "config_name": "[C11-5]",
+   "mach": 0.3,
+   "ours_cd": 0.2799365059832854,
+   "or_cd": 0.2740156064430488,
+   "cd_rel": 0.021607891671189206,
+   "ours": {
+    "friction_cd": 0.06516899280145799,
+    "pressure_cd": 0.08306753266407595,
+    "base_cd": 0.13169998051775147,
+    "reynolds": 2830787.800916148
+   },
+   "or": {
+    "friction_cd": 0.06564846483255665,
+    "pressure_cd": 0.0766671610927407,
+    "base_cd": 0.13169998051775147
+   }
+  },
+  {
+   "file": "Base drag hack (short-wide).ork",
+   "config": "8c7cc3ca-4560-49c7-878b-5cefc81319ef",
+   "config_name": "[D12-3]",
+   "mach": 0.3,
+   "ours_cd": 0.2799365059832854,
+   "or_cd": 0.2740156064430488,
+   "cd_rel": 0.021607891671189206,
+   "ours": {
+    "friction_cd": 0.06516899280145799,
+    "pressure_cd": 0.08306753266407595,
+    "base_cd": 0.13169998051775147,
+    "reynolds": 2830787.800916148
+   },
+   "or": {
+    "friction_cd": 0.06564846483255665,
+    "pressure_cd": 0.0766671610927407,
+    "base_cd": 0.13169998051775147
+   }
+  },
+  {
+   "file": "Base drag hack (short-wide).ork",
+   "config": "2d02768e-0dbe-40cd-98d8-7de14669b911",
+   "config_name": "[E12-4]",
+   "mach": 0.3,
+   "ours_cd": 0.2799365059832854,
+   "or_cd": 0.2740156064430488,
+   "cd_rel": 0.021607891671189206,
+   "ours": {
+    "friction_cd": 0.06516899280145799,
+    "pressure_cd": 0.08306753266407595,
+    "base_cd": 0.13169998051775147,
+    "reynolds": 2830787.800916148
+   },
+   "or": {
+    "friction_cd": 0.06564846483255665,
+    "pressure_cd": 0.0766671610927407,
+    "base_cd": 0.13169998051775147
+   }
+  },
+  {
+   "file": "Chute release.ork",
+   "config": "95aac292-c018-4713-8660-bd1a4714a0c2",
+   "config_name": "[G40W-7]",
+   "mach": 0.3,
+   "ours_cd": 0.5722663151265316,
+   "or_cd": 0.5359108705979492,
+   "cd_rel": 0.06783860250496203,
+   "ours": {
+    "friction_cd": 0.3764199171165719,
+    "pressure_cd": 0.06414639800995972,
+    "base_cd": 0.13169999999999998,
+    "reynolds": 7076886.0090623265
+   },
+   "or": {
+    "friction_cd": 0.3676172842081381,
+    "pressure_cd": 0.036593586389811146,
+    "base_cd": 0.13169999999999998
+   }
+  },
+  {
+   "file": "Chute release.ork",
+   "config": "3c6373fb-a84b-4dd3-8b84-bfc96c7233d5",
+   "config_name": "[G80T-10]",
+   "mach": 0.3,
+   "ours_cd": 0.5722663151265316,
+   "or_cd": 0.5359108705979492,
+   "cd_rel": 0.06783860250496203,
+   "ours": {
+    "friction_cd": 0.3764199171165719,
+    "pressure_cd": 0.06414639800995972,
+    "base_cd": 0.13169999999999998,
+    "reynolds": 7076886.0090623265
+   },
+   "or": {
+    "friction_cd": 0.3676172842081381,
+    "pressure_cd": 0.036593586389811146,
+    "base_cd": 0.13169999999999998
+   }
+  },
+  {
+   "file": "Clustered motors.ork",
+   "config": "da326836-0959-4c94-bcd5-49dee07235a4",
+   "config_name": "[4× A8-3]",
+   "mach": 0.3,
+   "ours_cd": 0.6556470227463413,
+   "or_cd": 0.6237062628202446,
+   "cd_rel": 0.05121122206095643,
+   "ours": {
+    "friction_cd": 0.29288776591059906,
+    "pressure_cd": 0.23105925683574227,
+    "base_cd": 0.13169999999999998,
+    "reynolds": 4786068.5052351365
+   },
+   "or": {
+    "friction_cd": 0.28490486552593275,
+    "pressure_cd": 0.20710139729431176,
+    "base_cd": 0.13169999999999998
+   }
+  },
+  {
+   "file": "Clustered motors.ork",
+   "config": "05896b5a-71a7-48ac-b7ae-eadeb267975b",
+   "config_name": "[4× B4-4]",
+   "mach": 0.3,
+   "ours_cd": 0.6556470227463413,
+   "or_cd": 0.6237062628202446,
+   "cd_rel": 0.05121122206095643,
+   "ours": {
+    "friction_cd": 0.29288776591059906,
+    "pressure_cd": 0.23105925683574227,
+    "base_cd": 0.13169999999999998,
+    "reynolds": 4786068.5052351365
+   },
+   "or": {
+    "friction_cd": 0.28490486552593275,
+    "pressure_cd": 0.20710139729431176,
+    "base_cd": 0.13169999999999998
+   }
+  },
+  {
+   "file": "Clustered motors.ork",
+   "config": "b13e8ca2-f54d-4ca8-9b23-06c6c9eb237a",
+   "config_name": "[4× C6-3]",
+   "mach": 0.3,
+   "ours_cd": 0.6556470227463413,
+   "or_cd": 0.6237062628202446,
+   "cd_rel": 0.05121122206095643,
+   "ours": {
+    "friction_cd": 0.29288776591059906,
+    "pressure_cd": 0.23105925683574227,
+    "base_cd": 0.13169999999999998,
+    "reynolds": 4786068.5052351365
+   },
+   "or": {
+    "friction_cd": 0.28490486552593275,
+    "pressure_cd": 0.20710139729431176,
+    "base_cd": 0.13169999999999998
+   }
+  },
+  {
+   "file": "Clustered motors.ork",
+   "config": "e1dc7488-77c0-403a-b54f-c01db07aba2f",
+   "config_name": "[4× C6-5]",
+   "mach": 0.3,
+   "ours_cd": 0.6556470227463413,
+   "or_cd": 0.6237062628202446,
+   "cd_rel": 0.05121122206095643,
+   "ours": {
+    "friction_cd": 0.29288776591059906,
+    "pressure_cd": 0.23105925683574227,
+    "base_cd": 0.13169999999999998,
+    "reynolds": 4786068.5052351365
+   },
+   "or": {
+    "friction_cd": 0.28490486552593275,
+    "pressure_cd": 0.20710139729431176,
+    "base_cd": 0.13169999999999998
+   }
+  },
+  {
+   "file": "Clustered motors.ork",
+   "config": "5d9a2765-395d-4d9c-9678-38eed0988c72",
+   "config_name": "[4× C6-7]",
+   "mach": 0.3,
+   "ours_cd": 0.6556470227463413,
+   "or_cd": 0.6237062628202446,
+   "cd_rel": 0.05121122206095643,
+   "ours": {
+    "friction_cd": 0.29288776591059906,
+    "pressure_cd": 0.23105925683574227,
+    "base_cd": 0.13169999999999998,
+    "reynolds": 4786068.5052351365
+   },
+   "or": {
+    "friction_cd": 0.28490486552593275,
+    "pressure_cd": 0.20710139729431176,
+    "base_cd": 0.13169999999999998
+   }
+  },
+  {
+   "file": "Deployable payload.ork",
+   "config": "da326836-0959-4c94-bcd5-49dee07235a4",
+   "config_name": "[None; A8-3]",
+   "mach": 0.3,
+   "ours_cd": 0.7087625965388583,
+   "or_cd": 0.6675427264677112,
+   "cd_rel": 0.06174866182612946,
+   "ours": {
+    "friction_cd": 0.4761957851799235,
+    "pressure_cd": 0.10086681135893481,
+    "base_cd": 0.13169999999999998,
+    "reynolds": 3429559.946037064
+   },
+   "or": {
+    "friction_cd": 0.46312512398422045,
+    "pressure_cd": 0.07271760248349067,
+    "base_cd": 0.13169999999999998
+   }
+  },
+  {
+   "file": "Deployable payload.ork",
+   "config": "05896b5a-71a7-48ac-b7ae-eadeb267975b",
+   "config_name": "[None; B4-4]",
+   "mach": 0.3,
+   "ours_cd": 0.7087625965388583,
+   "or_cd": 0.6675427264677112,
+   "cd_rel": 0.06174866182612946,
+   "ours": {
+    "friction_cd": 0.4761957851799235,
+    "pressure_cd": 0.10086681135893481,
+    "base_cd": 0.13169999999999998,
+    "reynolds": 3429559.946037064
+   },
+   "or": {
+    "friction_cd": 0.46312512398422045,
+    "pressure_cd": 0.07271760248349067,
+    "base_cd": 0.13169999999999998
+   }
+  },
+  {
+   "file": "Deployable payload.ork",
+   "config": "b13e8ca2-f54d-4ca8-9b23-06c6c9eb237a",
+   "config_name": "[None; C6-3]",
+   "mach": 0.3,
+   "ours_cd": 0.7087625965388583,
+   "or_cd": 0.6675427264677112,
+   "cd_rel": 0.06174866182612946,
+   "ours": {
+    "friction_cd": 0.4761957851799235,
+    "pressure_cd": 0.10086681135893481,
+    "base_cd": 0.13169999999999998,
+    "reynolds": 3429559.946037064
+   },
+   "or": {
+    "friction_cd": 0.46312512398422045,
+    "pressure_cd": 0.07271760248349067,
+    "base_cd": 0.13169999999999998
+   }
+  },
+  {
+   "file": "Deployable payload.ork",
+   "config": "e1dc7488-77c0-403a-b54f-c01db07aba2f",
+   "config_name": "[None; C6-5]",
+   "mach": 0.3,
+   "ours_cd": 0.7087625965388583,
+   "or_cd": 0.6675427264677112,
+   "cd_rel": 0.06174866182612946,
+   "ours": {
+    "friction_cd": 0.4761957851799235,
+    "pressure_cd": 0.10086681135893481,
+    "base_cd": 0.13169999999999998,
+    "reynolds": 3429559.946037064
+   },
+   "or": {
+    "friction_cd": 0.46312512398422045,
+    "pressure_cd": 0.07271760248349067,
+    "base_cd": 0.13169999999999998
+   }
+  },
+  {
+   "file": "Deployable payload.ork",
+   "config": "5d9a2765-395d-4d9c-9678-38eed0988c72",
+   "config_name": "[None; C6-7]",
+   "mach": 0.3,
+   "ours_cd": 0.7087625965388583,
+   "or_cd": 0.6675427264677112,
+   "cd_rel": 0.06174866182612946,
+   "ours": {
+    "friction_cd": 0.4761957851799235,
+    "pressure_cd": 0.10086681135893481,
+    "base_cd": 0.13169999999999998,
+    "reynolds": 3429559.946037064
+   },
+   "or": {
+    "friction_cd": 0.46312512398422045,
+    "pressure_cd": 0.07271760248349067,
+    "base_cd": 0.13169999999999998
+   }
+  },
+  {
+   "file": "Dual parachute deployment.ork",
+   "config": "b38ea08b-626b-4abf-97a2-2dfc56fd69df",
+   "config_name": "[H669N-P]",
+   "mach": 0.3,
+   "ours_cd": 0.8658075146301669,
+   "or_cd": 0.8147581942521285,
+   "cd_rel": 0.06265579252614566,
+   "ours": {
+    "friction_cd": 0.5134251117589119,
+    "pressure_cd": 0.22068240287125493,
+    "base_cd": 0.13169999999999998,
+    "reynolds": 10098672.918453358
+   },
+   "or": {
+    "friction_cd": 0.5094883016699028,
+    "pressure_cd": 0.17356989258222566,
+    "base_cd": 0.13169999999999998
+   }
+  },
+  {
+   "file": "Dual parachute deployment.ork",
+   "config": "db9b08a1-6330-45b0-b43a-27c75784989e",
+   "config_name": "[H242T-P]",
+   "mach": 0.3,
+   "ours_cd": 0.8658075146301669,
+   "or_cd": 0.8147581942521285,
+   "cd_rel": 0.06265579252614566,
+   "ours": {
+    "friction_cd": 0.5134251117589119,
+    "pressure_cd": 0.22068240287125493,
+    "base_cd": 0.13169999999999998,
+    "reynolds": 10098672.918453358
+   },
+   "or": {
+    "friction_cd": 0.5094883016699028,
+    "pressure_cd": 0.17356989258222566,
+    "base_cd": 0.13169999999999998
+   }
+  },
+  {
+   "file": "Dual parachute deployment.ork",
+   "config": "de88d3eb-091c-4f62-9a0e-2240b7c3560d",
+   "config_name": "[J570W-P]",
+   "mach": 0.3,
+   "ours_cd": 0.8658075146301669,
+   "or_cd": 0.8147581942521285,
+   "cd_rel": 0.06265579252614566,
+   "ours": {
+    "friction_cd": 0.5134251117589119,
+    "pressure_cd": 0.22068240287125493,
+    "base_cd": 0.13169999999999998,
+    "reynolds": 10098672.918453358
+   },
+   "or": {
+    "friction_cd": 0.5094883016699028,
+    "pressure_cd": 0.17356989258222566,
+    "base_cd": 0.13169999999999998
+   }
+  },
+  {
+   "file": "Dual parachute deployment.ork",
+   "config": "098d8c95-54c4-4552-bf81-e65e1de4796b",
+   "config_name": "[H999N-P]",
+   "mach": 0.3,
+   "ours_cd": 0.8658075146301669,
+   "or_cd": 0.8147581942521285,
+   "cd_rel": 0.06265579252614566,
+   "ours": {
+    "friction_cd": 0.5134251117589119,
+    "pressure_cd": 0.22068240287125493,
+    "base_cd": 0.13169999999999998,
+    "reynolds": 10098672.918453358
+   },
+   "or": {
+    "friction_cd": 0.5094883016699028,
+    "pressure_cd": 0.17356989258222566,
+    "base_cd": 0.13169999999999998
+   }
+  },
+  {
+   "file": "Dual parachute deployment.ork",
+   "config": "1654d8fb-f69f-43de-984a-d55765ad8a9d",
+   "config_name": "[I1299N-P]",
+   "mach": 0.3,
+   "ours_cd": 0.8658075146301669,
+   "or_cd": 0.8147581942521285,
+   "cd_rel": 0.06265579252614566,
+   "ours": {
+    "friction_cd": 0.5134251117589119,
+    "pressure_cd": 0.22068240287125493,
+    "base_cd": 0.13169999999999998,
+    "reynolds": 10098672.918453358
+   },
+   "or": {
+    "friction_cd": 0.5094883016699028,
+    "pressure_cd": 0.17356989258222566,
+    "base_cd": 0.13169999999999998
+   }
+  },
+  {
+   "file": "Dual parachute deployment.ork",
+   "config": "e4cf5b98-e53c-40da-8fa6-3a9354ad28d1",
+   "config_name": "[G64W-P]",
+   "mach": 0.3,
+   "ours_cd": 0.8658075146301669,
+   "or_cd": 0.8147581942521285,
+   "cd_rel": 0.06265579252614566,
+   "ours": {
+    "friction_cd": 0.5134251117589119,
+    "pressure_cd": 0.22068240287125493,
+    "base_cd": 0.13169999999999998,
+    "reynolds": 10098672.918453358
+   },
+   "or": {
+    "friction_cd": 0.5094883016699028,
+    "pressure_cd": 0.17356989258222566,
+    "base_cd": 0.13169999999999998
+   }
+  },
+  {
+   "file": "Parallel booster staging.ork",
+   "config": "6e2539fb-efe5-43e4-8c58-601dd9b5dc12",
+   "config_name": "[I115W-10; 2× E12-0]",
+   "mach": 0.3,
+   "ours_cd": 1.669819654538753,
+   "or_cd": 1.6182698074521187,
+   "cd_rel": 0.031854914952529935,
+   "ours": {
+    "friction_cd": 0.4924261655049907,
+    "pressure_cd": 0.9551555406822859,
+    "base_cd": 0.2222379483514762,
+    "reynolds": 7814966.144976802
+   },
+   "or": {
+    "friction_cd": 0.48766832156481277,
+    "pressure_cd": 0.9083635375358298,
+    "base_cd": 0.2222379483514762
+   }
+  },
+  {
+   "file": "Parallel booster staging.ork",
+   "config": "61807321-6072-430e-87cd-91fd258cb161",
+   "config_name": "[I115W-10; None]",
+   "mach": 0.3,
+   "ours_cd": 1.669819654538753,
+   "or_cd": 1.6182698074521187,
+   "cd_rel": 0.031854914952529935,
+   "ours": {
+    "friction_cd": 0.4924261655049907,
+    "pressure_cd": 0.9551555406822859,
+    "base_cd": 0.2222379483514762,
+    "reynolds": 7814966.144976802
+   },
+   "or": {
+    "friction_cd": 0.48766832156481277,
+    "pressure_cd": 0.9083635375358298,
+    "base_cd": 0.2222379483514762
+   }
+  },
+  {
+   "file": "Pods--airframes and winglets.ork",
+   "config": "5f9084c7-fb2c-4635-8540-bf065626e673",
+   "config_name": "[A8-3]",
+   "mach": 0.3,
+   "ours_cd": 0.8311883507499277,
+   "or_cd": 0.818310450091728,
+   "cd_rel": 0.015737182210927618,
+   "ours": {
+    "friction_cd": 0.43700118347872674,
+    "pressure_cd": 0.26248716727120097,
+    "base_cd": 0.13169999999999998,
+    "reynolds": 3017445.2615327095
+   },
+   "or": {
+    "friction_cd": 0.4267311615124669,
+    "pressure_cd": 0.25987928857926107,
+    "base_cd": 0.13169999999999998
+   }
+  },
+  {
+   "file": "Pods--airframes and winglets.ork",
+   "config": "a11cb733-2b6c-40cf-9aae-4e1079b681ae",
+   "config_name": "[B6-4]",
+   "mach": 0.3,
+   "ours_cd": 0.8311883507499277,
+   "or_cd": 0.818310450091728,
+   "cd_rel": 0.015737182210927618,
+   "ours": {
+    "friction_cd": 0.43700118347872674,
+    "pressure_cd": 0.26248716727120097,
+    "base_cd": 0.13169999999999998,
+    "reynolds": 3017445.2615327095
+   },
+   "or": {
+    "friction_cd": 0.4267311615124669,
+    "pressure_cd": 0.25987928857926107,
+    "base_cd": 0.13169999999999998
+   }
+  },
+  {
+   "file": "Pods--airframes and winglets.ork",
+   "config": "ebe43947-e8b6-486a-aaea-07077ea9b8b7",
+   "config_name": "[C6-5]",
+   "mach": 0.3,
+   "ours_cd": 0.8311883507499277,
+   "or_cd": 0.818310450091728,
+   "cd_rel": 0.015737182210927618,
+   "ours": {
+    "friction_cd": 0.43700118347872674,
+    "pressure_cd": 0.26248716727120097,
+    "base_cd": 0.13169999999999998,
+    "reynolds": 3017445.2615327095
+   },
+   "or": {
+    "friction_cd": 0.4267311615124669,
+    "pressure_cd": 0.25987928857926107,
+    "base_cd": 0.13169999999999998
+   }
+  },
+  {
+   "file": "Pods--airframes and winglets.ork",
+   "config": "417f165a-5045-491f-9a43-20d9c79e1d01",
+   "config_name": "[C12-6]",
+   "mach": 0.3,
+   "ours_cd": 0.8311883507499277,
+   "or_cd": 0.818310450091728,
+   "cd_rel": 0.015737182210927618,
+   "ours": {
+    "friction_cd": 0.43700118347872674,
+    "pressure_cd": 0.26248716727120097,
+    "base_cd": 0.13169999999999998,
+    "reynolds": 3017445.2615327095
+   },
+   "or": {
+    "friction_cd": 0.4267311615124669,
+    "pressure_cd": 0.25987928857926107,
+    "base_cd": 0.13169999999999998
+   }
+  },
+  {
+   "file": "Pods--airframes and winglets.ork",
+   "config": "cb521292-0567-4736-8291-ab66f750931f",
+   "config_name": "[D16-6]",
+   "mach": 0.3,
+   "ours_cd": 0.8311883507499277,
+   "or_cd": 0.818310450091728,
+   "cd_rel": 0.015737182210927618,
+   "ours": {
+    "friction_cd": 0.43700118347872674,
+    "pressure_cd": 0.26248716727120097,
+    "base_cd": 0.13169999999999998,
+    "reynolds": 3017445.2615327095
+   },
+   "or": {
+    "friction_cd": 0.4267311615124669,
+    "pressure_cd": 0.25987928857926107,
+    "base_cd": 0.13169999999999998
+   }
+  },
+  {
+   "file": "Pods--powered with recovery deployment.ork",
+   "config": "a35cf276-8728-4d11-bc67-8acc7f955b2c",
+   "config_name": "[C6-7; 2× A3-4, B6-0]",
+   "mach": 0.3,
+   "ours_cd": 1.2958164844735756,
+   "or_cd": 1.2809821241721473,
+   "cd_rel": 0.011580458479087034,
+   "ours": {
+    "friction_cd": 0.6556470157469397,
+    "pressure_cd": 0.5536930362458496,
+    "base_cd": 0.08647643248078635,
+    "reynolds": 5506340.363965702
+   },
+   "or": {
+    "friction_cd": 0.6505616197750499,
+    "pressure_cd": 0.5439440719163111,
+    "base_cd": 0.08647643248078635
+   }
+  },
+  {
+   "file": "Pods--powered with recovery deployment.ork",
+   "config": "797c5e3c-8d2d-470c-9102-0a02bf65723d",
+   "config_name": "[C6-7; B6-0]",
+   "mach": 0.3,
+   "ours_cd": 1.2958164844735756,
+   "or_cd": 1.2809821241721473,
+   "cd_rel": 0.011580458479087034,
+   "ours": {
+    "friction_cd": 0.6556470157469397,
+    "pressure_cd": 0.5536930362458496,
+    "base_cd": 0.08647643248078635,
+    "reynolds": 5506340.363965702
+   },
+   "or": {
+    "friction_cd": 0.6505616197750499,
+    "pressure_cd": 0.5439440719163111,
+    "base_cd": 0.08647643248078635
+   }
+  },
+  {
+   "file": "Pods--powered with recovery deployment.ork",
+   "config": "98b9db2a-f24c-4c4b-81a9-6aec09596f9d",
+   "config_name": "[C6-5; None]",
+   "mach": 0.3,
+   "ours_cd": 1.2958164844735756,
+   "or_cd": 1.2809821241721473,
+   "cd_rel": 0.011580458479087034,
+   "ours": {
+    "friction_cd": 0.6556470157469397,
+    "pressure_cd": 0.5536930362458496,
+    "base_cd": 0.08647643248078635,
+    "reynolds": 5506340.363965702
+   },
+   "or": {
+    "friction_cd": 0.6505616197750499,
+    "pressure_cd": 0.5439440719163111,
+    "base_cd": 0.08647643248078635
+   }
+  },
+  {
+   "file": "Pods--powered with recovery deployment.ork",
+   "config": "5f878145-5c0a-4f42-8e1a-215f92c1abbd",
+   "config_name": "[None; 2× A10-3, B6-4]",
+   "mach": 0.3,
+   "ours_cd": 1.2958164844735756,
+   "or_cd": 1.2809821241721473,
+   "cd_rel": 0.011580458479087034,
+   "ours": {
+    "friction_cd": 0.6556470157469397,
+    "pressure_cd": 0.5536930362458496,
+    "base_cd": 0.08647643248078635,
+    "reynolds": 5506340.363965702
+   },
+   "or": {
+    "friction_cd": 0.6505616197750499,
+    "pressure_cd": 0.5439440719163111,
+    "base_cd": 0.08647643248078635
+   }
+  },
+  {
+   "file": "Simulation extensions.ork",
+   "config": "487170d2-211b-49a5-b58b-9c222d926522",
+   "config_name": "[2800CC172L-L540-P]",
+   "mach": 0.3,
+   "ours_cd": 0.5672818733431845,
+   "or_cd": 0.5651257462686278,
+   "cd_rel": 0.003815304980870231,
+   "ours": {
+    "friction_cd": 0.3644977742885048,
+    "pressure_cd": 0.07108409905467963,
+    "base_cd": 0.13169999999999998,
+    "reynolds": 18494736.152372923
+   },
+   "or": {
+    "friction_cd": 0.36099850777411246,
+    "pressure_cd": 0.07242723849451534,
+    "base_cd": 0.13169999999999998
+   }
+  },
+  {
+   "file": "Simulation scripting.ork",
+   "config": "487170d2-211b-49a5-b58b-9c222d926522",
+   "config_name": "[2800CC172L-L540-P]",
+   "mach": 0.3,
+   "ours_cd": 0.5672818733431845,
+   "or_cd": 0.5651252862630655,
+   "cd_rel": 0.0038161220751235687,
+   "ours": {
+    "friction_cd": 0.3644977742885048,
+    "pressure_cd": 0.07108409905467963,
+    "base_cd": 0.13169999999999998,
+    "reynolds": 18494736.152372923
+   },
+   "or": {
+    "friction_cd": 0.36099804776855016,
+    "pressure_cd": 0.07242723849451534,
+    "base_cd": 0.13169999999999998
+   }
+  },
+  {
+   "file": "Three stage low power rocket.ork",
+   "config": "da326836-0959-4c94-bcd5-49dee07235a4",
+   "config_name": "[A8-5; B6-0; B6-0]",
+   "mach": 0.3,
+   "ours_cd": 1.2656742293137417,
+   "or_cd": 1.1866453660663696,
+   "cd_rel": 0.06659855210941935,
+   "ours": {
+    "friction_cd": 0.8784998338176597,
+    "pressure_cd": 0.255474395496082,
+    "base_cd": 0.13169999999999998,
+    "reynolds": 3828854.80418811
+   },
+   "or": {
+    "friction_cd": 0.8576816761892313,
+    "pressure_cd": 0.19726368987713833,
+    "base_cd": 0.13169999999999998
+   }
+  },
+  {
+   "file": "Three stage low power rocket.ork",
+   "config": "05896b5a-71a7-48ac-b7ae-eadeb267975b",
+   "config_name": "[C6-5; B6-0; B6-0]",
+   "mach": 0.3,
+   "ours_cd": 1.2656742293137417,
+   "or_cd": 1.1866453660663696,
+   "cd_rel": 0.06659855210941935,
+   "ours": {
+    "friction_cd": 0.8784998338176597,
+    "pressure_cd": 0.255474395496082,
+    "base_cd": 0.13169999999999998,
+    "reynolds": 3828854.80418811
+   },
+   "or": {
+    "friction_cd": 0.8576816761892313,
+    "pressure_cd": 0.19726368987713833,
+    "base_cd": 0.13169999999999998
+   }
+  },
+  {
+   "file": "Three stage low power rocket.ork",
+   "config": "b13e8ca2-f54d-4ca8-9b23-06c6c9eb237a",
+   "config_name": "[C6-7; C6-0; C6-0]",
+   "mach": 0.3,
+   "ours_cd": 1.2656742293137417,
+   "or_cd": 1.1866453660663696,
+   "cd_rel": 0.06659855210941935,
+   "ours": {
+    "friction_cd": 0.8784998338176597,
+    "pressure_cd": 0.255474395496082,
+    "base_cd": 0.13169999999999998,
+    "reynolds": 3828854.80418811
+   },
+   "or": {
+    "friction_cd": 0.8576816761892313,
+    "pressure_cd": 0.19726368987713833,
+    "base_cd": 0.13169999999999998
+   }
+  },
+  {
+   "file": "Tube fin rocket.ork",
+   "config": "f58f38e4-0cb4-45b3-9899-8b5e561d1b73",
+   "config_name": "[D12-7]",
+   "mach": 0.3,
+   "ours_cd": 1.669714906134134,
+   "or_cd": 1.781132356370354,
+   "cd_rel": -0.06255427893257177,
+   "ours": {
+    "friction_cd": 1.1949737348048164,
+    "pressure_cd": 0.3015011207716721,
+    "base_cd": 0.17324005055764552,
+    "reynolds": 3945689.5736416215
+   },
+   "or": {
+    "friction_cd": 0.6309630269473009,
+    "pressure_cd": 1.0184693294230533,
+    "base_cd": 0.13169999999999998
+   }
+  },
+  {
+   "file": "Two stage high power rocket.ork",
+   "config": "cf7a0b8c-19e9-4112-912f-505bc8e01067",
+   "config_name": "[H148R-0; H148R-0]",
+   "mach": 0.3,
+   "ours_cd": 0.9263902318031415,
+   "or_cd": 0.8946433049080529,
+   "cd_rel": 0.03548556918821565,
+   "ours": {
+    "friction_cd": 0.4167890681850418,
+    "pressure_cd": 0.3779011636180998,
+    "base_cd": 0.13169999999999998,
+    "reynolds": 14023522.58237504
+   },
+   "or": {
+    "friction_cd": 0.41305109297513176,
+    "pressure_cd": 0.34989221193292114,
+    "base_cd": 0.13169999999999998
+   }
+  },
+  {
+   "file": "Two stage high power rocket.ork",
+   "config": "fadeeef3-4aa4-49e9-9581-71e14fa91c14",
+   "config_name": "[I59WN-P; I357T-14]",
+   "mach": 0.3,
+   "ours_cd": 0.9263902318031415,
+   "or_cd": 0.8946433049080529,
+   "cd_rel": 0.03548556918821565,
+   "ours": {
+    "friction_cd": 0.4167890681850418,
+    "pressure_cd": 0.3779011636180998,
+    "base_cd": 0.13169999999999998,
+    "reynolds": 14023522.58237504
+   },
+   "or": {
+    "friction_cd": 0.41305109297513176,
+    "pressure_cd": 0.34989221193292114,
+    "base_cd": 0.13169999999999998
+   }
+  }
+ ],
+ "conditions": "Mach 0.3, alpha 0 (OpenRocket's CP defaults); margin with OpenRocket's motor masses and CGs as data; Cd in OpenRocket's atmosphere",
+ "ci": {
+  "run_id": "51535787502",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "1dff05c96bffb0970f5370013f2468c240168744",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "Intel64 Family 6 Model 106 Stepping 6, GenuineIntel",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
