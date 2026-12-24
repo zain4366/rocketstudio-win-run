@@ -1,0 +1,10 @@
+node: C:\Program Files\nodejs\node.exe; playwright-core: D:\a\_temp\node\node_modules\playwright-core
+== e2e_e2e_T20 ==  (powershell -NoProfile -ExecutionPolicy Bypass -File D:\a\rocketstudio-win-run\rocketstudio-win-run\tools\t6\launch_T6.ps1 -Mode e2e -Port 9333 -Script D:\a\rocketstudio-win-run\rocketstudio-win-run\tools\t20\e2e_T20.cjs -OutDir D:\a\rocketstudio-win-run\rocketstudio-win-run\results\T20)
+launch_T6 e2e: app pid 10120, CDP port 9333
+13:41:14 contrast dark: 922 texts, worst text 5.21 (hybrid/Define: button.seg "Full"), worst line 3.17
+13:41:21 contrast light: 922 texts, worst text 5.17 (hybrid/Define: button.seg "Full"), worst line 3.18
+13:41:29 contrast hc-dark: 922 texts, worst text 8.00 (hybrid/Define: button.seg "Full"), worst line 18.42
+13:41:36 contrast hc-light: 922 texts, worst text 6.63 (hybrid/Define: span "Solved"), worst line 18.76
+13:42:09 e2e_T20: 44 assertions, 0 failed; features failed: none; 0 console errors
+launch_T6 e2e: node exit 0, 14 app processes seen
+run_T6 e2e: done
