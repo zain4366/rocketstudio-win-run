@@ -1,0 +1,24 @@
+12:44:17 engine: ellipse
+12:44:17 engine: repro
+12:44:38 repro: pool of 1
+12:44:55 repro: pool of 2
+12:45:22 engine: walltime
+12:45:23 walltime: 1000 runs on 2 workers
+12:56:31 engine: cancel
+12:57:40 engine: watchdog
+12:58:16 engine: crosscheck
+12:58:19 crosscheck: ours, 500 runs
+13:03:40 crosscheck: RocketPy's MonteCarlo, 500 runs (serial)
+D:\a\_temp\w\venv\Lib\site-packages\rocketpy\simulation\monte_carlo.py:139: UserWarning: This class is still under testing and some attributes may be changed in next versions
+  warnings.warn(
+The following input file was imported: D:\a\rocketstudio-win-run\rocketstudio-win-run\results\T16\logs\rocketpy_mc\rocketpy_mc.inputs.txt
+A total of 0 simulation results were loaded from: D:\a\rocketstudio-win-run\rocketstudio-win-run\results\T16\logs\rocketpy_mc\rocketpy_mc.outputs.txt
+The following error file was imported: D:\a\rocketstudio-win-run\rocketstudio-win-run\results\T16\logs\rocketpy_mc\rocketpy_mc.errors.txt
+13:11:33 engine: stale
+13:11:39 engine: byte_identity
+13:11:45 engine: carry
+13:11:52 engine: outputs
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+13:12:15 engine: kpi
+13:12:35 engine: 0 errors []; 2507 flights, 0 network attempts; timing {'ellipse': 0.102, 'repro': 64.38, 'walltime': 668.797, 'cancel': 69.212, 'watchdog': 35.837, 'crosscheck': 797.063, 'stale': 6.305, 'byte_identity': 6.393, 'carry': 6.191, 'outputs': 23.776, 'kpi': 19.302}
