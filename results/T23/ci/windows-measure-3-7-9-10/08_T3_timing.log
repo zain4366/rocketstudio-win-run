@@ -1,0 +1,13 @@
+== timing ==
+[load before single flights] cpu 1 %  free 13504 of 16379 MB  battery_status None  top: windowsterminal 1.6 %, svchost 0.8 %, taskhostw 0 %, defendersessionhelper 0 %, dwm 0 %, csrss 0 %
+one flight: first 1.685 s, then median 0.568 s
+100 flights serial: 57.56 s
+[load before pool 2] cpu 1 %  free 13435 of 16379 MB  battery_status None  top: windowsterminal 0.8 %, fontdrvhost 0 %, dwm 0 %, taskhostw 0 %, defendersessionhelper 0 %, svchost 0 %
+pool 2: total 32.07 s (start 1.35, run 30.50) x1.79 identical True
+[load before pool 4] cpu 1 %  free 13454 of 16379 MB  battery_status None  top: windowsterminal 1.6 %, fontdrvhost 0 %, dwm 0 %, taskhostw 0 %, defendersessionhelper 0 %, svchost 0 %
+pool 4: total 25.96 s (start 1.84, run 23.80) x2.22 identical True
+[load before pool 6] cpu 6 %  free 13448 of 16379 MB  battery_status None  top: windowsterminal 0.8 %, registry 0.4 %, dwm 0 %, fontdrvhost 0 %, taskhostw 0 %, defendersessionhelper 0 %
+pool 6: total 26.89 s (start 2.69, run 23.73) x2.14 identical True
+[load before pool 8] cpu 1 %  free 13509 of 16379 MB  battery_status None  top: windowsterminal 0.8 %, fontdrvhost 0 %, dwm 0 %, taskhostw 0 %, defendersessionhelper 0 %, svchost 0 %
+pool 8: total 28.25 s (start 3.95, run 23.71) x2.04 identical True
+[load after timing] cpu 6 %  free 13522 of 16379 MB  battery_status None  top: windowsterminal 1.6 %, dwm 0.4 %, taskhostw 0 %, defendersessionhelper 0 %, svchost 0 %, winlogon 0 %
