@@ -24,7 +24,7 @@ def test_examples_list_open_and_values(tmp_path):
     httpd, sc, port = _box(tmp_path)
     try:
         st, d = req(port, "GET", "/v1/examples")
-        assert st == 200 and len([x for x in d["examples"] if not x["id"].startswith("hybrid-")]) == 5     # T20: + hybrid examples
+        assert st == 200 and len([x for x in d["examples"] if not x["id"].startswith("hybrid-") and x["id"] != "three-stage-model"]) == 5   # T20, T23: + theirs
         st, s = req(port, "POST", "/v1/examples/open", {"id": "l1-generic-h"})
         assert st == 200 and s["example"] == "l1-generic-h" and s["path"] is None and s["name"].startswith("L1")
         st, v = req(port, "GET", "/v1/examples/values")

@@ -1,0 +1,933 @@
+{
+ "source": "laptop",
+ "date": "2026-12-23T21:18:16",
+ "code_hash": "e2d79c0ed71ac3c7a84762bad944cf4a4b0cd7d413385174e2e60b1ab49f2d54",
+ "worked": {
+  "rows": [
+   {
+    "case": "V-REC-01",
+    "example": "Estes Big Bertha (Example 1)",
+    "page": "Parachute Descent Calculations, 'Some Examples', Model Rocket",
+    "quantity": "diameter_m",
+    "ours": 0.4347271684174865,
+    "printed": 0.435,
+    "check": "tolerance",
+    "rel_err": -0.0006271990402609444
+   },
+   {
+    "case": "V-REC-01",
+    "example": "LOC V2 high-power rocket (Example 2)",
+    "page": "Parachute Descent Calculations, 'Some Examples', High Power Rocket",
+    "quantity": "diameter_m",
+    "ours": 1.4020395411099205,
+    "printed": 1.4,
+    "check": "bracket",
+    "lo": 1.3520395411099204,
+    "hi": 1.4520395411099205
+   },
+   {
+    "case": "V-REC-02",
+    "example": "Aircraft (landing deceleration)",
+    "page": "Table 5-7, p. 5-51 (introduced on p. 5-50)",
+    "quantity": "force_lb",
+    "ours": 91372.72499500825,
+    "printed": 91200.0,
+    "check": "tolerance",
+    "rel_err": 0.0018939144189500854,
+    "pflanz_x1": 0.9900817582188832
+   },
+   {
+    "case": "V-REC-02",
+    "example": "Ordnance",
+    "page": "Table 5-7, p. 5-51",
+    "quantity": "force_lb",
+    "ours": 30152.999248352724,
+    "printed": 30100.0,
+    "check": "bracket",
+    "lo": 29696.135623377682,
+    "hi": 30609.862873327766,
+    "pflanz_x1": 0.5489064304188979
+   },
+   {
+    "case": "V-REC-02",
+    "example": "Personnel",
+    "page": "Table 5-7, p. 5-51",
+    "quantity": "force_lb",
+    "ours": 2923.9271998402637,
+    "printed": 2900.0,
+    "check": "bracket",
+    "lo": 2878.24083734276,
+    "hi": 2969.613562337768,
+    "pflanz_x1": 0.1410063805378597
+   },
+   {
+    "case": "V-REC-03",
+    "example": "ao-ejection 54 300 500",
+    "page": "ao-ejection(1), section EXAMPLE",
+    "quantity": "pressure_psi",
+    "ours": 31.664571871920305,
+    "printed": 31.66,
+    "check": "tolerance",
+    "rel_err": 0.00014440530386308182
+   },
+   {
+    "case": "V-REC-03",
+    "example": "ao-ejection 54 300 500",
+    "page": "ao-ejection(1), section EXAMPLE",
+    "quantity": "bp_mass_g",
+    "ours": 0.6847809495139575,
+    "printed": 0.685,
+    "check": "tolerance",
+    "rel_err": -0.00031978173144896053
+   }
+  ],
+  "formula": {
+   "knacke_constant": 2.547,
+   "eight_over_pi": 2.5464790894703255,
+   "knacke_constant_rel": 0.00020456108665034556
+  },
+  "pflanz": {
+   "x1_infinite": 0.9999993333336666,
+   "closed_form_vs_grid": 5.375486444858524e-10
+  }
+ },
+ "drift": {
+  "cases": [
+   {
+    "name": "single deployment, wind 7 m/s from 250 deg",
+    "deploy": "single",
+    "kind": "single",
+    "levels": 6,
+    "uniform_vs_single_rel": 0.0,
+    "wind_drift_vs_WT_rel": 1.4058050472886363e-13,
+    "descent_time_s": 194.4946729769214,
+    "wind_drift_m": [
+     1279.3564628498905,
+     465.64767149347506
+    ],
+    "sheared": {
+     "levels": 6,
+     "layers_sum_vs_total_rel": 0.0,
+     "differs_from_single_rel": 2.6304844485113366,
+     "layers": [
+      {
+       "from_m": 0.0,
+       "to_m": 100.0,
+       "time_s": 16.608153490112862,
+       "drift_m": [
+        73.9602385935072,
+        8.644941226701182
+       ]
+      },
+      {
+       "from_m": 100.0,
+       "to_m": 300.0,
+       "time_s": 32.97426437973359,
+       "drift_m": [
+        236.78760042602744,
+        67.87393315226421
+       ]
+      },
+      {
+       "from_m": 300.0,
+       "to_m": 600.0,
+       "time_s": 48.863875765108475,
+       "drift_m": [
+        460.41558167535425,
+        221.62366849706353
+       ]
+      },
+      {
+       "from_m": 600.0,
+       "to_m": 900.0,
+       "time_s": 48.152169296587935,
+       "drift_m": [
+        526.2501157844864,
+        337.6692777350697
+       ]
+      },
+      {
+       "from_m": 900.0,
+       "to_m": 1500.0,
+       "time_s": 47.864937766836945,
+       "drift_m": [
+        549.192634886409,
+        403.76552381470907
+       ]
+      },
+      {
+       "from_m": 1500.0,
+       "to_m": null,
+       "time_s": 0.0,
+       "drift_m": [
+        0.0,
+        0.0
+       ]
+      }
+     ],
+     "wind_drift_m": [
+      1846.6061713657843,
+      1039.5773444258077
+     ]
+    }
+   },
+   {
+    "name": "dual deployment, wind 11 m/s from 300 deg",
+    "deploy": "dual",
+    "kind": "dual",
+    "levels": 6,
+    "uniform_vs_single_rel": 0.0,
+    "wind_drift_vs_WT_rel": 2.7147359171562137e-14,
+    "descent_time_s": 75.61147803397485,
+    "wind_drift_m": [
+     720.2960687462436,
+     -415.863129186868
+    ],
+    "sheared": {
+     "levels": 6,
+     "layers_sum_vs_total_rel": 0.0,
+     "differs_from_single_rel": 2.0304065458120073,
+     "layers": [
+      {
+       "from_m": 0.0,
+       "to_m": 100.0,
+       "time_s": 17.119299929176368,
+       "drift_m": [
+        76.23653599560654,
+        8.911019763685598
+       ]
+      },
+      {
+       "from_m": 100.0,
+       "to_m": 300.0,
+       "time_s": 20.578604807126165,
+       "drift_m": [
+        139.59112309154315,
+        35.819821610867756
+       ]
+      },
+      {
+       "from_m": 300.0,
+       "to_m": 600.0,
+       "time_s": 12.20071438089742,
+       "drift_m": [
+        114.9598064613559,
+        55.33620660878422
+       ]
+      },
+      {
+       "from_m": 600.0,
+       "to_m": 900.0,
+       "time_s": 12.021172373406065,
+       "drift_m": [
+        131.37803205647296,
+        84.29878713554645
+       ]
+      },
+      {
+       "from_m": 900.0,
+       "to_m": 1500.0,
+       "time_s": 13.62248165591237,
+       "drift_m": [
+        156.30986669078376,
+        115.50429859500748
+       ]
+      },
+      {
+       "from_m": 1500.0,
+       "to_m": null,
+       "time_s": 0.0,
+       "drift_m": [
+        0.0,
+        0.0
+       ]
+      }
+     ],
+     "wind_drift_m": [
+      618.4753642957623,
+      299.8701337138915
+     ]
+    }
+   },
+   {
+    "name": "timer deployment, wind 4.5 m/s from 90 deg",
+    "deploy": "dual",
+    "kind": "timer",
+    "levels": 6,
+    "uniform_vs_single_rel": 0.0,
+    "wind_drift_vs_WT_rel": 3.6133151413640213e-14,
+    "descent_time_s": 73.41437921657874,
+    "wind_drift_m": [
+     -330.36470647461624,
+     -2.0229004016770162e-14
+    ],
+    "sheared": {
+     "levels": 6,
+     "layers_sum_vs_total_rel": 0.0,
+     "differs_from_single_rel": 1.9809895937850805,
+     "layers": [
+      {
+       "from_m": 0.0,
+       "to_m": 100.0,
+       "time_s": 17.119299949774668,
+       "drift_m": [
+        76.2365243239579,
+        8.911014626745246
+       ]
+      },
+      {
+       "from_m": 100.0,
+       "to_m": 300.0,
+       "time_s": 20.57860483190148,
+       "drift_m": [
+        139.59112358614163,
+        35.819813481676334
+       ]
+      },
+      {
+       "from_m": 300.0,
+       "to_m": 600.0,
+       "time_s": 12.20071173951138,
+       "drift_m": [
+        114.95977944707083,
+        55.33619289251283
+       ]
+      },
+      {
+       "from_m": 600.0,
+       "to_m": 900.0,
+       "time_s": 12.016052989053764,
+       "drift_m": [
+        131.3199259832148,
+        84.25882302145237
+       ]
+      },
+      {
+       "from_m": 900.0,
+       "to_m": 1500.0,
+       "time_s": 11.38609459645259,
+       "drift_m": [
+        130.6462825395005,
+        96.37210218048445
+       ]
+      },
+      {
+       "from_m": 1500.0,
+       "to_m": null,
+       "time_s": 0.0,
+       "drift_m": [
+        0.0,
+        0.0
+       ]
+      }
+     ],
+     "wind_drift_m": [
+      592.7536358798857,
+      280.6979462028712
+     ]
+    }
+   }
+  ]
+ },
+ "events": {
+  "rows": [
+   {
+    "event": "apogee",
+    "delay_s": 1.5,
+    "t_s": 11.362984214549979,
+    "expected_t_s": 11.36298421455001,
+    "err_s": 3.197442310920451e-14
+   },
+   {
+    "event": "altitude",
+    "set_m": 150.0,
+    "altitude_agl_m": 150.0,
+    "err_m": 0.0
+   },
+   {
+    "event": "launch",
+    "label": "timer after lift-off",
+    "delay_s": 15.0,
+    "t_s": 15.0,
+    "err_s": 0.0
+   },
+   {
+    "event": "ejection",
+    "motor_delay_s": 4.0,
+    "t_s": 5.2961,
+    "expected_t_s": 5.2961,
+    "err_s": 0.0
+   },
+   {
+    "event": "accelerometer",
+    "vertical_t_s": 9.86298157969956,
+    "apogee_t_s": 9.86298421455001,
+    "vertical_err_s": 2.634850449823034e-06,
+    "tilted_inclination_deg": 75.0,
+    "tilted_v_est_apogee_m_s": 0.060806067841223665,
+    "tilted_v_est_independent_m_s": 0.060806067841234324,
+    "tilted_v_est_err_m_s": 1.0658141036401503e-14,
+    "tilted_t_s": 9.509810363939584,
+    "tilted_apogee_t_s": 9.504002992577735,
+    "tilted_after_apogee": true,
+    "tilted_side_consistent": true
+   }
+  ],
+  "dual": {
+   "drogue_at_apogee": true,
+   "main_at_altitude": true,
+   "deployment": "dual",
+   "timeline": [
+    {
+     "kind": "launch",
+     "t_s": 0.0,
+     "altitude_agl_m": 0.0,
+     "label": "Lift-off"
+    },
+    {
+     "kind": "rail_exit",
+     "t_s": 0.14647204734978103,
+     "altitude_agl_m": null,
+     "label": "Rail exit"
+    },
+    {
+     "kind": "burnout",
+     "t_s": 1.2961,
+     "altitude_agl_m": 171.85477932145793,
+     "label": "Burnout"
+    },
+    {
+     "kind": "apogee",
+     "t_s": 9.86298421455001,
+     "altitude_agl_m": 740.3662032241438,
+     "label": "Apogee"
+    },
+    {
+     "kind": "drogue",
+     "t_s": 9.86298421455001,
+     "altitude_agl_m": 740.3662032241438,
+     "label": "Drogue",
+     "id": "ab20663e-2e18-487f-8096-526cc083e777"
+    },
+    {
+     "kind": "main",
+     "t_s": 58.58941905147694,
+     "altitude_agl_m": 150.0,
+     "label": "Main",
+     "id": "11f67c44-f038-4ba0-8d72-f003bb6a75d6"
+    },
+    {
+     "kind": "landing",
+     "t_s": 97.44720458528816,
+     "altitude_agl_m": 0.0,
+     "label": "Landing"
+    }
+   ]
+  },
+  "single": {
+   "chute_at_apogee": true,
+   "deployment": "single"
+  },
+  "ork": {
+   "devices": 1,
+   "reaches_events": true,
+   "c2": [
+    {
+     "id": "p1",
+     "name": "Chute",
+     "kind": "parachute",
+     "parent_id": "b1",
+     "parent_type": "body_tube",
+     "event": "altitude",
+     "altitude_m": 150.0,
+     "delay_s": 0.0,
+     "per_configuration": true,
+     "diameter_m": 0.3,
+     "cd": 0.8,
+     "cda_m2": 0.05654866776461627,
+     "cd_source": "automatic (flat circular canopy)",
+     "badge": "ESTIMATE",
+     "method": "parachute: Cd on the nominal area pi D^2 / 4",
+     "x_m": null
+    }
+   ],
+   "other": [
+    {
+     "id": "p1",
+     "name": "Chute",
+     "kind": "parachute",
+     "parent_id": "b1",
+     "parent_type": "body_tube",
+     "event": "apogee",
+     "altitude_m": 200.0,
+     "delay_s": 1.5,
+     "per_configuration": false,
+     "diameter_m": 0.3,
+     "cd": 0.8,
+     "cda_m2": 0.05654866776461627,
+     "cd_source": "automatic (flat circular canopy)",
+     "badge": "ESTIMATE",
+     "method": "parachute: Cd on the nominal area pi D^2 / 4",
+     "x_m": null
+    }
+   ],
+   "flight": {
+    "t_s": 20.02575654702097,
+    "apogee_t_s": 18.52575654702097,
+    "err_s": 0.0
+   }
+  }
+ },
+ "ke": {
+  "parts": 3,
+  "mass_sum_rel": 0.0,
+  "rows": [
+   {
+    "x_from_m": 0.0,
+    "x_to_m": 0.22,
+    "mass_kg": 0.039637793995656416,
+    "names": [
+     "Nose cone"
+    ],
+    "name": "Nose cone",
+    "ke_J": 0.2889177452003315,
+    "landing_speed_m_s": 3.8181006092980803
+   },
+   {
+    "x_from_m": 0.22,
+    "x_to_m": 0.52,
+    "mass_kg": 0.0,
+    "names": [
+     "Drogue bay"
+    ],
+    "name": "Drogue bay",
+    "ke_J": 0.0,
+    "landing_speed_m_s": 3.8181006092980803
+   },
+   {
+    "x_from_m": 0.52,
+    "x_to_m": 1.47,
+    "mass_kg": 0.47520110197424953,
+    "names": [
+     "Body tube"
+    ],
+    "name": "Body tube",
+    "ke_J": 3.463715233853778,
+    "landing_speed_m_s": 3.8181006092980803
+   }
+  ],
+  "vertical_m_s": 3.8181006092980803
+ },
+ "opening": {
+  "fill_time_rel": 0.0,
+  "rows": [
+   {
+    "id": "d56d455f-af01-4236-8cc5-bb81f37497c0",
+    "name": "Drogue",
+    "kind": "parachute",
+    "role": "drogue",
+    "diameter_m": 0.3,
+    "speed_m_s": 4.412455972824268e-08,
+    "altitude_agl_m": 740.3662032241438,
+    "mass_kg": 0.514838895969906,
+    "badge": "ESTIMATE",
+    "q_Pa": 1.1100466262506145e-15,
+    "fill_time_s": 27195738.776559837,
+    "fill_n": 4.0,
+    "growth_n": 2,
+    "cx": 1.7,
+    "ballistic_A": 13.307218116231006,
+    "x1": 0.9517232846096597,
+    "force_N": 1.0156012229607734e-16,
+    "decel_g": 2.0115516544691062e-17
+   },
+   {
+    "id": "a14505bf-c551-4e0e-9ecb-eacc8c0d89ee",
+    "name": "Main",
+    "kind": "parachute",
+    "role": "main",
+    "diameter_m": 0.9,
+    "speed_m_s": 12.165277577787615,
+    "altitude_agl_m": 150.0,
+    "mass_kg": 0.514838895969906,
+    "badge": "ESTIMATE",
+    "q_Pa": 89.3481308328171,
+    "fill_time_s": 0.2959241971242138,
+    "fill_n": 4.0,
+    "growth_n": 2,
+    "cx": 1.7,
+    "ballistic_A": 0.46543874876264874,
+    "x1": 0.3497733196382385,
+    "force_N": 27.03870944585949,
+    "decel_g": 5.355424894228279
+   }
+  ],
+  "zipper": {
+   "deploy_m_s": 12.107563232255156,
+   "below": false,
+   "above": true,
+   "why_above": "12.11 m/s is above 11.9865 m/s: zippering risk (the shock cord can cut the airframe)"
+  },
+  "cord": {
+   "energy_J": 37.73591164285327,
+   "breaking_N": 4000.0,
+   "elongation": 0.15,
+   "factor": 2.0,
+   "min_length_m": 0.5031454885713769,
+   "peak_at_min_N": 2000.0000000000002,
+   "allowed_N": 2000.0,
+   "min_length_holds": true,
+   "shorter_fails": true
+  }
+ },
+ "pins": {
+  "label": "estimate — ground-test it",
+  "joints": [
+   {
+    "name": "Drogue bay",
+    "feasible": true,
+    "count": 1,
+    "n_min": 1,
+    "n_max": 2,
+    "hold_margin": 37.96447531671858,
+    "sep_margin": 4.312778276147636,
+    "hold_factor": 2.0,
+    "sep_factor": 2.0,
+    "hold_load_N": 2.167609148117495,
+    "eject_force_N": 661.8550322950297,
+    "bp_g": 0.9064514349111629,
+    "label": "estimate — ground-test it"
+   },
+   {
+    "name": "Body tube",
+    "feasible": true,
+    "count": 1,
+    "n_min": 1,
+    "n_max": 2,
+    "hold_margin": 8.778677069240631e+17,
+    "sep_margin": 4.312778276147636,
+    "hold_factor": 2.0,
+    "sep_factor": 2.0,
+    "hold_load_N": 9.374093995135238e-17,
+    "eject_force_N": 661.8550322950297,
+    "bp_g": 2.8704295438853484,
+    "label": "estimate — ground-test it"
+   }
+  ],
+  "infeasible": {
+   "flagged": true,
+   "count": null,
+   "why": "no pin count works: holding needs at least 22, the charge separates at most 2; use a bigger charge, a weaker pin or a longer bay"
+  },
+  "feasible_joints": 2
+ },
+ "limits": {
+  "checks": {
+   "stability": {
+    "min_cal": {
+     "value": 1.30876566036839,
+     "patch": {
+      "min_cal": 1.3742039433868094
+     },
+     "before": "pass",
+     "after": "warn",
+     "restored_to": "pass",
+     "flipped": true,
+     "restored": true
+    },
+    "max_cal": {
+     "value": 1.30876566036839,
+     "patch": {
+      "max_cal": 1.2433273773499705
+     },
+     "before": "pass",
+     "after": "warn",
+     "restored_to": "pass",
+     "flipped": true,
+     "restored": true
+    }
+   },
+   "rail_exit": {
+    "min_m_s": {
+     "value": 27.965665756552532,
+     "patch": {
+      "min_m_s": 29.36394904438016
+     },
+     "before": "pass",
+     "after": "warn",
+     "restored_to": "pass",
+     "flipped": true,
+     "restored": true
+    }
+   },
+   "thrust_weight": {
+    "min": {
+     "value": 22.81547750196802,
+     "patch": {
+      "min": 23.95625137706642
+     },
+     "before": "pass",
+     "after": "warn",
+     "restored_to": "pass",
+     "flipped": true,
+     "restored": true
+    }
+   },
+   "max_mach": {
+    "warn_above": {
+     "value": 0.7354708243130738,
+     "patch": {
+      "warn_above": 0.6986972830974201
+     },
+     "before": "pass",
+     "after": "warn",
+     "restored_to": "pass",
+     "flipped": true,
+     "restored": true
+    },
+    "ceiling": {
+     "value": 0.7354708243130738,
+     "patch": {
+      "ceiling": 0.6986972830974201
+     },
+     "before": "pass",
+     "after": "warn",
+     "restored_to": "pass",
+     "flipped": true,
+     "restored": true
+    }
+   },
+   "max_q": {
+    "max_Pa": {
+     "value": 37598.68136345232,
+     "patch": {
+      "max_Pa": 35718.7472952797
+     },
+     "before": "na",
+     "after": "warn",
+     "restored_to": "na",
+     "flipped": true,
+     "restored": true
+    }
+   },
+   "main_descent": {
+    "min_m_s": {
+     "value": 3.8181006092980803,
+     "patch": {
+      "min_m_s": 3.6271955788331764
+     },
+     "before": "warn",
+     "after": "pass",
+     "restored_to": "warn",
+     "flipped": true,
+     "restored": true
+    },
+    "max_m_s": {
+     "value": 3.8181006092980803,
+     "patch": {
+      "max_m_s": 4.009005639762984,
+      "min_m_s": 2.004502819881492
+     },
+     "before": "warn",
+     "after": "pass",
+     "restored_to": "warn",
+     "flipped": true,
+     "restored": true
+    }
+   },
+   "drogue_descent": {
+    "min_m_s": {
+     "value": 12.165277577787615,
+     "patch": {
+      "min_m_s": 11.557013698898235
+     },
+     "before": "warn",
+     "after": "pass",
+     "restored_to": "warn",
+     "flipped": true,
+     "restored": true
+    },
+    "max_m_s": {
+     "value": 12.165277577787615,
+     "patch": {
+      "max_m_s": 12.773541456676995,
+      "min_m_s": 6.386770728338497
+     },
+     "before": "warn",
+     "after": "pass",
+     "restored_to": "warn",
+     "flipped": true,
+     "restored": true
+    }
+   },
+   "landing_ke": {
+    "max_J": {
+     "value": 3.463715233853778,
+     "patch": {
+      "max_J": 3.290529472161089
+     },
+     "before": "pass",
+     "after": "warn",
+     "restored_to": "pass",
+     "flipped": true,
+     "restored": true
+    }
+   },
+   "main_deploy_speed": {
+    "max_m_s": {
+     "value": 12.165277577787615,
+     "patch": {
+      "max_m_s": 11.557013698898233
+     },
+     "before": "pass",
+     "after": "warn",
+     "restored_to": "pass",
+     "flipped": true,
+     "restored": true
+    }
+   },
+   "altitude_ceiling": {
+    "max_m": {
+     "value": 740.3662032241438,
+     "patch": {
+      "max_m": 703.3478930629366
+     },
+     "before": "na",
+     "after": "warn",
+     "restored_to": "na",
+     "flipped": true,
+     "restored": true
+    }
+   },
+   "motor_class": {
+    "max_class": {
+     "value": null,
+     "patch": {
+      "max_class": "G"
+     },
+     "before": "pass",
+     "after": "warn",
+     "restored_to": "pass",
+     "flipped": true,
+     "restored": true
+    }
+   }
+  },
+  "designer_follows": true,
+  "designer": {
+   "default": "green",
+   "raised": "amber",
+   "guide": {
+    "min_cal": 1.60876566036839,
+    "max_cal": 3.30876566036839,
+    "enabled": true
+   }
+  },
+  "stored_only_when_set": true,
+  "guidance_label": "guidance — follow your club's safety code",
+  "measures": {
+   "margin_cal": 1.30876566036839,
+   "rail_exit_m_s": 27.965665756552532,
+   "thrust_weight": 22.81547750196802,
+   "max_mach": 0.7354708243130738,
+   "max_q_Pa": 37598.68136345232,
+   "main_descent_m_s": 3.8181006092980803,
+   "drogue_descent_m_s": 12.165277577787615,
+   "landing_ke_J": [
+    0.2889177452003315,
+    0.0,
+    3.463715233853778
+   ],
+   "landing_parts": [
+    "Nose cone",
+    "Drogue bay",
+    "Body tube"
+   ],
+   "main_deploy_m_s": 12.165277577787615,
+   "apogee_m": 740.3662032241438,
+   "motor_class": "H"
+  }
+ },
+ "byte_identity": {
+  "files": 6,
+  "identical": 6,
+  "failed": [],
+  "limits_reset_identical": true
+ },
+ "carry": {
+  "providers": {
+   "rocketstudio.recovery.module": {
+    "in_providers": true,
+    "module": "recovery",
+    "has_solver": true,
+    "input_model": "RecoveryInputs",
+    "input_model_is_pydantic": true
+   },
+   "rocketstudio.flight.environment": {
+    "in_providers": true,
+    "module": "environment",
+    "has_solver": true,
+    "input_model": "EnvironmentInputs",
+    "input_model_is_pydantic": true
+   }
+  },
+  "recovery_deps": [
+   "design",
+   "motor_library",
+   "aero",
+   "environment"
+  ],
+  "flight_deps": [
+   "design",
+   "motor_library",
+   "aero",
+   "environment",
+   "recovery"
+  ],
+  "pipeline_solved": [
+   "aero",
+   "design",
+   "environment",
+   "motor_library",
+   "recovery"
+  ],
+  "pipeline_ms": 154.9788999982411,
+  "ork_paths": {
+   "deployevent": "used",
+   "deployaltitude": "used",
+   "deploydelay": "used",
+   "deploymentconfiguration": "used"
+  },
+  "streamer_paths": {
+   "deployevent": "used",
+   "deployaltitude": "used",
+   "deploydelay": "used",
+   "deploymentconfiguration": "used"
+  }
+ },
+ "stale": {
+  "design": true,
+  "undo_each": {
+   "design": true,
+   "motor": true,
+   "environment": true,
+   "recovery_to_flight": true
+  },
+  "motor": true,
+  "environment": true,
+  "recovery_to_flight": true,
+  "undo_restores": true
+ },
+ "errors": {},
+ "timing_s": {
+  "worked": 0.401,
+  "drift": 1.282,
+  "events": 1.715,
+  "opening": 0.399,
+  "pins": 0.289,
+  "limits": 0.213,
+  "byte_identity": 0.107,
+  "carry": 0.171,
+  "stale": 0.188
+ }
+}

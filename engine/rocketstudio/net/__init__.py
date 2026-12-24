@@ -13,5 +13,6 @@ from .core import (  # noqa: F401
     default_user_agent,
     grant_for_button,
     read_log,
+    require_online,
     utc_now,
 )

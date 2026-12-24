@@ -1,0 +1,433 @@
+{
+ "source": "laptop",
+ "date": "2026-12-23T21:14:19",
+ "code_hash": "0be0075d37ee9fa461ffb36e368bf9167eb08902da4943b50b1382b049ebaf4f",
+ "rows": [
+  {
+   "file": "3D printable nose cone and fins.ork",
+   "sha256": "f7805f774a5374b09a05332b945e154690da317025f8ece644786e0154ebc3dd",
+   "structure": {
+    "ours_mass_kg": 0.05743752024328709,
+    "or_mass_kg": 0.05741960425393523,
+    "mass_rel": 0.00031201868394329464,
+    "ours_cg_m": 0.21459195039078244,
+    "or_cg_m": 0.21456120495743233,
+    "cg_rel_length": 8.685150663871327e-05
+   },
+   "launch": {
+    "ours_mass_kg": 0.07565752024328709,
+    "or_mass_kg": 0.07563960425393523,
+    "mass_rel": 0.000236859903334642,
+    "ours_cg_m": 0.23554540827285733,
+    "or_cg_m": 0.23552703180591267,
+    "cg_rel_length": 5.191092357249717e-05
+   },
+   "length_m": {
+    "ours": 0.32859999999999995,
+    "or": 0.3539999999999999
+   },
+   "motors": 1
+  },
+  {
+   "file": "A simple model rocket.ork",
+   "sha256": "53369c1707ca2f7959c0a2df2ef5af5d508806c7d0d3010026843905de18f4ae",
+   "structure": {
+    "ours_mass_kg": 0.04816893779522853,
+    "or_mass_kg": 0.04815913050521777,
+    "mass_rel": 0.00020364341938641239,
+    "ours_cg_m": 0.20555660102712067,
+    "or_cg_m": 0.20552072625714848,
+    "cg_rel_length": 8.433185230885853e-05
+   },
+   "launch": {
+    "ours_mass_kg": 0.07126893779522853,
+    "or_mass_kg": 0.07125913050521777,
+    "mass_rel": 0.00013762853884435167,
+    "ours_cg_m": 0.2598290882555254,
+    "or_cg_m": 0.259812312416435,
+    "cg_rel_length": 3.943544685104062e-05
+   },
+   "length_m": {
+    "ours": 0.4,
+    "or": 0.42539999999999994
+   },
+   "motors": 1
+  },
+  {
+   "file": "ARC payload rocket.ork",
+   "sha256": "3f6be2f1c6a7228f988471fb7707fc34afb67e209e646d1d13302e33cef2b026",
+   "structure": {
+    "ours_mass_kg": 0.26751280370282526,
+    "or_mass_kg": 0.26751214523066746,
+    "mass_rel": 2.4614664027003035e-06,
+    "ours_cg_m": 0.5095318934365316,
+    "or_cg_m": 0.509532877419258,
+    "cg_rel_length": -9.223685099458239e-07
+   },
+   "launch": {
+    "ours_mass_kg": 0.35731280370282525,
+    "or_mass_kg": 0.35731214523066746,
+    "mass_rel": 1.8428485193932802e-06,
+    "ours_cg_m": 0.6372700419059045,
+    "or_cg_m": 0.6372710139952916,
+    "cg_rel_length": -9.112198979160191e-07
+   },
+   "length_m": {
+    "ours": 1.066799999999999,
+    "or": 1.066799999999999
+   },
+   "motors": 1
+  },
+  {
+   "file": "Airstart timing.ork",
+   "sha256": "254f5251fbd66540c5b8529e10edb20edc851ed87528d59ea8f7779c3a2c5f40",
+   "structure": {
+    "ours_mass_kg": 9.859308209372077,
+    "or_mass_kg": 9.859292435836437,
+    "mass_rel": 1.5998648729571235e-06,
+    "ours_cg_m": 0.9202618321167273,
+    "or_cg_m": 0.9202629356859501,
+    "cg_rel_length": -4.3003975714514457e-07
+   },
+   "launch": {
+    "ours_mass_kg": 12.745772209372078,
+    "or_mass_kg": 12.745756435836437,
+    "mass_rel": 1.237551942853477e-06,
+    "ours_cg_m": 1.2548541906311215,
+    "or_cg_m": 1.2548554583562863,
+    "cg_rel_length": -4.940081788814735e-07
+   },
+   "length_m": {
+    "ours": 2.5653999999999995,
+    "or": 2.5662027857806846
+   },
+   "motors": 2
+  },
+  {
+   "file": "Base drag hack (short-wide).ork",
+   "sha256": "0163087515b5880c9753b8d07de93cce29de83545516d8b4507d33aa115a23a5",
+   "structure": {
+    "ours_mass_kg": 0.12291219755968104,
+    "or_mass_kg": 0.12295132651212569,
+    "mass_rel": -0.000318247501305253,
+    "ours_cg_m": 0.07050693064717808,
+    "or_cg_m": 0.07054932843435878,
+    "cg_rel_length": -0.00010240395868978103
+   },
+   "launch": {
+    "ours_mass_kg": 0.12291219755968104,
+    "or_mass_kg": 0.12295132651212569,
+    "mass_rel": -0.000318247501305253,
+    "ours_cg_m": 0.07050693064717808,
+    "or_cg_m": 0.07054932843435878,
+    "cg_rel_length": -0.00010240395868978103
+   },
+   "length_m": {
+    "ours": 0.41402488461538456,
+    "or": 0.41402488461538456
+   },
+   "motors": 0
+  },
+  {
+   "file": "Chute release.ork",
+   "sha256": "3e7d7d4910ff45fbf045faeb74d3c49fade958fad78b69a238b20759826c91c5",
+   "structure": {
+    "ours_mass_kg": 0.9138559128038263,
+    "or_mass_kg": 0.9107515635216936,
+    "mass_rel": 0.0034085577301989586,
+    "ours_cg_m": 0.4226997366474721,
+    "or_cg_m": 0.42126593812385915,
+    "cg_rel_length": 0.0013009144805023155
+   },
+   "launch": {
+    "ours_mass_kg": 1.0420559128038263,
+    "or_mass_kg": 1.0389515635216937,
+    "mass_rel": 0.00298796343460888,
+    "ours_cg_m": 0.49182501857978117,
+    "or_cg_m": 0.49077468546885833,
+    "cg_rel_length": 0.0009529885341961764
+   },
+   "length_m": {
+    "ours": 1.03505,
+    "or": 1.10214664
+   },
+   "motors": 1
+  },
+  {
+   "file": "Clustered motors.ork",
+   "sha256": "676c83198308d0d44efbc280a97275b07783225aaaeab29c58100a8686af5a46",
+   "structure": {
+    "ours_mass_kg": 0.16999388499107698,
+    "or_mass_kg": 0.1699557596477526,
+    "mass_rel": 0.0002243251032114877,
+    "ours_cg_m": 0.35044490976593745,
+    "or_cg_m": 0.35039881451113297,
+    "cg_rel_length": 6.538334014819727e-05
+   },
+   "launch": {
+    "ours_mass_kg": 0.26239388499107696,
+    "or_mass_kg": 0.2623557596477526,
+    "mass_rel": 0.00014531925418964398,
+    "ours_cg_m": 0.4640302181226505,
+    "or_cg_m": 0.46401686345045484,
+    "cg_rel_length": 1.894279744064319e-05
+   },
+   "length_m": {
+    "ours": 0.7,
+    "or": 0.705
+   },
+   "motors": 1
+  },
+  {
+   "file": "Deployable payload.ork",
+   "sha256": "1fa8005a9f9ac17570f07f605c388305d0e804de81a2f5a79a5e97adf2151e41",
+   "structure": {
+    "ours_mass_kg": 0.06534931769641866,
+    "or_mass_kg": 0.0653628276064079,
+    "mass_rel": -0.00020669102736166166,
+    "ours_cg_m": 0.23075039158131613,
+    "or_cg_m": 0.23080271336485597,
+    "cg_rel_length": -0.00010328026754804222
+   },
+   "launch": {
+    "ours_mass_kg": 0.08844931769641866,
+    "or_mass_kg": 0.08846282760640789,
+    "mass_rel": -0.00015271849605961527,
+    "ours_cg_m": 0.29443574383926435,
+    "or_cg_m": 0.2944646770806064,
+    "cg_rel_length": -5.7112596411500615e-05
+   },
+   "length_m": {
+    "ours": 0.5016,
+    "or": 0.5065999999999999
+   },
+   "motors": 1
+  },
+  {
+   "file": "Dual parachute deployment.ork",
+   "sha256": "3b484264187f7867cfad875dcb16ba6b9e0aa4830f926414fb622c04c72f45dc",
+   "structure": {
+    "ours_mass_kg": 1.3607771088,
+    "or_mass_kg": 1.3607771088,
+    "mass_rel": 0.0,
+    "ours_cg_m": 0.878453863243333,
+    "or_cg_m": 0.8784464812860964,
+    "cg_rel_length": 4.997906064682224e-06
+   },
+   "launch": {
+    "ours_mass_kg": 1.6917771088,
+    "or_mass_kg": 1.6917771088,
+    "mass_rel": 0.0,
+    "ours_cg_m": 0.9781887990033626,
+    "or_cg_m": 0.9781828613426783,
+    "cg_rel_length": 4.02005449140627e-06
+   },
+   "length_m": {
+    "ours": 1.4770100000000002,
+    "or": 1.4770100000000002
+   },
+   "motors": 1
+  },
+  {
+   "file": "Parallel booster staging.ork",
+   "sha256": "999a7af8aacd4a27dc3f24b0a5c06a34bd8907139412299def0f91081227d570",
+   "structure": {
+    "ours_mass_kg": 0.6083245138924982,
+    "or_mass_kg": 0.6083230595726581,
+    "mass_rel": 2.3907031259547066e-06,
+    "ours_cg_m": 0.5636640350566736,
+    "or_cg_m": 0.5636650609507842,
+    "cg_rel_length": -8.975451535881071e-07
+   },
+   "launch": {
+    "ours_mass_kg": 1.188324513892498,
+    "or_mass_kg": 1.188323059572658,
+    "mass_rel": 1.2238421432583191e-06,
+    "ours_cg_m": 0.8130061602111617,
+    "or_cg_m": 0.8130069905394429,
+    "cg_rel_length": -7.264464402823645e-07
+   },
+   "length_m": {
+    "ours": 1.143,
+    "or": 1.143
+   },
+   "motors": 1
+  },
+  {
+   "file": "Pods--airframes and winglets.ork",
+   "sha256": "0237cd9d96054164b9026ffc5a182949ac2cd7c4fbd87785ead3862cb87a1ba0",
+   "structure": {
+    "ours_mass_kg": 0.058736379319341815,
+    "or_mass_kg": 0.05870924927041521,
+    "mass_rel": 0.0004621085989644466,
+    "ours_cg_m": 0.21221347002059082,
+    "or_cg_m": 0.21223704498020743,
+    "cg_rel_length": -5.341859087204856e-05
+   },
+   "launch": {
+    "ours_mass_kg": 0.08183637931934182,
+    "or_mass_kg": 0.0818092492704152,
+    "mass_rel": 0.00033162569230939086,
+    "ours_cg_m": 0.2687978568304543,
+    "or_cg_m": 0.2688335399028372,
+    "cg_rel_length": -8.085440974992588e-05
+   },
+   "length_m": {
+    "ours": 0.44132499999999997,
+    "or": 0.44132499999999997
+   },
+   "motors": 1
+  },
+  {
+   "file": "Pods--powered with recovery deployment.ork",
+   "sha256": "7bd35ad89a4c55ca3b5398290020558b07af98ac68dd009bc26f635f49d18fa6",
+   "structure": {
+    "ours_mass_kg": 0.08914509379460647,
+    "or_mass_kg": 0.0893845604992015,
+    "mass_rel": -0.0026790611628858215,
+    "ours_cg_m": 0.4589808127937966,
+    "or_cg_m": 0.4597566465580661,
+    "cg_rel_length": -0.0009626266531871938
+   },
+   "launch": {
+    "ours_mass_kg": 0.11786509379460647,
+    "or_mass_kg": 0.11810456049920151,
+    "mass_rel": -0.002027582199898722,
+    "ours_cg_m": 0.5372073713084776,
+    "or_cg_m": 0.5376359314220448,
+    "cg_rel_length": -0.0005317419875392274
+   },
+   "length_m": {
+    "ours": 0.8053453999999997,
+    "or": 0.8059549999999998
+   },
+   "motors": 3
+  },
+  {
+   "file": "Simulation extensions.ork",
+   "sha256": "ed66db65f26f21ff722640e5ff3930d80109fbed662bd0f0ec3d60aa32f6bb8b",
+   "structure": {
+    "ours_mass_kg": 6.994582963542772,
+    "or_mass_kg": 7.003644846890664,
+    "mass_rel": -0.0012938810499385643,
+    "ours_cg_m": 1.3605727891010841,
+    "or_cg_m": 1.3598849952163328,
+    "cg_rel_length": 0.0002542676098896027
+   },
+   "launch": {
+    "ours_mass_kg": 12.052502963542771,
+    "or_mass_kg": 12.061564846890665,
+    "mass_rel": -0.0007513024605782835,
+    "ours_cg_m": 1.6421322434994545,
+    "or_cg_m": 1.6415213341256334,
+    "cg_rel_length": 0.00022584450048840425
+   },
+   "length_m": {
+    "ours": 2.705,
+    "or": 2.705
+   },
+   "motors": 1
+  },
+  {
+   "file": "Simulation scripting.ork",
+   "sha256": "8119275c9f81dc538572fd89c9ed0861a6617c5b6fb88effd64d2c9b5a205a03",
+   "structure": {
+    "ours_mass_kg": 6.994582963542772,
+    "or_mass_kg": 7.0036414627945955,
+    "mass_rel": -0.0012933984841949524,
+    "ours_cg_m": 1.3605727891010841,
+    "or_cg_m": 1.359885248836004,
+    "cg_rel_length": 0.0002541738503068802
+   },
+   "launch": {
+    "ours_mass_kg": 12.052502963542771,
+    "or_mass_kg": 12.061561462794597,
+    "mass_rel": -0.0007510221027159133,
+    "ours_cg_m": 1.6421322434994545,
+    "or_cg_m": 1.641521560410239,
+    "cg_rel_length": 0.00022576084629043832
+   },
+   "length_m": {
+    "ours": 2.705,
+    "or": 2.705
+   },
+   "motors": 1
+  },
+  {
+   "file": "Three stage low power rocket.ork",
+   "sha256": "01658f55a89cfa3722b0b7c499b4f25c6562bfdfe885fe7a2511f8a4c5abca9a",
+   "structure": {
+    "ours_mass_kg": 0.07995773071668277,
+    "or_mass_kg": 0.07989008889308456,
+    "mass_rel": 0.0008466860474862471,
+    "ours_cg_m": 0.3159917093456075,
+    "or_cg_m": 0.31586645932617974,
+    "cg_rel_length": 0.00022366074897813994
+   },
+   "launch": {
+    "ours_mass_kg": 0.1342577307166828,
+    "or_mass_kg": 0.13419008889308456,
+    "mass_rel": 0.0005040746612226923,
+    "ours_cg_m": 0.36421574939136253,
+    "or_cg_m": 0.36416549029077167,
+    "cg_rel_length": 8.974839391226055e-05
+   },
+   "length_m": {
+    "ours": 0.56,
+    "or": 0.56
+   },
+   "motors": 3
+  },
+  {
+   "file": "Tube fin rocket.ork",
+   "sha256": "dc184622d49050c259b82effb72fd0177da9fddeef2e378335bcc55935dc240f",
+   "structure": {
+    "ours_mass_kg": 0.03380154609922129,
+    "or_mass_kg": 0.033801428201606386,
+    "mass_rel": 3.487947734151604e-06,
+    "ours_cg_m": 0.33232740949341916,
+    "or_cg_m": 0.3323283660259133,
+    "cg_rel_length": -1.657515828012853e-06
+   },
+   "launch": {
+    "ours_mass_kg": 0.07640154609922128,
+    "or_mass_kg": 0.07640142820160639,
+    "mass_rel": 1.5431336516628684e-06,
+    "ours_cg_m": 0.4528264258827509,
+    "or_cg_m": 0.45282703501679655,
+    "cg_rel_length": -1.055530604774694e-06
+   },
+   "length_m": {
+    "ours": 0.577088,
+    "or": 0.577088
+   },
+   "motors": 1
+  },
+  {
+   "file": "Two stage high power rocket.ork",
+   "sha256": "db41442eed06169e7757564e29dba47a83366b955688cf6802f0ada84c4e9d5b",
+   "structure": {
+    "ours_mass_kg": 1.9560633847832778,
+    "or_mass_kg": 1.956061854035005,
+    "mass_rel": 7.825663946396977e-07,
+    "ours_cg_m": 1.2267981919630113,
+    "or_cg_m": 1.2267990289011053,
+    "cg_rel_length": -4.080534818458451e-07
+   },
+   "launch": {
+    "ours_mass_kg": 2.5743033847832777,
+    "or_mass_kg": 2.574301854035005,
+    "mass_rel": 5.946265664933779e-07,
+    "ours_cg_m": 1.3302467595929715,
+    "or_cg_m": 1.330247457046688,
+    "cg_rel_length": -3.4004715465652796e-07
+   },
+   "length_m": {
+    "ours": 2.05105,
+    "or": 2.05105
+   },
+   "motors": 2
+  }
+ ],
+ "configuration": "OpenRocket's default configuration; OpenRocket's motor masses, lengths and CGs as data"
+}

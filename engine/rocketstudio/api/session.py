@@ -107,7 +107,10 @@ class ProjectSession:
         p = self._ensure()
         order = sorted(d["modules"], key=self._reg().sort_key)
         p.modules = {m: ModuleData(inputs=d["modules"][m]) for m in order}
+        runs = (p.settings.simulations or {}).get("runs")
         p.settings = ProjectSettings.model_validate(d["settings"])
+        if runs and p.settings.simulations is not None:        # T23: what a row gave is a result, not an edit: undo leaves it, as it does results
+            p.settings.simulations["runs"] = {k: v for k, v in runs.items() if any(r["id"] == k for r in p.settings.simulations.get("rows") or [])}
 
     def _changed(self) -> None:
         self.dirty = True
@@ -378,6 +381,43 @@ class ProjectSession:
                 self._changed()
                 self._coalesce = None
             return copy.deepcopy(new or {})
+
+    # ------------------------------------------------------------------ T23 simulation table
+    def simulations(self) -> dict:
+        """T23 (FLT-14): {rows, runs, logs}; {} when the project has none."""
+        with self._lock:
+            return copy.deepcopy(self._ensure().settings.simulations or {})
+
+    def set_simulations(self, rows: list | None = None, logs: list | None = None) -> dict:
+        """T23: replace the table's rows or the imported logs (one undo step). What a removed row gave goes with it."""
+        with self._lock:
+            p = self._ensure()
+            old = copy.deepcopy(p.settings.simulations or {})
+            cur = {"rows": old.get("rows") or [], "runs": old.get("runs") or {}, "logs": old.get("logs") or []}
+            if rows is not None:
+                cur["rows"] = copy.deepcopy(rows)
+                cur["runs"] = {k: v for k, v in cur["runs"].items() if any(r["id"] == k for r in rows)}
+            if logs is not None:
+                cur["logs"] = copy.deepcopy(logs)
+            new = {k: v for k, v in cur.items() if v} or None
+            if new != p.settings.simulations:
+                self._push_undo()
+                p.settings = p.settings.model_copy(update={"simulations": new})
+                self._changed()
+                self._coalesce = None
+            return copy.deepcopy(new or {})
+
+    def put_simulation_run(self, row_id: str, run: dict) -> bool:
+        """T23: store what a row gave (no undo step, as a module's result). False when the row was removed meanwhile."""
+        with self._lock:
+            p = self._ensure()
+            cur = copy.deepcopy(p.settings.simulations or {})
+            if not any(r["id"] == row_id for r in cur.get("rows") or []):
+                return False
+            cur["runs"] = {**(cur.get("runs") or {}), row_id: copy.deepcopy(run)}
+            p.settings = p.settings.model_copy(update={"simulations": cur})
+            self._changed()
+            return True
 
     def provenance(self, module: str) -> dict | None:
         """T17: when, with which app and engines a module's stored result was solved (reports' provenance section)."""
