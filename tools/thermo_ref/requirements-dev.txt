@@ -1,0 +1,4 @@
+# D:\rocket\venv-dev: verification-only tools, NEVER installed in D:\rocket\venv or shipped (PLAN 4.1).
+# Cantera: BSD-3-Clause (verified T0, v3.2.0). pip resolves a compatible numpy; the exact set
+# used is recorded in results\T1\logs\pip_freeze_dev.txt.
+cantera==3.2.0

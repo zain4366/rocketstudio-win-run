@@ -1,0 +1,36 @@
+{
+ "case": "V-HYB-02",
+ "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-23T11:03:00.488Z",
+ "tolerance_rel": 1e-09,
+ "engines": {},
+ "points": [
+  {
+   "key": "constant",
+   "values": {
+    "oxidizer_used_kg": 2.4000000000000417,
+    "fuel_used_kg": 0.4398859782295436
+   }
+  },
+  {
+   "key": "n2o_blowdown",
+   "values": {
+    "oxidizer_used_kg": 3.9651147112218537,
+    "fuel_used_kg": 0.8497953694672705
+   }
+  },
+  {
+   "key": "gox_regulated",
+   "values": {
+    "oxidizer_used_kg": 3.6043022753122482,
+    "fuel_used_kg": 0.7814648194140548
+   }
+  },
+  {
+   "key": "n2o_pressurant",
+   "values": {
+    "oxidizer_used_kg": 2.4511311480781552,
+    "fuel_used_kg": 0.5479025284197796
+   }
+  }
+ ]
+}

@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "project": {
+    "name": "N2O blowdown hybrid (HTPB grain)",
+    "created_utc": "2026-11-27T00:00:00.000Z",
+    "description": "A self-pressurising nitrous oxide tank feeding a 90 mm HTPB grain through a 12-hole injector (Dyer model, SPI and HEM beside it). Watch the tank pressure fall, the liquid run out and the vapour phase that follows, the O/F shift and the N2O hazard flags. The library has no N2O/HTPB regression law yet: the app uses a GOX/HTPB law and says so (ESTIMATE)."
+  },
+  "settings": {
+    "mode": "full",
+    "solver": {}
+  },
+  "modules": {
+    "thermo": {
+      "inputs": {
+        "propellants": {
+          "fuel": [
+            {
+              "name": "HTPB",
+              "fraction": 1.0,
+              "T_K": 298.15
+            }
+          ],
+          "oxidizer": [
+            {
+              "name": "N2O",
+              "fraction": 1.0,
+              "T_K": 298.15
+            }
+          ]
+        },
+        "of": 6.0,
+        "pc_Pa": 3000000.0,
+        "eps": 5.0,
+        "pe_Pa": null,
+        "model": "shifting",
+        "ambient_p_Pa": 101325.0,
+        "options": {
+          "only": null,
+          "omit": null,
+          "insert": null,
+          "ions": false,
+          "transport": true
+        }
+      }
+    },
+    "hybrid": {
+      "inputs": {
+        "mode": "simulate",
+        "propellant": {
+          "pair": "N2O/HTPB",
+          "fuel_density_kg_m3": 930.0,
+          "combustion_efficiency": 0.95
+        },
+        "regression": {
+          "law_id": "ZK06-02",
+          "custom": null
+        },
+        "grain": {
+          "port_diameter_m": 0.03,
+          "outer_diameter_m": 0.09,
+          "length_m": 0.5
+        },
+        "nozzle": {
+          "throat_diameter_m": 0.022,
+          "exit_diameter_m": 0.05,
+          "efficiency": 0.98
+        },
+        "feed": {
+          "kind": "n2o_blowdown",
+          "mdot_kg_s": null,
+          "duration_s": null,
+          "oxidizer_mass_kg": null,
+          "oxidizer": null,
+          "tank": {
+            "volume_m3": 0.006,
+            "temperature_K": 290.0,
+            "n2o_mass_kg": null,
+            "fill_fraction": 0.85,
+            "wall": null
+          },
+          "injector": {
+            "cd": 0.65,
+            "area_m2": null,
+            "holes": 12,
+            "hole_diameter_m": 0.0015,
+            "model": "dyer"
+          },
+          "regulator": null,
+          "bottle": null,
+          "pressurant": null
+        },
+        "ambient_p_Pa": 101325.0,
+        "hardware": {
+          "dry_mass_kg": 6.5,
+          "length_m": 1.6,
+          "outer_diameter_m": 0.11,
+          "designation": "",
+          "manufacturer": ""
+        },
+        "hazard_limits": {
+          "near_critical_K": null,
+          "meop_Pa": null,
+          "min_injector_dp_fraction": null,
+          "max_storage_K": null,
+          "max_liquid_fraction": null
+        },
+        "sizing": null
+      }
+    }
+  },
+  "results": {}
+}

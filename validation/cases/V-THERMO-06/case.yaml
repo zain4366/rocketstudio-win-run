@@ -1,0 +1,30 @@
+{
+  "id": "V-THERMO-06",
+  "title": "RP-1311 Example 14: TP equilibrium H2/O2 with condensed water",
+  "kind": "rp1311_equilibrium",
+  "problem": "TP",
+  "inputs": {
+    "reactants": [
+      [
+        "H2(L)",
+        100.0,
+        null
+      ],
+      [
+        "O2(L)",
+        60.0,
+        null
+      ]
+    ],
+    "basis": "moles",
+    "p_from_reference": true,
+    "T_from_reference": true,
+    "transport": false
+  },
+  "tolerance": {
+    "thermo": 0.0005,
+    "transport": 0.0005,
+    "mole_fraction": 0.001,
+    "mole_fraction_floor": 0.001
+  }
+}

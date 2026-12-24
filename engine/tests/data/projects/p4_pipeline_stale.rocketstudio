@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "project": {
+    "name": "Pipeline with stale results",
+    "created_utc": "2026-11-10T11:00:00.000Z",
+    "description": ""
+  },
+  "settings": {
+    "mode": "full",
+    "solver": {}
+  },
+  "modules": {
+    "solid": {
+      "inputs": {
+        "throat_diameter_m": 0.0125,
+        "grain": {
+          "segments": 4,
+          "core_m": 0.02
+        }
+      }
+    },
+    "design": {
+      "inputs": {
+        "length_m": 1.8,
+        "components": [
+          {
+            "type": "nose",
+            "shape": "ogive"
+          },
+          {
+            "type": "body"
+          }
+        ]
+      }
+    },
+    "aero": {
+      "inputs": {}
+    },
+    "recovery": {
+      "inputs": {
+        "main_deploy_m": 150.0
+      }
+    },
+    "flight": {
+      "inputs": {
+        "motor": {
+          "source": "solid"
+        },
+        "rail_m": 3.0
+      }
+    },
+    "mc": {
+      "inputs": {
+        "runs": 500,
+        "seed": 42
+      }
+    },
+    "structures": {
+      "inputs": {
+        "factor_of_safety": 2.0
+      }
+    }
+  },
+  "results": {
+    "solid": {
+      "status": "solved",
+      "input_hash": "1111111111111111111111111111111111111111111111111111111111111111",
+      "own_input_hash": "2222222222222222222222222222222222222222222222222222222222222222",
+      "upstream": {},
+      "values": {
+        "total_impulse_Ns": 1032.0,
+        "thrust_N": [
+          0.0,
+          412.4,
+          0.0
+        ]
+      },
+      "warnings": [],
+      "error": null,
+      "credibility": [],
+      "provenance": {
+        "app": {
+          "name": "codename",
+          "version": "0.0.0"
+        },
+        "engines": {
+          "rocketstudio": "0.0.0"
+        },
+        "settings": {
+          "dt_s": 0.005
+        },
+        "started_utc": "2026-11-10T11:00:00.000Z",
+        "finished_utc": "2026-11-10T11:00:02.500Z",
+        "duration_s": 2.5,
+        "cache": {
+          "hit": true,
+          "key": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+          "run_id": null
+        }
+      }
+    },
+    "flight": {
+      "status": "solved",
+      "input_hash": "1111111111111111111111111111111111111111111111111111111111111111",
+      "own_input_hash": "2222222222222222222222222222222222222222222222222222222222222222",
+      "upstream": {
+        "solid": "3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "values": {
+        "apogee_m": 1840.4
+      },
+      "warnings": [],
+      "error": null,
+      "credibility": [],
+      "provenance": {
+        "app": {
+          "name": "codename",
+          "version": "0.0.0"
+        },
+        "engines": {
+          "rocketstudio": "0.0.0"
+        },
+        "settings": {
+          "dt_s": 0.005
+        },
+        "started_utc": "2026-11-10T11:00:00.000Z",
+        "finished_utc": "2026-11-10T11:00:02.500Z",
+        "duration_s": 2.5,
+        "cache": {
+          "hit": true,
+          "key": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+          "run_id": null
+        }
+      }
+    },
+    "mc": {
+      "status": "failed",
+      "input_hash": "1111111111111111111111111111111111111111111111111111111111111111",
+      "own_input_hash": "2222222222222222222222222222222222222222222222222222222222222222",
+      "upstream": {},
+      "values": {},
+      "warnings": [],
+      "error": {
+        "code": "CANCELLED",
+        "message": "run cancelled",
+        "why": "",
+        "fix": "",
+        "field": ""
+      },
+      "credibility": [],
+      "provenance": {
+        "app": {
+          "name": "codename",
+          "version": "0.0.0"
+        },
+        "engines": {
+          "rocketstudio": "0.0.0"
+        },
+        "settings": {
+          "dt_s": 0.005
+        },
+        "started_utc": "2026-11-10T11:00:00.000Z",
+        "finished_utc": "2026-11-10T11:00:02.500Z",
+        "duration_s": 2.5,
+        "cache": {
+          "hit": true,
+          "key": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+          "run_id": null
+        }
+      }
+    },
+    "structures": {
+      "status": "solved",
+      "input_hash": "1111111111111111111111111111111111111111111111111111111111111111",
+      "own_input_hash": "2222222222222222222222222222222222222222222222222222222222222222",
+      "upstream": {},
+      "values": {
+        "min_margin": 0.42
+      },
+      "warnings": [],
+      "error": null,
+      "credibility": [],
+      "provenance": {
+        "app": {
+          "name": "codename",
+          "version": "0.0.0"
+        },
+        "engines": {
+          "rocketstudio": "0.0.0"
+        },
+        "settings": {
+          "dt_s": 0.005
+        },
+        "started_utc": "2026-11-10T11:00:00.000Z",
+        "finished_utc": "2026-11-10T11:00:02.500Z",
+        "duration_s": 2.5,
+        "cache": {
+          "hit": true,
+          "key": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+          "run_id": null
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "id": "V-THERMO-14",
+  "title": "N2O/paraffin: NASA CEA vs independent Cantera equilibrium + isentropic expansion",
+  "kind": "cantera_rocket",
+  "pair": "N2O/paraffin",
+  "grid": {
+    "of": [
+      6.0,
+      8.0,
+      10.0
+    ],
+    "pc_Pa": [
+      1000000.0,
+      3000000.0,
+      6000000.0
+    ],
+    "eps": 8.0,
+    "models": [
+      "shifting",
+      "frozen_chamber"
+    ]
+  },
+  "cea": {
+    "propellants": {
+      "fuel": [
+        [
+          "paraffin",
+          1.0,
+          298.15
+        ]
+      ],
+      "oxidizer": [
+        [
+          "N2O",
+          1.0,
+          298.15
+        ]
+      ]
+    }
+  },
+  "cantera": {
+    "reactants": [
+      {
+        "role": "fuel",
+        "fraction": 1.0,
+        "cea_name": "paraffin",
+        "formula": {
+          "C": 32,
+          "H": 66
+        },
+        "h_J_per_mol": -967800.0,
+        "T_K": 298.15,
+        "source": "data/propellants/ingredients.json: NIST Chemistry WebBook, dotriacontane, condensed-phase thermochemistry, dfH(solid) = -967.80 +/- 8.80 kJ/mol, as reproduced by Chem\u00e9o (chemeo.com, Dotriacontane, cid 26-742-9)."
+      },
+      {
+        "role": "oxidizer",
+        "fraction": 1.0,
+        "cea_name": "N2O",
+        "formula": {
+          "N": 2.0,
+          "O": 1.0
+        },
+        "h_J_per_mol": 81600.0,
+        "T_K": 298.15,
+        "source": "thermo.inp N2O gas (Gurvich 1989), dHf(298.15) = 81600.000 J/mol"
+      }
+    ],
+    "condensed": [
+      "C(gr)"
+    ],
+    "multiphase": "auto"
+  },
+  "tolerance": {
+    "Tc_K": 0.005,
+    "M_kg_mol": 0.005,
+    "gamma_s": 0.01,
+    "cstar_m_s": 0.005,
+    "Isp_vac_s": 0.01
+  },
+  "tolerance_source": "PLAN 8.3 'VERIFIED vs Cantera (independent)', proposed, frozen at G1"
+}

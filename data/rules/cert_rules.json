@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-19",
+  "source": "National Association of Rocketry, \"High Power Rocketry Certifications\" (https://www.nar.org/HPRCertification) and Tripoli Rocketry Association, \"Certification\", \"Level 2\" and \"Level 3\" (https://www.tripoli.org/Certification, https://tripoli.org/Level2, https://tripoli.org/Level3), read on 2026-11-19",
+  "description": "Organisation certification rules (CERT-01, PLAN C9): editable and dated, never hard-coded. Each organisation lists its levels with the motor impulse classes a certification flight at that level uses (min_class to max_class, letters from PLAN 8.2's total-impulse classes) and what the level usually needs (requirements, UX-CE2). Every level and every requirement carries the date it was read and its source. The app shows these as guidance only: check your organisation's current rules. Edit this file or override a level's classes on the Certification page (stored in the project).",
+  "guidance": "Guidance only; check your organisation's current rules.",
+  "organisations": [
+    {
+      "id": "NAR",
+      "name": "National Association of Rocketry",
+      "source": "https://www.nar.org/HPRCertification",
+      "date": "2026-11-19",
+      "levels": [
+        {
+          "level": "L1", "min_class": "H", "max_class": "I",
+          "rule": "Level 1 allows the purchase and use of H and I impulse class motors, solid and hybrid; the certification flight uses one of them.",
+          "date": "2026-11-19", "source": "https://www.nar.org/HPRCertification",
+          "requirements": [
+            {"id": "membership", "text": "Be a member of the organisation and file its Level 1 application", "check": "manual", "date": "2026-11-19", "source": "https://www.nar.org/HPRCertification"},
+            {"id": "stability", "text": "Stable rocket: static margin inside the safety-check limits", "check": "stability", "page": "designer", "date": "2026-11-19", "source": "https://www.nar.org/HPRCertification"},
+            {"id": "rail_exit", "text": "Rail-exit speed inside the safety-check limit", "check": "rail_exit", "page": "flight", "date": "2026-11-19", "source": "https://www.nar.org/HPRCertification"},
+            {"id": "recovery", "text": "Recovery sized for a safe descent rate", "check": "main_descent", "page": "structures", "date": "2026-11-19", "source": "https://www.nar.org/HPRCertification"},
+            {"id": "simulation", "text": "A flight simulation of the certification flight", "check": "flight", "page": "flight", "date": "2026-11-19", "source": "https://www.nar.org/HPRCertification"},
+            {"id": "witness", "text": "Flight witnessed by the organisation's certification team; rocket recovered in a condition to fly again", "check": "manual", "date": "2026-11-19", "source": "https://www.nar.org/HPRCertification"}
+          ]
+        },
+        {
+          "level": "L2", "min_class": "J", "max_class": "L",
+          "rule": "Level 2 allows the purchase and use of J, K and L impulse class motors, solid and hybrid; the certification flight uses one of them after a written exam.",
+          "date": "2026-11-19", "source": "https://www.nar.org/HPRCertification",
+          "requirements": [
+            {"id": "prior_level", "text": "Hold a current Level 1 certification", "check": "manual", "date": "2026-11-19", "source": "https://www.nar.org/HPRCertification"},
+            {"id": "written_exam", "text": "Pass the Level 2 written exam before the certification flight", "check": "manual", "date": "2026-11-19", "source": "https://www.nar.org/HPRCertification"},
+            {"id": "stability", "text": "Stable rocket: static margin inside the safety-check limits", "check": "stability", "page": "designer", "date": "2026-11-19", "source": "https://www.nar.org/HPRCertification"},
+            {"id": "rail_exit", "text": "Rail-exit speed inside the safety-check limit", "check": "rail_exit", "page": "flight", "date": "2026-11-19", "source": "https://www.nar.org/HPRCertification"},
+            {"id": "recovery", "text": "Recovery sized for a safe descent rate", "check": "main_descent", "page": "structures", "date": "2026-11-19", "source": "https://www.nar.org/HPRCertification"},
+            {"id": "simulation", "text": "A flight simulation of the certification flight", "check": "flight", "page": "flight", "date": "2026-11-19", "source": "https://www.nar.org/HPRCertification"},
+            {"id": "drawings", "text": "A drawing of the rocket with its CG and CP", "check": "design_review", "page": "reports", "date": "2026-11-19", "source": "https://www.nar.org/HPRCertification"}
+          ]
+        },
+        {
+          "level": "L3", "min_class": "M", "max_class": "O",
+          "rule": "Level 3 certification allows the purchase and use of M, N and O impulse class motors, solid and hybrid; it requires in-process reviews of the certification rocket's design and construction before the flight.",
+          "date": "2026-11-19", "source": "https://www.nar.org/HPRCertification",
+          "requirements": [
+            {"id": "prior_level", "text": "Hold a current Level 2 certification", "check": "manual", "date": "2026-11-19", "source": "https://www.nar.org/HPRCertification"},
+            {"id": "design_review", "text": "Design and construction reviewed in process by the organisation's Level 3 committee before the flight", "check": "design_review", "page": "reports", "date": "2026-11-19", "source": "https://www.nar.org/HPRCertification"},
+            {"id": "stability", "text": "Stable rocket: static margin inside the safety-check limits", "check": "stability", "page": "designer", "date": "2026-11-19", "source": "https://www.nar.org/HPRCertification"},
+            {"id": "recovery", "text": "Recovery sized for a safe descent rate", "check": "main_descent", "page": "structures", "date": "2026-11-19", "source": "https://www.nar.org/HPRCertification"},
+            {"id": "simulation", "text": "Flight simulations, with dispersion (Monte Carlo)", "check": "mc", "page": "monte-carlo", "date": "2026-11-19", "source": "https://www.nar.org/HPRCertification"},
+            {"id": "documents", "text": "Documentation package of the design (design review report)", "check": "design_review", "page": "reports", "date": "2026-11-19", "source": "https://www.nar.org/HPRCertification"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TRA",
+      "name": "Tripoli Rocketry Association",
+      "source": "https://www.tripoli.org/Certification",
+      "date": "2026-11-19",
+      "levels": [
+        {
+          "level": "L1", "min_class": "H", "max_class": "I",
+          "rule": "Level 1 opens H and I impulse class commercial motors; the certification flight uses one of them.",
+          "date": "2026-11-19", "source": "https://www.tripoli.org/Certification",
+          "requirements": [
+            {"id": "membership", "text": "Be a member and file the Level 1 certification form", "check": "manual", "date": "2026-11-19", "source": "https://www.tripoli.org/Certification"},
+            {"id": "stability", "text": "Stable rocket: static margin inside the safety-check limits", "check": "stability", "page": "designer", "date": "2026-11-19", "source": "https://www.tripoli.org/Certification"},
+            {"id": "rail_exit", "text": "Rail-exit speed inside the safety-check limit", "check": "rail_exit", "page": "flight", "date": "2026-11-19", "source": "https://www.tripoli.org/Certification"},
+            {"id": "recovery", "text": "Recovery sized for a safe descent rate", "check": "main_descent", "page": "structures", "date": "2026-11-19", "source": "https://www.tripoli.org/Certification"},
+            {"id": "simulation", "text": "A flight simulation of the certification flight", "check": "flight", "page": "flight", "date": "2026-11-19", "source": "https://www.tripoli.org/Certification"},
+            {"id": "witness", "text": "Flight witnessed by a Prefect, TAP member or Director", "check": "manual", "date": "2026-11-19", "source": "https://www.tripoli.org/Certification"}
+          ]
+        },
+        {
+          "level": "L2", "min_class": "J", "max_class": "L",
+          "rule": "Level 2: a single certified J, K or L motor, total impulse 640.01 to 5120.00 N s, after the 50-question written exam; staged and clustered rockets are not allowed.",
+          "date": "2026-11-19", "source": "https://tripoli.org/Level2",
+          "requirements": [
+            {"id": "prior_level", "text": "Hold a current Level 1 certification", "check": "manual", "date": "2026-11-19", "source": "https://tripoli.org/Level2"},
+            {"id": "written_exam", "text": "Pass the written exam (90 % or better) before the flight; valid one year", "check": "manual", "date": "2026-11-19", "source": "https://tripoli.org/Level2"},
+            {"id": "single_motor", "text": "One motor, no staging, no cluster", "check": "single_motor", "page": "motor-library", "date": "2026-11-19", "source": "https://tripoli.org/Level2"},
+            {"id": "cp_marked", "text": "Centre of pressure marked on the airframe", "check": "aero", "page": "aero", "date": "2026-11-19", "source": "https://tripoli.org/Level2"},
+            {"id": "stability", "text": "Stable rocket: static margin inside the safety-check limits", "check": "stability", "page": "designer", "date": "2026-11-19", "source": "https://tripoli.org/Level2"},
+            {"id": "recovery", "text": "Parachute recovery inside the landing-speed limit of the safety code", "check": "main_descent", "page": "structures", "date": "2026-11-19", "source": "https://tripoli.org/Level2"},
+            {"id": "simulation", "text": "A flight simulation of the certification flight", "check": "flight", "page": "flight", "date": "2026-11-19", "source": "https://tripoli.org/Level2"}
+          ]
+        },
+        {
+          "level": "L3", "min_class": "M", "max_class": "O",
+          "rule": "Level 3: Level 2 completed, electronic recovery proficiency, a design approved by the Tripoli Advisory Panel (TAP) and a flight in the M to O impulse range witnessed by a TAP member.",
+          "date": "2026-11-19", "source": "https://tripoli.org/Level3",
+          "requirements": [
+            {"id": "prior_level", "text": "Hold a current Level 2 certification", "check": "manual", "date": "2026-11-19", "source": "https://tripoli.org/Level3"},
+            {"id": "tap_design", "text": "Design reviewed and approved by TAP members before the build is finished", "check": "design_review", "page": "reports", "date": "2026-11-19", "source": "https://tripoli.org/Level3"},
+            {"id": "electronics", "text": "Electronic recovery (altimeter deployment)", "check": "electronic_deploy", "page": "structures", "date": "2026-11-19", "source": "https://www.tripoli.org/Certification"},
+            {"id": "stability", "text": "Stable rocket: static margin inside the safety-check limits", "check": "stability", "page": "designer", "date": "2026-11-19", "source": "https://tripoli.org/Level3"},
+            {"id": "simulation", "text": "Flight simulations, with dispersion (Monte Carlo)", "check": "mc", "page": "monte-carlo", "date": "2026-11-19", "source": "https://tripoli.org/Level3"},
+            {"id": "witness", "text": "Flight witnessed by a TAP member at an insured launch", "check": "manual", "date": "2026-11-19", "source": "https://tripoli.org/Level3"}
+          ]
+        }
+      ]
+    }
+  ]
+}

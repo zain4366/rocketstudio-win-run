@@ -1,0 +1,22 @@
+{
+  "id": "V-REC-02",
+  "name": "Knacke opening force: Table 5-7 (28-ft parachute at 180 KEAS, three vehicle applications)",
+  "kind": "validation",
+  "method": "rocketstudio.recovery.opening.opening_force: F = (CdS)p q Cx X1 (Knacke Section 5.4.6, Method 1 and Method 2's final step), q from the equivalent airspeed with the sea-level density (rocketstudio.recovery.opening.q_from_eas)",
+  "tolerance": {"rel": 0.005, "basis": "T14 prompt: hand-calc worked examples <= 0.5 %"},
+  "rule": "Each row's printed inputs ((CdS)p, Cx, X1, 180 KEAS) give our force. A row whose X1 is exact (the infinite-mass condition, X1 = 1) is compared with the printed force at the tolerance. A row whose X1 is printed to 2 significant figures cannot resolve 0.5 % (0.33 is +/-1.5 %, 0.032 is +/-1.6 %); it is checked as a bracket: the printed force must lie between our forces at X1 minus and plus half a unit of its last digit. Our own Pflanz X1 (Method 2, Figure 5-51 basis) is reported for the rows, not compared: Table 5-7's X1 come from drop-test data (Method 1, Figure 5-48).",
+  "units": "as printed: lb, ft^2, knots equivalent airspeed; converted to SI by the run (1 lb = 4.4482216152605 N, 1 ft = 0.3048 m, 1 kn = 1852/3600 m/s, rho0 = 1.225 kg/m^3, PLAN 8.1)",
+  "common": {"diameter_ft": 28.0, "cds_ft2": 490.0, "v_keas": 180.0, "cx": 1.7},
+  "examples": [
+    {"example": "Aircraft (landing deceleration)", "page": "Table 5-7, p. 5-51 (introduced on p. 5-50)",
+     "weight_lb": 140000.0, "w_over_cds_psf": 286.0, "x1": 1.0, "x1_exact": true, "printed": {"force_lb": 91200.0}, "check": "tolerance"},
+    {"example": "Ordnance", "page": "Table 5-7, p. 5-51",
+     "weight_lb": 2000.0, "w_over_cds_psf": 4.1, "x1": 0.33, "x1_half_unit": 0.005, "printed": {"force_lb": 30100.0}, "check": "bracket"},
+    {"example": "Personnel", "page": "Table 5-7, p. 5-51",
+     "weight_lb": 250.0, "w_over_cds_psf": 0.51, "x1": 0.032, "x1_half_unit": 0.0005, "printed": {"force_lb": 2900.0}, "check": "bracket"}
+  ],
+  "fill_constant": {"what": "canopy fill time tf = n D0 / v, Section 5.4.3 p. 5-43: n = 4.0 for standard-porosity solid flat circular canopies, 2.5 for low porosity",
+                    "n_standard": 4.0, "n_low_porosity": 2.5},
+  "pflanz": {"what": "Method 2 (Pflanz), p. 5-58: X1 from the ballistic parameter A = 2 W / ((CdS)p rho g v tf) and the drag-area growth exponent n (n = 1 ribbon and ringslot, n = 2 solid cloth flat circular); infinite mass (A -> infinity) gives X1 = 1",
+             "n_solid_cloth": 2, "infinite_mass_a": 1e6, "infinite_mass_x1_min": 0.999}
+}

@@ -1,0 +1,21 @@
+{
+  "about": "Named platform exceptions to the offline rule (ADR-003 amendment 1, FR-T6-01 decision C, owner 2026-11-10). tools/offline_check.ps1 reads this file. An event is excepted only if every field of one entry matches: the DNS query name, or a remote address that DNS query returned to that same process; the process image name; and its WebView2 role (no --type on its command line = browser). Everything else still fails the check. Adding an entry needs the owner's approval and a STATUS.md decision line.",
+  "exceptions": [
+    {
+      "id": "EX-01",
+      "host": "substrate.office.com",
+      "process": "msedgewebview2.exe",
+      "role": "browser",
+      "reason": "Microsoft account housekeeping by the shared WebView2 runtime's browser process, outside Chromium's network stack; survives every switch an app can set (FR-T6-01, WebView2Feedback #5760). The UI and the sidecar send nothing.",
+      "decided": "2026-11-10, FR-T6-01 C"
+    },
+    {
+      "id": "EX-02",
+      "host": "odc.officeapps.live.com",
+      "process": "msedgewebview2.exe",
+      "role": "browser",
+      "reason": "Office/Microsoft account housekeeping by the same shared WebView2 runtime browser process as EX-01; first seen in the T2 capture of T10 laptop round 1 (2026-11-14, 2 events, 2 DNS queries), not in the T6, T7 or T10 captures of the same run. The UI and the sidecar send nothing.",
+      "decided": "2026-11-15, owner (T10 round 1: \"do whatever is best for the app ... industry standards\"), PLAN v1.1.2, ADR-003 amendment 2"
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "id": "V-FLT-25",
+  "name": "Sport-102 (subsonic, 2.5 s burn)",
+  "kind": "set",
+  "source": "tools/flight_ref/make_set_cases.py (our design; motor curve from RocketPy data); see source.md",
+  "environment": {
+    "latitude_deg": 32.99,
+    "longitude_deg": -106.97,
+    "elevation_m": 100.0,
+    "gravity_m_s2": null,
+    "atmosphere": {
+      "model": "layered",
+      "levels": [
+        {
+          "z_m": 0,
+          "wind_speed_m_s": 6.0,
+          "wind_from_deg": 300.0
+        },
+        {
+          "z_m": 2000,
+          "wind_speed_m_s": 6.0,
+          "wind_from_deg": 300.0
+        }
+      ]
+    }
+  },
+  "launch": {
+    "rail_length_m": 3.0,
+    "inclination_deg": 85.0,
+    "heading_deg": 300.0
+  },
+  "rocket": {
+    "radius_m": 0.051,
+    "mass_kg": 9.0,
+    "cg_m": 1.092,
+    "inertia_kg_m2": [
+      3.3075,
+      3.3075,
+      0.0117
+    ],
+    "drag": {
+      "power_off": {
+        "mach_cd": [
+          [
+            0.0,
+            0.55
+          ],
+          [
+            0.3,
+            0.48
+          ],
+          [
+            0.6,
+            0.47
+          ],
+          [
+            0.8,
+            0.5
+          ],
+          [
+            0.95,
+            0.62
+          ],
+          [
+            1.05,
+            0.75
+          ],
+          [
+            1.2,
+            0.72
+          ],
+          [
+            1.5,
+            0.62
+          ],
+          [
+            2.0,
+            0.52
+          ],
+          [
+            2.5,
+            0.46
+          ],
+          [
+            3.0,
+            0.42
+          ],
+          [
+            4.0,
+            0.38
+          ]
+        ]
+      },
+      "power_on": {
+        "mach_cd": [
+          [
+            0.0,
+            0.495
+          ],
+          [
+            0.3,
+            0.432
+          ],
+          [
+            0.6,
+            0.423
+          ],
+          [
+            0.8,
+            0.45
+          ],
+          [
+            0.95,
+            0.558
+          ],
+          [
+            1.05,
+            0.675
+          ],
+          [
+            1.2,
+            0.648
+          ],
+          [
+            1.5,
+            0.558
+          ],
+          [
+            2.0,
+            0.468
+          ],
+          [
+            2.5,
+            0.414
+          ],
+          [
+            3.0,
+            0.378
+          ],
+          [
+            4.0,
+            0.342
+          ]
+        ]
+      }
+    },
+    "nose": {
+      "length_m": 0.4,
+      "kind": "von karman"
+    },
+    "fins": [
+      {
+        "n": 4,
+        "span_m": 0.08,
+        "root_chord_m": 0.18,
+        "tip_chord_m": 0.08,
+        "le_root_m": 1.91
+      }
+    ],
+    "rail_buttons": {
+      "upper_m": 1.155,
+      "lower_m": 2.05,
+      "angle_deg": 45.0
+    },
+    "parachutes": [
+      {
+        "name": "Drogue",
+        "cd_s_m2": 0.8,
+        "trigger": "apogee",
+        "sampling_rate_hz": 100,
+        "lag_s": 1.0,
+        "noise": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "motor": {
+    "kind": "generic",
+    "thrust": {
+      "file": "AeroTech_K1000T.eng"
+    },
+    "burn_time_s": 2.5,
+    "nozzle_m": 2.1,
+    "interpolation": "linear",
+    "dry_mass_kg": 1.393,
+    "dry_inertia_kg_m2": [
+      0,
+      0,
+      0
+    ],
+    "dry_cg_fwd_of_nozzle_m": 0.198,
+    "propellant_mass_kg": 1.182,
+    "chamber_radius_m": 0.0338,
+    "chamber_height_m": 0.3564,
+    "chamber_cg_fwd_of_nozzle_m": 0.198,
+    "nozzle_radius_m": 0.0225
+  }
+}
