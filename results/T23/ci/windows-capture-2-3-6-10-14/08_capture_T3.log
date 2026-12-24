@@ -1,0 +1,9 @@
+Running tour: tools\T3_offline_tour.ps1
+== offline_tour ==
+D:\a\_temp\w\venv\Lib\site-packages\rocketpy\environment\environment.py:687: UserWarning: Provided weather mapping does not match dataset variables. Falling back to built-in mapping 'ECMWF_v0'.
+  warnings.warn(
+offline tour: 5 flights, guard attempts 0
+Whole machine (pktmon): 0 non-loopback packets of 0
+App (3 processes): 0 non-loopback events, 0 non-local DNS queries, 0 loopback events (control)
+Details: D:\a\rocketstudio-win-run\rocketstudio-win-run\results\T3\logs\offline\offline_check_app.json
+offline_check: FAIL (capture saw none of the app's loopback traffic; attribution unproven)

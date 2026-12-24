@@ -1,0 +1,128 @@
+{
+ "task": "T6",
+ "mode": "app",
+ "date": "2026-12-24T13:42:03",
+ "seconds": 60,
+ "tour": "tools\\t6\\tour_T6.ps1",
+ "tour_exit": 0,
+ "network": {
+  "default_routes": 1
+ },
+ "packets_total": 2344,
+ "packets_non_loopback": 2333,
+ "etw_ok": true,
+ "etw_start_errors": [],
+ "etw_events_total": 3062,
+ "etw_network_events_total": 2962,
+ "etw_process_starts": 36,
+ "root_pid": 4140,
+ "app_pids": [
+  {
+   "pid": 1064,
+   "name": "conhost.exe"
+  },
+  {
+   "pid": 1728,
+   "name": "msedgewebview2.exe"
+  },
+  {
+   "pid": 1788,
+   "name": "rocketstudio-sidecar.exe"
+  },
+  {
+   "pid": 2768,
+   "name": "conhost.exe"
+  },
+  {
+   "pid": 2888,
+   "name": "conhost.exe"
+  },
+  {
+   "pid": 2948,
+   "name": "rocketstudio-sidecar.exe"
+  },
+  {
+   "pid": 4140,
+   "name": "rocketstudio.exe"
+  },
+  {
+   "pid": 5464,
+   "name": "msedgewebview2.exe"
+  },
+  {
+   "pid": 5552,
+   "name": "rocketstudio-sidecar.exe"
+  },
+  {
+   "pid": 5900,
+   "name": "msedgewebview2.exe"
+  },
+  {
+   "pid": 5920,
+   "name": "msedgewebview2.exe"
+  },
+  {
+   "pid": 6328,
+   "name": "msedgewebview2.exe"
+  },
+  {
+   "pid": 6628,
+   "name": "conhost.exe"
+  },
+  {
+   "pid": 7736,
+   "name": "rocketstudio-sidecar.exe"
+  },
+  {
+   "pid": 7840,
+   "name": "rocketstudio-sidecar.exe"
+  },
+  {
+   "pid": 7944,
+   "name": "msedgewebview2.exe"
+  },
+  {
+   "pid": 8116,
+   "name": "rocketstudio-sidecar.exe"
+  },
+  {
+   "pid": 8340,
+   "name": "conhost.exe"
+  },
+  {
+   "pid": 9040,
+   "name": "conhost.exe"
+  },
+  {
+   "pid": 9084,
+   "name": "msedgewebview2.exe"
+  }
+ ],
+ "app_pids_reused_by_others": [],
+ "app_events_loopback": 2581,
+ "app_events_non_loopback": 0,
+ "app_remote_addresses": [],
+ "app_dns_queries_non_local": 0,
+ "app_dns_names": [],
+ "app_events_excepted": 0,
+ "app_dns_excepted": 0,
+ "app_events_not_excepted": 0,
+ "app_dns_not_excepted": 0,
+ "exceptions_file": "shared/offline_exceptions.json",
+ "exceptions_applied": [],
+ "app_start_epoch_ms": 1798119602877,
+ "app_external_timeline": [],
+ "method": "ETW Kernel-Network/Kernel-Process/DNS-Client per process; pktmon whole machine as context",
+ "ci": {
+  "run_id": "51591369673",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "603dee52db481ea8f4eb1ee468c82411f3f14b02",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
