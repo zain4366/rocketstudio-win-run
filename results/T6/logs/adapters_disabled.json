@@ -1,0 +1,23 @@
+{
+ "date": "2026-12-24T07:51:07",
+ "adapters": [
+  "Ethernet 3",
+  "Ethernet 4"
+ ],
+ "status": [
+  "Ethernet 3: Up",
+  "Ethernet 4: Up"
+ ],
+ "ci": {
+  "run_id": "51539293767",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "b91935255cdd9879e5d80f09de14775a43367510",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}

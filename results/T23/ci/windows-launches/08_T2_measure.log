@@ -1,0 +1,19 @@
+network adapter off: Ethernet 3
+network adapter off: Ethernet 4
+default routes now: 0
+== t2_measure ==  (powershell -NoProfile -ExecutionPolicy Bypass -File D:\a\rocketstudio-win-run\rocketstudio-win-run\tools\run_T2.ps1 -Stage measure)
+== launch_1 ==  (powershell -NoProfile -ExecutionPolicy Bypass -File tools\packaging\launch_T2.ps1 -Exe D:\rocket\install\T2\rocketstudio.exe -Out D:\a\rocketstudio-win-run\rocketstudio-win-run\results\T2\logs\launch_1.json -AppLogDir C:\Users\runneradmin\AppData\Local\dev.rocketstudio.desktop\logs -Run 1)
+run 1: report yes, default routes 0, 13 processes, orphans after kill 0
+== launch_2 ==  (powershell -NoProfile -ExecutionPolicy Bypass -File tools\packaging\launch_T2.ps1 -Exe D:\rocket\install\T2\rocketstudio.exe -Out D:\a\rocketstudio-win-run\rocketstudio-win-run\results\T2\logs\launch_2.json -AppLogDir C:\Users\runneradmin\AppData\Local\dev.rocketstudio.desktop\logs -Run 2)
+run 2: report yes, default routes 0, 13 processes, orphans after kill 0
+== launch_3 ==  (powershell -NoProfile -ExecutionPolicy Bypass -File tools\packaging\launch_T2.ps1 -Exe D:\rocket\install\T2\rocketstudio.exe -Out D:\a\rocketstudio-win-run\rocketstudio-win-run\results\T2\logs\launch_3.json -AppLogDir C:\Users\runneradmin\AppData\Local\dev.rocketstudio.desktop\logs -Run 3)
+run 3: report yes, default routes 0, 13 processes, orphans after kill 0
+== launch_4 ==  (powershell -NoProfile -ExecutionPolicy Bypass -File tools\packaging\launch_T2.ps1 -Exe D:\rocket\install\T2\rocketstudio.exe -Out D:\a\rocketstudio-win-run\rocketstudio-win-run\results\T2\logs\launch_4.json -AppLogDir C:\Users\runneradmin\AppData\Local\dev.rocketstudio.desktop\logs -Run 4)
+run 4: report yes, default routes 0, 13 processes, orphans after kill 0
+== launch_5 ==  (powershell -NoProfile -ExecutionPolicy Bypass -File tools\packaging\launch_T2.ps1 -Exe D:\rocket\install\T2\rocketstudio.exe -Out D:\a\rocketstudio-win-run\rocketstudio-win-run\results\T2\logs\launch_5.json -AppLogDir C:\Users\runneradmin\AppData\Local\dev.rocketstudio.desktop\logs -Run 5)
+run 5: report yes, default routes 0, 13 processes, orphans after kill 0
+run_T2 measure: done
+network adapter on: Ethernet 3
+network adapter on: Ethernet 4
+default routes after: 1
+run_T6 t2measure: done
