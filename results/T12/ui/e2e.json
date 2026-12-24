@@ -1,0 +1,237 @@
+{
+ "source": "github-windows-webview2",
+ "date": "2026-12-24T07:49:16.746Z",
+ "screenshots": [
+  {
+   "page": "aero",
+   "tab": "Components",
+   "theme": "dark",
+   "file": "T12_aero_components_dark.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "aero",
+   "tab": "Sweep",
+   "theme": "dark",
+   "file": "T12_aero_sweep_dark.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "aero",
+   "tab": "Drag breakdown",
+   "theme": "dark",
+   "file": "T12_aero_drag_breakdown_dark.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "aero",
+   "tab": "Components",
+   "theme": "light",
+   "file": "T12_aero_components_light.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "aero",
+   "tab": "Sweep",
+   "theme": "light",
+   "file": "T12_aero_sweep_light.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "aero",
+   "tab": "Drag breakdown",
+   "theme": "light",
+   "file": "T12_aero_drag_breakdown_light.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  }
+ ],
+ "coverage": {
+  "UX-AE1": [
+   {
+    "name": "with no rocket in the project the page says what to do and offers a button (UX-P4)",
+    "ok": true
+   },
+   {
+    "name": "our sample rocket is stored in modules.design.inputs",
+    "ok": true,
+    "detail": 200
+   },
+   {
+    "name": "the analysis arrives for the default configuration",
+    "ok": true
+   },
+   {
+    "name": "the component table lists every component (nose, body, fins, lug, button)",
+    "ok": true,
+    "detail": {
+     "comps": 5,
+     "rows": 7
+    }
+   },
+   {
+    "name": "CN_alpha, CP, margin and CD shown as KPI cards with a badge",
+    "ok": true
+   },
+   {
+    "name": "sliders for Mach, angle of attack and roll rate",
+    "ok": true
+   },
+   {
+    "name": "Mach 1.0 on the slider: the results are transonic and carry ESTIMATE",
+    "ok": true,
+    "detail": "ESTIMATE"
+   },
+   {
+    "name": "the header badge reads ESTIMATE at Mach 1.0",
+    "ok": true
+   },
+   {
+    "name": "angle of attack 12 deg: body lift raises CN_alpha and the 10 deg validity warning shows (AER-06)",
+    "ok": true,
+    "detail": {
+     "cna": 15.283343062714273,
+     "cna0": 11.247762899797783,
+     "warnings": [
+      "ALPHA_ABOVE_10",
+      "NO_MOTOR"
+     ]
+    }
+   },
+   {
+    "name": "roll rate 20 rad/s: the fins' roll damping in the table is non-zero (AER-03)",
+    "ok": true,
+    "detail": [
+     0,
+     0,
+     0.4199373624921964,
+     0,
+     0
+    ]
+   },
+   {
+    "name": "pitch natural frequency and damping ratio shown (AER-08)",
+    "ok": true
+   }
+  ],
+  "UX-AE2": [
+   {
+    "name": "a Mach sweep runs and plots (40 points)",
+    "ok": true,
+    "detail": 40
+   },
+   {
+    "name": "a sweep against angle of attack runs",
+    "ok": true,
+    "detail": 40
+   },
+   {
+    "name": "a sweep against roll rate runs",
+    "ok": true,
+    "detail": 40
+   },
+   {
+    "name": "CSV export: the sidecar saves it, header with units, one line per point",
+    "ok": true,
+    "detail": {
+     "status": 200,
+     "head": "mach_1,alpha_deg,roll_rate_rad_s,cn_alpha_per_rad,cp_m,cn_1,cd_1,cd_friction_1,cd_pressure_1,cd_base_1,cd_power_on_1,c_roll_forcing_1,c_roll_damping_1,badge",
+     "lines": 41
+    }
+   },
+   {
+    "name": "the CSV button is enabled after a sweep",
+    "ok": true
+   },
+   {
+    "name": "source used by flight: one radio per curve, built-in estimate chosen, imported (T22) and CFD (T29) shown disabled",
+    "ok": true,
+    "detail": [
+     {
+      "checked": true,
+      "disabled": 2
+     },
+     {
+      "checked": true,
+      "disabled": 2
+     }
+    ]
+   },
+   {
+    "name": "a source that does not exist yet is refused with a reason",
+    "ok": true,
+    "detail": "SOURCE_UNAVAILABLE"
+   },
+   {
+    "name": "the choice is stored in modules.aero.inputs.flight_source",
+    "ok": true,
+    "detail": {
+     "flight_source": {
+      "cd": "builtin",
+      "cna": "builtin"
+     }
+    }
+   }
+  ],
+  "UX-AE3": [
+   {
+    "name": "stacked drag chart: friction, + pressure, + base against Mach",
+    "ok": true
+   },
+   {
+    "name": "transonic and supersonic points carry ESTIMATE",
+    "ok": true
+   },
+   {
+    "name": "power on / power off switch redraws the chart (AER-07)",
+    "ok": true
+   }
+  ]
+ },
+ "perf": {
+  "mach_slider_to_result_ms": 338
+ },
+ "notes": [],
+ "all_console_errors": [],
+ "console_errors": 0,
+ "requests": {
+  "total": 140,
+  "external": 0,
+  "external_urls": []
+ },
+ "ci": {
+  "run_id": "51535363829",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "c4972183955021de19bd25ff835f436d8df9dc47",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "Intel64 Family 6 Model 207 Stepping 2, GenuineIntel",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}

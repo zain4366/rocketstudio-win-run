@@ -1,0 +1,93 @@
+{
+ "source": "github-actions",
+ "run": "51535363829",
+ "commit": "c4972183955021de19bd25ff835f436d8df9dc47",
+ "job": "pages-6-7-9-10-12-13",
+ "system": "Windows-2025Server-10.0.26100-SP0",
+ "cpu": "Intel64 Family 6 Model 207 Stepping 2, GenuineIntel",
+ "logical_cpus": 4,
+ "steps": [
+  {
+   "name": "venv",
+   "exit": 0,
+   "seconds": 7.6
+  },
+  {
+   "name": "clear_screen",
+   "exit": 0,
+   "seconds": 14.1
+  },
+  {
+   "name": "pip",
+   "exit": 0,
+   "seconds": 27.5
+  },
+  {
+   "name": "install",
+   "exit": 0,
+   "seconds": 19.8
+  },
+  {
+   "name": "pip_freeze",
+   "exit": 0,
+   "seconds": 0.4
+  },
+  {
+   "name": "T6_env",
+   "exit": 0,
+   "seconds": 5.0
+  },
+  {
+   "name": "T10_installer",
+   "exit": 0,
+   "seconds": 0.4
+  },
+  {
+   "name": "page_T6",
+   "exit": 0,
+   "seconds": 77.2
+  },
+  {
+   "name": "page_T7",
+   "exit": 0,
+   "seconds": 41.8
+  },
+  {
+   "name": "page_T9",
+   "exit": 0,
+   "seconds": 95.9
+  },
+  {
+   "name": "T10_motors",
+   "exit": 0,
+   "seconds": 126.5
+  },
+  {
+   "name": "page_T10",
+   "exit": 0,
+   "seconds": 63.7
+  },
+  {
+   "name": "page_T12",
+   "exit": 0,
+   "seconds": 19.8
+  },
+  {
+   "name": "page_T13",
+   "exit": 0,
+   "seconds": 138.4
+  }
+ ],
+ "ci": {
+  "run_id": "51535363829",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "c4972183955021de19bd25ff835f436d8df9dc47",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "Intel64 Family 6 Model 207 Stepping 2, GenuineIntel",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}

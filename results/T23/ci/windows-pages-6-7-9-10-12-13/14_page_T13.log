@@ -1,0 +1,21 @@
+node: C:\Program Files\nodejs\node.exe; playwright-core: D:\a\_temp\node\node_modules\playwright-core
+== e2e_e2e_T13 ==  (powershell -NoProfile -ExecutionPolicy Bypass -File D:\a\rocketstudio-win-run\rocketstudio-win-run\tools\t6\launch_T6.ps1 -Mode e2e -Port 9333 -Script D:\a\rocketstudio-win-run\rocketstudio-win-run\tools\t13\e2e_T13.cjs -OutDir D:\a\rocketstudio-win-run\rocketstudio-win-run\results\T13)
+launch_T6 e2e: app pid 6520, CDP port 9333
+07:49:47 page switch to the Designer: first 30.5 ms, later 28.9 ms
+07:49:50 keyboard only: rocket, stage, nose_cone, body_tube, trapezoid_fins, parachute; pointer events 0
+07:50:14 QA-04 fin drag: 40 steps, worst 71.1 ms; mass edit 12 edits, worst 59.4 ms; drag = 1 undo step(s)
+07:50:19 RD8: point drag done; CSV import next
+07:50:20 RD8: CSV imported
+07:50:20 RD8: CSV read back
+07:50:20 RD8: SVG feed
+07:50:20 RD8: SVG fed
+07:50:21 RD8: SVG idle
+07:50:21 RD8: scale
+07:50:21 RD8: image
+07:50:22 RD8: shot
+07:50:23 RD8: done
+07:51:24 undo/redo: 100 steps; A==C true, B==D true
+07:51:41 2-D view: 486, 555, 565 fps (203 components) on ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11)
+07:51:48 e2e_T13: 12 screenshots, 44 assertions, 0 failed; 0 console errors
+launch_T6 e2e: node exit 0, 14 app processes seen
+run_T6 e2e: done

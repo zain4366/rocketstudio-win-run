@@ -1,0 +1,405 @@
+{
+ "source": "github-windows-webview2",
+ "date": "2026-12-24T07:48:13.202Z",
+ "screenshots": [
+  {
+   "page": "settings",
+   "tab": "Online data",
+   "theme": "dark",
+   "file": "T10_settings_online_data_dark.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "motor-library",
+   "tab": "Compare",
+   "theme": "dark",
+   "file": "T10_motor-library_compare_dark.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "motor-library",
+   "tab": "Browse",
+   "theme": "dark",
+   "file": "T10_motor-library_browse_dark.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "motor-library",
+   "tab": "Inspector",
+   "theme": "dark",
+   "file": "T10_motor-library_inspector_dark.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "motor-library",
+   "tab": "Browse",
+   "theme": "light",
+   "file": "T10_motor-library_browse_light.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "motor-library",
+   "tab": "Compare",
+   "theme": "light",
+   "file": "T10_motor-library_compare_light.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "motor-library",
+   "tab": "Inspector",
+   "theme": "light",
+   "file": "T10_motor-library_inspector_light.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "settings",
+   "tab": "Online data",
+   "theme": "light",
+   "file": "T10_settings_online_data_light.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  }
+ ],
+ "extras": [],
+ "coverage": {
+  "SET-06": [
+   {
+    "name": "Online data is OFF at the start of the run (default; the download stage turns it off again)",
+    "ok": true,
+    "detail": false
+   },
+   {
+    "name": "the Download route refuses while Online data is OFF (ONLINE_OFF), nothing is sent",
+    "ok": true,
+    "detail": {
+     "status": 409,
+     "body": {
+      "code": "ONLINE_OFF",
+      "message": "Online data is off, so nothing is downloaded",
+      "why": "Settings > Online data is OFF (the default): the app sends nothing off this computer",
+      "fix": "turn Online data on in Settings, press the Download button, and turn it off again if you like",
+      "field": ""
+     }
+    }
+   },
+   {
+    "name": "rocketstudio.net logged no request for the refused download",
+    "ok": true,
+    "detail": {
+     "requests": 75,
+     "hosts": [
+      "www.thrustcurve.org"
+     ],
+     "bytes_sent": 33798,
+     "bytes_received": 8007418,
+     "last_utc": "2026-12-24T07:48:07Z"
+    }
+   },
+   {
+    "name": "Settings > Online data shows the switch OFF and no Download button",
+    "ok": true
+   },
+   {
+    "name": "turning the switch ON shows the per-source Download button (not pressed)",
+    "ok": true
+   },
+   {
+    "name": "turning the switch ON sends nothing by itself",
+    "ok": true,
+    "detail": {
+     "requests": 75,
+     "hosts": [
+      "www.thrustcurve.org"
+     ],
+     "bytes_sent": 33798,
+     "bytes_received": 8007418,
+     "last_utc": "2026-12-24T07:48:07Z"
+    }
+   },
+   {
+    "name": "the switch turns OFF again from Settings",
+    "ok": true
+   },
+   {
+    "name": "Online data is OFF at the end of the run and no request was sent during it",
+    "ok": true,
+    "detail": {
+     "requests": 75,
+     "hosts": [
+      "www.thrustcurve.org"
+     ],
+     "bytes_sent": 33798,
+     "bytes_received": 8007418,
+     "last_utc": "2026-12-24T07:48:07Z"
+    }
+   }
+  ],
+  "UX-ML1": [
+   {
+    "name": "no Download database button while Online data is OFF; the page says why",
+    "ok": true
+   },
+   {
+    "name": "the Motor Library shows Download database only while Online data is ON",
+    "ok": true
+   },
+   {
+    "name": "a diameter chip filters the list (38 mm)",
+    "ok": true,
+    "detail": {
+     "total": 1944,
+     "now": 449
+    }
+   },
+   {
+    "name": "the impulse-class range filters the list (J to M)",
+    "ok": true,
+    "detail": [
+     "J",
+     "J",
+     "J",
+     "J",
+     "J",
+     "J",
+     "J",
+     "J",
+     "J",
+     "J"
+    ]
+   },
+   {
+    "name": "'My solved motors' shows only this project's and the generic motors",
+    "ok": true
+   },
+   {
+    "name": "the search box finds a motor by designation",
+    "ok": true,
+    "detail": 1
+   },
+   {
+    "name": "manufacturer and propellant lists come from the library's facets",
+    "ok": true
+   },
+   {
+    "name": "an import of 5,000 files runs as a job; pages switch while it runs; Cancel stores nothing",
+    "ok": true,
+    "detail": {
+     "switches": 6,
+     "t": {
+      "state": "cancelled",
+      "ms": 63.800000000046566
+     },
+     "before": 0,
+     "after": 0
+    }
+   }
+  ],
+  "UX-ML2": [
+   {
+    "name": "the list shows name, class, diameter and length, total impulse, average thrust and a sparkline for every row shown",
+    "ok": true,
+    "detail": {
+     "rows": 500
+    }
+   },
+   {
+    "name": "'Show more' reaches past the first rows the sidecar sent (every match can be listed)",
+    "ok": true,
+    "detail": {
+     "matches": 1944,
+     "first": 500,
+     "loaded": 1000,
+     "shown": 520
+    }
+   },
+   {
+    "name": "the three generic motors are listed, H, J and M class, labelled 'generic - not a real product'",
+    "ok": true,
+    "detail": [
+     "H",
+     "J",
+     "M"
+    ]
+   },
+   {
+    "name": "a star is kept (favourites filter finds the motor)",
+    "ok": true
+   },
+   {
+    "name": "this project's solved motor is listed automatically, ESTIMATE, with its thermo source",
+    "ok": true,
+    "detail": {
+     "badge": "ESTIMATE",
+     "state": "solved"
+    }
+   }
+  ],
+  "UX-ML3": [
+   {
+    "name": "the selected motor shows its curve large (uPlot), a data table and its numbers",
+    "ok": true
+   },
+   {
+    "name": "the data table holds every point of the curve",
+    "ok": true
+   },
+   {
+    "name": "the compare tray takes 6 motors and refuses a 7th",
+    "ok": true,
+    "detail": {
+     "trayN": 6,
+     "seventh": false
+    }
+   },
+   {
+    "name": "Compare overlays the tray's curves through the shared uPlot component",
+    "ok": true,
+    "detail": {
+     "component": "uPlot",
+     "series": 6
+    }
+   },
+   {
+    "name": "Use in flight puts the motor into the project's motor configuration (embedded curve)",
+    "ok": true,
+    "detail": {
+     "motor": "generic:generic-j",
+     "count": 1,
+     "ejection_delay": "plugged",
+     "ignition_delay_s": 0,
+     "name": ""
+    }
+   },
+   {
+    "name": "the inspector shows the licence and source of the selected motor",
+    "ok": true
+   },
+   {
+    "name": "a downloaded motor shows its licence class and data source in the inspector",
+    "ok": true,
+    "detail": "unknown"
+   },
+   {
+    "name": "an imported file shows 'Your own file' as its licence",
+    "ok": true
+   },
+   {
+    "name": "Solve configurations gives the cluster's class (rocketstudio.units)",
+    "ok": true
+   },
+   {
+    "name": "a cluster of 3 and a plugged delay are accepted; a negative delay is refused",
+    "ok": true,
+    "detail": {
+     "code": "BAD_INPUTS",
+     "message": "configurations.0.stages.0.mounts.0.ejection_delay: Value error, an ejection delay is 0 to 60 s after burnout, or \"plugged\"",
+     "why": "",
+     "fix": "correct the value named above",
+     "field": "configurations.0.stages.0.mounts.0.ejection_delay"
+    }
+   },
+   {
+    "name": "changing the solid motor marks the configuration that flies it Stale, and the library shows the motor Stale",
+    "ok": true,
+    "detail": {
+     "st1": "stale",
+     "pmStale": "stale",
+     "banner": true
+    }
+   },
+   {
+    "name": "solving again clears Stale (the solid motor first, then the configurations)",
+    "ok": true
+   }
+  ]
+ },
+ "perf": {
+  "page_switch_during_job_ms": [
+   23.400000000023283,
+   53.5,
+   30.20000000006985,
+   39.800000000046566,
+   26.099999999976717,
+   35.79999999993015
+  ],
+  "ui_cancel_ms": {
+   "motors.import": [
+    63.800000000046566
+   ],
+   "motors.reindex": [
+    32.09999999997672
+   ]
+  },
+  "overlay": {
+   "component": "uPlot",
+   "series": 6
+  }
+ },
+ "stale": {
+  "library_stale_after_change": true,
+  "dependent_stale_after_change": true,
+  "cleared_after_solve": true
+ },
+ "badges": {
+  "generic_label": true,
+  "downloaded_licence": true,
+  "downloaded_source": true,
+  "imported_licence": true,
+  "solved_estimate": true,
+  "solved_thermo_source": true
+ },
+ "requests": {
+  "total": 424,
+  "external": 0,
+  "external_urls": []
+ },
+ "notes": [
+  "re-index cancel: 2500 generated files imported for it and removed again",
+  "dependent_stale_after_change: the configuration flying this project's solid motor (motor_library depends on solid). The flight module that uses the configurations has no solver until T15; its Stale propagation is checked in the engine (verify_T10 K1, stand-in flight solver)."
+ ],
+ "engine": "ready",
+ "all_console_errors": [],
+ "ci": {
+  "run_id": "51535363829",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "c4972183955021de19bd25ff835f436d8df9dc47",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "Intel64 Family 6 Model 207 Stepping 2, GenuineIntel",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
