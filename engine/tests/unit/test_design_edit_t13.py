@@ -101,7 +101,7 @@ def test_UX_RD2_palette_disabled_buttons_say_why(d):
             checked += 1
             assert b["enabled"] or b["reason"], b
             assert not b["enabled"] or b["parent"]
-    assert checked == 7 * 23                                     # 22 of T13 and T22's add-on (AER-13)
+    assert checked == 7 * 22
     pal = {b["key"]: b for b in edit.palette(empty, None)}
     assert not pal["parachute"]["enabled"] and pal["parachute"]["reason"] == "add a body tube first"
     assert pal["body_tube"]["enabled"] and pal["stage"]["enabled"]

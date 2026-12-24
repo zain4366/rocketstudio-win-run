@@ -18,8 +18,7 @@ offset; absolute = its front at offset from the nose tip. Fins use their root ch
 
 Component types (DES-01): rocket, stage, booster (parallel stage, strap-on / drop-off), pod_set,
 nose_cone, body_tube, transition (also tail cone), inner_tube (motor mount, clusters), tube_coupler,
-centering_ring, bulkhead, engine_block, launch_lug, rail_button, add_on (AER-13, T22: camera shroud, rail
-guide, raceway, bracket or fairing on the outside of the body), trapezoid_fins, elliptical_fins,
+centering_ring, bulkhead, engine_block, launch_lug, rail_button, trapezoid_fins, elliptical_fins,
 freeform_fins, tube_fins, parachute, streamer, shock_cord, mass_component. Fins may be children of
 body tubes, nose cones and transitions.
 """
@@ -56,8 +55,6 @@ IGNITION_EVENTS = ("automatic", "launch", "ejection", "burnout", "never")
 RADIUS_METHODS = ("surface", "relative", "coaxial", "absolute")
 MASS_KINDS = ("masscomponent", "altimeter", "flightcomputer", "deploymentcharge", "tracker", "payload",
               "recoveryhardware", "battery")
-
-ADDON_KINDS = ("camera_shroud", "rail_guide", "raceway", "bracket", "fairing")          # AER-13 (T22)
 
 MATERIAL = {"name": "", "type": "bulk", "density": 0.0, "source": ""}
 OVERRIDES = {"mass_kg": None, "mass_subtree": False, "cg_m": None, "cg_subtree": False, "cd": None, "cd_subtree": False}
@@ -104,11 +101,6 @@ FIELDS: dict[str, dict[str, Any]] = {
     "rail_button": {**_INNER, "outer_diameter_m": 0.0097, "inner_diameter_m": 0.008, "height_m": 0.0097,
                     "base_height_m": 0.002, "flange_height_m": 0.002, "screw_height_m": 0.0, "angle_offset_rad": 0.0,
                     "material": MATERIAL, "finish": "normal"},
-    # AER-13 (T22): a part standing on the body; height_m is what stands out of it, frontal_area_m2 0 = from width and height,
-    # base_fraction the blunt share of a camera shroud's rear, plate_angle_rad a bracket's angle to the flow
-    "add_on": {"position": POSITION, "instance_count": 1, "instance_separation_m": 0.0, "addon_kind": "camera_shroud",
-               "length_m": 0.06, "width_m": 0.02, "height_m": 0.015, "nose_length_m": 0.03, "base_fraction": 1.0,
-               "plate_angle_rad": math.pi / 2, "frontal_area_m2": 0.0, "mass_kg": 0.0, "angle_offset_rad": 0.0, "finish": "normal"},
     "trapezoid_fins": {**_FINS, "root_chord_m": 0.05, "tip_chord_m": 0.025, "sweep_m": 0.025, "span_m": 0.03},
     "elliptical_fins": {**_FINS, "root_chord_m": 0.05, "span_m": 0.03},
     "freeform_fins": {**_FINS, "points": [[0.0, 0.0], [0.025, 0.05], [0.075, 0.05], [0.05, 0.0]]},
@@ -144,7 +136,7 @@ PARENTS: dict[str, tuple[str, ...]] = {
 _INSIDE = ("body_tube", "inner_tube", "tube_coupler", "nose_cone", "transition")
 for _t in ("inner_tube", "tube_coupler", "centering_ring", "bulkhead", "engine_block", *PACKED_TYPES):
     PARENTS[_t] = _INSIDE
-for _t in ("launch_lug", "rail_button", "add_on", "trapezoid_fins", "elliptical_fins", "freeform_fins", "tube_fins"):
+for _t in ("launch_lug", "rail_button", "trapezoid_fins", "elliptical_fins", "freeform_fins", "tube_fins"):
     PARENTS[_t] = ("body_tube", "nose_cone", "transition", "inner_tube")
 
 
@@ -198,8 +190,7 @@ def _merge(default, value, where: str, field: str):
 NONNEG = ("length_m", "thickness_m", "outer_radius_m", "inner_radius_m", "aft_radius_m", "fore_radius_m", "root_chord_m",
           "tip_chord_m", "span_m", "diameter_m", "line_length_m", "cord_length_m", "strip_length_m", "strip_width_m",
           "packed_length_m", "packed_radius_m", "mass_kg", "fillet_radius_m", "instance_separation_m", "outer_diameter_m",
-          "inner_diameter_m", "height_m", "base_height_m", "flange_height_m", "screw_height_m", "overhang_m",
-          "width_m", "nose_length_m", "frontal_area_m2")
+          "inner_diameter_m", "height_m", "base_height_m", "flange_height_m", "screw_height_m", "overhang_m")
 
 
 def normalize(comp: dict, parent_type: str | None = None, seen: set | None = None) -> dict:
@@ -247,14 +238,6 @@ def normalize(comp: dict, parent_type: str | None = None, seen: set | None = Non
         raise DesignError("BAD_FIELD", f"{name}: cross-section {out['cross_section']!r}", name, "cross_section")
     if "cluster" in out and out["cluster"] not in CLUSTERS:
         raise DesignError("BAD_FIELD", f"{name}: cluster {out['cluster']!r}", name, "cluster")
-    if t == "add_on":
-        if out["addon_kind"] not in ADDON_KINDS:
-            raise DesignError("BAD_FIELD", f"{name}: add-on kind {out['addon_kind']!r}", name, "addon_kind",
-                              fix=f"one of: {', '.join(ADDON_KINDS)}")
-        if not 0.0 <= out["base_fraction"] <= 1.0:
-            raise DesignError("BAD_FIELD", f"{name}: the blunt share of the rear must be 0 to 1", name, "base_fraction")
-        if not 0.0 < out["plate_angle_rad"] <= math.pi / 2 + 1e-9:
-            raise DesignError("BAD_FIELD", f"{name}: the plate angle must be above 0 and at most 90 degrees", name, "plate_angle_rad")
     if t == "freeform_fins":
         pts = out["points"]
         if not (isinstance(pts, list) and len(pts) >= 3 and all(isinstance(p, (list, tuple)) and len(p) == 2 and

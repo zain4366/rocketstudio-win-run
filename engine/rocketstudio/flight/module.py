@@ -271,10 +271,6 @@ def _pitch_inputs(design, link, mp, aero_values):
     model = geo.build(design)
     a = bm.analyze(model, 0.0, 0.0)
     surf = [(r["cp_x"], r["cna"]) for r in a["rows"] if abs(r["cna"]) > 1e-12]
-    if ((aero_values or {}).get("flight_curves") or {}).get("cna"):       # AER-04 (T22): the imported table's factor on the fins
-        from ..aero.imported import fin_factor_at
-        k, fin_ids = fin_factor_at(aero_values, 0.0), {f.id for f in model.fins} | {f.id for f in model.tube_fins}
-        surf = [(r["cp_x"], r["cna"] * (k if r["id"] in fin_ids else 1.0)) for r in a["rows"] if abs(r["cna"]) > 1e-12]
     th = np.asarray(link["thrust"], float)
     imp = np.concatenate([[0.0], np.cumsum(0.5 * (th[1:, 1] + th[:-1, 1]) * np.diff(th[:, 0]))])
     frac = imp / imp[-1] if imp[-1] > 0 else np.zeros_like(imp)
@@ -622,9 +618,6 @@ def compute(design: dict, ml_values: dict | None, aero_values: dict, env_values:
             warnings = list(r3["notes"])
             method, badge, rp_ver = METHOD_3DOF, "ESTIMATE", None
             adapter = {"engine": "3dof"}
-            if ((aero_values or {}).get("flight_curves") or {}).get("cd"):               # AER-04 (T22): name the imported drag as the 6-DOF does
-                from .project_adapter import _drag_tables
-                adapter["drag_source"] = _drag_tables(aero_values, inp)[2]
         else:
             prog(0.05, "building the RocketPy flight")
             with guard:

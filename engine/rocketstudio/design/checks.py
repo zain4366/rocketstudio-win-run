@@ -72,14 +72,9 @@ def check(design: dict) -> list[dict]:
             out.append(_w("RING_NO_WIDTH", f"'{c['name']}'{pn} has inner radius {mm(c['inner_radius_m'])} >= outer radius "
                           f"{mm(c['outer_radius_m'])}", c, *([parent] if parent else [])))
         mat = c.get("material")
-        if t not in ("rocket", "stage", "booster", "pod_set", "mass_component", "add_on") and isinstance(mat, dict) \
+        if t not in ("rocket", "stage", "booster", "pod_set", "mass_component") and isinstance(mat, dict) \
                 and not (mat.get("density") or 0) > 0 and (c.get("overrides") or {}).get("mass_kg") is None:
             out.append(_w("NO_MATERIAL", f"'{c['name']}' has no material density and no mass override: it weighs nothing", c))
-        if t == "add_on":
-            if c["length_m"] <= 0 or c["height_m"] <= 0 or (c["width_m"] <= 0 and c["frontal_area_m2"] <= 0):
-                out.append(_w("ZERO_SIZE", f"'{c['name']}' has zero length, height or width: it adds no drag", c))
-            if c["mass_kg"] <= 0 and (c.get("overrides") or {}).get("mass_kg") is None:
-                out.append(_w("NO_MASS", f"'{c['name']}' has no mass: enter what it weighs", c))
         if t in ("trapezoid_fins", "elliptical_fins", "freeform_fins"):
             pf = mp.fin_planform(c)
             if pf.area <= 0 or pf.span <= 0 or pf.root_chord <= 0:
