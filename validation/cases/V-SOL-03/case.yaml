@@ -1,0 +1,14 @@
+{
+  "id": "V-SOL-03",
+  "title": "Solid: total impulse = c* x Cf,vac x propellant mass (mass conservation of the ballistics)",
+  "kind": "solid_impulse",
+  "tolerance": {
+    "rel": 0.005
+  },
+  "motors": [
+    "BATES x3",
+    "Rod and tube",
+    "Tubular",
+    "End burner"
+  ]
+}

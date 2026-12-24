@@ -1,0 +1,7 @@
+# Test-only tools for the engine venv (never shipped in the sidecar). Exact pins.
+# pytest: MIT. Installed by tools\run_T1.ps1 -Stage venv.
+pytest==9.1.1
+# pypdf: BSD-3-Clause. T17: verify_T17 reads the report PDFs back with it (text extraction, fonts, images, paths), independently
+# of the report engine that wrote them. 6.17.0 (tag 6.17.0, c76eed7) is the version in the cloud workspace on 2026-11-19;
+# run_T17.ps1 -Stage env lists PyPI's versions. Test-only, never shipped.
+pypdf==6.17.0

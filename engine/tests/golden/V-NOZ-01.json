@@ -1,0 +1,19 @@
+{
+ "case": "V-NOZ-01",
+ "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-11-13T18:31:39.709Z",
+ "tolerance_rel": 1e-09,
+ "engines": {},
+ "points": [
+  {
+   "key": "gamma 1.4",
+   "values": {
+    "area_M1.5": 1.1761670524691357,
+    "area_M2": 1.6875000000000002,
+    "area_M3": 4.23456790123457,
+    "area_M4": 10.718750000000002,
+    "pressure_M2": 0.12780452546295096,
+    "pressure_M3": 0.027223683703862824
+   }
+  }
+ ]
+}

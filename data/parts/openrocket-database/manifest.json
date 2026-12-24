@@ -1,0 +1,29 @@
+{
+  "name": "openrocket-database",
+  "repository": "https://github.com/openrocket/openrocket-database",
+  "commit": "c2e7c291c06b4a9c2ed7cf8179bc70856e8bfe64",
+  "commit_date": "2026-10-10",
+  "licence": "Apache-2.0",
+  "licence_file": "LICENSE",
+  "copied": "2026-11-15 (T11): orc/*.orc, LICENSE and README.md from the commit above, byte for byte",
+  "modified": [],
+  "files": {
+    "BMS.ORC": "5e256d2817d94260f7eb26dd65c5c2a66420542e02f41a11e3dc20b83de97a03",
+    "ROCKETARIUM.ORC": "5ca1af198d418a5c2f8c0680c63ff381f6725854bddfb8ebcd6f0b20b4784082",
+    "apogee.orc": "70e956f390a83cade8fbd07a81922e14ab898f218f205187fcdc5d370563b363",
+    "bluetube.orc": "e3152289a440d282e2f781cca38e5a1e08bf33892818828c41266b7204bf72e9",
+    "competition_chutes.orc": "b775834c65881b026cb374c2635113a516a5c748278cd65ddf029f1992a14446",
+    "estes_classic.orc": "0a258b36dcb3a0bb28c5e44ea20c562fabe2da3e66a8cea6f185fa5362df676a",
+    "estes_ps2.orc": "cc3be6d8b80c0378238c8ee2a30eb97eefaa06db61e5eb81f944b76ae7989f24",
+    "generic_materials.orc": "5efe55beca89c94a1e4d78f032f3c596d2a113acf31cc89505afb8f6918da318",
+    "giantleaprocketry.orc": "f30c5b42427bfc0b96cf44d599dfd29d4db575aac8754bd9be86de541d955e27",
+    "loc_precision.orc": "92c7c5670daf83892c6917c29ceef566c1006672cea659abd71e9a0b1b62f480",
+    "madcow.orc": "1499c88a130fc6cc23fd09eae4d0170ba37b0ad63fde6ea34738dbadf4b6f8b5",
+    "mpc.orc": "abf2302fa592b4470ec833d72f9c999e2c900ee7f8ca7cd6b11a81a6bfcd4970",
+    "publicmissiles.orc": "ea99d895b1df952657c63cf2bf91ca47c874c976d72dd6080d650090df129215",
+    "quest.orc": "b2375f7fd4c1fc2225aa720829eceee2c7a1deb10ec393211842ac658847b2e4",
+    "semroc.orc": "a797d6526680a60befa0b60239352e9c750d25eba436d0a59c2946bd29962268",
+    "top_flight.orc": "bc96d460c6109eebd695f808628d23ed51e119dc993e6d0cc0f0f0e4a3386456"
+  },
+  "notes": "Every file is unmodified: headers kept (e.g. 'by Dave Cook'). A file changed later must say 'Modified by' and what in its header comment and be listed under 'modified' (Apache-2.0 section 4b; verify_T11 D1). Densities are read as SI for their type (kg/m3 bulk, kg/m2 surface, kg/m line) whatever the UnitsOfMeasure attribute says, as the database's own generic_materials.orc notes."
+}

@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "source": "Niskanen, S., OpenRocket technical documentation, version 13.05 (2013-05-10), CC BY-SA 3.0 (\"Niskanen 2013\"), Table 3.2 'Approximate roughness heights of different surfaces', p. 44, which cites Hoerner, S. F., Fluid-Dynamic Drag (1965), p. 5-3. Page numbers are those of the document's chapter 3, which the 13.05 revision left unchanged (it added section 3.5 after it).",
+  "used_by": "rocketstudio.aero.drag: roughness-limited skin friction, Niskanen 2013 eqs. 3.79-3.81 (p. 44); PLAN 8.6 'Surface roughness by finish'",
+  "table_3_2": [
+    {"surface": "Average glass", "height_um": 0.1},
+    {"surface": "Finished and polished surface", "height_um": 0.5},
+    {"surface": "Optimum paint-sprayed surface", "height_um": 5},
+    {"surface": "Planed wooden boards", "height_um": 15},
+    {"surface": "Paint in aircraft mass production", "height_um": 20},
+    {"surface": "Smooth cement surface", "height_um": 50},
+    {"surface": "Dip-galvanized metal surface", "height_um": 150},
+    {"surface": "Incorrectly sprayed aircraft paint", "height_um": 200},
+    {"surface": "Raw wooden boards", "height_um": 500},
+    {"surface": "Average concrete surface", "height_um": 1000}
+  ],
+  "finishes_source": "Finish names as OpenRocket's .ork files store them (<finish>, read as data, as rocketstudio.design.ork reads the format). Heights: Niskanen 2013 Figure 3.10 (p. 45) plots the finishes' 500, 150, 60, 20 and 2 um curves and section 6.1 states that 'regular paint' is 60 um; optimum paint 5 um and finished/polished 0.5 um are Table 3.2 rows; rough-unfinished 250 um and mirror 0 um complete OpenRocket's list of finish values (the meaning of those two file values in OpenRocket 24.12).",
+  "finishes": {
+    "rough": {"label": "Rough", "height_um": 500, "basis": "Fig. 3.10 (500 um), Table 3.2 raw wooden boards"},
+    "roughunfinished": {"label": "Rough unfinished", "height_um": 250, "basis": "OpenRocket 24.12 file value"},
+    "unfinished": {"label": "Unfinished", "height_um": 150, "basis": "Fig. 3.10 (150 um), Table 3.2 dip-galvanized metal"},
+    "normal": {"label": "Regular paint", "height_um": 60, "basis": "Niskanen 2013 section 6.1 ('regular paint' 60 um), Fig. 3.10"},
+    "smooth": {"label": "Smooth paint", "height_um": 20, "basis": "Fig. 3.10 (20 um), Table 3.2 paint in aircraft mass production"},
+    "optimum": {"label": "Optimum paint", "height_um": 5, "basis": "Table 3.2 optimum paint-sprayed surface"},
+    "polished": {"label": "Aircraft sheet metal", "height_um": 2, "basis": "Fig. 3.10 (2 um)"},
+    "finishpolished": {"label": "Finished/polished surface", "height_um": 0.5, "basis": "Table 3.2 finished and polished surface"},
+    "mirror": {"label": "Mirror surface", "height_um": 0, "basis": "OpenRocket 24.12 file value (no roughness limit)"}
+  }
+}
