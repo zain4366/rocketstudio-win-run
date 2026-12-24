@@ -1,0 +1,821 @@
+{
+ "source": "github-windows",
+ "date": "2026-12-24T07:15:35",
+ "code_hash": "4e29c83b5e78002b1335bd57941dd79f0e45b1421b9be3265607cf67d18a0e70",
+ "barrowman_example": {
+  "case": "V-AERO-01",
+  "rows": [
+   {
+    "example": "ARCON-HI booster + sustainer",
+    "page": "pp. 27-30",
+    "ours_cp": 20.80314078413613,
+    "printed_cp": 20.8,
+    "ours_cna": 96.16293115113946,
+    "printed_cna": 96.2,
+    "length_in": 24.0,
+    "err_rel_length": 0.00013086600567202566,
+    "cna_rel": -0.0003853310692364075
+   },
+   {
+    "example": "ARCON-HI sustainer alone",
+    "page": "pp. 27-30",
+    "ours_cp": 17.845001907610364,
+    "printed_cp": 17.9,
+    "ours_cna": 32.257002028743656,
+    "printed_cna": 32.2,
+    "length_in": 20.0,
+    "err_rel_length": -0.0027499046194817468,
+    "cna_rel": 0.001770249339865014
+   },
+   {
+    "example": "Recruiter",
+    "page": "pp. 23-26",
+    "ours_cp": 15.679211961781592,
+    "printed_cp": 15.6,
+    "ours_cna": 36.59823421580051,
+    "printed_cna": 35.4,
+    "length_in": 18.0,
+    "err_rel_length": 0.004400664543421782,
+    "cna_rel": 0.033848424175155684
+   }
+  ]
+ },
+ "badges": {
+  "rows": [
+   {
+    "mach": 0.1,
+    "alpha_deg": 0.0,
+    "slender": 12.0,
+    "cp": "VERIFIED",
+    "cna": "VERIFIED",
+    "cd": "VERIFIED"
+   },
+   {
+    "mach": 0.1,
+    "alpha_deg": 5.0,
+    "slender": 12.0,
+    "cp": "VERIFIED",
+    "cna": "VERIFIED",
+    "cd": "VERIFIED"
+   },
+   {
+    "mach": 0.1,
+    "alpha_deg": 12.0,
+    "slender": 12.0,
+    "cp": "OUTSIDE VALIDATED RANGE",
+    "cna": "OUTSIDE VALIDATED RANGE",
+    "cd": "OUTSIDE VALIDATED RANGE"
+   },
+   {
+    "mach": 0.1,
+    "alpha_deg": 2.0,
+    "slender": 4.0,
+    "cp": "OUTSIDE VALIDATED RANGE",
+    "cna": "OUTSIDE VALIDATED RANGE",
+    "cd": "OUTSIDE VALIDATED RANGE"
+   },
+   {
+    "mach": 0.3,
+    "alpha_deg": 0.0,
+    "slender": 12.0,
+    "cp": "VERIFIED",
+    "cna": "VERIFIED",
+    "cd": "VERIFIED"
+   },
+   {
+    "mach": 0.3,
+    "alpha_deg": 5.0,
+    "slender": 12.0,
+    "cp": "VERIFIED",
+    "cna": "VERIFIED",
+    "cd": "VERIFIED"
+   },
+   {
+    "mach": 0.3,
+    "alpha_deg": 12.0,
+    "slender": 12.0,
+    "cp": "OUTSIDE VALIDATED RANGE",
+    "cna": "OUTSIDE VALIDATED RANGE",
+    "cd": "OUTSIDE VALIDATED RANGE"
+   },
+   {
+    "mach": 0.3,
+    "alpha_deg": 2.0,
+    "slender": 4.0,
+    "cp": "OUTSIDE VALIDATED RANGE",
+    "cna": "OUTSIDE VALIDATED RANGE",
+    "cd": "OUTSIDE VALIDATED RANGE"
+   },
+   {
+    "mach": 0.5,
+    "alpha_deg": 0.0,
+    "slender": 12.0,
+    "cp": "VERIFIED",
+    "cna": "VERIFIED",
+    "cd": "VERIFIED"
+   },
+   {
+    "mach": 0.5,
+    "alpha_deg": 5.0,
+    "slender": 12.0,
+    "cp": "VERIFIED",
+    "cna": "VERIFIED",
+    "cd": "VERIFIED"
+   },
+   {
+    "mach": 0.5,
+    "alpha_deg": 12.0,
+    "slender": 12.0,
+    "cp": "OUTSIDE VALIDATED RANGE",
+    "cna": "OUTSIDE VALIDATED RANGE",
+    "cd": "OUTSIDE VALIDATED RANGE"
+   },
+   {
+    "mach": 0.5,
+    "alpha_deg": 2.0,
+    "slender": 4.0,
+    "cp": "OUTSIDE VALIDATED RANGE",
+    "cna": "OUTSIDE VALIDATED RANGE",
+    "cd": "OUTSIDE VALIDATED RANGE"
+   },
+   {
+    "mach": 0.7,
+    "alpha_deg": 0.0,
+    "slender": 12.0,
+    "cp": "VERIFIED",
+    "cna": "VERIFIED",
+    "cd": "VERIFIED"
+   },
+   {
+    "mach": 0.7,
+    "alpha_deg": 5.0,
+    "slender": 12.0,
+    "cp": "VERIFIED",
+    "cna": "VERIFIED",
+    "cd": "VERIFIED"
+   },
+   {
+    "mach": 0.7,
+    "alpha_deg": 12.0,
+    "slender": 12.0,
+    "cp": "OUTSIDE VALIDATED RANGE",
+    "cna": "OUTSIDE VALIDATED RANGE",
+    "cd": "OUTSIDE VALIDATED RANGE"
+   },
+   {
+    "mach": 0.7,
+    "alpha_deg": 2.0,
+    "slender": 4.0,
+    "cp": "OUTSIDE VALIDATED RANGE",
+    "cna": "OUTSIDE VALIDATED RANGE",
+    "cd": "OUTSIDE VALIDATED RANGE"
+   },
+   {
+    "mach": 0.79,
+    "alpha_deg": 0.0,
+    "slender": 12.0,
+    "cp": "VERIFIED",
+    "cna": "VERIFIED",
+    "cd": "VERIFIED"
+   },
+   {
+    "mach": 0.79,
+    "alpha_deg": 5.0,
+    "slender": 12.0,
+    "cp": "VERIFIED",
+    "cna": "VERIFIED",
+    "cd": "VERIFIED"
+   },
+   {
+    "mach": 0.79,
+    "alpha_deg": 12.0,
+    "slender": 12.0,
+    "cp": "OUTSIDE VALIDATED RANGE",
+    "cna": "OUTSIDE VALIDATED RANGE",
+    "cd": "OUTSIDE VALIDATED RANGE"
+   },
+   {
+    "mach": 0.79,
+    "alpha_deg": 2.0,
+    "slender": 4.0,
+    "cp": "OUTSIDE VALIDATED RANGE",
+    "cna": "OUTSIDE VALIDATED RANGE",
+    "cd": "OUTSIDE VALIDATED RANGE"
+   },
+   {
+    "mach": 0.8,
+    "alpha_deg": 0.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 0.8,
+    "alpha_deg": 5.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 0.8,
+    "alpha_deg": 12.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 0.8,
+    "alpha_deg": 2.0,
+    "slender": 4.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 0.85,
+    "alpha_deg": 0.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 0.85,
+    "alpha_deg": 5.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 0.85,
+    "alpha_deg": 12.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 0.85,
+    "alpha_deg": 2.0,
+    "slender": 4.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 0.9,
+    "alpha_deg": 0.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 0.9,
+    "alpha_deg": 5.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 0.9,
+    "alpha_deg": 12.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 0.9,
+    "alpha_deg": 2.0,
+    "slender": 4.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 1.0,
+    "alpha_deg": 0.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 1.0,
+    "alpha_deg": 5.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 1.0,
+    "alpha_deg": 12.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 1.0,
+    "alpha_deg": 2.0,
+    "slender": 4.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 1.1,
+    "alpha_deg": 0.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 1.1,
+    "alpha_deg": 5.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 1.1,
+    "alpha_deg": 12.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 1.1,
+    "alpha_deg": 2.0,
+    "slender": 4.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 1.2,
+    "alpha_deg": 0.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 1.2,
+    "alpha_deg": 5.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 1.2,
+    "alpha_deg": 12.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 1.2,
+    "alpha_deg": 2.0,
+    "slender": 4.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 1.3,
+    "alpha_deg": 0.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 1.3,
+    "alpha_deg": 5.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 1.3,
+    "alpha_deg": 12.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 1.3,
+    "alpha_deg": 2.0,
+    "slender": 4.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 1.5,
+    "alpha_deg": 0.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 1.5,
+    "alpha_deg": 5.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 1.5,
+    "alpha_deg": 12.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 1.5,
+    "alpha_deg": 2.0,
+    "slender": 4.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 2.0,
+    "alpha_deg": 0.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 2.0,
+    "alpha_deg": 5.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 2.0,
+    "alpha_deg": 12.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 2.0,
+    "alpha_deg": 2.0,
+    "slender": 4.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 3.0,
+    "alpha_deg": 0.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 3.0,
+    "alpha_deg": 5.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 3.0,
+    "alpha_deg": 12.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 3.0,
+    "alpha_deg": 2.0,
+    "slender": 4.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   }
+  ],
+  "api_rows_carry_badge": true
+ },
+ "compressibility": {
+  "subsonic_fin_rel_max": 3.2389290857609733e-16,
+  "subsonic_samples": 18,
+  "supersonic_fin_rel_max": 0.0,
+  "supersonic_samples": 16,
+  "max_step": {
+   "cna": 1.9242175409811808e-06,
+   "cp": 3.784253358753491e-07,
+   "cd_total": 0.000840714145075777,
+   "cd_friction": 0.001603082451073945,
+   "cd_pressure": 0.0015958873856388234,
+   "cd_base": 0.0010202375064836883
+  },
+  "max_step_at_mach": {
+   "cna": 0.8999999999999992,
+   "cp": 0.8999999999999992,
+   "cd_total": 1.0009999999999992,
+   "cd_friction": 0.03399999999999998,
+   "cd_pressure": 1.0009999999999992,
+   "cd_base": 1.0009999999999992
+  },
+  "step_definition": "largest jump between samples 0.001 apart: |increment - mean of the two neighbouring increments|, as a fraction of the curve's largest value (a slope is not a step)"
+ },
+ "drag_closed_forms": {
+  "friction_turbulent": {
+   "ours": 0.0038278664192228497,
+   "closed": 0.0038278664192228497,
+   "rel": 0.0
+  },
+  "friction_rough": {
+   "ours": 0.004415134916675887,
+   "closed": 0.004415134916675887,
+   "rel": 0.0
+  },
+  "friction_lowre": {
+   "ours": 0.0148,
+   "closed": 0.0148,
+   "rel": 0.0
+  },
+  "compress_sub": {
+   "ours": 0.005302067642221854,
+   "closed": 0.005302067642221854,
+   "rel": 0.0
+  },
+  "compress_sup_turb": {
+   "ours": 0.0027069669206020272,
+   "closed": 0.0027069669206020272,
+   "rel": 0.0
+  },
+  "compress_sup_rough": {
+   "ours": 0.0031977152141162393,
+   "closed": 0.0031977152141162393,
+   "rel": 0.0
+  },
+  "nose_pressure_sub": {
+   "ours": 0.047058823529411764,
+   "closed": 0.047058823529411764,
+   "rel": 0.0
+  },
+  "nose_pressure_cone_sup": {
+   "ours": 0.10421465654438171,
+   "closed": 0.10421465654438171,
+   "rel": 0.0
+  },
+  "nose_pressure_ogive": {
+   "ours": 0.08845740047487119,
+   "closed": 0.08845740047487119,
+   "rel": 0.0
+  },
+  "nose_pressure_haack": {
+   "ours": 0.085456018366393,
+   "closed": 0.085456018366393,
+   "rel": 0.0
+  },
+  "boattail": {
+   "ours": 0.07625,
+   "closed": 0.07625,
+   "rel": 0.0
+  },
+  "shoulder": {
+   "ours": 0.08018515717434946,
+   "closed": 0.08018515717434946,
+   "rel": 0.0
+  },
+  "fin_le_rounded": {
+   "ours": 0.12745561324817123,
+   "closed": 0.12745561324817123,
+   "rel": 0.0
+  },
+  "fin_le_square": {
+   "ours": 0.9044531249999999,
+   "closed": 0.9044531249999999,
+   "rel": 0.0
+  },
+  "fin_te": {
+   "ours": 0.16666666666666666,
+   "closed": 0.16666666666666666,
+   "rel": 0.0
+  },
+  "base_off": {
+   "ours": 0.13169999999999998,
+   "closed": 0.13169999999999998,
+   "rel": 0.0
+  },
+  "stagnation": {
+   "ours": 1.41178359375,
+   "closed": 1.41178359375,
+   "rel": 0.0
+  },
+  "lug": {
+   "ours": 3.345447390566242e-05,
+   "closed": 3.345447390566242e-05,
+   "rel": 0.0
+  },
+  "rail_button": {
+   "ours": 7.458150380838258e-05,
+   "closed": 7.458150380838258e-05,
+   "rel": 0.0
+  },
+  "base_on": {
+   "ours": 0.10135631999999999,
+   "closed": 0.10135631999999999,
+   "rel": 0.0
+  },
+  "base_on_full": {
+   "ours": 0.0,
+   "closed": 0.0,
+   "rel": 0.0
+  },
+  "body_friction_total": {
+   "ours": 0.27880217637577825,
+   "closed": 0.2788021763757783,
+   "rel": 1.9910587482802916e-16
+  }
+ },
+ "power_on": {
+  "on_le_off_everywhere": true,
+  "base_equal_motor_cd": 0.0,
+  "base_off_m03": 0.13169999999999998,
+  "base_on_m03": 0.10135631999999999
+ },
+ "roll": {
+  "damping_trapezoid": {
+   "ours": 0.10717664412169714,
+   "closed": 0.10717664170644889,
+   "rel": 2.2535211151815235e-08
+  },
+  "forcing_trapezoid": {
+   "ours": 0.25775717154115024,
+   "closed": 0.25775715491165635,
+   "rel": 6.451612913995503e-08
+  },
+  "equilibrium_trapezoid": {
+   "ours": 1.9138184585056806,
+   "closed": 1.91381837816183,
+   "rel": 4.198091698684873e-08
+  },
+  "damping_elliptical": {
+   "ours": 0.13499278064653966,
+   "closed": 0.13499154969390745,
+   "rel": 9.118738432185156e-06
+  },
+  "forcing_elliptical": {
+   "ours": 0.1934901009736231,
+   "closed": 0.1934896204117074,
+   "rel": 2.4836573387400176e-06
+  }
+ },
+ "dynamics": {
+  "c1_corrective": {
+   "ours": 29.841142849914366,
+   "closed": 29.841142849914366,
+   "rel": 0.0
+  },
+  "c2_damping": {
+   "ours": 0.13351630523583358,
+   "closed": 0.13351630523583358,
+   "rel": 0.0
+  },
+  "natural_frequency": {
+   "ours": 19.31357775307127,
+   "closed": 19.31357775307127,
+   "rel": 0.0
+  },
+  "damping_ratio": {
+   "ours": 0.04320674907533691,
+   "closed": 0.04320674907533691,
+   "rel": 0.0
+  },
+  "pitch_damping_body": {
+   "ours": 0.010326074566965748,
+   "closed": 0.010326074566965748,
+   "rel": 0.0
+  },
+  "pitch_damping_fins": {
+   "ours": 0.0071285117038996475,
+   "closed": 0.0071285117038996475,
+   "rel": 0.0
+  },
+  "resonance": {
+   "warned_when_crossing": true,
+   "silent_when_not": true,
+   "crossing": [
+    {
+     "code": "ROLL_PITCH_RESONANCE",
+     "time_s": 2.0,
+     "message": "roll rate crosses the pitch natural frequency at t = 2.00 s (roll-pitch resonance, AER-08)"
+    }
+   ]
+  }
+ },
+ "stability": {
+  "samples": 41,
+  "t0_vs_launch_cal": 0.0,
+  "burnout_vs_burnout_cal": 0.0,
+  "launch_cal": 1.0115399312234885,
+  "burnout_cal": 2.5251166385150268,
+  "min_margin_cal": 1.0115399312234885,
+  "alpha_wind_rel": 0.0,
+  "alpha_wind_deg": 12.528807709151511,
+  "margin_at_wind_cal": -0.052858256365069245,
+  "body_lift_included": true
+ },
+ "warnings": {
+  "ALPHA_ABOVE_10": {
+   "warned": true,
+   "named": true,
+   "message": "angle of attack 12.0 deg > 10 deg: Barrowman assumes small angles (AER-06)"
+  },
+  "NOT_SLENDER": {
+   "warned": true,
+   "named": true,
+   "message": "length/diameter 3.00 < 6: Barrowman assumes a slender body (AER-06)"
+  },
+  "ESTIMATE_TRANSONIC": {
+   "warned": true,
+   "named": true,
+   "message": "Mach 1.00 is transonic: values are estimates (PLAN 8.6)"
+  },
+  "ESTIMATE_SUPERSONIC": {
+   "warned": true,
+   "named": true,
+   "message": "Mach 2.00 is supersonic: values are estimates (PLAN 8.6)"
+  },
+  "MULTIPLE_FIN_SETS": {
+   "warned": true,
+   "named": true,
+   "message": "2 fin sets summed as independent sets: approximate (AER-01)"
+  },
+  "TUBE_FIN_ESTIMATE": {
+   "warned": true,
+   "named": true,
+   "message": "tube fins: slender-body estimate, ESTIMATE (no published Barrowman method for tube fins)"
+  },
+  "clean_warnings": 0
+ },
+ "sweep": {
+  "mach": {
+   "points": 40,
+   "csv_roundtrip": true,
+   "units_in_header": true
+  },
+  "alpha": {
+   "points": 31,
+   "csv_roundtrip": true,
+   "units_in_header": true
+  },
+  "roll_rate": {
+   "points": 26,
+   "csv_roundtrip": true,
+   "units_in_header": true
+  }
+ },
+ "pitch_term": {
+  "case": "V-FLT-23, vertical rail, no wind",
+  "apogee_gravity_turn_m": 6135.718821452565,
+  "apogee_pitch_m": 6135.718821452565,
+  "no_wind_vertical_rel": 0.0,
+  "pitch_run_ms": 116.82769999998754
+ },
+ "errors": {},
+ "ci": {
+  "run_id": "51533471877",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "054f98b337506db6144bf9b169156e685c12302f",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
