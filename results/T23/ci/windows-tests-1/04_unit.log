@@ -1,0 +1,58 @@
+........................................................................ [  7%]
+........................................................................ [ 15%]
+........................................................................ [ 23%]
+........................................................................ [ 30%]
+........................................................................ [ 38%]
+........................................................................ [ 46%]
+........................................................................ [ 54%]
+........................................................................ [ 61%]
+........................................................................ [ 69%]
+........................................................................ [ 77%]
+........................................................................ [ 84%]
+........................................................................ [ 92%]
+....................................................................     [100%]
+============================== warnings summary ===============================
+engine/tests/unit/test_t23_control.py::test_target_apogee_is_held
+engine/tests/unit/test_t23_control.py::test_sensors_equal_rocketpys_own
+engine/tests/unit/test_t25_api.py::test_the_competition_checks_over_http
+engine/tests/unit/test_t25_cert.py::test_a_flown_rocket_is_read_right
+engine/tests/unit/test_t25_reports.py::test_numbers_are_the_formatters_on_their_page[full_review]
+  D:\a\_temp\w\venv\Lib\site-packages\rocketpy\mathutils\_calc\polation_1d.py:119: RuntimeWarning: invalid value encountered in divide
+    self._slopes = np.diff(self._y) / np.diff(self._x)
+
+engine/tests/unit/test_t23_control.py::test_sensors_equal_rocketpys_own
+  D:\a\_temp\w\venv\Lib\site-packages\rocketpy\sensors\sensor.py:129: UserWarning: The Sensor class (and all its subclasses) is still under experimental development. Some features may be changed in future versions, although we will try to keep the changes to a minimum.
+    warnings.warn(
+
+engine/tests/unit/test_t25_api.py::test_the_competition_checks_over_http
+  D:\a\_temp\w\venv\Lib\site-packages\rocketpy\mathutils\_calc\polation_1d.py:119: RuntimeWarning: divide by zero encountered in divide
+    self._slopes = np.diff(self._y) / np.diff(self._x)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================ slowest 25 durations =============================
+31.98s call     engine/tests/unit/test_mc_module.py::test_solve_cancel_resume_extend
+9.37s setup    engine/tests/unit/test_t25_reports.py::test_numbers_are_the_formatters_on_their_page[full_review]
+8.83s setup    engine/tests/unit/test_t25_cert.py::test_a_flown_rocket_is_read_right
+7.74s call     engine/tests/unit/test_t23_control.py::test_sensors_equal_rocketpys_own
+6.53s call     engine/tests/unit/test_t25_reports.py::test_a_plugin_marks_every_page[flight]
+6.46s call     engine/tests/unit/test_t23_control.py::test_target_apogee_is_held
+6.28s call     engine/tests/unit/test_mc_module.py::test_read_time_checks
+5.53s call     engine/tests/unit/test_t25_api.py::test_a_flight_with_a_plugin_is_marked_everywhere
+4.90s call     engine/tests/unit/test_mc_module.py::test_field_on_a_project_without_a_site_stales_nothing
+4.81s call     engine/tests/unit/test_mc_module.py::test_failed_run_is_reported_and_left_out
+4.78s call     engine/tests/unit/test_mc_module.py::test_project_files_stay_byte_identical
+4.73s call     engine/tests/unit/test_mc_module.py::test_stale_propagation
+4.30s call     engine/tests/unit/test_t21_propulsion_api.py::test_motor_only_monte_carlo_and_linearised
+4.21s call     engine/tests/unit/test_hybrid_hazards_sizing.py::test_HYB_01_sizing_round_trip[n2o_pressurant]
+3.41s call     engine/tests/unit/test_api_t9_routes.py::test_cancel_within_200_ms_and_nothing_stored[solid.simulate-inputs0]
+3.02s call     engine/tests/unit/test_t24_api.py::test_vehicle_for_an_apogee_is_a_job
+2.99s call     engine/tests/unit/test_api_t9_routes.py::test_solid_simulate_runs_in_the_engine_worker_and_stores_the_result
+2.94s call     engine/tests/unit/test_t25_api.py::test_the_competition_checks_over_http
+2.69s call     tools/t18/test_verify_T18.py::test_e1_positive_and_negatives
+2.67s call     engine/tests/unit/test_t25_cert.py::test_a_fin_without_a_thickness_says_so
+2.32s call     engine/tests/unit/test_api_t9_routes.py::test_fallback_in_the_sidecar_when_the_engine_is_down_is_cancellable
+2.19s call     engine/tests/unit/test_t25_api.py::test_the_agent_server_over_http
+2.17s call     engine/tests/unit/test_hybrid_hazards_sizing.py::test_HYB_09_fill_ullage
+2.14s call     engine/tests/unit/test_t23_control.py::test_avionics_file
+2.01s setup    engine/tests/unit/test_t17_reports.py::test_numbers_are_the_formatters_on_their_page[solid_motor]
+932 passed, 2 deselected, 7 warnings in 248.59s (0:04:08)
