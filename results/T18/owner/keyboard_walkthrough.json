@@ -1,0 +1,65 @@
+{
+ "source": "github-actions",
+ "date": "2026-12-24T06:55:37",
+ "account": "UAVKIhYwKeeH",
+ "code_hash": "404f7bed4f53bbe8147cdf64ce84eb2fefb81eeaf72e4721ea9a67700d9ad7af",
+ "pointer_events": 0,
+ "key_events": 0,
+ "steps_done": [],
+ "pointer_detail": {},
+ "events": [],
+ "pdf": null,
+ "pdf_sha256": null,
+ "cursor": [
+  {
+   "parked": true,
+   "x": 512,
+   "y": 744,
+   "before": {
+    "y": 384,
+    "x": 512
+   },
+   "inside_before": false,
+   "process": "",
+   "windows": [],
+   "reason": "moved to the taskbar (bottom)"
+  },
+  {
+   "parked": false,
+   "x": 512,
+   "y": 744,
+   "before": {
+    "y": 744,
+    "x": 512
+   },
+   "inside_before": true,
+   "process": "rocketstudio",
+   "windows": [
+    {
+     "left": 0,
+     "right": 1044,
+     "bottom": 788,
+     "top": 0
+    },
+    {
+     "left": 0,
+     "right": 16,
+     "bottom": 16,
+     "top": 0
+    }
+   ],
+   "reason": "every candidate point is under a window of the app (full screen on every screen?); cursor not moved"
+  }
+ ],
+ "ci": {
+  "run_id": "51530591045",
+  "run_attempt": "1",
+  "commit": "0067e7d4f60ca627cfb3cf1a09783dec51ce3b03",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD EPYC 9V74 80-Core Processor                ",
+  "maths_code_path": "the laptop's (OPENBLAS_CORETYPE=Haswell, NumPy AVX-512 off); raw/native_cpu_check.json has the examples without these",
+  "keyboard": "operating-system keystrokes sent by tools/ci/keyboard_driver.ps1"
+ }
+}
