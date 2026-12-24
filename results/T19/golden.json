@@ -1,0 +1,195 @@
+{
+ "source": "github-windows",
+ "exit_code": 0,
+ "cases": [
+  {
+   "id": "V-HYB-01",
+   "kind": "hybrid_regression_closed_form",
+   "title": "Hybrid: single circular port at constant oxidizer flow vs the closed-form regression",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 3.4145467999999823,
+   "reference": {
+    "status": "pass",
+    "compared": 9,
+    "worst_ratio": 1.1444464319976202e-11,
+    "summary": "9 values, worst HDPE/GOX law, n 0.498 fuel burned 0.0000% of 0.500% allowed"
+   },
+   "n_points": 3,
+   "engines": {},
+   "golden": {
+    "status": "pass",
+    "points": 3,
+    "values": 9,
+    "max_rel": 0.0,
+    "worst": "PE wax Marcus 200/GOX law, n 0.781:closed_form_R_end_m",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-23T11:03:00.488Z"
+   }
+  },
+  {
+   "id": "V-HYB-02",
+   "kind": "hybrid_mass_conservation",
+   "title": "Hybrid: mass conservation on every feed",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 14.10241659999997,
+   "reference": {
+    "status": "pass",
+    "compared": 12,
+    "worst_ratio": 0.01764404646581393,
+    "summary": "12 values, worst n2o_blowdown ox_rel 0.0018% of 0.100% allowed"
+   },
+   "n_points": 4,
+   "engines": {},
+   "golden": {
+    "status": "pass",
+    "points": 4,
+    "values": 8,
+    "max_rel": 1.4206948246980662e-16,
+    "worst": "gox_regulated:fuel_used_kg",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-23T11:03:00.488Z"
+   }
+  },
+  {
+   "id": "V-HYB-03",
+   "kind": "hybrid_n2o_saturation",
+   "title": "N2O saturation properties: CoolProp through the engine vs NIST WebBook (Lemmon and Span 2006)",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 0.08501509999996415,
+   "reference": {
+    "status": "pass",
+    "compared": 36,
+    "worst_ratio": 0.008783585542571082,
+    "summary": "36 values, worst 305 K ds_lv_rel 0.0009% of 0.100% allowed"
+   },
+   "n_points": 7,
+   "engines": {},
+   "golden": {
+    "status": "pass",
+    "points": 7,
+    "values": 21,
+    "max_rel": 0.0,
+    "worst": "305 K:p_Pa",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-23T11:03:00.488Z"
+   }
+  },
+  {
+   "id": "V-HYB-04",
+   "kind": "hybrid_dyer_injector",
+   "title": "N2O injector: Dyer NHNE (with SPI and HEM) vs Waxman et al. 2013, injector 3, Fig. 11",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 0.00039800000001832814,
+   "reference": {
+    "status": "pass",
+    "compared": 50,
+    "worst_ratio": 0.6184019757313617,
+    "summary": "50 values, worst dP 1.793 MPa 6.1840% of 10.000% allowed"
+   },
+   "n_points": 27,
+   "engines": {},
+   "golden": {
+    "status": "pass",
+    "points": 27,
+    "values": 81,
+    "max_rel": 0.0,
+    "worst": "2964746:dyer_kg_s",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-23T11:03:00.488Z"
+   }
+  },
+  {
+   "id": "V-HYB-05",
+   "kind": "hybrid_blowdown_test",
+   "title": "N2O self-pressurising blowdown vs Zilliac and Karabeyoglu 2005 test 1 (inputs and data via Fernandez 2009)",
+   "runner": false,
+   "ran": false,
+   "error": null
+  },
+  {
+   "id": "V-HYB-06",
+   "kind": "hybrid_law_library",
+   "title": "Hybrid regression law library: transcription of the published tables, SI conversion and curves",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 9.949999997616032e-05,
+   "reference": {
+    "status": "pass",
+    "compared": 42,
+    "worst_ratio": 0.0,
+    "summary": "42 values, worst ZK06-01 a_si 0.0000% of 0.000% allowed"
+   },
+   "n_points": 14,
+   "engines": {},
+   "golden": {
+    "status": "pass",
+    "points": 14,
+    "values": 28,
+    "max_rel": 0.0,
+    "worst": "IKN21-HDPE:a_si",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-23T11:03:00.488Z"
+   }
+  },
+  {
+   "id": "V-HYB-07",
+   "kind": "hybrid_grid_interpolation",
+   "title": "Hybrid thermochemistry grid: interpolation vs direct NASA CEA at off-grid points",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 28.17931729999998,
+   "reference": {
+    "status": "pass",
+    "compared": 20,
+    "worst_ratio": 0.5087383122494016,
+    "summary": "20 values, worst N2O/ABS Cf_vac 0.1017% of 0.200% allowed"
+   },
+   "n_points": 4,
+   "engines": {},
+   "golden": {
+    "status": "pass",
+    "points": 4,
+    "values": 20,
+    "max_rel": 3.709887719539716e-16,
+    "worst": "N2O/paraffin:gamma",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-23T11:03:00.488Z"
+   }
+  }
+ ],
+ "error": null,
+ "ci": {
+  "run_id": "51576226827",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "68e41e517d118cf5abd92bb5254eb07bdc60ce72",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
