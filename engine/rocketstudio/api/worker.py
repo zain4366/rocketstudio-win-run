@@ -9,6 +9,7 @@ Engines
   thermo  NASA CEA through rocketstudio.thermo (PRP-01, PRP-02)
   flight  RocketPy (temporary T2 pin; ADR-006 pins it in T3) with SciPy and netCDF4; T16: also the Monte Carlo pool's workers
           (ops mc_warm, mc_run)
+  plugins the flight engine for one flight with the user's plugins (T25, FLT-16)
   echo, echo_failwarm   test engines for the protocol (engine/tests/unit/test_api_engines.py)
 """
 
@@ -245,6 +246,13 @@ class FlightHandler:
         from rocketstudio.flight import avionics
         return avionics.export(str(args["document"]), args.get("config"), str(args.get("title") or ""))
 
+    def op_study(self, args):
+        """T25 (API-04): the cases of an agent's study, one after another; the project itself is not changed."""
+        from rocketstudio import batch
+        from rocketstudio.io import project_file
+        t = batch.run(project_file.loads(str(args["document"])), args["cases"], args.get("results"))
+        return {"outputs": t.outputs, "rows": t.rows}
+
     def op_mc_warm(self, args):
         """T16 (PLAN 8.9 warm pool): one short flight, so the first Monte Carlo run is not the slow first flight."""
         from rocketstudio.mc import runner
@@ -255,9 +263,40 @@ class FlightHandler:
         from rocketstudio.mc import runner
         return runner.run_one(runner.load_case(str(args["case_path"]), str(args["case_key"])), int(args["index"]))
 
+    def op_finder(self, args):
+        """T23a MOT-05: a few motors flown in the project's rocket (api/t23a.py)."""
+        from rocketstudio.api import t23a
+        return t23a.op_finder(args)
+
+    def op_calibrate(self, args):
+        """T23a FLT-23: the drag correction from a measured apogee."""
+        from rocketstudio.api import t23a
+        return t23a.op_calibrate(args, self._step)
+
+    def op_field_day(self, args):
+        """T23a FLT-24: the project flown in the weather at hand, with a quick landing ellipse."""
+        from rocketstudio.api import t23a
+        return t23a.op_field_day(args, self._step)
+
+    def _step(self, fraction, message):
+        self._emit({"fraction": fraction, "message": message})
+
+
+class PluginHandler(FlightHandler):
+    """T25 (FLT-16): the flight engine for one flight with the user's plugins, thrown away after it (rocketstudio.plugins.process)."""
+
+    def op_arm(self, args):
+        from rocketstudio.plugins import guard, host
+
+        def on_timeout(plugin: str, hook: str, limit_s: float) -> None:
+            self._fail(guard.timeout_error(plugin, hook, limit_s))
+            os._exit(guard.EXIT)
+        host.permit(args, on_timeout)
+        return {"limit_s": args.get("limit_s")}
+
 
 HANDLERS = {"echo": EchoHandler, "echo_failwarm": EchoFailWarm,
-            "thermo": ThermoHandler, "flight": FlightHandler, "thermo_tables": ThermoTablesHandler}
+            "thermo": ThermoHandler, "flight": FlightHandler, "thermo_tables": ThermoTablesHandler, "plugins": PluginHandler}
 
 
 # ------------------------------------------------------------------------------ loop
@@ -300,6 +339,7 @@ def run(name: str) -> int:
                                                     f"operation {op!r}", "why": "", "fix": "", "field": ""}})
             continue
         handler._emit = lambda m, rid=rid: send({"id": rid, "type": "progress", **m})
+        handler._fail = lambda d, rid=rid: send({"id": rid, "ok": False, "error": d})
         try:
             send({"id": rid, "ok": True, "result": fn(req.get("args") or {})})
         except Exception as exc:  # noqa: BLE001 - every error goes back with the error shape

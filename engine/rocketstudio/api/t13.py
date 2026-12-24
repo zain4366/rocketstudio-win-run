@@ -59,6 +59,7 @@ class FmtSpec(_Req):
     system: Literal["SI", "Imperial"] = "SI"
     overrides: dict[str, str] = Field(default_factory=dict)
     sci: bool = True
+    decimals: int | None = Field(default=None, ge=0, le=6)       # SET-01 (T25)
 
 
 class EditReq(_Req):
@@ -228,7 +229,7 @@ def _texts(r: dict, fmt: "FmtSpec | None") -> dict | None:
         items.append({"value": r["margin_cal"], "kind": "stability"}); keys.append("margin")
     if isinstance(r.get("margin_pct_length"), (int, float)):
         items.append({"format": "number", "value": r["margin_pct_length"], "sig": 2}); keys.append("margin_pct")
-    out = units_format({"items": items, "system": fmt.system, "overrides": fmt.overrides, "sci": fmt.sci})["items"]
+    out = units_format({"items": items, "system": fmt.system, "overrides": fmt.overrides, "sci": fmt.sci, "decimals": fmt.decimals})["items"]
     return {k: o.get("text") for k, o in zip(keys, out) if "text" in o}
 
 

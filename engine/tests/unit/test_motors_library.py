@@ -5,6 +5,7 @@ API's behaviour copied in the fixture); jobs that store nothing when cancelled, 
 arrives during the commit, and end within 200 ms of the cancel however many files they staged."""
 
 import json
+import threading
 import time
 from pathlib import Path
 
@@ -13,7 +14,7 @@ import pytest
 from rocketstudio import units
 from rocketstudio.core.jobs import JobManager
 from rocketstudio.motors import curve, thrustcurve
-from rocketstudio.motors.library import COMPARE_MAX, Library, LibraryError, commit
+from rocketstudio.motors.library import COMPARE_MAX, Library, LibraryError, Swap, commit
 from rocketstudio.net import Client, OnlineSettings, grant_for_button
 from rocketstudio.net.fixture import FixtureTransport
 
@@ -216,6 +217,9 @@ def test_cancel_during_the_commit_rolls_back(tmp_path):
         def on_cancel(self, fn):
             self.hooks.append(fn)
 
+        def seal(self):
+            pass
+
         def check_cancelled(self):
             pass
 
@@ -326,6 +330,83 @@ def test_cancel_ends_within_200_ms_whatever_the_job_was_doing(tmp_path, monkeypa
     else:                                                  # finished before the cancel arrived
         assert job.state == "done"
     assert _reaped(lib, 30)
+    jm.shutdown()
+
+
+@pytest.mark.parametrize("which", ["import", "reindex", "download"])
+def test_a_cancel_after_the_change_is_in_is_refused_and_the_job_says_done(tmp_path, monkeypatch, which):
+    """Found by T24a: the cancel arrived when the import had stored its motors and was putting its staging folder away. The backups were gone
+    with that folder, so nothing could be taken back, and the job said "cancelled" with the motors in the library."""
+    lib, c, _s = downloaded(tmp_path, motors=5)
+    lib.import_files(items(3, b"seed"))
+    jm, ids, answers, writes = JobManager(1), [], [], []
+    fn = {"import": lambda ctx: lib.import_files(items(20, b"late"), ctx), "reindex": lambda ctx: lib.reindex(ctx),
+          "download": lambda ctx: thrustcurve.run_download(lib, c, ctx)}[which]
+    real_discard, real_apply = Library.discard, Swap.apply
+
+    def apply(self):
+        real_apply(self)
+        writes.append(lib.state_hash())
+
+    def discard(self, p):
+        real_discard(self, p)
+        answers.append(jm.cancel(ids[0]))
+    monkeypatch.setattr(Swap, "apply", apply)
+    monkeypatch.setattr(Library, "discard", discard)
+    gate = threading.Event()
+    ids.append(jm.submit(which, lambda ctx: gate.wait(10) and fn(ctx)))
+    gate.set()
+    job = jm.wait(ids[0], 30)
+    assert answers == [False] and job.state == "done" and [e["type"] for e in jm.events(ids[0])][-1] == "done"
+    assert writes == [lib.state_hash()]                      # what was stored stays
+    if which == "import":
+        assert job.result["added"] == 20 and len({k for k in job.result["keys"]} & {x["key"] for x in lib.stored()}) == 20
+    jm.shutdown()
+
+
+def test_a_cancel_that_comes_at_any_moment_tells_the_truth(tmp_path):
+    """Sixty imports, each cancelled a little later than the one before: "cancelled" means nothing stored, "done" means everything."""
+    lib = Library(tmp_path)
+    jm, seen = JobManager(1), set()
+    t0 = time.perf_counter()
+    lib.import_files(items(40, b"timing"))
+    run_s = time.perf_counter() - t0
+    for k in range(60):
+        before = {x["key"] for x in lib.stored()}
+        jid = jm.submit("imp", lambda ctx, k=k: lib.import_files(items(40, b"n%d-" % k), ctx))
+        time.sleep(run_s * 1.5 * k / 60)
+        accepted = jm.cancel(jid)
+        job = jm.wait(jid, 10)
+        new = {x["key"] for x in lib.stored()} - before
+        assert job.state == ("cancelled" if accepted else "done") and len(new) == (0 if accepted else 40), (k, job.state, accepted, len(new))
+        assert job.finished is not None
+        seen.add(job.state)
+    assert "cancelled" in seen
+    jm.shutdown()
+
+
+def test_a_rollback_that_fails_is_an_error_and_no_cancel(tmp_path, monkeypatch):
+    lib = Library(tmp_path)
+    jm, ids = JobManager(1), []
+    real_apply = Swap.apply
+
+    def apply(self):
+        real_apply(self)
+        canceller = threading.Thread(target=jm.cancel, args=(ids[0],))
+        canceller.start()
+        while not jm.get(ids[0]).cancel_requested:
+            time.sleep(0.001)
+
+    def rollback(self):
+        raise PermissionError("another program holds the index open")
+    monkeypatch.setattr(Swap, "apply", apply)
+    monkeypatch.setattr(Swap, "rollback", rollback)
+    gate = threading.Event()
+    ids.append(jm.submit("imp", lambda ctx: gate.wait(10) and lib.import_files(items(5, b"stuck"), ctx)))
+    gate.set()
+    job = jm.wait(ids[0], 10)
+    assert job.state == "failed" and job.error["code"] == "ROLLBACK_FAILED" and "holds the index open" in job.error["why"]
+    assert len(lib.stored()) == 5                             # they are in, and the job said so
     jm.shutdown()
 
 

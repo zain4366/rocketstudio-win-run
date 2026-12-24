@@ -43,6 +43,14 @@ function blockEl(b, numbers, rows = null) {
     fig.append(host);
     return fig;
   }
+  if (b.type === "picture") {                  // T25: an outline drawing to scale (reports.pictures), built by the sidecar like the plots
+    const host = h("div.rp-svg");
+    host.innerHTML = b.svg || "";
+    return h("figure.rp-plot", h("figcaption", b.title), host);
+  }
+  if (b.type === "contents") {                 // T25: the contents of a report of several documents
+    return h("table.rp-toc", h("tbody", b.rows.map((r) => h(`tr.rp-toc-${r.level}`, h("td", runs(r.text, numbers)), h("td.right", runs([r.num], numbers))))));
+  }
   if (b.type === "signoff") {
     return h("div.rp-signoff", b.boxes.map((x) => h("div.rp-sign", h("div.rp-sign-label", x), h("div.rp-sign-note", "Sign at the pad"),
       h("div.rp-sign-space"), h("div.rp-sign-note", "Name and date"))));
@@ -69,10 +77,15 @@ export function renderDoc(doc, { id = "rp-pages" } = {}) {
     bodies.push(body);
     pages.push(page);
   }
+  // T25: a mark ("modified by plugin <name> <hash>", FLT-16) stands on every page, as in the PDF; a logo (SET-08) on the first
+  if ((doc.marks || []).length) for (const b of bodies) b.append(h("div.rp-marks", doc.marks.map((m) => h("div", m))));
+  if (doc.logo) bodies[0].append(h("img.rp-logo", { src: doc.logo, alt: "" }));
   bodies[0].append(h("h1.rp-title", doc.title), h("p.rp-subtitle", doc.subtitle));
+  const parts = new Map((doc.parts || []).map((p) => [p.id, p]));
   for (const s of doc.sections || []) {
     const sp = Math.max(1, s.page || 1);
-    let headed = false;
+    let headed = !!s.no_heading;
+    if (parts.has(s.part)) { const p = parts.get(s.part); parts.delete(s.part); bodies[Math.max(1, p.page || sp) - 1].append(h("h2.rp-part", p.title)); }
     const head = () => { if (!headed) { bodies[sp - 1].append(h("h2.rp-h", s.title)); headed = true; } };
     for (const b of s.blocks || []) {
       const bp = Math.max(1, b.page || sp);

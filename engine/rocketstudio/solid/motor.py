@@ -16,6 +16,9 @@ Steps
   6 case check at the hot-case peak pressure, retention screening (case.py)
   7 delivered-performance build-up (PRP-08, rocketstudio.propellants.losses) from the motor's own
     throat diameter, half angle, burn time and L*
+  8 what every segment does, with the core Mach number at its aft end (bore.py; SOL-14, SOL-15)
+A motor whose segments hold different propellants (SOL-14) takes the same steps with stack.py as
+its ballistics: steps 2 and 3 for each propellant, all at the motor's one average pressure.
 Every result names its thermo source and its burn-rate source, and is an ESTIMATE whenever a
 table or screening value was used (PLAN 8.13); the ballistics method itself has no validation
 case against firing data yet, so the motor result as a whole is an ESTIMATE in v0.1.
@@ -29,7 +32,7 @@ from typing import Any, Callable, Mapping
 import numpy as np
 
 from ..core import credibility as cr
-from . import ballistics, burnback, burnrate, case as case_mod, erosive, fmm, grains, thermo_link
+from . import ballistics, bore, burnback, burnrate, case as case_mod, erosive, fmm, grains, stack, thermo_link
 
 METHOD_ID = "solid.ballistics.quasi_steady"
 THERMO_P_DEFAULT = 5.0e6
@@ -90,6 +93,40 @@ def make_law(prop: Mapping[str, Any]) -> burnrate.BurnRateLaw:
                              source=br.get("source", ""), law_id="project")
 
 
+def _burns(prop: Mapping[str, Any]) -> dict[str, Any]:
+    """What decides how a propellant burns: its inputs without the names and the source texts."""
+    out = {k: v for k, v in prop.items() if k not in ("key", "name")}
+    for k in ("reference", "burn_rate"):
+        if out.get(k):
+            out[k] = {a: b for a, b in out[k].items() if a != "source"}
+    return out
+
+
+def propellant_groups(d: Mapping[str, Any]) -> tuple[list[Mapping[str, Any]], list[int]]:
+    """SOL-14: the different propellants in the grain, forward to aft, and which one each segment holds. Propellants that differ only in name or
+    source text are one, so such a motor is solved as a motor of one propellant; a propellant that no segment holds plays no part."""
+    named = {p["key"]: p for p in d.get("more_propellants") or []}
+    props: list[Mapping[str, Any]] = []
+    index = []
+    for s in d["segments"]:
+        key = s.get("propellant_key")
+        p = d["propellant"] if key is None else named[key]
+        same = next((i for i, q in enumerate(props) if q is p or _burns(q) == _burns(p)), None)
+        if same is None:
+            same = len(props)
+            props.append(p)
+        index.append(same)
+    return props, index
+
+
+def propellant_name(prop: Mapping[str, Any]) -> str:
+    return str(prop.get("name") or prop.get("library_id") or prop.get("key") or "Motor propellant")
+
+
+def _stream(prop: Mapping[str, Any], law: burnrate.BurnRateLaw, gas: thermo_link.Gas) -> stack.Stream:
+    return stack.Stream(law, gas, float(prop["density_kg_m3"]), float(prop.get("combustion_efficiency", 1.0)), prop.get("key"), propellant_name(prop))
+
+
 def make_nozzle(nz: Mapping[str, Any]) -> ballistics.Nozzle:
     return ballistics.Nozzle(float(nz["throat_diameter_m"]), float(nz["exit_diameter_m"]),
                              float(nz.get("half_angle_rad", math.radians(15.0))), float(nz.get("efficiency", 1.0)))
@@ -123,6 +160,36 @@ def burn_average_gas(prop: Mapping[str, Any], geo: burnback.MotorGeometry, law: 
                          f"cover the burn-average pressure of {p_avg / 1e6:.3g} MPa ({exc.why[:160]})")
             break
     return gas, notes
+
+
+def burn_average_streams(props: list[Mapping[str, Any]], of_segment: list[int], geo: burnback.MotorGeometry, laws: list[burnrate.BurnRateLaw],
+                         nozzle: ballistics.Nozzle, pa: float, order: Any, kw: Mapping[str, Any],
+                         cancel: Callable[[], None] | None = None) -> tuple[list[stack.Stream], list[str]]:
+    """burn_average_gas for several propellants: each at the burn-average pressure of the whole motor (or at its own thermo_pressure_Pa)."""
+    notes: list[str] = []
+    streams = [_stream(p, law, thermo_link.evaluate(p, float(p.get("thermo_pressure_Pa") or THERMO_P_DEFAULT), nozzle.eps, pa, order))
+               for p, law in zip(props, laws)]
+    follow = [i for i, p in enumerate(props) if not p.get("thermo_pressure_Pa")]
+    for _ in range(THERMO_ITERATIONS):
+        if not follow:
+            break
+        if cancel is not None:
+            cancel()
+        p_avg = stack.simulate(geo, streams, of_segment, nozzle, ambient_p=pa, transients=False, burn_end_fraction=kw["burn_end_fraction"],
+                               cancel=cancel).summary["pc_average_Pa"]
+        moved = [i for i in follow if abs(p_avg - streams[i].gas.pc_eval) > THERMO_RTOL * streams[i].gas.pc_eval]
+        if not moved:
+            break
+        for i in moved:
+            try:
+                streams[i] = _stream(props[i], laws[i], thermo_link.evaluate(props[i], p_avg, nozzle.eps, pa, order))
+            except thermo_link.ThermoLinkError as exc:
+                if exc.code != "NO_DATA_SOURCE":
+                    raise
+                notes.append(f"combustion properties of {streams[i].name} were evaluated at {streams[i].gas.pc_eval / 1e6:.3g} MPa: the data source does "
+                             f"not cover the burn-average pressure of {p_avg / 1e6:.3g} MPa ({exc.why[:160]})")
+                follow.remove(i)
+    return streams, notes
 
 
 def _keep(n: int, must: tuple[int, ...] = ()) -> np.ndarray:
@@ -228,14 +295,23 @@ def delivered_block(gas: thermo_link.Gas, nozzle: ballistics.Nozzle, nominal: Ma
 def simulate_all(d: Mapping[str, Any], geo: burnback.MotorGeometry, s: Mapping[str, Any], cancel=None, progress=None,
                  gas: thermo_link.Gas | None = None) -> dict[str, Any]:
     """Steps 2 to 4: law, thermo, nominal/hot/cold ballistics. Returns the pieces `run` assembles
-    (sizing.py uses this too)."""
-    prop = d["propellant"]
+    (sizing.py uses this too). Of a motor with several propellants (SOL-14) `streams` has them all, `law` and
+    `density` are the forward segment's and `gas` is the whole charge mixed by mass; `gas` given: a motor of one propellant only."""
+    props, of_segment = propellant_groups(d)
+    mixed = len(props) > 1
+    prop = props[0]
     nozzle = make_nozzle(d["nozzle"])
     pa = float(d.get("ambient_p_Pa", 101325.0))
-    law = make_law(prop)
+    laws = [make_law(p) for p in props]
+    law = laws[0]
     notes: list[str] = []
-    if gas is None:
-        gas, notes = burn_average_gas(prop, geo, law, nozzle, pa, s.get("thermo_sources"), s, cancel)
+    if mixed:
+        streams, notes = burn_average_streams(props, of_segment, geo, laws, nozzle, pa, s.get("thermo_sources"), s, cancel)
+        gas = stack.mean_gas(streams, stack.charge(geo, streams, of_segment), nozzle)
+    else:
+        if gas is None:
+            gas, notes = burn_average_gas(prop, geo, law, nozzle, pa, s.get("thermo_sources"), s, cancel)
+        streams = [_stream(prop, law, gas)]
     gt = d.get("grain_temperature") or {}
     T_nom, dT = float(gt.get("nominal_K", 293.0)), float(gt.get("delta_K", 25.0))
     ign = d.get("igniter") or {}
@@ -246,25 +322,40 @@ def simulate_all(d: Mapping[str, Any], geo: burnback.MotorGeometry, s: Mapping[s
     if d["nozzle"].get("throat_erosion"):
         kw["erosion"] = dict(d["nozzle"]["throat_erosion"])      # SOL-12 (T21); absent: kw as before
     rho = float(prop["density_kg_m3"])
+    if mixed:
+        kw.pop("combustion_efficiency")                          # each stream has its own
+
+    def burn(T: float) -> ballistics.Result:
+        if mixed:
+            return stack.simulate(geo, streams, of_segment, nozzle, grain_T=T, **kw)
+        return ballistics.simulate(geo, law, gas, rho, nozzle, grain_T=T, **kw)
     runs: dict[str, ballistics.Result] = {}
     if progress is not None:
         progress(0.6, "ballistics, nominal grain temperature")
-    runs["nominal"] = ballistics.simulate(geo, law, gas, rho, nozzle, grain_T=T_nom, **kw)
-    if law.sigma_given and dT > 0:
+    runs["nominal"] = burn(T_nom)
+    if any(x.sigma_given for x in laws) and dT > 0:
         for i, (name, T) in enumerate((("hot", T_nom + dT), ("cold", T_nom - dT))):
             if cancel is not None:
                 cancel()
             if progress is not None:
                 progress(0.75 + 0.1 * i, f"ballistics, {name} grain")
-            runs[name] = ballistics.simulate(geo, law, gas, rho, nozzle, grain_T=T, **kw)
+            runs[name] = burn(T)
+        notes += [f"{st.name} has no temperature sensitivity of burn rate (sigma_p): it burns the same in the hot and cold curves"
+                  for st in streams if not st.law.sigma_given]
     return {"law": law, "gas": gas, "nozzle": nozzle, "runs": runs, "T_nominal_K": T_nom, "delta_K": dT, "notes": notes,
-            "ambient_p_Pa": pa, "density": rho}
+            "ambient_p_Pa": pa, "density": rho, "streams": streams, "of_segment": of_segment}
 
 
-def credibility_records(gas: thermo_link.Gas, law: burnrate.BurnRateLaw, d: Mapping[str, Any]) -> list[cr.CredibilityRecord]:
-    src = dict(gas.input_sources)
-    src["burn rate"] = (f"data/propellants/burn_rates.json, {law.law_id}: " if law.law_id and law.law_id != "project" else
-                        "project inputs: ") + law.source[:300]
+def _law_source(law: burnrate.BurnRateLaw) -> str:
+    return (f"data/propellants/burn_rates.json, {law.law_id}: " if law.law_id and law.law_id != "project" else "project inputs: ") + law.source[:300]
+
+
+def credibility_records(streams: list[stack.Stream]) -> list[cr.CredibilityRecord]:
+    src: dict[str, str] = {}
+    for st in streams:
+        of = f" of {st.name}" if len(streams) > 1 else ""
+        src.update({k + of: v for k, v in st.gas.input_sources.items()})
+        src["burn rate" + of] = _law_source(st.law)
     src["density"] = "user input"
     src["geometry"] = "user input (segments, nozzle)"
     m = cr.load_methods().get(METHOD_ID)
@@ -273,9 +364,28 @@ def credibility_records(gas: thermo_link.Gas, law: burnrate.BurnRateLaw, d: Mapp
                             module="solid", kind="estimate", reference="rocketstudio.solid (no method record)")
     own = cr.evaluate(m, {}, src)
     out = [own]
-    if gas.credibility is not None:
-        out.append(gas.credibility)
+    out += [st.gas.credibility for st in streams if st.gas.credibility is not None]
     return out
+
+
+def _temperature_sensitivity(streams: list[stack.Stream], masses: list[float], p: float) -> tuple[float | None, float | None]:
+    """(sigma_p, pi_K) of the motor. Several propellants: by mass, pi_K = sum(y sigma) / (1 - sum(y n)) of one common pressure."""
+    if not any(st.law.sigma_given for st in streams):
+        return None, None
+    if len(streams) == 1:
+        return streams[0].law.sigma_p, streams[0].law.pi_k(p)
+    y = [m / sum(masses) for m in masses]
+    sigma = sum(a * st.law.sigma_p for a, st in zip(y, streams))
+    return sigma, sigma / (1.0 - sum(a * st.law.exponent(p) for a, st in zip(y, streams)))
+
+
+def _burnback_history(nominal: ballistics.Result) -> dict[str, Any]:
+    """SOL-14: the webs of several propellants grow at different speeds, so burning area and Kn follow the simulated burn; web is the deepest one."""
+    c = nominal.channels
+    last = int(np.searchsorted(c["t_s"], nominal.summary["t_web_burnout_s"], side="right"))
+    idx = _keep(last, (int(c["burning_area_m2"].argmax()),))
+    return {"web_m": _sig(c["web_m"][idx]), "burning_area_m2": _sig(c["burning_area_m2"][idx]), "kn": _sig(c["kn"][idx]), "t_s": _sig(c["t_s"][idx]),
+            "from": "the simulated burn: the propellants burn at different rates, web is the deepest of them"}
 
 
 def run(d: Mapping[str, Any], settings: Mapping[str, Any] | None = None, ctx: Any = None,
@@ -289,7 +399,10 @@ def run(d: Mapping[str, Any], settings: Mapping[str, Any] | None = None, ctx: An
                                   progress=(lambda f, m: progress(0.5 * f, m)) if progress else None)
     sim = simulate_all(d, geo, s, cancel, progress, gas)
     law, gas, nozzle, runs = sim["law"], sim["gas"], sim["nozzle"], sim["runs"]
+    streams, of_segment = sim["streams"], sim["of_segment"]
+    mixed = len(streams) > 1                                      # SOL-14 (T21a)
     nominal = runs["nominal"]
+    sigma, pi_k = _temperature_sensitivity(streams, stack.charge(geo, streams, of_segment), nominal.summary["pc_average_Pa"])
     warnings: list[str] = list(sim["notes"])
     for w in nominal.warnings + list(gas.warnings):
         if w not in warnings:
@@ -298,11 +411,15 @@ def run(d: Mapping[str, Any], settings: Mapping[str, Any] | None = None, ctx: An
     values: dict[str, Any] = {"mode": "grain", "source": gas.label, "source_kind": gas.kind, "badge": cr.ESTIMATE,
                               "thermo": gas.as_dict(), "burn_rate": dict(law.as_dict(), pi_K_per_K=law.pi_k(nominal.summary["pc_average_Pa"]) if law.sigma_given else None),
                               "thermo_note": f"combustion properties evaluated at {gas.pc_eval / 1e6:.4g} MPa and held constant over the burn"}
+    if mixed:
+        values["burn_rate"]["propellant"] = streams[0].name       # the forward segment's; every propellant is in by_segment
+        values["thermo_note"] = ("combustion properties of each propellant evaluated at " + ", ".join(
+            f"{x / 1e6:.4g} MPa" for x in sorted({st.gas.pc_eval for st in streams})) + " and held constant over the burn; the gases mix by mass flow")
     values["geometry"] = {
         "map_size": geo.map_size, "web_steps": geo.web_steps,
         "fmm_backend": geo.backend or None, "web_end_m": geo.web_end, "chamber_volume_m3": geo.chamber_volume,
         "propellant_volume_m3": geo.volume0, "segments": _segment_rows(geo, nozzle.At),
-        "burnback": _burnback_curves(geo, nozzle.At)}
+        "burnback": _burnback_history(nominal) if mixed else _burnback_curves(geo, nozzle.At)}
     sets, index = burnback.front_sets(geo.segments, s["contour_levels"])
     for row, k in zip(values["geometry"]["segments"], index):
         row["contour_set"] = k
@@ -316,8 +433,7 @@ def run(d: Mapping[str, Any], settings: Mapping[str, Any] | None = None, ctx: An
     erosion_ch = ("throat_diameter_m", "throat_area_m2") if "throat_diameter_m" in nominal.channels else ()   # SOL-12 (T21)
     values["nominal"] = dict(nominal.summary, curves=_curves(nominal, STORED_CHANNELS + erosion_ch))
     temp: dict[str, Any] = {"T_nominal_K": sim["T_nominal_K"], "delta_K": sim["delta_K"],
-                            "sigma_p_per_K": law.sigma_p if law.sigma_given else None,
-                            "pi_K_per_K": law.pi_k(nominal.summary["pc_average_Pa"]) if law.sigma_given else None,
+                            "sigma_p_per_K": sigma, "pi_K_per_K": pi_k,
                             "peak_pc_Pa": {"nominal": nominal.summary["pc_max_Pa"]}}
     if "hot" in runs:
         for name in ("hot", "cold"):
@@ -331,7 +447,10 @@ def run(d: Mapping[str, Any], settings: Mapping[str, Any] | None = None, ctx: An
         warnings.append(temp["note"])
     values["temperature"] = temp
     design = runs.get("hot", nominal)
-    values["erosive"] = erosive.screen(geo, nominal.channels, sim["density"], gas.mu, nominal.summary["t_ignition_s"])
+    if mixed:
+        values["erosive"] = erosive.screen_streams(geo, nominal, streams, of_segment, nominal.summary["t_ignition_s"])
+    else:
+        values["erosive"] = erosive.screen(geo, nominal.channels, sim["density"], gas.mu, nominal.summary["t_ignition_s"])
     if values["erosive"]["status"] == "skipped":
         warnings.append("erosive-burning screening skipped: " + values["erosive"]["reason"])
     elif values["erosive"]["erosive"]:
@@ -365,6 +484,7 @@ def run(d: Mapping[str, Any], settings: Mapping[str, Any] | None = None, ctx: An
         warnings.append(f"initial port-to-throat area ratio {pt:.2f} is below 2: expect erosive burning at ignition")
     if nominal.summary["port_mach_max"] >= 0.7:
         warnings.append(f"port Mach number reaches {nominal.summary['port_mach_max']:.2f}")
+    values["by_segment"] = bore.block(geo, nominal, streams, of_segment, nozzle)      # SOL-14, SOL-15 (T21a)
     if progress is not None:
         progress(1.0, "done")
-    return values, warnings, credibility_records(gas, law, d)
+    return values, warnings, credibility_records(streams)

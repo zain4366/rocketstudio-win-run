@@ -1,14 +1,14 @@
 // The motor cluster of an inner tube (T24, DES-07): the ready patterns, and a picture seen from behind in which every tube can be dragged (or moved
 // with the arrow keys) into a pattern of one's own; spacing, rotation, and the place of the whole cluster beside the axis. The places drawn are the
 // engine's (POST /v1/design/cluster/places); a change is one undo step, and the motor configurations light as many motors as there are tubes.
-import { h, announce } from "../dom.js";
+import { h, announce, SVG_NS } from "../dom.js";
 import { numberInput } from "../components/inputs.js";
 import { api } from "../api.js";
 
 export const PATTERNS = [["single", "Single tube"], ["double", "2 side by side"], ["3-row", "3 in a row"], ["3-ring", "Ring of 3"], ["4-line", "4 in a row"], ["4-ring", "Ring of 4"], ["5-ring", "Ring of 5"],
   ["6-row", "2 rows of 3"], ["6-ring", "Ring of 6"], ["7-ring", "Ring of 7"], ["8-ring", "Ring of 8"], ["9-ring", "Ring of 9"], ["custom", "Custom (move the tubes)"]];
-const NS = "http://www.w3.org/2000/svg", MAX = 19;
-const s = (tag, attrs = {}) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); return e; };
+const MAX = 19;
+const s = (tag, attrs = {}) => { const e = document.createElementNS(SVG_NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); return e; };
 
 /** onCluster({cluster | points | scale | rotation_rad | radial_position_m | radial_direction_rad}) stores a change and resolves when it is made. */
 export function clusterEditor(c, { onCluster }) {

@@ -1,0 +1,61 @@
+/* T23a: the motor finder (UX-ML4), the ejection delay (UX-F9), the flight logbook (UX-LB1 to LB3) and go/no-go (UX-GN1). Tokens only. */
+
+/* ---- motor finder */
+.mf-scroll { max-height: none; flex: none; }
+.mf-table { width: 100%; font-family: inherit; }
+.mf-table th, .mf-table td { vertical-align: top; }
+.mf-table thead th { position: sticky; top: 0; background: var(--surface-2); z-index: 1; }
+.mf-table thead th { white-space: normal; vertical-align: bottom; }
+.mf-table tbody th { white-space: normal; min-width: calc(170px * var(--zoom)); font-weight: var(--fw-label); }
+.mf-table .mf-checks { white-space: normal; }
+.mf-table .mf-checks .badge { height: auto; min-height: calc(22px * var(--zoom)); padding-block: 2px; border-radius: 8px; white-space: normal; line-height: 1.3; }
+.mf-delay { display: inline-flex; align-items: center; gap: 4px; }
+.mf-table tbody th .badge { margin-left: var(--s2); }
+.mf-table td.right .num { font-family: var(--font-mono); }
+.mf-sort { display: inline-flex; align-items: center; text-align: inherit; gap: 4px; padding: 2px 0; border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-label); cursor: pointer; }
+.mf-sort svg { width: 13px; height: 13px; opacity: 0.75; }
+th[aria-sort="ascending"] .mf-sort, th[aria-sort="descending"] .mf-sort { color: var(--accent-text, var(--accent)); }
+
+.mf-table tbody th .muted, .gn-table tbody th .muted { font-weight: 400; }
+
+/* ---- ejection delay on the Flight page */
+.fl-delay-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s4); }
+.fl-delay-head > div:nth-child(2) { flex: 1 1 calc(220px * var(--zoom)); min-width: 0; }
+.fl-delay-value { font-size: var(--fs-kpi, 24px); font-weight: var(--fw-title); }
+#fl-delay p { margin: var(--s2) 0 0; }
+
+/* ---- logbook */
+.lb-table { width: 100%; font-family: inherit; }
+.lb-table td.right { font-family: var(--font-mono); }
+.lb-count { display: inline-flex; align-items: center; gap: 3px; margin-left: var(--s2); vertical-align: middle; }
+.lb-table tr[data-selected="1"] { background: var(--surface-2); }
+.lb-pick { border: 0; background: none; padding: 2px 0; color: var(--accent-text, var(--accent)); font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.lb-pick[aria-pressed="true"] { font-weight: var(--fw-title); color: var(--text); }
+.lb-detail { margin-top: var(--s4); }
+.lb-notes { white-space: pre-wrap; max-width: 72ch; }
+.lb-photos { display: flex; flex-wrap: wrap; gap: var(--s3); margin: var(--s3) 0; }
+.lb-photo { margin: 0; width: calc(168px * var(--zoom)); }
+.lb-photo-open { display: block; width: 100%; padding: 0; border: var(--bw) solid var(--border-strong); border-radius: var(--r-input); background: var(--surface-2); overflow: hidden; cursor: pointer; }
+.lb-photo img { display: block; width: 100%; height: calc(112px * var(--zoom)); object-fit: cover; }
+.lb-photo figcaption { display: flex; align-items: center; justify-content: space-between; gap: var(--s1); font-size: var(--fs-caption); }
+.lb-photo figcaption span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lb-photo-big { display: block; max-width: 100%; max-height: 70vh; margin: 0 auto; }
+textarea.text-field { height: auto; padding: var(--s2); resize: vertical; font-family: inherit; }
+
+/* ---- go/no-go */
+.gn-verdict { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: var(--s2) var(--s4); padding: var(--s4); border: 2px solid currentColor; border-radius: var(--r-card); background: var(--surface-1); margin-bottom: var(--s4); }
+.gn-verdict.success { color: var(--success); }
+.gn-verdict.warning { color: var(--warning); }
+.gn-verdict.danger { color: var(--danger); }
+.gn-verdict #gn-why, .gn-verdict .gn-guidance { color: var(--text); }
+.gn-word { font-size: calc(28px * var(--zoom)); line-height: 1.2; font-weight: var(--fw-title); }
+.gn-icon svg { width: calc(40px * var(--zoom)); height: calc(40px * var(--zoom)); }
+.gn-reasons { margin: var(--s1) 0 0; padding-left: 18px; }
+.gn-guidance { grid-column: 1 / -1; margin: 0; }
+.gn-scroll { max-height: none; flex: none; }
+.gn-table { width: 100%; font-family: inherit; }
+.gn-table td.right { font-family: var(--font-mono); }
+.gn-table th, .gn-table td { vertical-align: top; }
+.gn-table td.gn-why, .gn-table tbody th { white-space: normal; }
+.gn-table td.gn-why { min-width: calc(200px * var(--zoom)); }
+.gn-busy { opacity: 0.6; }

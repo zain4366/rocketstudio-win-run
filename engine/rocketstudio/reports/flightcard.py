@@ -20,7 +20,8 @@ FIELDS = [  # (id, label, the module it reads); verify_T17 FC_REQUIRED
     ("rocket", "Rocket", "design"), ("motor", "Motor", "design"), ("motor_class", "Motor class", "design"),
     ("total_impulse", "Total impulse", "design"), ("liftoff_mass", "Mass at lift-off", "design"), ("cg", "CG", "design"),
     ("cp", "CP", "design"), ("stability", "Stability margin", "design"), ("apogee", "Predicted apogee", "flight"),
-    ("max_speed", "Maximum speed", "flight"), ("rail_exit", "Rail-exit speed", "flight"), ("recovery", "Recovery setup", "recovery"),
+    ("max_speed", "Maximum speed", "flight"), ("rail_exit", "Rail-exit speed", "flight"),
+    ("ejection_delay", "Recommended ejection delay", "flight"), ("recovery", "Recovery setup", "recovery"),
     ("deployment", "Deployment events and altitudes", "recovery"), ("launch_site", "Launch site", "environment"),
     ("rail", "Launch rail", "environment"), ("wind", "Wind", "environment"), ("safety_checks", "Safety-check results", "flight"),
     ("signoff_flyer", "Flyer signature", None), ("signoff_rso", "RSO/LCO signature", None),
@@ -31,7 +32,7 @@ FIX = {
     "motor_class": "Put a motor in the motor mount.", "total_impulse": "Put a motor in the motor mount.",
     "liftoff_mass": "Add a rocket with a motor.", "cg": "Add a rocket with a motor.", "cp": "Add a rocket with fins.",
     "stability": "Add a rocket with a motor and fins.", "apogee": "Run the flight on the Flight page.", "max_speed": "Run the flight on the Flight page.",
-    "rail_exit": "Run the flight on the Flight page.", "recovery": "Add a parachute or streamer in the Rocket Designer.",
+    "rail_exit": "Run the flight on the Flight page.", "ejection_delay": "Run the flight on the Flight page.", "recovery": "Add a parachute or streamer in the Rocket Designer.",
     "deployment": "Add a recovery device and set when it deploys (Structures & Recovery).",
     "launch_site": "Enter the launch site on the card, or its position on the Flight page.", "rail": "Set the launch rail on the Flight page.",
     "wind": "Set the wind on the Flight page.", "safety_checks": "Run the flight on the Flight page.",
@@ -106,6 +107,7 @@ def card_fields(ctx: Ctx, card: dict, cert: dict) -> tuple[list[dict], dict]:
     else:
         for fid in ("apogee", "max_speed", "rail_exit"):
             add(fid, lab[fid], "flight", None)
+    add("ejection_delay", lab["ejection_delay"], "flight", _delay(ctx) if r else None)
     devs = rec.get("devices") or []
     if devs:
         runs: list[Any] = []
@@ -178,6 +180,27 @@ def card_fields(ctx: Ctx, card: dict, cert: dict) -> tuple[list[dict], dict]:
     return out, status
 
 
+def _delay(ctx: Ctx) -> list[Any] | None:
+    """T23a (MOT-06): the delay to fly with, how far the ideal one is off, and what the motor configuration is set to."""
+    from ..api import t23a
+    fmt = ctx.fmt
+    d = t23a.recommended_delay(ctx.sc)
+    if not d.get("available"):
+        return None
+    ideal = ["ideal ", fmt.q(d["ideal_s"], "time", "card.delay.ideal", screen="flight#fl-delay-ideal")]
+    if d.get("plus_minus_s") is not None:
+        ideal += [" ± ", fmt.q(d["plus_minus_s"], "time", "card.delay.sd")]
+    if d.get("delay_s") is None:
+        return [T(fmt, f"{d['warning'][:1].upper()}{d['warning'][1:]}", "card.delay.why"), " (", *ideal, ")"]
+    out = [fmt.q(d["delay_s"], "time", "card.delay", screen="flight#fl-delay-value"), " (", *ideal, ")"]
+    if d.get("warning"):
+        out += [T(fmt, f": {d['warning']}", "card.delay.warning")]
+    now = d.get("current")
+    if isinstance(now, (int, float)) and not d["in_use"]:
+        out += ["; the motor is set to ", fmt.q(now, "time", "card.delay.set")]
+    return out
+
+
 def field_text(f: dict) -> str:
     return "".join(x.text if isinstance(x, Num) else str(x) for x in f.get("runs") or [])
 
@@ -190,7 +213,7 @@ def build_card(ctx: Ctx, doc: Document, card: dict, cert: dict) -> list[dict]:
     by = {f["id"]: f for f in fields}
     groups = [("Flyer", ["flyer", "certification", "date"]),
               ("Rocket and motor", ["rocket", "motor", "motor_class", "total_impulse", "liftoff_mass", "cg", "cp", "stability"]),
-              ("Predicted flight", ["apogee", "max_speed", "rail_exit"]), ("Recovery", ["recovery", "deployment"]),
+              ("Predicted flight", ["apogee", "max_speed", "rail_exit"]), ("Recovery", ["ejection_delay", "recovery", "deployment"]),
               ("Launch", ["launch_site", "rail", "wind"]), ("Checks", ["safety_checks"])]
     for title, ids in groups:
         sec.para(title, style="group")
