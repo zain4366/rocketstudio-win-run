@@ -1,0 +1,85 @@
+{
+ "rows": [
+  {
+   "id": "V-FLT-10",
+   "engine": "rocketpy",
+   "quantity": "burnout_altitude_m",
+   "value": 798.0585914186574,
+   "reference": 798.0510089258078,
+   "rel_err": 9.501263409070537e-06
+  },
+  {
+   "id": "V-FLT-10",
+   "engine": "fast3dof",
+   "quantity": "burnout_altitude_m",
+   "value": 798.0510089258048,
+   "reference": 798.0510089258078,
+   "rel_err": -3.7038456786623944e-15
+  },
+  {
+   "id": "V-FLT-10",
+   "engine": "rocketpy",
+   "quantity": "burnout_speed_m_s",
+   "value": 421.06182565206996,
+   "reference": 421.06471592284936,
+   "rel_err": -6.864196096480234e-06
+  },
+  {
+   "id": "V-FLT-10",
+   "engine": "fast3dof",
+   "quantity": "burnout_speed_m_s",
+   "value": 421.0647159228495,
+   "reference": 421.06471592284936,
+   "rel_err": 2.699984905466327e-16
+  },
+  {
+   "id": "V-FLT-11",
+   "engine": "rocketpy",
+   "quantity": "apogee_altitude_m",
+   "value": 9837.393750327132,
+   "reference": 9837.60554565292,
+   "rel_err": -2.152915410204907e-05
+  },
+  {
+   "id": "V-FLT-11",
+   "engine": "fast3dof",
+   "quantity": "apogee_altitude_m",
+   "value": 9837.605545653443,
+   "reference": 9837.60554565292,
+   "rel_err": 5.3251672451198855e-14
+  },
+  {
+   "id": "V-FLT-11",
+   "engine": "rocketpy",
+   "quantity": "apogee_time_s",
+   "value": 46.93577292718061,
+   "reference": 46.936651753947515,
+   "rel_err": -1.8723678278428215e-05
+  },
+  {
+   "id": "V-FLT-11",
+   "engine": "fast3dof",
+   "quantity": "apogee_time_s",
+   "value": 46.93665175394651,
+   "reference": 46.936651753947515,
+   "rel_err": -2.1496435026268886e-14
+  }
+ ],
+ "guard": {
+  "flights": 2,
+  "attempts": 0,
+  "examples": []
+ },
+ "ci": {
+  "run_id": "51637697907",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "11644ac1d86b9587cd75747cab1bb5cc2b5df77d",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "Intel64 Family 6 Model 207 Stepping 2, GenuineIntel",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
