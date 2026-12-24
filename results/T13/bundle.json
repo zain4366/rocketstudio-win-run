@@ -1,0 +1,26 @@
+{
+ "source": "github-windows",
+ "date": "2026-12-24T21:54:09",
+ "code_hash": "95530994de2dc69b5261754941c553e4d0b67d6f687ef62e06c1afb1fe3b86f0",
+ "bundle_dir": "D:\\a\\rocketstudio-win-run\\rocketstudio-win-run\\build\\T2\\sidecar\\rocketstudio-sidecar",
+ "data_dir": "D:\\a\\rocketstudio-win-run\\rocketstudio-win-run\\build\\T2\\sidecar\\rocketstudio-sidecar\\_internal\\data",
+ "snapshot_files": 16,
+ "manifest_files": 16,
+ "snapshot_missing": [],
+ "snapshot_mismatch": [],
+ "licence_apache": true,
+ "snapshot_md": true,
+ "materials_equal": true,
+ "ci": {
+  "run_id": "51672050764",
+  "run_attempt": "1",
+  "job": "build",
+  "commit": "812478c330a766c3ebd90f5ac6e10ba6722d2ce0",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 26 Model 2 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}

@@ -1,0 +1,212 @@
+== probe ==  (D:\a\_temp\w\venv\Scripts\python.exe -u tools\packaging\probe_imports.py D:\a\rocketstudio-win-run\rocketstudio-win-run\build\T2\probe_modules.json)
+1716 modules; thermo Tc 3672.332 K; flight apogee 3365.0 m AGL, max speed 300.0 m/s; RocketPy 1.13.0, netCDF selftest {'ok': True, 'netcdf': '4.10.1', 'hdf5': '2.2.0'}
+== pyinstaller ==  (D:\a\_temp\w\venv\Scripts\python.exe -m PyInstaller --noconfirm --clean --log-level WARN --distpath D:\a\rocketstudio-win-run\rocketstudio-win-run\build\T2\sidecar --workpath D:\a\rocketstudio-win-run\rocketstudio-win-run\build\T2\pyi-work app\sidecar\rocketstudio-sidecar.spec)
+61 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.11
+63 INFO: Python: 3.12.10
+77 INFO: Platform: Windows-2025Server-10.0.26100-SP0
+77 INFO: Python environment: D:\a\_temp\w\venv
+rocketstudio spec: 11 runtime imports, all in the probe
+rocketstudio spec: LGPL modules left out (not imported at run time): none; kept: ['simplekml']
+rocketstudio spec: scikit-fmm bundled ; PyYAML bundled
+rocketstudio spec: reportlab bundled
+rocketstudio spec: CoolProp bundled; 4 hybrid grids
+22727 ERROR: Hidden import '__mp_main__' not found
+22727 ERROR: Hidden import '_csparsetools' not found
+22727 ERROR: Hidden import '_cython_3_0_9' not found
+22727 ERROR: Hidden import '_cython_3_1_4' not found
+22729 ERROR: Hidden import '_cython_3_2_6limited_fastcallnofinalize' not found
+22729 ERROR: Hidden import '_cython_3_2_9' not found
+22730 ERROR: Hidden import '_cython_3_3_0' not found
+22730 ERROR: Hidden import '_cython_3_3_0limitednofinalize' not found
+22730 ERROR: Hidden import '_cython_3_3_1' not found
+22730 ERROR: Hidden import '_cyutility' not found
+22730 ERROR: Hidden import '_moduleTNC' not found
+22730 ERROR: Hidden import '_nanobind.State' not found
+22730 ERROR: Hidden import '_ni_label' not found
+22737 ERROR: Hidden import 'cython_runtime' not found
+22737 ERROR: Hidden import 'libcea' not found
+22757 ERROR: Hidden import 'pyexpat.errors' not found
+22757 ERROR: Hidden import 'pyexpat.model' not found
+23767 ERROR: Hidden import 'requests.packages.chardet' not found
+23767 ERROR: Hidden import 'requests.packages.chardet.api' not found
+23767 ERROR: Hidden import 'requests.packages.chardet.cd' not found
+23767 ERROR: Hidden import 'requests.packages.chardet.constant' not found
+23767 ERROR: Hidden import 'requests.packages.chardet.legacy' not found
+23767 ERROR: Hidden import 'requests.packages.chardet.md' not found
+23767 ERROR: Hidden import 'requests.packages.chardet.models' not found
+23767 ERROR: Hidden import 'requests.packages.chardet.utils' not found
+23767 ERROR: Hidden import 'requests.packages.chardet.version' not found
+23767 ERROR: Hidden import 'requests.packages.charset_normalizer' not found
+23767 ERROR: Hidden import 'requests.packages.charset_normalizer.api' not found
+23767 ERROR: Hidden import 'requests.packages.charset_normalizer.cd' not found
+23767 ERROR: Hidden import 'requests.packages.charset_normalizer.constant' not found
+23767 ERROR: Hidden import 'requests.packages.charset_normalizer.legacy' not found
+23767 ERROR: Hidden import 'requests.packages.charset_normalizer.md' not found
+23767 ERROR: Hidden import 'requests.packages.charset_normalizer.models' not found
+23767 ERROR: Hidden import 'requests.packages.charset_normalizer.utils' not found
+23767 ERROR: Hidden import 'requests.packages.charset_normalizer.version' not found
+23767 ERROR: Hidden import 'requests.packages.idna' not found
+23767 ERROR: Hidden import 'requests.packages.idna.core' not found
+23767 ERROR: Hidden import 'requests.packages.idna.idnadata' not found
+23767 ERROR: Hidden import 'requests.packages.idna.intranges' not found
+23767 ERROR: Hidden import 'requests.packages.idna.package_data' not found
+23767 ERROR: Hidden import 'requests.packages.urllib3' not found
+23767 ERROR: Hidden import 'requests.packages.urllib3._base_connection' not found
+23767 ERROR: Hidden import 'requests.packages.urllib3._collections' not found
+23767 ERROR: Hidden import 'requests.packages.urllib3._request_methods' not found
+23767 ERROR: Hidden import 'requests.packages.urllib3._version' not found
+23767 ERROR: Hidden import 'requests.packages.urllib3.connection' not found
+23767 ERROR: Hidden import 'requests.packages.urllib3.connectionpool' not found
+23767 ERROR: Hidden import 'requests.packages.urllib3.exceptions' not found
+23767 ERROR: Hidden import 'requests.packages.urllib3.fields' not found
+23767 ERROR: Hidden import 'requests.packages.urllib3.filepost' not found
+23767 ERROR: Hidden import 'requests.packages.urllib3.http2' not found
+23767 ERROR: Hidden import 'requests.packages.urllib3.http2.probe' not found
+23767 ERROR: Hidden import 'requests.packages.urllib3.poolmanager' not found
+23767 ERROR: Hidden import 'requests.packages.urllib3.response' not found
+23767 ERROR: Hidden import 'requests.packages.urllib3.util' not found
+23767 ERROR: Hidden import 'requests.packages.urllib3.util.connection' not found
+23767 ERROR: Hidden import 'requests.packages.urllib3.util.proxy' not found
+23767 ERROR: Hidden import 'requests.packages.urllib3.util.request' not found
+23767 ERROR: Hidden import 'requests.packages.urllib3.util.response' not found
+23767 ERROR: Hidden import 'requests.packages.urllib3.util.retry' not found
+23769 ERROR: Hidden import 'requests.packages.urllib3.util.ssl_' not found
+23769 ERROR: Hidden import 'requests.packages.urllib3.util.ssl_match_hostname' not found
+23769 ERROR: Hidden import 'requests.packages.urllib3.util.ssltransport' not found
+23769 ERROR: Hidden import 'requests.packages.urllib3.util.timeout' not found
+23769 ERROR: Hidden import 'requests.packages.urllib3.util.url' not found
+23769 ERROR: Hidden import 'requests.packages.urllib3.util.util' not found
+23769 ERROR: Hidden import 'requests.packages.urllib3.util.wait' not found
+23832 ERROR: Hidden import 'scipy.optimize._highspy._core.cb' not found
+23832 ERROR: Hidden import 'scipy.optimize._highspy._core.simplex_constants' not found
+23848 ERROR: Hidden import 'typing.io' not found
+23848 ERROR: Hidden import 'typing.re' not found
+23848 ERROR: Hidden import 'xml.parsers.expat.errors' not found
+23848 ERROR: Hidden import 'xml.parsers.expat.model' not found
+25598 WARNING: Hidden import "scipy.special._cdflib" not found!
+29679 WARNING: Library not found: could not resolve 'snappy.dll', dependency of 'D:\\a\\_temp\\w\\venv\\Lib\\site-packages\\netCDF4.libs\\blosc.dll'.
+29679 WARNING: Library not found: could not resolve 'zlib.dll', dependency of 'D:\\a\\_temp\\w\\venv\\Lib\\site-packages\\netCDF4.libs\\blosc.dll'.
+== selfcheck_frozen ==  (D:\a\rocketstudio-win-run\rocketstudio-win-run\build\T2\sidecar\rocketstudio-sidecar\rocketstudio-sidecar.exe --selfcheck D:\a\rocketstudio-win-run\rocketstudio-win-run\results\T2\logs\selfcheck_frozen.json)
+{
+ "frozen": true,
+ "executable": "D:\\a\\rocketstudio-win-run\\rocketstudio-win-run\\build\\T2\\sidecar\\rocketstudio-sidecar\\rocketstudio-sidecar.exe",
+ "t0_ms": 1798148990063.4211,
+ "thermo": {
+  "ok": true,
+  "result": {
+   "summary": {
+    "Tc_K": 3672.331578907021,
+    "M_kg_mol": 0.023490351825894547,
+    "gamma": 1.1372249523625526,
+    "gamma_eq": 1.1372249523625526,
+    "gamma_fr": 1.2106373185662094,
+    "Cp_J_kgK": 6358.366548915888,
+    "mu_Pa_s": 0.00011278550832414078,
+    "k_W_mK": 1.435132718376567,
+    "Pr": 0.4996970622632839,
+    "cstar_m_s": 1793.631995410762,
+    "Cf_vac": 1.8771793756350528,
+    "Cf_amb": 1.587679375572923,
+    "Isp_vac_s": 343.33528669466415,
+    "Isp_amb_s": 290.3858633153396,
+    "pe_Pa": 41760.16016612151,
+    "Me": 3.5138269015013748,
+    "Te_K": 2065.5241823479023,
+    "eps": 20.00000000429221,
+    "source": "NASA CEA 3.3.4"
+   },
+   "warnings": [],
+   "solve_time_s": 0.00286599999998316,
+   "fresh": true,
+   "cea_data_dir": "D:\\a\\rocketstudio-win-run\\rocketstudio-win-run\\build\\T2\\sidecar\\rocketstudio-sidecar\\_internal\\cea\\data"
+  },
+  "seconds": 0.004049500000007811
+ },
+ "flight": {
+  "ok": true,
+  "result": {
+   "apogee_m": 3365.045732098724,
+   "apogee_asl_m": 3478.045732098724,
+   "apogee_time_s": 25.711444254319463,
+   "max_speed_m_s": 299.96550917632663,
+   "max_mach": 0.8894566667107228,
+   "out_of_rail_velocity_m_s": 27.443494390690823,
+   "total_impulse_Ns": 6401.5,
+   "build_s": 0.01788329999999405,
+   "flight_s": 0.19268390000002,
+   "label": "ESTIMATE: Calisto geometry, generic motor and drag table (packaging test)",
+   "versions": {
+    "rocketpy": "1.13.0",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "netCDF4": "1.7.5.1",
+    "matplotlib": "3.11.2",
+    "matplotlib_backend": "Agg"
+   }
+  },
+  "seconds": 0.22077259999997523
+ },
+ "hybrid": {
+  "ok": true,
+  "coolprop": "8.0.0",
+  "vapour_pressure_293K_Pa": 5052509.2830823865,
+  "seconds": 2.7482630000000086
+ },
+ "status": {
+  "thermo": {
+   "state": "ready",
+   "spawned_ms": 1798148990063.4211,
+   "ready_ms": 1798148990372.2502,
+   "info": {
+    "engine": "thermo",
+    "source": "NASA CEA 3.3.4",
+    "cea_version": "3.3.4",
+    "cea_data_dir": "D:\\a\\rocketstudio-win-run\\rocketstudio-win-run\\build\\T2\\sidecar\\rocketstudio-sidecar\\_internal\\cea\\data",
+    "numpy": "2.5.4",
+    "import_s": 0.1238352999999961,
+    "warm_s": 0.14821399999999585
+   },
+   "error": null,
+   "pid": 8768,
+   "restarts": 0,
+   "ready_after_spawn_s": 0.3088291015625
+  },
+  "flight": {
+   "state": "ready",
+   "spawned_ms": 1798148990065.4338,
+   "ready_ms": 1798148991783.2324,
+   "info": {
+    "rocketpy": "1.13.0",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "netCDF4": "1.7.5.1",
+    "matplotlib": "3.11.2",
+    "matplotlib_backend": "Agg",
+    "engine": "flight",
+    "netcdf_selftest": {
+     "ok": true,
+     "netcdf": "4.10.1",
+     "hdf5": "2.2.0"
+    },
+    "warm_s": 1.559162399999991
+   },
+   "error": null,
+   "pid": 7228,
+   "restarts": 0,
+   "ready_after_spawn_s": 1.717798583984375
+  }
+ },
+ "ready_s": {
+  "thermo": 0.3088291015625,
+  "flight": 1.719811279296875
+ },
+ "ok": true
+}
+frozen self-check took 5.1 s
+== licences ==  (D:\a\_temp\w\venv\Scripts\python.exe tools\packaging\collect_licences.py D:\a\rocketstudio-win-run\rocketstudio-win-run\build\T2\probe_modules.json D:\a\rocketstudio-win-run\rocketstudio-win-run\build\T2\licenses D:\a\rocketstudio-win-run\rocketstudio-win-run\results\T2\logs\licences.json)
+32 bundled distributions; licence files missing for: none; 7 UI packages, fonts and data sets; 10 standard texts; 0 crates kept
+== crate_licences ==  (D:\a\_temp\w\venv\Scripts\python.exe tools\packaging\collect_crate_licences.py D:\a\rocketstudio-win-run\rocketstudio-win-run\build\T2\cargo_metadata.json D:\a\rocketstudio-win-run\rocketstudio-win-run\build\T2\licenses D:\a\rocketstudio-win-run\rocketstudio-win-run\results\T2\logs\crates.json)
+231 crates linked into the shell; without any licence text: none
+== sizes_sidecar ==  (D:\a\_temp\w\venv\Scripts\python.exe tools\run_T2.py sizes D:\a\rocketstudio-win-run\rocketstudio-win-run\build\T2\sidecar\rocketstudio-sidecar D:\a\rocketstudio-win-run\rocketstudio-win-run\results\T2\logs\sizes_sidecar.json --base _internal)
+D:\a\rocketstudio-win-run\rocketstudio-win-run\build\T2\sidecar\rocketstudio-sidecar: 266.3 MB in 2235 files
+run_T2 sidecar: done
