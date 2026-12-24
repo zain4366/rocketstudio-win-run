@@ -1,0 +1,56 @@
+{
+ "written_ms": 1798098273160.8662,
+ "app": {
+  "name_status": "codename; product name chosen at G1 (ADR-005)",
+  "version": "0.1.0"
+ },
+ "sidecar": {
+  "pid": 7868,
+  "started_ms": 1798098209905.5564,
+  "frozen": true,
+  "executable": "D:\\a\\_temp\\w\\install\\sidecar\\rocketstudio-sidecar.exe",
+  "parent_pid": 7052,
+  "in_job": true,
+  "shell_t0_ms": 1798098209643.0,
+  "log_dir": "C:\\Users\\runneradmin\\AppData\\Local\\dev.rocketstudio.desktop\\logs"
+ },
+ "tour": {
+  "kind": "mc",
+  "errors": [],
+  "steps": [
+   [
+    1798098210428,
+    "rocket, motor, site, wind, 60 runs"
+   ],
+   [
+    1798098224596,
+    "monte carlo done, 60 runs"
+   ],
+   [
+    1798098273155,
+    "done"
+   ]
+  ],
+  "pages": [
+   "monte-carlo",
+   "flight"
+  ],
+  "mc_status": "solved",
+  "mc_runs": 60,
+  "external": [],
+  "net_requests": 0,
+  "duration_s": 62.934
+ },
+ "ci": {
+  "run_id": "51535363829",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "c4972183955021de19bd25ff835f436d8df9dc47",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 26 Model 2 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
