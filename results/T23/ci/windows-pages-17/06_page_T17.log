@@ -1,0 +1,31 @@
+node: C:\Program Files\nodejs\node.exe; playwright-core: D:\a\_temp\node\node_modules\playwright-core
+== e2e_e2e_T17 ==  (powershell -NoProfile -ExecutionPolicy Bypass -File D:\a\rocketstudio-win-run\rocketstudio-win-run\tools\t6\launch_T6.ps1 -Mode e2e -Port 9333 -Script D:\a\rocketstudio-win-run\rocketstudio-win-run\tools\t17\e2e_T17.cjs -OutDir D:\a\rocketstudio-win-run\rocketstudio-win-run\results\T17)
+launch_T6 e2e: app pid 8716, CDP port 9333
+07:42:37 page switch reports: first 30.0 ms, later 28.1, 30.2, 12.3, 28.9
+07:42:40 page switch certification: first 28.6 ms, later 29.0, 26.7, 27.3, 26.0
+07:42:43 page switch flight-card: first 26.0 ms, later 34.8, 29.0, 35.2, 34.4
+07:42:46 page switch simple: first 28.5 ms, later 13.3, 30.5, 27.8, 30.8
+07:42:49 page switch explorer: first 26.3 ms, later 30.7, 29.4, 29.1, 25.9
+07:42:52 page switch help: first 36.3 ms, later 27.7, 28.6, 28.5, 26.6
+07:42:56 project: flight done, recovery done, solid done, nozzle done
+07:43:06 monte carlo 40 runs: done
+07:43:07 propellants: done
+07:43:19 show calculation propellants: 10 cards, 0 not right
+07:43:24 show calculation solid: 6 cards, 0 not right
+07:43:30 show calculation nozzle: 6 cards, 0 not right
+07:43:34 show calculation motor-library: 4 cards, 0 not right
+07:43:40 show calculation designer: 8 cards, 0 not right
+07:43:44 show calculation aero: 4 cards, 0 not right
+07:43:46 show calculation structures: 1 cards, 0 not right
+07:43:53 show calculation flight: 8 cards, 0 not right
+07:43:57 show calculation monte-carlo: 5 cards, 0 not right
+07:44:02 show calculation flight-card: 5 cards, 0 not right
+07:44:06 show calculation certification: 3 cards, 0 not right
+07:45:12 report solid_motor: 69 numbers, 6 module-page refs
+07:45:54 report flight: 94 numbers, 8 module-page refs
+07:47:07 report design_review: 115 numbers, 15 module-page refs
+07:47:39 report flight_card: 27 numbers, 7 module-page refs
+07:49:47 report design_diff: 73 numbers, 24 module-page refs
+07:51:02 e2e_T17: 38 screenshots, 48 assertions, 0 failed; 0 console errors
+launch_T6 e2e: node exit 0, 19 app processes seen
+run_T6 e2e: done
