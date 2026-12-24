@@ -54,6 +54,8 @@ def share(files: list[Path], k: int, n: int) -> list[Path]:
 
 
 class Job:
+    requirements = ("engine/requirements.txt", "engine/requirements-test.txt")
+
     def __init__(self, name: str, work: Path, part: tuple[int, int] = (1, 1)):
         self.name, self.work, self.part = name, work, part
         self.lock = threading.RLock()
@@ -134,7 +136,7 @@ class Job:
         self.run("venv", [sys.executable, "-m", "venv", self.venv], 5)
         # wheels only, as on the laptop; scikit-fmm has no Linux wheel and is compiled there
         self.run("pip", [self.py, "-m", "pip", "install", "--disable-pip-version-check", "--only-binary=:all:" if WIN else "--prefer-binary",
-                         "-r", "engine/requirements.txt", "-r", "engine/requirements-test.txt"], 15, ("venv",))
+                         *(a for r in self.requirements for a in ("-r", r))], 15, ("venv",))
         self.run("pip_freeze", [self.py, "-m", "pip", "freeze", "--all"], 2, ("pip",))
 
     def ps(self, name: str, script: str, args: list, minutes: float, needs: tuple = (), env: dict | None = None) -> bool:

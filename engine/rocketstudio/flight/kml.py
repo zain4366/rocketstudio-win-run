@@ -13,6 +13,7 @@ from typing import Any
 from xml.sax.saxutils import escape
 
 from ..core.appinfo import app_ref
+from ..plugins import marks_of
 from . import geodesy
 
 NS = "http://www.opengis.net/kml/2.2"
@@ -91,7 +92,8 @@ def write(values: dict, title: str = "Flight") -> str:
     d = positions(values)
     elev = d["pad"][2]
     out = ['<?xml version="1.0" encoding="UTF-8"?>', f'<kml xmlns="{NS}">', "<Document>", f"<name>{_text(title)}</name>",
-           f"<description>Simulated flight ({_text(app_ref()['name'])}). Heights are above sea level; the ground is taken as flat at the pad's height.</description>"]
+           f"<description>Simulated flight ({_text(app_ref()['name'])}). Heights are above sea level; the ground is taken as flat at the pad's height."
+           + "".join(f" {_text(m[0].upper() + m[1:])}." for m in marks_of(values)) + "</description>"]                    # T25 (FLT-16)
     out += [f'<Style id="{k}"><LineStyle><color>{c}</color><width>{w}</width></LineStyle></Style>' for k, (c, w) in STYLES.items()]
     out.append(_point("Launch pad", f"{elev:.0f} m above sea level", d["pad"]))
     out.append(_line("Flight", "track", [p[:3] for p in d["track"]], "absolute"))

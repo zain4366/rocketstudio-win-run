@@ -1,0 +1,473 @@
+{
+ "schema_version": 1,
+ "date": "2026-12-24",
+ "source": "Own wording. What a level asks for stands in cert_rules.json, what the competition's guide asks for in irec_rules.json, each with its source.",
+ "guidance": "A starting point, not an official form. Your organisation or competition may ask for its own form, order or more documents: check its current rules.",
+ "packs": [
+  {
+   "id": "l1",
+   "kind": "l1_package",
+   "title": "Level 1 pack",
+   "for": "A level 1 certification flight",
+   "documents": [
+    "overview",
+    "requirements",
+    "flight_card",
+    "design_summary",
+    "motor",
+    "simulation",
+    "recovery",
+    "checklists"
+   ]
+  },
+  {
+   "id": "l2",
+   "kind": "l2_package",
+   "title": "Level 2 pack",
+   "for": "A level 2 certification flight",
+   "documents": [
+    "overview",
+    "requirements",
+    "flight_card",
+    "design_summary",
+    "motor",
+    "construction",
+    "recovery",
+    "electronics",
+    "simulation",
+    "checklists"
+   ]
+  },
+  {
+   "id": "l3",
+   "kind": "l3_package",
+   "title": "Level 3 documentation package",
+   "for": "The committee or the advisors who review a level 3 project",
+   "documents": [
+    "overview",
+    "requirements",
+    "design_summary",
+    "motor",
+    "construction",
+    "build_record",
+    "recovery",
+    "electronics",
+    "structures",
+    "simulation",
+    "dispersion",
+    "fmea",
+    "checklists",
+    "earlier_flights",
+    "flight_card",
+    "sources"
+   ]
+  },
+  {
+   "id": "competition",
+   "kind": "competition_pack",
+   "title": "Competition report pack",
+   "for": "A student competition such as IREC",
+   "documents": [
+    "overview",
+    "irec_checks",
+    "design_summary",
+    "motor",
+    "own_motor",
+    "motor_tests",
+    "simulation",
+    "dispersion",
+    "stability_flight",
+    "recovery",
+    "electronics",
+    "structures",
+    "construction",
+    "fmea",
+    "checklists",
+    "earlier_flights",
+    "sources"
+   ]
+  }
+ ],
+ "documents": [
+  {
+   "id": "overview",
+   "title": "About the project",
+   "page": "certification",
+   "tab": "Document packs",
+   "needs": [],
+   "topics": [],
+   "texts": [
+    "overview"
+   ],
+   "by_hand": false,
+   "what": "What the flight is for"
+  },
+  {
+   "id": "flight_card",
+   "title": "Flight card",
+   "page": "flight-card",
+   "tab": null,
+   "needs": [
+    "design",
+    "flight"
+   ],
+   "topics": [
+    "flight_card"
+   ],
+   "texts": [],
+   "by_hand": false,
+   "what": "The card for the range safety officer"
+  },
+  {
+   "id": "design_summary",
+   "title": "Design summary",
+   "page": "designer",
+   "tab": null,
+   "needs": [
+    "design"
+   ],
+   "topics": [
+    "design",
+    "aero"
+   ],
+   "texts": [],
+   "by_hand": false,
+   "what": "Drawing with CG and CP, dimensions, parts, stability"
+  },
+  {
+   "id": "motor",
+   "title": "Motor",
+   "page": "motor-library",
+   "tab": null,
+   "needs": [
+    "motor"
+   ],
+   "topics": [
+    "motor_library"
+   ],
+   "texts": [],
+   "by_hand": false,
+   "what": "Motors, impulse, class, thrust curve"
+  },
+  {
+   "id": "own_motor",
+   "title": "Own motor design",
+   "page": "solid",
+   "tab": null,
+   "needs": [
+    "own_motor"
+   ],
+   "topics": [
+    "own_motor"
+   ],
+   "texts": [
+    "srad"
+   ],
+   "by_hand": false,
+   "what": "Section, pressure, thrust, margins of a motor of your own"
+  },
+  {
+   "id": "motor_tests",
+   "title": "Static-fire results",
+   "page": "test-data",
+   "tab": null,
+   "needs": [
+    "own_motor",
+    "test_data"
+   ],
+   "topics": [
+    "test_data"
+   ],
+   "texts": [],
+   "by_hand": false,
+   "what": "Measured pressure and thrust"
+  },
+  {
+   "id": "construction",
+   "title": "Construction",
+   "page": "certification",
+   "tab": "Document packs",
+   "needs": [
+    "design"
+   ],
+   "topics": [
+    "parts"
+   ],
+   "texts": [
+    "airframe",
+    "fins",
+    "motor_mount"
+   ],
+   "by_hand": false,
+   "what": "How it was built, with the parts list"
+  },
+  {
+   "id": "recovery",
+   "title": "Recovery",
+   "page": "structures",
+   "tab": null,
+   "needs": [
+    "design",
+    "recovery"
+   ],
+   "topics": [
+    "recovery"
+   ],
+   "texts": [
+    "recovery_system"
+   ],
+   "by_hand": false,
+   "what": "Devices, descent rates, opening forces, charges"
+  },
+  {
+   "id": "electronics",
+   "title": "Electronics",
+   "page": "certification",
+   "tab": "Document packs",
+   "needs": [
+    "electronics"
+   ],
+   "topics": [
+    "deployments"
+   ],
+   "texts": [
+    "electronics"
+   ],
+   "by_hand": false,
+   "what": "Altimeters and what they fire, when"
+  },
+  {
+   "id": "structures",
+   "title": "Structures and loads",
+   "page": "structures",
+   "tab": "Loads",
+   "needs": [
+    "structures"
+   ],
+   "topics": [
+    "structures"
+   ],
+   "texts": [],
+   "by_hand": false,
+   "what": "Loads, margins, fin flutter"
+  },
+  {
+   "id": "simulation",
+   "title": "Flight simulation",
+   "page": "flight",
+   "tab": null,
+   "needs": [
+    "flight"
+   ],
+   "topics": [
+    "flight",
+    "checks"
+   ],
+   "texts": [],
+   "by_hand": false,
+   "what": "Apogee, speeds, events, altitude, speed and acceleration curves, safety checks"
+  },
+  {
+   "id": "dispersion",
+   "title": "Apogee and landing with their spread",
+   "page": "monte-carlo",
+   "tab": null,
+   "needs": [
+    "mc"
+   ],
+   "topics": [
+    "mc"
+   ],
+   "texts": [],
+   "by_hand": false,
+   "what": "Monte Carlo: spread of the apogee and the landing area"
+  },
+  {
+   "id": "stability_flight",
+   "title": "Stability through the flight",
+   "page": "flight",
+   "tab": null,
+   "needs": [
+    "flight"
+   ],
+   "topics": [
+    "stability"
+   ],
+   "texts": [],
+   "by_hand": false,
+   "what": "The margin from the rail to the first deployment"
+  },
+  {
+   "id": "irec_checks",
+   "title": "Checks against the guide",
+   "page": "certification",
+   "tab": "IREC checks",
+   "needs": [
+    "flight"
+   ],
+   "topics": [
+    "irec"
+   ],
+   "texts": [],
+   "by_hand": false,
+   "what": "The app's automatic checks"
+  },
+  {
+   "id": "fmea",
+   "title": "Failure modes and effects",
+   "page": "certification",
+   "tab": "FMEA",
+   "needs": [
+    "design"
+   ],
+   "topics": [
+    "fmea"
+   ],
+   "texts": [],
+   "by_hand": false,
+   "what": "The table of failures and what is done about them"
+  },
+  {
+   "id": "build_record",
+   "title": "Build checklist",
+   "page": "designer",
+   "tab": "Parts & build",
+   "needs": [
+    "design"
+   ],
+   "topics": [
+    "build_steps"
+   ],
+   "texts": [],
+   "by_hand": false,
+   "what": "What is done and what is still open in the build"
+  },
+  {
+   "id": "checklists",
+   "title": "Checklists for the launch day",
+   "page": "certification",
+   "tab": "Document packs",
+   "needs": [],
+   "topics": [],
+   "texts": [
+    "before_launch",
+    "on_the_pad",
+    "after_flight"
+   ],
+   "by_hand": false,
+   "what": "Before the launch, on the pad, after the flight"
+  },
+  {
+   "id": "earlier_flights",
+   "title": "Earlier flights",
+   "page": "certification",
+   "tab": "Document packs",
+   "needs": [],
+   "topics": [],
+   "texts": [
+    "test_flights"
+   ],
+   "by_hand": false,
+   "what": "What has flown before"
+  },
+  {
+   "id": "sources",
+   "title": "Inputs, sources and assumptions",
+   "page": "reports",
+   "tab": null,
+   "needs": [
+    "design"
+   ],
+   "topics": [
+    "inputs",
+    "assumptions"
+   ],
+   "texts": [],
+   "by_hand": false,
+   "what": "Where every number comes from"
+  },
+  {
+   "id": "requirements",
+   "title": "What the level asks for",
+   "page": "certification",
+   "tab": "Checklist",
+   "needs": [
+    "level"
+   ],
+   "topics": [
+    "requirements"
+   ],
+   "texts": [],
+   "by_hand": false,
+   "what": "The organisation's list with the state of each point"
+  }
+ ],
+ "texts": [
+  {
+   "id": "overview",
+   "title": "About the project",
+   "hint": "What the flight is for, who built the rocket, where and when it will fly.",
+   "text": ""
+  },
+  {
+   "id": "airframe",
+   "title": "Airframe",
+   "hint": "How the tubes and the nose cone were made and joined.",
+   "text": "Tubes: bought or made, cut square, joints sanded and bonded with (adhesive).\nCouplers: how far they reach into each side, and how each joint is held in flight.\nNose cone: material, how it is held, what it carries."
+  },
+  {
+   "id": "fins",
+   "title": "Fins",
+   "hint": "Material, how they are fixed, how the fillets were made.",
+   "text": "Fins: material and thickness, cut with (tool), edges shaped.\nFixing: through the wall to the motor mount, or on the surface.\nFillets: adhesive, radius, inside and outside."
+  },
+  {
+   "id": "motor_mount",
+   "title": "Motor mount and retention",
+   "hint": "How the thrust reaches the airframe and what keeps the motor in.",
+   "text": "Motor mount: tube, centering rings and how they are bonded.\nThrust path: from the motor to the airframe.\nRetention: how the motor is held in both directions."
+  },
+  {
+   "id": "recovery_system",
+   "title": "Recovery system",
+   "hint": "Cords, links, protection, ejection charges and the ground tests.",
+   "text": "Cords: material, length, strength, how they are fixed at both ends.\nLinks and eye bolts: type and strength.\nProtection from hot gas: cloth or piston.\nEjection charges: amount in each bay, main and backup.\nGround tests: date, charge, result."
+  },
+  {
+   "id": "electronics",
+   "title": "Electronics",
+   "hint": "Altimeters, batteries, switches, wiring, and what happens when one fails.",
+   "text": "Altimeters: make and model, main and backup.\nBatteries: type, one for each altimeter, how they are held.\nSwitches: where, reached from outside, safe until the rocket stands on the rail.\nVent holes: number and size.\nTracker: type and frequency.\nIf one altimeter fails: what the other still does."
+  },
+  {
+   "id": "before_launch",
+   "title": "Checklist: before the launch",
+   "hint": "One line for each step.",
+   "text": "Charges measured and loaded\nShear pins in\nParachutes folded, protected and free to slide out\nBatteries fresh, voltage measured\nMotor assembled by the maker's instructions\nMotor retainer closed\nRocket weighed, balance point found, stability checked again\nFlight card filled in and signed"
+  },
+  {
+   "id": "on_the_pad",
+   "title": "Checklist: on the pad",
+   "hint": "One line for each step.",
+   "text": "Rail clean, rocket slides freely\nRail angle set\nPeople at the safe distance\nAltimeters switched on, tones heard and noted\nIgniter in, continuity checked\nSky and range clear"
+  },
+  {
+   "id": "after_flight",
+   "title": "Checklist: after the flight",
+   "hint": "One line for each step.",
+   "text": "Wait for the range to open\nLook for charges that did not fire before touching anything\nAltimeters read, apogee noted\nSwitches off\nRocket looked over for damage\nMotor casing cooled and cleaned"
+  },
+  {
+   "id": "test_flights",
+   "title": "Earlier flights",
+   "hint": "Flights of this rocket or of its systems.",
+   "text": ""
+  },
+  {
+   "id": "srad",
+   "title": "Own motor: how it is made safe",
+   "hint": "Case, proof test, firings. No propellant composition and no making steps.",
+   "text": "Case: material, design pressure, burst pressure and how it was found.\nProof test: pressure, date, result.\nStatic firings: number, dates, results.\nTransport and storage: who is responsible."
+  }
+ ]
+}

@@ -57,7 +57,8 @@ export function budgetsPage(ctx) {
               value(r.predicted_kg, "mass"), massCell(r), over(r.margin_kg)]),
             foot: [["All", value(mass.mass_kg, "mass"), "", value(mass.predicted_kg, "mass"), value(mass.target_kg ?? mass.allotted_kg, "mass"), over(mass.margin_kg)]] }),
           h("div.rd-fields", num1("Mass limit of the vehicle", "mass", t.mass_kg, "rd-t-mass", (v) => targets("mass_kg", v), 1e-4, 1e6)),
-          details(mass)] }),
+          details(mass)] })),
+      h("div.rd-span",
         card({ title: "Design iterations", id: "rd-iter-card", collapsible: false, subtitle: "The numbers of a day, kept as they were", body: [
           h("div.rd-inline", h("label.field-label", { for: "rd-iter-name" }, "Name"), h("input.text-field", { id: "rd-iter-name", maxlength: "120", placeholder: "e.g. lighter fins" }), h("button.btn.primary", { type: "button", id: "rd-iter-add", onclick: record }, icon("plus"), "Record this design")),
           its.length ? iterations(its) : h("p.muted", "Nothing recorded yet. Record the design before and after a change to see what the change did.")] })))));
@@ -94,9 +95,9 @@ export function budgetsPage(ctx) {
   }
   function iterations(its) {
     const now = its.map((x) => x.numbers);
-    const step = (a, b, kind) => (Number.isFinite(a) && Number.isFinite(b) && Math.abs(a - b) > 1e-9 * Math.max(Math.abs(a), Math.abs(b)) ? h("span.muted.small", a > b ? " +" : " −", value(Math.abs(a - b), kind)) : null);
-    return table({ id: "rd-iter", label: "Design iterations", head: ["Date", "Name", "Motor", ...TRACKED.map(([, t]) => ({ text: t, right: true })), ""],
-      rows: its.map((x, i) => [x.date, x.name || "—", x.motor || "—", ...TRACKED.map(([k, , kind]) => [value(x.numbers[k], kind), i ? step(x.numbers[k], now[i - 1][k], kind) : null]),
+    const step = (a, b, kind) => (Number.isFinite(a) && Number.isFinite(b) && Math.abs(a - b) > 1e-9 * Math.max(Math.abs(a), Math.abs(b)) ? h("div.rd-step", a > b ? "+" : "−", value(Math.abs(a - b), kind)) : null);
+    return table({ id: "rd-iter", label: "Design iterations", head: ["Iteration", ...TRACKED.map(([, t]) => ({ text: t, right: true })), ""],
+      rows: its.map((x, i) => [h("td.rd-wrap", h("div", x.name || x.date), h("div.rd-step", [x.name ? x.date : null, x.motor || "no motor"].filter(Boolean).join(" · "))), ...TRACKED.map(([k, , kind]) => [value(x.numbers[k], kind), i ? step(x.numbers[k], now[i - 1][k], kind) : null]),
         h("button.icon-btn", { type: "button", "aria-label": `Remove the iteration of ${x.date}${x.name ? `, ${x.name}` : ""}`, onclick: () => patch({ iterations: its.length > 1 ? its.filter((_, j) => j !== i) : null }) }, icon("trash"))]).reverse() });
   }
   return { el, load };

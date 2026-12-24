@@ -1,7 +1,7 @@
 {
- "source": "laptop",
- "date": "2026-12-23T21:18:16",
- "code_hash": "e2d79c0ed71ac3c7a84762bad944cf4a4b0cd7d413385174e2e60b1ab49f2d54",
+ "source": "github-windows",
+ "date": "2026-12-24T07:27:15",
+ "code_hash": "20e475b08af2924db680c6002b3dc1a04372d5aeb7f583f85f8d20e8c01e91e2",
  "worked": {
   "rows": [
    {
@@ -407,14 +407,14 @@
      "t_s": 9.86298421455001,
      "altitude_agl_m": 740.3662032241438,
      "label": "Drogue",
-     "id": "ab20663e-2e18-487f-8096-526cc083e777"
+     "id": "b4abeab5-ca9d-46ef-a0c2-ea6f26c36261"
     },
     {
      "kind": "main",
      "t_s": 58.58941905147694,
      "altitude_agl_m": 150.0,
      "label": "Main",
-     "id": "11f67c44-f038-4ba0-8d72-f003bb6a75d6"
+     "id": "e3b7645c-d33f-4c8a-8d86-8a5b44724d7a"
     },
     {
      "kind": "landing",
@@ -522,7 +522,7 @@
   "fill_time_rel": 0.0,
   "rows": [
    {
-    "id": "d56d455f-af01-4236-8cc5-bb81f37497c0",
+    "id": "c0d696d6-ae55-4b59-b452-f5a0314d5358",
     "name": "Drogue",
     "kind": "parachute",
     "role": "drogue",
@@ -542,7 +542,7 @@
     "decel_g": 2.0115516544691062e-17
    },
    {
-    "id": "a14505bf-c551-4e0e-9ecb-eacc8c0d89ee",
+    "id": "75514281-fdee-43f0-aad9-b4251e3642c6",
     "name": "Main",
     "kind": "parachute",
     "role": "main",
@@ -891,7 +891,7 @@
    "motor_library",
    "recovery"
   ],
-  "pipeline_ms": 154.9788999982411,
+  "pipeline_ms": 98.64129999999705,
   "ork_paths": {
    "deployevent": "used",
    "deployaltitude": "used",
@@ -920,14 +920,26 @@
  },
  "errors": {},
  "timing_s": {
-  "worked": 0.401,
-  "drift": 1.282,
-  "events": 1.715,
-  "opening": 0.399,
-  "pins": 0.289,
-  "limits": 0.213,
-  "byte_identity": 0.107,
-  "carry": 0.171,
-  "stale": 0.188
+  "worked": 0.237,
+  "drift": 0.731,
+  "events": 1.039,
+  "opening": 0.229,
+  "pins": 0.177,
+  "limits": 0.13,
+  "byte_identity": 0.093,
+  "carry": 0.108,
+  "stale": 0.131
+ },
+ "ci": {
+  "run_id": "51535787502",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "1dff05c96bffb0970f5370013f2468c240168744",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
  }
 }

@@ -34,6 +34,7 @@ from typing import Any, Literal
 import numpy as np
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
+from .. import plugins
 from ..core.modules import PROPULSION
 from ..design.inputs import AsGiven
 from . import series as S
@@ -143,6 +144,14 @@ class Earth(AsGiven):
     rotation: bool = True
 
 
+class PluginRef(AsGiven):
+    """FLT-16 (T25): a plugin by its file name and the SHA-256 of the text the project was made with; never its code."""
+    model_config = ConfigDict(extra="forbid")
+    name: str = Field(min_length=4, max_length=70, pattern=r"^[A-Za-z0-9][A-Za-z0-9_\-]*\.py$")
+    sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    params: dict[str, bool | int | float | str] = Field(default_factory=dict, max_length=40)
+
+
 class FlightInputs(AsGiven):
     """FLT-01..FLT-18: modules.flight.inputs (SI)."""
     model_config = ConfigDict(extra="forbid")
@@ -156,9 +165,10 @@ class FlightInputs(AsGiven):
     earth: Earth = Field(default_factory=Earth)                                 # T23 (FLT-08)
     air_brakes: AirBrakes = Field(default_factory=AirBrakes)                    # T23 (FLT-07)
     avionics: Avionics = Field(default_factory=Avionics)                        # T23 (FLT-21): the export's sensors; no part of the flight
+    plugins: list[PluginRef] = Field(default_factory=list, max_length=8)        # T25 (FLT-16): the user's trusted Python plugins, in order
 
 
-NEW_IN_T23 = ("earth", "air_brakes", "avionics")                                # in `flown_inputs` only when given: older results stay as they were
+NEW_IN_T23 = ("earth", "air_brakes", "avionics", "plugins")                     # in `flown_inputs` only when given: older results stay as they were
 
 
 FAILURE_MODES = ("no_parachute", "drogue_only", "main_at_apogee", "motor_failure", "early_deployment")
@@ -237,6 +247,7 @@ def run_6dof(design, ml_values, aero_values, env_values, inputs, variant=None, g
     from . import burnstep, staging
     from . import project_adapter as pa
     from .rocketpy_adapter import NetworkGuard
+    plugins.refuse_outside(inputs, "this calculation")                       # T25 (FLT-16): never flown without them, never without their guard
     if staging.needed(design, ml_values, inputs.configuration):              # T23 (FLT-05): a chain of flights
         return staging.fly_6dof(design, ml_values, aero_values, env_values, inputs, variant, guard)
     t0 = time.perf_counter()
@@ -319,6 +330,9 @@ def run_3dof(design, ml_values, aero_values, env_values, inputs, variant=None, k
     from .atmosphere import G0
     from .fast3dof import Fast3DofInput, simulate
     from . import staging
+    if inputs.plugins:                                                       # T25 (FLT-16)
+        raise plugins.PluginError("PLUGINS_6DOF_ONLY", "the 3-DOF engine does not fly plugins", "plugins act on what enters the 6-DOF flight",
+                                  "choose the 6-DOF engine, or take the plugins out of the flight", "engine")
     if staging.needed(design, ml_values, inputs.configuration):              # T23 (FLT-05)
         return staging.fly_3dof(design, ml_values, aero_values, env_values, inputs, variant, keep)
     var = variant or pa.Variant()
@@ -569,12 +583,16 @@ def failure_modes(design, ml_values, aero_values, env_values, inputs, nominal_de
                 r6["set_t_s"] = t_early
             r6["max_deploy_speed_m_s"] = max((d["speed_m_s"] for d in deps), default=None)
             row["6dof"] = r6
+        except plugins.PluginError:                                           # T25: a plugin that fails stops the flight, here too
+            raise
         except Exception as exc:  # noqa: BLE001 - one failed mode is reported, the others still run
             row["6dof"] = {"error": f"{type(exc).__name__}: {exc}"}
         try:
             r3 = run_3dof(design, ml_values, aero_values, env_values, inputs, var, keep=False)
             row["3dof"] = {k2: r3[k2] for k2 in ("impact_m", "distance_m", "bearing_deg", "impact_speed_m_s", "vertical_m_s", "landing_t_s",
                                                  "apogee_agl_m", "notes")}
+        except plugins.PluginError as exc:                                    # T25: the 3-DOF footprint does not fly plugins
+            row["3dof"] = {"error": exc.message}
         except Exception as exc:  # noqa: BLE001
             row["3dof"] = {"error": f"{type(exc).__name__}: {exc}"}
         out.append(row)
@@ -650,6 +668,23 @@ def compute(design: dict, ml_values: dict | None, aero_values: dict, env_values:
 
     t_start = time.perf_counter()
     guard = NetworkGuard()
+    if inp.plugins:                                                          # T25 (FLT-16): in the plugins' own process, or not at all
+        if inp.engine == "3dof":
+            run_3dof(design, ml_values, aero_values, env, inp)               # refuses, with the reason
+        with plugins.flying(inp.plugins) as host:
+            return _compute(design, ml_values, aero_values, host.wind(env), recovery_values, inp, prog, guard, t_start, host)
+    return _compute(design, ml_values, aero_values, env, recovery_values, inp, prog, guard, t_start, None)
+
+
+def _compute(design, ml_values, aero_values, env, recovery_values, inp, prog, guard, t_start, host) -> dict:
+    """The flight itself; `host`: the plugins that fly along (T25), or None."""
+    from ..core.modules import ModuleError
+    from .project_adapter import AdapterError
+    elev = float(env["site"]["elevation_m"])
+    if host is not None and host.with_hook("air_brakes") and not inp.air_brakes.enabled:
+        raise plugins.PluginError("PLUGIN_NO_BRAKES", f"plugin {host.with_hook('air_brakes')[0].name} moves the air brakes, and this rocket has none",
+                                  "the plugin gives the wanted deployment; the brakes' drag and speed are the flight's", "switch the air brakes on, or take the plugin out of the flight",
+                                  "air_brakes")
     try:
         if inp.engine == "3dof":
             prog(0.1, "flying the 3-DOF")
@@ -685,6 +720,9 @@ def compute(design: dict, ml_values: dict | None, aero_values: dict, env_values:
                        "surfaces": info["surfaces"], "motor": info["motor"], "rail_buttons": info["rail_buttons"], "devices": info["devices"],
                        "sampling_rate_hz": info["sampling_rate_hz"], "noise": info["noise"], "structure": info["structure"],
                        "static_margin_t0_cal": sm.get("static_margin_t0_cal"), "run_s": sec}
+            if host is not None:                                              # T25: no validation case covers a flight a plugin changed
+                badge = "ESTIMATE"
+                host.results(sm, events, ser)
     except AdapterError as exc:
         d = exc.as_dict()
         raise ModuleError(d["code"], d["message"], d["why"], d["fix"], d["field"]) from None
@@ -714,6 +752,9 @@ def compute(design: dict, ml_values: dict | None, aero_values: dict, env_values:
         # T16: the inputs this flight was flown with (every field, defaults included), so the Monte Carlo flies the same flight
         "flown_inputs": _full_inputs(inp),
     }
+    if host is not None:                                                      # T25 (FLT-16): the mark lives in the result itself
+        out["plugins"] = host.report()
+        warnings += host.warnings + [r["mark"] for r in out["plugins"]]
     prog(1.0, "flown")
     return _finite(out)
 
@@ -743,6 +784,10 @@ def _full_inputs(model: Any) -> dict:
         if isinstance(model, FlightInputs) and k in NEW_IN_T23 and k not in model.model_fields_set:
             continue
         v = getattr(model, k)
+        if k == "plugins" and isinstance(model, FlightInputs):                # T25: no key for a flight without any, given or not
+            if v:
+                out[k] = [_full_inputs(r) for r in v]
+            continue
         out[k] = _full_inputs(v) if isinstance(v, BaseModel) else copy.deepcopy(v)
     return out
 
@@ -773,8 +818,10 @@ def engines() -> dict[str, str]:
 
 def hash_view(inputs: dict) -> dict:
     """T23: the flight's inputs as the stale hash sees them: without the sensors of the data export (FLT-21), which fly along and change
-    nothing. Inputs without them come back unchanged, so every stored hash stays valid."""
-    return {k: v for k, v in inputs.items() if k != "avionics"} if isinstance(inputs, dict) and "avionics" in inputs else inputs
+    nothing. Inputs without them come back unchanged, so every stored hash stays valid. T25: an empty list of plugins is no plugins."""
+    if not isinstance(inputs, dict) or ("avionics" not in inputs and inputs.get("plugins", 1) != []):
+        return inputs
+    return {k: v for k, v in inputs.items() if k != "avionics" and not (k == "plugins" and v == [])}
 
 
 def register(reg: Any) -> None:

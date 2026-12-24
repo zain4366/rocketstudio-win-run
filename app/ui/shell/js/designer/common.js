@@ -29,8 +29,8 @@ export function keeping(host, draw) {
 }
 
 /** A text or plain-number cell that reports a finished change. */
-export function cell({ id, label, v, number = false, min = 0, max = 1e9, width = "9rem", onChange, max_len = 120, blank = true }) {
-  const i = h("input.text-field.rd-cell", { id, "aria-label": label, inputmode: number ? "decimal" : null, maxlength: number ? null : String(max_len) });
+export function cell({ id, label, v, number = false, min = 0, max = 1e9, width = "9rem", hint, onChange, max_len = 120, blank = true }) {
+  const i = h("input.text-field.rd-cell", { id, "aria-label": label, inputmode: number ? "decimal" : null, maxlength: number ? null : String(max_len), placeholder: hint || null });
   i.defaultValue = v === null || v === undefined ? "" : String(v);
   i.style.width = width;
   i.addEventListener("change", () => {

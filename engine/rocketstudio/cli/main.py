@@ -19,7 +19,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable
 
-COMMAND_PROVIDERS: tuple[str, ...] = ("rocketstudio.solid.cli", "rocketstudio.design.cli")   # T8, T13; later: "rocketstudio.flight.cli"
+COMMAND_PROVIDERS: tuple[str, ...] = ("rocketstudio.solid.cli", "rocketstudio.design.cli", "rocketstudio.cli.study")   # T8, T13, T25
 
 
 @dataclass
@@ -322,8 +322,10 @@ def main(argv: list[str] | None = None) -> int:
         pass
     ap = build_parser()
     args = ap.parse_args(argv)
+    from ..plugins import host
     try:
-        return COMMANDS[args.command].run(args)
+        with host.as_user():                                # T25 (FLT-16): the plugins the user trusted in the app, and only those
+            return COMMANDS[args.command].run(args)
     except CliError as exc:
         if getattr(args, "json", False):
             print(json.dumps({"error": exc.err}, indent=1, ensure_ascii=False))
