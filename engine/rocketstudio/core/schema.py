@@ -48,6 +48,12 @@ class ProjectSettings(_M):
     # organisation, level and edited class limits, the report builder's choices. Not module inputs (they stale nothing) and
     # written only when set, so every file saved before T17 stays byte-identical.
     fly_day: dict[str, Any] | None = None
+    # T23 (FLT-14, FLT-13): the Flight page's simulation table: its rows, what each gave when it was last run, and imported altimeter logs
+    # (rocketstudio.flight.simtable). Not module inputs (they stale nothing) and written only when set, as the two above.
+    simulations: dict[str, Any] | None = None
+    # T24 (DES-14, DES-15, DES-16): the Designer's budgets, costs, build checklist, design log and recorded iterations (rocketstudio.design.build).
+    # Not module inputs (they stale nothing) and written only when set, as the three above.
+    build: dict[str, Any] | None = None
 
     @model_serializer(mode="wrap")
     def _omit_unset(self, handler):
@@ -56,6 +62,10 @@ class ProjectSettings(_M):
             d.pop("safety", None)
         if d.get("fly_day") is None:
             d.pop("fly_day", None)
+        if d.get("simulations") is None:
+            d.pop("simulations", None)
+        if d.get("build") is None:
+            d.pop("build", None)
         return d
 
 

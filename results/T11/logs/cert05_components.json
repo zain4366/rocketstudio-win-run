@@ -1,0 +1,3279 @@
+{
+ "3D printable nose cone and fins.ork": [
+  {
+   "name": "Screw Eye",
+   "type": "mass_component",
+   "ours_kg": 0.0009000000000000001,
+   "or_kg": 0.0009000000000000001,
+   "ours_cg": 0.125,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Printable nose cone",
+   "type": "nose_cone",
+   "ours_kg": 0.015608133667089207,
+   "or_kg": 0.015607946851266217,
+   "ours_cg": 0.07774741680909052,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Parachute",
+   "type": "parachute",
+   "ours_kg": 0.0035590705400997914,
+   "or_kg": 0.0035590705400997914,
+   "ours_cg": 0.153,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Shock cord",
+   "type": "shock_cord",
+   "ours_kg": 0.00072,
+   "or_kg": 0.00072,
+   "ours_cg": 0.186,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Wadding",
+   "type": "mass_component",
+   "ours_kg": 0.002,
+   "or_kg": 0.002,
+   "ours_cg": 0.22500000000000003,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Paper Body Tube -- DO NOT PRINT",
+   "type": "body_tube",
+   "ours_kg": 0.0034586268041611355,
+   "or_kg": 0.0034586268041611285,
+   "ours_cg": 0.1762,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Launch lug",
+   "type": "launch_lug",
+   "ours_kg": 0.0008246680715673208,
+   "or_kg": 0.0008246680715673209,
+   "ours_cg": 0.2774,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Trapezoidal fin set",
+   "type": "trapezoid_fins",
+   "ours_kg": 0.01133342917352885,
+   "or_kg": 0.033947099999999994,
+   "ours_cg": 0.31589999999999996,
+   "or_instances": 3,
+   "ours_instances": 3
+  },
+  {
+   "name": "Centering ring",
+   "type": "centering_ring",
+   "ours_kg": 0.000328417443307556,
+   "or_kg": 0.000328417443307556,
+   "ours_cg": 0.28109999999999996,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Centering ring",
+   "type": "centering_ring",
+   "ours_kg": 0.000328417443307556,
+   "or_kg": 0.000328417443307556,
+   "ours_cg": 0.32609999999999995,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Engine block",
+   "type": "engine_block",
+   "ours_kg": 0.0009248063374004955,
+   "or_kg": 0.0009248063374004955,
+   "ours_cg": 0.26309999999999995,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Inner Tube",
+   "type": "inner_tube",
+   "ours_kg": 0.008924086631603503,
+   "or_kg": 0.008924086631603503,
+   "ours_cg": 0.2960999999999999,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Tube Coupler",
+   "type": "tube_coupler",
+   "ours_kg": 0.0027848176241946103,
+   "or_kg": 0.0027848176241946103,
+   "ours_cg": 0.25109999999999993,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Printable Fin Can and Motor Mount",
+   "type": "body_tube",
+   "ours_kg": 0.005743046507027063,
+   "or_kg": 0.005743046507027056,
+   "ours_cg": 0.2905,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Sustainer",
+   "type": "stage",
+   "ours_kg": 0.0,
+   "or_kg": 0.0,
+   "ours_cg": null,
+   "or_instances": 1,
+   "ours_instances": 1
+  }
+ ],
+ "A simple model rocket.ork": [
+  {
+   "name": "Nose cone",
+   "type": "nose_cone",
+   "ours_kg": 0.013156138781557618,
+   "or_kg": 0.013155976161946574,
+   "ours_cg": 0.07601974977711229,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Parachute",
+   "type": "parachute",
+   "ours_kg": 0.007975950925286614,
+   "or_kg": 0.007975950925286614,
+   "ours_cg": 0.153,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Shock cord",
+   "type": "shock_cord",
+   "ours_kg": 0.00072,
+   "or_kg": 0.00072,
+   "ours_cg": 0.14600000000000002,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Wadding",
+   "type": "mass_component",
+   "ours_kg": 0.002,
+   "or_kg": 0.002,
+   "ours_cg": 0.195,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Launch lug",
+   "type": "launch_lug",
+   "ours_kg": 0.0004486194309326225,
+   "or_kg": 0.00044861943093262263,
+   "ours_cg": 0.25,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Trapezoidal fin set",
+   "type": "trapezoid_fins",
+   "ours_kg": 0.006165385470399694,
+   "or_kg": 0.018467222399999997,
+   "ours_cg": 0.3873,
+   "or_instances": 3,
+   "ours_instances": 3
+  },
+  {
+   "name": "Centering ring",
+   "type": "centering_ring",
+   "ours_kg": 0.00017944777237304893,
+   "or_kg": 0.00017944777237304893,
+   "ours_cg": 0.354,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Centering ring",
+   "type": "centering_ring",
+   "ours_kg": 0.00017944777237304893,
+   "or_kg": 0.00017944777237304893,
+   "ours_cg": 0.399,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Engine block",
+   "type": "engine_block",
+   "ours_kg": 0.00048066367599923835,
+   "or_kg": 0.00048066367599923835,
+   "ours_cg": 0.33449999999999996,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Inner Tube",
+   "type": "inner_tube",
+   "ours_kg": 0.0014820463343309862,
+   "or_kg": 0.0014820463343309862,
+   "ours_cg": 0.36749999999999994,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Body tube",
+   "type": "body_tube",
+   "ours_kg": 0.015381237631975655,
+   "or_kg": 0.015381237631975636,
+   "ours_cg": 0.25,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Sustainer",
+   "type": "stage",
+   "ours_kg": 0.0,
+   "or_kg": 0.0,
+   "ours_cg": null,
+   "or_instances": 1,
+   "ours_instances": 1
+  }
+ ],
+ "ARC payload rocket.ork": [
+  {
+   "name": "Nose cone",
+   "type": "nose_cone",
+   "ours_kg": 0.030359618040950987,
+   "or_kg": 0.030358959568793108,
+   "ours_cg": 0.1314231247766004,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Mass component",
+   "type": "mass_component",
+   "ours_kg": 0.05,
+   "or_kg": 0.05,
+   "ours_cg": 0.1903,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Bulkhead",
+   "type": "bulkhead",
+   "ours_kg": 0.004486762326770884,
+   "or_kg": 0.004486762326770884,
+   "ours_cg": 0.35401249999999906,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Tube coupler",
+   "type": "tube_coupler",
+   "ours_kg": 0.016784813693737067,
+   "or_kg": 0.016784813693737067,
+   "ours_cg": 0.30479999999999907,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Elliptical 12-Gore 12\" Parachute",
+   "type": "parachute",
+   "ours_kg": 0.006201519947996222,
+   "or_kg": 0.006201519947996222,
+   "ours_cg": 0.4297667247985193,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Body tube",
+   "type": "body_tube",
+   "ours_kg": 0.01331041359950846,
+   "or_kg": 0.013310413599508483,
+   "ours_cg": 0.24129999999999951,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Payload",
+   "type": "stage",
+   "ours_kg": 0.0,
+   "or_kg": 0.0,
+   "ours_cg": null,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Elliptical 12-Gore 15\" Parachute",
+   "type": "parachute",
+   "ours_kg": 0.0085648748827441,
+   "or_kg": 0.0085648748827441,
+   "ours_cg": 0.4475856520015845,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Inner Tube",
+   "type": "inner_tube",
+   "ours_kg": 0.0321156589490248,
+   "or_kg": 0.0321156589490248,
+   "ours_cg": 0.952499999999999,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Centering ring",
+   "type": "centering_ring",
+   "ours_kg": 0.0021572280458908564,
+   "or_kg": 0.0021572280458908564,
+   "ours_cg": 0.9387999999999991,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Centering ring",
+   "type": "centering_ring",
+   "ours_kg": 0.0021572280458908564,
+   "or_kg": 0.0021572280458908564,
+   "ours_cg": 1.0530999999999988,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Trapezoidal fin set #1",
+   "type": "trapezoid_fins",
+   "ours_kg": 0.004154999999999999,
+   "or_kg": 0.004155,
+   "ours_cg": 1.0225838666666658,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Trapezoidal fin set #2",
+   "type": "trapezoid_fins",
+   "ours_kg": 0.004154999999999999,
+   "or_kg": 0.004155,
+   "ours_cg": 1.0225838666666658,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Trapezoidal fin set #3",
+   "type": "trapezoid_fins",
+   "ours_kg": 0.004154999999999999,
+   "or_kg": 0.004155,
+   "ours_cg": 1.0225838666666658,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Body tube",
+   "type": "body_tube",
+   "ours_kg": 0.07986248159705135,
+   "or_kg": 0.0798624815970514,
+   "ours_cg": 0.6857999999999991,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Booster stage",
+   "type": "stage",
+   "ours_kg": 0.0,
+   "or_kg": 0.0,
+   "ours_cg": null,
+   "or_instances": 1,
+   "ours_instances": 1
+  }
+ ],
+ "Airstart timing.ork": [
+  {
+   "name": "Mass component",
+   "type": "mass_component",
+   "ours_kg": 4.082331330000001,
+   "or_kg": 4.082331330000001,
+   "ours_cg": 0.22839999999999996,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Nose cone",
+   "type": "nose_cone",
+   "ours_kg": 0.9079831800815823,
+   "or_kg": 0.9079674065459378,
+   "ours_cg": 0.33247082266269445,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Elliptical 16-Gore 96\" Parachute",
+   "type": "parachute",
+   "ours_kg": 0.20489727052775825,
+   "or_kg": 0.20489727052775825,
+   "ours_cg": 0.7536861038384023,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Body tube",
+   "type": "body_tube",
+   "ours_kg": 0.899297677237423,
+   "or_kg": 0.8992976772374237,
+   "ours_cg": 0.9144,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Bulkhead",
+   "type": "bulkhead",
+   "ours_kg": 0.16426215894085955,
+   "or_kg": 0.16426215894085955,
+   "ours_cg": 1.1223625,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Bulkhead",
+   "type": "bulkhead",
+   "ours_kg": 0.16426215894085955,
+   "or_kg": 0.16426215894085955,
+   "ours_cg": 1.5192375,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Tube coupler",
+   "type": "tube_coupler",
+   "ours_kg": 0.5078104860184871,
+   "or_kg": 0.5078104860184871,
+   "ours_cg": 1.3208,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "electronics",
+   "type": "mass_component",
+   "ours_kg": 0.34019427750000003,
+   "or_kg": 0.34019427750000003,
+   "ours_cg": 1.3078999999999998,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "AV Bay",
+   "type": "body_tube",
+   "ours_kg": 0.05995317848249486,
+   "or_kg": 0.05995317848249501,
+   "ours_cg": 1.3208,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Elliptical 12-Gore 18\" Parachute",
+   "type": "parachute",
+   "ours_kg": 0.011253419796591502,
+   "or_kg": 0.011253419796591502,
+   "ours_cg": 1.424128437907229,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Trapezoidal fin set",
+   "type": "trapezoid_fins",
+   "ours_kg": 0.28227456448199995,
+   "or_kg": 0.8468236934459998,
+   "ours_cg": 2.420813712721854,
+   "or_instances": 3,
+   "ours_instances": 3
+  },
+  {
+   "name": "Centering ring",
+   "type": "centering_ring",
+   "ours_kg": 0.15583192909121135,
+   "or_kg": 0.15583192909121135,
+   "ours_cg": 2.2939374999999997,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Centering ring",
+   "type": "centering_ring",
+   "ours_kg": 0.15583192909121135,
+   "or_kg": 0.15583192909121135,
+   "ours_cg": 2.5479374999999997,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "54mm center",
+   "type": "inner_tube",
+   "ours_kg": 0.0982366035852365,
+   "or_kg": 0.0982366035852365,
+   "ours_cg": 2.3812499999999996,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "38mm airstart",
+   "type": "inner_tube",
+   "ours_kg": 0.26593710837483336,
+   "or_kg": 0.7978113251245,
+   "ours_cg": 2.387600000000001,
+   "or_instances": 3,
+   "ours_instances": 3
+  },
+  {
+   "name": "Body tube",
+   "type": "body_tube",
+   "ours_kg": 1.4388762835798765,
+   "or_kg": 1.438876283579882,
+   "ours_cg": 1.9557999999999998,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Sustainer",
+   "type": "stage",
+   "ours_kg": 0.0,
+   "or_kg": 0.0,
+   "ours_cg": null,
+   "or_instances": 1,
+   "ours_instances": 1
+  }
+ ],
+ "Base drag hack (short-wide).ork": [
+  {
+   "name": "Tungsten .5 oz Nose Weight",
+   "type": "mass_component",
+   "ours_kg": 0.01417476155,
+   "or_kg": 0.01417476155,
+   "ours_cg": 0.009524999999999999,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Tungsten .5 oz Nose Weight",
+   "type": "mass_component",
+   "ours_kg": 0.01417476155,
+   "or_kg": 0.01417476155,
+   "ours_cg": 0.009524999999999999,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Nose Cone",
+   "type": "nose_cone",
+   "ours_kg": 0.030134412477466035,
+   "or_kg": 0.030127699227996258,
+   "ours_cg": 0.03531041482118524,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Shock Cord",
+   "type": "shock_cord",
+   "ours_kg": 0.0023225760000000002,
+   "or_kg": 0.0023225760000000002,
+   "ours_cg": 0.05334,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "18\" Mylar Parachute",
+   "type": "parachute",
+   "ours_kg": 0.0028999754679007407,
+   "or_kg": 0.0028999754679007407,
+   "ours_cg": 0.05969,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "9\" Nomex Blanket",
+   "type": "mass_component",
+   "ours_kg": 0.015308742474000001,
+   "or_kg": 0.015308742474000001,
+   "ours_cg": 0.06477,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Launch Lug",
+   "type": "launch_lug",
+   "ours_kg": 8.047808878701576e-05,
+   "or_kg": 8.047808878701576e-05,
+   "ours_cg": 0.10599615384615384,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Freeform Fiin Set (4)",
+   "type": "freeform_fins",
+   "ours_kg": 0.017035561701366976,
+   "or_kg": 0.06832561561312586,
+   "ours_cg": 0.1739375129271135,
+   "or_instances": 4,
+   "ours_instances": 4
+  },
+  {
+   "name": "Centering Ring",
+   "type": "centering_ring",
+   "ours_kg": 0.005516952560659095,
+   "or_kg": 0.005516952560659095,
+   "ours_cg": 0.0879841346153846,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Centering Ring",
+   "type": "centering_ring",
+   "ours_kg": 0.005516952560659095,
+   "or_kg": 0.005516952560659095,
+   "ours_cg": 0.16418413461538459,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Engine Block",
+   "type": "engine_block",
+   "ours_kg": 0.0002676483688158068,
+   "or_kg": 0.0002676483688158068,
+   "ours_cg": 0.07797067307692307,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Engine Adapter [Remove for \"E\" Engine]",
+   "type": "engine_block",
+   "ours_kg": 0.001070593475263227,
+   "or_kg": 0.001070593475263227,
+   "ours_cg": 0.09384567307692307,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "24mm Motor Mount Tube",
+   "type": "inner_tube",
+   "ours_kg": 0.00216164175260071,
+   "or_kg": 0.00216164175260071,
+   "ours_cg": 0.12083317307692307,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Body Tube",
+   "type": "body_tube",
+   "ours_kg": 0.012247139532162341,
+   "or_kg": 0.012247139532162287,
+   "ours_cg": 0.10599615384615384,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Base-Drag Hack Transition",
+   "type": "transition",
+   "ours_kg": 0.0009443686125079332,
+   "or_kg": 0.0009443612462921172,
+   "ours_cg": 0.3315335990631555,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Sustainer",
+   "type": "stage",
+   "ours_kg": 0.0,
+   "or_kg": 0.0,
+   "ours_cg": null,
+   "or_instances": 1,
+   "ours_instances": 1
+  }
+ ],
+ "Chute release.ork": [
+  {
+   "name": "Nose cone",
+   "type": "nose_cone",
+   "ours_kg": 0.4961334400569635,
+   "or_kg": 0.4961222761867006,
+   "ours_cg": 0.18237580634402795,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Shock cord",
+   "type": "shock_cord",
+   "ours_kg": 0.004535926920000001,
+   "or_kg": 0.004535926920000001,
+   "ours_cg": 0.36829999999999996,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Reefed Parachute",
+   "type": "parachute",
+   "ours_kg": 0.006634940109953235,
+   "or_kg": 0.006634940109953235,
+   "ours_cg": 0.26015,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Opened Elliptical Parachute [Cd 1.55 (3.1 oz) 15.9 in^3]",
+   "type": "parachute",
+   "ours_kg": 0.03486383086317943,
+   "or_kg": 0.03486383086317943,
+   "ours_cg": 0.46899562521641275,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Wadding",
+   "type": "mass_component",
+   "ours_kg": 0.03686643671859199,
+   "or_kg": 0.03686643671859199,
+   "ours_cg": 0.5413375,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Body tube",
+   "type": "body_tube",
+   "ours_kg": 0.059839299456897026,
+   "or_kg": 0.05983929945689692,
+   "ours_cg": 0.4445,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Tube Coupler",
+   "type": "tube_coupler",
+   "ours_kg": 0.013216767019016503,
+   "or_kg": 0.013216767019016503,
+   "ours_cg": 0.64135,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Rail Button",
+   "type": "rail_button",
+   "ours_kg": 0.0008900000000000001,
+   "or_kg": 0.0017800000000000001,
+   "ours_cg": 0.8389937499999999,
+   "or_instances": 2,
+   "ours_instances": 2
+  },
+  {
+   "name": "Trapezoidal fin set",
+   "type": "trapezoid_fins",
+   "ours_kg": 0.11402259678754635,
+   "or_kg": 0.3413832341270308,
+   "ours_cg": 0.9955324673738923,
+   "or_instances": 3,
+   "ours_instances": 3
+  },
+  {
+   "name": "Centering ring",
+   "type": "centering_ring",
+   "ours_kg": 0.0072251085747234755,
+   "or_kg": 0.0072251085747234755,
+   "ours_cg": 0.9034017999999999,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Centering ring",
+   "type": "centering_ring",
+   "ours_kg": 0.0072251085747234755,
+   "or_kg": 0.0072251085747234755,
+   "ours_cg": 1.028065,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Inner Tube",
+   "type": "inner_tube",
+   "ours_kg": 0.01470346912851361,
+   "or_kg": 0.01470346912851361,
+   "ours_cg": 0.93345,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Body tube",
+   "type": "body_tube",
+   "ours_kg": 0.059839299456897026,
+   "or_kg": 0.05983929945689692,
+   "ours_cg": 0.8382,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Sustainer",
+   "type": "stage",
+   "ours_kg": 0.0,
+   "or_kg": 0.0,
+   "ours_cg": null,
+   "or_instances": 1,
+   "ours_instances": 1
+  }
+ ],
+ "Clustered motors.ork": [
+  {
+   "name": "Nose cone",
+   "type": "nose_cone",
+   "ours_kg": 0.041636021012382916,
+   "or_kg": 0.04162950473468402,
+   "ours_cg": 0.0783971464928111,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Engine block",
+   "type": "engine_block",
+   "ours_kg": 0.0019226547039969534,
+   "or_kg": 0.0019226547039969534,
+   "ours_cg": 0.6345,
+   "or_instances": 4,
+   "ours_instances": 4
+  },
+  {
+   "name": "Clustered Inner Tube",
+   "type": "inner_tube",
+   "ours_kg": 0.005928185337323945,
+   "or_kg": 0.02371274134929578,
+   "ours_cg": 0.6675,
+   "or_instances": 4,
+   "ours_instances": 4
+  },
+  {
+   "name": "Centering ring",
+   "type": "centering_ring",
+   "ours_kg": 0.0026148103974358563,
+   "or_kg": 0.0026148103974358563,
+   "ours_cg": 0.699,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Centering ring",
+   "type": "centering_ring",
+   "ours_kg": 0.0026148103974358563,
+   "or_kg": 0.0026148103974358563,
+   "ours_cg": 0.6539999999999999,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Shock cord",
+   "type": "shock_cord",
+   "ours_kg": 0.00258,
+   "or_kg": 0.00258,
+   "ours_cg": 0.161,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Parachute",
+   "type": "parachute",
+   "ours_kg": 0.010219468311620647,
+   "or_kg": 0.010219468311620647,
+   "ours_cg": 0.161,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Wadding",
+   "type": "mass_component",
+   "ours_kg": 0.002,
+   "or_kg": 0.002,
+   "ours_cg": 0.20500000000000002,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Launch lug",
+   "type": "launch_lug",
+   "ours_kg": 0.0004486194309326225,
+   "or_kg": 0.00044861943093262263,
+   "ours_cg": 0.39999999999999997,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Launch lug",
+   "type": "launch_lug",
+   "ours_kg": 0.0004486194309326225,
+   "or_kg": 0.00044861943093262263,
+   "ours_cg": 0.6724999999999999,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Pressure distribution tube",
+   "type": "inner_tube",
+   "ours_kg": 0.00791492853145413,
+   "or_kg": 0.00791492853145413,
+   "ours_cg": 0.41,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Centering ring",
+   "type": "centering_ring",
+   "ours_kg": 0.002573152878849256,
+   "or_kg": 0.002573152878849256,
+   "ours_cg": 0.594,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Centering ring",
+   "type": "centering_ring",
+   "ours_kg": 0.002573152878849256,
+   "or_kg": 0.002573152878849256,
+   "ours_cg": 0.22899999999999995,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Elliptical fin set",
+   "type": "elliptical_fins",
+   "ours_kg": 0.017303892335972577,
+   "or_kg": 0.051816849811041135,
+   "ours_cg": 0.67,
+   "or_instances": 3,
+   "ours_instances": 3
+  },
+  {
+   "name": "Body tube",
+   "type": "body_tube",
+   "ours_kg": 0.06921556934389034,
+   "or_kg": 0.06921556934389039,
+   "ours_cg": 0.4,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Sustainer",
+   "type": "stage",
+   "ours_kg": 0.0,
+   "or_kg": 0.0,
+   "ours_cg": null,
+   "or_instances": 1,
+   "ours_instances": 1
+  }
+ ],
+ "Deployable payload.ork": [
+  {
+   "name": "Nose cone",
+   "type": "nose_cone",
+   "ours_kg": 0.013156138781557618,
+   "or_kg": 0.013155976161946574,
+   "ours_cg": 0.07601974977711229,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Payload",
+   "type": "mass_component",
+   "ours_kg": 0.01417476155,
+   "or_kg": 0.01417476155,
+   "ours_cg": 0.1508,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Bulkhead",
+   "type": "bulkhead",
+   "ours_kg": 0.0004710504024792537,
+   "or_kg": 0.0004710504024792537,
+   "ours_cg": 0.22599999999999998,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Parachute, plastic, preassembled, 10 in., PN 2262",
+   "type": "parachute",
+   "ours_kg": 0.0016936825758791197,
+   "or_kg": 0.0016936825758791197,
+   "ours_cg": 0.26489999999999997,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Tube Coupler",
+   "type": "tube_coupler",
+   "ours_kg": 0.0,
+   "or_kg": 0.0,
+   "ours_cg": null,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Body Tube",
+   "type": "body_tube",
+   "ours_kg": 0.009984132249555737,
+   "or_kg": 0.009984132249555733,
+   "ours_cg": 0.1508,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Deployable Payload",
+   "type": "stage",
+   "ours_kg": 0.0,
+   "or_kg": 0.0,
+   "ours_cg": null,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Parachute kit, plastic, 8 in., PN 2260",
+   "type": "parachute",
+   "ours_kg": 0.0011644240485626364,
+   "or_kg": 0.0011644240485626364,
+   "ours_cg": 0.3054,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Shock cord",
+   "type": "shock_cord",
+   "ours_kg": 0.00072,
+   "or_kg": 0.00072,
+   "ours_cg": 0.3492,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Wadding",
+   "type": "mass_component",
+   "ours_kg": 0.002,
+   "or_kg": 0.002,
+   "ours_cg": 0.39820000000000005,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Launch lug",
+   "type": "launch_lug",
+   "ours_kg": 0.0004486194309326225,
+   "or_kg": 0.00044861943093262263,
+   "ours_cg": 0.3516,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Trapezoidal fin set",
+   "type": "trapezoid_fins",
+   "ours_kg": 0.003833665470399695,
+   "or_kg": 0.011542014,
+   "ours_cg": 0.47874,
+   "or_instances": 3,
+   "ours_instances": 3
+  },
+  {
+   "name": "Centering ring",
+   "type": "centering_ring",
+   "ours_kg": 0.00017944777237304893,
+   "or_kg": 0.00017944777237304893,
+   "ours_cg": 0.4556,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Centering ring",
+   "type": "centering_ring",
+   "ours_kg": 0.00017944777237304893,
+   "or_kg": 0.00017944777237304893,
+   "ours_cg": 0.5005999999999999,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Engine block",
+   "type": "engine_block",
+   "ours_kg": 0.00048066367599923835,
+   "or_kg": 0.00048066367599923835,
+   "ours_cg": 0.4361,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Inner Tube",
+   "type": "inner_tube",
+   "ours_kg": 0.0014820463343309862,
+   "or_kg": 0.0014820463343309862,
+   "ours_cg": 0.46909999999999996,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Body tube",
+   "type": "body_tube",
+   "ours_kg": 0.015381237631975655,
+   "or_kg": 0.015381237631975636,
+   "ours_cg": 0.3516,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Booster",
+   "type": "stage",
+   "ours_kg": 0.0,
+   "or_kg": 0.0,
+   "ours_cg": null,
+   "or_instances": 1,
+   "ours_instances": 1
+  }
+ ],
+ "Dual parachute deployment.ork": [
+  {
+   "name": "Bulkhead",
+   "type": "bulkhead",
+   "ours_kg": 0.007499270690642966,
+   "or_kg": 0.007499270690642966,
+   "ours_cg": 0.33301000000000003,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Tube coupler",
+   "type": "tube_coupler",
+   "ours_kg": 0.04446551944691297,
+   "or_kg": 0.04446551944691297,
+   "ours_cg": 0.29591,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Nose cone",
+   "type": "nose_cone",
+   "ours_kg": 0.060312602589284475,
+   "or_kg": 0.060311549221210764,
+   "ours_cg": 0.1775284193300346,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Elliptical 12-Gore 42\" Parachute",
+   "type": "parachute",
+   "ours_kg": 0.044468618354953734,
+   "or_kg": 0.044468618354953734,
+   "ours_cg": 0.40295836785891953,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Body tube",
+   "type": "body_tube",
+   "ours_kg": 0.13021161282893318,
+   "or_kg": 0.1302116128289328,
+   "ours_cg": 0.48641,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Tube coupler",
+   "type": "tube_coupler",
+   "ours_kg": 0.07513351321291722,
+   "or_kg": 0.07513351321291722,
+   "ours_cg": 0.7023100000000001,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Body tube",
+   "type": "body_tube",
+   "ours_kg": 0.002991347862286303,
+   "or_kg": 0.0029913478622862937,
+   "ours_cg": 0.7023100000000001,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Apex 12\" Drouge Parachute",
+   "type": "parachute",
+   "ours_kg": 0.009284830181293863,
+   "or_kg": 0.009284830181293863,
+   "ours_cg": 0.8674100000000001,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Body tube",
+   "type": "body_tube",
+   "ours_kg": 0.09765870962169988,
+   "or_kg": 0.09765870962169984,
+   "ours_cg": 0.86741,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Inner Tube",
+   "type": "inner_tube",
+   "ours_kg": 0.09508835259073206,
+   "or_kg": 0.09508835259073206,
+   "ours_cg": 1.27381,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Trapezoidal fin set",
+   "type": "trapezoid_fins",
+   "ours_kg": 0.13651507496930398,
+   "or_kg": 0.40954522490791195,
+   "ours_cg": 1.403734415385974,
+   "or_instances": 3,
+   "ours_instances": 3
+  },
+  {
+   "name": "Bulkhead",
+   "type": "bulkhead",
+   "ours_kg": 0.007499270690642966,
+   "or_kg": 0.007499270690642966,
+   "ours_cg": 0.9700100000000001,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Tube coupler",
+   "type": "tube_coupler",
+   "ours_kg": 0.06010681057033378,
+   "or_kg": 0.06010681057033378,
+   "ours_cg": 1.01981,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Rail Button",
+   "type": "rail_button",
+   "ours_kg": 0.0016531801959055743,
+   "or_kg": 0.0033063603918111477,
+   "ours_cg": 1.27866,
+   "or_instances": 2,
+   "ours_instances": 2
+  },
+  {
+   "name": "Centering Ring",
+   "type": "centering_ring",
+   "ours_kg": 0.0038829423811183525,
+   "or_kg": 0.0038829423811183525,
+   "ours_cg": 1.09066,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Centering Ring",
+   "type": "centering_ring",
+   "ours_kg": 8.569309479846299e-05,
+   "or_kg": 8.569309479846299e-05,
+   "ours_cg": 1.3216033999999999,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Centering Ring",
+   "type": "centering_ring",
+   "ours_kg": 8.569309479846299e-05,
+   "or_kg": 8.569309479846299e-05,
+   "ours_cg": 1.47601,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Body tube",
+   "type": "body_tube",
+   "ours_kg": 0.14648806443254983,
+   "or_kg": 0.14648806443254966,
+   "ours_cg": 1.24841,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Sustainer",
+   "type": "stage",
+   "ours_kg": 0.0,
+   "or_kg": 0.0,
+   "ours_cg": null,
+   "or_instances": 1,
+   "ours_instances": 1
+  }
+ ],
+ "Parallel booster staging.ork": [
+  {
+   "name": "Mass Component",
+   "type": "mass_component",
+   "ours_kg": 0.1417476155,
+   "or_kg": 0.1417476155,
+   "ours_cg": 0.15474,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Nose Cone",
+   "type": "nose_cone",
+   "ours_kg": 0.08720947283548483,
+   "or_kg": 0.08720801851564436,
+   "ours_cg": 0.17630089018183184,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Nose Cone",
+   "type": "nose_cone",
+   "ours_kg": 0.009314048634479894,
+   "or_kg": 0.009314048634479894,
+   "ours_cg": 1.0161676973997475,
+   "or_instances": 2,
+   "ours_instances": 2
+  },
+  {
+   "name": "Trapezoidal Fin Set",
+   "type": "trapezoid_fins",
+   "ours_kg": 0.025647045480000002,
+   "or_kg": 0.02564704548,
+   "ours_cg": 1.1104382461701003,
+   "or_instances": 2,
+   "ours_instances": 2
+  },
+  {
+   "name": "Trapezoidal Fin Set",
+   "type": "trapezoid_fins",
+   "ours_kg": 0.025647045480000002,
+   "or_kg": 0.02564704548,
+   "ours_cg": 1.1104382461701003,
+   "or_instances": 2,
+   "ours_instances": 2
+  },
+  {
+   "name": "Centering Ring",
+   "type": "centering_ring",
+   "ours_kg": 0.0005787823252037561,
+   "or_kg": 0.0005787823252037561,
+   "ours_cg": 1.1423649999999999,
+   "or_instances": 2,
+   "ours_instances": 2
+  },
+  {
+   "name": "Centering Ring",
+   "type": "centering_ring",
+   "ours_kg": 0.0005787823252037561,
+   "or_kg": 0.0005787823252037561,
+   "ours_cg": 1.068705,
+   "or_instances": 2,
+   "ours_instances": 2
+  },
+  {
+   "name": "Engine Block",
+   "type": "engine_block",
+   "ours_kg": 0.0014969361283260207,
+   "or_kg": 0.0014969361283260207,
+   "ours_cg": 1.0458450000000001,
+   "or_instances": 2,
+   "ours_instances": 2
+  },
+  {
+   "name": "Booster Motor Tube",
+   "type": "inner_tube",
+   "ours_kg": 0.004611502405548181,
+   "or_kg": 0.004611502405548181,
+   "ours_cg": 1.0922,
+   "or_instances": 2,
+   "ours_instances": 2
+  },
+  {
+   "name": "Booster Body Tube",
+   "type": "body_tube",
+   "ours_kg": 0.01260897254907856,
+   "or_kg": 0.01260897254907858,
+   "ours_cg": 1.0795,
+   "or_instances": 2,
+   "ours_instances": 2
+  },
+  {
+   "name": "Booster Set",
+   "type": "booster",
+   "ours_kg": 0.0,
+   "or_kg": 0.0,
+   "ours_cg": null,
+   "or_instances": 2,
+   "ours_instances": 2
+  },
+  {
+   "name": "Trapezoidal Fin Set",
+   "type": "trapezoid_fins",
+   "ours_kg": 0.051294090960000004,
+   "or_kg": 0.20517636384000013,
+   "ours_cg": 1.1104382461701003,
+   "or_instances": 4,
+   "ours_instances": 4
+  },
+  {
+   "name": "Shock Cord",
+   "type": "shock_cord",
+   "ours_kg": 0.002032,
+   "or_kg": 0.002032,
+   "ours_cg": 0.34270000000000006,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Parachute, 36 in., nylon, 8 lines",
+   "type": "parachute",
+   "ours_kg": 0.046312035456375814,
+   "or_kg": 0.046312035456375814,
+   "ours_cg": 0.39096000000000003,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Rail Button",
+   "type": "rail_button",
+   "ours_kg": 0.0016531801959055743,
+   "or_kg": 0.0033063603918111477,
+   "ours_cg": 0.8317400000000001,
+   "or_instances": 2,
+   "ours_instances": 2
+  },
+  {
+   "name": "Body Tube",
+   "type": "body_tube",
+   "ours_kg": 0.19759300361689178,
+   "or_kg": 0.19759300361689217,
+   "ours_cg": 0.7112,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Sustainer",
+   "type": "stage",
+   "ours_kg": 0.0,
+   "or_kg": 0.0,
+   "ours_cg": null,
+   "or_instances": 1,
+   "ours_instances": 1
+  }
+ ],
+ "Pods--airframes and winglets.ork": [
+  {
+   "name": "Mass Component",
+   "type": "mass_component",
+   "ours_kg": 0.009922333084999999,
+   "or_kg": 0.009922333084999999,
+   "ours_cg": 0.0379,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Cockpit",
+   "type": "freeform_fins",
+   "ours_kg": 0.0001941494640052083,
+   "or_kg": 0.00017212609624572332,
+   "ours_cg": 0.10630760869565217,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Nose Cone",
+   "type": "nose_cone",
+   "ours_kg": 0.017451155636982657,
+   "or_kg": 0.01745100653235984,
+   "ours_cg": 0.11229599905217713,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Parachute kit, plastic, 12 in., PN 2263",
+   "type": "parachute",
+   "ours_kg": 0.002318202109265932,
+   "or_kg": 0.002318202109265932,
+   "ours_cg": 0.215874131585392,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Shock Cord",
+   "type": "shock_cord",
+   "ours_kg": 0.0012923519999999999,
+   "or_kg": 0.0012923519999999999,
+   "ours_cg": 0.288925,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Launch Lug",
+   "type": "launch_lug",
+   "ours_kg": 0.000132788846498576,
+   "or_kg": 0.000132788846498576,
+   "ours_cg": 0.41036875,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Wings",
+   "type": "freeform_fins",
+   "ours_kg": 0.0025367879754174504,
+   "or_kg": 0.00506379211902965,
+   "ours_cg": 0.3848120175823282,
+   "or_instances": 2,
+   "ours_instances": 2
+  },
+  {
+   "name": "Pod nose",
+   "type": "nose_cone",
+   "ours_kg": 0.004286485519221699,
+   "or_kg": 0.004286440258952398,
+   "ours_cg": 0.3738885320854534,
+   "or_instances": 2,
+   "ours_instances": 2
+  },
+  {
+   "name": "Pod body",
+   "type": "body_tube",
+   "ours_kg": 0.001019160818000678,
+   "or_kg": 0.0010191608180006775,
+   "ours_cg": 0.396875,
+   "or_instances": 2,
+   "ours_instances": 2
+  },
+  {
+   "name": "Pod tail",
+   "type": "nose_cone",
+   "ours_kg": 0.0005947626351310244,
+   "or_kg": 0.0005947422347586284,
+   "ours_cg": 0.4154325681393709,
+   "or_instances": 2,
+   "ours_instances": 2
+  },
+  {
+   "name": "Wing pods",
+   "type": "pod_set",
+   "ours_kg": 0.0,
+   "or_kg": 0.0,
+   "ours_cg": null,
+   "or_instances": 2,
+   "ours_instances": 2
+  },
+  {
+   "name": "Vertical stabilizer",
+   "type": "trapezoid_fins",
+   "ours_kg": 0.00048577402844999997,
+   "or_kg": 0.00048577402844999997,
+   "ours_cg": 0.4213916666666666,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Horizontal stabilizer",
+   "type": "trapezoid_fins",
+   "ours_kg": 0.00031089537820799996,
+   "or_kg": 0.0006217907564159999,
+   "ours_cg": 0.42957749999999995,
+   "or_instances": 2,
+   "ours_instances": 2
+  },
+  {
+   "name": "(phantom body)",
+   "type": "body_tube",
+   "ours_kg": 0.0,
+   "or_kg": 0.0,
+   "ours_cg": null,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Horizontal stab pod",
+   "type": "pod_set",
+   "ours_kg": 0.0,
+   "or_kg": 0.0,
+   "ours_cg": null,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Left ventral fin",
+   "type": "trapezoid_fins",
+   "ours_kg": 0.0003643305213375,
+   "or_kg": 0.00036433052133749976,
+   "ours_cg": 0.4088694444444444,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Right ventral fin",
+   "type": "trapezoid_fins",
+   "ours_kg": 0.0003643305213375,
+   "or_kg": 0.00036433052133749976,
+   "ours_cg": 0.4088694444444444,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Forward centering ring",
+   "type": "centering_ring",
+   "ours_kg": 0.00046351367717279487,
+   "or_kg": 0.00046351367717279487,
+   "ours_cg": 0.375285,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Aft centering ring",
+   "type": "centering_ring",
+   "ours_kg": 0.00046351367717279487,
+   "or_kg": 0.00046351367717279487,
+   "ours_cg": 0.4391025,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Engine Block",
+   "type": "engine_block",
+   "ours_kg": 0.0002149388207982777,
+   "or_kg": 0.0002149388207982777,
+   "ours_cg": 0.37465,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "18mm Motor mount",
+   "type": "inner_tube",
+   "ours_kg": 0.001190137546447458,
+   "or_kg": 0.001190137546447458,
+   "ours_cg": 0.4064,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Airframe",
+   "type": "body_tube",
+   "ours_kg": 0.015130767058894268,
+   "or_kg": 0.015130767058894278,
+   "ours_cg": 0.288925,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Sustainer",
+   "type": "stage",
+   "ours_kg": 0.0,
+   "or_kg": 0.0,
+   "ours_cg": null,
+   "or_instances": 1,
+   "ours_instances": 1
+  }
+ ],
+ "Pods--powered with recovery deployment.ork": [
+  {
+   "name": "Mass Component",
+   "type": "mass_component",
+   "ours_kg": 0.005860000000000001,
+   "or_kg": 0.005860000000000001,
+   "ours_cg": 0.0635,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Nose Cone",
+   "type": "nose_cone",
+   "ours_kg": 0.017853765556699173,
+   "or_kg": 0.01785347542377685,
+   "ours_cg": 0.12750323862776314,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Tube Coupler",
+   "type": "tube_coupler",
+   "ours_kg": 0.0030588334584047885,
+   "or_kg": 0.0030588334584047885,
+   "ours_cg": 0.3531999999999999,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Parachute kit, plastic, 12 in., PN 2263",
+   "type": "parachute",
+   "ours_kg": 0.002318202109265932,
+   "or_kg": 0.002318202109265932,
+   "ours_cg": 0.2547411834319526,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Shock Cord",
+   "type": "shock_cord",
+   "ours_kg": 0.0010972799999999997,
+   "or_kg": 0.0010972799999999997,
+   "ours_cg": 0.30639032498153757,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Body Tube ST-18 (BT-56)",
+   "type": "body_tube",
+   "ours_kg": 0.007293533639256699,
+   "or_kg": 0.0072935336392566915,
+   "ours_cg": 0.2769999999999999,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Rail Button",
+   "type": "rail_button",
+   "ours_kg": 7.689265153712438e-06,
+   "or_kg": 1e-05,
+   "ours_cg": 0.5606544999999998,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "main Strake Trapezoidal Fin Set #1",
+   "type": "trapezoid_fins",
+   "ours_kg": 0.00045092431236328124,
+   "or_kg": 0.0004509243123632814,
+   "ours_cg": 0.6693453333333331,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "main Strake Trapezoidal Fin Set #2",
+   "type": "trapezoid_fins",
+   "ours_kg": 0.0014323478157421874,
+   "or_kg": 0.0028646956314843743,
+   "ours_cg": 0.6646039999999998,
+   "or_instances": 2,
+   "ours_instances": 2
+  },
+  {
+   "name": "main Strake Trapezoidal Fin Set #3R",
+   "type": "trapezoid_fins",
+   "ours_kg": 0.00011426136421874996,
+   "or_kg": 0.00011426136421874995,
+   "ours_cg": 0.686120964251699,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "main Strake Trapezoidal Fin Set #3L",
+   "type": "trapezoid_fins",
+   "ours_kg": 0.00011426136421874996,
+   "or_kg": 0.00011426136421874995,
+   "ours_cg": 0.686120964251699,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Centering Ring",
+   "type": "centering_ring",
+   "ours_kg": 0.0022860553581943712,
+   "or_kg": 0.0022860553581943712,
+   "ours_cg": 0.6484749999999998,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Centering Ring",
+   "type": "centering_ring",
+   "ours_kg": 0.0022860553581943712,
+   "or_kg": 0.0022860553581943712,
+   "ours_cg": 0.7056249999999998,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Engine Block",
+   "type": "engine_block",
+   "ours_kg": 0.00016650380897513203,
+   "or_kg": 0.00016650380897513203,
+   "ours_cg": 0.6421249999999998,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Sustainer Motor Tube",
+   "type": "inner_tube",
+   "ours_kg": 0.0013832432453755872,
+   "or_kg": 0.0013832432453755872,
+   "ours_cg": 0.6737999999999998,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Body Tube ST-18 (BT-56)",
+   "type": "body_tube",
+   "ours_kg": 0.01701824515826564,
+   "or_kg": 0.01701824515826559,
+   "ours_cg": 0.5309999999999998,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Sustainer",
+   "type": "stage",
+   "ours_kg": 0.0,
+   "or_kg": 0.0,
+   "ours_cg": null,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Rail Button",
+   "type": "rail_button",
+   "ours_kg": 7.689265153712438e-06,
+   "or_kg": 1e-05,
+   "ours_cg": 0.7702044999999996,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Main Trapezoidal Fin Set #1",
+   "type": "trapezoid_fins",
+   "ours_kg": 0.000902725716722375,
+   "or_kg": 0.000902725716722374,
+   "ours_cg": 0.7623368992248059,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Main Trapezoidal Fin Set #2",
+   "type": "trapezoid_fins",
+   "ours_kg": 0.0023505194924999997,
+   "or_kg": 0.004701038984999993,
+   "ours_cg": 0.7474644444444442,
+   "or_instances": 2,
+   "ours_instances": 2
+  },
+  {
+   "name": "Main Trapezoidal Fin Set #3R",
+   "type": "trapezoid_fins",
+   "ours_kg": 0.00014690746828124995,
+   "or_kg": 0.0001469074682812498,
+   "ours_cg": 0.7468999999999997,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Main Trapezoidal Fin Set #3L",
+   "type": "trapezoid_fins",
+   "ours_kg": 0.00014690746828124995,
+   "or_kg": 0.0001469074682812498,
+   "ours_cg": 0.7468999999999997,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Engine Block",
+   "type": "engine_block",
+   "ours_kg": 0.00016650380897513203,
+   "or_kg": 0.00016650380897513203,
+   "ours_cg": 0.7392799999999997,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Centering Ring",
+   "type": "centering_ring",
+   "ours_kg": 0.0004674735437993276,
+   "or_kg": 0.0004674735437993276,
+   "ours_cg": 0.7430899999999998,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Centering Ring",
+   "type": "centering_ring",
+   "ours_kg": 0.0004674735437993276,
+   "or_kg": 0.0004674735437993276,
+   "ours_cg": 0.7830949999999998,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Booster Main Motor Tube",
+   "type": "inner_tube",
+   "ours_kg": 0.0027996532771521706,
+   "or_kg": 0.0027996532771521706,
+   "ours_cg": 0.7583299999999997,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Tube Coupler",
+   "type": "tube_coupler",
+   "ours_kg": 0.0026273297314140446,
+   "or_kg": 0.0026273297314140446,
+   "ours_cg": 0.7646799999999997,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Nose Cone",
+   "type": "nose_cone",
+   "ours_kg": 0.0015152935019967341,
+   "or_kg": 0.0015152663255357335,
+   "ours_cg": 0.6822995203758742,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Parachute, plastic, preassembled, 10 in., PN 2262",
+   "type": "parachute",
+   "ours_kg": 0.0016936825758791197,
+   "or_kg": 0.0016936825758791197,
+   "ours_cg": 0.7234049999999996,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Shock Cord",
+   "type": "shock_cord",
+   "ours_kg": 0.0009072006239999985,
+   "or_kg": 0.0009072006239999985,
+   "ours_cg": 0.7532499999999996,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Engine Strake Freeform 4 Fin Set",
+   "type": "freeform_fins",
+   "ours_kg": 7.963830226153844e-05,
+   "or_kg": 0.00031855320904615366,
+   "ours_cg": 0.7941444615384612,
+   "or_instances": 4,
+   "ours_instances": 4
+  },
+  {
+   "name": "Side Motor Tube",
+   "type": "body_tube",
+   "ours_kg": 0.001264212497471157,
+   "or_kg": 0.0012642124974711552,
+   "ours_cg": 0.7500749999999996,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Fin Spike Pod Set [R]",
+   "type": "pod_set",
+   "ours_kg": 0.0,
+   "or_kg": 0.0,
+   "ours_cg": null,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Nose Cone",
+   "type": "nose_cone",
+   "ours_kg": 0.0015152935019967341,
+   "or_kg": 0.0015152663255357335,
+   "ours_cg": 0.6822995203758742,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Parachute, plastic, preassembled, 10 in., PN 2262",
+   "type": "parachute",
+   "ours_kg": 0.0016936825758791197,
+   "or_kg": 0.0016936825758791197,
+   "ours_cg": 0.7234049999999996,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Shock Cord",
+   "type": "shock_cord",
+   "ours_kg": 0.0009072006239999985,
+   "or_kg": 0.0009072006239999985,
+   "ours_cg": 0.7532499999999996,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Engine Strake Freeform 4 Fin Set",
+   "type": "freeform_fins",
+   "ours_kg": 7.963830226153844e-05,
+   "or_kg": 0.00031855320904615366,
+   "ours_cg": 0.7941444615384612,
+   "or_instances": 4,
+   "ours_instances": 4
+  },
+  {
+   "name": "Side Motor Tube",
+   "type": "body_tube",
+   "ours_kg": 0.001264212497471157,
+   "or_kg": 0.0012642124974711552,
+   "ours_cg": 0.7500749999999996,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Fin Spike Pod Set [L]",
+   "type": "pod_set",
+   "ours_kg": 0.0,
+   "or_kg": 0.0,
+   "ours_cg": null,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Fin Spikes",
+   "type": "body_tube",
+   "ours_kg": 0.0,
+   "or_kg": 0.00023981119043943209,
+   "ours_cg": null,
+   "or_instances": 2,
+   "ours_instances": 2
+  },
+  {
+   "name": "Fin Spike Pod Set",
+   "type": "pod_set",
+   "ours_kg": 0.0,
+   "or_kg": 0.0,
+   "ours_cg": null,
+   "or_instances": 2,
+   "ours_instances": 2
+  },
+  {
+   "name": "Body Tube ST-18 (BT-56)",
+   "type": "body_tube",
+   "ours_kg": 0.0036467668196283457,
+   "or_kg": 0.0036467668196283336,
+   "ours_cg": 0.7468999999999997,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Phantom Engine Strake Transition",
+   "type": "transition",
+   "ours_kg": 9.885919423859032e-06,
+   "or_kg": 9.885919423859037e-06,
+   "ours_cg": 0.7850104148015586,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Engine Strake Freeform 8 Fin Set",
+   "type": "freeform_fins",
+   "ours_kg": 0.00015927660452307689,
+   "or_kg": 0.0012742128361846155,
+   "ours_cg": 0.7918838615384612,
+   "or_instances": 8,
+   "ours_instances": 8
+  },
+  {
+   "name": "Engine Strake Body Tube",
+   "type": "body_tube",
+   "ours_kg": 0.001500102847714554,
+   "or_kg": 0.001500102847714555,
+   "ours_cg": 0.7951853999999996,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Booster",
+   "type": "stage",
+   "ours_kg": 0.0,
+   "or_kg": 0.0,
+   "ours_cg": null,
+   "or_instances": 1,
+   "ours_instances": 1
+  }
+ ],
+ "Simulation extensions.ork": [
+  {
+   "name": "Nose cone payload",
+   "type": "mass_component",
+   "ours_kg": 0.65,
+   "or_kg": 0.65,
+   "ours_cg": 0.39,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Nose cone",
+   "type": "nose_cone",
+   "ours_kg": 0.5127135044894248,
+   "or_kg": 0.5127052157798246,
+   "ours_cg": 0.33352618694105063,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Main parachute",
+   "type": "parachute",
+   "ours_kg": 0.0890379965879056,
+   "or_kg": 0.0890379965879056,
+   "ours_cg": 0.7170347893699409,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Shock cord",
+   "type": "shock_cord",
+   "ours_kg": 0.12192,
+   "or_kg": 0.12192,
+   "ours_cg": 0.754,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Payload",
+   "type": "mass_component",
+   "ours_kg": 1.1,
+   "or_kg": 1.1,
+   "ours_cg": 0.98,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "CONTROL",
+   "type": "trapezoid_fins",
+   "ours_kg": 0.037816587941954055,
+   "or_kg": 0.09384676819213701,
+   "ours_cg": 0.8350000000000001,
+   "or_instances": 2,
+   "ours_instances": 2
+  },
+  {
+   "name": "Bulkhead",
+   "type": "bulkhead",
+   "ours_kg": 0.04512897846881739,
+   "or_kg": 0.04512897846881739,
+   "ours_cg": 0.7765,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Tube coupler",
+   "type": "tube_coupler",
+   "ours_kg": 0.30590567313946854,
+   "or_kg": 0.30590567313946854,
+   "ours_cg": 1.045,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Body tube",
+   "type": "body_tube",
+   "ours_kg": 0.7389143730967707,
+   "or_kg": 0.7389143730967711,
+   "ours_cg": 0.7825,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Drogue parachute",
+   "type": "parachute",
+   "ours_kg": 0.01760607956158489,
+   "or_kg": 0.01760607956158489,
+   "ours_cg": 1.2598404865969233,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Shock cord",
+   "type": "shock_cord",
+   "ours_kg": 0.12192,
+   "or_kg": 0.12192,
+   "ours_cg": 1.3090000000000002,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Tube coupler",
+   "type": "tube_coupler",
+   "ours_kg": 0.30590567313946854,
+   "or_kg": 0.30590567313946854,
+   "ours_cg": 1.645,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Bulkhead",
+   "type": "bulkhead",
+   "ours_kg": 0.018317055966755293,
+   "or_kg": 0.018317055966755293,
+   "ours_cg": 1.326,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Body tube",
+   "type": "body_tube",
+   "ours_kg": 0.8852340509377152,
+   "or_kg": 0.8852340509377158,
+   "ours_cg": 1.3375000000000001,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Inner Tube",
+   "type": "inner_tube",
+   "ours_kg": 0.2766317661561968,
+   "or_kg": 0.2766317661561968,
+   "ours_cg": 2.2750000000000004,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Centering ring",
+   "type": "centering_ring",
+   "ours_kg": 0.028451048469072572,
+   "or_kg": 0.028451048469072572,
+   "ours_cg": 2.7025,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Centering ring",
+   "type": "centering_ring",
+   "ours_kg": 0.028451048469072572,
+   "or_kg": 0.028451048469072572,
+   "ours_cg": 1.9225,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Centering ring",
+   "type": "centering_ring",
+   "ours_kg": 0.028451048469072572,
+   "or_kg": 0.028451048469072572,
+   "ours_cg": 2.4725,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Main fin set #1",
+   "type": "trapezoid_fins",
+   "ours_kg": 0.18987937500000002,
+   "or_kg": 0.18986440406459276,
+   "ours_cg": 2.4674089635854344,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Main fin set #2",
+   "type": "trapezoid_fins",
+   "ours_kg": 0.18987937500000002,
+   "or_kg": 0.18986440406459276,
+   "ours_cg": 2.4674089635854344,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Main fin set #3",
+   "type": "trapezoid_fins",
+   "ours_kg": 0.18987937500000002,
+   "or_kg": 0.18986440406459276,
+   "ours_cg": 2.4674089635854344,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Body tube",
+   "type": "body_tube",
+   "ours_kg": 1.5583045690060608,
+   "or_kg": 1.5583045690060626,
+   "ours_cg": 2.1725000000000003,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Primary stage",
+   "type": "stage",
+   "ours_kg": 0.0,
+   "or_kg": 0.0,
+   "ours_cg": null,
+   "or_instances": 1,
+   "ours_instances": 1
+  }
+ ],
+ "Simulation scripting.ork": [
+  {
+   "name": "Nose cone payload",
+   "type": "mass_component",
+   "ours_kg": 0.65,
+   "or_kg": 0.65,
+   "ours_cg": 0.39,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Nose cone",
+   "type": "nose_cone",
+   "ours_kg": 0.5127135044894248,
+   "or_kg": 0.5127052157798246,
+   "ours_cg": 0.33352618694105063,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Main parachute",
+   "type": "parachute",
+   "ours_kg": 0.0890379965879056,
+   "or_kg": 0.0890379965879056,
+   "ours_cg": 0.7170347893699409,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Shock cord",
+   "type": "shock_cord",
+   "ours_kg": 0.12192,
+   "or_kg": 0.12192,
+   "ours_cg": 0.754,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Payload",
+   "type": "mass_component",
+   "ours_kg": 1.1,
+   "or_kg": 1.1,
+   "ours_cg": 0.98,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "CONTROL",
+   "type": "trapezoid_fins",
+   "ours_kg": 0.037816587941954055,
+   "or_kg": 0.09384000000000002,
+   "ours_cg": 0.8350000000000001,
+   "or_instances": 2,
+   "ours_instances": 2
+  },
+  {
+   "name": "Bulkhead",
+   "type": "bulkhead",
+   "ours_kg": 0.04512897846881739,
+   "or_kg": 0.04512897846881739,
+   "ours_cg": 0.7765,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Tube coupler",
+   "type": "tube_coupler",
+   "ours_kg": 0.30590567313946854,
+   "or_kg": 0.30590567313946854,
+   "ours_cg": 1.045,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Body tube",
+   "type": "body_tube",
+   "ours_kg": 0.7389143730967707,
+   "or_kg": 0.7389143730967711,
+   "ours_cg": 0.7825,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Drogue parachute",
+   "type": "parachute",
+   "ours_kg": 0.01760607956158489,
+   "or_kg": 0.01760607956158489,
+   "ours_cg": 1.2598404865969233,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Shock cord",
+   "type": "shock_cord",
+   "ours_kg": 0.12192,
+   "or_kg": 0.12192,
+   "ours_cg": 1.3090000000000002,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Tube coupler",
+   "type": "tube_coupler",
+   "ours_kg": 0.30590567313946854,
+   "or_kg": 0.30590567313946854,
+   "ours_cg": 1.645,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Bulkhead",
+   "type": "bulkhead",
+   "ours_kg": 0.018317055966755293,
+   "or_kg": 0.018317055966755293,
+   "ours_cg": 1.326,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Body tube",
+   "type": "body_tube",
+   "ours_kg": 0.8852340509377152,
+   "or_kg": 0.8852340509377158,
+   "ours_cg": 1.3375000000000001,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Inner Tube",
+   "type": "inner_tube",
+   "ours_kg": 0.2766317661561968,
+   "or_kg": 0.2766317661561968,
+   "ours_cg": 2.2750000000000004,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Centering ring",
+   "type": "centering_ring",
+   "ours_kg": 0.028451048469072572,
+   "or_kg": 0.028451048469072572,
+   "ours_cg": 2.7025,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Centering ring",
+   "type": "centering_ring",
+   "ours_kg": 0.028451048469072572,
+   "or_kg": 0.028451048469072572,
+   "ours_cg": 1.9225,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Centering ring",
+   "type": "centering_ring",
+   "ours_kg": 0.028451048469072572,
+   "or_kg": 0.028451048469072572,
+   "ours_cg": 2.4725,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Main fin set #1",
+   "type": "trapezoid_fins",
+   "ours_kg": 0.18987937500000002,
+   "or_kg": 0.18986440406459276,
+   "ours_cg": 2.4674089635854344,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Main fin set #2",
+   "type": "trapezoid_fins",
+   "ours_kg": 0.18987937500000002,
+   "or_kg": 0.18986440406459276,
+   "ours_cg": 2.4674089635854344,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Main fin set #3",
+   "type": "trapezoid_fins",
+   "ours_kg": 0.18987937500000002,
+   "or_kg": 0.18986440406459276,
+   "ours_cg": 2.4674089635854344,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Body tube",
+   "type": "body_tube",
+   "ours_kg": 1.5583045690060608,
+   "or_kg": 1.5583045690060626,
+   "ours_cg": 2.1725000000000003,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Primary stage",
+   "type": "stage",
+   "ours_kg": 0.0,
+   "or_kg": 0.0,
+   "ours_cg": null,
+   "or_instances": 1,
+   "ours_instances": 1
+  }
+ ],
+ "Three stage low power rocket.ork": [
+  {
+   "name": "Nose cone",
+   "type": "nose_cone",
+   "ours_kg": 0.013156138781557618,
+   "or_kg": 0.013155976161946574,
+   "ours_cg": 0.07601974977711229,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Shock cord",
+   "type": "shock_cord",
+   "ours_kg": 0.00072,
+   "or_kg": 0.00072,
+   "ours_cg": 0.14600000000000002,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Parachute",
+   "type": "parachute",
+   "ours_kg": 0.007975950925286614,
+   "or_kg": 0.007975950925286614,
+   "ours_cg": 0.153,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Wadding",
+   "type": "mass_component",
+   "ours_kg": 0.002,
+   "or_kg": 0.002,
+   "ours_cg": 0.195,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Engine block",
+   "type": "engine_block",
+   "ours_kg": 0.00048066367599923835,
+   "or_kg": 0.00048066367599923835,
+   "ours_cg": 0.32949999999999996,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Inner Tube",
+   "type": "inner_tube",
+   "ours_kg": 0.0014820463343309862,
+   "or_kg": 0.0014820463343309862,
+   "ours_cg": 0.36249999999999993,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Centering ring",
+   "type": "centering_ring",
+   "ours_kg": 0.00017944777237304893,
+   "or_kg": 0.00017944777237304893,
+   "ours_cg": 0.332325,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Centering ring",
+   "type": "centering_ring",
+   "ours_kg": 0.00017944777237304893,
+   "or_kg": 0.00017944777237304893,
+   "ours_cg": 0.37913719999999995,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Trapezoidal fin set",
+   "type": "trapezoid_fins",
+   "ours_kg": 0.006067465470399694,
+   "or_kg": 0.018176399999999992,
+   "ours_cg": 0.3875,
+   "or_instances": 3,
+   "ours_instances": 3
+  },
+  {
+   "name": "Launch lug",
+   "type": "launch_lug",
+   "ours_kg": 0.0004486194309326225,
+   "or_kg": 0.00044861943093262263,
+   "ours_cg": 0.25,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Body tube",
+   "type": "body_tube",
+   "ours_kg": 0.015381237631975655,
+   "or_kg": 0.015381237631975636,
+   "ours_cg": 0.25,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Sustainer",
+   "type": "stage",
+   "ours_kg": 0.0,
+   "or_kg": 0.0,
+   "ours_cg": null,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Tube coupler",
+   "type": "tube_coupler",
+   "ours_kg": 0.0,
+   "or_kg": 0.0,
+   "ours_cg": null,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Inner Tube",
+   "type": "inner_tube",
+   "ours_kg": 0.0013832432453755872,
+   "or_kg": 0.0013832432453755872,
+   "ours_cg": 0.44500000000000006,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Centering ring",
+   "type": "centering_ring",
+   "ours_kg": 0.00017944777237304893,
+   "or_kg": 0.00017944777237304893,
+   "ours_cg": 0.42086280000000004,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Centering ring",
+   "type": "centering_ring",
+   "ours_kg": 0.00017944777237304893,
+   "or_kg": 0.00017944777237304893,
+   "ours_cg": 0.4591372,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Freeform fin set",
+   "type": "freeform_fins",
+   "ours_kg": 0.010844535212691644,
+   "or_kg": 0.03241630631891139,
+   "ours_cg": 0.45430164730581335,
+   "or_instances": 3,
+   "ours_instances": 3
+  },
+  {
+   "name": "Body tube",
+   "type": "body_tube",
+   "ours_kg": 0.004101663368526841,
+   "or_kg": 0.004101663368526835,
+   "ours_cg": 0.44,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Booster stage",
+   "type": "stage",
+   "ours_kg": 0.0,
+   "or_kg": 0.0,
+   "ours_cg": null,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Tube coupler",
+   "type": "tube_coupler",
+   "ours_kg": 0.0,
+   "or_kg": 0.0,
+   "ours_cg": null,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Inner Tube",
+   "type": "inner_tube",
+   "ours_kg": 0.0013832432453755872,
+   "or_kg": 0.0013832432453755872,
+   "ours_cg": 0.525,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Centering ring",
+   "type": "centering_ring",
+   "ours_kg": 0.00017944777237304893,
+   "or_kg": 0.00017944777237304893,
+   "ours_cg": 0.5008628,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Centering ring",
+   "type": "centering_ring",
+   "ours_kg": 0.00017944777237304893,
+   "or_kg": 0.00017944777237304893,
+   "ours_cg": 0.559,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Trapezoidal fin set",
+   "type": "trapezoid_fins",
+   "ours_kg": 0.008905953960532929,
+   "or_kg": 0.02665872,
+   "ours_cg": 0.5199999999999999,
+   "or_instances": 3,
+   "ours_instances": 3
+  },
+  {
+   "name": "Launch lug",
+   "type": "launch_lug",
+   "ours_kg": 0.0004486194309326225,
+   "or_kg": 0.00044861943093262263,
+   "ours_cg": 0.52,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Body tube",
+   "type": "body_tube",
+   "ours_kg": 0.004101663368526841,
+   "or_kg": 0.004101663368526835,
+   "ours_cg": 0.52,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Booster stage",
+   "type": "stage",
+   "ours_kg": 0.0,
+   "or_kg": 0.0,
+   "ours_cg": null,
+   "or_instances": 1,
+   "ours_instances": 1
+  }
+ ],
+ "Tube fin rocket.ork": [
+  {
+   "name": "Nose cone",
+   "type": "nose_cone",
+   "ours_kg": 0.007103684526304104,
+   "or_kg": 0.007103566628689194,
+   "ours_cg": 0.07580487581503847,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Shock Cord",
+   "type": "shock_cord",
+   "ours_kg": 0.0021945599999999995,
+   "or_kg": 0.0021945599999999995,
+   "ours_cg": 0.148263,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Parachute kit, plastic, 12 in., PN 85564",
+   "type": "parachute",
+   "ours_kg": 0.002318202109265932,
+   "or_kg": 0.002318202109265932,
+   "ours_cg": 0.18919789411518198,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Engine Block",
+   "type": "engine_block",
+   "ours_kg": 0.0012804302699891443,
+   "or_kg": 0.0012804302699891443,
+   "ours_cg": 0.510413,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Tube fin set",
+   "type": "tube_fins",
+   "ours_kg": 0.010375880412483374,
+   "or_kg": 0.06225528247490024,
+   "ours_cg": 0.538988,
+   "or_instances": 6,
+   "ours_instances": 6
+  },
+  {
+   "name": "Launch Lug",
+   "type": "launch_lug",
+   "ours_kg": 0.00015290836869532993,
+   "or_kg": 0.00015290836869532993,
+   "ours_cg": 0.45008799999999993,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Body tube",
+   "type": "body_tube",
+   "ours_kg": 0.010375880412483407,
+   "or_kg": 0.01037588041248341,
+   "ours_cg": 0.348488,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Sustainer",
+   "type": "stage",
+   "ours_kg": 0.0,
+   "or_kg": 0.0,
+   "ours_cg": null,
+   "or_instances": 1,
+   "ours_instances": 1
+  }
+ ],
+ "Two stage high power rocket.ork": [
+  {
+   "name": "Nose Cone",
+   "type": "nose_cone",
+   "ours_kg": 0.09851248730567679,
+   "or_kg": 0.09851095655740519,
+   "ours_cg": 0.20217553073723157,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Bulkhead",
+   "type": "bulkhead",
+   "ours_kg": 0.024988550470865158,
+   "or_kg": 0.024988550470865158,
+   "ours_cg": 0.49926874999999993,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Tube Coupler",
+   "type": "tube_coupler",
+   "ours_kg": 0.02738067321294616,
+   "or_kg": 0.02738067321294616,
+   "ours_cg": 0.43814999999999993,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Payload Bay",
+   "type": "body_tube",
+   "ours_kg": 0.026085974742203425,
+   "or_kg": 0.026085974742203425,
+   "ours_cg": 0.36195,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Sustainer Main",
+   "type": "parachute",
+   "ours_kg": 0.07068321139242004,
+   "or_kg": 0.07068321139242004,
+   "ours_cg": 0.6159499999999999,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Sustainer Forward Airframe",
+   "type": "body_tube",
+   "ours_kg": 0.14782052353915276,
+   "or_kg": 0.14782052353915243,
+   "ours_cg": 0.61595,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Bulkhead",
+   "type": "bulkhead",
+   "ours_kg": 0.024988550470865158,
+   "or_kg": 0.024988550470865158,
+   "ours_cg": 0.74058145,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Bulkhead",
+   "type": "bulkhead",
+   "ours_kg": 0.02409957580552754,
+   "or_kg": 0.02409957580552754,
+   "ours_cg": 0.74533125,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Tube Coupler",
+   "type": "tube_coupler",
+   "ours_kg": 0.09996432859377828,
+   "or_kg": 0.09996432859377828,
+   "ours_cg": 0.84455,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Bulkhead",
+   "type": "bulkhead",
+   "ours_kg": 0.02409957580552754,
+   "or_kg": 0.02409957580552754,
+   "ours_cg": 0.94376875,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Bulkhead",
+   "type": "bulkhead",
+   "ours_kg": 0.024988550470865158,
+   "or_kg": 0.024988550470865158,
+   "ours_cg": 0.94851855,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Tube Coupler",
+   "type": "tube_coupler",
+   "ours_kg": 0.04380907714071385,
+   "or_kg": 0.04380907714071385,
+   "ours_cg": 0.84455,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Rail Button",
+   "type": "rail_button",
+   "ours_kg": 0.0016531801959055743,
+   "or_kg": 0.0033063603918111477,
+   "ours_cg": 1.06553,
+   "or_instances": 2,
+   "ours_instances": 2
+  },
+  {
+   "name": "Sustainer Switch Band",
+   "type": "body_tube",
+   "ours_kg": 0.008695324914067808,
+   "or_kg": 0.008695324914067793,
+   "ours_cg": 0.84455,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Sustainer Drogue",
+   "type": "parachute",
+   "ours_kg": 0.007223770154713335,
+   "or_kg": 0.007223770154713335,
+   "ours_cg": 1.04775,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Sustainer Aft Airframe",
+   "type": "body_tube",
+   "ours_kg": 0.13042987371101716,
+   "or_kg": 0.13042987371101694,
+   "ours_cg": 1.04775,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Bulkhead",
+   "type": "bulkhead",
+   "ours_kg": 0.02573249110415464,
+   "or_kg": 0.02573249110415464,
+   "ours_cg": 1.1390376,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Tube Coupler",
+   "type": "tube_coupler",
+   "ours_kg": 0.026011639552298852,
+   "or_kg": 0.026011639552298852,
+   "ours_cg": 1.196975,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Centering Ring",
+   "type": "centering_ring",
+   "ours_kg": 0.012160697768981566,
+   "or_kg": 0.012160697768981566,
+   "ours_cg": 1.2604749999999998,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Trapezoidal Fin Set",
+   "type": "trapezoid_fins",
+   "ours_kg": 0.11164276260112499,
+   "or_kg": 0.33492828780337497,
+   "ours_cg": 1.3379686714347634,
+   "or_instances": 3,
+   "ours_instances": 3
+  },
+  {
+   "name": "Centering Ring",
+   "type": "centering_ring",
+   "ours_kg": 0.01378190169528481,
+   "or_kg": 0.01378190169528481,
+   "ours_cg": 1.2604749999999998,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Centering Ring",
+   "type": "centering_ring",
+   "ours_kg": 0.01378190169528481,
+   "or_kg": 0.01378190169528481,
+   "ours_cg": 1.323975,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Sustainer Motor Mount",
+   "type": "inner_tube",
+   "ours_kg": 0.022716880298639556,
+   "or_kg": 0.022716880298639556,
+   "ours_cg": 1.3366749999999998,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Inner Tube",
+   "type": "inner_tube",
+   "ours_kg": 0.04196319776567552,
+   "or_kg": 0.04196319776567552,
+   "ours_cg": 1.3366749999999998,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Centering Ring",
+   "type": "centering_ring",
+   "ours_kg": 0.012160697768981566,
+   "or_kg": 0.012160697768981566,
+   "ours_cg": 1.4128749999999999,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Sustainer Fin Section",
+   "type": "body_tube",
+   "ours_kg": 0.06086727439847467,
+   "or_kg": 0.0608672743984746,
+   "ours_cg": 1.3271499999999998,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Sustainer",
+   "type": "stage",
+   "ours_kg": 0.0,
+   "or_kg": 0.0,
+   "ours_cg": null,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Centering Ring",
+   "type": "centering_ring",
+   "ours_kg": 0.012160697768981566,
+   "or_kg": 0.012160697768981566,
+   "ours_cg": 1.4192249999999997,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Tube Coupler",
+   "type": "tube_coupler",
+   "ours_kg": 0.05945755962003557,
+   "or_kg": 0.05945755962003557,
+   "ours_cg": 1.3969999999999998,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Tube Coupler",
+   "type": "tube_coupler",
+   "ours_kg": 0.03609039595249115,
+   "or_kg": 0.03609039595249115,
+   "ours_cg": 1.3969999999999998,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Inner Tube",
+   "type": "inner_tube",
+   "ours_kg": 0.013428223285016165,
+   "or_kg": 0.013428223285016165,
+   "ours_cg": 1.44145,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Centering Ring",
+   "type": "centering_ring",
+   "ours_kg": 0.012160697768981566,
+   "or_kg": 0.012160697768981566,
+   "ours_cg": 1.4636749999999996,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Bulkhead",
+   "type": "bulkhead",
+   "ours_kg": 0.024988550470865158,
+   "or_kg": 0.024988550470865158,
+   "ours_cg": 1.4692312499999998,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Bulkhead",
+   "type": "bulkhead",
+   "ours_kg": 0.02409957580552754,
+   "or_kg": 0.02409957580552754,
+   "ours_cg": 1.5863887499999998,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Tube Coupler",
+   "type": "tube_coupler",
+   "ours_kg": 0.0936004278763988,
+   "or_kg": 0.0936004278763988,
+   "ours_cg": 1.5276448999999999,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Bulkhead",
+   "type": "bulkhead",
+   "ours_kg": 0.024988550470865158,
+   "or_kg": 0.024988550470865158,
+   "ours_cg": 1.5914687499999998,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Tube Coupler",
+   "type": "tube_coupler",
+   "ours_kg": 0.02738067321294616,
+   "or_kg": 0.02738067321294616,
+   "ours_cg": 1.5303499999999999,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Rail Button",
+   "type": "rail_button",
+   "ours_kg": 0.0016531801959055743,
+   "or_kg": 0.0033063603918111477,
+   "ours_cg": 1.7334399999999999,
+   "or_instances": 2,
+   "ours_instances": 2
+  },
+  {
+   "name": "Interstage",
+   "type": "body_tube",
+   "ours_kg": 0.026085974742203425,
+   "or_kg": 0.026085974742203425,
+   "ours_cg": 1.4541499999999998,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Booster Chute",
+   "type": "parachute",
+   "ours_kg": 0.02499364061885334,
+   "or_kg": 0.02499364061885334,
+   "ours_cg": 1.6827499999999997,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Booster airframe",
+   "type": "body_tube",
+   "ours_kg": 0.13042987371101716,
+   "or_kg": 0.13042987371101694,
+   "ours_cg": 1.68275,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Bulkhead",
+   "type": "bulkhead",
+   "ours_kg": 0.024988550470865158,
+   "or_kg": 0.024988550470865158,
+   "ours_cg": 1.77403125,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Tube Coupler",
+   "type": "tube_coupler",
+   "ours_kg": 0.026011639552298852,
+   "or_kg": 0.026011639552298852,
+   "ours_cg": 1.831975,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Centering Ring",
+   "type": "centering_ring",
+   "ours_kg": 0.027357336272007194,
+   "or_kg": 0.027357336272007194,
+   "ours_cg": 1.8954749999999998,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Booster motor mount",
+   "type": "inner_tube",
+   "ours_kg": 0.022716880298639556,
+   "or_kg": 0.022716880298639556,
+   "ours_cg": 1.9716749999999998,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Centering Ring",
+   "type": "centering_ring",
+   "ours_kg": 0.027357336272007194,
+   "or_kg": 0.027357336272007194,
+   "ours_cg": 2.047875,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Trapezoidal Fin Set",
+   "type": "trapezoid_fins",
+   "ours_kg": 0.12900367344374994,
+   "or_kg": 0.3870110203312498,
+   "ours_cg": 1.972821019790282,
+   "or_instances": 3,
+   "ours_instances": 3
+  },
+  {
+   "name": "Booster fin section",
+   "type": "body_tube",
+   "ours_kg": 0.06086727439847467,
+   "or_kg": 0.0608672743984746,
+   "ours_cg": 1.9621499999999998,
+   "or_instances": 1,
+   "ours_instances": 1
+  },
+  {
+   "name": "Booster",
+   "type": "stage",
+   "ours_kg": 0.0,
+   "or_kg": 0.0,
+   "ours_cg": null,
+   "or_instances": 1,
+   "ours_instances": 1
+  }
+ ],
+ "ci": {
+  "run_id": "51577738529",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "837e149dfb3efb7419fc375cb35dc3cda38d858f",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}

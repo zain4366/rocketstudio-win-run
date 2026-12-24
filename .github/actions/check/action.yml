@@ -1,0 +1,40 @@
+name: Check
+description: Python, the page driver and the packager, one job of tools/ci/win_check.py, its records to a branch of their own
+inputs:
+  id: {required: true, description: name of the job and of its results branch}
+  args: {required: true, description: arguments of win_check.py}
+  records: {required: false, default: '', description: the branch for its records if not t23/results-<id>}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v6
+      with:
+        python-version: '3.12.10'
+        cache: pip
+        cache-dependency-path: engine/requirements*.txt
+    - name: Tauri CLI and playwright-core (the versions of the laptop rounds)
+      shell: pwsh
+      run: |
+        npm install --prefix "$env:RUNNER_TEMP\node" --no-audit --no-fund --ignore-scripts playwright-core@1.58.2 "@tauri-apps/cli@2.12.4"
+        "PLAYWRIGHT_CORE=$env:RUNNER_TEMP\node\node_modules\playwright-core" >> $env:GITHUB_ENV
+        "TAURI_CLI=$env:RUNNER_TEMP\node\node_modules\.bin\tauri.cmd" >> $env:GITHUB_ENV
+    - name: Check
+      id: check
+      shell: bash
+      env:
+        CARRY: ${{ runner.temp }}/carry
+        PYTHONIOENCODING: utf-8
+      run: python tools/ci/win_check.py ${{ inputs.args }} --work "$RUNNER_TEMP/w"
+    - name: Records to their own branch
+      if: always()
+      shell: bash
+      run: |
+        mkdir -p "$RUNNER_TEMP/w/out" && cd "$RUNNER_TEMP/w/out"
+        echo "${{ steps.check.outcome }}" > status.txt
+        export GIT_INDEX_FILE="$RUNNER_TEMP/records.index" GIT_DIR="$GITHUB_WORKSPACE/.git" GIT_WORK_TREE="$PWD"
+        export GIT_AUTHOR_NAME="github-actions[bot]" GIT_AUTHOR_EMAIL="41898282+github-actions[bot]@users.noreply.github.com"
+        export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
+        git -c core.autocrlf=false add -A -f .
+        c=$(git commit-tree "$(git write-tree)" -m "${{ inputs.id }}: run $GITHUB_RUN_ID (${{ steps.check.outcome }})")
+        branch="${{ inputs.records }}"
+        git push -f origin "$c:refs/heads/${branch:-${GITHUB_REF_NAME%%/*}/results-${{ inputs.id }}}"

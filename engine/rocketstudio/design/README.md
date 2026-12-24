@@ -22,6 +22,15 @@ Rocket model (T11; ADR-011) and the Rocket Designer's engine (T13; ADR-013). SI 
 - `live.py` (T13) DES-09, DES-10, QA-04 the live mass, CG, CP, margin and apogee estimate
 - `module.py` the design module's solver, a pipeline provider from T13 (depends on motor_library when the rocket has a
   motor mount)
-- `cli.py` (T13) `python -m rocketstudio design import|mass`
+- `cli.py` (T13) `python -m rocketstudio design import|mass`; T24 adds `export`
 
-Later: T24 (3-D view, textures and decals, other formats, user presets).
+T24 (ADR-024):
+- `mesh.py` one closed triangle mesh per part from the same shapes as the mass; `meshfiles.py` STL and OBJ; `scene3d.py` what the 3-D
+  page draws, a mesh sent once per content
+- `interchange.py` what both exchange formats share: safe XML reading with limits, the report that names every loss;
+  `rocksim.py` `.rkt`, `rasaero.py` `.CDX1`, each read and written
+- `aids.py` DES-11 fins for a margin, a vehicle around a motor, a vehicle for an apogee: proposals, applied as one undo step
+- `build.py` DES-14 to DES-16 budgets, margins, iterations, parts list, checklist and log
+- `drawings.py` STR-07 what is drawn (fin, nose, wrap, rings, guide, flat pattern, side view); `drawfiles.py` SVG, DXF and the 1:1 PDF
+
+Later: a photo studio, `.ork` export, user presets (PLAN 15).

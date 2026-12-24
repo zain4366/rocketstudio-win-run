@@ -1,0 +1,11 @@
+{
+  "jar": "tools/or_aero_reference/dist/or_aero_reference.jar",
+  "jar_sha256": "21e83015eb1bb6ee056d8f482f88b5852c3688b7bbb804efbb6b4666c7dbf75b",
+  "sources": {
+    "tools/or_aero_reference/src/ORAeroReference.java": "96c91dfc07182f024704197c7b3cfd2b7f5c7d75315ade1e5b55740ea5edd881"
+  },
+  "javac": "javac 21.0.12.1",
+  "release": 17,
+  "compiled_against": "OpenRocket-24.12.jar (release asset of github.com/openrocket/openrocket, release-24.12)",
+  "licence": "GPL-3.0-or-later (calls OpenRocket's API); dev-only, never shipped"
+}

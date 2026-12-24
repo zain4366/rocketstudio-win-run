@@ -89,6 +89,7 @@ def test_DES_13_import_geometry_materials_overrides_motors_recovery():
     assert flat["Nose"]["shape"] == "ogive" and flat["Nose"]["aft_radius_auto"] and flat["Nose"]["aft_shoulder"]["capped"]
     assert flat["Body"]["outer_radius_m"] == 0.0125 and flat["Body"]["overrides"]["mass_kg"] == 0.05
     assert flat["Fins"]["cant_rad"] == pytest.approx(math.radians(1.5)) and flat["Fins"]["cross_section"] == "rounded"
+    assert flat["Fins"]["appearance"] == {"color": "#010203", "opacity": 1.0} and flat["Body"]["appearance"]["color"] == ""
     assert flat["Fins"]["tab"]["position"]["method"] == "middle" and flat["Fins"]["tab"]["height"] == 0.005
     assert flat["Chute"]["material"] == {"name": "Ripstop nylon", "type": "surface", "density": 0.067, "source": "imported from .ork"}
     assert flat["Chute"]["deploy"] == {"event": "apogee", "altitude_m": 200.0, "delay_s": 1.5}
@@ -167,7 +168,8 @@ def test_RQ12_coverage_table_statuses():
     t = ork.coverage_table()
     assert t["trapezoidfinset/cant"]["status"] == "used" and t["parachute/spillholediameter"]["status"] == "unsupported"
     assert all(v["status"] in ("used", "read-only", "ignored", "unsupported") for v in t.values())
-    assert ork.status("bodytube", "appearance/paint@red")[0] == "ignored"
+    assert ork.status("bodytube", "appearance/paint@red")[0] == "read-only"           # T24: the views' colour
+    assert ork.status("bodytube", "appearance/decal@name")[0] == "ignored"
     assert ork.status("bodytube", "mystery")[0] == "unsupported"
 
 
