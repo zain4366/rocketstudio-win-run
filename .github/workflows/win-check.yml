@@ -1,13 +1,14 @@
-# The checks of tasks 1 to 24 that need Windows. Runs for pushes to the branches t23/run-* and t24/run-*, each task its own. "[ci: tests-1 build]" in the pushed commit's
+# The checks of tasks 1 to 25 that need Windows. Runs for pushes to the branches t23/run-*, t24/run-*, t25/run-* and t21a/run-*, each task its own. "[ci: tests-1 build]" in the pushed commit's
 # message runs only the jobs it names; without it, all of them run. The jobs after "build" need it in the same run, or
 # "[installer: <run id>]" for the installer that an earlier run built (kept there for 3 days). "[up to: 20]" is for a task's own code
 # without the later tasks: it leaves out their jobs and measures T5, T8, T11, T12 and T19 too, whose laptop results belong to the combined code.
-# Each job's records go to the branch t<n>/results-<job>, those of a run "up to" a task to t<n>/t<task>-results-<job>. T24's own
-# jobs run when they are named or with "[up to: 24]".
+# Each job's records go to the branch t<n>/results-<job>, those of a run "up to" a task to t<n>/t<task>-results-<job>. The own
+# jobs of T24 and T25 run when they are named or with "[up to: 24]" and "[up to: 25]"; those of T21a
+# when they are named.
 name: Windows check
 on:
   push:
-    branches: ['t23/run-*', 't24/run-*']
+    branches: ['t23/run-*', 't24/run-*', 't25/run-*', 't21a/run-*']
 permissions:
   contents: write
   actions: read
@@ -41,14 +42,19 @@ jobs:
                             job("pages-c", "pages --tasks 20,21,22,23", 120), job("capture-a", "capture --tasks 2,3,6,10,14", 90),
                             job("capture-b", "capture --tasks 15,16,17,18,23", 90), job("launches", "launches", 60), job("clean", "clean", 60)]}
           # only when asked for by name
-          extra = {"measure": [job(f"repeat-{k}", "repeat --tasks 21.mc06", 90) for k in (1, 2, 3, 4)] + [job("t24-measure", "measure --tasks 24", 45)],
+          extra = {"measure": [job(f"repeat-{k}", "repeat --tasks 21.mc06", 90) for k in (1, 2, 3, 4)] + [job("t24-measure", "measure --tasks 24", 45), job("t25-measure", "measure --tasks 25", 60),
+                              job("t21a-measure", "measure --tasks 21a,5,8,9", 75), job("t21a-openmotor", "openmotor --tasks 21a", 45)],
                    "installed": [job("page-t21", "pages --tasks 21", 60), job("t24-pages", "pages --tasks 24,13,22,23", 90),
-                                 job("page-t24", "pages --tasks 24", 60)]}
+                                 job("page-t24", "pages --tasks 24", 60), job("page-t25", "pages --tasks 25", 90), job("capture-t25", "capture --tasks 25", 60),
+                                 job("page-t21a", "pages --tasks 21a", 60), job("t21a-near-a", "pages --tasks 9,20,21", 90), job("t21a-near-b", "pages --tasks 14,25", 90)]}
           last = re.search(r"\[up to: *(\d+)\]", os.environ["MSG"])
           own = os.environ["GITHUB_REF_NAME"].split("/")[0]
           if last and int(last[1]) >= 24:
               for g in groups:
                   groups[g] += [j for j in extra.get(g, []) if j["id"] in ("t24-measure", "page-t24")]
+          if last and int(last[1]) >= 25:
+              for g in groups:
+                  groups[g] += [j for j in extra.get(g, []) if j["id"] in ("t25-measure", "page-t25", "capture-t25")]
           if last:
               groups["measure"] += [job("measure-f", "measure --tasks 5,19", 90), job("measure-g", "measure --tasks 8,11,12", 90)]
               for g, js in groups.items():
@@ -58,14 +64,14 @@ jobs:
                           j["args"] += " --tasks 8,21"
                       if "--tasks" in j["args"]:
                           head, ts = j["args"].split("--tasks ")
-                          ts = [t for t in ts.split(",") if int(t) <= int(last[1]) and ((g, t) != ("measure", "3") or int(last[1]) >= 24)]     # T3's laptop results are in date before T24
+                          ts = [t for t in ts.split(",") if int(t) <= int(last[1]) and not (t == "3" and g == "measure" and int(last[1]) < 22)]     # T22 changes T3's code
                           j["args"] = head + "--tasks " + ",".join(ts) if ts else ""
                   groups[g] = [j for j in js if j["args"]]
           m = re.search(r"\[ci:([^\]]*)\]", os.environ["MSG"])
           want = m.group(1).split() if m else None
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
               for g, js in groups.items():
-                  f.write(f"{g}={json.dumps([j for j in js if want is None or j['id'] in want] + [j for j in extra.get(g, []) if want and j['id'] in want])}\n")
+                  f.write(f"{g}={json.dumps([j for j in js if want is None or j['id'] in want] + [j for j in extra.get(g, []) if want and j['id'] in want and j not in js])}\n")
               f.write(f"build={'yes' if want is None or 'build' in want else 'no'}\n")
               earlier = re.search(r"\[installer: *(\d+)\]", os.environ["MSG"])
               f.write(f"from={earlier.group(1) if earlier else ''}\n")

@@ -146,9 +146,26 @@ class ProjectSession:
                 mods[m] = {"status": s, "why": state.explain(p, m, reg) if s == "stale" else [],
                            "title": spec.title if spec else m,
                            "has_solver": bool(spec and spec.solver is not None)}
+            for m, marks in self._plugin_marks(p, reg).items():
+                mods[m]["marks"] = marks
             return {"name": p.project.name, "path": self.path, "dirty": self.dirty, "mode": p.settings.mode,
                     "modules": mods, "undo": len(self._undo), "redo": len(self._redo),
                     "revision": self.revision, "default_dir": default_dir()}
+
+    @staticmethod
+    def _plugin_marks(p: Any, reg: Any) -> dict[str, list[str]]:
+        """T25 (FLT-16): "modified by plugin ..." for the modules whose results came from a flight with plugins, or stand on one. Only present
+        when there is one."""
+        from ..plugins import marks_of
+        own = {m: x for m, r in p.results.items() if (x := marks_of(r.values))}
+        out = dict(own)
+        if own:
+            for m, r in p.results.items():
+                if m not in own and r.status == "solved" and m in reg:
+                    got = [x for u in reg.deps_of(p, m) for x in own.get(u, [])]
+                    if got:
+                        out[m] = list(dict.fromkeys(got))
+        return out
 
     def module(self, mid: str) -> dict[str, Any]:
         from ..core import state
@@ -172,6 +189,18 @@ class ProjectSession:
         from ..core.schema import new_project
         with self._lock:
             self._replace(new_project(str(name or "Untitled")[:200]), None)
+            return self.status()
+
+    def start_with(self, modules: dict, reports: dict | None) -> dict:
+        """T25 (SET-03, SET-04, SET-08): the user's defaults as ordinary inputs of the project just made; no undo step and nothing unsaved."""
+        from ..core.schema import ModuleData
+        reg = self._reg()
+        with self._lock:
+            p = self._ensure()
+            p.modules = {m: ModuleData(inputs=copy.deepcopy(modules[m])) for m in sorted(modules, key=reg.sort_key)}
+            if reports:
+                p.settings = p.settings.model_copy(update={"fly_day": {"reports": copy.deepcopy(reports)}})
+            self.revision += 1
             return self.status()
 
     def open_text(self, text: str, filename: str = "") -> dict:
@@ -353,7 +382,7 @@ class ProjectSession:
             return copy.deepcopy(new)
 
     # ------------------------------------------------------------------ T17 fly day
-    FLY_DAY_KEYS = ("card", "cert", "reports")
+    FLY_DAY_KEYS = ("card", "cert", "reports", "irec", "fmea", "packs")           # the last three: T25
 
     def fly_day(self) -> dict:
         """T17: the project's fly-day settings ({card, cert, reports}); {} when none are set."""

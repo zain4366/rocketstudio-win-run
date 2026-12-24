@@ -50,6 +50,17 @@ def worker_argv(name: str) -> list[str]:
     return [sys.executable, "-m", "rocketstudio.api", "--worker", name]
 
 
+def worker_env() -> dict[str, str]:
+    """The environment of an engine worker: this process's own without the app's token, and in a development tree with the engine on the path."""
+    env = dict(os.environ)
+    env.pop("ROCKETSTUDIO_TOKEN", None)
+    env.update(PYTHONUNBUFFERED="1", MPLBACKEND="Agg", PYTHONIOENCODING="utf-8")
+    if not is_frozen():
+        eng = str(REPO / "engine")
+        env["PYTHONPATH"] = eng + (os.pathsep + env["PYTHONPATH"] if env.get("PYTHONPATH") else "")
+    return env
+
+
 def configure_frozen_env(environ: MutableMapping[str, str] | None = None) -> None:
     """Point CEA and the data library at the bundle (T1 notes; ADR-002 decision 4).
 

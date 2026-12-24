@@ -44,7 +44,7 @@ export const PAGES = {
   // T17: Simple flight wizard (CERT-07), Certification (UX-CE1, CE2), Flight Card (UX-FC1)
   simple: { title: "Simple flight wizard", icon: "target", kind: "simple", task: "T17", tabs: [], primary: null },
   certification: { title: "Certification & Competition", icon: "badge-check", kind: "certification", task: "T17",
-    tabs: ["Level", "Checklist", "Documents"], primary: null },
+    tabs: ["Level", "Checklist", "Documents", "IREC checks", "FMEA", "Document packs"], primary: null },
   "flight-card": { title: "Flight Card", icon: "clipboard-check", kind: "flight_card", task: "T17", tabs: ["Card", "Print preview"], primary: null },
   flowfield: { title: "Flowfield Studio", icon: "waves-horizontal", modules: ["cfd"], task: "T28", engine: "gpu",
     tabs: ["Field", "Residuals", "Export"], primary: "Start CFD", simple: false },
@@ -52,7 +52,9 @@ export const PAGES = {
   // T17 builds the Design diff tab (UX-DF1); the runs table and correlogram arrive with T31
   explorer: { title: "Explorer & Provenance", icon: "archive", kind: "explorer", task: "T31", tabs: ["Runs", "Correlogram", "Design diff"],
     primary: null, simple: false },
-  settings: { title: "Settings", icon: "settings", kind: "settings" },
+  // T25: the tabs of Settings are the sections of its list (UX-SE1), those of Certification that T25 adds stand behind T17's
+  settings: { title: "Settings", icon: "settings", kind: "settings", tabs: ["Appearance", "Units", "Solvers", "Launch site defaults", "Libraries & data folder", "Online data", "GPU", "Reports",
+    "Safety checks", "Plugins", "AI agents", "Shortcuts", "Advanced"] },
   help: { title: "Help", icon: "circle-question-mark", kind: "help", task: "T17", tabs: ["Docs", "Glossary", "Validation", "About", "Tutorials"], primary: null },
   // hidden pages: reachable by address or shortcut, not listed in the sidebar
   gallery: { title: "UI gallery", icon: "layers", kind: "gallery", hidden: true },

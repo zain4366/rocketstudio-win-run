@@ -3,10 +3,13 @@
 Light theme always (UI_SPEC 5.16 RP1), A4 or Letter, Inter and JetBrains Mono embedded as TrueType subsets (the UI's own faces,
 OFL-1.1, bundled in reports/fonts), plots as vector drawings (reports.plots), tables split cleanly across pages with their header
 row repeated, a footer with the project name, the report, and "Page x / y" on every page (UX-RP3). Nothing is read from outside
-the app and nothing is fetched: the fonts are local files and no image is placed.
+the app and nothing is fetched: the fonts are local files and the only image is the user's logo (SET-08), kept in the settings.
 
 The writer records the page every number lands on (Num.page), so the manifest says where to find each number in the PDF and the
 preview can place it on the same page (verify_T17 R1, R2).
+
+T25: a report of several parts starts each on a new page; a list of contents is printed with the pages the parts land on (the
+document is laid out again until those numbers stand still); a flight changed by a plugin is marked at the top of every page.
 """
 
 from __future__ import annotations
@@ -17,7 +20,7 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 from .doc import Document, Num
-from . import plots
+from . import pictures, plots
 
 FONT_DIR = Path(__file__).resolve().parent / "fonts"
 SANS, SANS_B, MONO, MONO_B = "RS-Sans", "RS-Sans-SemiBold", "RS-Mono", "RS-Mono-Medium"
@@ -67,15 +70,61 @@ def _runs_xml(runs, mono_bold: bool = False) -> tuple[str, list[Num]]:
     return "".join(parts), nums
 
 
+PASSES = 5                                # layouts tried until the contents name the right pages (two are enough in practice)
+
+
 def write(doc: Document) -> tuple[bytes, int]:
-    """Build the PDF. Returns (bytes, pages). Sets Num.page on every number and _page on blocks and sections."""
+    """Build the PDF. Returns (bytes, pages). Sets Num.page on every number and _page on blocks, sections and parts."""
+    rows = [r for s in doc.sections for b in s.blocks if b.type == "contents" for r in b.data["rows"]]
+    for _ in range(PASSES):
+        out = _write(doc)
+        now = [str(getattr(r["of"], "_page", 0)) for r in rows]
+        if now == [r["num"].text for r in rows]:
+            return out
+        for r, t in zip(rows, now):
+            r["num"].text = t
+        _forget_pages(doc)
+    raise RuntimeError("the contents did not settle")                                            # a page number that moves its own page
+
+
+def _forget_pages(doc: Document) -> None:
+    doc.fmt.nums = [n for n in doc.fmt.nums if not n.key.startswith(("footer.", "mark.p"))]      # written while drawing: written again
+    for n in doc.fmt.nums:
+        n.page = 0
+    for x in [*doc.sections, *doc.parts()]:
+        x._page = 0
+    for s in doc.sections:
+        for b in s.blocks:
+            b.data.pop("_page", None)
+
+
+def _logo(doc: Document, st: dict):
+    """The user's logo (SET-08) as a flowable at most 45 mm by 18 mm, or None. A picture that cannot be read is left out."""
+    if not doc.logo:
+        return None
+    import base64
+    from reportlab.lib.units import mm
+    from reportlab.lib.utils import ImageReader
+    from reportlab.platypus import Image
+    try:
+        raw = base64.b64decode(doc.logo.split(",", 1)[1])
+        w, h = ImageReader(io.BytesIO(raw)).getSize()
+        k = min(45 * mm / w, 18 * mm / h)
+        im = Image(io.BytesIO(raw), width=w * k, height=h * k)
+    except Exception:  # noqa: BLE001 - a broken picture must not cost the user the report
+        return None
+    im.hAlign = "LEFT"
+    return im
+
+
+def _write(doc: Document) -> tuple[bytes, int]:
     register_fonts()
     from reportlab.lib.colors import HexColor
     from reportlab.lib.pagesizes import A4, LETTER
     from reportlab.lib.styles import ParagraphStyle
     from reportlab.lib.units import mm
     from reportlab.pdfgen.canvas import Canvas
-    from reportlab.platypus import (BaseDocTemplate, Flowable, Frame, KeepTogether, PageTemplate, Paragraph, Spacer, Table,
+    from reportlab.platypus import (BaseDocTemplate, CondPageBreak, Flowable, Frame, KeepTogether, PageBreak, PageTemplate, Paragraph, Spacer, Table,
                                     TableStyle)
 
     size = LETTER if doc.page_size == "Letter" else A4
@@ -83,10 +132,11 @@ def write(doc: Document) -> tuple[bytes, int]:
     st = {
         "title": ParagraphStyle("t", fontName=SANS_B, fontSize=18, leading=22, textColor=HexColor(INK), spaceAfter=2),
         "subtitle": ParagraphStyle("st", fontName=SANS, fontSize=10.5, leading=14, textColor=HexColor(MUTED), spaceAfter=8),
-        "h": ParagraphStyle("h", fontName=SANS_B, fontSize=12.5, leading=16, textColor=HexColor(INK), spaceBefore=10, spaceAfter=4, keepWithNext=1),
+        "part": ParagraphStyle("p", fontName=SANS_B, fontSize=15.5, leading=20, textColor=HexColor(ACCENT), spaceAfter=4),
+        "h": ParagraphStyle("h", fontName=SANS_B, fontSize=12.5, leading=16, textColor=HexColor(INK), spaceBefore=10, spaceAfter=4),
         "body": ParagraphStyle("b", fontName=SANS, fontSize=9.2, leading=12.5, textColor=HexColor(INK)),
         "small": ParagraphStyle("s", fontName=SANS, fontSize=8, leading=10.5, textColor=HexColor(INK)),
-        "group": ParagraphStyle("g", fontName=SANS_B, fontSize=9, leading=12, textColor=HexColor(ACCENT), spaceBefore=4, keepWithNext=1),
+        "group": ParagraphStyle("g", fontName=SANS_B, fontSize=9, leading=12, textColor=HexColor(ACCENT), spaceBefore=4),
         "muted": ParagraphStyle("m", fontName=SANS, fontSize=8, leading=10.5, textColor=HexColor(MUTED)),
         "cell": ParagraphStyle("c", fontName=SANS, fontSize=8.6, leading=11, textColor=HexColor(INK)),
         "head": ParagraphStyle("hd", fontName=SANS_B, fontSize=8.2, leading=10.5, textColor=HexColor(INK)),
@@ -127,7 +177,7 @@ def write(doc: Document) -> tuple[bytes, int]:
             super().__init__()
             self.spec = spec
             self.d = plots.drawing(spec, SANS, MONO)
-            self._rs_nums = [t["num"] for ax in ("x", "y") for t in spec["ticks"][ax]]
+            self._rs_nums = [t["num"] for ax in ("x", "y") for t in spec["ticks"][ax]] + list(spec.get("_legend") or [])
 
         def wrap(self, aw, ah):
             self.scale = min(1.0, aw / self.d.width)
@@ -138,6 +188,39 @@ def write(doc: Document) -> tuple[bytes, int]:
             self.canv.scale(self.scale, self.scale)
             self.d.drawOn(self.canv, 0, 0)
             self.canv.restoreState()
+
+    class PictureFlowable(Flowable):
+        def __init__(self, spec):
+            super().__init__()
+            self.d = pictures.drawing(spec, SANS_B)
+
+        def wrap(self, aw, ah):
+            self.scale = min(1.0, aw / self.d.width)
+            return self.d.width * self.scale, self.d.height * self.scale
+
+        draw = PlotFlowable.draw
+
+    def _no_orphans(items: list) -> list:
+        """Headings stay with what they head. Reportlab's own keepWithNext moves a long table to the next page whole and leaves its
+        heading behind; so a heading joins a plot's or a drawing's block, and before a table or a text it starts a new page when
+        less than a few lines would fit under it."""
+        done, run, heads = [], [], 0
+        for x in items:
+            if isinstance(x, Marker) or getattr(x, "style", None) in (st["part"], st["h"], st["group"]):
+                run.append(x)
+                heads += not isinstance(x, Marker)
+            elif heads and isinstance(x, Spacer):
+                run.append(x)
+            elif not heads:
+                done += [*run, x]
+                run = []
+            elif isinstance(x, KeepTogether):
+                done.append(KeepTogether([*run, *x._content]))
+                run, heads = [], 0
+            else:
+                done += [CondPageBreak(24 * heads + 88), *run, x]
+                run, heads = [], 0
+        return done + run
 
     class Marker(Flowable):
         """Zero-size flowable that records the page a block or section starts on."""
@@ -204,6 +287,12 @@ def write(doc: Document) -> tuple[bytes, int]:
             out += [tb, Spacer(1, 8)]
         elif t == "plot":
             out.append(KeepTogether([para([d["title"]], "head"), Spacer(1, 2), PlotFlowable(d), Spacer(1, 8)]))
+        elif t == "picture":
+            out.append(KeepTogether([para([d["title"]], "head"), Spacer(1, 2), PictureFlowable(d), Spacer(1, 6)]))
+        elif t == "contents":
+            tb = Table([[para(r["text"], "cell"), para([r["num"]], "cell")] for r in d["rows"]], colWidths=[0.9 * frame_w, 0.1 * frame_w], splitByRow=1)
+            tb.setStyle(TableStyle(base_tbl + [("LINEBELOW", (0, 0), (-1, -1), 0.3, HexColor(RULE))]))
+            out += [tb, Spacer(1, 6)]
         elif t == "callout":
             fill, edge = TONES.get(d.get("tone"), TONES["info"])
             tb = Table([[para(d["runs"], "small")]], colWidths=[frame_w])
@@ -225,7 +314,10 @@ def write(doc: Document) -> tuple[bytes, int]:
 
     story: list = []
     cv = doc.cover
-    story.append(para([doc.title], "title"))
+    logo = _logo(doc, st)
+    if logo is not None:
+        story += [logo, Spacer(1, 6)]
+    story.append(para([doc.fmt.label(doc.title, "footer.title") if any(ch.isdigit() for ch in doc.title) else doc.title], "title"))
     sub = [doc.subtitle] if not isinstance(doc.subtitle, list) else doc.subtitle
     story.append(para(sub, "subtitle"))
     meta_rows = [(k, v) for k, v in (doc.meta.get("rows") or [])]
@@ -234,11 +326,19 @@ def write(doc: Document) -> tuple[bytes, int]:
     if meta_rows:
         from .doc import Block
         story += block_flowables(Block("kv", {"rows": [(_l(a), _l(b)) for a, b in meta_rows], "cols": 2}))
+    part = None
     for s in doc.sections:
+        if s.part is not part:
+            part = s.part
+            if part is not None:
+                story += [PageBreak(), Marker(part), para([part.title], "part")]
         story.append(Marker(s))
-        story.append(para([s.title], "h"))
+        if not doc.repeats_part(s):
+            story.append(para([s.title], "h"))
         for b in s.blocks:
             story += block_flowables(b)
+
+    story = _no_orphans(story)
 
     pages_state: list = []
     fmt = doc.fmt
@@ -286,6 +386,14 @@ def write(doc: Document) -> tuple[bytes, int]:
             pg = fmt.label(f"Page {i} / {total}", f"footer.page.p{i}")
             pg.page = i
             self.drawRightString(w - 18 * mm, 10 * mm, pg.text)
+            if doc.marks:                                                      # T25 (FLT-16): on every page, never dropped for room
+                self.setFillColor(HexColor(TONES["warning"][1]))
+                for k, text in enumerate(doc.marks):
+                    n = fmt.label(text, f"mark.p{i}.{k}")
+                    n.page = i
+                    size = min(7.5, 7.5 * (w - 36 * mm) / max(1.0, self.stringWidth(text, SANS_B, 7.5)))
+                    self.setFont(SANS_B, size)
+                    self.drawRightString(w - 18 * mm, h - 8 * mm - 8.5 * k, text)
             self.restoreState()
 
     page_box = {"n": 0}
@@ -321,7 +429,7 @@ def write(doc: Document) -> tuple[bytes, int]:
             pending.clear()
 
     buf = io.BytesIO()
-    dt = Doc(buf, pagesize=size, leftMargin=18 * mm, rightMargin=18 * mm, topMargin=16 * mm, bottomMargin=20 * mm,
+    dt = Doc(buf, pagesize=size, leftMargin=18 * mm, rightMargin=18 * mm, topMargin=max(16 * mm, 11 * mm + 8.5 * len(doc.marks)), bottomMargin=20 * mm,
              title=doc.title, initialFontName=SANS)
     frame = Frame(dt.leftMargin, dt.bottomMargin, dt.width, dt.height, id="body", leftPadding=0, rightPadding=0, topPadding=0,
                   bottomPadding=0)

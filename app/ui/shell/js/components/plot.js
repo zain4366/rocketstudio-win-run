@@ -12,7 +12,9 @@ import { modal } from "./modal.js";
 import { dataTable } from "./table.js";
 import { toast } from "./toast.js";
 import { api } from "../api.js";
-import { onPrefs } from "../prefs.js";
+import { onPrefs, prefs } from "../prefs.js";
+import { csvHead } from "../project.js";
+import { contextMenu } from "./context_menu.js";
 
 const UPLOT_JS = new URL("../../vendor/uplot/uPlot.iife.min.js", import.meta.url).href;
 const UPLOT_CSS = new URL("../../vendor/uplot/uPlot.min.css", import.meta.url).href;
@@ -51,7 +53,7 @@ function niceTicks(min, max, n = 6) {
   return out;
 }
 
-const zoomNow = () => parseFloat(cssVar("--zoom")) || 1;
+const zoomNow = () => (parseFloat(cssVar("--zoom")) || 1) * (parseFloat(cssVar("--fs-k")) || 1);
 
 /** Tick labels: plain numbers, scientific notation when the axis spans |x| > 1e6 or < 1e-3
  *  (PLAN 8.2), e.g. "8.0e6", so tick text stays short. */
@@ -86,6 +88,7 @@ function seriesStyle(s, k) {
 /**
  * opts: {title, x: {label, unit, values}, y: {label, unit, log?}, series: [{label, values, role?, fill?}],
  *        height, syncKey, events: [{x, label, tone?, row?}], targets: [{y, label}], onHover(idx), id, filename}
+ * T21a (UX-SM9): y.include (values that the linear y axis always holds, such as limits drawn as targets).
  * T22 (UX-SR1, UX-SR2): y.size (a fixed width of the y axis in px, so two plots one above the other share their x axis),
  * band: {series: [i, j], above, below} (shades the area between two series, by their index in `series`: the CSS variable `above` where
  * i lies above j, `below` where it lies under it) and onView({host, left, width, min, max}) (the plotting area inside host and the x range, in CSS px).
@@ -116,7 +119,7 @@ export function plot(opts) {
       for (let a = 0; a < arr.length; a += 4000) {
         const chunk = arr.slice(a, a + 4000);
         try {
-          const res = await api.post("/v1/units/format", { items: chunk.map((v) => (Number.isFinite(v) ? { format: "number", value: v, sig: 4 } : { format: "number", value: 0 })) });
+          const res = await api.post("/v1/units/format", { items: chunk.map((v) => (Number.isFinite(v) ? { format: "number", value: v, sig: 4, ...(prefs.decimals >= 0 ? { decimals: prefs.decimals } : {}) } : { format: "number", value: 0 })) });
           res.items.forEach((r, k) => { out[a + k] = Number.isFinite(chunk[k]) ? r.text : "—"; });
         } catch (_) { return; }
         if (state.destroyed) return;
@@ -129,24 +132,27 @@ export function plot(opts) {
     if (state.u) { state.u.destroy(); state.u = null; }
     const W = Math.max(200, host.clientWidth || 600);
     const H = opts.height || 260;
-    const font = `${Math.round(11 * (parseFloat(cssVar("--zoom")) || 1))}px ${cssVar("--font-mono") || "monospace"}`;
+    const font = `${Math.round(11 * (parseFloat(cssVar("--zoom")) || 1) * (parseFloat(cssVar("--fs-k")) || 1))}px ${cssVar("--font-mono") || "monospace"}`;
     const axisColor = cssVar("--text-muted");
-    const grid = { stroke: cssVar("--border"), width: 1 };
+    // SET-02 (T25): the plot style of Settings, Appearance
+    const look = prefs.plot_style || {}, thick = { thin: 0.6, normal: 1, thick: 1.6 }[look.lines] || 1;
+    const ticks = { stroke: cssVar("--border"), width: 1 }, grid = { ...ticks, show: look.grid !== false };
+    const include = (opts.y && opts.y.include) || [];
     const yLabel = opts.y ? `${opts.y.label}${opts.y.unit ? ` (${opts.y.unit})` : ""}` : "";
     const series = [{ label: `${opts.x.label}${opts.x.unit ? ` (${opts.x.unit})` : ""}`, value: (u, v, si, i) => fmtVal(0, i, v) }];
     opts.series.forEach((s, k) => {
       const st = seriesStyle(s, k);
-      series.push({ label: s.label, stroke: st.stroke, dash: st.dash, width: s.role === "current" || k === 0 ? 2 : 1.5,
+      series.push({ label: s.label, stroke: st.stroke, dash: st.dash, width: thick * (s.role === "current" || k === 0 ? 2 : 1.5),
         fill: s.fill ? withAlpha(st.stroke, 0.32) : undefined,       // T12 (UX-AE3): stacked-area charts fill down to zero
-        points: { show: false }, value: (u, v, si, i) => fmtVal(si, i, v) });
+        points: { show: !!look.points, size: 5, width: 1 }, value: (u, v, si, i) => fmtVal(si, i, v) });
     });
     const sync = opts.syncKey ? { key: opts.syncKey } : undefined;
     const uo = {
       width: W, height: H, series, legend: { live: true },
-      scales: { x: { time: false }, y: state.log ? { distr: 3 } : { auto: true } },
+      scales: { x: { time: false }, y: state.log ? { distr: 3 } : include.length ? { auto: true, range: (u, lo, hi) => uPlot.rangeNum(Math.min(lo ?? include[0], ...include), Math.max(hi ?? include[0], ...include), 0.1, true) } : { auto: true } },
       axes: [
-        { stroke: axisColor, grid, ticks: grid, font, labelFont: font, label: series[0].label, labelSize: 18, values: tickText },
-        { stroke: axisColor, grid, ticks: grid, font, labelFont: font, label: yLabel, labelSize: 18, values: tickText,
+        { stroke: axisColor, grid, ticks, font, labelFont: font, label: series[0].label, labelSize: 18, values: tickText },
+        { stroke: axisColor, grid, ticks, font, labelFont: font, label: yLabel, labelSize: 18, values: tickText,
           // wide enough for the longest tick label, so the axis title never overlaps the numbers: 15 px of tick and gap, 4 px before the title
           size: (u, vals) => (opts.y && opts.y.size) || Math.ceil(19 + 6.9 * zoomNow() * Math.max(3, ...(vals || []).map((v) => String(v).length))) },
       ],
@@ -331,6 +337,7 @@ export function plot(opts) {
       if (!visible[k]) return;
       for (let i = 0; i < xs.length; i++) if (xs[i] >= x0 && xs[i] <= x1 && Number.isFinite(s.values[i])) { y0 = Math.min(y0, s.values[i]); y1 = Math.max(y1, s.values[i]); }
     });
+    for (const y of (!state.log && opts.y && opts.y.include) || []) { y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
     if (!(y1 > y0)) { y0 -= 1; y1 += 1; }
     const pad = (y1 - y0) * 0.05; y0 -= pad; y1 += pad;
     const px = (x) => L + ((x - x0) / (x1 - x0)) * (W - L - R);
@@ -402,7 +409,7 @@ export function plot(opts) {
   function csvText() {
     const head = [`${opts.x.label.replace(/\W+/g, "_")}_${(opts.x.unit || "").replace(/\W+/g, "")}`,
       ...opts.series.map((s) => `${s.label.replace(/\W+/g, "_")}_${((opts.y && opts.y.unit) || "").replace(/\W+/g, "")}`)].join(",");
-    return [head, ...xs.map((x, i) => [x, ...opts.series.map((s) => s.values[i])].join(","))].join("\n") + "\n";
+    return csvHead() + [head, ...xs.map((x, i) => [x, ...opts.series.map((s) => s.values[i])].join(","))].join("\n") + "\n";
   }
   handle.csvText = csvText;
   function viewAsTable() {
@@ -414,7 +421,7 @@ export function plot(opts) {
       actions: [{ label: "Close", primary: true }] });
   }
   handle.viewAsTable = viewAsTable;
-  menuBtn.addEventListener("click", () => menu(menuBtn, [
+  const menuItems = () => [
     { label: "View as table", onSelect: viewAsTable },
     "-",
     { label: "Export PNG (300 dpi)", onSelect: () => save(`${base}.png`, { base64: pngBase64() }) },
@@ -431,7 +438,9 @@ export function plot(opts) {
     { label: state.log ? "Linear y axis" : "Log y axis", onSelect: () => { state.log = !state.log; loadUplot().then(build); } },
     { label: "Pin values at cursor", onSelect: pin },
     { label: "Reset zoom", onSelect: reset },
-  ], { label: `${opts.title} plot menu` }));
+  ];
+  menuBtn.addEventListener("click", () => menu(menuBtn, menuItems(), { label: `${opts.title} plot menu` }));
+  contextMenu(el, menuItems, `${opts.title} plot menu`);
   resetBtn.addEventListener("click", reset);
 
   if (opts.syncKey) {
@@ -444,7 +453,7 @@ export function plot(opts) {
     const w = host.clientWidth;
     if (state.u && w && w !== state.u.width) state.u.setSize({ width: w, height: opts.height || 260 });
   });
-  const offPrefs = onPrefs((p, changed) => { if (changed.some((k) => ["theme", "accent", "zoom"].includes(k))) loadUplot().then(build); });
+  const offPrefs = onPrefs((p, changed) => { if (changed.some((k) => ["theme", "accent", "zoom", "font_size", "plot_style"].includes(k))) loadUplot().then(build); if (changed.includes("decimals")) formatValues(); });
   el.ready = loadUplot().then((uPlot) => {
     requestAnimationFrame(() => { if (state.destroyed) return; build(uPlot); ro.observe(host); });
     formatValues();

@@ -22,6 +22,8 @@ RESULT_FILES = ("results/T5/logs/golden_verify.json", "results/T3/metrics.json",
                 "results/T11/cert05.json", "results/T12/cert05.json", "results/T15/engine.json", "results/T22/engine.json",
                 "results/T23/engine.json")
 CERT05_TOL = {"mass": 0.01, "cg": 0.005, "cp": 0.01, "margin": 0.1}     # PLAN 8.6 CERT-05 (mass 1 %, CG and CP of length, cal)
+FIN_LIFT_REFERENCE = {"wind_tunnel": "NACA wind tunnel", "shock_expansion": "exact flat plate", "exact_linear": "linear theory, closed form",
+                      "swept_linear": "linear theory, solved numerically"}
 FR_T15_01_TOL = 0.05                                                     # T15 prompt: ballistic impact vs our 3-DOF <= 5 %
 QUANTITY = {"apogee_agl_m": "apogee", "max_speed_m_s": "maximum speed", "apogee_time_s": "apogee time", "burnout_altitude_m": "burnout altitude",
             "burnout_speed_m_s": "burnout speed", "apogee_m": "apogee", "apogee_t_s": "apogee time", "diameter_m": "parachute diameter",
@@ -164,6 +166,16 @@ def rows() -> list[dict]:
         out.append(_row(f"V-AERO-01|{r['example']}", "V-AERO-01", m, f"CP, {r['example']} ({r.get('page', '')})", f"{_g(r.get('printed_cp'), 4)} in (printed)",
                         f"{_g(r.get('ours_cp'), 4)} in", _abs(r.get("err_rel_length")), tol, note="error as a share of the body length"))
         covered.add("V-AERO-01")
+
+    # T12: fin lift above Mach 1 against a wind-tunnel wing, the exact flat plate and linear theory (FR-T12-01)
+    m = metas.get("V-AERO-05", {})
+    for r in ((t12.get("fin_lift") or {}).get("rows") or []):
+        tol = _num((m.get("tolerance") or {}).get(f"{r.get('kind')}_rel")) if r.get("judged") else None
+        unit = r.get("unit") or ""
+        out.append(_row(f"V-AERO-05|{r.get('kind')}|{r.get('name')}|{r.get('mach')}", "V-AERO-05", m, f"fin lift slope, {r.get('name')}, Mach {r.get('mach')}",
+                        f"{_g(r.get('reference'), 4)} {unit} ({FIN_LIFT_REFERENCE.get(r.get('kind'), 'reference')})", f"{_g(r.get('ours'), 4)} {unit}",
+                        _abs(r.get("rel")), tol, note="" if r.get("judged") else "reported: swept fins are judged from Mach 2"))
+        covered.add("V-AERO-05")
 
     # T14: recovery worked examples
     t14 = _load("results/T14/engine.json")
