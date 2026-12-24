@@ -50,12 +50,34 @@ def utc_now() -> str:
     return t.strftime("%Y-%m-%dT%H:%M:%S.") + f"{t.microsecond // 1000:03d}Z"
 
 
-def user_data_dir() -> Path:
-    """Per-user folder for the run store and caches (SET-05 makes it configurable in T25).
+NOW = "ROCKETSTUDIO_USER_DATA_NOW"
+POINTER = "data_folder.json"          # T25 (SET-05): in the standard folder, names the folder the user moved the data to
 
-    ROCKETSTUDIO_USER_DATA overrides; otherwise %LOCALAPPDATA%\\<package> on Windows and
-    ~/.local/share/<package> elsewhere (PLAN 4.7: portable paths).
+
+def user_data_dir() -> Path:
+    """Per-user folder for the run store, the libraries and the caches.
+
+    ROCKETSTUDIO_USER_DATA overrides (a pointer in it counts too); otherwise %LOCALAPPDATA%\\<package> on Windows and
+    ~/.local/share/<package> elsewhere (PLAN 4.7: portable paths). When the user moved the data (SET-05, T25), the small file POINTER in
+    that standard folder names the new place; a place that is not there any more is not used, so the app still starts. The running app and
+    its engines stay with the folder they started with (NOW, set by api/server.serve).
     """
+    now = os.environ.get(NOW)
+    if now:
+        return Path(now)
+    base = standard_data_dir()
+    try:
+        d = json.loads((base / POINTER).read_text(encoding="utf-8"))
+        moved = Path(str(d["folder"]))
+        if moved.is_absolute() and moved.is_dir():
+            return moved
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    return base
+
+
+def standard_data_dir() -> Path:
+    """The user's data folder when nobody moved it."""
     env = os.environ.get("ROCKETSTUDIO_USER_DATA")
     if env:
         return Path(env)

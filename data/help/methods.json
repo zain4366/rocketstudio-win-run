@@ -73,6 +73,17 @@
       {"type": "equation", "tex": "\\bar x = \\frac1N\\sum_{i=1}^N x_i, \\qquad s = \\sqrt{\\frac{1}{N-1}\\sum_{i=1}^N (x_i-\\bar x)^2}", "where": "sample mean and standard deviation", "refs": ["montgomery_runger"]},
       {"type": "equation", "tex": "(\\mathbf x-\\bar{\\mathbf x})^T S^{-1}(\\mathbf x-\\bar{\\mathbf x}) = r^2, \\qquad P = 1-e^{-r^2/2}", "where": "landing ellipses: r = 1, 2, 3 and 2.4477 (95 %)", "refs": ["johnson_wichern"]},
       {"type": "range", "text": "Statistics checked against RocketPy's own Monte Carlo on the same inputs within sampling error (verify_T16 R1)."}
-    ]}
+    ]},
+    {
+     "module": "certification", "title": "Certification: competition checks and failure table",
+     "blocks": [
+       {"type": "text", "text": "The IREC checks compare the solved flight, design and recovery with the thresholds of the 2027 Design, Test and Evaluation Guide (REV P1, 15 October 2026). The thresholds are data with their section numbers, and you can change each of them. They help you to find a problem early; the guide itself and the event's staff decide. Check the current rules before you rely on them."},
+       {"type": "equation", "tex": "m_{\\%} = 100\\,\\frac{x_{CP}-x_{CG}}{L}", "where": "stability margin in percent of the rocket's length L, as the guide asks it: the smallest value from the rail to burnout, the largest one through the flight", "refs": ["barrowman1967", "app_methods"]},
+       {"type": "text", "text": "A check whose number is missing is shown as open with the page that makes the number, never as passed. A number that comes from an estimate keeps its badge."},
+       {"type": "equation", "tex": "RPN = S \\cdot O \\cdot D", "where": "failure table: severity, occurrence and detection from 1 to 10 each; 10 is the worst case, the most frequent one and the hardest to notice", "refs": ["app_methods"]},
+       {"type": "list", "title": "What is not covered", "items": ["The rows of the failure table and their first numbers are a template for a typical rocket; whether they fit yours is for you to judge.", "Rules about materials, workmanship, wiring, ground support and paperwork are not checked.", "The level 3 package lists what the certifying organisations usually ask for; your certification team's own list comes first."]},
+       {"type": "range", "text": "Every threshold is tested with a design that passes it and one that fails it, and the static-fire table is read back and compared with the measured data (verify_T25 C1, C2)."}
+     ]
+    }
   ]
 }

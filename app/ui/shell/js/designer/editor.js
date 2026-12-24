@@ -121,7 +121,8 @@ export function createEditor({ onCommand, onMotorPick, kpiOf, isTop = () => fals
         comps.length === 1 ? h("span.muted.small", TYPE_LABEL[c0.type] || c0.type) : null,
         comps.some((c) => c.locked) ? h("span.badge.warn", icon("lock"), "Locked") : null),
       h("div.rd-ed-nums", h("div.rd-ed-num", h("span.k", "Mass"), E.nums.mass), h("div.rd-ed-num", h("span.k", "Length"), E.nums.length),
-        h("div.rd-ed-num", h("span.k", "CG from nose"), E.nums.cg)));
+        h("div.rd-ed-num", h("span.k", "CG from nose"), E.nums.cg)),
+      comps.length > 1 ? h("p.muted.small", { id: "rd-ed-many" }, types.size === 1 ? "A change goes to all of them and is undone in one step." : "The fields these parts share. A change goes to all of them and is undone in one step.") : null);
     const tabList = h("div.rd-ed-tabs", { role: "tablist", "aria-label": "Editor tabs" });
     const panels = TABS.map((t, i) => h("div.rd-ed-panel", { role: "tabpanel", id: `rd-ed-p${i}`, "aria-labelledby": `rd-ed-t${i}`, hidden: i !== E.tab }));
     const tabs = TABS.map((t, i) => h("button.rd-ed-tab", { type: "button", role: "tab", id: `rd-ed-t${i}`, "aria-controls": `rd-ed-p${i}`,

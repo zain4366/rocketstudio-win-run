@@ -1,0 +1,214 @@
+{
+ "schema_version": 1,
+ "id": "irec",
+ "date": "2026-10-15",
+ "read": "2026-12-24",
+ "source": {
+  "title": "IREC Design, Test and Evaluation Guide",
+  "publisher": "Experimental Sounding Rocket Association (ESRA)",
+  "edition": "2027, revision P1",
+  "year": 2027,
+  "date": "2026-10-15",
+  "url": "https://www.esrarocket.org/s/2027-IREC-DTEG-REV-P1.pdf",
+  "list": "https://www.esrarocket.org/documents-and-forms"
+ },
+ "guidance": "Check the current rules: these limits were read from the 2027 guide, revision P1, on 24 December 2026, and can be changed here.",
+ "note": "Only the numbers and section numbers come from the guide; the wording is this app's own. The app checks these points and no others: the guide asks for much more.",
+ "rules": [
+  {
+   "id": "stability_min_subsonic",
+   "title": "Smallest stability margin, flight below Mach 1",
+   "section": "D&T-10.2.1",
+   "what": "from lift-off to burnout, in percent of the rocket's length",
+   "limits": [
+    {
+     "field": "min_pct",
+     "value": 7.5,
+     "kind": "percent",
+     "side": "min",
+     "label": "at least"
+    }
+   ],
+   "page": "flight",
+   "how": "The smallest margin of each leg of the flight, stage by stage, over the length of what flies on. For flights that stay below Mach 1."
+  },
+  {
+   "id": "stability_min_supersonic",
+   "title": "Smallest stability margin, flight above Mach 1",
+   "section": "D&T-10.2.1",
+   "what": "from lift-off to burnout, in percent of the rocket's length",
+   "limits": [
+    {
+     "field": "min_pct",
+     "value": 10.0,
+     "kind": "percent",
+     "side": "min",
+     "label": "at least"
+    }
+   ],
+   "page": "flight",
+   "how": "As above, for flights that pass Mach 1 at any point."
+  },
+  {
+   "id": "stability_max_launch",
+   "title": "Largest stability margin at launch",
+   "section": "D&T-10.3.1",
+   "what": "at lift-off, in percent of the rocket's length",
+   "limits": [
+    {
+     "field": "max_pct",
+     "value": 18.0,
+     "kind": "percent",
+     "side": "max",
+     "label": "at most"
+    }
+   ],
+   "page": "flight",
+   "how": "The static margin with full motors at lift-off."
+  },
+  {
+   "id": "stability_max_flight",
+   "title": "Largest stability margin in flight",
+   "section": "D&T-10.3.1",
+   "what": "until the first deployment, in percent of the rocket's length",
+   "limits": [
+    {
+     "field": "max_pct",
+     "value": 25.0,
+     "kind": "percent",
+     "side": "max",
+     "label": "at most"
+    }
+   ],
+   "page": "flight",
+   "how": "The largest margin from lift-off to the first deployment, over the length of what flies on."
+  },
+  {
+   "id": "rail_departure",
+   "title": "Speed at the end of the rail",
+   "section": "D&T-5.3.1",
+   "what": "when the rocket leaves the rail",
+   "limits": [
+    {
+     "field": "min_m_s",
+     "value": 25.0,
+     "kind": "speed",
+     "side": "min",
+     "label": "at least"
+    }
+   ],
+   "page": "flight",
+   "how": "From the 6-DOF flight with the project's rail."
+  },
+  {
+   "id": "drogue_descent",
+   "title": "Descent under the first parachute",
+   "section": "D&T-6.3.3",
+   "what": "when the main parachute is released",
+   "limits": [
+    {
+     "field": "min_m_s",
+     "value": 20.0,
+     "kind": "speed",
+     "side": "min",
+     "label": "at least"
+    },
+    {
+     "field": "max_m_s",
+     "value": 40.0,
+     "kind": "speed",
+     "side": "max",
+     "label": "at most"
+    }
+   ],
+   "page": "structures",
+   "how": "The speed at the main's deployment in the 6-DOF flight. Not for a rocket with one deployment."
+  },
+  {
+   "id": "landing_descent",
+   "title": "Landing speed",
+   "section": "D&T-6.4.3",
+   "what": "at the ground",
+   "limits": [
+    {
+     "field": "max_m_s",
+     "value": 11.0,
+     "kind": "speed",
+     "side": "max",
+     "label": "less than"
+    }
+   ],
+   "page": "structures",
+   "how": "The vertical speed under the main parachute in the 6-DOF flight."
+  },
+  {
+   "id": "main_altitude",
+   "title": "Altitude of the main deployment",
+   "section": "D&T-6.4.1",
+   "what": "above the ground",
+   "limits": [
+    {
+     "field": "max_m",
+     "value": 457.2,
+     "kind": "apogee",
+     "side": "max",
+     "label": "at most"
+    }
+   ],
+   "page": "structures",
+   "how": "The altitude at which the main parachute is released in the 6-DOF flight. Not for a rocket with one deployment."
+  },
+  {
+   "id": "dual_deployment",
+   "title": "Two recovery events for higher flights",
+   "section": "D&T-6.1.1",
+   "what": "when the apogee is higher than the limit",
+   "limits": [
+    {
+     "field": "above_m",
+     "value": 457.2,
+     "kind": "apogee",
+     "side": "above",
+     "label": "needed above"
+    }
+   ],
+   "page": "structures",
+   "how": "Counts the deployments at different moments of the 6-DOF flight when its apogee is higher than the limit."
+  },
+  {
+   "id": "fin_span",
+   "title": "Fin span",
+   "section": "D&T-10.2.4",
+   "what": "in diameters of the widest tube",
+   "limits": [
+    {
+     "field": "min_cal",
+     "value": 0.8,
+     "kind": "diameters",
+     "side": "min",
+     "label": "at least"
+    }
+   ],
+   "page": "designer",
+   "how": "The span of the smallest fin set over the diameter of the widest body tube."
+  },
+  {
+   "id": "ascent_graph",
+   "title": "Graph of altitude, speed and acceleration up to apogee",
+   "section": "D&T-5.15.3",
+   "what": "in the document pack",
+   "limits": [],
+   "page": "flight",
+   "how": "The pack prints the three curves from a solved flight that reaches its apogee."
+  },
+  {
+   "id": "static_fire_csv",
+   "title": "Static-fire data of an own motor",
+   "section": "D&T-5.16.5",
+   "what": "time, chamber pressure and thrust as a CSV file",
+   "limits": [],
+   "page": "test-data",
+   "how": "The Test Data page holds a hot-fire record with both a pressure and a thrust. Only for a motor of your own."
+  }
+ ]
+}
