@@ -1,0 +1,10 @@
+13:23:30 engines: {'thermo': 'ready', 'flight': 'ready'}
+13:23:34 engine: l1-generic-h {'flight': 'done', 'recovery': 'done'} 214 values; golden {'max_rel': 0.0, 'worst': None}
+13:23:39 engine: l2-generic-j {'flight': 'done', 'recovery': 'done'} 218 values; golden {'max_rel': 0.0, 'worst': None}
+13:23:44 engine: l3-generic-m {'flight': 'done', 'recovery': 'done'} 218 values; golden {'max_rel': 0.0, 'worst': None}
+13:23:50 engine: knsb-dual-deploy {'solid': 'done', 'flight': 'done', 'recovery': 'done'} 325 values; golden {'max_rel': 0.0, 'worst': None}
+13:23:53 engine: rocketpy-valetudo {'flight': 'done', 'recovery': 'done'} 214 values; golden {'max_rel': 0.0, 'worst': None}
+13:23:53 engine: hybrid-n2o-htpb-blowdown {'flight': 'failed', 'recovery': 'failed'} 0 values; golden None
+13:23:53 engine: hybrid-gox-htpb-regulated {'flight': 'failed', 'recovery': 'failed'} 0 values; golden None
+13:23:56 engine: three-stage-model {'flight': 'done', 'recovery': 'done'} 224 values; golden {'max_rel': 0.0, 'worst': None}
+13:24:02 engine: written (0 parts crashed, 0 network attempts, 32 s)
