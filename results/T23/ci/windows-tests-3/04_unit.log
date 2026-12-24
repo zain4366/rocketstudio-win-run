@@ -1,0 +1,38 @@
+........................................................................ [  9%]
+........................................................................ [ 19%]
+........................................................................ [ 29%]
+........................................................................ [ 39%]
+........................................................................ [ 49%]
+........................................................................ [ 59%]
+........................................................................ [ 69%]
+........................................................................ [ 79%]
+........................................................................ [ 89%]
+........................................................................ [ 99%]
+.....                                                                    [100%]
+============================ slowest 25 durations =============================
+29.60s call     engine/tests/unit/test_mc_module.py::test_solve_cancel_resume_extend
+23.61s call     engine/tests/unit/test_mc_runner.py::test_watchdog_stops_a_hung_run
+14.34s call     engine/tests/unit/test_api_mc_t16.py::test_cancel_keeps_runs_and_resume
+6.05s call     engine/tests/unit/test_api_mc_t16.py::test_run_live_runs_field_cards_ceiling
+5.80s call     engine/tests/unit/test_mc_module.py::test_read_time_checks
+4.51s call     engine/tests/unit/test_mc_runner.py::test_pool_equals_serial[1]
+4.34s call     engine/tests/unit/test_mc_module.py::test_field_on_a_project_without_a_site_stales_nothing
+4.29s call     engine/tests/unit/test_mc_module.py::test_project_files_stay_byte_identical
+4.26s call     engine/tests/unit/test_mc_module.py::test_stale_propagation
+4.23s call     engine/tests/unit/test_hybrid_hazards_sizing.py::test_HYB_01_sizing_round_trip[n2o_pressurant]
+3.87s call     engine/tests/unit/test_mc_module.py::test_failed_run_is_reported_and_left_out
+3.83s call     engine/tests/unit/test_mc_runner.py::test_cancel_keeps_finished_runs
+3.61s call     engine/tests/unit/test_api_t9_routes.py::test_cancel_within_200_ms_and_nothing_stored[solid.simulate-inputs0]
+3.48s setup    engine/tests/unit/test_mc_runner.py::test_pool_equals_serial[1]
+3.33s call     engine/tests/unit/test_mc_runner.py::test_pool_equals_serial[2]
+3.14s call     engine/tests/unit/test_api_t9_routes.py::test_solid_simulate_runs_in_the_engine_worker_and_stores_the_result
+2.40s call     engine/tests/unit/test_api_t9_routes.py::test_fallback_in_the_sidecar_when_the_engine_is_down_is_cancellable
+2.30s call     engine/tests/unit/test_t17_help.py::test_calc_from_the_solved_result
+2.10s call     engine/tests/unit/test_hybrid_hazards_sizing.py::test_HYB_09_fill_ullage
+1.48s call     engine/tests/unit/test_motors_library.py::test_cancel_stores_nothing[reindex]
+1.45s call     engine/tests/unit/test_motors_library.py::test_cancel_ends_within_200_ms_whatever_the_job_was_doing[0.8]
+1.43s call     engine/tests/unit/test_api_t9_routes.py::test_cancel_within_200_ms_and_nothing_stored[solid.size-inputs1]
+1.42s call     engine/tests/unit/test_flight_fast3dof.py::test_batch_matches_scalar
+1.39s call     engine/tests/unit/test_hybrid_hazards_sizing.py::test_HYB_01_sizing_round_trip[constant]
+1.19s call     engine/tests/unit/test_flight_triggers.py::test_noise_seeded_used_and_zero_equals_none
+725 passed, 3 deselected in 202.90s (0:03:22)
