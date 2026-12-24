@@ -1,0 +1,68 @@
+{
+ "source": "github-actions",
+ "run": "51523593647",
+ "commit": "b90a1efebf9545b9e05d12e7b0bf27eb44dc8633",
+ "job": "measure-23",
+ "system": "Windows-2025Server-10.0.26100-SP0",
+ "cpu": "Intel64 Family 6 Model 106 Stepping 6, GenuineIntel",
+ "logical_cpus": 4,
+ "steps": [
+  {
+   "name": "venv",
+   "exit": 0,
+   "seconds": 5.0
+  },
+  {
+   "name": "pip",
+   "exit": 0,
+   "seconds": 33.8
+  },
+  {
+   "name": "pip_freeze",
+   "exit": 0,
+   "seconds": 0.4
+  },
+  {
+   "name": "T23_env",
+   "exit": 0,
+   "seconds": 0.1
+  },
+  {
+   "name": "T23_devdata",
+   "exit": 0,
+   "seconds": 18.1
+  },
+  {
+   "name": "openrocket",
+   "exit": 0,
+   "seconds": 2.7
+  },
+  {
+   "name": "T23_motors",
+   "exit": 0,
+   "seconds": 137.6
+  },
+  {
+   "name": "T23_engine",
+   "exit": 0,
+   "seconds": 152.6
+  },
+  {
+   "name": "T23_online",
+   "exit": 0,
+   "seconds": 110.1
+  }
+ ],
+ "ci": {
+  "run_id": "51523593647",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "b90a1efebf9545b9e05d12e7b0bf27eb44dc8633",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "Intel64 Family 6 Model 106 Stepping 6, GenuineIntel",
+  "cpus": 4,
+  "maths_code_path": "chosen by the libraries"
+ }
+}
