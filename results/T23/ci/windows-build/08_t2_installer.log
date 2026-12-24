@@ -1,0 +1,23 @@
+== tauri_bundle ==  (D:\a\_temp\node\node_modules\.bin\tauri.cmd build --bundles nsis --config D:\a\rocketstudio-win-run\rocketstudio-win-run\build\T2\tauri.name.json)
+        Info Looking up installed tauri packages to check mismatched versions...
+   Compiling rocketstudio v0.1.0 (D:\a\rocketstudio-win-run\rocketstudio-win-run\app\src-tauri)
+    Finished `release` profile [optimized] target(s) in 47.90s
+       Built application at: D:\a\rocketstudio-win-run\rocketstudio-win-run\app\src-tauri\target\release\rocketstudio.exe
+        Info Patching D:\a\rocketstudio-win-run\rocketstudio-win-run\app\src-tauri\target\release\rocketstudio.exe with bundle type information: nsis
+        Info Verifying NSIS package
+ Downloading https://github.com/tauri-apps/binary-releases/releases/download/nsis-3.13/nsis-3.13.zip
+        Info validating hash
+        Info extracting NSIS
+ Downloading https://github.com/tauri-apps/nsis-tauri-utils/releases/download/nsis_tauri_utils-v0.5.3/nsis_tauri_utils.dll
+        Info validating hash
+        Info Target: x64
+     Running makensis to produce D:\a\rocketstudio-win-run\rocketstudio-win-run\app\src-tauri\target\release\bundle\nsis\RocketStudio_0.1.0_x64-setup.exe
+    Finished 1 bundle at:
+        D:\a\rocketstudio-win-run\rocketstudio-win-run\app\src-tauri\target\release\bundle\nsis\RocketStudio_0.1.0_x64-setup.exe (78.99 MiB)
+System.Management.Automation.RemoteException
+== sizes_installed ==  (D:\a\_temp\w\venv\Scripts\python.exe tools\run_T2.py sizes D:\a\_temp\w\install D:\a\rocketstudio-win-run\rocketstudio-win-run\results\T2\logs\sizes_installed.json)
+D:\a\_temp\w\install: 275.7 MB in 2687 files
+== sizes_installed_sidecar ==  (D:\a\_temp\w\venv\Scripts\python.exe tools\run_T2.py sizes D:\a\_temp\w\install\sidecar D:\a\rocketstudio-win-run\rocketstudio-win-run\results\T2\logs\sizes_installed_sidecar.json --base _internal)
+D:\a\_temp\w\install\sidecar: 263.9 MB in 2165 files
+installer RocketStudio_0.1.0_x64-setup.exe: 83 MB; installed to D:\a\_temp\w\install
+run_T2 installer: done
