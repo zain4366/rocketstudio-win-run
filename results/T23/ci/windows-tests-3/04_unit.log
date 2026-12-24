@@ -1,0 +1,48 @@
+........................................................................ [  9%]
+........................................................................ [ 18%]
+........................................................................ [ 28%]
+........................................................................ [ 37%]
+........................................................................ [ 46%]
+........................................................................ [ 56%]
+........................................................................ [ 65%]
+........................................................................ [ 75%]
+........................................................................ [ 84%]
+........................................................................ [ 93%]
+................................................                         [100%]
+============================== warnings summary ===============================
+engine/tests/unit/test_flight_rocketpy_adapter.py::test_nose_tip_axis_reproduces_notebook_mass_and_margin
+  D:\a\_temp\w\venv\Lib\site-packages\rocketpy\environment\environment.py:687: UserWarning: Provided weather mapping does not match dataset variables. Falling back to built-in mapping 'ECMWF_v0'.
+    warnings.warn(
+
+engine/tests/unit/test_t23_staging.py::test_solved_flight_reports_the_stages
+  D:\a\_temp\w\venv\Lib\site-packages\rocketpy\simulation\flight.py:610: UnstableRocketWarning: The rocket has a negative static margin (-0.09 cal) at motor ignition (t=0), indicating an aerodynamically unstable configuration. Check the placement of fins and nose cone relative to the center of mass.
+    self.rocket.warn_if_unstable()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================ slowest 25 durations =============================
+64.11s call     engine/tests/unit/test_t21_mc.py::test_autostop_stops_where_the_rule_says_and_repeats
+23.90s call     engine/tests/unit/test_t21_mc.py::test_split_adds_up
+22.34s call     engine/tests/unit/test_t21_mc.py::test_sensitivity_small_run
+20.83s call     engine/tests/unit/test_api_mc_t16.py::test_cancel_keeps_runs_and_resume
+8.42s call     engine/tests/unit/test_api_mc_t16.py::test_run_live_runs_field_cards_ceiling
+6.30s call     engine/tests/unit/test_t23_staging.py::test_6dof_equals_the_closed_form_and_the_books_balance[coast_then_air_start]
+6.17s call     engine/tests/unit/test_t23_staging.py::test_6dof_equals_the_closed_form_and_the_books_balance[two_boosters]
+5.70s setup    engine/tests/unit/test_t17_diff.py::test_changed_equals_independent_comparison
+5.55s call     engine/tests/unit/test_t23_staging.py::test_short_burns_are_not_stepped_over
+4.67s call     engine/tests/unit/test_hybrid_pipeline_api.py::test_cli_solves_hybrid
+4.17s call     engine/tests/unit/test_hybrid_pipeline_api.py::test_pipeline_solve_and_stale_on_throat_and_thermo
+2.97s call     engine/tests/unit/test_t17_simple.py::test_numbers_are_the_modules_numbers
+2.97s call     engine/tests/unit/test_t17_flycard.py::test_stale_named_on_the_report[flight_card]
+2.95s call     engine/tests/unit/test_t17_flycard.py::test_complete_card
+2.94s call     engine/tests/unit/test_t17_flycard.py::test_stale_named_on_the_report[flight]
+2.94s call     engine/tests/unit/test_api_t7_sweep_jobs.py::test_J1_cancel_stops_a_running_sweep_within_200_ms
+2.93s call     engine/tests/unit/test_t17_flycard.py::test_card_fields_stale_nothing_and_unset_is_byte_identical
+2.87s call     engine/tests/unit/test_t20_api_export.py::test_module_pipeline_cli_apply_meet_m1
+2.75s setup    engine/tests/unit/test_t22_structures.py::test_STR_01_every_instant_is_in_balance[6dof]
+2.67s call     engine/tests/unit/test_t18_packaging.py::test_runtime_imports_scan_and_check
+2.58s call     engine/tests/unit/test_t20_api_export.py::test_the_burn_stores_the_tank_level_the_route_would_compute[n2o_blowdown]
+2.43s call     engine/tests/unit/test_t21_mc.py::test_lhs_and_correlation_solve
+2.34s call     engine/tests/unit/test_t18_packaging.py::test_warmup_writes_its_record
+1.96s call     engine/tests/unit/test_hybrid_pipeline_api.py::test_api_routes
+1.69s call     engine/tests/unit/test_t23_staging.py::test_solved_flight_reports_the_stages
+768 passed, 2 deselected, 2 warnings in 279.62s (0:04:39)
