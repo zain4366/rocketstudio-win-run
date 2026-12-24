@@ -1,0 +1,22 @@
+07:42:36 pages: home, propellants, liquid, solid, hybrid, nozzle, test-data, motor-library, designer, aero, structures, flight, monte-carlo, optimize, simple, certification, flight-card, flowfield, reports, explorer, settings, help, diagnostics
+07:44:36 example l1-generic-h: {"flight":"done","recovery":"done"}, 214 values, states {"aero":"solved","design":"solved","environment":"solved","flight":"solved","motor_library":"solved","recovery":"solved"}
+07:44:45 example l2-generic-j: {"flight":"done","recovery":"done"}, 218 values, states {"aero":"solved","design":"solved","environment":"solved","flight":"solved","motor_library":"solved","recovery":"solved"}
+07:44:54 example l3-generic-m: {"flight":"done","recovery":"done"}, 218 values, states {"aero":"solved","design":"solved","environment":"solved","flight":"solved","motor_library":"solved","recovery":"solved"}
+07:45:04 example knsb-dual-deploy: {"solid":"done","flight":"done","recovery":"done"}, 325 values, states {"aero":"solved","design":"solved","environment":"solved","flight":"solved","motor_library":"solved","recovery":"solved","solid":"solved"}
+07:45:14 example rocketpy-valetudo: {"flight":"done","recovery":"done"}, 214 values, states {"aero":"solved","design":"solved","environment":"solved","flight":"solved","motor_library":"solved","recovery":"solved"}
+07:45:41 bundled motors: no snapshot in this build; listed 0 of undefined; flight null
+07:45:41   FAILED MOT-07: the app ships the ThrustCurve.org snapshot (undefined motors, undefined files) null
+07:45:41   FAILED MOT-07: the snapshot is hidden while the user's own download is there {"state":"no snapshot in this build","listed":0,"flight":null,"errors":[]}
+07:45:56   FAILED MOT-07: the Motor Library says the ThrustCurve.org motors are included with ThrustCurve.org's permission null
+07:45:57   FAILED MOT-07: About lists the ThrustCurve.org database with its licence classes and the permission wording (no e-mail address) {"found":false,"chars":0,"permission":false,"address":false}
+07:46:33 cursor: {"parked":true,"x":960,"y":1056,"before":{"y":540,"x":960},"inside_before":true,"process":"rocketstudio","windows":[{"left":104,"right":1560,"bottom":1003,"top":104},{"left":0,"right":16,"bottom":16,"top":0}],"reason":"moved to the taskbar (bottom)"}
+07:46:46 walkthrough: {"p":0,"k":60,"steps":["open_example","solve_motor","design","flight","pdf"],"pdf":"KNSB_motor_with_dual_deployment_flight.pdf"}
+07:47:09 contrast dark: 2599 texts, 68 outlines, worst text 5.21 (home: button.seg "Full"), worst outline 3.17 (aero: input.filter-input ""); report paper 262 texts, worst 5.97
+07:47:29 contrast light: 2599 texts, 68 outlines, worst text 4.81 (motor-library: span "Estimate"), worst outline 3.18 (aero: input.filter-input ""); report paper 262 texts, worst 5.97
+07:47:49 contrast hc-dark: 2601 texts, 68 outlines, worst text 5.97 (reports: p.rp-subtitle "Six-degree-of-freedom flight f"), worst outline 18.42 (aero: input.filter-input ""); report paper 262 texts, worst 5.97
+07:48:10 contrast hc-light: 2603 texts, 68 outlines, worst text 5.02 (simple: span.sw-n "1"), worst outline 18.76 (aero: input.filter-input ""); report paper 262 texts, worst 5.97
+07:48:36 e2e_T18: 29 screenshots, 52 assertions, 4 failed; 0 console errors
+07:48:36   failed: MOT-07: the app ships the ThrustCurve.org snapshot (undefined motors, undefined files)
+07:48:36   failed: MOT-07: the snapshot is hidden while the user's own download is there
+07:48:36   failed: MOT-07: the Motor Library says the ThrustCurve.org motors are included with ThrustCurve.org's permission
+07:48:36   failed: MOT-07: About lists the ThrustCurve.org database with its licence classes and the permission wording (no e-mail address)
