@@ -408,3 +408,24 @@ def test_r3_needs_the_snapshot_and_the_laptop(tmp_path):
     ok, msg = V.r3(eng, tmp_path / "empty")
     assert not ok and "manifest.json" in msg
     assert not V.r3(dict(eng, source="cloud"), root)[0]
+
+
+# ---- run_T20's own parts, checked here because only a laptop run would show them wrong
+
+
+def test_run_every_exported_column_has_a_unit_or_is_a_known_ratio():
+    """The CSV of a solved motor, not a list of names: a new column without a unit suffix must be noticed before the laptop round."""
+    import run_T20 as R
+    x = R.p_hybrid_export()
+    assert "liquid_fraction" in x["csv"]["columns"] and x["csv"]["columns_si"] is True, x["csv"]["columns"]
+    assert not R.columns_si([*x["csv"]["columns"], "pressure"]) and not R.columns_si(["tank_level"])
+
+
+def test_run_results_do_not_name_the_product():
+    import run_T20 as R
+    app = json.loads((ROOT / "shared" / "constants.json").read_text(encoding="utf-8"))["APP_NAME"]
+    home = str(Path.home())
+    got = R.redact({"head": [f"; {app} 0.1.0 motor"], "tail": json.dumps({"written": home + "\\t.x"}), "n": 1.5, "ok": True, "none": None, "t": (app,)})
+    text = json.dumps(got)
+    assert app not in text and home not in text and json.dumps(home)[1:-1] not in text, text
+    assert got["head"] == ["; <APP_NAME> 0.1.0 motor"] and got["n"] == 1.5 and got["ok"] is True and got["none"] is None

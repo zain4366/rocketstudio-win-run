@@ -68,7 +68,7 @@ Checks
   Q2  carry-overs: run_T21's verify stage accepts exactly the known failures run_T20 accepts on T20's latest commit (FR-T15-01:
       verify_T15 B1; FR-T17-01: verify_T17 S2, carried since the rebase of 2026-12-23; FR-T19-02: verify_T19 A1, B1; FR-T20-01:
       verify_T20 R1, added by T20 on 2026-12-04); its installer builds ship T18's ThrustCurve.org snapshot (MOT-07); env refreshes
-      the build venv; run_T6's t2measure fix kept; APP_NAME not in results/T21; PLAN 8.4's TST-08 row and 8.9's MC-09 row say "frozen at T21"
+      the build venv; run_T6's t2measure fix kept; APP_NAME not in results/T21 (raw .log files aside); PLAN 8.4's TST-08 row and 8.9's MC-09 row say "frozen at T21"
   U1  T21 unit tests (engine/tests/unit/test_t21_*.py, tools/t21/test_verify_T21.py): 0 failed, 0 skipped
   T1  only laptop measurements count
   H2  results current: results/T21/metrics.json code hash equals the hash of the code now

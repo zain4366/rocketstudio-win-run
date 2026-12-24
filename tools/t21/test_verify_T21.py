@@ -406,3 +406,24 @@ def test_thresholds_as_written():
     assert sol["tolerance"]["constant_rate_area_rel"] == 1e-9
     assert sol["tolerance"]["openmotor_crosscheck"] == {"pc_max_rel": 0.03, "total_impulse_rel": 0.02, "burn_time_rel": 0.03,
                                                         "source": "PLAN 8.4 (frozen at G1)"}
+
+
+def test_d1_fingerprint_leaves_out_only_the_sentences_on_left_out_effects():
+    """ADR-021 decision 19: a reworded sentence is no difference, everything else still is."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("t21_dump", ROOT / "tools" / "t21" / "dump.py")
+    dump = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(dump)
+    from rocketstudio.mc import runner
+    case = {"seed": 1, "rows": [{"id": "wind", "sd": 1.0}], "aero": {"cd": [0.4, 0.5], "method": {"name": "Barrowman", "effects_left_out": ["a", "b"]}}}
+    before = copy.deepcopy(case)
+    key = runner.case_key(dump.without_notes(case))
+    assert case == before                                                                   # the case itself is not touched
+    reworded = copy.deepcopy(case)
+    reworded["aero"]["method"]["effects_left_out"][1] = "b, said otherwise"
+    assert runner.case_key(reworded) != runner.case_key(case) and runner.case_key(dump.without_notes(reworded)) == key
+    for change in (lambda c: c.update(seed=2), lambda c: c["rows"][0].update(sd=1.0 + 1e-15), lambda c: c["aero"]["cd"].__setitem__(1, 0.51),
+                   lambda c: c["aero"]["method"].update(name="other"), lambda c: c.pop("aero")):
+        c = copy.deepcopy(case)
+        change(c)
+        assert runner.case_key(dump.without_notes(c)) != key

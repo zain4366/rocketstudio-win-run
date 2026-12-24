@@ -311,8 +311,10 @@ async function run(page) {
   S = await state();
   cov("UX-F1", "atmosphere: a custom CSV imported from the card (rows and its wind columns)", S.environment.atmosphere.model === "custom" && S.environment.atmosphere.rows.length === 4
     && S.environment.wind.levels.length === 4, S.environment.atmosphere.source);
-  const online = await ev(() => [...document.querySelectorAll("#fl-atm button[disabled]")].filter((b) => /download first/.test(b.title)).length);
-  cov("UX-F1", "online atmospheres greyed with \"download first\"", online === 3, online);
+  // T23 built the downloads: a sounding, two forecasts and the reanalysis, each with its reason beside it. Online data is off in this run
+  const online = await ev(() => ["sounding", "gfs", "hrrr", "era5"].map((k) => { const b = document.querySelector(`#fl-dl-${k}`), w = document.querySelector(`#fl-dl-${k}-why`);
+    return { k, greyed: !!b && b.disabled, why: w && w.textContent }; }));
+  cov("UX-F1", "online atmospheres greyed with \"download first\"", online.every((o) => o.greyed && /download first/i.test(o.why || "")), online);
   cov("UX-MP1", "launch-site card: small ground view on the offline grid", await ev(() => !!document.querySelector("#fl-site-ground[data-painted]")));
   cov("UX-F1", "wind layers: editable table, wind rose and profile", await ev(() => !!document.querySelector("#fl-wind-table") && !!document.querySelector("#fl-wind-rose[data-painted]")
     && !!document.querySelector("#fl-wind-profile[data-painted]")));

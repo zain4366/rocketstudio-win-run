@@ -482,7 +482,9 @@ async function run(page) {
     fs.mkdirSync(path.join(OUT, "ui"), { recursive: true });
     handle = await getPage(loadPlaywright());
     const R = await run(handle.page);
-    fs.writeFileSync(path.join(OUT, "ui.json"), JSON.stringify(R, null, 1) + "\n");
+    // the exports' first lines name the product: result files don't (verify_T0 C4, verify_T20 Q2)
+    const app = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "..", "shared", "constants.json"), "utf8")).APP_NAME;
+    fs.writeFileSync(path.join(OUT, "ui.json"), JSON.stringify(R, null, 1).split(app).join("<APP_NAME>") + "\n");
     const fails = Object.entries(R.ids).flatMap(([id, a]) => a.filter((x) => !x.ok).map((x) => `${id}: ${x.name}`));
     log(`e2e_T20: ${Object.values(R.ids).flat().length} assertions, ${fails.length} failed; features failed: ${Object.entries(R.features).filter(([, v]) => !v).map(([k]) => k).join(", ") || "none"}; ${R.console_errors} console errors`);
     for (const f of fails) log(`  failed: ${f}`);

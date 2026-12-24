@@ -28,19 +28,36 @@ def solid(path: str) -> dict:
     return out
 
 
+def without_notes(case: dict) -> dict:
+    """The Monte Carlo case without the sentences in which the aero result lists the effects its method leaves out (aero.method.effects_left_out).
+    They are text for the user, no run reads them, and a later task may reword one (T22 did, AER-09). Every number and every other text stays."""
+    aero = case.get("aero")
+    if not isinstance(aero, dict) or not isinstance(aero.get("method"), dict):
+        return case
+    return {**case, "aero": {**aero, "method": {k: v for k, v in aero["method"].items() if k != "effects_left_out"}}}
+
+
 def mc(path: str) -> dict:
     from rocketstudio.core import pipeline
     from rocketstudio.core.modules import Registry
     from rocketstudio.io import project_file
     from rocketstudio.mc import module as M
     from rocketstudio.mc import runner
+    plain, key_of = {}, runner.case_key          # the case's own fingerprint -> the fingerprint compared here
+
+    def case_key(case: dict) -> str:
+        key = key_of(case)
+        plain[key] = key_of(without_notes(case))
+        return key
+    runner.case_key = case_key
     p = project_file.loads(open(path, encoding="utf-8").read())
     pipeline.solve(p, "mc", registry=Registry.default())
     r = p.results["mc"]
     if r.status != "solved":
         return {"error": str(r.error)[:300]}
     v = r.values
-    stats = {k: v.get(k) for k in ("stats", "landing", "histograms", "convergence", "case_key", "runs_ok", "runs_done")}
+    stats = {k: v.get(k) for k in ("stats", "landing", "histograms", "convergence", "runs_ok", "runs_done")}
+    stats["case_key"] = plain[v["case_key"]]
     return {"digest": runner.digest(M.records_from_values(v)), "stats": hashlib.sha256(canon(stats).encode()).hexdigest(),
             "apogee_mean": (v["stats"].get("apogee_agl_m") or {}).get("mean"), "runs_ok": v.get("runs_ok")}
 

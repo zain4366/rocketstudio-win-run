@@ -36,6 +36,22 @@ FUZZ_N = 2500
 QUIET = {"filter": {"mode": "none"}, "despike": False, "tare": {"mode": "none"}}
 
 
+def redact(obj, name: str | None = None):
+    """Product name -> <APP_NAME>, home folder -> ~ in result files (verify_T0 C4, verify_T20 Q2; as run_T10)."""
+    name = name or json.loads((ROOT / "shared" / "constants.json").read_text(encoding="utf-8"))["APP_NAME"]
+    home = str(Path.home())
+    if isinstance(obj, str):
+        s = obj.replace(name, "<APP_NAME>")
+        if len(home) > 3:
+            s = s.replace(home.replace("\\", "\\\\"), "~").replace(home, "~").replace(home.replace("\\", "/"), "~")
+        return s
+    if isinstance(obj, dict):
+        return {k: redact(v, name) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [redact(v, name) for v in obj]
+    return obj
+
+
 def code_hash() -> str:
     """Hash of everything T20's measured numbers depend on (verify_T20 H2). POSIX path order, LF."""
     pats = ["engine/rocketstudio/testdata/*.py", "engine/rocketstudio/api/t20.py", "engine/rocketstudio/hybrid/*.py",
@@ -65,7 +81,7 @@ def _part(name: str, fn, out: dict) -> None:
     except Exception as exc:  # noqa: BLE001
         out[name] = {"error": _err(exc)}
         LOGS.mkdir(parents=True, exist_ok=True)
-        (LOGS / f"error_{name}.txt").write_text(traceback.format_exc(), encoding="utf-8")
+        (LOGS / f"error_{name}.txt").write_text(redact(traceback.format_exc()), encoding="utf-8")
     print(f"   {time.perf_counter() - t:.1f} s{' ERROR ' + out[name]['error'] if isinstance(out[name], dict) and out[name].get('error') else ''}",
           flush=True)
 
@@ -453,6 +469,15 @@ def hybrid_values(feed: str = "n2o_blowdown") -> tuple[dict, dict]:
     return module.solve(inp, {}, {}, None).values, d
 
 
+SI_NAMES = ("_s", "_m", "_Pa", "_N", "_m2", "_kg_s", "_kg_m2s", "_m3", "_kg", "_m_s", "_K", "_J_kg")
+NO_UNIT = ("of", "quality", "liquid_fraction")          # ratios: mixture ratio, vapour quality, share of the tank filled with liquid
+
+
+def columns_si(cols) -> bool:
+    """Every column names its SI unit, or is one of the known ratios."""
+    return all(k.endswith(SI_NAMES) or k in NO_UNIT for k in cols)
+
+
 def export_checks(v: dict, inputs: dict) -> dict:
     from rocketstudio.hybrid import export as hx
     from rocketstudio.io import dxf_min
@@ -478,9 +503,8 @@ def export_checks(v: dict, inputs: dict) -> dict:
             worst = math.inf
     allt = list(texts.values()) + list(dx.values())
     heads = [t[:600].lower() for t in allt]
-    si = ("_s", "_m", "_Pa", "_N", "_m2", "_kg_s", "_kg_m2s", "_m3", "_kg", "_m_s", "_K", "_J_kg")
     return {"eng": eng_checks(texts["eng"], it, v["hardware"]), "rse": rse_checks(texts["rse"], it),
-            "csv": {"columns_si": all(k.endswith(si) or k in ("of", "quality") for k in csv), "rows": len(csv["t_s"]), "roundtrip_rel": rt,
+            "csv": {"columns_si": columns_si(csv), "rows": len(csv["t_s"]), "roundtrip_rel": rt,
                     "columns": sorted(csv)},
             "dxf": {"reread_max_m": worst, "entities": n_ent, "drawings": sorted(dx, reverse=True)},
             "texts": {"all_say_hybrid": all("hybrid" in h for h in heads), "none_say_solid": not any("solid" in t.lower() for t in allt),
@@ -716,7 +740,7 @@ def stage_engine() -> int:
                      ("testdata_export", p_testdata_export), ("trim_reduction", p_trim_reduction), ("module", p_module),
                      ("examples", p_examples)):
         _part(name, fn, eng)
-        (OUT / "engine.json").write_text(json.dumps(eng, indent=1, default=str, allow_nan=True) + "\n", encoding="utf-8")
+        (OUT / "engine.json").write_text(json.dumps(redact(eng), indent=1, default=str, allow_nan=True) + "\n", encoding="utf-8")
     return 0
 
 
@@ -729,7 +753,7 @@ def stage_env() -> int:
             env[d] = version(d)
         except Exception:  # noqa: BLE001
             env[d] = None
-    (OUT / "env.json").write_text(json.dumps(env, indent=1) + "\n", encoding="utf-8")
+    (OUT / "env.json").write_text(json.dumps(redact(env), indent=1) + "\n", encoding="utf-8")
     return 0
 
 
@@ -740,7 +764,7 @@ def stage_report() -> int:
                     for k, v in (load("engine.json") or {}).items()}}
     ui = load("ui.json") or {}
     m["ui"] = {k: ui.get(k) for k in ("source", "console_errors", "external_requests", "page_switch", "contrast")}
-    (OUT / "metrics.json").write_text(json.dumps(m, indent=1, default=str) + "\n", encoding="utf-8")
+    (OUT / "metrics.json").write_text(json.dumps(redact(m), indent=1, default=str) + "\n", encoding="utf-8")
     try:
         import verify_T20 as V
         lines = ["# T20 results", "", f"Source: {SOURCE} · code {m['code_hash'][:12]} · {m['date']}", "", "| Check | Result |", "|---|---|"]
@@ -753,7 +777,7 @@ def stage_report() -> int:
             except Exception as exc:  # noqa: BLE001
                 ok, msg = False, f"crashed: {exc}"
             lines.append(f"| {label} | {'PASS' if ok else 'FAIL'}: {str(msg).replace('|', '/')[:300]} |")
-        (OUT / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+        (OUT / "summary.md").write_text(redact("\n".join(lines)) + "\n", encoding="utf-8")
     except Exception as exc:  # noqa: BLE001
         (OUT / "summary.md").write_text(f"# T20 results\n\nsummary not written: {exc}\n", encoding="utf-8")
     return 0

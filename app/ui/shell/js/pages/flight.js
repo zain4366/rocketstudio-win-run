@@ -327,7 +327,7 @@ export function flightPage(id, p) {
     try {
       const k = await api.post("/v1/flight/kml", {});
       const s = await api.post("/v1/export/save", k);
-      traj.job.replaceChildren(h("p.small.ok-text", { id: "fl-kml-saved", dataset: { path: s.path } }, `Saved ${s.path}. Google Earth and other map programs open it.`));
+      traj.job.replaceChildren(h("p.small.ok-text", { id: "fl-kml-saved", dataset: { path: s.path } }, `Saved ${s.path}. Map programs that read KML files open it.`));
       setLastAction(`Map file saved: ${s.path}`);
     } catch (e) { toastError("The map file was not saved", e); }
   }

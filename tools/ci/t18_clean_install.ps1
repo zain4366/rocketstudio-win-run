@@ -11,8 +11,12 @@ New-Item -ItemType Directory -Force -Path $log | Out-Null
 Start-Transcript (Join-Path $log 'transcript.log') | Out-Null
 $python = (Get-Command python.exe).Source
 $want = Get-Content (Join-Path $repo 'results\T18\installer.json') -Raw | ConvertFrom-Json
-$hash = "$(& $python (Join-Path $repo 'tools\run_T18.py') code-hash | Select-Object -Last 1)".Trim()
-if ($hash -ne $want.code_hash) { throw "code hash $hash is not the tested build's $($want.code_hash)" }
+# A public run repository carries the installer and the test files only, not the source code (ADR-019 decision 16). Then no code hash
+# is computed here and the records say null: tools\ci\public_clean_install.py writes it on the laptop, after its own checks.
+if (Test-Path (Join-Path $repo 'tools\run_T18.py')) {
+    $hash = "$(& $python (Join-Path $repo 'tools\run_T18.py') code-hash | Select-Object -Last 1)".Trim()
+    if ($hash -ne $want.code_hash) { throw "code hash $hash is not the tested build's $($want.code_hash)" }
+} else { Write-Host 'no source code in this repository: the code hash is left out of the records' }
 # owner_clean_install.ps1 looks for node here (it takes every node folder off PATH first)
 if (-not (Test-Path 'D:\')) { New-Item -ItemType Directory -Force 'C:\ddrive' | Out-Null; subst D: C:\ddrive }
 New-Item -ItemType Directory -Force 'D:\flex\tools\node22' | Out-Null

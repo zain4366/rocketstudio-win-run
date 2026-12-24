@@ -315,7 +315,10 @@ async function run(page) {
     && await ev(() => /Seed/.test(document.querySelector("#mc-runs-table thead").textContent) && /Wind speed/.test(document.querySelector("#mc-runs-table thead").textContent)), nRuns);
   await shot("mc", "runs", "dark");
   await setTab(4);
-  cov("UX-MC1", "Sensitivity says it arrives with T21", await ev((s) => /T21/.test(document.querySelector(s).textContent), sheet("Sensitivity")));
+  // T21 built the sheet: before a sensitivity run it says what to do, what it costs, and has the button for it
+  const sens = await ev((s) => { const e = document.querySelector(s), b = e.querySelector("#mc-sens-run"), c = e.querySelector("#mc-sens-cost"), t = e.querySelector(".empty");
+    return { button: !!b && !b.disabled && !!b.offsetParent, cost: c && c.textContent, says: t && t.textContent }; }, sheet("Sensitivity"));
+  cov("UX-MC1", "Sensitivity before its run: what to do, how many flights, and the button", sens.button && /\d+ flights/.test(sens.cost || "") && /Run the sensitivity/.test(sens.says || ""), sens);
 
   // ---------------------------------------------------------------- MC-05 launch field drawn on the map, checked when read, stales nothing
   await setTab(0);

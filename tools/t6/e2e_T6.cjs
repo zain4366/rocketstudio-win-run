@@ -291,9 +291,14 @@ async function runE2E(page) {
   cov("UX-S7", "Ctrl+Tab moves to the next sub-tab", tabSel === 1, tabSel);
   await key("Control+Shift+Tab");
 
-  // P4 empty state with a button (no dead ends), on a page with no data
-  await nav("hybrid");
-  cov("UX-P4", "a page without data shows an empty state with a button", await ev(() => !!document.querySelector('.page[data-page-id="hybrid"] .empty .btn.primary')));
+  // P4 empty state with a button (no dead ends): every page that has no data in this project. The hybrid page was the one looked at until T20 built it
+  const empties = [];
+  for (const id of ["liquid", "hybrid", "optimize", "flowfield"]) {
+    await nav(id);
+    empties.push(await ev((id) => { const e = [...document.querySelectorAll(`.page[data-page-id="${id}"] .empty`)].filter((x) => x.offsetParent);
+      return { id, empty: e.length, button: e.filter((x) => x.querySelector(".btn.primary")).length }; }, id));
+  }
+  cov("UX-P4", "a page without data shows an empty state with a button", empties.some((e) => e.empty) && empties.every((e) => e.button === e.empty), empties);
 
   // S9 Simple / Full by keyboard
   await nav("home");
