@@ -1,0 +1,579 @@
+{
+ "source": "github-windows",
+ "date": "2026-12-24T12:48:22",
+ "code_hash": "445206f0f9fe6b5a452edbeeb47b00d6320032bfe4c954d8bd57b22296c24c78",
+ "fuzz": {
+  "eng": {
+   "inputs": 1200,
+   "accepted": 326,
+   "typed_errors": 874,
+   "other_exceptions": 0,
+   "timeouts": 0,
+   "codes": {
+    "ENG_BAD_NUMBER": 267,
+    "ENG_BAD_HEADER": 298,
+    "ENG_BAD_POINT": 142,
+    "ENG_NO_MOTOR": 35,
+    "ENG_NO_DATA": 18,
+    "BAD_FILE": 114
+   },
+   "slowest_s": 0.0006276999999954569,
+   "example": ""
+  },
+  "rse": {
+   "inputs": 1200,
+   "accepted": 251,
+   "typed_errors": 949,
+   "other_exceptions": 0,
+   "timeouts": 0,
+   "codes": {
+    "RSE_BAD_XML": 561,
+    "RSE_BAD_POINT": 35,
+    "RSE_NO_ENGINE": 25,
+    "RSE_TOO_MANY": 22,
+    "RSE_BAD_NUMBER": 164,
+    "BAD_FILE": 93,
+    "RSE_MISSING": 10,
+    "RSE_DTD": 39
+   },
+   "slowest_s": 0.0024085999999670094,
+   "example": ""
+  },
+  "tc": {
+   "inputs": 1200,
+   "accepted": 395,
+   "typed_errors": 805,
+   "other_exceptions": 0,
+   "timeouts": 0,
+   "codes": {
+    "ENG_BAD_HEADER": 20,
+    "TC_FORMAT": 151,
+    "TC_BAD_JSON": 264,
+    "TC_BASE64": 142,
+    "RSE_BAD_XML": 108,
+    "RSE_BAD_NUMBER": 4,
+    "ENG_BAD_NUMBER": 59,
+    "ENG_BAD_POINT": 21,
+    "TC_NO_DATA": 22,
+    "BAD_FILE": 10,
+    "ENG_NO_MOTOR": 1,
+    "ENG_NO_DATA": 2,
+    "RSE_MISSING": 1
+   },
+   "slowest_s": 0.0005084999999667161,
+   "example": ""
+  },
+  "library_import": {
+   "inputs": 250,
+   "crashed": 0,
+   "added": 51,
+   "errors": 198,
+   "index_consistent": true
+  }
+ },
+ "net": {
+  "default_off": true,
+  "requests_while_refused": 0,
+  "switch_off_mid_job_requests": 2,
+  "switch_off_mid_job_stored_nothing": true,
+  "refusals": {
+   "switch_off": "ONLINE_OFF",
+   "unknown_button": "UNKNOWN_BUTTON",
+   "no_grant": "NO_GRANT",
+   "foreign_host": "HOST_NOT_ALLOWED",
+   "plain_http": "TLS_REQUIRED",
+   "redirect": "REDIRECT_REFUSED",
+   "switch_off_mid_job": "ONLINE_OFF"
+  }
+ },
+ "client": {
+  "requests": [
+   {
+    "path": "/api/v1/metadata.json",
+    "body_keys": [],
+    "gap_s": null,
+    "ids": null,
+    "data": null,
+    "bytes_sent": 2,
+    "status": 200
+   },
+   {
+    "path": "/api/v1/search.json",
+    "body_keys": [
+     "availability",
+     "impulseClass",
+     "maxResults"
+    ],
+    "gap_s": 1.0,
+    "ids": null,
+    "data": null,
+    "bytes_sent": 60,
+    "status": 200
+   },
+   {
+    "path": "/api/v1/search.json",
+    "body_keys": [
+     "availability",
+     "impulseClass",
+     "maxResults"
+    ],
+    "gap_s": 1.0,
+    "ids": null,
+    "data": null,
+    "bytes_sent": 60,
+    "status": 200
+   },
+   {
+    "path": "/api/v1/search.json",
+    "body_keys": [
+     "availability",
+     "impulseClass",
+     "maxResults"
+    ],
+    "gap_s": 1.0,
+    "ids": null,
+    "data": null,
+    "bytes_sent": 60,
+    "status": 200
+   },
+   {
+    "path": "/api/v1/search.json",
+    "body_keys": [
+     "availability",
+     "impulseClass",
+     "maxResults"
+    ],
+    "gap_s": 1.0,
+    "ids": null,
+    "data": null,
+    "bytes_sent": 60,
+    "status": 200
+   },
+   {
+    "path": "/api/v1/search.json",
+    "body_keys": [
+     "availability",
+     "impulseClass",
+     "maxResults"
+    ],
+    "gap_s": 1.0,
+    "ids": null,
+    "data": null,
+    "bytes_sent": 60,
+    "status": 200
+   },
+   {
+    "path": "/api/v1/search.json",
+    "body_keys": [
+     "availability",
+     "impulseClass",
+     "maxResults"
+    ],
+    "gap_s": 1.0,
+    "ids": null,
+    "data": null,
+    "bytes_sent": 60,
+    "status": 200
+   },
+   {
+    "path": "/api/v1/search.json",
+    "body_keys": [
+     "availability",
+     "impulseClass",
+     "maxResults"
+    ],
+    "gap_s": 1.0,
+    "ids": null,
+    "data": null,
+    "bytes_sent": 60,
+    "status": 200
+   },
+   {
+    "path": "/api/v1/search.json",
+    "body_keys": [
+     "availability",
+     "impulseClass",
+     "maxResults"
+    ],
+    "gap_s": 1.0,
+    "ids": null,
+    "data": null,
+    "bytes_sent": 60,
+    "status": 200
+   },
+   {
+    "path": "/api/v1/search.json",
+    "body_keys": [
+     "availability",
+     "impulseClass",
+     "maxResults"
+    ],
+    "gap_s": 1.0,
+    "ids": null,
+    "data": null,
+    "bytes_sent": 60,
+    "status": 200
+   },
+   {
+    "path": "/api/v1/search.json",
+    "body_keys": [
+     "availability",
+     "impulseClass",
+     "maxResults"
+    ],
+    "gap_s": 1.0,
+    "ids": null,
+    "data": null,
+    "bytes_sent": 60,
+    "status": 200
+   },
+   {
+    "path": "/api/v1/search.json",
+    "body_keys": [
+     "availability",
+     "impulseClass",
+     "maxResults"
+    ],
+    "gap_s": 1.0,
+    "ids": null,
+    "data": null,
+    "bytes_sent": 60,
+    "status": 200
+   },
+   {
+    "path": "/api/v1/search.json",
+    "body_keys": [
+     "availability",
+     "impulseClass",
+     "maxResults"
+    ],
+    "gap_s": 1.0,
+    "ids": null,
+    "data": null,
+    "bytes_sent": 60,
+    "status": 200
+   },
+   {
+    "path": "/api/v1/search.json",
+    "body_keys": [
+     "availability",
+     "impulseClass",
+     "maxResults"
+    ],
+    "gap_s": 1.0,
+    "ids": null,
+    "data": null,
+    "bytes_sent": 60,
+    "status": 200
+   },
+   {
+    "path": "/api/v1/download.json",
+    "body_keys": [
+     "data",
+     "motorIds"
+    ],
+    "gap_s": 1.0,
+    "ids": 20,
+    "data": "both",
+    "bytes_sent": 568,
+    "status": 200
+   },
+   {
+    "path": "/api/v1/download.json",
+    "body_keys": [
+     "data",
+     "motorIds"
+    ],
+    "gap_s": 1.0,
+    "ids": 20,
+    "data": "both",
+    "bytes_sent": 568,
+    "status": 200
+   },
+   {
+    "path": "/api/v1/download.json",
+    "body_keys": [
+     "data",
+     "motorIds"
+    ],
+    "gap_s": 1.0,
+    "ids": 14,
+    "data": "both",
+    "bytes_sent": 406,
+    "status": 200
+   }
+  ],
+  "download": {
+   "files": 81,
+   "files_total": 81,
+   "motors": 54,
+   "motors_listed": 60,
+   "motors_without_data": 6,
+   "parse_errors": 0,
+   "requests": 17,
+   "bytes_received": 234946,
+   "bytes_sent": 2324,
+   "origin": "button:thrustcurve.download",
+   "licence_counts": {
+    "PD": 13,
+    "free": 26,
+    "other": 14,
+    "unknown": 28
+   }
+  },
+  "user_agent": "<APP_NAME>/0.1.0 (offline desktop app; motor download on request)",
+  "retry": {
+   "max_attempts": 3,
+   "retry_after_honoured": true,
+   "gave_up_cleanly": true
+  },
+  "transport": "fixture (generated motors, not ThrustCurve data); spacing measured with the real clock"
+ },
+ "generic": [
+  {
+   "name": "Generic H (38 mm, 2 BATES KNSB)",
+   "id": "generic-h",
+   "class": "H",
+   "class_from_curve": "H",
+   "designation": "H 149",
+   "label_in_file": true,
+   "label_in_record": true,
+   "badge": "ESTIMATE",
+   "record_badge": "ESTIMATE",
+   "thermo_source": "Embedded table (KNSB): NASA CEA 3.3.4, shifting equilibrium, infinite-area combustor, 16 x 10 grid computed by tools/t7/make_tables.py --cea; includes the T1 nodes of V-THERMO-15",
+   "inputs_file": "data/motors/generic/generic-h.json",
+   "fresh": {
+    "eng": {
+     "header_ok": true,
+     "points_ok": true,
+     "detail": ""
+    },
+    "rse": {
+     "header_ok": true,
+     "points_ok": true,
+     "detail": ""
+    },
+    "impulse_rel": 0.0,
+    "sha_equal": {
+     "eng": false,
+     "rse": false
+    }
+   }
+  },
+  {
+   "name": "Generic J (56 mm, 3 BATES KNSB)",
+   "id": "generic-j",
+   "class": "J",
+   "class_from_curve": "J",
+   "designation": "J 513",
+   "label_in_file": true,
+   "label_in_record": true,
+   "badge": "ESTIMATE",
+   "record_badge": "ESTIMATE",
+   "thermo_source": "Embedded table (KNSB): NASA CEA 3.3.4, shifting equilibrium, infinite-area combustor, 16 x 10 grid computed by tools/t7/make_tables.py --cea; includes the T1 nodes of V-THERMO-15",
+   "inputs_file": "data/motors/generic/generic-j.json",
+   "fresh": {
+    "eng": {
+     "header_ok": true,
+     "points_ok": true,
+     "detail": ""
+    },
+    "rse": {
+     "header_ok": true,
+     "points_ok": true,
+     "detail": ""
+    },
+    "impulse_rel": 0.0,
+    "sha_equal": {
+     "eng": false,
+     "rse": false
+    }
+   }
+  },
+  {
+   "name": "Generic M (98 mm, 3 BATES KNSB)",
+   "id": "generic-m",
+   "class": "M",
+   "class_from_curve": "M",
+   "designation": "M 1934",
+   "label_in_file": true,
+   "label_in_record": true,
+   "badge": "ESTIMATE",
+   "record_badge": "ESTIMATE",
+   "thermo_source": "Embedded table (KNSB): NASA CEA 3.3.4, shifting equilibrium, infinite-area combustor, 16 x 10 grid computed by tools/t7/make_tables.py --cea; includes the T1 nodes of V-THERMO-15",
+   "inputs_file": "data/motors/generic/generic-m.json",
+   "fresh": {
+    "eng": {
+     "header_ok": true,
+     "points_ok": true,
+     "detail": ""
+    },
+    "rse": {
+     "header_ok": true,
+     "points_ok": true,
+     "detail": ""
+    },
+    "impulse_rel": 0.0,
+    "sha_equal": {
+     "eng": false,
+     "rse": false
+    }
+   }
+  }
+ ],
+ "solved_motor": {
+  "appears": true,
+  "from_values_equal": true,
+  "not_recomputed": true,
+  "estimate": true,
+  "thermo_source": "NASA CEA 3.3.4",
+  "designation": "J 513",
+  "class_units": "J",
+  "class_solver": "J",
+  "stale_shown": true,
+  "absent_hidden": true
+ },
+ "configs": {
+  "one_place": "modules.motor_library.inputs.configurations",
+  "cluster_impulse_rel": 0.0,
+  "cluster_class_ok": true,
+  "plugged_ok": true,
+  "negative_delay_refused": true,
+  "unlisted_delay_warned": true,
+  "per_stage_ok": true,
+  "stale_dependent": true,
+  "stale_from_solid": true,
+  "undo_clears": true,
+  "flight_solver": "stand-in (T15 builds the real one); the stale graph is the real one"
+ },
+ "classes": {
+  "records": 111,
+  "mismatches": 0,
+  "examples": [],
+  "implementation": "rocketstudio.units.format.motor_class",
+  "overlay": {
+   "max": 6,
+   "six_ok": true,
+   "seventh_refused": true
+  }
+ },
+ "jobs": {
+  "through": "sidecar job system",
+  "cancel_points": "fractions 0.05 to 0.9 of the same job's finished run time, so cancels land in every phase (reading, staging, writing the index, the commit); T10 laptop round 1 found a UI cancel late in an import at 432 ms that cancels at a fixed 0.15 s never met",
+  "thrustcurve.download": {
+   "finished": {
+    "state": "done",
+    "result": {
+     "files": 534,
+     "files_total": 534,
+     "motors": 356,
+     "motors_listed": 400,
+     "motors_without_data": 44,
+     "parse_errors": 0,
+     "requests": 32,
+     "bytes_received": 1542085,
+     "bytes_sent": 10898,
+     "origin": "button:thrustcurve.download",
+     "licence_counts": {
+      "PD": 89,
+      "free": 178,
+      "other": 89,
+      "unknown": 178
+     }
+    }
+   },
+   "run_s": 31.548657300000002,
+   "cancel_ms": [
+    15.063599999962207,
+    9.512700000016139,
+    27.489199999990888,
+    12.845699999957105,
+    12.473099999965598,
+    10.068300000057206
+   ],
+   "cancel_after_s": [
+    1.577,
+    6.31,
+    12.619,
+    18.929,
+    23.661,
+    28.394
+   ],
+   "finished_before_cancel": 0,
+   "ended": "cancelled",
+   "unchanged_after_cancel": true,
+   "staging_left": 0
+  },
+  "motors.import": {
+   "finished": {
+    "state": "done"
+   },
+   "run_s": 3.0224092999999925,
+   "cancel_ms": [
+    9.095900000033907,
+    10.492100000078608,
+    239.98019999999087,
+    169.66370000000097,
+    31.094599999960337,
+    170.84940000006554
+   ],
+   "cancel_after_s": [
+    0.151,
+    0.604,
+    1.209,
+    1.813,
+    2.267,
+    1.632
+   ],
+   "finished_before_cancel": 1,
+   "ended": "cancelled",
+   "unchanged_after_cancel": true,
+   "staging_left": 0
+  },
+  "motors.reindex": {
+   "finished": {
+    "state": "done",
+    "result": {
+     "records": 3534,
+     "errors": [],
+     "error_count": 0
+    }
+   },
+   "run_s": 1.992533700000024,
+   "run_s_cold": 1.992533700000024,
+   "cancel_ms": [
+    6.856300000094961,
+    10.300300000039897,
+    18.27760000003309,
+    35.31920000000355,
+    31.27289999997629,
+    17.926800000054754
+   ],
+   "cancel_after_s": [
+    0.1,
+    0.399,
+    0.797,
+    1.196,
+    1.494,
+    1.076
+   ],
+   "finished_before_cancel": 1,
+   "ended": "cancelled",
+   "unchanged_after_cancel": true,
+   "staging_left": 0
+  }
+ },
+ "errors": {},
+ "ci": {
+  "run_id": "51587437539",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "a0c81ef1cefc6620f6f370e9aa11632028768470",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}

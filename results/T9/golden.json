@@ -1,0 +1,39 @@
+{
+ "source": "github-windows",
+ "pass": true,
+ "cases": [
+  {
+   "id": "V-NOZ-01",
+   "reference": "pass",
+   "golden": "pass",
+   "summary": "10 values, worst area at M 2 0.030% of 0.10% allowed",
+   "seconds": 0.00010470000000850632
+  },
+  {
+   "id": "V-NOZ-02",
+   "reference": "pass",
+   "golden": "pass",
+   "summary": "20 values, worst 80% eps 10 length_over_rt 0.090% of 1.00% allowed; not counted: length_over_rt 60% eps 25 printed 9.96",
+   "seconds": 0.001276200000006611
+  },
+  {
+   "id": "V-NOZ-03",
+   "reference": "pass",
+   "golden": "pass",
+   "summary": "13 values, worst lambda 15 deg 0.006% of 0.01% allowed",
+   "seconds": 0.000166200000023764
+  }
+ ],
+ "ci": {
+  "run_id": "51587437539",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "a0c81ef1cefc6620f6f370e9aa11632028768470",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}

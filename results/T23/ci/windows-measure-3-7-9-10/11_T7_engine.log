@@ -1,0 +1,41 @@
+== library ==
+  N2O/HTPB: NASA CEA 3.3.4
+  N2O/paraffin: NASA CEA 3.3.4
+  N2O/ABS: NASA CEA 3.3.4
+  GOX/HTPB: NASA CEA 3.3.4
+  KNSB: NASA CEA 3.3.4
+  KNDX: NASA CEA 3.3.4
+  KNER: NASA CEA 3.3.4
+  APCP generic: NASA CEA 3.3.4
+  LOX/RP-1: NASA CEA 3.3.4
+  LOX/LH2: NASA CEA 3.3.4
+  LOX/methane: NASA CEA 3.3.4
+  LOX/ethanol: NASA CEA 3.3.4
+  LOX/IPA: NASA CEA 3.3.4
+  N2O/ethanol: NASA CEA 3.3.4
+  N2O/IPA: NASA CEA 3.3.4
+  H2O2/RP-1: NASA CEA 3.3.4
+  H2O2/ethanol: NASA CEA 3.3.4
+  NTO/MMH: NASA CEA 3.3.4
+  NTO/UDMH: NASA CEA 3.3.4
+  NTO/Aerozine-50: NASA CEA 3.3.4
+== optimum ==
+  LOX/RP-1: optimum O/F 2.569, Isp 299.62 s; band [2.434962504308089, 2.712058520678856]; table 2.56 / 300 s; 4 T1 points max rel 0.00e+00; [{'kind': 'cea', 'points': 72, 'label': 'NASA CEA 3.3.4', 'badge': None}]
+  LOX/LH2: optimum O/F 4.053, Isp 389.17 s; band [3.635497013346957, 4.503965108775266]; table 4.02 / 391 s; 1 T1 points max rel 0.00e+00; [{'kind': 'cea', 'points': 62, 'label': 'NASA CEA 3.3.4', 'badge': None}]
+== published_solids ==
+  KNSB: Tc 1601.4 K vs 1600.0, c* 911.3 vs 911.0 m/s (NASA CEA 3.3.4)
+  KNDX: Tc 1711.2 K vs 1710.0, c* 915.3 vs 912.0 m/s (NASA CEA 3.3.4)
+== fallback ==
+  cea_available: cea: NASA CEA 3.3.4 [VERIFIED]
+  physics_refusal: FROZEN_CONDENSED_UNSUPPORTED: frozen flow is not available for propellants with condensed products [None]
+  cea_removed_table: table: Embedded table (LOX/RP-1): NASA CEA 3.3.4, shifting equilibrium, infinite-area combustor, 15 x 9 grid computed [ESTIMATE]
+  no_table_screening: screening: Screening estimate (ideal constant-gamma rocket) from reference values: run_T7 probe record: reference values  [ESTIMATE]
+== sweep ==
+  400 points: serial 0.92 s, 4 processes 0.83 s, max rel 0.00e+00; heat map 400/400 finite; [{'kind': 'cea', 'points': 400, 'label': 'NASA CEA 3.3.4', 'badge': None}]
+== cancel ==
+  cancel 1: 21.7 ms, final event cancelled, 2 worker processes, 0 alive after, 0 events after
+  cancel 2: 16.4 ms, final event cancelled, 2 worker processes, 0 alive after, 0 events after
+  cancel 3: 18.1 ms, final event cancelled, 2 worker processes, 0 alive after, 0 events after
+  cancel 4: 43.6 ms, final event cancelled, 2 worker processes, 0 alive after, 0 events after
+  cancel 5: 12.4 ms, final event cancelled, 2 worker processes, 0 alive after, 0 events after
+engine: source github-windows-cea; parts failed: none
