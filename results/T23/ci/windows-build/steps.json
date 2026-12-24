@@ -1,0 +1,77 @@
+{
+ "source": "github-actions",
+ "run": "51588247639",
+ "commit": "e1b6cb6e7e53794d251ed823a29cde8e166fb414",
+ "job": "build",
+ "system": "Windows-2025Server-10.0.26100-SP0",
+ "cpu": "Intel64 Family 6 Model 106 Stepping 6, GenuineIntel",
+ "logical_cpus": 4,
+ "steps": [
+  {
+   "name": "venv",
+   "exit": 0,
+   "seconds": 5.9
+  },
+  {
+   "name": "cargo_fetch",
+   "exit": 0,
+   "seconds": 40.0
+  },
+  {
+   "name": "pip",
+   "exit": 0,
+   "seconds": 28.4
+  },
+  {
+   "name": "pip_freeze",
+   "exit": 0,
+   "seconds": 0.5
+  },
+  {
+   "name": "t2_venv",
+   "exit": 0,
+   "seconds": 16.4
+  },
+  {
+   "name": "t2_sidecar",
+   "exit": 1,
+   "seconds": 12.4
+  },
+  {
+   "name": "t2_tauri",
+   "exit": null,
+   "seconds": 0.0,
+   "skipped": "needs t2_sidecar"
+  },
+  {
+   "name": "t2_installer",
+   "exit": null,
+   "seconds": 0.0,
+   "skipped": "needs t2_tauri"
+  },
+  {
+   "name": "T18_installer",
+   "exit": null,
+   "seconds": 0.0,
+   "skipped": "needs t2_installer"
+  },
+  {
+   "name": "T13_bundle",
+   "exit": null,
+   "seconds": 0.0,
+   "skipped": "needs t2_sidecar"
+  }
+ ],
+ "ci": {
+  "run_id": "51588247639",
+  "run_attempt": "1",
+  "job": "build",
+  "commit": "e1b6cb6e7e53794d251ed823a29cde8e166fb414",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "Intel64 Family 6 Model 106 Stepping 6, GenuineIntel",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}

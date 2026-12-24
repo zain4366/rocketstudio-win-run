@@ -1,0 +1,10 @@
+== probe ==  (D:\a\_temp\w\venv\Scripts\python.exe -u tools\packaging\probe_imports.py D:\a\rocketstudio-win-run\rocketstudio-win-run\build\T2\probe_modules.json)
+1714 modules; thermo Tc 3672.332 K; flight apogee 3365.0 m AGL, max speed 300.0 m/s; RocketPy 1.13.0, netCDF selftest {'ok': True, 'netcdf': '4.10.1', 'hdf5': '2.2.0'}
+== pyinstaller ==  (D:\a\_temp\w\venv\Scripts\python.exe -m PyInstaller --noconfirm --clean --log-level WARN --distpath D:\a\rocketstudio-win-run\rocketstudio-win-run\build\T2\sidecar --workpath D:\a\rocketstudio-win-run\rocketstudio-win-run\build\T2\pyi-work app\sidecar\rocketstudio-sidecar.spec)
+120 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.11
+121 INFO: Python: 3.12.10
+156 INFO: Platform: Windows-2025Server-10.0.26100-SP0
+156 INFO: Python environment: D:\a\_temp\w\venv
+rocketstudio spec: 11 runtime imports, all in the probe
+rocketstudio spec: results/T22/engine.json missing (the validation page reads it)
+run_T2 sidecar: FAIL - pyinstaller exited with 1 (log: D:\a\rocketstudio-win-run\rocketstudio-win-run\results\T2\logs\pyinstaller.log)
