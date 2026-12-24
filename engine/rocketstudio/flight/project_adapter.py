@@ -134,6 +134,7 @@ class Built:
     info: dict
     devices: list[dict]
     triggers: dict
+    air_brakes: Any = None               # T23: the control law's record (rocketstudio.flight.airbrakes.Controller)
 
 
 # ----------------------------------------------------------------------------- simulation clock
@@ -374,6 +375,53 @@ def _fin_radius(pl, places) -> float:
         return float(par.get("outer_radius_m") or par.get("aft_radius_m") or 0.0)
 
 
+def _outboard_ids(rocket: dict) -> dict:
+    """T23 (DES-01): {component id: id of the pod set or booster it sits on}."""
+    out: dict = {}
+
+    def go(c, host):
+        if host:
+            out[c["id"]] = host
+        for ch in c.get("children") or []:
+            go(ch, ch["id"] if ch["type"] in ("pod_set", "booster") else host)
+    go(rocket, None)
+    return out
+
+
+def _outboard_surface(rocket, pl, places: dict, var: Variant, warns: list, surfaces: list, nm: str) -> None:
+    """T23 (DES-01): a lifting surface on a pod or booster, added once per instance at its own place beside the axis. The body and
+    the pod do not change each other's flow (interference is not modelled)."""
+    from rocketpy import EllipticalFins, FreeFormFins, NoseCone, Tail, TrapezoidalFins
+    c, t = pl.comp, pl.comp["type"]
+    if t not in ("nose_cone", "transition", "trapezoid_fins", "elliptical_fins", "freeform_fins"):
+        return
+    r_ref, n = float(rocket.radius), 1
+    if t.endswith("fins"):
+        n = int(c.get("fin_count") or 3) * max(1, int(c.get("instance_count") or 1))
+        rb = _fin_radius(pl, places)
+        cant = math.degrees(float(c.get("cant_rad") or 0.0)) + float(var.fin_cant_add_deg)
+        kw = dict(rocket_radius=rb, cant_angle=cant, name=nm)
+
+    def one():
+        if t == "nose_cone":
+            kind, power = _nose_kind(c, warns)
+            more = {"power": power} if power is not None else {}
+            return NoseCone(length=float(c["length_m"]), kind=kind, base_radius=float(c["aft_radius_m"]), rocket_radius=r_ref, name=nm, **more)
+        if t == "transition":
+            return Tail(top_radius=float(c["fore_radius_m"]), bottom_radius=float(c["aft_radius_m"]), length=float(c["length_m"]), rocket_radius=r_ref, name=nm)
+        if t == "trapezoid_fins":
+            return TrapezoidalFins(n, float(c["root_chord_m"]), float(c["tip_chord_m"]), float(c["span_m"]), sweep_length=float(c["sweep_m"]), **kw)
+        if t == "elliptical_fins":
+            return EllipticalFins(n, float(c["root_chord_m"]), float(c["span_m"]), **kw)
+        return FreeFormFins(n, [(float(a), float(b)) for a, b in c["points"]], **kw)
+    if t == "transition" and (abs(float(c["fore_radius_m"]) - float(c["aft_radius_m"])) < 1e-12 or float(c["length_m"]) <= 0):
+        return
+    spots = pl.instances[::int(c.get("fin_count") or 3)] if t.endswith("fins") else pl.instances
+    rocket.add_surfaces([one() for _ in spots], [(float(y), float(z), float(x)) for x, y, z, _ in spots])
+    surfaces.append({"type": {"nose_cone": "nose", "transition": "tail"}.get(t, t), "name": nm, "x_m": float(spots[0][0]), "outboard": len(spots),
+                     **({"n": n} if t.endswith("fins") else {})})
+
+
 # ----------------------------------------------------------------------------- build
 
 def link_and_mass(design: dict, ml_values: dict | None, config_id: str | None):
@@ -396,21 +444,9 @@ def link_and_mass(design: dict, ml_values: dict | None, config_id: str | None):
     return link, mp, warns
 
 
-def build(design: dict, ml_values: dict | None, aero_values: dict, env_values: dict, inputs: Any, variant: Variant | None = None,
-          recovery_values: dict | None = None) -> Built:
-    """FLT-01..04, FLT-06: RocketPy objects for the project's rocket, motor configuration, environment and recovery."""
-    from rocketpy import GenericMotor, Rocket
-    from ..recovery.module import devices_of
-    var = variant or Variant()
-    warns: list[str] = []
-    cfg_id = getattr(inputs, "configuration", None)
-    link, mp, w = link_and_mass(design, ml_values, cfg_id)
-    warns += w
-    cfg = link.get("configuration") or {}
-    places, rocket_resolved = placements(design)
-    struct = mp["structure"]
-    launch, burnout = mp["launch"], mp["burnout"]
-
+def _one_motor(link: dict, mp: dict, places: dict, var: Variant, warns: list):
+    """The configuration's motors as one GenericMotor on the axis (a flight without stages), and the numbers `build` reports."""
+    from rocketpy import GenericMotor
     # ---------------------------------------------------------------- motor (one GenericMotor for the first stage)
     rows = [r for r in mp.get("motors") or []]
     if not rows:
@@ -434,7 +470,7 @@ def build(design: dict, ml_values: dict | None, aero_values: dict, env_values: d
         m_l += cnt * float(mot["launch_mass_kg"])
         m_b += cnt * float(mot["burnout_mass_kg"])
         if mid not in lit:
-            warns.append(f"{pl.comp.get('name') or mid}: an upper-stage motor is carried as mass only (staging arrives in T23)")
+            warns.append(f"{pl.comp.get('name') or mid}: this motor is carried as mass only")
     if len(set(round(n, 9) for n in noz)) > 1 or len(set(Ls)) > 1:
         warns.append("motors at different positions are flown as one motor at the aft-most nozzle")
     x_noz, L, D = max(noz), max(Ls), max(Ds)
@@ -465,6 +501,34 @@ def build(design: dict, ml_values: dict | None, aero_values: dict, env_values: d
                          dry_inertia=(m_dry * (3 * r_m * r_m + L * L) / 12.0, m_dry * (3 * r_m * r_m + L * L) / 12.0, m_dry * r_m * r_m / 2.0),
                          center_of_dry_mass_position=L / 2.0, nozzle_position=0, interpolation_method="linear",
                          coordinate_system_orientation="nozzle_to_combustion_chamber")
+    return motor, {"nozzle_x_m": x_noz, "length_m": L, "diameter_m": D, "launch_mass_kg": m_l, "burnout_mass_kg": m_b, "propellant_kg": m_prop,
+                   "burn_time_s": burn_time, "count": sum(int(r["count"]) for r in rows), "model": "GenericMotor: solid cylinder, CG at L/2"}
+
+
+def build(design: dict, ml_values: dict | None, aero_values: dict, env_values: dict, inputs: Any, variant: Variant | None = None,
+          recovery_values: dict | None = None, phase: Any = None) -> Built:
+    """FLT-01..04, FLT-06: RocketPy objects for the project's rocket, motor configuration, environment and recovery. `phase` (T23,
+    FLT-05): one leg of a staged flight (rocketstudio.flight.staging.leg_model): only what is still attached, with its own motors and drag."""
+    from rocketpy import Rocket
+    from ..recovery.module import devices_of
+    var = variant or Variant()
+    warns: list[str] = []
+    cfg_id = getattr(inputs, "configuration", None)
+    if phase is None:
+        link, mp, w = link_and_mass(design, ml_values, cfg_id)
+        warns += w
+    else:
+        link, mp, aero_values = phase.link, phase.mp, phase.aero
+    cfg = link.get("configuration") or {}
+    places, rocket_resolved = placements(design)
+    struct = mp["structure"]
+    launch, burnout = mp["launch"], mp["burnout"]
+
+    # ---------------------------------------------------------------- motor (one GenericMotor for the first stage)
+    motor, motor_info = _one_motor(link, mp, places, var, warns) if phase is None else phase.motor()
+    if phase is not None:
+        motor_info = phase.motor_info(motor_info)
+    x_noz, burn_time = motor_info["nozzle_x_m"], motor_info["burn_time_s"]
 
     # ---------------------------------------------------------------- rocket
     off, on, drag_src = _drag_tables(aero_values, inputs)
@@ -481,16 +545,18 @@ def build(design: dict, ml_values: dict | None, aero_values: dict, env_values: d
                     power_on_drag=on, center_of_mass_without_motor=s_cg, coordinate_system_orientation="nose_to_tail")
     rocket.add_motor(motor, position=x_noz)
     surfaces = []
+    outboard = _outboard_ids(rocket_resolved)
     for pl in sorted(places.values(), key=lambda p: (float(p.instances[0][0]) if p.instances else 0.0)):
         c = pl.comp
         t = c["type"]
         if not pl.instances:
             continue
+        if phase is not None and c["id"] in phase.off:             # T23: it left with an earlier stage
+            continue
         x0 = float(pl.instances[0][0])
         nm = c.get("name") or t
-        if t in ("pod_set", "booster"):
-            warns.append(f"{nm}: pods and boosters are not flown before T23 (their mass is in, their lift and drag are not)")
-        if pl.parent is not None and pl.parent.get("type") in ("pod_set", "booster"):
+        if c["id"] in outboard:                                    # T23 (DES-01): on a pod or a booster, once per instance, where it is
+            _outboard_surface(rocket, pl, places, var, warns, surfaces, nm)
             continue
         if t == "nose_cone":
             if c.get("flipped"):
@@ -541,6 +607,8 @@ def build(design: dict, ml_values: dict | None, aero_values: dict, env_values: d
 
     # ---------------------------------------------------------------- recovery devices
     devs = devices_of(design, cfg.get("id"), None)
+    if phase is not None:
+        devs = [d for d in devs if d["id"] in phase.ids] if phase.last else []
     ej = None
     for st in (next((c for c in (ml_values or {}).get("configurations") or [] if c.get("id") == cfg.get("id")), {}) or {}).get("stages") or []:
         for m in st.get("mounts") or []:
@@ -554,6 +622,8 @@ def build(design: dict, ml_values: dict | None, aero_values: dict, env_values: d
     noise = (float(getattr(sens, "noise_mean_Pa", 0.0) or 0.0), float(getattr(sens, "noise_sd_Pa", 0.0) or 0.0),
              float(getattr(sens, "noise_corr", 0.0) or 0.0))
     t_burn = burn_time
+    if phase is not None:                                          # T23: the timing of the stage that is still flying
+        ej, t_burn = phase.ejection_delay_s, phase.burnout_s
     env = build_environment(env_values)
     inverse = None
     triggers: dict = {}
@@ -572,9 +642,9 @@ def build(design: dict, ml_values: dict | None, aero_values: dict, env_values: d
         if ev == "never":
             d["status"] = "never"
             continue
-        if ev == "lowerstageseparation":
-            d["status"] = "unsupported"
-            warns.append(f"{d['name']}: deployment at stage separation is not flown before T23 (staging); it stays closed")
+        if ev == "lowerstageseparation" and (phase is None or phase.lower_separation_s is None):
+            d["status"] = "no separation"
+            warns.append(f"{d['name']}: deploys when the stage below separates, but no stage below it does; it stays closed")
             continue
         if ev == "apogee":
             trig, lag, expect = "apogee", delay, "apogee"
@@ -598,6 +668,10 @@ def build(design: dict, ml_values: dict | None, aero_values: dict, env_values: d
                 continue
             tt = t_burn + ej
             trig, lag, expect = timer_trigger(tt, log), delay, f"motor ejection, t = {tt:g} s"
+            d["t_trigger_s"] = tt
+        elif ev == "lowerstageseparation":
+            tt = float(phase.lower_separation_s) + delay
+            trig, lag, expect = timer_trigger(tt, log), 0.0, f"stage separation, t = {tt:g} s"
             d["t_trigger_s"] = tt
         elif ev == "accelerometer":
             trig, lag, expect = accelerometer_trigger(t_burn, log, est), delay, "accelerometer velocity reaches zero"
@@ -632,12 +706,19 @@ def build(design: dict, ml_values: dict | None, aero_values: dict, env_values: d
     u, v, zs = wind_points(env_values)
     l_mass, l_cg = dispersed_mass(float(launch["mass_kg"]), float(launch["cg_m"][0]), var, float(struct["mass_kg"]), float(struct["cg_m"][0]))
     b_mass, _ = dispersed_mass(float(burnout["mass_kg"]), float(burnout["cg_m"][0]), var, float(struct["mass_kg"]), float(struct["cg_m"][0]))
+    # ---------------------------------------------------------------- T23: Earth rotation off, air brakes
+    earth, ab, brakes = getattr(inputs, "earth", None), getattr(inputs, "air_brakes", None), None
+    if earth is not None and not earth.rotation:
+        env.earth_rotation_vector = [0.0, 0.0, 0.0]
+    if ab is not None and ab.enabled and (phase is None or phase.last):
+        from . import airbrakes
+        brakes = airbrakes.attach(rocket, ab, t_burnout=t_burn, env_values=env_values, mass_kg=b_mass, area_m2=aref, drag_off=off)
+        fk["time_overshoot"] = False                               # else a change of deployment would only count from the solver's next step on
     info = {
         "launch_mass_kg": l_mass, "launch_cg_m": l_cg,
         "launch_I11": float(launch["rocketpy_inertia"]["I11"]), "burnout_mass_kg": b_mass,
         "structure": {"mass_kg": s_mass, "cg_m": s_cg, "I11": ri["I11"], "I33": ri["I33"]},
-        "motor": {"nozzle_x_m": x_noz, "length_m": L, "diameter_m": D, "launch_mass_kg": m_l, "burnout_mass_kg": m_b, "propellant_kg": m_prop,
-                  "burn_time_s": burn_time, "count": sum(int(r["count"]) for r in rows), "model": "GenericMotor: solid cylinder, CG at L/2"},
+        "motor": motor_info,
         "drag": {"source": drag_src, "power_off": off, "power_on": on, "ref_area_m2": aref, "ref_radius_m": radius},
         "wind": {"u": u, "v": v, "heights_asl_m": zs},
         "rail_buttons": list(rb_) if rb_ else None, "surfaces": surfaces,
@@ -646,4 +727,4 @@ def build(design: dict, ml_values: dict | None, aero_values: dict, env_values: d
         "sampling_rate_hz": rate, "noise": noise, "configuration": cfg, "designations": link.get("designations") or [],
         "ejection_delay_s": ej, "warnings": warns, "inclination_flown_deg": incl,
     }
-    return Built(env, motor, rocket, fk, info, flown, triggers)
+    return Built(env, motor, rocket, fk, info, flown, triggers, brakes)

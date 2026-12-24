@@ -1,0 +1,42 @@
+{
+ "commit": "6b01d5c2b4bfc401bf8cfa68a5ef1f77bf25870a",
+ "system": "Linux x86_64",
+ "cases": {
+  "knsb-dual-deploy": {
+   "mass": "3b154736e2c72a974397ed9beb5133ff45d47098be5be02e046c33d5aa122668",
+   "live": "7d643906aa661b2878e1a20c583cdd884fe26a6623cf103df7944714b8ff2bcd",
+   "scene": "c5c667dba365381bfe6416493b8c8eb0a8ee2cbfe6bc3202f46a6e811bdc7d82",
+   "input_hash": "805b05a034c14b09a941d7b69e56958d719018063335c84303812aa182fed8cf"
+  },
+  "l1-generic-h": {
+   "mass": "e3f8170fe1370ca7f25db5f689a989f8722c1ce22ad57513680810e13ef092eb",
+   "live": "c36e6b55e51c0a59845631b7b0558b716a7fe7e0fa06a51f52324d96eacd5848",
+   "scene": "7877cafeca0547133c4e6ddad93eba980a8ca336c66e70d702542d950b203421",
+   "input_hash": "41fd58bf86bf0721aa0b4b6bff7293cd84f92faa18b94c26498294ebfd3d490e"
+  },
+  "l2-generic-j": {
+   "mass": "1bf6f1d9e138d24fa30561dbaa7f466f7828cbe22dc99b451d4f5d9ed911f913",
+   "live": "3036f1ac3fdb9a6ea0bd73049dd9bed9a878e80010bd52b7960cff044ee83227",
+   "scene": "f86de5d56d5efa2e70a5e9fff13c2a668359d6c2f43bd291dbdd0bed0e7008e9",
+   "input_hash": "e50cb08c80a3bf37512d64afd051a92387f9179472239b1b4c0cd354312cf24d"
+  },
+  "l3-generic-m": {
+   "mass": "45abc03217995fdf3436a73ce57cfc0813f49a42979041e77ccd569127f8a979",
+   "live": "c46e4f71ab7bcd0f8302ec61ecb375a1c542a7d2c7ccddeb8c6caf7e1cf7ff8c",
+   "scene": "3e2409adc6d31c4357dc0c4ea4a2f43e97cfcd0ef63f76788de3d6fb90466dfb",
+   "input_hash": "a3681bb14582f6a8d3ab85b8a7bf9054e48693129cace8ceec0341be33534c4c"
+  },
+  "rocketpy-valetudo": {
+   "mass": "5d5594c82328155e0b76a0f2a3793c8417ab551843693e503e771073d2d8e4b8",
+   "live": "0e3473c36c44af159e92cc788824253693dd85d40d48767fb73582c2e9129846",
+   "scene": "71f830a824e8ed94280287eec92a863abb0909ccab3071f91aa865a4f1faefcc",
+   "input_hash": "fcac9eae6d68c6a036e8afb806dff221746b395bcc3b853a3ead4a96f0954b0a"
+  },
+  "three-stage-model": {
+   "mass": "7a61f8b4fc0eb520d56b748cfebd6b2f9d3a69531bf26730f874454724a9e09c",
+   "live": "2b1c37dfab49d910aa0744dbf30befc8569559067177c26492032096f872fb9e",
+   "scene": "7530bc09b9bf909076e1527549e8ae4fbba0e36be35117adc0ec1dee248c90ba",
+   "input_hash": "7a1ebf7efd3bf56df7a822ff79ca94cb32ad88f636b690ae4154f563027aa262"
+  }
+ }
+}

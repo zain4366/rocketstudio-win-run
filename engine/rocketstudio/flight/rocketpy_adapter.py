@@ -149,6 +149,9 @@ def build_environment(case):
         env.set_atmospheric_model(type="custom_atmosphere", pressure=None, temperature=None,
                                   wind_u=[(zz, u) for zz, (u, _) in zip(z, uv)],
                                   wind_v=[(zz, v) for zz, (_, v) in zip(z, uv)])
+    elif atm["model"] == "custom_uv":                    # T23 (V-FLT-30): wind components against height above sea level, as published
+        env.set_atmospheric_model(type="custom_atmosphere", pressure=None, temperature=None, wind_u=[tuple(p) for p in atm["wind_u_asl_m"]],
+                                  wind_v=[tuple(p) for p in atm["wind_v_asl_m"]])
     elif atm["model"] == "reanalysis":
         env.set_atmospheric_model(type="Reanalysis", file=_cases.path(case, atm["file"]),
                                   dictionary=atm.get("dictionary", "ECMWF"))
@@ -203,6 +206,8 @@ def build_rocket(case, motor):
             kw["radius"] = f["body_radius_m"]
         if f.get("cant_deg"):
             kw["cant_angle"] = f["cant_deg"]
+        if f.get("airfoil"):
+            kw["airfoil"] = (_cases.path(case, f["airfoil"]["file"]), f["airfoil"]["unit"])
         rocket.add_trapezoidal_fins(f["n"], **kw)
     for t in r.get("tails", []):
         rocket.add_tail(top_radius=t["top_radius_m"], bottom_radius=t["bottom_radius_m"],
@@ -214,10 +219,38 @@ def build_rocket(case, motor):
     return rocket
 
 
+def _example_brakes(case, rocket) -> None:
+    """T23 (V-FLT-30): the air brakes of RocketPy's published example with its own control law: closed until burnout and below a height; then
+    the deployment grows by gain_vz x vz + gain_prev_vz2 x (the vertical speed one step before)^2, no faster than max_rate_per_s."""
+    ab = case["rocket"]["air_brakes"]
+    c = ab["controller"]
+    if c["kind"] != "rocketpy_example":
+        raise _cases.CaseError(f"{case['id']}: unknown air-brake controller {c['kind']!r}")
+    burnout, elev = float(case["motor"]["burn_time_s"]), float(case["environment"]["elevation_m"])
+
+    def law(time, rate, state, history, observed, brakes):
+        z, vz = state[2], state[5]
+        if time < burnout:
+            return None
+        if z - elev < c["deploy_above_agl_m"]:
+            brakes.deployment_level = 0
+        else:
+            before = brakes.deployment_level
+            new = before + c["gain_vz"] * vz + c["gain_prev_vz2"] * history[-1][6] ** 2
+            step = c["max_rate_per_s"] / rate
+            brakes.deployment_level = min(max(new, before - step), before + step)
+        return (time, brakes.deployment_level)
+    rocket.add_air_brakes(drag_coefficient_curve=_cases.path(case, ab["cd_file"]), controller_function=law, sampling_rate=ab["sampling_rate_hz"],
+                          reference_area=None, clamp=ab["clamp"], initial_observed_variables=[0, 0], override_rocket_drag=ab["override_rocket_drag"],
+                          name="Air Brakes")
+
+
 def build(case) -> Built:
     env = build_environment(case)
     motor = build_motor(case)
     rocket = build_rocket(case, motor)
+    if case["rocket"].get("air_brakes"):
+        _example_brakes(case, rocket)
     la = case["launch"]
     return Built(env, motor, rocket, dict(rail_length=la["rail_length_m"], inclination=la["inclination_deg"],
                                           heading=la["heading_deg"]))

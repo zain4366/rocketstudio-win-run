@@ -11,7 +11,7 @@ Every element and attribute path of the <rocket> tree has a coverage status (COV
   used        read into the model and used in the mass, geometry or configuration
   read-only   kept in the design for a later module (aerodynamics T12, recovery T14, flight T15,
               staging T23) or for display, not used in T11's numbers
-  ignored     not imported, with the reason (appearance and decals: T24)
+  ignored     not imported, with the reason (a decal's picture, the inside's own colour)
   unsupported an OpenRocket feature the model cannot represent; the import warns naming the field
               and the component
 Paths not listed are treated as unsupported and warned the same way (RQ12; results/T11/ork_coverage.md).
@@ -135,8 +135,8 @@ ORK_TYPES = {
 
 U, R, I, X = "used", "read-only", "ignored", "unsupported"
 _COMMON = {"name": (U, "component name"), "id": (U, "component id (kept, links motors and deployments)"),
-           "comment": (R, "kept as the component's comment"), "appearance": (I, "appearance and decals: T24 (3-D view)"),
-           "insideappearance": (I, "appearance: T24"), "finish": (R, "surface finish: T12 roughness"),
+           "comment": (R, "kept as the component's comment"), "appearance": (R, "paint colour and opacity, for the views (T24)"),
+           "insideappearance": (I, "only the outside's colour is kept"), "finish": (R, "surface finish: T12 roughness"),
            "material": (U, "material name, type and density"), "material@type": (U, "material type"),
            "material@density": (U, "material density (SI for the type)"), "material@group": (I, "OpenRocket's material group label"),
            "overridemass": (U, "mass override"), "overridesubcomponentsmass": (U, "mass override covers the subtree"),
@@ -182,12 +182,13 @@ _DEPLOY = {"deployevent": (U, "deployment event (T14 recovery events)"), "deploy
            "deploymentconfiguration/deployaltitude": (U, "deployment altitude per configuration"),
            "deploymentconfiguration/deploydelay": (U, "deployment delay per configuration"),
            "cd": (U, "drag coefficient (auto: 0.8 parachute, correlation streamer; T14)")}
-_SEP = {"separationevent": (R, "separation event: T23"), "separationdelay": (R, "separation delay: T23"),
-        "separationaltitude": (R, "separation altitude: T23"), "separationconfiguration": (R, "separation per configuration: T23"),
-        "separationconfiguration@configid": (R, "configuration id"),
-        "separationconfiguration/separationevent": (R, "separation event per configuration"),
-        "separationconfiguration/separationdelay": (R, "separation delay per configuration"),
-        "separationconfiguration/separationaltitude": (R, "separation altitude per configuration")}
+_SEP = {"separationevent": (U, "separation event (T23)"), "separationdelay": (U, "separation delay (T23)"),
+        "separationaltitude": (I, "separation altitude: a stage that drops off at a height is not flown (T23)"),
+        "separationconfiguration": (U, "separation per configuration (T23)"),
+        "separationconfiguration@configid": (U, "configuration id"),
+        "separationconfiguration/separationevent": (U, "separation event per configuration (T23)"),
+        "separationconfiguration/separationdelay": (U, "separation delay per configuration (T23)"),
+        "separationconfiguration/separationaltitude": (I, "separation altitude per configuration: not flown (T23)")}
 
 PER_TYPE: dict[str, dict] = {
     "rocket": {"designer": (R, "designer"), "designtype": (R, "design type"), "revision": (R, "revision"),
@@ -236,8 +237,11 @@ def status(ork_tag: str, path: str) -> tuple[str, str]:
     if path in table:
         return table[path]
     head = path.split("/")[0].split("@")[0]
-    if head in ("appearance", "insideappearance"):
-        return (I, "appearance and decals: T24 (3-D view)")
+    if head == "appearance":
+        return (R, "paint colour and opacity, for the views (T24)") if "/paint" in path else \
+            (I, "a decal's picture is not imported: add it again under Appearance")
+    if head == "insideappearance":
+        return (I, "only the outside's colour is kept")
     return (X, "not read by the importer")
 
 
@@ -415,10 +419,20 @@ def _component(el: ET.Element, ctx: _Ctx) -> dict | None:
         ctx.counts["materials"] += 1
     if el.findtext("finish"):
         c["finish"] = _txt(el, "finish")[:20]
+    paint = el.find("appearance/paint")
+    if paint is not None:                                        # DES-08 (T24): the colour of the views; never a number of a result
+        rgba = [_channel(paint.get(k), d) for k, d in (("red", 0), ("green", 0), ("blue", 0), ("alpha", 255))]
+        c["appearance"] = {"color": "#{:02x}{:02x}{:02x}".format(*rgba[:3]), "opacity": round(rgba[3] / 255.0, 3)}
     if t not in ("stage",) and t not in model.BODY_TYPES:
         c["position"] = _position(el, "bottom" if t.endswith("_fins") else "top")
     if t in ("stage", "booster"):
-        c["separation"] = {"event": (_txt(el, "separationevent") or "upperignition")[:30], "delay_s": _f(el, "separationdelay", 0.0, 0, 1e4)}
+        def sep(x: ET.Element) -> dict:
+            return {"event": (_txt(x, "separationevent") or "upperignition")[:30], "delay_s": _f(x, "separationdelay", 0.0, 0, 1e4)}
+        c["separation"] = own = sep(el)
+        by = {(x.get("configid") or "")[:64]: sep(x) for x in el.findall("separationconfiguration")}
+        by = {k: v for k, v in by.items() if k and v != own}                    # T23: only a configuration that differs is kept
+        if by:
+            c["separation"] = {**own, "by_config": by}
     if t in ("booster", "pod_set"):
         c["instance_count"] = _count(el, "instancecount", 1)
         ro = el.find("radiusoffset")
@@ -478,7 +492,7 @@ def _component(el: ET.Element, ctx: _Ctx) -> dict | None:
                 c["angle_offset_rad"] = _deg(el, "angleoffset")
             if t == "inner_tube":
                 cl = (_txt(el, "clusterconfiguration") or "single").lower()
-                if cl not in model.CLUSTERS:
+                if cl not in model.CLUSTERS or cl == "custom":
                     ctx.warn(f"'{name}': cluster layout '{cl[:20]}' is not supported; read as a single tube")
                     cl = "single"
                 c["cluster"] = cl
@@ -604,6 +618,14 @@ def _component(el: ET.Element, ctx: _Ctx) -> dict | None:
             kids.append(k)
     c["children"] = kids
     return c
+
+
+def _channel(v: str | None, default: int) -> int:
+    """One colour channel 0 to 255; anything else is the default."""
+    try:
+        return max(0, min(255, int(float(v)))) if v is not None else default
+    except (ValueError, OverflowError):
+        return default
 
 
 def _own_paths(el: ET.Element):

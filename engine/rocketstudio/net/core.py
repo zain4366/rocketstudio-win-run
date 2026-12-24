@@ -33,6 +33,17 @@ MAX_RESPONSE_BYTES = 40_000_000
 BUTTONS: dict[str, dict[str, Any]] = {
     "thrustcurve.download": {"source": "thrustcurve", "hosts": ("www.thrustcurve.org",),
                              "label": "Download ThrustCurve database", "adr": "ADR-010"},
+    # T23 (ADR-023, ADR-003 amendment 3): one host each; gap_s is the least time between two requests
+    "weather.hrrr": {"source": "hrrr", "hosts": ("noaa-hrrr-bdp-pds.s3.amazonaws.com",), "gap_s": 0.25,
+                     "label": "Download HRRR forecast", "adr": "ADR-023"},
+    "weather.gfs": {"source": "gfs", "hosts": ("noaa-gfs-bdp-pds.s3.amazonaws.com",), "gap_s": 0.25,
+                    "label": "Download GFS forecast", "adr": "ADR-023"},
+    "weather.era5": {"source": "era5", "hosts": ("storage.googleapis.com",), "gap_s": 0.25,
+                     "label": "Download ERA5 reanalysis", "adr": "ADR-023"},
+    "weather.sounding": {"source": "sounding", "hosts": ("mesonet.agron.iastate.edu",), "gap_s": 1.0,
+                         "label": "Download balloon sounding", "adr": "ADR-023"},
+    "terrain.dem": {"source": "terrain", "hosts": ("copernicus-dem-30m.s3.amazonaws.com",), "gap_s": 0.25,
+                    "label": "Download terrain height", "adr": "ADR-023"},
 }
 
 
@@ -119,15 +130,20 @@ class Grant:
 _ISSUED = object()                      # only grant_for_button makes a valid Grant
 
 
+def require_online(settings: OnlineSettings) -> None:
+    """SET-06: refuses while Online data is off. Nothing else about a request is looked at before this."""
+    if not isinstance(settings, OnlineSettings) or not settings.enabled():
+        raise NetError("ONLINE_OFF", "Online data is off, so nothing is downloaded",
+                       why="Settings > Online data is OFF (the default): the app sends nothing off this computer",
+                       fix="turn Online data on in Settings, press the Download button, and turn it off again if you like")
+
+
 def grant_for_button(button_id: str, settings: OnlineSettings) -> Grant:
     """SET-06: called by a Download button's route handler only (verify_T10 N1)."""
     spec = BUTTONS.get(button_id) if isinstance(button_id, str) else None
     if spec is None:
         raise NetError("UNKNOWN_BUTTON", f"no download button {str(button_id)[:40]!r}", field="button", status=400)
-    if not isinstance(settings, OnlineSettings) or not settings.enabled():
-        raise NetError("ONLINE_OFF", "Online data is off, so nothing is downloaded",
-                       why="Settings > Online data is OFF (the default): the app sends nothing off this computer",
-                       fix="turn Online data on in Settings, press the Download button, and turn it off again if you like")
+    require_online(settings)
     return Grant(button=button_id, source=spec["source"], hosts=tuple(spec["hosts"]), settings=settings, _token=_ISSUED)
 
 
@@ -189,9 +205,48 @@ class Client:
 
     # ------------------------------------------------------------------ request
     def post_json(self, url: str, body: dict[str, Any], ctx: Any = None) -> Any:
-        host = self._check(url)
         data = json.dumps(body, separators=(",", ":"), sort_keys=True).encode("utf-8")
         headers = {"Content-Type": "application/json", "Accept": "application/json", "User-Agent": self.user_agent}
+        host, status, raw = self._exchange("POST", url, headers, data, ctx, {
+            "body_keys": sorted(body), "ids": len(body.get("motorIds") or []) if isinstance(body.get("motorIds"), list) else None,
+            "data": body.get("data")})
+        if status >= 400:
+            raise NetError("DOWNLOAD_FAILED", f"{host} answered HTTP {status}", fix="try again later; nothing was stored", status=502)
+        return self._json(host, raw)
+
+    def get(self, url: str, first: int | None = None, last: int | None = None, ctx: Any = None) -> bytes:
+        """T23: a file, or its bytes first..last (both included). NOT_FOUND when the server has no such file; a server that ignores the
+        range or cuts it short is an error, so half a record never passes for a whole one."""
+        headers = {"Accept": "*/*", "Accept-Encoding": "identity", "User-Agent": self.user_agent}
+        part = first is not None and last is not None
+        if part:
+            if not 0 <= first <= last:
+                raise NetError("BAD_RANGE", "a download asked for an empty part of a file", status=500)
+            if last - first + 1 > MAX_RESPONSE_BYTES:
+                raise NetError("RESPONSE_TOO_LARGE", f"the part is larger than {MAX_RESPONSE_BYTES // 1_000_000} MB", status=502)
+            headers["Range"] = f"bytes={first}-{last}"
+        host, status, raw = self._exchange("GET", url, headers, None, ctx, {"range": [first, last] if part else None, "query": urlsplit(url).query or None})
+        if status in (403, 404, 416):              # an object store answers 403 for a missing file when listing is not allowed
+            raise NetError("NOT_FOUND", f"{host} has no such file", status=404)
+        if status >= 400:
+            raise NetError("DOWNLOAD_FAILED", f"{host} answered HTTP {status}", fix="try again later; nothing was stored", status=502)
+        if part and (status != 206 or len(raw) > last - first + 1):
+            raise NetError("BAD_RESPONSE", f"{host} did not send the part that was asked for", status=502)
+        return raw
+
+    def get_json(self, url: str, ctx: Any = None) -> Any:
+        return self._json((urlsplit(url).hostname or "").lower(), self.get(url, ctx=ctx))
+
+    @staticmethod
+    def _json(host: str, raw: bytes) -> Any:
+        try:
+            return json.loads(raw.decode("utf-8"))
+        except (UnicodeDecodeError, ValueError):
+            raise NetError("BAD_RESPONSE", f"{host} sent something that is not JSON", status=502) from None
+
+    def _exchange(self, method: str, url: str, headers: dict, data: bytes | None, ctx: Any, note: dict[str, Any]) -> tuple[str, int, bytes]:
+        """One request with every lock, the spacing, the retries and the log row; (host, status, body)."""
+        host = self._check(url)
         attempt = 0
         while True:
             attempt += 1
@@ -201,20 +256,18 @@ class Client:
             t0 = self._clock()
             gap = None if self._last is None else t0 - self._last
             self._last = t0
-            status, rh, raw, final, err = self._send("POST", url, headers, data, ctx)
+            status, rh, raw, final, err = self._send(method, url, headers, data, ctx)
             ms = (self._clock() - t0) * 1000.0
-            self.bytes_sent += len(data)
+            self.bytes_sent += len(data or b"")
             self.bytes_received += len(raw or b"")
-            self._log({"utc": utc_now(), "origin": self.grant.origin, "method": "POST", "host": host, "path": urlsplit(url).path,
-                       "bytes_sent": len(data), "bytes_received": len(raw or b""), "status": status, "ms": round(ms, 1),
-                       "attempt": attempt, "gap_s": None if gap is None else round(gap, 3), "body_keys": sorted(body),
-                       "ids": len(body.get("motorIds") or []) if isinstance(body.get("motorIds"), list) else None,
-                       "data": body.get("data"), "error": err})
+            self._log({"utc": utc_now(), "origin": self.grant.origin, "method": method, "host": host, "path": urlsplit(url).path,
+                       "bytes_sent": len(data or b""), "bytes_received": len(raw or b""), "status": status, "ms": round(ms, 1),
+                       "attempt": attempt, "gap_s": None if gap is None else round(gap, 3), **note, "error": err})
             if err is None and final and (urlsplit(final).hostname or "").lower() != host:
                 raise NetError("REDIRECT_REFUSED", f"the server redirected to {urlsplit(final).hostname}", status=502)
             retry = err is not None or status in (429, 500, 502, 503, 504)
             if not retry:
-                break
+                return host, status, raw
             if attempt >= self.max_attempts:
                 raise NetError("DOWNLOAD_FAILED", f"{host} did not answer after {attempt} attempts ({err or f'HTTP {status}'})",
                                fix="try again later; nothing was stored", status=502)
@@ -226,14 +279,8 @@ class Client:
                 except ValueError:
                     pass
             self._wait(wait, ctx)
-        if status == 404 or status >= 400:
-            raise NetError("DOWNLOAD_FAILED", f"{host} answered HTTP {status}", fix="try again later; nothing was stored", status=502)
-        try:
-            return json.loads(raw.decode("utf-8"))
-        except (UnicodeDecodeError, ValueError):
-            raise NetError("BAD_RESPONSE", f"{host} sent something that is not JSON", status=502) from None
 
-    def _send(self, method: str, url: str, headers: dict, data: bytes, ctx: Any):
+    def _send(self, method: str, url: str, headers: dict, data: bytes | None, ctx: Any):
         """Run the transport on a worker thread; a cancel ends the wait at once (the thread is left to
         finish on its own and its answer is dropped)."""
         box: dict[str, Any] = {}
@@ -262,13 +309,13 @@ class Client:
         return status, {str(k).lower(): v for k, v in (rh or {}).items()}, raw, final, None
 
 
-def default_user_agent() -> str:
+def default_user_agent(what: str = "motor") -> str:
     try:
         from ..core.appinfo import app_ref
         a = app_ref()
-        return f"{a['name']}/{a['version']} (offline desktop app; motor download on request)"
+        return f"{a['name']}/{a['version']} (offline desktop app; {what} download on request)"
     except Exception:  # noqa: BLE001
-        return "rocketstudio/0 (offline desktop app; motor download on request)"
+        return f"rocketstudio/0 (offline desktop app; {what} download on request)"
 
 
 def read_log(settings: OnlineSettings, since_utc: str | None = None) -> dict[str, Any]:

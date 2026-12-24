@@ -1,0 +1,11 @@
+{
+  "jar": "tools/or_reference/dist/or_reference.jar",
+  "jar_sha256": "83161334057a4d4bae9880e57a0bc563d7f14c68157e5b5e4848a5f4b572d256",
+  "sources": {
+    "tools/or_reference/src/ORReference.java": "bc23a7dbbfcb1dbed5e3e9272d2e21f629cce75751ea21dc92f0ccb22629b4ed"
+  },
+  "javac": "javac 21.0.12.1",
+  "release": 17,
+  "compiled_against": "OpenRocket-24.12.jar (release asset of github.com/openrocket/openrocket, release-24.12)",
+  "licence": "GPL-3.0-or-later (calls OpenRocket's API); dev-only, never shipped"
+}
