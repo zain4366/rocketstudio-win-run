@@ -1,0 +1,63 @@
+{
+ "source": "github-actions",
+ "run": "51530591045",
+ "commit": "0067e7d4f60ca627cfb3cf1a09783dec51ce3b03",
+ "job": "launches",
+ "system": "Windows-2025Server-10.0.26100-SP0",
+ "cpu": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+ "logical_cpus": 4,
+ "steps": [
+  {
+   "name": "clear_screen",
+   "exit": 0,
+   "seconds": 5.5
+  },
+  {
+   "name": "venv",
+   "exit": 0,
+   "seconds": 4.7
+  },
+  {
+   "name": "pip",
+   "exit": 0,
+   "seconds": 30.0
+  },
+  {
+   "name": "pip_freeze",
+   "exit": 0,
+   "seconds": 0.4
+  },
+  {
+   "name": "T18_firstrun",
+   "exit": 0,
+   "seconds": 52.4
+  },
+  {
+   "name": "clear_screen",
+   "exit": 0,
+   "seconds": 2.6
+  },
+  {
+   "name": "install",
+   "exit": 0,
+   "seconds": 13.0
+  },
+  {
+   "name": "T2_measure",
+   "exit": 0,
+   "seconds": 71.9
+  }
+ ],
+ "ci": {
+  "run_id": "51530591045",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "0067e7d4f60ca627cfb3cf1a09783dec51ce3b03",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "chosen by the libraries"
+ }
+}

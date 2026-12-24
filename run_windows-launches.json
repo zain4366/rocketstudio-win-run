@@ -1,0 +1,16 @@
+{
+ "made_by": "a GitHub Actions machine, not the laptop",
+ "job": "windows-launches",
+ "ci": {
+  "run_id": "51530591045",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "0067e7d4f60ca627cfb3cf1a09783dec51ce3b03",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "chosen by the libraries"
+ }
+}
