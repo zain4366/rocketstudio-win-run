@@ -1,0 +1,46 @@
+........................................................................ [  7%]
+........................................................................ [ 15%]
+........................................................................ [ 23%]
+........................................................................ [ 31%]
+........................................................................ [ 39%]
+........................................................................ [ 47%]
+........................................................................ [ 55%]
+........................................................................ [ 63%]
+........................................................................ [ 71%]
+........................................................................ [ 79%]
+........................................................................ [ 87%]
+........................................................................ [ 95%]
+.............................................                            [100%]
+============================== warnings summary ===============================
+engine/tests/unit/test_mc_crosscheck.py::test_zero_dispersion_and_a_short_rocketpy_mc
+  D:\a\_temp\w\venv\Lib\site-packages\rocketpy\simulation\monte_carlo.py:139: UserWarning: This class is still under testing and some attributes may be changed in next versions
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================ slowest 25 durations =============================
+23.66s call     engine/tests/unit/test_mc_runner.py::test_watchdog_stops_a_hung_run
+15.16s call     engine/tests/unit/test_api_t10_routes.py::test_download_refused_while_off_then_runs_from_the_button
+11.02s call     engine/tests/unit/test_mc_crosscheck.py::test_zero_dispersion_and_a_short_rocketpy_mc
+10.08s call     engine/tests/unit/test_hybrid_motor.py::test_time_step_convergence_constant_and_gox
+4.38s call     engine/tests/unit/test_mc_runner.py::test_pool_equals_serial[1]
+3.88s call     engine/tests/unit/test_mc_runner.py::test_cancel_keeps_finished_runs
+3.72s call     engine/tests/unit/test_hybrid_motor.py::test_HYB_02_blowdown_vapour_phase_after_runout
+3.69s call     engine/tests/unit/test_hybrid_motor.py::test_HYB_05_outputs_and_peak_instant_and_export
+3.61s call     engine/tests/unit/test_hybrid_motor.py::test_HYB_02_every_feed_runs_and_conserves_mass[n2o_blowdown]
+3.44s call     engine/tests/unit/test_solid_project.py::test_cancel_reaches_every_long_step
+3.43s setup    engine/tests/unit/test_mc_runner.py::test_pool_equals_serial[1]
+3.26s call     engine/tests/unit/test_solid_project.py::test_cli_commands
+3.09s call     engine/tests/unit/test_mc_runner.py::test_pool_equals_serial[2]
+2.43s call     engine/tests/unit/test_t17_help.py::test_calc_from_the_solved_result
+2.30s call     engine/tests/unit/test_hybrid_motor.py::test_HYB_02_pressurant_ends_at_runout_and_regulated_holds_pressure
+2.06s call     engine/tests/unit/test_hybrid_injector.py::test_HYB_08_spi_formula_and_single_phase_region
+2.00s call     engine/tests/unit/test_t23_logs.py::test_real_file_and_every_resaved_form[altus-telemega]
+1.89s call     engine/tests/unit/test_hybrid_motor.py::test_HYB_02_every_feed_runs_and_conserves_mass[n2o_pressurant]
+1.83s call     engine/tests/unit/test_solid_project.py::test_cancel_is_fast_and_stores_nothing[burnback]
+1.82s call     engine/tests/unit/test_t23_logs.py::test_real_file_and_every_resaved_form[altus-telemetrum]
+1.72s call     engine/tests/unit/test_hybrid_motor.py::test_pressurant_bottle_is_isolated_after_dropout
+1.49s call     engine/tests/unit/test_motors_library.py::test_cancel_stores_nothing[reindex]
+1.47s call     engine/tests/unit/test_hybrid_motor.py::test_HYB_02_every_feed_runs_and_conserves_mass[gox_regulated]
+1.45s call     engine/tests/unit/test_motors_library.py::test_cancel_ends_within_200_ms_whatever_the_job_was_doing[0.8]
+1.35s call     engine/tests/unit/test_t23_api.py::test_a_download_becomes_project_inputs_in_one_undo_step
+909 passed, 3 deselected, 1 warning in 188.97s (0:03:08)
