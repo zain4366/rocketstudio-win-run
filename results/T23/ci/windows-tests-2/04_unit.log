@@ -1,0 +1,46 @@
+........................................................................ [  7%]
+........................................................................ [ 15%]
+........................................................................ [ 23%]
+........................................................................ [ 31%]
+........................................................................ [ 39%]
+........................................................................ [ 47%]
+........................................................................ [ 55%]
+........................................................................ [ 63%]
+........................................................................ [ 71%]
+........................................................................ [ 79%]
+........................................................................ [ 87%]
+........................................................................ [ 95%]
+.............................................                            [100%]
+============================== warnings summary ===============================
+engine/tests/unit/test_mc_crosscheck.py::test_zero_dispersion_and_a_short_rocketpy_mc
+  D:\a\_temp\w\venv\Lib\site-packages\rocketpy\simulation\monte_carlo.py:139: UserWarning: This class is still under testing and some attributes may be changed in next versions
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================ slowest 25 durations =============================
+24.73s call     engine/tests/unit/test_mc_runner.py::test_watchdog_stops_a_hung_run
+16.32s call     engine/tests/unit/test_mc_crosscheck.py::test_zero_dispersion_and_a_short_rocketpy_mc
+15.61s call     engine/tests/unit/test_hybrid_motor.py::test_time_step_convergence_constant_and_gox
+15.18s call     engine/tests/unit/test_api_t10_routes.py::test_download_refused_while_off_then_runs_from_the_button
+6.32s call     engine/tests/unit/test_mc_runner.py::test_pool_equals_serial[1]
+5.72s call     engine/tests/unit/test_hybrid_motor.py::test_HYB_02_every_feed_runs_and_conserves_mass[n2o_blowdown]
+5.67s call     engine/tests/unit/test_hybrid_motor.py::test_HYB_05_outputs_and_peak_instant_and_export
+5.65s call     engine/tests/unit/test_hybrid_motor.py::test_HYB_02_blowdown_vapour_phase_after_runout
+5.49s call     engine/tests/unit/test_mc_runner.py::test_cancel_keeps_finished_runs
+5.14s setup    engine/tests/unit/test_mc_runner.py::test_pool_equals_serial[1]
+4.59s call     engine/tests/unit/test_solid_project.py::test_cancel_reaches_every_long_step
+4.37s call     engine/tests/unit/test_mc_runner.py::test_pool_equals_serial[2]
+3.99s call     engine/tests/unit/test_solid_project.py::test_cli_commands
+3.61s call     engine/tests/unit/test_hybrid_motor.py::test_HYB_02_pressurant_ends_at_runout_and_regulated_holds_pressure
+3.24s call     engine/tests/unit/test_t17_help.py::test_calc_from_the_solved_result
+2.99s call     engine/tests/unit/test_hybrid_motor.py::test_HYB_02_every_feed_runs_and_conserves_mass[n2o_pressurant]
+2.89s call     engine/tests/unit/test_t23_logs.py::test_real_file_and_every_resaved_form[altus-telemega]
+2.70s call     engine/tests/unit/test_solid_project.py::test_cancel_is_fast_and_stores_nothing[burnback]
+2.68s call     engine/tests/unit/test_hybrid_injector.py::test_HYB_08_spi_formula_and_single_phase_region
+2.66s call     engine/tests/unit/test_hybrid_motor.py::test_pressurant_bottle_is_isolated_after_dropout
+2.52s call     engine/tests/unit/test_t23_logs.py::test_real_file_and_every_resaved_form[altus-telemetrum]
+2.31s call     engine/tests/unit/test_hybrid_motor.py::test_HYB_02_every_feed_runs_and_conserves_mass[gox_regulated]
+2.15s call     engine/tests/unit/test_flight_fast3dof.py::test_batch_matches_scalar
+2.12s call     engine/tests/unit/test_motors_library.py::test_cancel_stores_nothing[reindex]
+1.79s call     engine/tests/unit/test_flight_triggers.py::test_noise_seeded_used_and_zero_equals_none
+909 passed, 3 deselected, 1 warning in 248.54s (0:04:08)
