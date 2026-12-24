@@ -5,13 +5,22 @@ on:
 permissions: {contents: read}
 jobs:
   diag:
-    strategy: {fail-fast: false, matrix: {mode: [plain, one-blas-thread, debug-malloc, replay, no-trace]}}
+    strategy: {fail-fast: false, matrix: {mode: [replay-1, replay-2, replay-3, replay-4, replay-free-1, replay-free-2, real-1, real-2, real-3, real-4]}}
     name: ${{ matrix.mode }}
     runs-on: windows-2025
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with: {python-version: '3.12.10', cache: pip, cache-dependency-path: 'engine/requirements*.txt'}
       - run: pip install -q --only-binary=":all:" -r engine/requirements.txt
-      - run: python diag.py ${{ matrix.mode }}
+      - name: Windows keeps a memory image of a crashed Python
+        shell: pwsh
+        run: |
+          New-Item -Force -ItemType Directory C:\dumps | Out-Null
+          $k = 'HKLM:\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps\python.exe'
+          New-Item -Force -Path $k | Out-Null
+          New-ItemProperty -Force -Path $k -Name DumpFolder -PropertyType ExpandString -Value 'C:\dumps' | Out-Null
+          New-ItemProperty -Force -Path $k -Name DumpType -PropertyType DWord -Value 2 | Out-Null
+          Test-Path 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\cdb.exe'
+      - run: python diag6.py ${{ matrix.mode }}
