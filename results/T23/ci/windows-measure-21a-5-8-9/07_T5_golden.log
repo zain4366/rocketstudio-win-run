@@ -1,0 +1,58 @@
+V-AERO-01: no runner for kind 'validation' (not run)
+V-AERO-02: no runner for kind 'aero_cross_tool' (not run)
+V-AERO-03: no runner for kind 'addon_drag' (not run)
+V-AERO-04: no runner for kind 'recovery_temperature' (not run)
+V-AERO-05: no runner for kind 'validation' (not run)
+V-FLT-01: no runner for kind 'validation' (not run)
+V-FLT-02: no runner for kind 'validation' (not run)
+V-FLT-03: no runner for kind 'validation' (not run)
+V-FLT-10: no runner for kind 'analytic' (not run)
+V-FLT-11: no runner for kind 'analytic' (not run)
+V-FLT-21: no runner for kind 'set' (not run)
+V-FLT-22: no runner for kind 'set' (not run)
+V-FLT-23: no runner for kind 'set' (not run)
+V-FLT-24: no runner for kind 'set' (not run)
+V-FLT-25: no runner for kind 'set' (not run)
+V-FLT-26: no runner for kind 'set' (not run)
+V-FLT-27: no runner for kind 'set' (not run)
+V-FLT-30: no runner for kind 'published' (not run)
+V-HYB-01: reference pass (9 values, worst HDPE/GOX law, n 0.498 fuel burned 0.0000% of 0.500% allowed); golden pass max rel 0
+V-HYB-02: reference pass (12 values, worst n2o_blowdown ox_rel 0.0018% of 0.100% allowed); golden pass max rel 1.42e-16
+V-HYB-03: reference pass (36 values, worst 305 K ds_lv_rel 0.0009% of 0.100% allowed); golden pass max rel 0
+V-HYB-04: reference pass (50 values, worst dP 1.793 MPa 6.1840% of 10.000% allowed); golden pass max rel 0
+V-HYB-05: no runner for kind 'hybrid_blowdown_test' (not run)
+V-HYB-06: reference pass (42 values, worst ZK06-01 a_si 0.0000% of 0.000% allowed); golden pass max rel 0
+V-HYB-07: reference pass (20 values, worst N2O/ABS Cf_vac 0.1017% of 0.200% allowed); golden pass max rel 3.71e-16
+V-MC-01: no runner for kind 'sobol_analytic' (not run)
+V-NOZ-01: reference pass (10 values, worst area at M 2 0.030% of 0.10% allowed); golden pass max rel 0
+V-NOZ-02: reference pass (20 values, worst 80% eps 10 length_over_rt 0.090% of 1.00% allowed; not counted: length_over_rt 60% eps 25 printed 9.96); golden pass max rel 0
+V-NOZ-03: reference pass (13 values, worst lambda 15 deg 0.006% of 0.01% allowed); golden pass max rel 0
+V-REC-01: no runner for kind 'validation' (not run)
+V-REC-02: no runner for kind 'validation' (not run)
+V-REC-03: no runner for kind 'validation' (not run)
+V-SOL-01: reference pass (3 values, worst Rod and tube 75/50/30 0.080% of 0.50% allowed); golden pass max rel 0
+V-SOL-02: reference pass (10 values, worst nakka-kn350-knsb chamber pressure, Pa 0.418% of 1.00% allowed); golden pass max rel 0
+V-SOL-03: reference pass (8 values, worst Rod and tube transients on 0.132% of 0.50% allowed); golden pass max rel 0
+V-SOL-12: reference pass (rate 0 bit for bit; constant-rate area 1.8e-16 (<= 1e-09); noise-free inversion 2.1e-11 (<= 0.0001)); golden pass max rel 0
+V-SOL-14: reference pass (31 values, worst three_propellants pc_max_Pa 0.000% of 0.50% allowed); golden pass max rel 1.69e-16
+V-SOL-15: reference pass (8 values, worst printed area ratio at Mach 0.5 0.273% of 0.37% allowed); golden pass max rel 0
+V-STR-01: no runner for kind 'fin_flutter' (not run)
+V-THERMO-01: reference pass (136 values, 0 over tolerance; worst col8:p_Pa rel 1.7e-05 vs 0.0005); golden pass max rel 0
+V-THERMO-02: reference pass (136 values, 0 over tolerance; worst col5:p_Pa rel 8.84e-06 vs 0.0005); golden pass max rel 0
+V-THERMO-03: reference pass (155 values, 0 over tolerance; worst col5:p_Pa rel 1.5e-05 vs 0.0005); golden pass max rel 0
+V-THERMO-04: reference pass (116 values, 0 over tolerance; worst col5:eps rel 1.96e-06 vs 0.0005); golden pass max rel 0
+V-THERMO-05: reference pass (101 values, 0 over tolerance; worst col0:X[H2S] rel 5.11e-06 vs 0.001); golden pass max rel 0
+V-THERMO-06: reference pass (100 values, 0 over tolerance; worst col0:cp_J_kgK rel 2.99e-07 vs 0.0005); golden pass max rel 0
+V-THERMO-10: reference pass (90 values, 0 over tolerance; worst of=2.0|pc=2e+06|frozen_chamber:Tc_K rel 0.000881 vs 0.005); golden pass max rel 0
+V-THERMO-11: reference pass (90 values, 0 over tolerance; worst of=6.0|pc=7e+06|shifting:Tc_K rel 0.00135 vs 0.005); golden pass max rel 0
+V-THERMO-12: reference pass (90 values, 0 over tolerance; worst of=2.8|pc=2e+06|shifting:Tc_K rel 0.0012 vs 0.005); golden pass max rel 0
+V-THERMO-13: reference pass (90 values, 0 over tolerance; worst of=5.0|pc=1e+06|shifting:Tc_K rel 0.0005 vs 0.005); golden pass max rel 0
+V-THERMO-14: reference pass (90 values, 0 over tolerance; worst of=6.0|pc=1e+06|shifting:Tc_K rel 0.000612 vs 0.005); golden pass max rel 0
+V-THERMO-15: reference pass (45 values, 0 over tolerance; worst of=2.3333333333333335|pc=1e+06|shifting:M_kg_mol rel 0.0017 vs 0.005); golden pass max rel 0
+V-THERMO-20: reference pass (18 values, 0 over tolerance; worst of=2.0:Isp_amb_s rel 0.0138 vs 0.015); golden pass max rel 0
+V-THERMO-21: reference pass (5 values, 0 over tolerance; worst of=4.02:Tc_K rel 0.0143 vs 0.015); golden pass max rel 0
+V-THERMO-30: reference pass (6 values, 0 over tolerance; worst shifting:Tc_K rel 3.92e-09 vs 0.0001); golden pass max rel 0
+V-TST-01: no runner for kind 'test_data_reduction' (not run)
+golden: 30/55 cases ran; reference failures none; golden failures none; errors none; seeded none; no runner: 25 -> PASS
+
+golden run: exit 0 in 48.5 s
