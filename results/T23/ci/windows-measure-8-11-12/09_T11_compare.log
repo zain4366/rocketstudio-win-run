@@ -1,0 +1,17 @@
+3D printable nose cone and fins.ork  struct m +0.031 % cg +0.009 %L | launch m +0.024 % cg +0.005 %L
+A simple model rocket.ork            struct m +0.020 % cg +0.008 %L | launch m +0.014 % cg +0.004 %L
+ARC payload rocket.ork               struct m +0.000 % cg -0.000 %L | launch m +0.000 % cg -0.000 %L
+Airstart timing.ork                  struct m +0.000 % cg -0.000 %L | launch m +0.000 % cg -0.000 %L
+Base drag hack (short-wide).ork      struct m -0.032 % cg -0.010 %L | launch m -0.032 % cg -0.010 %L
+Chute release.ork                    struct m +0.341 % cg +0.130 %L | launch m +0.299 % cg +0.095 %L
+Clustered motors.ork                 struct m +0.022 % cg +0.007 %L | launch m +0.015 % cg +0.002 %L
+Deployable payload.ork               struct m -0.021 % cg -0.010 %L | launch m -0.015 % cg -0.006 %L
+Dual parachute deployment.ork        struct m +0.000 % cg +0.000 %L | launch m +0.000 % cg +0.000 %L
+Parallel booster staging.ork         struct m +0.000 % cg -0.000 %L | launch m +0.000 % cg -0.000 %L
+Pods--airframes and winglets.ork     struct m +0.046 % cg -0.005 %L | launch m +0.033 % cg -0.008 %L
+Pods--powered with recovery deployme struct m -0.268 % cg -0.096 %L | launch m -0.203 % cg -0.053 %L
+Simulation extensions.ork            struct m -0.129 % cg +0.025 %L | launch m -0.075 % cg +0.023 %L
+Simulation scripting.ork             struct m -0.129 % cg +0.025 %L | launch m -0.075 % cg +0.023 %L
+Three stage low power rocket.ork     struct m +0.085 % cg +0.022 %L | launch m +0.050 % cg +0.009 %L
+Tube fin rocket.ork                  struct m +0.000 % cg -0.000 %L | launch m +0.000 % cg -0.000 %L
+Two stage high power rocket.ork      struct m +0.000 % cg -0.000 %L | launch m +0.000 % cg -0.000 %L
