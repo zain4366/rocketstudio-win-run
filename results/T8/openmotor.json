@@ -1,0 +1,129 @@
+{
+ "source": "github-windows-openmotor",
+ "openmotor_commit": "dcc7fd62045d55036451b833f60e16a786f4685d",
+ "openmotor_python": "3.12.10",
+ "bundled": false,
+ "method": "Join openMotor's numbers (tools/t8/openmotor_run.py, logs/openmotor_raw.json) with ours for the same motors, compared like with like: divergence 0 in both, openMotor's fixed thrust factors applied to ours as nozzle efficiency, classic quasi-steady (openMotor has no ignition or tail-off transient), openMotor's burnout thrust threshold and map size.",
+ "motors": [
+  {
+   "name": "bates_knsb.ric",
+   "ours": {
+    "pc_max_Pa": 5022280.677384581,
+    "it_Ns": 2911.6368535878764,
+    "burn_time_s": 3.105302275480224,
+    "propellant_mass_kg": 2.2300393604179156,
+    "isp_s": 133.13860547067623
+   },
+   "openmotor": {
+    "pc_max_Pa": 5022280.424105658,
+    "it_Ns": 2934.4477907730893,
+    "burn_time_s": 3.114999999999956,
+    "propellant_mass_kg": 2.2300393604179156,
+    "isp_s": 134.18166699209365
+   },
+   "rel": {
+    "pc_max_Pa": 5.043105956514467e-08,
+    "it_Ns": 0.007773502482115474,
+    "burn_time_s": 0.0031132341957406003,
+    "propellant_mass_kg": 0.0
+   },
+   "openmotor_errors": [],
+   "factors": {
+    "efficiency": 0.95,
+    "throat_aspect": 0.98334,
+    "skin": 0.99,
+    "cf_ideal_at_average_pressure": 1.5572653226574662,
+    "delivered_factor": 0.9308300743553544
+   },
+   "settings": {
+    "burn_end_fraction": 0.001,
+    "map_size": 750,
+    "transients": false
+   }
+  },
+  {
+   "name": "finocyl_apcp.ric",
+   "ours": {
+    "pc_max_Pa": 6154236.161450463,
+    "it_Ns": 4079.7479927626255,
+    "burn_time_s": 2.121164096115147,
+    "propellant_mass_kg": 1.9223118174196117,
+    "isp_s": 216.41573106846812
+   },
+   "openmotor": {
+    "pc_max_Pa": 6066552.634768901,
+    "it_Ns": 4025.0625394736485,
+    "burn_time_s": 2.1099999999999772,
+    "propellant_mass_kg": 1.917463172354666,
+    "isp_s": 214.054777631589
+   },
+   "rel": {
+    "pc_max_Pa": 0.01445360025049913,
+    "it_Ns": 0.013586236922452422,
+    "burn_time_s": 0.005291040812876622,
+    "propellant_mass_kg": 0.0025286770222509437
+   },
+   "openmotor_errors": [],
+   "factors": {
+    "efficiency": 0.95,
+    "throat_aspect": 0.98334,
+    "skin": 0.99,
+    "cf_ideal_at_average_pressure": 1.5332583004090063,
+    "delivered_factor": 0.9309240007535253
+   },
+   "settings": {
+    "burn_end_fraction": 0.001,
+    "map_size": 750,
+    "transients": false
+   }
+  },
+  {
+   "name": "moon_apcp.ric",
+   "ours": {
+    "pc_max_Pa": 6321035.99029906,
+    "it_Ns": 4225.219851761878,
+    "burn_time_s": 5.3933934197613365,
+    "propellant_mass_kg": 2.0682726870507486,
+    "isp_s": 208.31514206095923
+   },
+   "openmotor": {
+    "pc_max_Pa": 6186174.124023906,
+    "it_Ns": 4192.803713315597,
+    "burn_time_s": 5.3799999999999075,
+    "propellant_mass_kg": 2.062594918457823,
+    "isp_s": 207.2859719589871
+   },
+   "rel": {
+    "pc_max_Pa": 0.021800528658160494,
+    "it_Ns": 0.007731375151985649,
+    "burn_time_s": 0.002489483227031444,
+    "propellant_mass_kg": 0.0027527308159814913
+   },
+   "openmotor_errors": [],
+   "factors": {
+    "efficiency": 0.95,
+    "throat_aspect": 0.98334,
+    "skin": 0.99,
+    "cf_ideal_at_average_pressure": 1.4680225923239274,
+    "delivered_factor": 0.9311947483611959
+   },
+   "settings": {
+    "burn_end_fraction": 0.001,
+    "map_size": 750,
+    "transients": false
+   }
+  }
+ ],
+ "ci": {
+  "run_id": "51533471877",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "054f98b337506db6144bf9b169156e685c12302f",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "Intel64 Family 6 Model 173 Stepping 1, GenuineIntel",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
