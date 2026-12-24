@@ -1,0 +1,3287 @@
+{
+ "generated_by": "tools/packaging/collect_licences.py",
+ "standard": [
+  "standard/Apache-2.0.txt",
+  "standard/BSD-2-Clause.txt",
+  "standard/BSD-3-Clause.txt",
+  "standard/CC0-1.0.txt",
+  "standard/GPL-3.0.txt",
+  "standard/ISC.txt",
+  "standard/LGPL-3.0.txt",
+  "standard/MIT.txt",
+  "standard/MPL-2.0.txt",
+  "standard/Zlib.txt"
+ ],
+ "entries": [
+  {
+   "name": "annotated-types",
+   "version": "0.8.0",
+   "kind": "python",
+   "licence": "MIT",
+   "files": [
+    "python/annotated-types/LICENSE"
+   ],
+   "modules": [
+    "annotated_types"
+   ],
+   "family": "pydantic"
+  },
+  {
+   "name": "cea",
+   "version": "3.3.4",
+   "kind": "python",
+   "licence": "Apache-2.0",
+   "files": [
+    "python/cea/LICENSE.txt",
+    "python/cea/NOTICE.txt"
+   ],
+   "modules": [
+    "cea"
+   ],
+   "family": ""
+  },
+  {
+   "name": "certifi",
+   "version": "2026.11.20",
+   "kind": "python",
+   "licence": "MPL-2.0",
+   "files": [
+    "python/certifi/LICENSE"
+   ],
+   "modules": [
+    "certifi"
+   ],
+   "family": "requests"
+  },
+  {
+   "name": "cftime",
+   "version": "1.6.6.1",
+   "kind": "python",
+   "licence": "MIT",
+   "files": [
+    "python/cftime/LICENSE"
+   ],
+   "modules": [
+    "cftime"
+   ],
+   "family": ""
+  },
+  {
+   "name": "charset-normalizer",
+   "version": "3.5.3",
+   "kind": "python",
+   "licence": "MIT",
+   "files": [
+    "python/charset-normalizer/LICENSE"
+   ],
+   "modules": [
+    "charset_normalizer"
+   ],
+   "family": "requests"
+  },
+  {
+   "name": "CoolProp",
+   "version": "8.0.0",
+   "kind": "python",
+   "licence": "MIT",
+   "files": [
+    "python/CoolProp/LICENSE"
+   ],
+   "modules": [
+    "CoolProp"
+   ],
+   "family": "",
+   "extra_files": [
+    "python/CoolProp/CoolProp-8.0.0-LICENSE.txt",
+    "python/CoolProp/header-only-NOTICES.txt",
+    "python/CoolProp/incbin-UNLICENSE.txt",
+    "python/CoolProp/miniz-3.1.1-LICENSE.txt",
+    "standard/MPL-2.0.txt"
+   ],
+   "use": "N2O properties for the hybrid motor (Lemmon and Span 2006); compiled with miniz 3.1.1 (MIT), incbin (Unlicense) and the header-only libraries in header-only-NOTICES.txt"
+  },
+  {
+   "name": "cycler",
+   "version": "0.12.1",
+   "kind": "python",
+   "licence": "BSD License",
+   "files": [
+    "python/cycler/LICENSE"
+   ],
+   "modules": [
+    "cycler"
+   ],
+   "family": "matplotlib"
+  },
+  {
+   "name": "dill",
+   "version": "0.4.1",
+   "kind": "python",
+   "licence": "BSD-3-Clause",
+   "files": [
+    "python/dill/LICENSE"
+   ],
+   "modules": [
+    "dill"
+   ],
+   "family": ""
+  },
+  {
+   "name": "fonttools",
+   "version": "4.69.1",
+   "kind": "python",
+   "licence": "MIT",
+   "files": [
+    "python/fonttools/LICENSE",
+    "python/fonttools/LICENSE.external"
+   ],
+   "modules": [
+    "fontTools"
+   ],
+   "family": "matplotlib"
+  },
+  {
+   "name": "idna",
+   "version": "3.22",
+   "kind": "python",
+   "licence": "BSD-3-Clause",
+   "files": [
+    "python/idna/LICENSE.md"
+   ],
+   "modules": [
+    "idna"
+   ],
+   "family": "requests"
+  },
+  {
+   "name": "kiwisolver",
+   "version": "1.5.1",
+   "kind": "python",
+   "licence": "BSD License",
+   "files": [
+    "python/kiwisolver/LICENSE"
+   ],
+   "modules": [
+    "kiwisolver"
+   ],
+   "family": "matplotlib"
+  },
+  {
+   "name": "matplotlib",
+   "version": "3.11.2",
+   "kind": "python",
+   "licence": "Python Software Foundation License",
+   "files": [
+    "python/matplotlib/LICENSE",
+    "python/matplotlib/LICENSE_DEJAVU",
+    "python/matplotlib/LICENSE_STIX"
+   ],
+   "modules": [
+    "matplotlib",
+    "mpl_toolkits"
+   ],
+   "family": ""
+  },
+  {
+   "name": "netCDF4",
+   "version": "1.7.5.1",
+   "kind": "python",
+   "licence": "MIT",
+   "files": [
+    "python/netCDF4/LICENSE"
+   ],
+   "modules": [
+    "netCDF4"
+   ],
+   "family": ""
+  },
+  {
+   "name": "numpy",
+   "version": "2.5.4",
+   "kind": "python",
+   "licence": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+   "files": [
+    "python/numpy/COPYING",
+    "python/numpy/LICENSE",
+    "python/numpy/LICENSE.md",
+    "python/numpy/LICENSE.txt",
+    "python/numpy/dragon4_LICENSE.txt"
+   ],
+   "modules": [
+    "numpy"
+   ],
+   "family": ""
+  },
+  {
+   "name": "packaging",
+   "version": "26.4",
+   "kind": "python",
+   "licence": "Apache-2.0 OR BSD-2-Clause",
+   "files": [
+    "python/packaging/LICENSE",
+    "python/packaging/LICENSE.APACHE",
+    "python/packaging/LICENSE.BSD"
+   ],
+   "modules": [
+    "packaging"
+   ],
+   "family": "matplotlib"
+  },
+  {
+   "name": "pillow",
+   "version": "13.0.0",
+   "kind": "python",
+   "licence": "MIT-CMU",
+   "files": [
+    "python/pillow/LICENSE"
+   ],
+   "modules": [
+    "PIL"
+   ],
+   "family": ""
+  },
+  {
+   "name": "pydantic",
+   "version": "2.14.3",
+   "kind": "python",
+   "licence": "MIT",
+   "files": [
+    "python/pydantic/LICENSE"
+   ],
+   "modules": [
+    "pydantic"
+   ],
+   "family": ""
+  },
+  {
+   "name": "pydantic_core",
+   "version": "2.50.4",
+   "kind": "python",
+   "licence": "MIT",
+   "files": [
+    "python/pydantic_core/LICENSE"
+   ],
+   "modules": [
+    "pydantic_core"
+   ],
+   "family": "pydantic"
+  },
+  {
+   "name": "pyparsing",
+   "version": "3.3.4",
+   "kind": "python",
+   "licence": "MIT",
+   "files": [
+    "python/pyparsing/LICENSE"
+   ],
+   "modules": [
+    "pyparsing"
+   ],
+   "family": "matplotlib"
+  },
+  {
+   "name": "python-dateutil",
+   "version": "4.0.0",
+   "kind": "python",
+   "licence": "BSD-3-Clause",
+   "files": [
+    "python/python-dateutil/AUTHORS.md",
+    "python/python-dateutil/LICENSE"
+   ],
+   "modules": [
+    "dateutil"
+   ],
+   "family": "matplotlib"
+  },
+  {
+   "name": "pytz",
+   "version": "2026.6",
+   "kind": "python",
+   "licence": "MIT",
+   "files": [
+    "python/pytz/LICENSE.txt"
+   ],
+   "modules": [
+    "pytz"
+   ],
+   "family": ""
+  },
+  {
+   "name": "PyYAML",
+   "version": "6.0.3",
+   "kind": "python",
+   "licence": "MIT",
+   "files": [
+    "python/PyYAML/LICENSE"
+   ],
+   "modules": [
+    "yaml"
+   ],
+   "family": ""
+  },
+  {
+   "name": "reportlab",
+   "version": "5.0.1",
+   "kind": "python",
+   "licence": "BSD License",
+   "files": [
+    "python/reportlab/DarkGarden-copying-gpl.txt",
+    "python/reportlab/DarkGarden-copying.txt",
+    "python/reportlab/LICENSE",
+    "python/reportlab/bitstream-vera-license.txt"
+   ],
+   "modules": [
+    "reportlab"
+   ],
+   "family": ""
+  },
+  {
+   "name": "requests",
+   "version": "2.34.2",
+   "kind": "python",
+   "licence": "Apache-2.0",
+   "files": [
+    "python/requests/LICENSE",
+    "python/requests/NOTICE"
+   ],
+   "modules": [
+    "requests"
+   ],
+   "family": ""
+  },
+  {
+   "name": "rocketpy",
+   "version": "1.13.0",
+   "kind": "python",
+   "licence": "MIT License",
+   "files": [
+    "python/rocketpy/LICENSE"
+   ],
+   "modules": [
+    "rocketpy"
+   ],
+   "family": ""
+  },
+  {
+   "name": "scikit-fmm",
+   "version": "2025.6.23",
+   "kind": "python",
+   "licence": "BSD License",
+   "files": [
+    "python/scikit-fmm/LICENSE.txt"
+   ],
+   "modules": [
+    "skfmm"
+   ],
+   "family": ""
+  },
+  {
+   "name": "scipy",
+   "version": "1.18.1",
+   "kind": "python",
+   "licence": "BSD License",
+   "files": [
+    "python/scipy/COPYING_QHULL.txt",
+    "python/scipy/LICENSE",
+    "python/scipy/LICENSE.md",
+    "python/scipy/LICENSE.txt",
+    "python/scipy/LICENSE_DOP"
+   ],
+   "modules": [
+    "scipy"
+   ],
+   "family": ""
+  },
+  {
+   "name": "setuptools",
+   "version": "84.2.1",
+   "kind": "python",
+   "licence": "MIT",
+   "files": [
+    "python/setuptools/LICENSE",
+    "python/setuptools/LICENSE.APACHE",
+    "python/setuptools/LICENSE.BSD",
+    "python/setuptools/LICENSE.txt",
+    "python/setuptools/NOTICE"
+   ],
+   "modules": [
+    "_distutils_hack"
+   ],
+   "family": "PyInstaller"
+  },
+  {
+   "name": "simplekml",
+   "version": "1.3.5",
+   "kind": "python",
+   "licence": "GNU Lesser General Public License v3+",
+   "files": [
+    "python/simplekml/LICENSE.txt"
+   ],
+   "modules": [
+    "simplekml"
+   ],
+   "family": "",
+   "source_offer": "simplekml 1.3.5 is licensed under the GNU Lesser General Public License version 3 or later (LGPL-3.0-or-later). The app does not modify it. Its complete source, the same files the app runs, is in this app's folder under licenses\\python\\simplekml\\source, and the app loads it from the separately replaceable files in sidecar\\_internal\\simplekml, so you may replace them with a modified version. The source is also published on PyPI (pypi.org/project/simplekml, version 1.3.5). For three years from this release we will also send the same source on request to anyone who asks through the project's issue tracker. The LGPL-3.0 text and the GPL-3.0 text it refers to are shown here and shipped in licenses\\python\\simplekml and licenses\\standard.",
+   "extra_files": [
+    "standard/LGPL-3.0.txt",
+    "standard/GPL-3.0.txt"
+   ],
+   "source_dir": "python/simplekml/source"
+  },
+  {
+   "name": "typing-inspection",
+   "version": "0.4.5",
+   "kind": "python",
+   "licence": "MIT",
+   "files": [
+    "python/typing-inspection/LICENSE"
+   ],
+   "modules": [
+    "typing_inspection"
+   ],
+   "family": "pydantic"
+  },
+  {
+   "name": "typing_extensions",
+   "version": "4.16.0",
+   "kind": "python",
+   "licence": "PSF-2.0",
+   "files": [
+    "python/typing_extensions/LICENSE"
+   ],
+   "modules": [
+    "typing_extensions"
+   ],
+   "family": "pydantic"
+  },
+  {
+   "name": "urllib3",
+   "version": "2.8.1",
+   "kind": "python",
+   "licence": "MIT",
+   "files": [
+    "python/urllib3/LICENSE.txt"
+   ],
+   "modules": [
+    "urllib3"
+   ],
+   "family": "requests"
+  },
+  {
+   "name": "uPlot",
+   "version": "1.6.32",
+   "kind": "ui",
+   "licence": "MIT",
+   "files": [
+    "ui/uPlot/LICENSE"
+   ],
+   "use": "UX-C10 line/time/scatter plots (ADR-008); shipped",
+   "family": ""
+  },
+  {
+   "name": "Plotly.js",
+   "version": "4.2.0",
+   "kind": "ui",
+   "licence": "MIT",
+   "files": [
+    "ui/Plotly.js/LICENSE"
+   ],
+   "use": "field plots: Isp(O/F, Pc) heat map on the Propellants page (ADR-008, T7); shipped",
+   "family": ""
+  },
+  {
+   "name": "Inter",
+   "version": "v4.1",
+   "kind": "font",
+   "licence": "OFL-1.1",
+   "files": [
+    "ui/Inter/OFL.txt",
+    "fonts/Inter/OFL-Inter.txt"
+   ],
+   "use": "UI text font (UX-T6, UI-03); shipped; report fonts (TTF subsets embedded in the PDFs)",
+   "family": ""
+  },
+  {
+   "name": "JetBrains Mono",
+   "version": "v2.304",
+   "kind": "font",
+   "licence": "OFL-1.1",
+   "files": [
+    "ui/JetBrains Mono/OFL.txt",
+    "fonts/JetBrains Mono/OFL-JetBrainsMono.txt"
+   ],
+   "use": "numbers, units, IDs (UX-T6, UI-03); shipped; report fonts (TTF subsets embedded in the PDFs)",
+   "family": ""
+  },
+  {
+   "name": "Lucide icons",
+   "version": "1.69.0",
+   "kind": "ui",
+   "licence": "ISC (+ MIT for Feather-derived icons)",
+   "files": [
+    "ui/Lucide icons/LICENSE"
+   ],
+   "use": "icons (UI_SPEC 2.3, A9); icons.js generated from 87 SVGs by tools/t6/make_icons.py; shipped",
+   "family": ""
+  },
+  {
+   "name": "KaTeX",
+   "version": "0.19.1",
+   "kind": "ui",
+   "licence": "MIT",
+   "files": [
+    "ui/KaTeX/LICENSE",
+    "ui/KaTeX/SOURCE.md"
+   ],
+   "use": "equations in Help and Show calculation (HLP-01, HLP-02, UX-HE1; T17); shipped",
+   "family": ""
+  },
+  {
+   "name": "openrocket-database",
+   "version": "commit c2e7c29",
+   "kind": "data",
+   "licence": "Apache-2.0",
+   "files": [
+    "data/openrocket-database/LICENSE"
+   ],
+   "notices": [
+    "data/openrocket-database/README.md",
+    "data/openrocket-database/SNAPSHOT.md"
+   ],
+   "use": "parts presets and materials (unmodified .orc files; their headers kept)",
+   "family": ""
+  },
+  {
+   "name": "adler2",
+   "version": "2.0.1",
+   "kind": "rust",
+   "licence": "0BSD OR MIT OR Apache-2.0",
+   "files": [
+    "rust/adler2-2.0.1/LICENSE-0BSD",
+    "rust/adler2-2.0.1/LICENSE-APACHE",
+    "rust/adler2-2.0.1/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "aho-corasick",
+   "version": "1.1.5",
+   "kind": "rust",
+   "licence": "Unlicense OR MIT",
+   "files": [
+    "rust/aho-corasick-1.1.5/COPYING",
+    "rust/aho-corasick-1.1.5/LICENSE-MIT",
+    "rust/aho-corasick-1.1.5/UNLICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "alloc-no-stdlib",
+   "version": "3.0.0",
+   "kind": "rust",
+   "licence": "BSD-3-Clause",
+   "files": [
+    "rust/alloc-no-stdlib-3.0.0/LICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "alloc-stdlib",
+   "version": "0.3.0",
+   "kind": "rust",
+   "licence": "BSD-3-Clause",
+   "files": [
+    "standard/BSD-3-Clause.txt"
+   ],
+   "standard_only": true,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "anyhow",
+   "version": "1.0.104",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/anyhow-1.0.104/LICENSE-APACHE",
+    "rust/anyhow-1.0.104/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "base64",
+   "version": "0.23.1",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/base64-0.23.1/LICENSE-APACHE",
+    "rust/base64-0.23.1/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "bit-set",
+   "version": "0.8.0",
+   "kind": "rust",
+   "licence": "Apache-2.0 OR MIT",
+   "files": [
+    "rust/bit-set-0.8.0/LICENSE-APACHE",
+    "rust/bit-set-0.8.0/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "bit-vec",
+   "version": "0.8.0",
+   "kind": "rust",
+   "licence": "Apache-2.0 OR MIT",
+   "files": [
+    "rust/bit-vec-0.8.0/LICENSE-APACHE",
+    "rust/bit-vec-0.8.0/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "bitflags",
+   "version": "1.3.2",
+   "kind": "rust",
+   "licence": "MIT/Apache-2.0",
+   "files": [
+    "rust/bitflags-1.3.2/LICENSE-APACHE",
+    "rust/bitflags-1.3.2/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "bitflags",
+   "version": "2.13.2",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/bitflags-2.13.2/LICENSE-APACHE",
+    "rust/bitflags-2.13.2/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "block-buffer",
+   "version": "0.10.4",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/block-buffer-0.10.4/LICENSE-APACHE",
+    "rust/block-buffer-0.10.4/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "brotli-decompressor",
+   "version": "6.2.0",
+   "kind": "rust",
+   "licence": "BSD-3-Clause/MIT",
+   "files": [
+    "rust/brotli-decompressor-6.2.0/LICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "brotli",
+   "version": "9.1.1",
+   "kind": "rust",
+   "licence": "BSD-3-Clause AND MIT",
+   "files": [
+    "rust/brotli-9.1.1/LICENSE.BSD-3-Clause",
+    "rust/brotli-9.1.1/LICENSE.MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "bs58",
+   "version": "0.5.1",
+   "kind": "rust",
+   "licence": "MIT/Apache-2.0",
+   "files": [
+    "rust/bs58-0.5.1/LICENSE-APACHE",
+    "rust/bs58-0.5.1/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "byteorder",
+   "version": "1.5.0",
+   "kind": "rust",
+   "licence": "Unlicense OR MIT",
+   "files": [
+    "rust/byteorder-1.5.0/COPYING",
+    "rust/byteorder-1.5.0/LICENSE-MIT",
+    "rust/byteorder-1.5.0/UNLICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "bytes",
+   "version": "1.12.1",
+   "kind": "rust",
+   "licence": "MIT",
+   "files": [
+    "rust/bytes-1.12.1/LICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "camino",
+   "version": "1.2.6",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/camino-1.2.6/LICENSE-APACHE",
+    "rust/camino-1.2.6/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "cargo-platform",
+   "version": "0.1.9",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/cargo-platform-0.1.9/LICENSE-APACHE",
+    "rust/cargo-platform-0.1.9/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "cargo_metadata",
+   "version": "0.19.2",
+   "kind": "rust",
+   "licence": "MIT",
+   "files": [
+    "rust/cargo_metadata-0.19.2/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "cfb",
+   "version": "0.14.0",
+   "kind": "rust",
+   "licence": "MIT",
+   "files": [
+    "rust/cfb-0.14.0/LICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "cfg-if",
+   "version": "1.0.5",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/cfg-if-1.0.5/LICENSE-APACHE",
+    "rust/cfg-if-1.0.5/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "chrono",
+   "version": "0.4.45",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/chrono-0.4.45/LICENSE.txt"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "cookie",
+   "version": "0.18.2",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/cookie-0.18.2/LICENSE-APACHE",
+    "rust/cookie-0.18.2/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "cpufeatures",
+   "version": "0.2.17",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/cpufeatures-0.2.17/LICENSE-APACHE",
+    "rust/cpufeatures-0.2.17/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "crc32fast",
+   "version": "1.5.4",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/crc32fast-1.5.4/LICENSE-APACHE",
+    "rust/crc32fast-1.5.4/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "crossbeam-channel",
+   "version": "0.5.17",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/crossbeam-channel-0.5.17/LICENSE-APACHE",
+    "rust/crossbeam-channel-0.5.17/LICENSE-MIT",
+    "rust/crossbeam-channel-0.5.17/LICENSE-THIRD-PARTY"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "crossbeam-utils",
+   "version": "0.8.23",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/crossbeam-utils-0.8.23/LICENSE-APACHE",
+    "rust/crossbeam-utils-0.8.23/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "crypto-common",
+   "version": "0.1.7",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/crypto-common-0.1.7/LICENSE-APACHE",
+    "rust/crypto-common-0.1.7/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "cssparser-macros",
+   "version": "0.7.1",
+   "kind": "rust",
+   "licence": "MPL-2.0",
+   "files": [
+    "rust/cssparser-macros-0.7.1/LICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "cssparser",
+   "version": "0.37.0",
+   "kind": "rust",
+   "licence": "MPL-2.0",
+   "files": [
+    "rust/cssparser-0.37.0/LICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "ctor",
+   "version": "1.0.13",
+   "kind": "rust",
+   "licence": "Apache-2.0 OR MIT",
+   "files": [
+    "rust/ctor-1.0.13/LICENSE-APACHE",
+    "rust/ctor-1.0.13/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "darling",
+   "version": "0.24.1",
+   "kind": "rust",
+   "licence": "MIT",
+   "files": [
+    "rust/darling-0.24.1/LICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "darling_core",
+   "version": "0.24.1",
+   "kind": "rust",
+   "licence": "MIT",
+   "files": [
+    "rust/darling_core-0.24.1/LICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "darling_macro",
+   "version": "0.24.1",
+   "kind": "rust",
+   "licence": "MIT",
+   "files": [
+    "rust/darling_macro-0.24.1/LICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "defmt-macros",
+   "version": "1.2.0",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/defmt-macros-1.2.0/LICENSE-APACHE",
+    "rust/defmt-macros-1.2.0/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "defmt-parser",
+   "version": "1.1.0",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/defmt-parser-1.1.0/LICENSE-APACHE",
+    "rust/defmt-parser-1.1.0/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "defmt",
+   "version": "1.2.0",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/defmt-1.2.0/LICENSE-APACHE",
+    "rust/defmt-1.2.0/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "deranged",
+   "version": "0.5.9",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/deranged-0.5.9/LICENSE-Apache",
+    "rust/deranged-0.5.9/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "derive_more-impl",
+   "version": "2.1.1",
+   "kind": "rust",
+   "licence": "MIT",
+   "files": [
+    "rust/derive_more-impl-2.1.1/LICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "derive_more",
+   "version": "2.1.1",
+   "kind": "rust",
+   "licence": "MIT",
+   "files": [
+    "rust/derive_more-2.1.1/LICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "digest",
+   "version": "0.10.7",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/digest-0.10.7/LICENSE-APACHE",
+    "rust/digest-0.10.7/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "dirs-sys",
+   "version": "0.5.0",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/dirs-sys-0.5.0/LICENSE-APACHE",
+    "rust/dirs-sys-0.5.0/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "dirs",
+   "version": "7.0.0",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/dirs-7.0.0/LICENSE-APACHE",
+    "rust/dirs-7.0.0/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "displaydoc",
+   "version": "0.2.7",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/displaydoc-0.2.7/LICENSE-APACHE",
+    "rust/displaydoc-0.2.7/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "dom_query",
+   "version": "0.28.0",
+   "kind": "rust",
+   "licence": "MIT",
+   "files": [
+    "rust/dom_query-0.28.0/LICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "dpi",
+   "version": "0.1.2",
+   "kind": "rust",
+   "licence": "Apache-2.0 AND MIT",
+   "files": [
+    "rust/dpi-0.1.2/LICENSE",
+    "rust/dpi-0.1.2/LICENSE-LIBM-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "dtoa-short",
+   "version": "0.3.5",
+   "kind": "rust",
+   "licence": "MPL-2.0",
+   "files": [
+    "rust/dtoa-short-0.3.5/LICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "dtoa",
+   "version": "1.0.11",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/dtoa-1.0.11/LICENSE-APACHE",
+    "rust/dtoa-1.0.11/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "dunce",
+   "version": "1.0.5",
+   "kind": "rust",
+   "licence": "CC0-1.0 OR MIT-0 OR Apache-2.0",
+   "files": [
+    "rust/dunce-1.0.5/LICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "dyn-clone",
+   "version": "1.0.20",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/dyn-clone-1.0.20/LICENSE-APACHE",
+    "rust/dyn-clone-1.0.20/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "equivalent",
+   "version": "1.0.3",
+   "kind": "rust",
+   "licence": "Apache-2.0 OR MIT",
+   "files": [
+    "rust/equivalent-1.0.3/LICENSE-APACHE",
+    "rust/equivalent-1.0.3/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "erased-serde",
+   "version": "0.4.11",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/erased-serde-0.4.11/LICENSE-APACHE",
+    "rust/erased-serde-0.4.11/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "fastrand",
+   "version": "2.5.0",
+   "kind": "rust",
+   "licence": "Apache-2.0 OR MIT",
+   "files": [
+    "rust/fastrand-2.5.0/LICENSE-APACHE",
+    "rust/fastrand-2.5.0/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "fdeflate",
+   "version": "0.3.7",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/fdeflate-0.3.7/LICENSE-APACHE",
+    "rust/fdeflate-0.3.7/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "flate2",
+   "version": "1.1.10",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/flate2-1.1.10/LICENSE-APACHE",
+    "rust/flate2-1.1.10/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "fnv",
+   "version": "1.0.7",
+   "kind": "rust",
+   "licence": "Apache-2.0 / MIT",
+   "files": [
+    "rust/fnv-1.0.7/LICENSE-APACHE",
+    "rust/fnv-1.0.7/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "foldhash",
+   "version": "0.2.0",
+   "kind": "rust",
+   "licence": "Zlib",
+   "files": [
+    "rust/foldhash-0.2.0/LICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "form_urlencoded",
+   "version": "1.2.2",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/form_urlencoded-1.2.2/LICENSE-APACHE",
+    "rust/form_urlencoded-1.2.2/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "generic-array",
+   "version": "0.14.7",
+   "kind": "rust",
+   "licence": "MIT",
+   "files": [
+    "rust/generic-array-0.14.7/LICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "getrandom",
+   "version": "0.2.17",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/getrandom-0.2.17/LICENSE-APACHE",
+    "rust/getrandom-0.2.17/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "getrandom",
+   "version": "0.3.4",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/getrandom-0.3.4/LICENSE-APACHE",
+    "rust/getrandom-0.3.4/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "getrandom",
+   "version": "0.4.3",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/getrandom-0.4.3/LICENSE-APACHE",
+    "rust/getrandom-0.4.3/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "glob",
+   "version": "0.3.4",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/glob-0.3.4/LICENSE-APACHE",
+    "rust/glob-0.3.4/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "hashbrown",
+   "version": "0.12.3",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/hashbrown-0.12.3/LICENSE-APACHE",
+    "rust/hashbrown-0.12.3/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "hashbrown",
+   "version": "0.17.1",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/hashbrown-0.17.1/LICENSE-APACHE",
+    "rust/hashbrown-0.17.1/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "heck",
+   "version": "0.5.0",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/heck-0.5.0/LICENSE-APACHE",
+    "rust/heck-0.5.0/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "hex",
+   "version": "0.4.3",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/hex-0.4.3/LICENSE-APACHE",
+    "rust/hex-0.4.3/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "html5ever",
+   "version": "0.39.0",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/html5ever-0.39.0/LICENSE-APACHE",
+    "rust/html5ever-0.39.0/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "http",
+   "version": "1.5.0",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/http-1.5.0/LICENSE-APACHE",
+    "rust/http-1.5.0/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "ico",
+   "version": "0.6.0",
+   "kind": "rust",
+   "licence": "MIT",
+   "files": [
+    "rust/ico-0.6.0/LICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "icu_collections",
+   "version": "2.4.0",
+   "kind": "rust",
+   "licence": "Unicode-3.0",
+   "files": [
+    "rust/icu_collections-2.4.0/LICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "icu_locale_core",
+   "version": "2.4.0",
+   "kind": "rust",
+   "licence": "Unicode-3.0",
+   "files": [
+    "rust/icu_locale_core-2.4.0/LICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "icu_normalizer",
+   "version": "2.4.0",
+   "kind": "rust",
+   "licence": "Unicode-3.0",
+   "files": [
+    "rust/icu_normalizer-2.4.0/LICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "icu_normalizer_data",
+   "version": "2.4.0",
+   "kind": "rust",
+   "licence": "Unicode-3.0",
+   "files": [
+    "rust/icu_normalizer_data-2.4.0/LICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "icu_properties",
+   "version": "2.4.0",
+   "kind": "rust",
+   "licence": "Unicode-3.0",
+   "files": [
+    "rust/icu_properties-2.4.0/LICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "icu_properties_data",
+   "version": "2.4.0",
+   "kind": "rust",
+   "licence": "Unicode-3.0",
+   "files": [
+    "rust/icu_properties_data-2.4.0/LICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "icu_provider",
+   "version": "2.4.0",
+   "kind": "rust",
+   "licence": "Unicode-3.0",
+   "files": [
+    "rust/icu_provider-2.4.0/LICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "ident_case",
+   "version": "1.0.1",
+   "kind": "rust",
+   "licence": "MIT/Apache-2.0",
+   "files": [
+    "rust/ident_case-1.0.1/LICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "idna",
+   "version": "1.1.0",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/idna-1.1.0/LICENSE-APACHE",
+    "rust/idna-1.1.0/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "idna_adapter",
+   "version": "1.2.2",
+   "kind": "rust",
+   "licence": "Apache-2.0 OR MIT",
+   "files": [
+    "rust/idna_adapter-1.2.2/LICENSE-APACHE",
+    "rust/idna_adapter-1.2.2/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "indexmap",
+   "version": "1.9.3",
+   "kind": "rust",
+   "licence": "Apache-2.0 OR MIT",
+   "files": [
+    "rust/indexmap-1.9.3/LICENSE-APACHE",
+    "rust/indexmap-1.9.3/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "indexmap",
+   "version": "2.14.2",
+   "kind": "rust",
+   "licence": "Apache-2.0 OR MIT",
+   "files": [
+    "rust/indexmap-2.14.2/LICENSE-APACHE",
+    "rust/indexmap-2.14.2/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "infer",
+   "version": "0.22.0",
+   "kind": "rust",
+   "licence": "MIT",
+   "files": [
+    "rust/infer-0.22.0/LICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "itoa",
+   "version": "1.0.18",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/itoa-1.0.18/LICENSE-APACHE",
+    "rust/itoa-1.0.18/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "jiff-core",
+   "version": "0.1.2",
+   "kind": "rust",
+   "licence": "Unlicense OR MIT",
+   "files": [
+    "rust/jiff-core-0.1.2/COPYING",
+    "rust/jiff-core-0.1.2/LICENSE-MIT",
+    "rust/jiff-core-0.1.2/UNLICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "jiff-tzdb-platform",
+   "version": "0.1.3",
+   "kind": "rust",
+   "licence": "Unlicense OR MIT",
+   "files": [
+    "rust/jiff-tzdb-platform-0.1.3/COPYING",
+    "rust/jiff-tzdb-platform-0.1.3/LICENSE-MIT",
+    "rust/jiff-tzdb-platform-0.1.3/UNLICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "jiff-tzdb",
+   "version": "0.1.9",
+   "kind": "rust",
+   "licence": "Unlicense OR MIT",
+   "files": [
+    "rust/jiff-tzdb-0.1.9/COPYING",
+    "rust/jiff-tzdb-0.1.9/LICENSE-MIT",
+    "rust/jiff-tzdb-0.1.9/UNLICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "jiff",
+   "version": "0.2.39",
+   "kind": "rust",
+   "licence": "Unlicense OR MIT",
+   "files": [
+    "rust/jiff-0.2.39/COPYING",
+    "rust/jiff-0.2.39/LICENSE-MIT",
+    "rust/jiff-0.2.39/UNLICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "json-patch",
+   "version": "4.2.0",
+   "kind": "rust",
+   "licence": "MIT/Apache-2.0",
+   "files": [
+    "rust/json-patch-4.2.0/LICENSE-APACHE",
+    "rust/json-patch-4.2.0/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "jsonptr",
+   "version": "0.7.1",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/jsonptr-0.7.1/LICENSE-APACHE",
+    "rust/jsonptr-0.7.1/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "keyboard-types",
+   "version": "0.8.3",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/keyboard-types-0.8.3/LICENSE-APACHE",
+    "rust/keyboard-types-0.8.3/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "libc",
+   "version": "0.2.191",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/libc-0.2.191/LICENSE-APACHE",
+    "rust/libc-0.2.191/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "litemap",
+   "version": "0.8.3",
+   "kind": "rust",
+   "licence": "Unicode-3.0",
+   "files": [
+    "rust/litemap-0.8.3/LICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "lock_api",
+   "version": "0.4.14",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/lock_api-0.4.14/LICENSE-APACHE",
+    "rust/lock_api-0.4.14/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "log",
+   "version": "0.4.35",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/log-0.4.35/LICENSE-APACHE",
+    "rust/log-0.4.35/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "markup5ever",
+   "version": "0.39.0",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/markup5ever-0.39.0/LICENSE-APACHE",
+    "rust/markup5ever-0.39.0/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "memchr",
+   "version": "2.8.3",
+   "kind": "rust",
+   "licence": "Unlicense OR MIT",
+   "files": [
+    "rust/memchr-2.8.3/COPYING",
+    "rust/memchr-2.8.3/LICENSE-MIT",
+    "rust/memchr-2.8.3/UNLICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "mime",
+   "version": "0.3.18",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/mime-0.3.18/LICENSE-APACHE",
+    "rust/mime-0.3.18/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "miniz_oxide",
+   "version": "0.8.9",
+   "kind": "rust",
+   "licence": "MIT OR Zlib OR Apache-2.0",
+   "files": [
+    "rust/miniz_oxide-0.8.9/LICENSE",
+    "rust/miniz_oxide-0.8.9/LICENSE-APACHE.md",
+    "rust/miniz_oxide-0.8.9/LICENSE-MIT.md",
+    "rust/miniz_oxide-0.8.9/LICENSE-ZLIB.md"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "miniz_oxide",
+   "version": "0.9.1",
+   "kind": "rust",
+   "licence": "MIT OR Zlib OR Apache-2.0",
+   "files": [
+    "rust/miniz_oxide-0.9.1/LICENSE",
+    "rust/miniz_oxide-0.9.1/LICENSE-APACHE.md",
+    "rust/miniz_oxide-0.9.1/LICENSE-MIT.md",
+    "rust/miniz_oxide-0.9.1/LICENSE-ZLIB.md"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "mio",
+   "version": "1.2.4",
+   "kind": "rust",
+   "licence": "MIT",
+   "files": [
+    "rust/mio-1.2.4/LICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "muda",
+   "version": "0.20.0",
+   "kind": "rust",
+   "licence": "Apache-2.0 OR MIT",
+   "files": [
+    "rust/muda-0.20.0/LICENSE-APACHE",
+    "rust/muda-0.20.0/LICENSE-MIT",
+    "rust/muda-0.20.0/LICENSE.spdx"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "new_debug_unreachable",
+   "version": "1.0.6",
+   "kind": "rust",
+   "licence": "MIT",
+   "files": [
+    "rust/new_debug_unreachable-1.0.6/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "num-conv",
+   "version": "0.2.2",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/num-conv-0.2.2/LICENSE-Apache",
+    "rust/num-conv-0.2.2/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "num-traits",
+   "version": "0.2.19",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/num-traits-0.2.19/LICENSE-APACHE",
+    "rust/num-traits-0.2.19/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "once_cell",
+   "version": "1.21.4",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/once_cell-1.21.4/LICENSE-APACHE",
+    "rust/once_cell-1.21.4/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "option-ext",
+   "version": "0.2.0",
+   "kind": "rust",
+   "licence": "MPL-2.0",
+   "files": [
+    "rust/option-ext-0.2.0/LICENSE.txt"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "parking_lot",
+   "version": "0.12.5",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/parking_lot-0.12.5/LICENSE-APACHE",
+    "rust/parking_lot-0.12.5/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "parking_lot_core",
+   "version": "0.9.12",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/parking_lot_core-0.9.12/LICENSE-APACHE",
+    "rust/parking_lot_core-0.9.12/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "percent-encoding",
+   "version": "2.3.2",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/percent-encoding-2.3.2/LICENSE-APACHE",
+    "rust/percent-encoding-2.3.2/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "phf",
+   "version": "0.13.1",
+   "kind": "rust",
+   "licence": "MIT",
+   "files": [
+    "rust/phf-0.13.1/LICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "phf_generator",
+   "version": "0.13.1",
+   "kind": "rust",
+   "licence": "MIT",
+   "files": [
+    "rust/phf_generator-0.13.1/LICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "phf_macros",
+   "version": "0.13.1",
+   "kind": "rust",
+   "licence": "MIT",
+   "files": [
+    "rust/phf_macros-0.13.1/LICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "phf_shared",
+   "version": "0.13.1",
+   "kind": "rust",
+   "licence": "MIT",
+   "files": [
+    "rust/phf_shared-0.13.1/LICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "pin-project-lite",
+   "version": "0.2.17",
+   "kind": "rust",
+   "licence": "Apache-2.0 OR MIT",
+   "files": [
+    "rust/pin-project-lite-0.2.17/LICENSE-APACHE",
+    "rust/pin-project-lite-0.2.17/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "plist",
+   "version": "1.10.3",
+   "kind": "rust",
+   "licence": "MIT",
+   "files": [
+    "rust/plist-1.10.3/LICENCE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "png",
+   "version": "0.18.1",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/png-0.18.1/LICENSE-APACHE",
+    "rust/png-0.18.1/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "potential_utf",
+   "version": "0.1.6",
+   "kind": "rust",
+   "licence": "Unicode-3.0",
+   "files": [
+    "rust/potential_utf-0.1.6/LICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "powerfmt",
+   "version": "0.2.1",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/powerfmt-0.2.1/LICENSE-Apache",
+    "rust/powerfmt-0.2.1/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "precomputed-hash",
+   "version": "0.1.1",
+   "kind": "rust",
+   "licence": "MIT",
+   "files": [
+    "rust/precomputed-hash-0.1.1/LICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "proc-macro2",
+   "version": "1.0.107",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/proc-macro2-1.0.107/LICENSE-APACHE",
+    "rust/proc-macro2-1.0.107/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "quick-xml",
+   "version": "0.42.0",
+   "kind": "rust",
+   "licence": "MIT",
+   "files": [
+    "rust/quick-xml-0.42.0/LICENSE-MIT.md"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "quote",
+   "version": "1.0.47",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/quote-1.0.47/LICENSE-APACHE",
+    "rust/quote-1.0.47/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "raw-window-handle",
+   "version": "0.6.2",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0 OR Zlib",
+   "files": [
+    "rust/raw-window-handle-0.6.2/LICENSE-APACHE.md",
+    "rust/raw-window-handle-0.6.2/LICENSE-MIT.md",
+    "rust/raw-window-handle-0.6.2/LICENSE-ZLIB.md"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "ref-cast-impl",
+   "version": "1.0.27",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/ref-cast-impl-1.0.27/LICENSE-APACHE",
+    "rust/ref-cast-impl-1.0.27/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "ref-cast",
+   "version": "1.0.27",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/ref-cast-1.0.27/LICENSE-APACHE",
+    "rust/ref-cast-1.0.27/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "regex-automata",
+   "version": "0.4.18",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/regex-automata-0.4.18/LICENSE-APACHE",
+    "rust/regex-automata-0.4.18/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "regex-syntax",
+   "version": "0.8.11",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/regex-syntax-0.8.11/LICENSE-APACHE",
+    "rust/regex-syntax-0.8.11/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "regex",
+   "version": "1.13.1",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/regex-1.13.1/LICENSE-APACHE",
+    "rust/regex-1.13.1/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "rustc-hash",
+   "version": "2.1.3",
+   "kind": "rust",
+   "licence": "Apache-2.0 OR MIT",
+   "files": [
+    "rust/rustc-hash-2.1.3/LICENSE-APACHE",
+    "rust/rustc-hash-2.1.3/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "same-file",
+   "version": "1.0.6",
+   "kind": "rust",
+   "licence": "Unlicense/MIT",
+   "files": [
+    "rust/same-file-1.0.6/COPYING",
+    "rust/same-file-1.0.6/LICENSE-MIT",
+    "rust/same-file-1.0.6/UNLICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "schemars",
+   "version": "0.8.22",
+   "kind": "rust",
+   "licence": "MIT",
+   "files": [
+    "rust/schemars-0.8.22/LICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "schemars",
+   "version": "0.9.0",
+   "kind": "rust",
+   "licence": "MIT",
+   "files": [
+    "rust/schemars-0.9.0/LICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "schemars",
+   "version": "1.2.3",
+   "kind": "rust",
+   "licence": "MIT",
+   "files": [
+    "rust/schemars-1.2.3/LICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "schemars_derive",
+   "version": "0.8.22",
+   "kind": "rust",
+   "licence": "MIT",
+   "files": [
+    "rust/schemars_derive-0.8.22/LICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "scopeguard",
+   "version": "1.2.0",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/scopeguard-1.2.0/LICENSE-APACHE",
+    "rust/scopeguard-1.2.0/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "selectors",
+   "version": "0.38.0",
+   "kind": "rust",
+   "licence": "MPL-2.0",
+   "files": [
+    "standard/MPL-2.0.txt"
+   ],
+   "standard_only": true,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "semver",
+   "version": "1.0.28",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/semver-1.0.28/LICENSE-APACHE",
+    "rust/semver-1.0.28/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "serde-untagged",
+   "version": "0.1.9",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/serde-untagged-0.1.9/LICENSE-APACHE",
+    "rust/serde-untagged-0.1.9/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "serde",
+   "version": "1.0.229",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/serde-1.0.229/LICENSE-APACHE",
+    "rust/serde-1.0.229/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "serde_core",
+   "version": "1.0.229",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/serde_core-1.0.229/LICENSE-APACHE",
+    "rust/serde_core-1.0.229/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "serde_derive",
+   "version": "1.0.229",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/serde_derive-1.0.229/LICENSE-APACHE",
+    "rust/serde_derive-1.0.229/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "serde_derive_internals",
+   "version": "0.29.1",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/serde_derive_internals-0.29.1/LICENSE-APACHE",
+    "rust/serde_derive_internals-0.29.1/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "serde_json",
+   "version": "1.0.154",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/serde_json-1.0.154/LICENSE-APACHE",
+    "rust/serde_json-1.0.154/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "serde_repr",
+   "version": "0.1.21",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/serde_repr-0.1.21/LICENSE-APACHE",
+    "rust/serde_repr-0.1.21/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "serde_spanned",
+   "version": "1.1.2",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/serde_spanned-1.1.2/LICENSE-APACHE",
+    "rust/serde_spanned-1.1.2/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "serde_with",
+   "version": "3.24.0",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/serde_with-3.24.0/LICENSE-APACHE",
+    "rust/serde_with-3.24.0/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "serde_with_macros",
+   "version": "3.24.0",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/serde_with_macros-3.24.0/LICENSE-APACHE",
+    "rust/serde_with_macros-3.24.0/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "serialize-to-javascript-impl",
+   "version": "0.1.2",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/serialize-to-javascript-impl-0.1.2/LICENSE-APACHE",
+    "rust/serialize-to-javascript-impl-0.1.2/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "serialize-to-javascript",
+   "version": "0.1.2",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/serialize-to-javascript-0.1.2/LICENSE-APACHE",
+    "rust/serialize-to-javascript-0.1.2/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "servo_arc",
+   "version": "0.4.3",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/servo_arc-0.4.3/LICENSE-APACHE",
+    "rust/servo_arc-0.4.3/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "sha2",
+   "version": "0.10.9",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/sha2-0.10.9/LICENSE-APACHE",
+    "rust/sha2-0.10.9/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "simd-adler32",
+   "version": "0.3.10",
+   "kind": "rust",
+   "licence": "MIT",
+   "files": [
+    "rust/simd-adler32-0.3.10/LICENSE.md"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "siphasher",
+   "version": "1.0.4",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/siphasher-1.0.4/COPYING",
+    "rust/siphasher-1.0.4/LICENSE-APACHE",
+    "rust/siphasher-1.0.4/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "smallvec",
+   "version": "1.16.4",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/smallvec-1.16.4/LICENSE-APACHE",
+    "rust/smallvec-1.16.4/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "socket2",
+   "version": "0.6.5",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/socket2-0.6.5/LICENSE-APACHE",
+    "rust/socket2-0.6.5/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "softbuffer",
+   "version": "0.4.8",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/softbuffer-0.4.8/LICENSE-APACHE",
+    "rust/softbuffer-0.4.8/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "stable_deref_trait",
+   "version": "1.2.1",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/stable_deref_trait-1.2.1/LICENSE-APACHE",
+    "rust/stable_deref_trait-1.2.1/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "string_cache",
+   "version": "0.9.0",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/string_cache-0.9.0/LICENSE-APACHE",
+    "rust/string_cache-0.9.0/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "strsim",
+   "version": "0.11.1",
+   "kind": "rust",
+   "licence": "MIT",
+   "files": [
+    "rust/strsim-0.11.1/LICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "syn",
+   "version": "2.0.119",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/syn-2.0.119/LICENSE-APACHE",
+    "rust/syn-2.0.119/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "syn",
+   "version": "3.0.9",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/syn-3.0.9/LICENSE-APACHE",
+    "rust/syn-3.0.9/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "synstructure",
+   "version": "0.14.0",
+   "kind": "rust",
+   "licence": "MIT",
+   "files": [
+    "rust/synstructure-0.14.0/LICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "tao",
+   "version": "0.37.2",
+   "kind": "rust",
+   "licence": "Apache-2.0",
+   "files": [
+    "rust/tao-0.37.2/LICENSE",
+    "rust/tao-0.37.2/LICENSE.spdx"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "tauri-codegen",
+   "version": "2.7.4",
+   "kind": "rust",
+   "licence": "Apache-2.0 OR MIT",
+   "files": [
+    "rust/tauri-codegen-2.7.4/LICENSE-APACHE-2.0",
+    "rust/tauri-codegen-2.7.4/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "tauri-macros",
+   "version": "2.7.4",
+   "kind": "rust",
+   "licence": "Apache-2.0 OR MIT",
+   "files": [
+    "rust/tauri-macros-2.7.4/LICENSE-APACHE-2.0",
+    "rust/tauri-macros-2.7.4/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "tauri-runtime-wry",
+   "version": "2.12.3",
+   "kind": "rust",
+   "licence": "Apache-2.0 OR MIT",
+   "files": [
+    "rust/tauri-runtime-wry-2.12.3/LICENSE-APACHE-2.0",
+    "rust/tauri-runtime-wry-2.12.3/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "tauri-runtime",
+   "version": "2.12.2",
+   "kind": "rust",
+   "licence": "Apache-2.0 OR MIT",
+   "files": [
+    "rust/tauri-runtime-2.12.2/LICENSE-APACHE-2.0",
+    "rust/tauri-runtime-2.12.2/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "tauri-utils",
+   "version": "2.10.2",
+   "kind": "rust",
+   "licence": "Apache-2.0 OR MIT",
+   "files": [
+    "rust/tauri-utils-2.10.2/LICENSE-APACHE-2.0",
+    "rust/tauri-utils-2.10.2/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "tauri",
+   "version": "2.12.5",
+   "kind": "rust",
+   "licence": "Apache-2.0 OR MIT",
+   "files": [
+    "rust/tauri-2.12.5/LICENSE-APACHE-2.0",
+    "rust/tauri-2.12.5/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "tendril",
+   "version": "0.5.1",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/tendril-0.5.1/LICENSE-APACHE",
+    "rust/tendril-0.5.1/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "thiserror-impl",
+   "version": "2.0.21",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/thiserror-impl-2.0.21/LICENSE-APACHE",
+    "rust/thiserror-impl-2.0.21/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "thiserror",
+   "version": "2.0.21",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/thiserror-2.0.21/LICENSE-APACHE",
+    "rust/thiserror-2.0.21/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "time-core",
+   "version": "0.1.9",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/time-core-0.1.9/LICENSE-Apache",
+    "rust/time-core-0.1.9/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "time-macros",
+   "version": "0.2.32",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/time-macros-0.2.32/LICENSE-Apache",
+    "rust/time-macros-0.2.32/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "time",
+   "version": "0.3.55",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/time-0.3.55/LICENSE-Apache",
+    "rust/time-0.3.55/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "tinystr",
+   "version": "0.8.5",
+   "kind": "rust",
+   "licence": "Unicode-3.0",
+   "files": [
+    "rust/tinystr-0.8.5/LICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "tinyvec",
+   "version": "1.13.3",
+   "kind": "rust",
+   "licence": "Zlib OR Apache-2.0 OR MIT",
+   "files": [
+    "rust/tinyvec-1.13.3/LICENSE-APACHE.md",
+    "rust/tinyvec-1.13.3/LICENSE-MIT.md",
+    "rust/tinyvec-1.13.3/LICENSE-ZLIB.md"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "tokio",
+   "version": "1.54.1",
+   "kind": "rust",
+   "licence": "MIT",
+   "files": [
+    "rust/tokio-1.54.1/LICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "toml",
+   "version": "1.2.0+spec-1.1.0",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/toml-1.2.0+spec-1.1.0/LICENSE-APACHE",
+    "rust/toml-1.2.0+spec-1.1.0/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "toml_datetime",
+   "version": "1.1.2+spec-1.1.0",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/toml_datetime-1.1.2+spec-1.1.0/LICENSE-APACHE",
+    "rust/toml_datetime-1.1.2+spec-1.1.0/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "toml_parser",
+   "version": "1.1.5+spec-1.1.0",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/toml_parser-1.1.5+spec-1.1.0/LICENSE-APACHE",
+    "rust/toml_parser-1.1.5+spec-1.1.0/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "toml_writer",
+   "version": "1.2.0+spec-1.1.0",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/toml_writer-1.2.0+spec-1.1.0/LICENSE-APACHE",
+    "rust/toml_writer-1.2.0+spec-1.1.0/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "tracing-core",
+   "version": "0.1.36",
+   "kind": "rust",
+   "licence": "MIT",
+   "files": [
+    "rust/tracing-core-0.1.36/LICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "tracing",
+   "version": "0.1.44",
+   "kind": "rust",
+   "licence": "MIT",
+   "files": [
+    "rust/tracing-0.1.44/LICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "tray-icon",
+   "version": "0.25.1",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/tray-icon-0.25.1/LICENSE-APACHE",
+    "rust/tray-icon-0.25.1/LICENSE-MIT",
+    "rust/tray-icon-0.25.1/LICENSE.spdx"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "typeid",
+   "version": "1.0.3",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/typeid-1.0.3/LICENSE-APACHE",
+    "rust/typeid-1.0.3/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "typenum",
+   "version": "1.20.1",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/typenum-1.20.1/LICENSE",
+    "rust/typenum-1.20.1/LICENSE-APACHE",
+    "rust/typenum-1.20.1/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "unicode-ident",
+   "version": "1.0.27",
+   "kind": "rust",
+   "licence": "(MIT OR Apache-2.0) AND Unicode-3.0",
+   "files": [
+    "rust/unicode-ident-1.0.27/LICENSE-APACHE",
+    "rust/unicode-ident-1.0.27/LICENSE-MIT",
+    "rust/unicode-ident-1.0.27/LICENSE-UNICODE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "unicode-segmentation",
+   "version": "1.13.3",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/unicode-segmentation-1.13.3/COPYRIGHT",
+    "rust/unicode-segmentation-1.13.3/LICENSE-APACHE",
+    "rust/unicode-segmentation-1.13.3/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "url",
+   "version": "2.5.8",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/url-2.5.8/LICENSE-APACHE",
+    "rust/url-2.5.8/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "urlpattern",
+   "version": "0.6.0",
+   "kind": "rust",
+   "licence": "MIT",
+   "files": [
+    "rust/urlpattern-0.6.0/LICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "utf8_iter",
+   "version": "1.1.0",
+   "kind": "rust",
+   "licence": "Apache-2.0 OR MIT",
+   "files": [
+    "rust/utf8_iter-1.1.0/COPYRIGHT",
+    "rust/utf8_iter-1.1.0/LICENSE-APACHE",
+    "rust/utf8_iter-1.1.0/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "utf_types",
+   "version": "1.0.0",
+   "kind": "rust",
+   "licence": "Apache-2.0 OR MIT",
+   "files": [
+    "rust/utf_types-1.0.0/COPYRIGHT",
+    "rust/utf_types-1.0.0/LICENSE-APACHE",
+    "rust/utf_types-1.0.0/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "uuid",
+   "version": "1.29.0",
+   "kind": "rust",
+   "licence": "Apache-2.0 OR MIT",
+   "files": [
+    "rust/uuid-1.29.0/LICENSE-APACHE",
+    "rust/uuid-1.29.0/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "walkdir",
+   "version": "2.5.0",
+   "kind": "rust",
+   "licence": "Unlicense/MIT",
+   "files": [
+    "rust/walkdir-2.5.0/COPYING",
+    "rust/walkdir-2.5.0/LICENSE-MIT",
+    "rust/walkdir-2.5.0/UNLICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "web-time",
+   "version": "1.1.0",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/web-time-1.1.0/LICENSE-APACHE",
+    "rust/web-time-1.1.0/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "web_atoms",
+   "version": "0.2.6",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/web_atoms-0.2.6/LICENSE-APACHE",
+    "rust/web_atoms-0.2.6/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "webview2-com-macros",
+   "version": "0.8.1",
+   "kind": "rust",
+   "licence": "MIT",
+   "files": [
+    "standard/MIT.txt"
+   ],
+   "standard_only": true,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "webview2-com-sys",
+   "version": "0.39.1",
+   "kind": "rust",
+   "licence": "MIT",
+   "files": [
+    "standard/MIT.txt"
+   ],
+   "standard_only": true,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "webview2-com",
+   "version": "0.39.1",
+   "kind": "rust",
+   "licence": "MIT",
+   "files": [
+    "standard/MIT.txt"
+   ],
+   "standard_only": true,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "winapi-util",
+   "version": "0.1.11",
+   "kind": "rust",
+   "licence": "Unlicense OR MIT",
+   "files": [
+    "rust/winapi-util-0.1.11/COPYING",
+    "rust/winapi-util-0.1.11/LICENSE-MIT",
+    "rust/winapi-util-0.1.11/UNLICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "window-vibrancy",
+   "version": "0.8.1",
+   "kind": "rust",
+   "licence": "Apache-2.0 OR MIT",
+   "files": [
+    "rust/window-vibrancy-0.8.1/LICENSE-APACHE",
+    "rust/window-vibrancy-0.8.1/LICENSE-MIT",
+    "rust/window-vibrancy-0.8.1/LICENSE.spdx"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "windows-collections",
+   "version": "0.3.2",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/windows-collections-0.3.2/license-apache-2.0",
+    "rust/windows-collections-0.3.2/license-mit"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "windows-core",
+   "version": "0.62.2",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/windows-core-0.62.2/license-apache-2.0",
+    "rust/windows-core-0.62.2/license-mit"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "windows-future",
+   "version": "0.3.2",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/windows-future-0.3.2/license-apache-2.0",
+    "rust/windows-future-0.3.2/license-mit"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "windows-implement",
+   "version": "0.60.2",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/windows-implement-0.60.2/license-apache-2.0",
+    "rust/windows-implement-0.60.2/license-mit"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "windows-interface",
+   "version": "0.59.3",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/windows-interface-0.59.3/license-apache-2.0",
+    "rust/windows-interface-0.59.3/license-mit"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "windows-link",
+   "version": "0.2.1",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/windows-link-0.2.1/license-apache-2.0",
+    "rust/windows-link-0.2.1/license-mit"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "windows-numerics",
+   "version": "0.3.1",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/windows-numerics-0.3.1/license-apache-2.0",
+    "rust/windows-numerics-0.3.1/license-mit"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "windows-result",
+   "version": "0.4.1",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/windows-result-0.4.1/license-apache-2.0",
+    "rust/windows-result-0.4.1/license-mit"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "windows-strings",
+   "version": "0.5.1",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/windows-strings-0.5.1/license-apache-2.0",
+    "rust/windows-strings-0.5.1/license-mit"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "windows-sys",
+   "version": "0.59.0",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/windows-sys-0.59.0/license-apache-2.0",
+    "rust/windows-sys-0.59.0/license-mit"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "windows-sys",
+   "version": "0.61.2",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/windows-sys-0.61.2/license-apache-2.0",
+    "rust/windows-sys-0.61.2/license-mit"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "windows-targets",
+   "version": "0.52.6",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/windows-targets-0.52.6/license-apache-2.0",
+    "rust/windows-targets-0.52.6/license-mit"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "windows-threading",
+   "version": "0.2.1",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/windows-threading-0.2.1/license-apache-2.0",
+    "rust/windows-threading-0.2.1/license-mit"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "windows-version",
+   "version": "0.1.7",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/windows-version-0.1.7/license-apache-2.0",
+    "rust/windows-version-0.1.7/license-mit"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "windows",
+   "version": "0.62.2",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/windows-0.62.2/license-apache-2.0",
+    "rust/windows-0.62.2/license-mit"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "windows_x86_64_msvc",
+   "version": "0.52.6",
+   "kind": "rust",
+   "licence": "MIT OR Apache-2.0",
+   "files": [
+    "rust/windows_x86_64_msvc-0.52.6/license-apache-2.0",
+    "rust/windows_x86_64_msvc-0.52.6/license-mit"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "winnow",
+   "version": "1.0.5",
+   "kind": "rust",
+   "licence": "MIT",
+   "files": [
+    "rust/winnow-1.0.5/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "writeable",
+   "version": "0.6.4",
+   "kind": "rust",
+   "licence": "Unicode-3.0",
+   "files": [
+    "rust/writeable-0.6.4/LICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "wry",
+   "version": "0.57.1",
+   "kind": "rust",
+   "licence": "Apache-2.0 OR MIT",
+   "files": [
+    "rust/wry-0.57.1/LICENSE-APACHE",
+    "rust/wry-0.57.1/LICENSE-MIT",
+    "rust/wry-0.57.1/LICENSE.spdx"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "yoke-derive",
+   "version": "0.8.4",
+   "kind": "rust",
+   "licence": "Unicode-3.0",
+   "files": [
+    "rust/yoke-derive-0.8.4/LICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "yoke",
+   "version": "0.8.4",
+   "kind": "rust",
+   "licence": "Unicode-3.0",
+   "files": [
+    "rust/yoke-0.8.4/LICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "zerofrom-derive",
+   "version": "0.1.8",
+   "kind": "rust",
+   "licence": "Unicode-3.0",
+   "files": [
+    "rust/zerofrom-derive-0.1.8/LICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "zerofrom",
+   "version": "0.1.8",
+   "kind": "rust",
+   "licence": "Unicode-3.0",
+   "files": [
+    "rust/zerofrom-0.1.8/LICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "zerotrie",
+   "version": "0.2.5",
+   "kind": "rust",
+   "licence": "Unicode-3.0",
+   "files": [
+    "rust/zerotrie-0.2.5/LICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "zerovec-derive",
+   "version": "0.11.7",
+   "kind": "rust",
+   "licence": "Unicode-3.0",
+   "files": [
+    "rust/zerovec-derive-0.11.7/LICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "zerovec",
+   "version": "0.11.9",
+   "kind": "rust",
+   "licence": "Unicode-3.0",
+   "files": [
+    "rust/zerovec-0.11.9/LICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "zlib-rs",
+   "version": "0.6.8",
+   "kind": "rust",
+   "licence": "Zlib",
+   "files": [
+    "rust/zlib-rs-0.6.8/LICENSE"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  },
+  {
+   "name": "zmij",
+   "version": "1.0.23",
+   "kind": "rust",
+   "licence": "MIT",
+   "files": [
+    "rust/zmij-1.0.23/LICENSE-MIT"
+   ],
+   "standard_only": false,
+   "family": "Tauri and its Rust dependencies"
+  }
+ ]
+}

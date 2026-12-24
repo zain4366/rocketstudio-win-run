@@ -1,0 +1,7 @@
+Running tour: tools\t16\tour_T16.ps1
+tour_T16 (mc): app pid 4200
+tour_T16 (mc): report yes after 69 s, 17 app processes seen
+Whole machine (pktmon): 1773 non-loopback packets of 1784
+App (18 processes): 0 non-loopback events, 0 non-local DNS queries, 1739 loopback events (control)
+Details: D:\a\rocketstudio-win-run\rocketstudio-win-run\results\T16\logs\offline\offline_check_app.json
+offline_check: PASS

@@ -1,0 +1,55 @@
+{
+ "written_ms": 1798114035633.9902,
+ "app": {
+  "name_status": "codename; product name chosen at G1 (ADR-005)",
+  "version": "0.1.0"
+ },
+ "sidecar": {
+  "pid": 8796,
+  "started_ms": 1798113966412.2314,
+  "frozen": true,
+  "executable": "D:\\a\\_temp\\w\\install\\sidecar\\rocketstudio-sidecar.exe",
+  "parent_pid": 5408,
+  "in_job": true,
+  "shell_t0_ms": 1798113966138.0,
+  "log_dir": "C:\\Users\\runneradmin\\AppData\\Local\\dev.rocketstudio.desktop\\logs"
+ },
+ "tour": {
+  "kind": "flight",
+  "errors": [],
+  "steps": [
+   [
+    1798113973083,
+    "rocket, motor, site, wind"
+   ],
+   [
+    1798113975427,
+    "flight done"
+   ],
+   [
+    1798114035627,
+    "done"
+   ]
+  ],
+  "pages": [
+   "flight",
+   "settings"
+  ],
+  "flight_status": "solved",
+  "external": [],
+  "net_requests": 0,
+  "duration_s": 62.60519999999998
+ },
+ "ci": {
+  "run_id": "51579593784",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "bf83b3421631aaf893704297f68dc16602a17c13",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "Intel64 Family 6 Model 173 Stepping 1, GenuineIntel",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
