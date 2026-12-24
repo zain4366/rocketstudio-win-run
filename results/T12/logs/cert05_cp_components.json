@@ -1,0 +1,750 @@
+{
+ "3D printable nose cone and fins.ork": [
+  {
+   "name": "Printable nose cone",
+   "type": "nose_cone",
+   "cna": 2.0,
+   "cp_x": 0.04643315293376407
+  },
+  {
+   "name": "Paper Body Tube -- DO NOT PRINT",
+   "type": "body_tube",
+   "cna": 0.0,
+   "cp_x": 0.1762
+  },
+  {
+   "name": "Printable Fin Can and Motor Mount",
+   "type": "body_tube",
+   "cna": 0.0,
+   "cp_x": 0.2905
+  },
+  {
+   "name": "Trapezoidal fin set",
+   "type": "trapezoid_fins",
+   "cna": 10.125807638358069,
+   "cp_x": 0.3031999999999999
+  }
+ ],
+ "A simple model rocket.ork": [
+  {
+   "name": "Nose cone",
+   "type": "nose_cone",
+   "cna": 2.0,
+   "cp_x": 0.0464291976520513
+  },
+  {
+   "name": "Body tube",
+   "type": "body_tube",
+   "cna": 0.0,
+   "cp_x": 0.25
+  },
+  {
+   "name": "Trapezoidal fin set",
+   "type": "trapezoid_fins",
+   "cna": 9.970173152706648,
+   "cp_x": 0.37459999999999993
+  }
+ ],
+ "ARC payload rocket.ork": [
+  {
+   "name": "Nose cone",
+   "type": "nose_cone",
+   "cna": 2.0,
+   "cp_x": 0.08229674557441691
+  },
+  {
+   "name": "Body tube",
+   "type": "body_tube",
+   "cna": 0.0,
+   "cp_x": 0.24129999999999951
+  },
+  {
+   "name": "Body tube",
+   "type": "body_tube",
+   "cna": 0.0,
+   "cp_x": 0.6857999999999991
+  },
+  {
+   "name": "Trapezoidal fin set #1",
+   "type": "trapezoid_fins",
+   "cna": 0.0,
+   "cp_x": 1.0090086010413992
+  },
+  {
+   "name": "Trapezoidal fin set #2",
+   "type": "trapezoid_fins",
+   "cna": 3.162494505344151,
+   "cp_x": 1.0090086010413992
+  },
+  {
+   "name": "Trapezoidal fin set #3",
+   "type": "trapezoid_fins",
+   "cna": 3.1624945053441507,
+   "cp_x": 1.0090086010413992
+  }
+ ],
+ "Airstart timing.ork": [
+  {
+   "name": "Nose cone",
+   "type": "nose_cone",
+   "cna": 2.0,
+   "cp_x": 0.24622287560469958
+  },
+  {
+   "name": "Body tube",
+   "type": "body_tube",
+   "cna": 0.0,
+   "cp_x": 0.9144
+  },
+  {
+   "name": "AV Bay",
+   "type": "body_tube",
+   "cna": 0.0,
+   "cp_x": 1.3208
+  },
+  {
+   "name": "Body tube",
+   "type": "body_tube",
+   "cna": 0.0,
+   "cp_x": 1.9557999999999998
+  },
+  {
+   "name": "Trapezoidal fin set",
+   "type": "trapezoid_fins",
+   "cna": 3.1215983063616273,
+   "cp_x": 2.3736413868831425
+  }
+ ],
+ "Base drag hack (short-wide).ork": [
+  {
+   "name": "Nose Cone",
+   "type": "nose_cone",
+   "cna": 2.0,
+   "cp_x": 0.015142313424646824
+  },
+  {
+   "name": "Body Tube",
+   "type": "body_tube",
+   "cna": 0.0,
+   "cp_x": 0.10599615384615384
+  },
+  {
+   "name": "Base-Drag Hack Transition",
+   "type": "transition",
+   "cna": 1.999999704142012,
+   "cp_x": 0.33150667123591515
+  },
+  {
+   "name": "Freeform Fiin Set (4)",
+   "type": "freeform_fins",
+   "cna": 4.296891944656555,
+   "cp_x": 0.1599370404486804
+  }
+ ],
+ "Chute release.ork": [
+  {
+   "name": "Nose cone",
+   "type": "nose_cone",
+   "cna": 2.0,
+   "cp_x": 0.1149514444679045
+  },
+  {
+   "name": "Body tube",
+   "type": "body_tube",
+   "cna": 0.0,
+   "cp_x": 0.4445
+  },
+  {
+   "name": "Body tube",
+   "type": "body_tube",
+   "cna": 0.0,
+   "cp_x": 0.8382
+  },
+  {
+   "name": "Trapezoidal fin set",
+   "type": "trapezoid_fins",
+   "cna": 10.716439057615725,
+   "cp_x": 0.9679533599999999
+  }
+ ],
+ "Clustered motors.ork": [
+  {
+   "name": "Nose cone",
+   "type": "nose_cone",
+   "cna": 2.0,
+   "cp_x": 0.03333334595214778
+  },
+  {
+   "name": "Body tube",
+   "type": "body_tube",
+   "cna": 0.0,
+   "cp_x": 0.4
+  },
+  {
+   "name": "Elliptical fin set",
+   "type": "elliptical_fins",
+   "cna": 7.293898080470594,
+   "cp_x": 0.6572676471018214
+  }
+ ],
+ "Deployable payload.ork": [
+  {
+   "name": "Nose cone",
+   "type": "nose_cone",
+   "cna": 2.0,
+   "cp_x": 0.0464291976520513
+  },
+  {
+   "name": "Body Tube",
+   "type": "body_tube",
+   "cna": 0.0,
+   "cp_x": 0.1508
+  },
+  {
+   "name": "Body tube",
+   "type": "body_tube",
+   "cna": 0.0,
+   "cp_x": 0.3516
+  },
+  {
+   "name": "Trapezoidal fin set",
+   "type": "trapezoid_fins",
+   "cna": 9.476681173194315,
+   "cp_x": 0.46985000158749995
+  }
+ ],
+ "Dual parachute deployment.ork": [
+  {
+   "name": "Nose cone",
+   "type": "nose_cone",
+   "cna": 2.0,
+   "cp_x": 0.13173385256176876
+  },
+  {
+   "name": "Body tube",
+   "type": "body_tube",
+   "cna": 0.0,
+   "cp_x": 0.48641
+  },
+  {
+   "name": "Body tube",
+   "type": "body_tube",
+   "cna": 0.0,
+   "cp_x": 0.7023100000000001
+  },
+  {
+   "name": "Body tube",
+   "type": "body_tube",
+   "cna": 0.0,
+   "cp_x": 0.86741
+  },
+  {
+   "name": "Body tube",
+   "type": "body_tube",
+   "cna": 0.0,
+   "cp_x": 1.24841
+  },
+  {
+   "name": "Trapezoidal fin set",
+   "type": "trapezoid_fins",
+   "cna": 12.71130607754556,
+   "cp_x": 1.3735296530458987
+  }
+ ],
+ "Parallel booster staging.ork": [
+  {
+   "name": "Nose Cone",
+   "type": "nose_cone",
+   "cna": 2.0,
+   "cp_x": 0.12993818892825426
+  },
+  {
+   "name": "Body Tube",
+   "type": "body_tube",
+   "cna": 0.0,
+   "cp_x": 0.7112
+  },
+  {
+   "name": "Nose Cone",
+   "type": "nose_cone",
+   "cna": 1.3749118959981206,
+   "cp_x": 1.0011833333333333
+  },
+  {
+   "name": "Booster Body Tube",
+   "type": "body_tube",
+   "cna": 0.0,
+   "cp_x": 1.0795
+  },
+  {
+   "name": "Trapezoidal Fin Set",
+   "type": "trapezoid_fins",
+   "cna": 3.4412198750164706,
+   "cp_x": 1.094436609196236
+  },
+  {
+   "name": "Trapezoidal Fin Set",
+   "type": "trapezoid_fins",
+   "cna": 3.4412198750164706,
+   "cp_x": 1.094436609196236
+  },
+  {
+   "name": "Trapezoidal Fin Set",
+   "type": "trapezoid_fins",
+   "cna": 7.500766509386351,
+   "cp_x": 1.094436609196236
+  }
+ ],
+ "Pods--airframes and winglets.ork": [
+  {
+   "name": "Nose Cone",
+   "type": "nose_cone",
+   "cna": 2.0,
+   "cp_x": 0.06339642434858729
+  },
+  {
+   "name": "Airframe",
+   "type": "body_tube",
+   "cna": 0.0,
+   "cp_x": 0.288925
+  },
+  {
+   "name": "Pod nose",
+   "type": "nose_cone",
+   "cna": 0.6668417230331081,
+   "cp_x": 0.36399849705225984
+  },
+  {
+   "name": "Pod body",
+   "type": "body_tube",
+   "cna": 0.0,
+   "cp_x": 0.396875
+  },
+  {
+   "name": "Pod tail",
+   "type": "nose_cone",
+   "cna": -0.6668417230331081,
+   "cp_x": 0.4243916650640772
+  },
+  {
+   "name": "(phantom body)",
+   "type": "body_tube",
+   "cna": 0.0,
+   "cp_x": 0.44132499999999997
+  },
+  {
+   "name": "Cockpit",
+   "type": "freeform_fins",
+   "cna": 0.0,
+   "cp_x": 0.09847317205517814
+  },
+  {
+   "name": "Wings",
+   "type": "freeform_fins",
+   "cna": 18.278826568462076,
+   "cp_x": 0.36523222191370447
+  },
+  {
+   "name": "Vertical stabilizer",
+   "type": "trapezoid_fins",
+   "cna": 0.0,
+   "cp_x": 0.411513889925
+  },
+  {
+   "name": "Horizontal stabilizer",
+   "type": "trapezoid_fins",
+   "cna": 2.169803926185864,
+   "cp_x": 0.42425937555562493
+  },
+  {
+   "name": "Left ventral fin",
+   "type": "trapezoid_fins",
+   "cna": 0.3107628116452566,
+   "cp_x": 0.39405277901249997
+  },
+  {
+   "name": "Right ventral fin",
+   "type": "trapezoid_fins",
+   "cna": 0.3107628116452556,
+   "cp_x": 0.39405277901249997
+  }
+ ],
+ "Pods--powered with recovery deployment.ork": [
+  {
+   "name": "Nose Cone",
+   "type": "nose_cone",
+   "cna": 2.0,
+   "cp_x": 0.09348717053207324
+  },
+  {
+   "name": "Body Tube ST-18 (BT-56)",
+   "type": "body_tube",
+   "cna": 0.0,
+   "cp_x": 0.2769999999999999
+  },
+  {
+   "name": "Body Tube ST-18 (BT-56)",
+   "type": "body_tube",
+   "cna": 0.0,
+   "cp_x": 0.5309999999999998
+  },
+  {
+   "name": "Body Tube ST-18 (BT-56)",
+   "type": "body_tube",
+   "cna": 0.0,
+   "cp_x": 0.7468999999999997
+  },
+  {
+   "name": "Nose Cone",
+   "type": "nose_cone",
+   "cna": 0.3259979950991312,
+   "cp_x": 0.6733135434748516
+  },
+  {
+   "name": "Side Motor Tube",
+   "type": "body_tube",
+   "cna": 0.0,
+   "cp_x": 0.7500749999999996
+  },
+  {
+   "name": "Nose Cone",
+   "type": "nose_cone",
+   "cna": 0.3259979950991312,
+   "cp_x": 0.6733135434748516
+  },
+  {
+   "name": "Side Motor Tube",
+   "type": "body_tube",
+   "cna": 0.0,
+   "cp_x": 0.7500749999999996
+  },
+  {
+   "name": "Fin Spikes",
+   "type": "body_tube",
+   "cna": 0.0,
+   "cp_x": 0.7468999999999996
+  },
+  {
+   "name": "Phantom Engine Strake Transition",
+   "type": "transition",
+   "cna": -1.3583415014479843,
+   "cp_x": 0.7850115282197868
+  },
+  {
+   "name": "Engine Strake Body Tube",
+   "type": "body_tube",
+   "cna": 0.0,
+   "cp_x": 0.7951853999999996
+  },
+  {
+   "name": "main Strake Trapezoidal Fin Set #1",
+   "type": "trapezoid_fins",
+   "cna": 0.0,
+   "cp_x": 0.6459561878703748
+  },
+  {
+   "name": "main Strake Trapezoidal Fin Set #2",
+   "type": "trapezoid_fins",
+   "cna": 4.503476108286397,
+   "cp_x": 0.6407915194468747
+  },
+  {
+   "name": "main Strake Trapezoidal Fin Set #3R",
+   "type": "trapezoid_fins",
+   "cna": 0.12546426665874172,
+   "cp_x": 0.6713043121746811
+  },
+  {
+   "name": "main Strake Trapezoidal Fin Set #3L",
+   "type": "trapezoid_fins",
+   "cna": 0.12546426665874172,
+   "cp_x": 0.6713043121746811
+  },
+  {
+   "name": "Main Trapezoidal Fin Set #1",
+   "type": "trapezoid_fins",
+   "cna": 0.0,
+   "cp_x": 0.7479731038295927
+  },
+  {
+   "name": "Main Trapezoidal Fin Set #2",
+   "type": "trapezoid_fins",
+   "cna": 18.28777600833622,
+   "cp_x": 0.7326477783774997
+  },
+  {
+   "name": "Main Trapezoidal Fin Set #3R",
+   "type": "trapezoid_fins",
+   "cna": 0.17060613288813187,
+   "cp_x": 0.7320833338624997
+  },
+  {
+   "name": "Main Trapezoidal Fin Set #3L",
+   "type": "trapezoid_fins",
+   "cna": 0.17060613288813187,
+   "cp_x": 0.7320833338624997
+  },
+  {
+   "name": "Engine Strake Freeform 4 Fin Set",
+   "type": "freeform_fins",
+   "cna": 0.4361451375547165,
+   "cp_x": 0.7907790794472305
+  },
+  {
+   "name": "Engine Strake Freeform 4 Fin Set",
+   "type": "freeform_fins",
+   "cna": 0.4361451375547165,
+   "cp_x": 0.7907790794472305
+  },
+  {
+   "name": "Engine Strake Freeform 8 Fin Set",
+   "type": "freeform_fins",
+   "cna": 0.7467107861962672,
+   "cp_x": 0.7885184760817304
+  }
+ ],
+ "Simulation extensions.ork": [
+  {
+   "name": "Nose cone",
+   "type": "nose_cone",
+   "cna": 2.0,
+   "cp_x": 0.24592864974493125
+  },
+  {
+   "name": "Body tube",
+   "type": "body_tube",
+   "cna": 0.0,
+   "cp_x": 0.7825
+  },
+  {
+   "name": "Body tube",
+   "type": "body_tube",
+   "cna": 0.0,
+   "cp_x": 1.3375000000000001
+  },
+  {
+   "name": "Body tube",
+   "type": "body_tube",
+   "cna": 0.0,
+   "cp_x": 2.1725000000000003
+  },
+  {
+   "name": "CONTROL",
+   "type": "trapezoid_fins",
+   "cna": 3.6538899711741273,
+   "cp_x": 0.8225
+  },
+  {
+   "name": "Main fin set #1",
+   "type": "trapezoid_fins",
+   "cna": 8.062475635527786,
+   "cp_x": 2.382107865404412
+  },
+  {
+   "name": "Main fin set #2",
+   "type": "trapezoid_fins",
+   "cna": 2.015618908881943,
+   "cp_x": 2.382107865404412
+  },
+  {
+   "name": "Main fin set #3",
+   "type": "trapezoid_fins",
+   "cna": 2.0156189088819483,
+   "cp_x": 2.382107865404412
+  }
+ ],
+ "Simulation scripting.ork": [
+  {
+   "name": "Nose cone",
+   "type": "nose_cone",
+   "cna": 2.0,
+   "cp_x": 0.24592864974493125
+  },
+  {
+   "name": "Body tube",
+   "type": "body_tube",
+   "cna": 0.0,
+   "cp_x": 0.7825
+  },
+  {
+   "name": "Body tube",
+   "type": "body_tube",
+   "cna": 0.0,
+   "cp_x": 1.3375000000000001
+  },
+  {
+   "name": "Body tube",
+   "type": "body_tube",
+   "cna": 0.0,
+   "cp_x": 2.1725000000000003
+  },
+  {
+   "name": "CONTROL",
+   "type": "trapezoid_fins",
+   "cna": 3.6538899711741273,
+   "cp_x": 0.8225
+  },
+  {
+   "name": "Main fin set #1",
+   "type": "trapezoid_fins",
+   "cna": 8.062475635527786,
+   "cp_x": 2.382107865404412
+  },
+  {
+   "name": "Main fin set #2",
+   "type": "trapezoid_fins",
+   "cna": 2.015618908881943,
+   "cp_x": 2.382107865404412
+  },
+  {
+   "name": "Main fin set #3",
+   "type": "trapezoid_fins",
+   "cna": 2.0156189088819483,
+   "cp_x": 2.382107865404412
+  }
+ ],
+ "Three stage low power rocket.ork": [
+  {
+   "name": "Nose cone",
+   "type": "nose_cone",
+   "cna": 2.0,
+   "cp_x": 0.0464291976520513
+  },
+  {
+   "name": "Body tube",
+   "type": "body_tube",
+   "cna": 0.0,
+   "cp_x": 0.25
+  },
+  {
+   "name": "Body tube",
+   "type": "body_tube",
+   "cna": 0.0,
+   "cp_x": 0.44
+  },
+  {
+   "name": "Body tube",
+   "type": "body_tube",
+   "cna": 0.0,
+   "cp_x": 0.52
+  },
+  {
+   "name": "Trapezoidal fin set",
+   "type": "trapezoid_fins",
+   "cna": 9.951931386156685,
+   "cp_x": 0.375
+  },
+  {
+   "name": "Freeform fin set",
+   "type": "freeform_fins",
+   "cna": 16.3840544918091,
+   "cp_x": 0.43602782643973326
+  },
+  {
+   "name": "Trapezoidal fin set",
+   "type": "trapezoid_fins",
+   "cna": 17.155002871105395,
+   "cp_x": 0.5053030312500001
+  }
+ ],
+ "Tube fin rocket.ork": [
+  {
+   "name": "Nose cone",
+   "type": "nose_cone",
+   "cna": 2.0,
+   "cp_x": 0.05575280954709846
+  },
+  {
+   "name": "Body tube",
+   "type": "body_tube",
+   "cna": 0.0,
+   "cp_x": 0.348488
+  },
+  {
+   "name": "Tube fin set",
+   "type": "tube_fins",
+   "cna": 15.27887453682195,
+   "cp_x": 0.519938
+  }
+ ],
+ "Two stage high power rocket.ork": [
+  {
+   "name": "Nose Cone",
+   "type": "nose_cone",
+   "cna": 2.0,
+   "cp_x": 0.14992070012349082
+  },
+  {
+   "name": "Payload Bay",
+   "type": "body_tube",
+   "cna": 0.0,
+   "cp_x": 0.36195
+  },
+  {
+   "name": "Sustainer Forward Airframe",
+   "type": "body_tube",
+   "cna": 0.0,
+   "cp_x": 0.61595
+  },
+  {
+   "name": "Sustainer Switch Band",
+   "type": "body_tube",
+   "cna": 0.0,
+   "cp_x": 0.84455
+  },
+  {
+   "name": "Sustainer Aft Airframe",
+   "type": "body_tube",
+   "cna": 0.0,
+   "cp_x": 1.04775
+  },
+  {
+   "name": "Sustainer Fin Section",
+   "type": "body_tube",
+   "cna": 0.0,
+   "cp_x": 1.3271499999999998
+  },
+  {
+   "name": "Interstage",
+   "type": "body_tube",
+   "cna": 0.0,
+   "cp_x": 1.4541499999999998
+  },
+  {
+   "name": "Booster airframe",
+   "type": "body_tube",
+   "cna": 0.0,
+   "cp_x": 1.68275
+  },
+  {
+   "name": "Booster fin section",
+   "type": "body_tube",
+   "cna": 0.0,
+   "cp_x": 1.9621499999999998
+  },
+  {
+   "name": "Trapezoidal Fin Set",
+   "type": "trapezoid_fins",
+   "cna": 12.750756118280865,
+   "cp_x": 1.3094002391762498
+  },
+  {
+   "name": "Trapezoidal Fin Set",
+   "type": "trapezoid_fins",
+   "cna": 14.313224028299224,
+   "cp_x": 1.9444002391762498
+  }
+ ],
+ "ci": {
+  "run_id": "51576226827",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "68e41e517d118cf5abd92bb5254eb07bdc60ce72",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "Intel64 Family 6 Model 207 Stepping 2, GenuineIntel",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
