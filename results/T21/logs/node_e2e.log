@@ -1,0 +1,6 @@
+04:43:29 MC run: 500 runs, sensitivity 448 flights, 56 s
+04:44:43 contrast dark: 506 texts, worst text 5.21 (monte-carlo/Landing: button.seg "Full"), worst line 3.17
+04:44:49 contrast light: 503 texts, worst text 5.17 (monte-carlo/Landing: button.seg "Full"), worst line 3.18
+04:44:55 contrast hc-dark: 503 texts, worst text 8.00 (monte-carlo/Landing: button.seg "Full"), worst line 18.42
+04:45:02 contrast hc-light: 497 texts, worst text 6.63 (solid/Define: span "Solved"), worst line 18.76
+04:45:23 e2e_T21: 27 assertions, 0 failed; features failed: none; 0 console errors
