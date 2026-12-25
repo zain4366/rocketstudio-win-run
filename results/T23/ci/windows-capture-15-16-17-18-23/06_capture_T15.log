@@ -1,0 +1,7 @@
+Running tour: tools\t15\tour_T15.ps1
+tour_T15 (flight): app pid 9488
+tour_T15 (flight): report yes after 76 s, 14 app processes seen
+Whole machine (pktmon): 2045 non-loopback packets of 2062
+App (14 processes): 0 non-loopback events, 0 non-local DNS queries, 2307 loopback events (control)
+Details: D:\a\rocketstudio-win-run\rocketstudio-win-run\results\T15\logs\offline\offline_check_app.json
+offline_check: PASS
