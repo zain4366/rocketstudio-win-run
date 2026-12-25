@@ -1,6 +1,6 @@
 // UX-C12 progress, UX-C13 empty states, UX-C16 warnings panel ("Warnings and basis", SH-05),
 // UX-C14 inspector drawer content.
-import { h, icon } from "../dom.js";
+import { h, icon, sentences } from "../dom.js";
 
 function fmtTime(s) {
   if (s === null || s === undefined || !Number.isFinite(s)) return "—";
@@ -56,7 +56,7 @@ export function progress({ label = "Progress", onCancel, residuals = false } = {
 export function emptyState({ iconName = "info", text, action, onAction, secondary, onSecondary }) {
   return h("div.empty", { role: "note" },
     h("div.empty-icon", icon(iconName, "nav")),
-    h("p.empty-text", text),
+    h("p.empty-text", typeof text === "string" ? sentences(text) : text),
     h("div.empty-actions",
       action ? h("button.btn.primary", { type: "button", onclick: onAction }, action) : null,
       secondary ? h("button.btn", { type: "button", onclick: onSecondary }, secondary) : null));

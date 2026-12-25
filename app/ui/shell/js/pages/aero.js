@@ -10,7 +10,7 @@
 //   High angle      (AER-09, T22) CP and CN against the angle of attack (aero_extensions.js)
 //   Roll and wind   (AER-10, AER-11, T22) roll from a fin misalignment, weathercocking (aero_extensions.js)
 // Every number comes from rocketstudio.aero through the sidecar (/v1/aero/*): the page computes nothing.
-import { h, icon, debounce } from "../dom.js";
+import { digits, h, icon, debounce } from "../dom.js";
 import { pageFrame, setLastAction, pageWarnings } from "../shell.js";
 import { card } from "../components/card.js";
 import { sliderPair, segmented, numberInput } from "../components/inputs.js";
@@ -124,7 +124,7 @@ export function aeroPage(id, p) {
     if (r.through_burn) lines.push(["Lowest margin through the burn", r.through_burn.min_margin_cal, "cal"]);
     if (r.wind) lines.push([`Margin at the wind angle (${r.wind.alpha_deg.toFixed(1)} deg)`, r.wind.margin_cal, "cal"]);
     comp.dyn.body.replaceChildren(h("dl.inspector-dl", { id: "aero-stability" }, ...lines.flatMap(([k, v, u]) =>
-      [h("dt", k), h("dd.mono", v === null || v === undefined ? "—" : `${Number(v).toPrecision(3)}${u ? ` ${u}` : ""}`)])),
+      [h("dt", k), h("dd.mono", v === null || v === undefined ? "—" : `${digits(v)}${u ? ` ${u}` : ""}`)])),
     r.mass.with_motors ? "" : h("p.muted.small", "No motor masses in the project for this configuration: margins are for the rocket without its motor (motors are linked to mounts in T13)."));
     const ws = (r.warnings || []).map((w) => ({ severity: w.code && w.code.startsWith("ESTIMATE") ? "note" : "warning", what: w.message, why: w.code }));
     comp.warn.body.replaceChildren(warningsPanel({ warnings: ws, methods: r.method.references, leftOut: r.method.effects_left_out }));

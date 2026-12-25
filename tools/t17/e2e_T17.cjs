@@ -532,6 +532,8 @@ async function run(page) {
       steps.push({ id: "motor", ok: !!motOk, numbers: motOk ? [await cmp("sw-mass", "designer#rd-strip-mass")] : [] });
       if (start === "kit") await shotOnce("simple", "motor");
       await ev(() => window.__simple.go("parachute"));
+      // before the first solve the step already has the rocket's parachute and the button that solves it
+      const chute = await ev(() => !!document.getElementById("sw-chute-d") && !!document.getElementById("sw-solve-recovery"));
       await ev(() => window.__simple.solveRecovery());
       await ev(() => window.__simple.go("parachute"));
       await waitFor(() => window.__simple.state.st.parachute.status === "solved", null, 60000);
@@ -546,7 +548,7 @@ async function run(page) {
       }
       const pOk = await waitFor(() => window.__simple.state.st.parachute.done, null, 60000);
       const pNums = await waitFor(() => /\d/.test((document.getElementById("sw-descent") || {}).textContent || ""), null, 15000);
-      steps.push({ id: "parachute", ok: !!pOk && !!pNums, why: pOk ? (pNums ? "" : "no descent rate shown") : "no parachute opens",
+      steps.push({ id: "parachute", ok: chute && !!pOk && !!pNums, why: !chute ? "the step does not show the rocket's parachute before the solve" : pOk ? (pNums ? "" : "no descent rate shown") : "no parachute opens",
         numbers: pNums ? [await cmp("sw-descent", "structures#sr-kpi-main")] : [] });
       if (start === "kit") await shotOnce("simple", "parachute");
       await ev(() => window.__simple.go("flight_card"));

@@ -4,7 +4,7 @@
  * token sets are complete here; their polish and screenshot sign-off are T32 (amendment A19).
  * Accent: <html data-accent="blue|teal|violet|orange|green"> changes accent, accent-hover,
  * accent-text and on-accent only; status colours never change (UX-T2).
- * Zoom: --zoom 0.9..1.5 scales every size token (UX-T7; separate from Windows scaling).
+ * Zoom: --zoom 0.9..1.5 scales every size token (UX-T7; separate from Windows scaling); --fs-k the text alone (UI-02).
  * Density: <html data-density="comfortable|compact"> (UX-T8). Motion: --motion 0 when reduced.
  * Colour values start from UI_SPEC 2.1; values changed by the contrast check (UI_SPEC 11.1)
  * are marked "contrast:" with the original value. tools/contrast_check.py reads this file.
@@ -12,18 +12,19 @@
 
 :root {
   --zoom: 1;
+  --fs-k: 1; /* T25 (UI-02): the text size alone, 0.92 to 1.25 (prefs.js FONT_SIZES); --zoom scales everything */
   --motion: 1;
   /* typography (UI_SPEC 2.2, UX-T6) */
   --font-ui: "Inter", "Segoe UI", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
-  --fs-caption: calc(11px * var(--zoom));
-  --fs-label: calc(12px * var(--zoom));
-  --fs-body: calc(13px * var(--zoom));
-  --fs-input: calc(14px * var(--zoom));
-  --fs-card-title: calc(16px * var(--zoom));
-  --fs-page-title: calc(20px * var(--zoom));
-  --fs-kpi: calc(28px * var(--zoom));
-  --fs-hero: calc(36px * var(--zoom));
+  --fs-caption: calc(11px * var(--zoom) * var(--fs-k));
+  --fs-label: calc(12px * var(--zoom) * var(--fs-k));
+  --fs-body: calc(13px * var(--zoom) * var(--fs-k));
+  --fs-input: calc(14px * var(--zoom) * var(--fs-k));
+  --fs-card-title: calc(16px * var(--zoom) * var(--fs-k));
+  --fs-page-title: calc(20px * var(--zoom) * var(--fs-k));
+  --fs-kpi: calc(28px * var(--zoom) * var(--fs-k));
+  --fs-hero: calc(36px * var(--zoom) * var(--fs-k));
   --fw-body: 400;
   --fw-label: 500;
   --fw-title: 600;
@@ -55,7 +56,7 @@
   --input-col-max: calc(520px * var(--zoom));
   --drawer-w: calc(360px * var(--zoom));
   /* density (UX-T8): comfortable default */
-  --row-h: calc(32px * var(--zoom));
+  --row-h: calc(32px * var(--zoom) * max(1, var(--fs-k)));
   /* motion (UI_SPEC 2.3): 120-200 ms ease-out, 0 when reduced */
   --t-fast: calc(120ms * var(--motion));
   --t-med: calc(160ms * var(--motion));
@@ -75,7 +76,7 @@
   --paper-warn-bg: #FFF4DC;
   --paper-shadow: rgba(0, 0, 0, .25);
 }
-:root[data-density="compact"] { --row-h: calc(26px * var(--zoom)); }
+:root[data-density="compact"] { --row-h: calc(26px * var(--zoom) * max(1, var(--fs-k))); }
 :root[data-motion="reduced"] { --motion: 0; }
 @media (prefers-reduced-motion: reduce) { :root { --motion: 0; } }
 

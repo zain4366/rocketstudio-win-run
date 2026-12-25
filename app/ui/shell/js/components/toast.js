@@ -1,6 +1,6 @@
 // UX-C11 toasts (bottom-right, stack of 3; success/info leave after 4 s; errors stay until closed,
 // A15) and inline banners for warnings that matter. Errors say what, why and how to fix (UX-P4).
-import { h, icon, announce } from "../dom.js";
+import { h, icon, announce, sentences } from "../dom.js";
 
 const ICON = { success: "circle-check", info: "info", warning: "triangle-exclamation-point", error: "circle-x" };
 const AUTO_MS = 4000;
@@ -41,6 +41,17 @@ export const toastError = (title, e) => toast("error", title, (e && e.info) || {
 /** Inline banner for warnings that matter; stays in the page flow. */
 export function banner(kind, text, { action, onAction } = {}) {
   return h(`div.banner.${kind}`, { role: kind === "error" ? "alert" : "note" },
-    icon(ICON[kind] || "info", "ctl", kind), h("span.banner-text", text),
+    icon(ICON[kind] || "info", "ctl", kind), h("span.banner-text", typeof text === "string" ? sentences(text, false) : text),
     action ? h("button.btn.small", { type: "button", onclick: onAction }, action) : null);
+}
+
+/** A tab that could not be read shows only that. Its own parts stay in the page and come back with the next good read (text null). */
+export function tabError(sheet, text) {
+  const old = sheet.querySelector(":scope > .tab-error");
+  if (old) old.remove();
+  sheet.classList.toggle("unread", !!text);
+  if (!text) return;
+  const b = banner("error", text);
+  b.classList.add("tab-error");
+  sheet.prepend(b);
 }

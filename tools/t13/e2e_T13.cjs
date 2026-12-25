@@ -197,6 +197,8 @@ async function run(page) {
     next: !!document.querySelector("#rd-choose-motor.rd-next"), banner: (document.querySelector("#rd-banner") || {}).textContent || "" }));
   cov("CERT-07", "Simple path: the wizard's first card opens Simple mode on the Designer with a starter rocket", simple.mode === "simple" && !simple.solidShown, simple);
   cov("UX-NW1", "it lands on a page with the next step highlighted (choose a motor)", simple.next && /Next step/.test(simple.banner), simple);
+  const none = await ev(() => [...document.querySelectorAll('.page:not([hidden]) .empty, .page:not([hidden]) .empty-actions')].filter((e) => e.getClientRects().length && /no rocket yet|Import a design file/.test(e.textContent)).length);
+  cov("UX-NW1", "beside the drawn rocket the page does not say that the project has none", none === 0, none);
   await shot("simple_next_step", "dark");
   await page.click("#rd-choose-motor");
   await waitFor(() => document.querySelectorAll("#rd-motor-list [data-key]").length > 0, null, 10000);

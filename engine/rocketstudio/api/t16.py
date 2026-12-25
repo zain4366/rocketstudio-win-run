@@ -205,6 +205,7 @@ def run_job(sc: Any, ctx: Any, resume: bool = False) -> dict:
     from .ui_routes import make_solve_job
     reg = Registry.default()
     proj = project_file.loads(sc.session.document())
+    M.refuse_plugins((proj.modules["flight"].inputs or {}).get("plugins") if "flight" in proj.modules else None)                # T25: said before anything flies
     for extra in [m for m in reg.deps_of(proj, "mc") if m not in UP and m in proj.modules]:     # T21 (MC-06): test data, solid
         if state.status(proj, extra, reg) != "solved":
             make_solve_job(sc)(ctx, module=extra)
@@ -447,16 +448,20 @@ class RunReq(BaseModel):
 
 def run(sc: Any, body: dict) -> dict:
     """POST /v1/mc/run: create missing inputs (one undo step; the environment from the SET-04 default), then the job."""
-    from ..flight import environment
+    from ..core.settings_file import module_defaults
     from .session import SessionError
     r = _parse(RunReq, body)
     if _design(sc) is None:
         raise RouteError("NO_ROCKET", "the project has no rocket yet", "the Monte Carlo flies the project's rocket", "build or import a rocket first",
                          "design", status=409)
     missing = {m: {} for m in ("aero", "recovery", "flight", "mc") if sc.session.inputs_of(m) is None}
+    prefs = sc.prefs.get() or {}
+    for m in ("flight", "mc"):
+        if m in missing:
+            missing[m] = module_defaults(prefs, m)                                          # T25 (SET-03): {} unless the user set defaults of their own
     if sc.session.inputs_of("environment") is None:
         try:
-            missing["environment"] = environment.from_site_default((sc.prefs.get() or {}).get("launch_site"))
+            missing["environment"] = module_defaults(prefs, "environment")
         except Exception:  # noqa: BLE001 - a bad stored default never blocks a run: ISA defaults
             missing["environment"] = {}
     try:
@@ -515,7 +520,7 @@ def runs(sc: Any, body: dict) -> dict:
             row[f"draw_{k}"] = (sum(x) / len(x) if isinstance(x, list) and x else (sum(x.values()) / len(x) if isinstance(x, dict) and x else x))
         rows.append(row)
     return _clean({"n": got["n"], "offset": r.offset, "rows": rows, "status": got["status"],
-                   "draw_note": "per-layer and per-device draws are shown as their mean (the stored result keeps each one)"})
+                   "draw_note": "Per-layer and per-device draws are shown as their mean (the stored result keeps each one)"})
 
 
 def pool_get(sc: Any) -> dict:

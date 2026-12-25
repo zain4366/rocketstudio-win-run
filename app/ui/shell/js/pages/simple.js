@@ -21,6 +21,7 @@ const KIT = [  // the starter rocket's parts and the dimensions a kit's spec she
   ["nose_cone", "length_m", "Nose cone length", "length"], ["trapezoid_fins", "fin_count", "Number of fins", "ratio"],
   ["trapezoid_fins", "root_chord_m", "Fin root chord", "length"], ["trapezoid_fins", "tip_chord_m", "Fin tip chord", "length"],
   ["trapezoid_fins", "span_m", "Fin span", "length"], ["trapezoid_fins", "sweep_m", "Fin sweep", "length"]];
+const VERDICTS = { pass: "Pass", warn: "Warn", fail: "Fail", na: "n/a" };
 const EVENTS = [["ejection", "Motor ejection charge"], ["apogee", "Apogee (altimeter)"], ["altitude", "Altitude during descent (altimeter)"]];
 const note = (kind, text, id) => { const b = banner(kind, text); if (id) b.id = id; return b; };   // a banner with an id (e2e)
 const put = (el, ...xs) => el.replaceChildren(...xs.flat(Infinity).filter((x) => x !== null && x !== undefined && x !== false));
@@ -163,7 +164,7 @@ export function simplePage(id, p) {
   // ---------------------------------------------------------------- step 4: parachute
   function parachuteStep() {
     const r = S.st.parachute;
-    const d = r.devices[r.devices.length - 1];
+    const d = r.devices.reduce((a, b) => (a && (a.diameter_m || 0) >= (b.diameter_m || 0) ? a : b), null);         // the main parachute, not the drogue
     const out = [h("h2.sw-h", "4. Parachute")];
     if (!d) {
       out.push(banner("warning", "The rocket has no parachute: add one in the Rocket Designer."), h("div.btn-row", h("button.btn", { type: "button", onclick: () => { location.hash = "#/designer"; } }, "Open the Rocket Designer")));
@@ -175,7 +176,7 @@ export function simplePage(id, p) {
     ev.addEventListener("change", async () => { try { await api.post("/v1/recovery/deploy", { id: d.id, event: ev.value, altitude_m: ev.value === "altitude" ? 150 : 0, delay_s: 0 }); await refresh(); await solveRecovery(); } catch (e) { toastError("Not changed", e); } });
     out.push(card({ title: d.name || "Parachute", collapsible: false, body: [dia, h("div.field", h("label.field-label", { for: "sw-chute-event" }, "Deploys at"), ev)] }),
       h("div.kpi-row", h("div.kpi", h("div.kpi-label", "Descent rate (main)"), h("div.kpi-value", sw("sw-descent", r.main_descent_m_s, "speed"))),
-        h("div.kpi", h("div.kpi-label", "Check"), h("div.kpi-value.small", { id: "sw-descent-verdict" }, r.verdict || (r.status === "solved" ? "n/a" : "solve first")))),
+        h("div.kpi", h("div.kpi-label", "Check"), h("div.kpi-value.small", { id: "sw-descent-verdict" }, r.verdict ? VERDICTS[r.verdict] || r.verdict : r.status === "solved" ? "n/a" : "Solve first"))),
       r.why ? h("p.small.muted", r.why) : null,
       // the recovery's own warnings (a parachute left closed, a fast landing) where the flyer sets the parachute
       (r.warnings || []).length ? note("warning", r.warnings.map((w) => (/[.!?]$/.test(w) ? w : `${w}.`)).join(" "), "sw-chute-warnings") : null,

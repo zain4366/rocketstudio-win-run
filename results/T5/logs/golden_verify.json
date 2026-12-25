@@ -1,6 +1,6 @@
 {
  "tool": "rocketstudio golden run",
- "date": "2026-12-23T23:57:57.147Z",
+ "date": "2026-12-24T22:23:02.496Z",
  "engines": {
   "rocketstudio": "0.0.0",
   "python": "3.12.10",
@@ -10,6 +10,38 @@
  "cases": [
   {
    "id": "V-AERO-01",
+   "kind": "validation",
+   "title": "",
+   "runner": false,
+   "ran": false,
+   "error": null
+  },
+  {
+   "id": "V-AERO-02",
+   "kind": "aero_cross_tool",
+   "title": "RASAero II published comparison: ARCAS Short sounding rocket, CD and CP against Mach, with the NASA wind-tunnel drag",
+   "runner": false,
+   "ran": false,
+   "error": null
+  },
+  {
+   "id": "V-AERO-03",
+   "kind": "addon_drag",
+   "title": "Drag of small items on the body (AER-13): protuberances in a turbulent boundary layer, NACA TM 1299, and a windshield in a high-speed tunnel",
+   "runner": false,
+   "ran": false,
+   "error": null
+  },
+  {
+   "id": "V-AERO-04",
+   "kind": "recovery_temperature",
+   "title": "Turbulent temperature recovery factor against Prandtl number, profile exponent and Mach number (NACA TN 2296, Table I)",
+   "runner": false,
+   "ran": false,
+   "error": null
+  },
+  {
+   "id": "V-AERO-05",
    "kind": "validation",
    "title": "",
    "runner": false,
@@ -113,13 +145,21 @@
    "error": null
   },
   {
+   "id": "V-FLT-30",
+   "kind": "published",
+   "title": "",
+   "runner": false,
+   "ran": false,
+   "error": null
+  },
+  {
    "id": "V-HYB-01",
    "kind": "hybrid_regression_closed_form",
    "title": "Hybrid: single circular port at constant oxidizer flow vs the closed-form regression",
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 8.45138759999827,
+   "seconds": 4.721948900000029,
    "reference": {
     "status": "pass",
     "compared": 9,
@@ -147,7 +187,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 32.328749100001005,
+   "seconds": 21.022717400000033,
    "reference": {
     "status": "pass",
     "compared": 12,
@@ -175,7 +215,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.1499614999993355,
+   "seconds": 0.11628189999998995,
    "reference": {
     "status": "pass",
     "compared": 36,
@@ -203,7 +243,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.0005658000009134412,
+   "seconds": 0.00043999999996913175,
    "reference": {
     "status": "pass",
     "compared": 50,
@@ -239,7 +279,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.0001331999956164509,
+   "seconds": 0.00010220000001481822,
    "reference": {
     "status": "pass",
     "compared": 42,
@@ -267,7 +307,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 50.52883670000301,
+   "seconds": 37.17267910000004,
    "reference": {
     "status": "pass",
     "compared": 20,
@@ -289,13 +329,21 @@
    }
   },
   {
+   "id": "V-MC-01",
+   "kind": "sobol_analytic",
+   "title": "Variance-based sensitivity (MC-04): Sobol first-order and total indices of the Ishigami function vs their analytic values",
+   "runner": false,
+   "ran": false,
+   "error": null
+  },
+  {
    "id": "V-NOZ-01",
    "kind": "nozzle_isentropic",
    "title": "Nozzle: quasi-1D isentropic area ratio and pressure ratio against the printed tables of NACA Report 1135",
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.00022909999825060368,
+   "seconds": 0.0001155999999582491,
    "reference": {
     "status": "pass",
     "compared": 10,
@@ -323,7 +371,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.0029580999980680645,
+   "seconds": 0.002056900000013684,
    "reference": {
     "status": "pass",
     "compared": 20,
@@ -351,7 +399,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.0003099000023212284,
+   "seconds": 0.0002390999999875021,
    "reference": {
     "status": "pass",
     "compared": 13,
@@ -403,7 +451,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 1.649293000002217,
+   "seconds": 0.9012422999999785,
    "reference": {
     "status": "pass",
     "compared": 3,
@@ -431,7 +479,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.0387644000002183,
+   "seconds": 0.029748299999994288,
    "reference": {
     "status": "pass",
     "compared": 10,
@@ -459,7 +507,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 1.1397054999979446,
+   "seconds": 0.6077050000000099,
    "reference": {
     "status": "pass",
     "compared": 8,
@@ -481,13 +529,105 @@
    }
   },
   {
+   "id": "V-SOL-12",
+   "kind": "solid_throat_erosion",
+   "title": "Nozzle throat erosion (SOL-12) and its fit from a static fire (TST-08): openMotor's pressure-linked erosion model, its closed-form inversion, and the dev-only openMotor cross-check with an erosion coefficient set",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 0.29091390000002093,
+   "reference": {
+    "status": "pass",
+    "compared": 3,
+    "worst_ratio": 2.122274033172575e-07,
+    "summary": "rate 0 bit for bit; constant-rate area 1.8e-16 (<= 1e-09); noise-free inversion 2.1e-11 (<= 0.0001)"
+   },
+   "n_points": 3,
+   "engines": {},
+   "golden": {
+    "status": "pass",
+    "points": 3,
+    "values": 12,
+    "max_rel": 0.0,
+    "worst": "inverse:coeff_fitted_m_s_Pa",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-24T00:29:06.000Z"
+   }
+  },
+  {
+   "id": "V-SOL-14",
+   "kind": "solid_segment_stack",
+   "title": "A propellant per grain segment (SOL-14): five BATES stacks of two and three propellants against the segment-sum solution worked out outside the engine",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 2.631801899999971,
+   "reference": {
+    "status": "pass",
+    "compared": 31,
+    "worst_ratio": 9.704636270146949e-05,
+    "summary": "31 values, worst three_propellants pc_max_Pa 0.000% of 0.50% allowed"
+   },
+   "n_points": 5,
+   "engines": {},
+   "golden": {
+    "status": "pass",
+    "points": 5,
+    "values": 47,
+    "max_rel": 1.6871504857201574e-16,
+    "worst": "equal_exponent:impulse_fraction[0]",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-24T17:06:03.682Z"
+   }
+  },
+  {
+   "id": "V-SOL-15",
+   "kind": "solid_core_mach",
+   "title": "Core Mach number of each grain segment (SOL-15): hand calculations with the isentropic area-Mach relation, and the pairs printed with the guidance limits",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 0.024876300000016727,
+   "reference": {
+    "status": "pass",
+    "compared": 8,
+    "worst_ratio": 0.7426700270690033,
+    "summary": "8 values, worst printed area ratio at Mach 0.5 0.273% of 0.37% allowed"
+   },
+   "n_points": 4,
+   "engines": {},
+   "golden": {
+    "status": "pass",
+    "points": 4,
+    "values": 6,
+    "max_rel": 0.0,
+    "worst": "three BATES segments:mach_at_ignition[0]",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-24T17:06:03.682Z"
+   }
+  },
+  {
+   "id": "V-STR-01",
+   "kind": "fin_flutter",
+   "title": "Fin flutter speed: worked example of the NACA TN 4197 criterion (Apogee Peak of Flight 615)",
+   "runner": false,
+   "ran": false,
+   "error": null
+  },
+  {
    "id": "V-THERMO-01",
    "kind": "rp1311_rocket",
    "title": "RP-1311 Example 8: LH2/LOX rocket, IAC, shifting equilibrium",
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.09802950000448618,
+   "seconds": 0.09659399999998186,
    "reference": {
     "status": "pass",
     "summary": "136 values, 0 over tolerance; worst col8:p_Pa rel 1.7e-05 vs 0.0005",
@@ -556,7 +696,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.014961599998059683,
+   "seconds": 0.009501600000021426,
    "reference": {
     "status": "pass",
     "summary": "136 values, 0 over tolerance; worst col5:p_Pa rel 8.84e-06 vs 0.0005",
@@ -625,7 +765,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.028376499998557847,
+   "seconds": 0.01812229999995907,
    "reference": {
     "status": "pass",
     "summary": "155 values, 0 over tolerance; worst col5:p_Pa rel 1.5e-05 vs 0.0005",
@@ -694,7 +834,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.019604000000981614,
+   "seconds": 0.012448600000027454,
    "reference": {
     "status": "pass",
     "summary": "116 values, 0 over tolerance; worst col5:eps rel 1.96e-06 vs 0.0005",
@@ -763,7 +903,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.014423499997064937,
+   "seconds": 0.01124040000001969,
    "reference": {
     "status": "pass",
     "summary": "101 values, 0 over tolerance; worst col0:X[H2S] rel 5.11e-06 vs 0.001",
@@ -832,7 +972,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.005066500001703389,
+   "seconds": 0.004018499999972391,
    "reference": {
     "status": "pass",
     "summary": "100 values, 0 over tolerance; worst col0:cp_J_kgK rel 2.99e-07 vs 0.0005",
@@ -901,7 +1041,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.11091109999688342,
+   "seconds": 0.08277780000003077,
    "reference": {
     "status": "pass",
     "summary": "90 values, 0 over tolerance; worst of=2.0|pc=2e+06|frozen_chamber:Tc_K rel 0.000881 vs 0.005",
@@ -971,7 +1111,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.06210780000401428,
+   "seconds": 0.03880320000001802,
    "reference": {
     "status": "pass",
     "summary": "90 values, 0 over tolerance; worst of=6.0|pc=7e+06|shifting:Tc_K rel 0.00135 vs 0.005",
@@ -1041,7 +1181,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.10982030000013765,
+   "seconds": 0.07754219999998213,
    "reference": {
     "status": "pass",
     "summary": "90 values, 0 over tolerance; worst of=2.8|pc=2e+06|shifting:Tc_K rel 0.0012 vs 0.005",
@@ -1111,7 +1251,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.1476626000003307,
+   "seconds": 0.10789470000003121,
    "reference": {
     "status": "pass",
     "summary": "90 values, 0 over tolerance; worst of=5.0|pc=1e+06|shifting:Tc_K rel 0.0005 vs 0.005",
@@ -1181,7 +1321,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.14651389999926323,
+   "seconds": 0.1069112000000132,
    "reference": {
     "status": "pass",
     "summary": "90 values, 0 over tolerance; worst of=6.0|pc=1e+06|shifting:Tc_K rel 0.000612 vs 0.005",
@@ -1251,7 +1391,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.14890429999650223,
+   "seconds": 0.11231449999996812,
    "reference": {
     "status": "pass",
     "summary": "45 values, 0 over tolerance; worst of=2.3333333333333335|pc=1e+06|shifting:M_kg_mol rel 0.0017 vs 0.005",
@@ -1321,7 +1461,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.024551000002247747,
+   "seconds": 0.017305000000021664,
    "reference": {
     "status": "pass",
     "summary": "18 values, 0 over tolerance; worst of=2.0:Isp_amb_s rel 0.0138 vs 0.015",
@@ -1390,7 +1530,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.004054999997606501,
+   "seconds": 0.002847999999971762,
    "reference": {
     "status": "pass",
     "summary": "5 values, 0 over tolerance; worst of=4.02:Tc_K rel 0.0143 vs 0.015",
@@ -1459,7 +1599,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.04182480000599753,
+   "seconds": 0.03306479999997691,
    "reference": {
     "status": "pass",
     "summary": "6 values, 0 over tolerance; worst shifting:Tc_K rel 3.92e-09 vs 0.0001",
@@ -1520,13 +1660,25 @@
     "new_points": [],
     "seeded_from": "T1 laptop measurements: results/T1/cea_grid.json (tools/run_T1.py grid, NASA CEA 3.3.4); seeded into golden files by tools/seed_golden_T1.py in T5"
    }
+  },
+  {
+   "id": "V-TST-01",
+   "kind": "test_data_reduction",
+   "title": "Static-fire reduction (TST-03): Hypertek J250 hybrid (N2O), TMT test-stand thrust history vs the certified totals",
+   "runner": false,
+   "ran": false,
+   "error": null
   }
  ],
  "summary": {
-  "cases": 44,
-  "ran": 27,
+  "cases": 55,
+  "ran": 30,
   "no_runner": [
    "V-AERO-01",
+   "V-AERO-02",
+   "V-AERO-03",
+   "V-AERO-04",
+   "V-AERO-05",
    "V-FLT-01",
    "V-FLT-02",
    "V-FLT-03",
@@ -1539,10 +1691,14 @@
    "V-FLT-25",
    "V-FLT-26",
    "V-FLT-27",
+   "V-FLT-30",
    "V-HYB-05",
+   "V-MC-01",
    "V-REC-01",
    "V-REC-02",
-   "V-REC-03"
+   "V-REC-03",
+   "V-STR-01",
+   "V-TST-01"
   ],
   "errors": [],
   "reference_fail": [],
@@ -1551,5 +1707,17 @@
   "missing_golden": []
  },
  "pass": true,
- "via_cli": true
+ "via_cli": true,
+ "ci": {
+  "run_id": "51677352411",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "22800f10d62052c9e664f818a097901cef404ba6",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
 }

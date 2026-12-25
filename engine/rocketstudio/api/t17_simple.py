@@ -47,9 +47,9 @@ def state(sc: Any) -> dict:
         except Exception:  # noqa: BLE001
             rec = {}
     rr = rec.get("result") or {}
-    devs = rr.get("devices") or []
+    devs = rr.get("devices") or rec.get("devices") or []       # before the first solve: the rocket's own, so that the step can size and solve them
     checks = {c["id"]: c for c in rec.get("checks") or []}
-    main = checks.get("main_descent") or {}
+    main = (checks.get("main_descent") or {}) if rr else {}    # nothing to judge before the first solve
     # done only when a parachute opens and the main descent check passes (a chute left closed, e.g. a plugged motor's ejection
     # charge, makes the check "na": that is not a finished recovery step)
     main_rate = (rr.get("descent") or {}).get("main_rate_m_s")

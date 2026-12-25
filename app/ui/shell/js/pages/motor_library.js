@@ -3,6 +3,7 @@
 //   Browse          the list (UX-ML2: name, class, diameter x length, total impulse, average thrust,
 //                   sparkline, star) and the selected motor (UX-ML3: large curve, data table, licence
 //                   and source, compare tray, "Use in flight")
+//   Finder          every motor that fits the rocket, flown and ranked (T23a, UX-ML4; motor_finder.js), with its own filters on the left
 //   Compare         up to 6 curves overlaid through the shared uPlot component (MOT-03)
 //   Configurations  the project's motor configurations: stages, clusters, ejection delays including
 //                   "plugged" (MOT-04); Solve shows the totals and the class of each cluster
@@ -15,13 +16,14 @@ import { card } from "../components/card.js";
 import { numberInput, segmented } from "../components/inputs.js";
 import { progress, warningsPanel } from "../components/feedback.js";
 import { stateBadge, warningBadge } from "../components/badge.js";
-import { banner, toast, toastError } from "../components/toast.js";
+import { tabError, toast, toastError } from "../components/toast.js";
 import { api } from "../api.js";
 import * as jobs from "../jobs.js";
 import { project, pageState } from "../project.js";
 import { browseTab } from "./motor_library_browse.js";
 import { compareTab } from "./motor_library_compare.js";
 import { configsTab } from "./motor_library_configs.js";
+import { finderTab } from "./motor_finder.js";
 
 const DIAMETERS = [13, 18, 24, 29, 38, 54, 75, 98];
 const CLASSES = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O"];
@@ -58,7 +60,8 @@ export function motorLibraryPage(id, p) {
   const browse = browseTab(ctx);
   const compare = compareTab(ctx);
   const configs = configsTab(ctx);
-  const tabs = { Browse: browse, Compare: compare, Configurations: configs };
+  const finder = finderTab(ctx);
+  const tabs = { Browse: browse, Finder: finder, Compare: compare, Configurations: configs };
 
   // ------------------------------------------------------------------ filters (UX-ML1)
   const chipRow = h("div.ml-chips", { role: "group", "aria-label": "Motor diameter" });
@@ -125,7 +128,8 @@ export function motorLibraryPage(id, p) {
     h("div.btn-row", h("button.btn", { type: "button", id: "ml-import", onclick: () => fileIn.click() }, icon("folder-open"), "Import files…"),
       h("button.btn", { type: "button", id: "ml-reindex", onclick: () => runJob("motors.reindex", "/v1/motors/reindex", {}, "Re-reading the library") }, icon("rotate-ccw"), "Re-index"), fileIn),
     dlHost, jobHost] });
-  inputsHost.append(filterCard, addCard);
+  finder.filterCard.hidden = true;
+  inputsHost.append(filterCard, finder.filterCard, addCard);
 
   function renderDownload() {
     const on = !!(S.online && S.online.enabled);
@@ -243,7 +247,7 @@ export function motorLibraryPage(id, p) {
       for (const t of Object.values(tabs)) t.dirty = true;
       await showCurrent();
     } catch (e) {
-      sheets.Browse.replaceChildren(banner("error", `The motor library could not be read: ${errText(e)}`));
+      tabError(sheets.Browse, `The motor library could not be read: ${errText(e)}`);
     }
   }
   function fillSelect(sel, facet, want) {
@@ -298,7 +302,8 @@ export function motorLibraryPage(id, p) {
     if (!t) return;
     if (t.dirty) {
       t.dirty = false;
-      try { await t.load(); } catch (e) { t.dirty = true; sheets[S.tab].replaceChildren(banner("error", `This tab could not be read: ${errText(e)}`)); }
+      const sheet = sheets[S.tab];
+      try { await t.load(); tabError(sheet, null); } catch (e) { t.dirty = true; tabError(sheet, `This tab could not be read: ${errText(e)}`); }
     }
     if (t.onShow) t.onShow();
   }
@@ -306,6 +311,8 @@ export function motorLibraryPage(id, p) {
     S.tab = t;
     pg.tab = t;
     for (const [name, el] of Object.entries(sheets)) el.hidden = name !== t;
+    filterCard.hidden = t === "Finder";
+    finder.filterCard.hidden = t !== "Finder";
     showCurrent().catch((e) => toastError("The Motor Library could not update", e));
     renderBadges(project.status);
     renderTopbar();
@@ -317,6 +324,7 @@ export function motorLibraryPage(id, p) {
     if (st.revision !== lastRev) {
       lastRev = st.revision;
       configs.dirty = true;
+      finder.dirty = true;
       reload();
     }
     renderBadges(st);
@@ -325,6 +333,11 @@ export function motorLibraryPage(id, p) {
 
   // ------------------------------------------------------------------ primary (MOT-04: solve the configurations)
   Object.defineProperty(pg, "primary", { get() {
+    if (S.tab === "Finder") {                                                    // T23a: this tab's own action
+      const q = finder.state.q;
+      return q && q.to_fly ? { text: "Find motors", run: async () => { const hd = await finder.run(); if (!hd) throw new Error("the finder did not start"); return hd; } }
+        : { text: "Find motors", disabled: true, reason: q ? "Every motor of this list has been flown" : "The finder needs a rocket with a motor mount" };
+    }
     const st = project.status;
     const has = st && st.modules.motor_library;
     const s = pageState(p.modules);
@@ -334,6 +347,6 @@ export function motorLibraryPage(id, p) {
   } });
 
   pg.ready = Promise.all([reload(), refreshOnline()]).then(() => renderTopbar());
-  pg.test = { state: S, browse, compare, configs, reload, importFiles, runJob, refreshOnline, trayAdd };
+  pg.test = { state: S, browse, finder, compare, configs, reload, importFiles, runJob, refreshOnline, trayAdd };
   return pg;
 }

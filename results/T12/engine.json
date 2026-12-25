@@ -1,7 +1,7 @@
 {
- "source": "laptop",
- "date": "2026-12-23T21:17:42",
- "code_hash": "ea5d9e26e0646645c5e51fd37506a314a0d80397df05c915a9bea9d346a7910e",
+ "source": "github-windows",
+ "date": "2026-12-24T22:24:09",
+ "code_hash": "5717f7f6e80b73ba6061a2432f0f66fd458c9c78201aedb76ec224acc58bdbca",
  "barrowman_example": {
   "case": "V-AERO-01",
   "rows": [
@@ -528,25 +528,380 @@
  "compressibility": {
   "subsonic_fin_rel_max": 3.2389290857609733e-16,
   "subsonic_samples": 18,
-  "supersonic_fin_rel_max": 0.0,
-  "supersonic_samples": 16,
+  "supersonic_fin_rel_max": 1.7098438383326737e-12,
+  "supersonic_samples": 48,
   "max_step": {
-   "cna": 1.9242175409811808e-06,
-   "cp": 3.784253358753491e-07,
+   "cna": 2.068603961312862e-06,
+   "cp": 3.9417580455940594e-07,
    "cd_total": 0.000840714145075777,
    "cd_friction": 0.001603082451073945,
    "cd_pressure": 0.0015958873856388234,
    "cd_base": 0.0010202375064836883
   },
   "max_step_at_mach": {
-   "cna": 0.8999999999999992,
-   "cp": 0.8999999999999992,
+   "cna": 1.4999999999999987,
+   "cp": 1.4999999999999987,
    "cd_total": 1.0009999999999992,
    "cd_friction": 0.03399999999999998,
    "cd_pressure": 1.0009999999999992,
    "cd_base": 1.0009999999999992
   },
   "step_definition": "largest jump between samples 0.001 apart: |increment - mean of the two neighbouring increments|, as a fraction of the curve's largest value (a slope is not a step)"
+ },
+ "fin_lift": {
+  "case": "V-AERO-05",
+  "rows": [
+   {
+    "kind": "wind_tunnel",
+    "name": "NACA RM A8E05 wing U-2",
+    "mach": 1.53,
+    "ours": 0.056910379020941586,
+    "reference": 0.056,
+    "rel": 0.016256768231099672,
+    "judged": true,
+    "unit": "per degree"
+   },
+   {
+    "kind": "shock_expansion",
+    "name": "flat plate at 2 deg",
+    "mach": 1.5,
+    "ours": 3.5851634501983196,
+    "reference": 3.5856171512441724,
+    "rel": -0.00012653359985614898,
+    "judged": true,
+    "unit": "per radian"
+   },
+   {
+    "kind": "shock_expansion",
+    "name": "flat plate at 5 deg",
+    "mach": 1.5,
+    "ours": 3.6243005527412655,
+    "reference": 3.6307549336978804,
+    "rel": -0.0017776966703839658,
+    "judged": true,
+    "unit": "per radian"
+   },
+   {
+    "kind": "shock_expansion",
+    "name": "flat plate at 2 deg",
+    "mach": 2.0,
+    "ours": 2.3116772376669545,
+    "reference": 2.311778094396132,
+    "rel": -4.362734010765479e-05,
+    "judged": true,
+    "unit": "per radian"
+   },
+   {
+    "kind": "shock_expansion",
+    "name": "flat plate at 5 deg",
+    "mach": 2.0,
+    "ours": 2.323627082436323,
+    "reference": 2.324339457804493,
+    "rel": -0.0003064850815047704,
+    "judged": true,
+    "unit": "per radian"
+   },
+   {
+    "kind": "shock_expansion",
+    "name": "flat plate at 2 deg",
+    "mach": 3.0,
+    "ours": 1.4169225391863909,
+    "reference": 1.416842202237599,
+    "rel": 5.6701408713610846e-05,
+    "judged": true,
+    "unit": "per radian"
+   },
+   {
+    "kind": "shock_expansion",
+    "name": "flat plate at 5 deg",
+    "mach": 3.0,
+    "ours": 1.4311446674561952,
+    "reference": 1.4303373323117197,
+    "rel": 0.0005644368822916856,
+    "judged": true,
+    "unit": "per radian"
+   },
+   {
+    "kind": "exact_linear",
+    "name": "rectangular, aspect ratio 2",
+    "mach": 1.5,
+    "ours": 2.777708946491814,
+    "reference": 2.7777087639996636,
+    "rel": 6.569880639517578e-08,
+    "judged": true,
+    "unit": "per radian"
+   },
+   {
+    "kind": "exact_linear",
+    "name": "rectangular, aspect ratio 3",
+    "mach": 1.5,
+    "ours": 3.044375552327764,
+    "reference": 3.04437543066633,
+    "rel": 3.996269071215863e-08,
+    "judged": true,
+    "unit": "per radian"
+   },
+   {
+    "kind": "exact_linear",
+    "name": "rectangular, aspect ratio 4",
+    "mach": 1.5,
+    "ours": 3.1777088552457387,
+    "reference": 3.1777087639996635,
+    "rel": 2.8714423505604714e-08,
+    "judged": true,
+    "unit": "per radian"
+   },
+   {
+    "kind": "exact_linear",
+    "name": "triangular, 45 deg",
+    "mach": 1.5,
+    "ours": 3.5777087639996634,
+    "reference": 3.5777087639996634,
+    "rel": 0.0,
+    "judged": true,
+    "unit": "per radian"
+   },
+   {
+    "kind": "exact_linear",
+    "name": "rectangular, aspect ratio 2",
+    "mach": 2.0,
+    "ours": 1.976067866113675,
+    "reference": 1.97606774342517,
+    "rel": 6.208719582900812e-08,
+    "judged": true,
+    "unit": "per radian"
+   },
+   {
+    "kind": "exact_linear",
+    "name": "rectangular, aspect ratio 3",
+    "mach": 2.0,
+    "ours": 2.0871788694824915,
+    "reference": 2.087178854536281,
+    "rel": 7.1609629337388014e-09,
+    "judged": true,
+    "unit": "per radian"
+   },
+   {
+    "kind": "exact_linear",
+    "name": "rectangular, aspect ratio 4",
+    "mach": 2.0,
+    "ours": 2.1427346211668996,
+    "reference": 2.1427344100918364,
+    "rel": 9.850733828642433e-08,
+    "judged": true,
+    "unit": "per radian"
+   },
+   {
+    "kind": "exact_linear",
+    "name": "triangular, 45 deg",
+    "mach": 2.0,
+    "ours": 2.3094010767585034,
+    "reference": 2.3094010767585034,
+    "rel": 0.0,
+    "judged": true,
+    "unit": "per radian"
+   },
+   {
+    "kind": "exact_linear",
+    "name": "rectangular, aspect ratio 2",
+    "mach": 3.0,
+    "ours": 1.289213761833057,
+    "reference": 1.289213562373095,
+    "rel": 1.5471444592130013e-07,
+    "judged": true,
+    "unit": "per radian"
+   },
+   {
+    "kind": "exact_linear",
+    "name": "rectangular, aspect ratio 3",
+    "mach": 3.0,
+    "ours": 1.3308803620130698,
+    "reference": 1.3308802290397617,
+    "rel": 9.991380545137929e-08,
+    "judged": true,
+    "unit": "per radian"
+   },
+   {
+    "kind": "exact_linear",
+    "name": "rectangular, aspect ratio 4",
+    "mach": 3.0,
+    "ours": 1.3517136621030759,
+    "reference": 1.351713562373095,
+    "rel": 7.378041000372093e-08,
+    "judged": true,
+    "unit": "per radian"
+   },
+   {
+    "kind": "exact_linear",
+    "name": "triangular, 45 deg",
+    "mach": 3.0,
+    "ours": 1.414213562373095,
+    "reference": 1.414213562373095,
+    "rel": 0.0,
+    "judged": true,
+    "unit": "per radian"
+   },
+   {
+    "kind": "swept_linear",
+    "name": "T12 sample fin",
+    "mach": 1.5,
+    "ours": 3.22215328955173,
+    "reference": 2.911658107808426,
+    "rel": 0.1066386128613881,
+    "judged": false,
+    "unit": "per radian"
+   },
+   {
+    "kind": "swept_linear",
+    "name": "T12 sample fin",
+    "mach": 2.0,
+    "ours": 2.1612529385744956,
+    "reference": 2.0979213364048923,
+    "rel": 0.030187786868182354,
+    "judged": true,
+    "unit": "per radian"
+   },
+   {
+    "kind": "swept_linear",
+    "name": "T12 sample fin",
+    "mach": 2.5,
+    "ours": 1.661087039064809,
+    "reference": 1.6370932668653837,
+    "rel": 0.014656325748237498,
+    "judged": true,
+    "unit": "per radian"
+   },
+   {
+    "kind": "swept_linear",
+    "name": "T12 sample fin",
+    "mach": 3.0,
+    "ours": 1.3586580954664116,
+    "reference": 1.3466314978418312,
+    "rel": 0.008930875034376395,
+    "judged": true,
+    "unit": "per radian"
+   },
+   {
+    "kind": "swept_linear",
+    "name": "ARCAS sounding rocket fin (NASA TN D-4013)",
+    "mach": 1.5,
+    "ours": 2.93436551543114,
+    "reference": 2.5625981989486717,
+    "rel": 0.145074368910034,
+    "judged": false,
+    "unit": "per radian"
+   },
+   {
+    "kind": "swept_linear",
+    "name": "ARCAS sounding rocket fin (NASA TN D-4013)",
+    "mach": 2.0,
+    "ours": 2.041373914208483,
+    "reference": 1.94814702051087,
+    "rel": 0.0478541366314158,
+    "judged": true,
+    "unit": "per radian"
+   },
+   {
+    "kind": "swept_linear",
+    "name": "ARCAS sounding rocket fin (NASA TN D-4013)",
+    "mach": 2.5,
+    "ours": 1.5925929552397724,
+    "reference": 1.5560678523815201,
+    "rel": 0.023472692917825944,
+    "judged": true,
+    "unit": "per radian"
+   },
+   {
+    "kind": "swept_linear",
+    "name": "ARCAS sounding rocket fin (NASA TN D-4013)",
+    "mach": 3.0,
+    "ours": 1.3137118644434636,
+    "reference": 1.2952359481524782,
+    "rel": 0.014264517841200641,
+    "judged": true,
+    "unit": "per radian"
+   },
+   {
+    "kind": "swept_linear",
+    "name": "clipped delta",
+    "mach": 1.5,
+    "ours": 3.316484284455713,
+    "reference": 2.934102061435568,
+    "rel": 0.13032342263958507,
+    "judged": false,
+    "unit": "per radian"
+   },
+   {
+    "kind": "swept_linear",
+    "name": "clipped delta",
+    "mach": 2.0,
+    "ours": 2.2005575466641303,
+    "reference": 2.1307677896786617,
+    "rel": 0.032753337704618524,
+    "judged": true,
+    "unit": "per radian"
+   },
+   {
+    "kind": "swept_linear",
+    "name": "clipped delta",
+    "mach": 2.5,
+    "ours": 1.68354696835934,
+    "reference": 1.6579623282811728,
+    "rel": 0.015431375997964292,
+    "judged": true,
+    "unit": "per radian"
+   },
+   {
+    "kind": "swept_linear",
+    "name": "clipped delta",
+    "mach": 3.0,
+    "ours": 1.3733972367732765,
+    "reference": 1.3615530377705025,
+    "rel": 0.008699036081744271,
+    "judged": true,
+    "unit": "per radian"
+   },
+   {
+    "kind": "swept_linear",
+    "name": "swept 50 deg",
+    "mach": 1.5,
+    "ours": 3.2990572096440642,
+    "reference": 2.7784265978218246,
+    "rel": 0.18738325217243212,
+    "judged": false,
+    "unit": "per radian"
+   },
+   {
+    "kind": "swept_linear",
+    "name": "swept 50 deg",
+    "mach": 2.0,
+    "ours": 2.1751780121828497,
+    "reference": 2.131188880672159,
+    "rel": 0.020640653632172157,
+    "judged": true,
+    "unit": "per radian"
+   },
+   {
+    "kind": "swept_linear",
+    "name": "swept 50 deg",
+    "mach": 2.5,
+    "ours": 1.6633287466091553,
+    "reference": 1.6854339764262523,
+    "rel": -0.013115452830711471,
+    "judged": true,
+    "unit": "per radian"
+   },
+   {
+    "kind": "swept_linear",
+    "name": "swept 50 deg",
+    "mach": 3.0,
+    "ours": 1.3576500041757995,
+    "reference": 1.3780756027628693,
+    "rel": -0.0148218272975148,
+    "judged": true,
+    "unit": "per radian"
+   }
+  ]
  },
  "drag_closed_forms": {
   "friction_turbulent": {
@@ -803,7 +1158,19 @@
   "apogee_gravity_turn_m": 6135.718821452565,
   "apogee_pitch_m": 6135.718821452565,
   "no_wind_vertical_rel": 0.0,
-  "pitch_run_ms": 223.96110000045155
+  "pitch_run_ms": 74.31919999999081
  },
- "errors": {}
+ "errors": {},
+ "ci": {
+  "run_id": "51677352411",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "22800f10d62052c9e664f818a097901cef404ba6",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
 }

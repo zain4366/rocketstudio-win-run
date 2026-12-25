@@ -212,17 +212,17 @@ def test_without_a_flight_the_error_says_so():
     assert e.value.code == "NO_FLIGHT_RESULT"
 
 
-# ----------------------------------------------------------------------------- the supersonic fin lift is named (ADR-022, finding)
+# ----------------------------------------------------------------------------- above Mach 1 (FR-T12-01; ADR-022, finding closed)
 
-def test_STR_01_warns_where_the_fins_supersonic_lift_is_too_low(monkeypatch):
-    from rocketstudio.aero import barrowman as bm
-    p = flight_project()
-    solve_flight(p, {"engine": "3dof"})
-    up = upstream(p)
-    up["flight"] = p.results["flight"].values
-    said = lambda: any("supersonic formula" in w for w in sm.compute(up, sm.StructuresInputs())["warnings"])
-    assert not said()                                            # this rocket stays below Mach 0.9
-    monkeypatch.setattr(bm, "M_SUB", 0.3)
-    assert said()
-    up["aero"] = dict(up["aero"], flight_curves={"cna": {"name": "own.csv", "mach": [0.0, 2.0], "factor": [1.0, 1.0]}})
-    assert not said()                                            # an imported CN_alpha is the way out the warning names
+def test_STR_01_fin_load_above_mach_1_agrees_with_linear_theory():
+    """One fin's load without the body's effect against linear supersonic theory solved for its plan form (V-AERO-05's 10 % from Mach 2)."""
+    import sys
+    sys.path.insert(0, str(ROOT / "tools" / "t12"))
+    import linear_fin_theory as lt
+    r = loads.Rocket(upstream(flight_project())["design"]["design"], None)
+    f, q, a = r.model.fins[0], 1000.0, math.radians(1.0)
+    cr, ct = float(f.strips_c[0]), float(f.strips_c[-1])
+    for mach in (2.0, 3.0):
+        _, rows = r.side(q, mach, a)
+        ours = q * r.model.ref_area * next(x for x in rows if x["id"] == f.id)["extra"]["cna_one_fin"] * a
+        assert ours == pytest.approx(q * f.area * lt.fin_slope(cr, ct, f.span, float(f.strips_xle[-1] - f.strips_xle[0]), mach) * a, rel=0.10)

@@ -92,6 +92,13 @@ export function cssVar(name, el = document.documentElement) {
   return getComputedStyle(el).getPropertyValue(name).trim();
 }
 
+/** The engine's reasons ("the project has no rocket yet", "import a file") joined with full stops, as sentences; `first`: the start of the text too. */
+export const sentences = (text, first = true) => String(text).trim().replace(/([^.]\. +)([a-z])/g, (m, a, b, i, all) => (/\b(e\.g|i\.e|cf|vs)\. +$/.test(all.slice(0, i + a.length)) ? m : a + b.toUpperCase()))
+  .replace(/^[a-z]/, (c) => (first ? c.toUpperCase() : c));
+
+/** v to n significant digits as people write it: 1620, not 1.62e+3 (a very small number keeps its power of ten). */
+export const digits = (v, n = 3) => { const s = Number(v).toPrecision(n); return s.includes("e+") ? String(+s) : s; };
+
 export const nextFrame = () => new Promise((r) => requestAnimationFrame(() => r()));
 
 /** Focusable descendants in DOM order (for focus traps and roving focus). */

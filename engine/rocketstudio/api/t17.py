@@ -9,7 +9,8 @@ by the UI's own formatter. The pages compute nothing. Routes (SI; errors {code, 
   POST /v1/reports/settings        {cover?, sections?, page_size?}: store them (fly-day settings, one undo step, stale nothing)
   POST /v1/reports/preview         {kind, sections?, cover?, page_size?, diff?}: the document model with the page of every number
                                    (UX-RP2), the status of the modules it quotes, pages; the PDF is kept for /pdf and /export
-  POST /v1/reports/export          the same body: the PDF written to the export folder (UX-RP3) -> {path, name, bytes, id}
+  POST /v1/reports/export          the same body: the PDF written to the export folder (UX-RP3) -> {path, name, bytes, id}; T25: format "html"
+                                   writes the report as one HTML file (RPT-05)
   GET  /v1/reports/pdf?id=…        the PDF bytes of a preview or export (the Reports page's "Open PDF"; the page run saves it)
   GET  /v1/flycard/state           the card's fields (value, or "Missing: …" with what to do; stale fields marked), the card
                                    inputs, the preview model and its status
@@ -61,6 +62,8 @@ def _opts(sc: Any, body: dict) -> dict:
         o["cover"] = stored["cover"]
     if "page_size" not in o and stored.get("page_size"):
         o["page_size"] = stored["page_size"]
+    if body.get("format") == "html":
+        o["html"] = True
     return o
 
 
@@ -87,11 +90,21 @@ def preview(sc: Any, body: dict) -> dict:
     r = _build(sc, body)
     rid = _keep(_file_name(sc, r), r["pdf"])
     return {"id": rid, "kind": r["kind"], "title": r["title"], "pages": r["pages"], "doc": r["doc"], "status": r["status"],
+            "marks": r["marks"], **({"documents": r["documents"]} if "documents" in r else {}),                                    # T25
             "plot_pages": r["plot_pages"], "build_ms": r["build_ms"], "bytes": len(r["pdf"]), "page_size": r["page_size"],
             **({"card_fields": r["card_fields"]} if "card_fields" in r else {})}
 
 
 def export(sc: Any, body: dict) -> dict:
+    if body.get("format") not in (None, "pdf", "html"):
+        raise RouteError("BAD_FORMAT", "a report is written as pdf or html", field="format")
+    if body.get("format") == "html":                                                     # T25 (RPT-05): one file that opens without the app
+        r = _build(sc, body)
+        name = str(body.get("name") or _file_name(sc, r))
+        name = name[:-4] if name.lower().endswith(".pdf") else name
+        name += "" if name.lower().endswith(".html") else ".html"
+        out = export_save(sc.export_dir, {"filename": name, "text": r["html"]})
+        return {"id": None, "name": name, "path": out["path"], "bytes": out["bytes"], "pages": r["pages"], "status": r["status"], "marks": r["marks"]}
     r = _build(sc, body)
     name = str(body.get("name") or _file_name(sc, r))
     if not name.lower().endswith(".pdf"):

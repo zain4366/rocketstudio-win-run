@@ -68,3 +68,13 @@ def test_parachute_left_closed_is_not_done(box):
     assert p["status"] == "solved" and p["done"] is False and p["main_descent_m_s"] is None
     assert any("left closed" in w for w in p["warnings"])
     assert s["next"] in ("parachute", "rocket", "stability", "motor")
+
+
+def test_the_parachute_step_knows_the_parachute_before_it_is_solved(box):
+    """The step sizes the parachute and has the button that solves it: it must not say that the rocket has none (T17 until v0.5)."""
+    starter(box, "simple")
+    st, s = box.req("GET", "/v1/simple/state")
+    st, rec = box.req("GET", "/v1/recovery/state")
+    assert rec["result"] is None and rec["devices"]
+    assert [d["id"] for d in s["parachute"]["devices"]] == [d["id"] for d in rec["devices"]] and s["parachute"]["devices"][0]["diameter_m"] > 0
+    assert s["parachute"]["done"] is False and s["parachute"]["verdict"] is None and s["parachute"]["why"] is None

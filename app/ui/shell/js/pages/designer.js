@@ -9,7 +9,7 @@
 // one, so the numbers on screen follow the pointer with at most one computation of delay (QA-04, ADR-013 decision 3).
 import { h, icon, announce, uid, nextFrame } from "../dom.js";
 import { showCalculationFor } from "../components/modal.js";
-import { pageFrame, setLastAction, openDrawer } from "../shell.js";
+import { pageFrame, setLastAction, openDrawer, pageWarnings, shell } from "../shell.js";
 import { card } from "../components/card.js";
 import { segmented, numberInput } from "../components/inputs.js";
 import { emptyState, warningsPanel } from "../components/feedback.js";
@@ -69,7 +69,7 @@ export function designerPage(id, p) {
   const tree = createTree({
     onSelect: (ids) => setSelection(ids, "tree"),
     onCommand: (c) => command(c),
-    onContext: (action, ids, cid) => { if (action === "add-child") { setSelection([cid], "tree"); const b = palHost.querySelector(".rd-pbtn:not([aria-disabled=true])"); if (b) b.focus(); announce("Choose what to add from the Add component palette"); } },
+    onContext: (action, ids, cid) => { if (action === "edit") { const f = document.querySelector("#rd-editor input, #rd-editor select"); if (f) f.focus(); announce(`${ids.length} parts are selected: a change in the editor goes to all of them`); return; } if (action === "add-child") { setSelection([cid], "tree"); const b = palHost.querySelector(".rd-pbtn:not([aria-disabled=true])"); if (b) b.focus(); announce("Choose what to add from the Add component palette"); } },
     canHold, onCopy: (ids) => copy(ids), onPaste: (pid) => paste(pid),
   });
   const treeTools = h("div.rd-tree-tools",
@@ -188,8 +188,13 @@ export function designerPage(id, p) {
     S.revision = st.revision;
     S.mounts = st.mounts || [];
     S.configs = st.configurations || [];
+    // the "Next step" line belongs to its rocket: gone when the step is done or another project is open
+    const flown = S.nextMount && !S.mounts.some((m) => m.id === S.nextMount && m.motor);
+    if ((S.next === "motor" && !S.mounts.some((m) => !m.motor)) || (S.next === "stability" && flown)) { S.next = null; bannerHost.replaceChildren(); }
     if (!st.has_design) {
       S.design = null;
+      S.warnKey = null;
+      pageWarnings(id, 0);
       body.hidden = true;
       emptyHost.replaceChildren(emptyState({ iconName: "rocket", text: "This project has no rocket yet. Start from the starter rocket (nose cone, body tube with a 38 mm motor mount, fins, parachute), from an empty rocket, or import a design file (.ork, .rkt or .CDX1).",
         action: "Start from the starter rocket", onAction: () => start("starter"), secondary: "Start an empty rocket", onSecondary: () => start("empty") }),
@@ -204,6 +209,7 @@ export function designerPage(id, p) {
     }
     emptyHost.hidden = true;
     body.hidden = false;
+    S.design = st.design;           // arrange() shows the empty state for a project without a rocket: it must know the new one
     arrange();
     setDesign(st.design);
     renderPalette(st.palette || []);
@@ -387,7 +393,7 @@ export function designerPage(id, p) {
   // the page's unit system: the live answer comes back with its numbers formatted (no second round trip, QA-04)
   function fmtSpec() {
     return { system: prefs.unit_system === "Imperial" ? "Imperial" : "SI", overrides: prefs.unit_system === "Custom" ? (prefs.unit_overrides || {}) : {},
-      sci: prefs.sci_notation !== false };
+      sci: prefs.sci_notation !== false, ...(prefs.decimals >= 0 ? { decimals: prefs.decimals } : {}) };
   }
 
   function requestLive() {
@@ -397,7 +403,7 @@ export function designerPage(id, p) {
 
   async function showLive(L, job) {
     if (!L || L.superseded || L.error) {
-      if (L && L.error) strip.warnings.textContent = L.error.message;
+      if (L && L.error) { strip.warnings.textContent = L.error.message; S.warnKey = null; }
       return;
     }
     if (L.seq != null && L.seq < S.shownSeq) return;         // an older answer never replaces newer numbers
@@ -429,8 +435,14 @@ export function designerPage(id, p) {
     if (L.apogee) { if (T.apogee) strip.apogee.textContent = T.apogee; else await setNum(strip.apogee, L.apogee.apogee_m, "apogee"); }
     else strip.apogee.textContent = `— ${L.apogee_why || ""}`.trim();
     strip.motor.textContent = (L.motor && L.motor.designations && L.motor.designations.length) ? L.motor.designations.join(" + ") : "none";
-    const nw = (L.warnings || []).length;
-    strip.warnings.replaceChildren(nw ? h("button.link-btn", { type: "button", id: "rd-warn-btn", onclick: () => openDrawer("warnings", warningsPanel({ warnings: L.warnings.map((w) => ({ severity: "warning", what: w })), methods: [L.method.name, L.method.apogee, L.method.stability], leftOut: L.method.effects_left_out })) }, `${nw}`) : "0");
+    // the strip, the status bar and an open warnings panel say the same; written only when the warnings changed (a drag asks many times a second)
+    const nw = (L.warnings || []).length, warnKey = JSON.stringify([L.warnings, L.method]);
+    if (warnKey !== S.warnKey) {
+      S.warnKey = warnKey;
+      const open = () => openDrawer("warnings", warningsPanel({ warnings: (L.warnings || []).map((w) => ({ severity: "warning", what: w })), methods: [L.method.name, L.method.apogee, L.method.stability], leftOut: L.method.effects_left_out }));
+      pageWarnings(id, nw, open);
+      strip.warnings.replaceChildren(nw ? h("button.link-btn", { type: "button", id: "rd-warn-btn", onclick: () => shell.pageWarn.get(id).onOpen() }, `${nw}`) : "0");
+    }
     strip.warnings.parentElement.classList.toggle("warn", nw > 0);
     // stability bar (UX-RD3: calibers and % of length, coloured against the SET-09 guideline)
     drawZones(L.guide);
@@ -582,12 +594,13 @@ export function designerPage(id, p) {
             pop.close();
             try {
               const st = await api.post("/v1/design/motor", { mount_id: mountId, key: m.key });
+              const guided = S.next === "motor";
               applyState(st);
               view.setScene(await api.post("/v1/design/scene", {}));
               await requestLive();
               await refresh();
               setLastAction(`Motor ${m.designation} in the mount`);
-              if (S.next === "motor") { S.next = null; bannerHost.replaceChildren(banner("info", "Next: check the stability margin under the view, then fly it on the Flight page (T15).")); }
+              if (guided) { S.next = "stability"; S.nextMount = mountId; bannerHost.replaceChildren(banner("info", "Next: check the stability margin under the view, then fly it on the Flight page.")); }
             } catch (e) { toastError("The motor was not set", e); }
           } }, `${m.designation} · ${(m.stats && m.stats.designation) || m.class || ""} · ${Math.round((m.diameter_m || 0) * 1000)} mm`)));
         if (!r.records.length) list.replaceChildren(h("p.muted.small", fit.checked && fitMm ? `No motor of ${fitMm} mm matches. Clear "Only motors that fit" or import .eng or .rse files in the Motor Library.` : "No motor matches. Import .eng or .rse files in the Motor Library."));
@@ -649,7 +662,7 @@ export function designerPage(id, p) {
   onUnits(() => { loadUnit(); if (S.design) requestLive(); });
   onPrefs(() => { view.readColors(); if (view3) view3.readColors(); loadUnit(); });
 
-  const pg = { el: frame.el, frame, tab: p.tabs[0], state: S, reload: load,
+  const pg = { el: frame.el, frame, tab: p.tabs[0], state: S, reload: load, open: ctx.open,
     onState: (st) => { if (st && st.revision !== S.revision && !S.inflight && !S.busyEdits) { S.revision = st.revision; load(); } },
     onVisible: (v) => { seen(v); if (v) freshen(); if (v && window.__rsNext && window.__rsNext.page === "designer") load(); } };
 

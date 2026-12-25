@@ -271,19 +271,50 @@ def test_q1_known_failure_list_exact(tmp_path):
     assert not V.q1(_q1_root(tmp_path / "d", "@{ 'verify_T15' = @('B1'); 'verify_T17' = @('S2'); 'verify_T16' = @('W1') }"))[0]
 
 
-def test_r2_lists_both_known_failures(tmp_path):
+def _r2_root(tmp_path):
     for d in ("shared", "app/src-tauri", "docs/adr"):
         (tmp_path / d).mkdir(parents=True)
-    for f in ("shared/constants.json", "app/src-tauri/tauri.conf.json", "app/src-tauri/Cargo.toml"):
+    for f in ("shared/constants.json", "app/src-tauri/tauri.conf.json", "app/src-tauri/Cargo.toml", "app/src-tauri/Cargo.lock", "CHANGELOG.md"):
         (tmp_path / f).write_text((ROOT / f).read_text(encoding="utf-8"), encoding="utf-8")
+    (tmp_path / "docs" / "adr" / "ADR-018-a-test.md").write_text("Status: Accepted\n", encoding="utf-8")      # the papers are not in every copy
+    return (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+
+
+def test_r2_lists_both_known_failures(tmp_path):
+    ch = _r2_root(tmp_path)
+    (tmp_path / "docs" / "adr" / "ADR-018-a-test.md").unlink()
     adr = sorted((ROOT / "docs" / "adr").glob("ADR-018-*.md"))[0]
     (tmp_path / "docs" / "adr" / adr.name).write_text(adr.read_text(encoding="utf-8"), encoding="utf-8")
-    ch = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
-    (tmp_path / "CHANGELOG.md").write_text(ch, encoding="utf-8")
     assert V.r2(tmp_path)[0]
     (tmp_path / "CHANGELOG.md").write_text(ch.replace("FR-T17-01", "FR-T17-0x"), encoding="utf-8")
     ok, msg = V.r2(tmp_path)
     assert not ok and "FR-T17-01" in msg
+
+
+@pytest.mark.parametrize("name", ["shared/constants.json", "app/src-tauri/tauri.conf.json", "app/src-tauri/Cargo.toml", "app/src-tauri/Cargo.lock"])
+def test_r2_refuses_one_version_left_behind(tmp_path, name):
+    _r2_root(tmp_path)
+    v = json.loads((ROOT / "shared" / "constants.json").read_text(encoding="utf-8"))["APP_VERSION"]
+    p = tmp_path / name
+    s = p.read_text(encoding="utf-8")
+    at = s.index('name = "rocketstudio"') if name.endswith(".lock") else 0
+    p.write_text(s[:at] + s[at:].replace(f'"{v}"', '"0.4.9"', 1), encoding="utf-8")
+    ok, msg = V.r2(tmp_path)
+    assert not ok and "versions differ" in msg and "0.4.9" in msg
+
+
+def test_r2_wants_the_notes_of_a_later_release_with_every_known_failure(tmp_path):
+    ch = _r2_root(tmp_path)
+    v = json.loads((ROOT / "shared" / "constants.json").read_text(encoding="utf-8"))["APP_VERSION"]
+    head = f"## v{v} "
+    assert v != "0.1.0" and head in ch
+    (tmp_path / "CHANGELOG.md").write_text(ch.replace(head, "## Unreleased "), encoding="utf-8")
+    assert not V.r2(tmp_path)[0]
+    i, j = ch.index(head), ch.index("## v0.1.0")
+    for fr in V.RELEASE_FAILURES:
+        (tmp_path / "CHANGELOG.md").write_text(ch[:i] + ch[i:j].replace(fr, "FR-X") + ch[j:], encoding="utf-8")
+        ok, msg = V.r2(tmp_path)
+        assert not ok and fr in msg
 
 
 # ----------------------------------------------------------------------------- About, validation

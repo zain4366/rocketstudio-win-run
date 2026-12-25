@@ -105,7 +105,8 @@ Coverage, files, release
       L1/L2 job unless it records the owner's decision on it, with its date ("owner's decision (YYYY-MM-DD): ...")
   R2  release: CHANGELOG has a v0.1.0 section that lists every accepted known failure, FR-T15-01 and FR-T17-01 (or says it
       was cleared); APP_VERSION and the shell's
-      version are 0.1.0 together (or both still 0.0.0 before the tag); ADR-018 Accepted
+      versions (tauri.conf.json, Cargo.toml, Cargo.lock) are the same. A later version than 0.1.0 has a section of its own in the
+      CHANGELOG, which lists every known failure accepted by then (RELEASE_FAILURES); ADR-018 Accepted
   Q1  carry-overs: run_T18's env stage refreshes the build venv (run_T2 -Stage venv); run_T6's t2measure fix kept; run_T18's
       verify stage accepts exactly FR-T15-01 (verify_T15 on B1 alone) and FR-T17-01 (verify_T17 on S2 alone; owner's decision
       2026-11-27), verify_all on those two scripts alone, and writes
@@ -196,6 +197,7 @@ VERDICTS = ("faster", "equal", "slower")
 # FR-T15-01 (owner, 2026-11-18); FR-T17-01: verify_T17 S2 (the owner's timed Simple-mode test) not recorded, accepted by the
 # owner (2026-11-27); S2 itself is unchanged. G2 decides whether v0.1.0 ships with them (ADR-018)
 KNOWN_FAILURES = {"verify_T15": ["B1"], "verify_T17": ["S2"]}
+RELEASE_FAILURES = ("FR-T15-01", "FR-T17-01", "FR-T19-02", "FR-T20-01")      # what the notes of a release after v0.1.0 must name (R2)
 EARLIER = tuple(f"verify_T{n}" for n in (0, 1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17))
 T18_IDS = ("SH-09", "HLP-03", "HLP-04", "HOME-01", "HOME-02", "HOME-03", "UX-H1", "UX-H2", "UX-H3", "UX-H4", "UX-SE1", "UX-PF1",
            "UI-07", "MOT-07")
@@ -571,6 +573,9 @@ def expected_rows(root: Path = ROOT) -> dict[str, dict]:
     tir = _thresholds("verify_T12").get("TIR33_TOL")
     for r in ((t12.get("barrowman_example") or {}).get("rows") or []):
         rows[f"V-AERO-01|{r['example']}"] = {"error": abs(_num(r.get("err_rel_length"))), "tolerance": tir}
+    lift = getattr(__import__("verify_T12"), "FIN_LIFT_TOL", {})
+    for r in ((t12.get("fin_lift") or {}).get("rows") or []):
+        rows[f"V-AERO-05|{r['kind']}|{r['name']}|{r['mach']}"] = {"error": abs(_num(r.get("rel"))), "tolerance": lift.get(r["kind"]) if r.get("judged") else None}
     t14 = load("engine.json", root / "results" / "T14") or {}
     for r in ((t14.get("worked") or {}).get("rows") or []):
         key = f"{r['case']}|{r['example']}|{r['quantity']}"
@@ -1275,15 +1280,22 @@ def r2(root: Path = ROOT):
     t = json.loads((root / "app" / "src-tauri" / "tauri.conf.json").read_text(encoding="utf-8"))
     cargo = (root / "app" / "src-tauri" / "Cargo.toml").read_text(encoding="utf-8")
     cv = re.search(r'^version\s*=\s*"([^"]+)"', cargo, re.M)
-    vs = {c.get("APP_VERSION"), t.get("version"), cv.group(1) if cv else None}
-    if len(vs) != 1 or vs.pop() not in ("0.1.0", "0.0.0"):
-        probs.append(f"versions differ or are not 0.1.0/0.0.0: constants {c.get('APP_VERSION')}, tauri {t.get('version')}, Cargo {cv.group(1) if cv else None}")
+    lock = (root / "app" / "src-tauri" / "Cargo.lock").read_text(encoding="utf-8")
+    lv = re.search(r'^name = "' + re.escape(str(c.get("PACKAGE_NAME"))) + r'"\r?\nversion = "([^"]+)"', lock, re.M)
+    ver = str(c.get("APP_VERSION"))
+    if {ver, t.get("version"), cv.group(1) if cv else None, lv.group(1) if lv else None} != {ver} or not re.fullmatch(r"\d+\.\d+\.\d+", ver):
+        probs.append(f"versions differ: constants {ver}, tauri {t.get('version')}, Cargo.toml {cv.group(1) if cv else None}, Cargo.lock {lv.group(1) if lv else None}")
+    elif ver not in ("0.1.0", "0.0.0"):
+        own = re.search(rf"^## v{re.escape(ver)}\b.*?(?=^## |\Z)", ch, re.S | re.M)
+        missing = [fr for fr in RELEASE_FAILURES if not own or fr not in own.group(0)]
+        if missing:
+            probs.append(f"CHANGELOG has no v{ver} section" if not own else f"the v{ver} notes do not list {', '.join(missing)} (known failure or cleared)")
     adr = sorted((root / "docs" / "adr").glob("ADR-018-*.md"))
     if not adr or not re.search(r"^Status:\s*Accepted", adr[0].read_text(encoding="utf-8"), re.M):
         probs.append("ADR-018 missing or not Accepted")
     if probs:
         return _fail(probs)
-    return True, f"CHANGELOG v0.1.0 lists FR-T15-01 and FR-T17-01; versions agree ({c.get('APP_VERSION')}); ADR-018 Accepted"
+    return True, f"CHANGELOG v0.1.0 lists FR-T15-01 and FR-T17-01{'' if ver in ('0.1.0', '0.0.0') else f', v{ver} ' + ', '.join(RELEASE_FAILURES)}; versions agree ({c.get('APP_VERSION')}); ADR-018 Accepted"
 
 
 def q1(root: Path = ROOT):

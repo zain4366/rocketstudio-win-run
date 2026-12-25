@@ -16,6 +16,8 @@ Routes (all SI; errors {code, message, why, fix, field})
   POST /v1/solid/preview           {segment}: port outline of one segment; {inputs}: motor section
   GET  /v1/solid/section           section of the project's motor
   GET  /v1/solid/review            KPIs, class, peak, curves, events, targets, labels
+  GET  /v1/solid/port-flow         core Mach number, port-to-throat ratio and mass flux by segment, with the guidance alert
+                                   against the project's limits (SOL-15, T21a)
   GET  /v1/solid/burnback          stored burning fronts with their time; area and Kn against web
   GET  /v1/solid/drawings          drawing entity lists with title blocks
   POST /v1/solid/export            {kind: eng|rse|csv|dxf_section|dxf_port} -> export folder
@@ -165,12 +167,24 @@ def solid_review(sc: Any) -> dict:
     from ..solid import view
     m = _module(sc, "solid")
     values, cred, warnings = _result(m)
-    out = view.review(values, m["inputs"] if is_motor(m["inputs"]) else None, cred, warnings, m["status"])
+    out = view.review(values, m["inputs"] if is_motor(m["inputs"]) else None, cred, warnings, m["status"], _core_limit(sc))
     out["why_stale"] = m.get("why") or []
     r = m.get("result") or {}
     if r.get("status") == "failed":
         out["error"] = r.get("error")
     return out
+
+
+def _core_limit(sc: Any) -> dict:
+    from .t14 import solid_limits
+    return solid_limits(sc)["core_mach"]
+
+
+def solid_port_flow(sc: Any) -> dict:
+    from ..solid import view
+    m = _module(sc, "solid")
+    values, _, _ = _result(m)
+    return dict(view.port_flow(values, m["status"], _core_limit(sc)), why_stale=m.get("why") or [])
 
 
 def solid_burnback(sc: Any) -> dict:
@@ -358,7 +372,7 @@ def nozzle_export(sc: Any, body: dict) -> dict:
 # ------------------------------------------------------------------------------ dispatch
 
 GET = {"/v1/solid/defaults": solid_defaults, "/v1/solid/section": solid_section, "/v1/solid/review": solid_review,
-       "/v1/solid/burnback": solid_burnback, "/v1/solid/drawings": solid_drawings, "/v1/nozzle/defaults": nozzle_defaults,
+       "/v1/solid/port-flow": solid_port_flow, "/v1/solid/burnback": solid_burnback, "/v1/solid/drawings": solid_drawings, "/v1/nozzle/defaults": nozzle_defaults,
        "/v1/nozzle/view": nozzle_view, "/v1/nozzle/export-preview": nozzle_export_preview}
 POST = {"/v1/solid/preview": solid_preview, "/v1/solid/export": solid_export, "/v1/solid/apply-proposal": solid_apply_proposal,
         "/v1/nozzle/preview": nozzle_preview, "/v1/nozzle/geometry": nozzle_geometry, "/v1/nozzle/export": nozzle_export}

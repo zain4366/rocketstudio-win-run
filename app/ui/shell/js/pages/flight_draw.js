@@ -67,7 +67,9 @@ function interp(ts, ys, t) {
 function axes(ctx, X0, Y0, W, H, xr, yr, xLabel, yLabel) {
   const muted = cssVar("--text-muted"), grid = cssVar("--border");
   ctx.strokeStyle = grid; ctx.fillStyle = muted; ctx.lineWidth = 1;
-  const sx = niceStep(xr[1] - xr[0]), sy = niceStep(yr[1] - yr[0]);
+  let sx = niceStep(xr[1] - xr[0]);
+  const sy = niceStep(yr[1] - yr[0]), wide = ctx.measureText(fmt(xr[1], 4)).width + 10;
+  while ((sx / (xr[1] - xr[0])) * W < wide && sx < xr[1] - xr[0]) sx *= 2;          // a narrow plot: fewer labels, none over another
   const px = (x) => X0 + ((x - xr[0]) / (xr[1] - xr[0])) * W;
   const py = (y) => Y0 + H - ((y - yr[0]) / (yr[1] - yr[0])) * H;
   ctx.textAlign = "center";
@@ -81,7 +83,7 @@ function axes(ctx, X0, Y0, W, H, xr, yr, xLabel, yLabel) {
     ctx.fillText(fmt(y, 4), X0 - 4, py(y) + 4);
   }
   ctx.textAlign = "center";
-  ctx.fillText(xLabel, X0 + W / 2, Y0 + H + 30);
+  ctx.fillText(xLabel, Math.max(X0 + W / 2, ctx.measureText(xLabel).width / 2 + 2), Y0 + H + 30);
   ctx.save(); ctx.translate(12, Y0 + H / 2); ctx.rotate(-Math.PI / 2); ctx.fillText(yLabel, 0, 0); ctx.restore();
   ctx.textAlign = "left";
   return { px, py };
@@ -270,7 +272,7 @@ function drawOverlay(ctx, o, P, s, muted) {
   }
   placeLabels(ctx, labels, avoid);
   ctx.fillStyle = muted;
-  ctx.fillText("Dots: landing points of the runs · lines: 1σ, 2σ, 95 %, 3σ ellipses · failure modes: filled 6-DOF, open 3-DOF", 10, 16);
+  ctx.fillText(o.key || "Dots: landing points of the runs · lines: 1σ, 2σ, 95 %, 3σ ellipses · failure modes: filled 6-DOF, open 3-DOF", 10, 16);
 }
 
 /** Greedy label placement: try slots stepping away from the anchor (alternately below and

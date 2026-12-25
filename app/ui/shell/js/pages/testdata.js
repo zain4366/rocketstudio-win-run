@@ -15,7 +15,7 @@ import { warningsPanel } from "../components/feedback.js";
 import { stateBadge } from "../components/badge.js";
 import { card } from "../components/card.js";
 import { numberInput, segmented } from "../components/inputs.js";
-import { banner, toastError } from "../components/toast.js";
+import { banner, tabError, toastError } from "../components/toast.js";
 import { api } from "../api.js";
 import * as jobs from "../jobs.js";
 import { project, pageState, refresh } from "../project.js";
@@ -145,7 +145,8 @@ export function testDataPage(id, p) {
     if (!t) return;
     if (t.dirty) {
       t.dirty = false;
-      try { await t.load(); } catch (e) { t.dirty = true; sheets[S.tab].replaceChildren(banner("error", `This tab could not be read: ${errText(e)}`)); }
+      const sheet = sheets[S.tab];
+      try { await t.load(); tabError(sheet, null); } catch (e) { t.dirty = true; tabError(sheet, `This tab could not be read: ${errText(e)}`); }
     }
     if (t.onShow) t.onShow();
   }

@@ -1,10 +1,11 @@
 // Structures & Recovery page (T14; UI_SPEC 5.11; UX-SR3, UX-SR4; STR-04, 05, 06, 08, 09, 11, 12, 13; SET-09). The T6 layout:
-// launch site, wind table, deployment events and bays on the left; five result sheets on the right:
+// launch site, wind table, deployment events and bays on the left; six result sheets on the right:
 //   Loads, Fin flutter, Heating   UX-SR1, SR2 (T22: STR-01, STR-02, STR-10, AER-12): structures_loads.js, the structures module
 //   Recovery            UX-SR3: event timeline bar (lift-off, burnout, apogee, drogue, main, landing), descent-rate readouts,
 //                       parachute sizing calculator card, ejection-charge estimate cards with the ground-test note, opening
 //                       shock, drift layer by layer, landing energy per part, warnings and basis
 //   Safety checks       UX-SR4: a card per guideline with value, limit, pass/warn and a link to edit the limit in Settings
+//   Charge & vents      UX-SR5 (T24a: STR-14): charges.js, the ejection-charge, shear-pin and vent-hole calculator
 // Every number is the recovery module's solved result (POST /v1/recovery/solve, the T5 pipeline) or the sizing route; the
 // verdicts come from the sidecar with the project's limits. The page computes and compares nothing itself.
 import { h, icon, debounce } from "../dom.js";
@@ -22,6 +23,7 @@ import * as jobs from "../jobs.js";
 import { refresh, onProject } from "../project.js";
 import { sig, withU, errText, figure, verdictBadge } from "./structures_common.js";
 import { loadsSheets, STR_TABS } from "./structures_loads.js";
+import { chargesTab, CHARGE_TAB } from "./charges.js";
 
 export { verdictBadge };
 
@@ -65,13 +67,15 @@ export function structuresPage(id, p) {
 
   const str = loadsSheets({ sheets, onState: () => { if (S.st) renderBadges(); } });
   const onStr = () => STR_TABS.includes(S.tab);
+  const chg = chargesTab(sheets[CHARGE_TAB]);
+  const loadCharges = () => chg.load().catch((e) => sheets[CHARGE_TAB].replaceChildren(banner("error", errText(e))));
 
   // ------------------------------------------------------------------ left column
   const envHost = h("div", { id: "sr-env" });
   const devHost = h("div", { id: "sr-devices" });
   const bayHost = h("div", { id: "sr-bays" });
   const recInputs = h("div.inputs-stack", { id: "sr-inputs" });
-  inputsHost.append(recInputs, str.cards);
+  inputsHost.append(recInputs, str.cards, chg.cards);
   recInputs.append(
     card({ title: "Launch site and wind (STR-12)", id: "sr-env-card", collapsible: false, body: [envHost] }),
     card({ title: "Deployment events (STR-04)", id: "sr-dev-card", collapsible: false, body: [devHost] }),
@@ -111,7 +115,7 @@ export function structuresPage(id, p) {
     envHost.replaceChildren(...[elev, rail, deg("Rail inclination", "inclination_deg", "sr-incl", 30, 90), deg("Rail heading", "heading_deg", "sr-head", 0, 360),
       h("div.field-label", "Wind table (direction it blows from; linear between levels, held outside)"), wt,
       st.environment_error ? banner("error", `The stored environment does not validate: ${st.environment_error}`) : null,
-      h("p.muted.small", "Shared with the Flight page (T15): one site, rail and wind for every module.")].filter(Boolean));
+      h("p.muted.small", "Shared with the Flight page: one site, rail and wind for every module.")].filter(Boolean));
   }
 
   function renderDevices() {
@@ -352,6 +356,7 @@ export function structuresPage(id, p) {
 
   async function load() {
     str.load();
+    if (S.tab === CHARGE_TAB) loadCharges();
     const t0 = performance.now();
     try { S.st = await api.get("/v1/recovery/state"); } catch (e) { sheets.Recovery.replaceChildren(banner("error", errText(e))); return; }
     S.ms = performance.now() - t0;
@@ -375,8 +380,10 @@ export function structuresPage(id, p) {
   function show(t) {
     S.tab = t;
     for (const [k, el] of Object.entries(sheets)) el.hidden = k !== t;
-    recInputs.hidden = onStr();
+    recInputs.hidden = onStr() || t === CHARGE_TAB;
     str.cards.hidden = !onStr();
+    chg.cards.hidden = t !== CHARGE_TAB;
+    if (t === CHARGE_TAB) loadCharges();
     if (S.st) { renderBadges(); if (shell.page === "structures") renderTopbar(); }
   }
 
@@ -384,7 +391,7 @@ export function structuresPage(id, p) {
   load();
   const reloadSoon = debounce(() => { if (!frame.el.hidden) load(); }, 200);
   onProject(() => reloadSoon());
-  const pg = { el: frame.el, frame, tab: "Recovery", state: S, reload: load, solve, loads: str, onVisible: (on) => { if (on) load(); },
+  const pg = { el: frame.el, frame, tab: "Recovery", state: S, reload: load, solve, loads: str, charges: chg, onVisible: (on) => { if (on) load(); },
     // the top bar's primary action: solve the open tab's module (it creates the inputs that are missing the first time)
     get primary() {
       const st = onStr() ? str.state.st : S.st;

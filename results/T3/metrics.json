@@ -1,7 +1,7 @@
 {
   "task": "T3",
-  "date": "2026-12-23T22:01:57",
-  "code_hash": "d2db4c11a4af3ef06d0073a7d06ec21692c0db589f4e6a8f1d696050b0784dad",
+  "date": "2026-12-24T23:29:52",
+  "code_hash": "725749033386206f344849db010ee37770bb8939a25c83e006acb6ae7c9e3f47",
   "rocketpy_version": "1.13.0",
   "source_tag": "RocketPy 1.13.0",
   "thresholds": {
@@ -232,8 +232,8 @@
       "cna_ours": 11.779072763613135,
       "cp_ours_m": 2.0113826773367873,
       "max_aoa_burn_deg": 4.439584720066768,
-      "t3dof_pitch_ms": 72.49520000186749,
-      "t3dof_pitch_worst_ms": 80.77769999727025,
+      "t3dof_pitch_ms": 18.99979999998891,
+      "t3dof_pitch_worst_ms": 19.531599999993432,
       "apogee_time_rocketpy_s": 10.607982248522193,
       "apogee_time_3dof_s": 10.606297934652265,
       "max_speed_rocketpy_m_s": 86.22122052748217,
@@ -242,9 +242,9 @@
       "burn_time_s": 2.43,
       "static_margin_t0_cal": 2.7769661655845366,
       "atmosphere": "reanalysis",
-      "t3dof_ms": 23.07690000088769,
-      "t3dof_input_ms": 56.155199999921024,
-      "t_rocketpy_s": 0.3674840999992739
+      "t3dof_ms": 6.648000000012644,
+      "t3dof_input_ms": 20.62150000000429,
+      "t_rocketpy_s": 0.1530142000000012
     },
     {
       "id": "V-FLT-02",
@@ -260,8 +260,8 @@
       "cna_ours": 6.2232168310688145,
       "cp_ours_m": 2.438053554429306,
       "max_aoa_burn_deg": 23.39495929877372,
-      "t3dof_pitch_ms": 98.89560000010533,
-      "t3dof_pitch_worst_ms": 122.4051999997755,
+      "t3dof_pitch_ms": 25.91979999999694,
+      "t3dof_pitch_worst_ms": 26.521200000019007,
       "apogee_time_rocketpy_s": 16.64843744980419,
       "apogee_time_3dof_s": 16.685725090062927,
       "max_speed_rocketpy_m_s": 173.13410241741101,
@@ -270,9 +270,9 @@
       "burn_time_s": 3.433,
       "static_margin_t0_cal": 4.016381564609376,
       "atmosphere": "reanalysis",
-      "t3dof_ms": 37.59780000109458,
-      "t3dof_input_ms": 75.92289999956847,
-      "t_rocketpy_s": 0.6691723000003549
+      "t3dof_ms": 9.896400000002359,
+      "t3dof_input_ms": 20.60850000000869,
+      "t_rocketpy_s": 0.2001891000000171
     },
     {
       "id": "V-FLT-03",
@@ -288,8 +288,8 @@
       "cna_ours": 6.4019061498049945,
       "cp_ours_m": 1.4608275493095055,
       "max_aoa_burn_deg": 0.3284756169405868,
-      "t3dof_pitch_ms": 90.61239999937243,
-      "t3dof_pitch_worst_ms": 93.57470000031753,
+      "t3dof_pitch_ms": 32.90730000000508,
+      "t3dof_pitch_worst_ms": 33.72120000000223,
       "apogee_time_rocketpy_s": 13.977743587670561,
       "apogee_time_3dof_s": 13.974524312972292,
       "max_speed_rocketpy_m_s": 124.02480452713631,
@@ -298,9 +298,9 @@
       "burn_time_s": 5.274,
       "static_margin_t0_cal": 2.9511303332774985,
       "atmosphere": "standard",
-      "t3dof_ms": 40.97050000200397,
-      "t3dof_input_ms": 3.9139000000432134,
-      "t_rocketpy_s": 0.39123430000108783
+      "t3dof_ms": 12.937399999998433,
+      "t3dof_input_ms": 1.7643999999847892,
+      "t_rocketpy_s": 0.14629950000002623
     },
     {
       "id": "V-FLT-21",
@@ -316,8 +316,8 @@
       "cna_ours": 7.211108369321966,
       "cp_ours_m": 1.7774264495340997,
       "max_aoa_burn_deg": 6.535482677263631,
-      "t3dof_pitch_ms": 91.16799999901559,
-      "t3dof_pitch_worst_ms": 92.79590000005555,
+      "t3dof_pitch_ms": 35.669400000017504,
+      "t3dof_pitch_worst_ms": 36.60990000000197,
       "apogee_time_rocketpy_s": 25.92774685046612,
       "apogee_time_3dof_s": 25.931004056238258,
       "max_speed_rocketpy_m_s": 285.8414302230007,
@@ -326,9 +326,9 @@
       "burn_time_s": 3.9,
       "static_margin_t0_cal": 2.19392359405544,
       "atmosphere": "layered",
-      "t3dof_ms": 36.98959999746876,
-      "t3dof_input_ms": 8.355699999810895,
-      "t_rocketpy_s": 1.0019577000020945
+      "t3dof_ms": 14.515700000004017,
+      "t3dof_input_ms": 3.8014999999802512,
+      "t_rocketpy_s": 0.49816490000000613
     },
     {
       "id": "V-FLT-22",
@@ -344,8 +344,8 @@
       "cna_ours": 13.428771627282162,
       "cp_ours_m": 1.9764482836925799,
       "max_aoa_burn_deg": 3.6445048962182356,
-      "t3dof_pitch_ms": 90.2870999998413,
-      "t3dof_pitch_worst_ms": 94.2931999998109,
+      "t3dof_pitch_ms": 32.26069999999481,
+      "t3dof_pitch_worst_ms": 32.607699999999795,
       "apogee_time_rocketpy_s": 28.79672019348637,
       "apogee_time_3dof_s": 28.71925769296568,
       "max_speed_rocketpy_m_s": 580.393638549317,
@@ -354,9 +354,9 @@
       "burn_time_s": 1.383,
       "static_margin_t0_cal": 3.142724962180904,
       "atmosphere": "layered",
-      "t3dof_ms": 31.66849999979604,
-      "t3dof_input_ms": 7.343500001297798,
-      "t_rocketpy_s": 0.8565759000011894
+      "t3dof_ms": 12.038899999993191,
+      "t3dof_input_ms": 3.359999999986485,
+      "t_rocketpy_s": 0.3927986000000203
     },
     {
       "id": "V-FLT-23",
@@ -372,8 +372,8 @@
       "cna_ours": 11.41808150767728,
       "cp_ours_m": 1.603150210026466,
       "max_aoa_burn_deg": 0.12795682240340067,
-      "t3dof_pitch_ms": 199.0987999997742,
-      "t3dof_pitch_worst_ms": 201.8382999995083,
+      "t3dof_pitch_ms": 77.42350000000897,
+      "t3dof_pitch_worst_ms": 77.95839999999998,
       "apogee_time_rocketpy_s": 35.6005137886883,
       "apogee_time_3dof_s": 35.60544485227466,
       "max_speed_rocketpy_m_s": 365.63808522902355,
@@ -382,9 +382,9 @@
       "burn_time_s": 12.501,
       "static_margin_t0_cal": 2.2198689125137463,
       "atmosphere": "standard",
-      "t3dof_ms": 79.24740000089514,
-      "t3dof_input_ms": 2.732500001002336,
-      "t_rocketpy_s": 0.710582699997758
+      "t3dof_ms": 28.870499999982258,
+      "t3dof_input_ms": 1.258799999988014,
+      "t_rocketpy_s": 0.34342979999999557
     },
     {
       "id": "V-FLT-24",
@@ -400,8 +400,8 @@
       "cna_ours": 10.009499075837542,
       "cp_ours_m": 1.7218155228352388,
       "max_aoa_burn_deg": 3.428653051658276,
-      "t3dof_pitch_ms": 187.110599999869,
-      "t3dof_pitch_worst_ms": 187.42660000134492,
+      "t3dof_pitch_ms": 72.76529999998615,
+      "t3dof_pitch_worst_ms": 73.39600000000246,
       "apogee_time_rocketpy_s": 35.752477292746626,
       "apogee_time_3dof_s": 35.695837690949524,
       "max_speed_rocketpy_m_s": 486.1729693253015,
@@ -410,9 +410,9 @@
       "burn_time_s": 11.5,
       "static_margin_t0_cal": 2.556804617378646,
       "atmosphere": "layered",
-      "t3dof_ms": 72.39019999906304,
-      "t3dof_input_ms": 8.07379999969271,
-      "t_rocketpy_s": 1.204747600000701
+      "t3dof_ms": 28.067200000009507,
+      "t3dof_input_ms": 4.0918999999917105,
+      "t_rocketpy_s": 0.600065700000016
     },
     {
       "id": "V-FLT-25",
@@ -428,8 +428,8 @@
       "cna_ours": 8.116625692025139,
       "cp_ours_m": 1.5471909629933118,
       "max_aoa_burn_deg": 17.01983818174002,
-      "t3dof_pitch_ms": 61.6316999985429,
-      "t3dof_pitch_worst_ms": 62.046300001384225,
+      "t3dof_pitch_ms": 23.870400000021164,
+      "t3dof_pitch_worst_ms": 23.926499999987527,
       "apogee_time_rocketpy_s": 18.326381169529835,
       "apogee_time_3dof_s": 18.3625722952293,
       "max_speed_rocketpy_m_s": 196.1250296848653,
@@ -438,9 +438,9 @@
       "burn_time_s": 2.5,
       "static_margin_t0_cal": 2.6960447866728683,
       "atmosphere": "layered",
-      "t3dof_ms": 25.513900000078138,
-      "t3dof_input_ms": 7.862500002374873,
-      "t_rocketpy_s": 0.42642630000045756
+      "t3dof_ms": 9.763499999991154,
+      "t3dof_input_ms": 3.626400000001695,
+      "t_rocketpy_s": 0.2228824999999972
     },
     {
       "id": "V-FLT-26",
@@ -456,8 +456,8 @@
       "cna_ours": 7.489722928173775,
       "cp_ours_m": 1.6654568381115267,
       "max_aoa_burn_deg": 0.0,
-      "t3dof_pitch_ms": 66.07869999788818,
-      "t3dof_pitch_worst_ms": 66.31750000087777,
+      "t3dof_pitch_ms": 26.21729999998479,
+      "t3dof_pitch_worst_ms": 26.4193000000148,
       "apogee_time_rocketpy_s": 23.982903023526923,
       "apogee_time_3dof_s": 23.911794287492498,
       "max_speed_rocketpy_m_s": 305.5190869029168,
@@ -466,9 +466,9 @@
       "burn_time_s": 1.18944,
       "static_margin_t0_cal": 2.385271119352887,
       "atmosphere": "standard",
-      "t3dof_ms": 28.929100000823382,
-      "t3dof_input_ms": 2.197999998315936,
-      "t_rocketpy_s": 0.4720602000015788
+      "t3dof_ms": 11.095900000015035,
+      "t3dof_input_ms": 1.1904000000129145,
+      "t_rocketpy_s": 0.22571540000001278
     },
     {
       "id": "V-FLT-27",
@@ -484,8 +484,8 @@
       "cna_ours": 11.840353523566467,
       "cp_ours_m": 1.943270573955652,
       "max_aoa_burn_deg": 5.832003595225392,
-      "t3dof_pitch_ms": 148.66129999791156,
-      "t3dof_pitch_worst_ms": 164.15829999823472,
+      "t3dof_pitch_ms": 56.4860000000067,
+      "t3dof_pitch_worst_ms": 57.29460000000586,
       "apogee_time_rocketpy_s": 40.50193161650463,
       "apogee_time_3dof_s": 40.38606995988804,
       "max_speed_rocketpy_m_s": 934.5680628108323,
@@ -494,282 +494,282 @@
       "burn_time_s": 4.371,
       "static_margin_t0_cal": 2.8066783153091737,
       "atmosphere": "layered",
-      "t3dof_ms": 52.16609999843058,
-      "t3dof_input_ms": 7.362199998169672,
-      "t_rocketpy_s": 0.9634278000012273
+      "t3dof_ms": 20.521699999989096,
+      "t3dof_input_ms": 3.3897999999794592,
+      "t_rocketpy_s": 0.46569030000000566
     }
   ],
   "timing": {
     "case": "V-FLT-21",
     "n_flights": 100,
-    "one_flight_s": 1.2196498999983305,
-    "one_flight_first_s": 3.55466990000059,
-    "serial_s": 123.72729280000203,
+    "one_flight_s": 0.551740499999994,
+    "one_flight_first_s": 1.622318799999988,
+    "serial_s": 55.70197519999999,
     "pools": {
       "2": {
         "workers": 2,
         "workers_started_before_batch": 2,
-        "s": 80.4995846999991,
-        "startup_s": 3.172705599998153,
-        "run_s": 77.13098249999894,
+        "s": 31.079224799999963,
+        "startup_s": 1.2708901999999966,
+        "run_s": 29.61909559999998,
         "identical": true,
         "errors": [],
-        "extrapolated_1000_s": 774.4825305999875,
-        "timeout_s": 371.1818784000061,
+        "extrapolated_1000_s": 297.4618461999998,
+        "timeout_s": 300.0,
         "attempt": 1,
-        "speedup": 1.5369929330828387
+        "speedup": 1.7922575469128192
       },
       "4": {
         "workers": 4,
         "workers_started_before_batch": 4,
-        "s": 59.06546879999951,
-        "startup_s": 3.824006400001963,
-        "run_s": 54.889136800000415,
+        "s": 25.611021300000004,
+        "startup_s": 1.7477610000000254,
+        "run_s": 23.57741040000002,
         "identical": true,
         "errors": [],
-        "extrapolated_1000_s": 552.7153744000061,
-        "timeout_s": 371.1818784000061,
+        "extrapolated_1000_s": 237.52186500000022,
+        "timeout_s": 300.0,
         "attempt": 1,
-        "speedup": 2.0947483413524193
+        "speedup": 2.1749220598242984
       },
       "6": {
         "workers": 6,
         "workers_started_before_batch": 6,
-        "s": 52.161777400000574,
-        "startup_s": 5.219393899998977,
-        "run_s": 46.55566760000147,
+        "s": 28.07234390000002,
+        "startup_s": 2.7473779000000036,
+        "run_s": 24.82908070000002,
         "identical": true,
         "errors": [],
-        "extrapolated_1000_s": 470.7760699000137,
-        "timeout_s": 371.1818784000061,
+        "extrapolated_1000_s": 251.0381849000002,
+        "timeout_s": 300.0,
         "attempt": 1,
-        "speedup": 2.3719915034950607
+        "speedup": 1.9842295819124656
       },
       "8": {
         "workers": 8,
         "workers_started_before_batch": 8,
-        "s": 50.4737896000006,
-        "startup_s": 6.6937581000020145,
-        "run_s": 43.321964700000535,
+        "s": 30.115268499999956,
+        "startup_s": 5.124658599999975,
+        "run_s": 24.414757500000007,
         "identical": true,
         "errors": [],
-        "extrapolated_1000_s": 439.91340510000737,
-        "timeout_s": 371.1818784000061,
+        "extrapolated_1000_s": 249.27223360000005,
+        "timeout_s": 300.0,
         "attempt": 1,
-        "speedup": 2.4513176795427416
+        "speedup": 1.8496257205875508
       }
     },
     "extrapolated_1000_s": {
-      "serial": 1237.2729280000203,
-      "pool_2": 774.4825305999875,
-      "pool_4": 552.7153744000061,
-      "pool_6": 470.7760699000137,
-      "pool_8": 439.91340510000737
+      "serial": 557.0197519999999,
+      "pool_2": 297.4618461999998,
+      "pool_4": 237.52186500000022,
+      "pool_6": 251.0381849000002,
+      "pool_8": 249.27223360000005
     },
     "machine_load": [
       {
         "label": "before single flights",
-        "time": "21:05:21",
-        "total_mb": 16227,
-        "free_mb": 8177,
-        "battery_status": 2,
+        "time": "22:22:14",
+        "total_mb": 16379,
+        "free_mb": 13511,
+        "battery_status": null,
         "top": [
           {
-            "name": "system",
-            "cpu_pct": 0.6
+            "name": "windowsterminal",
+            "cpu_pct": 1.6
           },
           {
-            "name": "msedge",
+            "name": "svchost",
             "cpu_pct": 0.4
           },
           {
-            "name": "msedgewebview2",
-            "cpu_pct": 0.2
+            "name": "runner.listener",
+            "cpu_pct": 0.4
+          },
+          {
+            "name": "dwm",
+            "cpu_pct": 0
           },
           {
             "name": "svchost",
-            "cpu_pct": 0.2
+            "cpu_pct": 0
           },
           {
-            "name": "claude",
-            "cpu_pct": 0.2
-          },
-          {
-            "name": "svchost",
-            "cpu_pct": 0.2
+            "name": "defendersessionhelper",
+            "cpu_pct": 0
           }
         ],
-        "cpu_load_pct": 7
+        "cpu_load_pct": 6
       },
       {
         "label": "before pool 2",
-        "time": "21:07:35",
-        "total_mb": 16227,
-        "free_mb": 7953,
-        "battery_status": 2,
+        "time": "22:23:16",
+        "total_mb": 16379,
+        "free_mb": 13422,
+        "battery_status": null,
         "top": [
           {
-            "name": "msmpeng",
-            "cpu_pct": 7.3
-          },
-          {
-            "name": "claude",
-            "cpu_pct": 0.8
+            "name": "windowsterminal",
+            "cpu_pct": 1.6
           },
           {
             "name": "svchost",
-            "cpu_pct": 0.8
-          },
-          {
-            "name": "claude",
-            "cpu_pct": 0.6
-          },
-          {
-            "name": "system",
-            "cpu_pct": 0.6
-          },
-          {
-            "name": "claude",
             "cpu_pct": 0.4
+          },
+          {
+            "name": "winlogon",
+            "cpu_pct": 0
+          },
+          {
+            "name": "defendersessionhelper",
+            "cpu_pct": 0
+          },
+          {
+            "name": "dwm",
+            "cpu_pct": 0
+          },
+          {
+            "name": "fontdrvhost",
+            "cpu_pct": 0
           }
         ],
         "cpu_load_pct": 10
       },
       {
         "label": "before pool 4",
-        "time": "21:08:58",
-        "total_mb": 16227,
-        "free_mb": 8051,
-        "battery_status": 2,
+        "time": "22:23:50",
+        "total_mb": 16379,
+        "free_mb": 13445,
+        "battery_status": null,
         "top": [
           {
-            "name": "claude",
-            "cpu_pct": 0.6
+            "name": "windowsterminal",
+            "cpu_pct": 1.6
           },
           {
-            "name": "claude",
-            "cpu_pct": 0.4
+            "name": "fontdrvhost",
+            "cpu_pct": 0
           },
           {
-            "name": "powershell",
-            "cpu_pct": 0.4
+            "name": "winlogon",
+            "cpu_pct": 0
           },
           {
-            "name": "msmpeng",
-            "cpu_pct": 0.4
+            "name": "defendersessionhelper",
+            "cpu_pct": 0
           },
           {
             "name": "dwm",
-            "cpu_pct": 0.2
-          },
-          {
-            "name": "claude",
-            "cpu_pct": 0.2
-          }
-        ],
-        "cpu_load_pct": 4
-      },
-      {
-        "label": "before pool 6",
-        "time": "21:10:00",
-        "total_mb": 16227,
-        "free_mb": 8086,
-        "battery_status": 2,
-        "top": [
-          {
-            "name": "msmpeng",
-            "cpu_pct": 2.9
-          },
-          {
-            "name": "claude",
-            "cpu_pct": 1.3
-          },
-          {
-            "name": "system",
-            "cpu_pct": 0.6
+            "cpu_pct": 0
           },
           {
             "name": "svchost",
-            "cpu_pct": 0.2
+            "cpu_pct": 0
+          }
+        ],
+        "cpu_load_pct": 5
+      },
+      {
+        "label": "before pool 6",
+        "time": "22:24:18",
+        "total_mb": 16379,
+        "free_mb": 13469,
+        "battery_status": null,
+        "top": [
+          {
+            "name": "windowsterminal",
+            "cpu_pct": 1.2
           },
           {
-            "name": "csrss",
-            "cpu_pct": 0.2
+            "name": "svchost",
+            "cpu_pct": 0.4
           },
           {
-            "name": "claude",
-            "cpu_pct": 0.2
+            "name": "fontdrvhost",
+            "cpu_pct": 0
+          },
+          {
+            "name": "defendersessionhelper",
+            "cpu_pct": 0
+          },
+          {
+            "name": "dwm",
+            "cpu_pct": 0
+          },
+          {
+            "name": "svchost",
+            "cpu_pct": 0
           }
         ],
         "cpu_load_pct": 3
       },
       {
         "label": "before pool 8",
-        "time": "21:10:55",
-        "total_mb": 16227,
-        "free_mb": 8187,
-        "battery_status": 2,
+        "time": "22:24:49",
+        "total_mb": 16379,
+        "free_mb": 13429,
+        "battery_status": null,
         "top": [
           {
-            "name": "system",
-            "cpu_pct": 1
+            "name": "tiworker",
+            "cpu_pct": 4.7
           },
           {
-            "name": "claude",
-            "cpu_pct": 0.6
+            "name": "windowsazureguestagent",
+            "cpu_pct": 0.8
           },
           {
-            "name": "claude",
+            "name": "windowsterminal",
             "cpu_pct": 0.4
           },
           {
-            "name": "wudfhost",
-            "cpu_pct": 0.2
+            "name": "trustedinstaller",
+            "cpu_pct": 0.4
           },
           {
-            "name": "claude",
-            "cpu_pct": 0.2
+            "name": "defendersessionhelper",
+            "cpu_pct": 0
           },
           {
-            "name": "searchindexer",
-            "cpu_pct": 0.2
+            "name": "sihost",
+            "cpu_pct": 0
           }
         ],
-        "cpu_load_pct": 14
+        "cpu_load_pct": 10
       },
       {
         "label": "after timing",
-        "time": "21:11:49",
-        "total_mb": 16227,
-        "free_mb": 8168,
-        "battery_status": 2,
+        "time": "22:25:22",
+        "total_mb": 16379,
+        "free_mb": 13440,
+        "battery_status": null,
         "top": [
           {
-            "name": "claude",
-            "cpu_pct": 0.4
+            "name": "windowsterminal",
+            "cpu_pct": 1.6
           },
           {
-            "name": "claude",
-            "cpu_pct": 0.2
-          },
-          {
-            "name": "memory compression",
-            "cpu_pct": 0.2
-          },
-          {
-            "name": "powershell",
-            "cpu_pct": 0.2
-          },
-          {
-            "name": "wudfhost",
-            "cpu_pct": 0.2
+            "name": "taskhostw",
+            "cpu_pct": 0
           },
           {
             "name": "svchost",
-            "cpu_pct": 0.2
+            "cpu_pct": 0
+          },
+          {
+            "name": "sihost",
+            "cpu_pct": 0
+          },
+          {
+            "name": "defendersessionhelper",
+            "cpu_pct": 0
+          },
+          {
+            "name": "winlogon",
+            "cpu_pct": 0
           }
         ],
-        "cpu_load_pct": 2
+        "cpu_load_pct": 4
       }
     ],
     "dispersions": "mass x N(1, 0.5 %), inclination +N(0, 1 deg), heading +N(0, 3 deg), wind speeds x N(1, 15 %); per-run seed SeedSequence([42, i])",
@@ -783,35 +783,36 @@
     "pktmon": {
       "task": "T3",
       "mode": "app",
-      "date": "2026-12-23T22:01:56",
+      "date": "2026-12-24T23:02:45",
       "seconds": 60,
-      "tour": "D:\\rocket\\rocketstudio-t19\\tools\\T3_offline_tour.ps1",
+      "tour": "tools\\T3_offline_tour.ps1",
       "tour_exit": 0,
       "network": {
         "default_routes": 1
       },
-      "packets_total": 12739,
-      "packets_non_loopback": 12739,
+      "packets_total": 213,
+      "packets_non_loopback": 213,
       "etw_ok": true,
       "etw_start_errors": [],
-      "etw_events_total": 2863,
-      "etw_network_events_total": 2837,
+      "etw_events_total": 48,
+      "etw_network_events_total": 29,
       "etw_process_starts": 8,
-      "root_pid": 17496,
+      "root_pid": 3684,
       "app_pids": [
         {
-          "pid": 2708,
+          "pid": 1288,
           "name": "python.exe"
         },
         {
-          "pid": 17496,
+          "pid": 3684,
           "name": "powershell (tour)"
         },
         {
-          "pid": 19836,
+          "pid": 4744,
           "name": "python (RocketPy flights)"
         }
       ],
+      "app_pids_reused_by_others": [],
       "app_events_loopback": 0,
       "app_events_non_loopback": 0,
       "app_remote_addresses": [],
@@ -825,27 +826,40 @@
       "exceptions_applied": [],
       "app_start_epoch_ms": null,
       "app_external_timeline": [],
-      "method": "ETW Kernel-Network/Kernel-Process/DNS-Client per process; pktmon whole machine as context"
+      "method": "ETW Kernel-Network/Kernel-Process/DNS-Client per process; pktmon whole machine as context",
+      "ci": {
+        "run_id": "51677352411",
+        "run_attempt": "1",
+        "job": "installed",
+        "commit": "22800f10d62052c9e664f818a097901cef404ba6",
+        "image": "win25-vs2026",
+        "image_version": "20261213.340.1",
+        "os": "Windows-2025Server-10.0.26100-SP0",
+        "processor": "Intel64 Family 6 Model 207 Stepping 2, GenuineIntel",
+        "cpus": 4,
+        "maths_code_path": "Haswell"
+      }
     },
     "pktmon_baseline": {
       "task": "T3",
       "mode": "baseline",
-      "date": "2026-12-23T22:01:40",
+      "date": "2026-12-24T23:02:38",
       "seconds": 60,
       "tour": "",
       "tour_exit": null,
       "network": {
         "default_routes": 1
       },
-      "packets_total": 120181,
-      "packets_non_loopback": 120181,
+      "packets_total": 1341,
+      "packets_non_loopback": 1341,
       "etw_ok": true,
       "etw_start_errors": [],
-      "etw_events_total": 21235,
-      "etw_network_events_total": 20883,
-      "etw_process_starts": 110,
+      "etw_events_total": 299,
+      "etw_network_events_total": 179,
+      "etw_process_starts": 10,
       "root_pid": null,
       "app_pids": [],
+      "app_pids_reused_by_others": [],
       "app_events_loopback": 0,
       "app_events_non_loopback": 0,
       "app_remote_addresses": [],
@@ -859,17 +873,29 @@
       "exceptions_applied": [],
       "app_start_epoch_ms": null,
       "app_external_timeline": [],
-      "method": "ETW Kernel-Network/Kernel-Process/DNS-Client per process; pktmon whole machine as context"
+      "method": "ETW Kernel-Network/Kernel-Process/DNS-Client per process; pktmon whole machine as context",
+      "ci": {
+        "run_id": "51677352411",
+        "run_attempt": "1",
+        "job": "installed",
+        "commit": "22800f10d62052c9e664f818a097901cef404ba6",
+        "image": "win25-vs2026",
+        "image_version": "20261213.340.1",
+        "os": "Windows-2025Server-10.0.26100-SP0",
+        "processor": "Intel64 Family 6 Model 207 Stepping 2, GenuineIntel",
+        "cpus": 4,
+        "maths_code_path": "Haswell"
+      }
     }
   },
   "cpu": {
-    "processor": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
-    "logical_cpus": 8,
+    "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+    "logical_cpus": 4,
     "win32_processor": {
-      "Name": "Intel(R) Core(TM) i7-8650U CPU @ 1.90GHz",
-      "NumberOfCores": 4,
-      "NumberOfLogicalProcessors": 8,
-      "MaxClockSpeed": 2112
+      "Name": "AMD EPYC 9V74 80-Core Processor                ",
+      "NumberOfCores": 2,
+      "NumberOfLogicalProcessors": 4,
+      "MaxClockSpeed": 2596
     }
   }
 }

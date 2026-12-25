@@ -8,7 +8,7 @@
 # do the keyboard-only walkthrough (open an example -> solve motor -> design -> flight -> PDF). Your files go to
 # results\T18\owner (or, if this account cannot write there, C:\Users\Public\rocketstudio_T18_owner; tools\run_T18.ps1 -Stage verify
 # copies them in from your own account).
-# Usage:  powershell -ExecutionPolicy Bypass -File D:\rocket\rocketstudio\tools\t18\owner_clean_install.ps1
+# Usage:  powershell -ExecutionPolicy Bypass -File <the checkout with the built installer>\tools\t18\owner_clean_install.ps1
 param([string]$Repo = '', [int]$Port = 9334, [string]$Python = 'D:\rocket\venv\Scripts\python.exe')
 $ErrorActionPreference = 'Stop'
 if (-not $Repo) { $Repo = Split-Path -Parent (Split-Path -Parent $PSScriptRoot) }
@@ -70,7 +70,7 @@ Say ("engines ready after the first launch: thermo {0} s, flight {1} s (verify_T
 
 # 2. the installed app over CDP: frozen engine service and bundled UI, every example = its golden, a PDF
 $node = @('D:\flex\tools\node22\node.exe') + @((Get-Command node.exe -ErrorAction SilentlyContinue).Source) | Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
-$pwc = @($env:PLAYWRIGHT_CORE, 'D:\flex\node_modules\playwright-core', 'D:\flex\tools\node22\node_modules\playwright-core') | Where-Object { $_ -and (Test-Path (Join-Path $_ 'package.json')) } | Select-Object -First 1
+$pwc = @($env:PLAYWRIGHT_CORE, 'D:\flex\node_modules\playwright-core', 'D:\flex\tools\node22\node_modules\playwright-core', 'D:\flex\foilstudio\node_modules\playwright-core', 'D:\rocket\t6-tools\node_modules\playwright-core') | Where-Object { $_ -and (Test-Path (Join-Path $_ 'package.json')) } | Select-Object -First 1
 if (-not $node -or -not $pwc) { Fail 'node or playwright-core not found under D:\flex (the check drives the app over CDP)' }
 $env:PLAYWRIGHT_CORE = $pwc
 $env:ROCKETSTUDIO_EXTRA_BROWSER_ARGS = "--remote-debugging-port=$Port"
@@ -133,5 +133,5 @@ Say ''
 Say ("walkthrough: {0} pointer events, steps {1}; examples equal to their goldens: {2} of 5; PDF {3}" -f $w.pointer_events, (@($w.steps_done) -join ' -> '),
     @($cc.examples.PSObject.Properties | Where-Object { $_.Value.equal_golden }).Count, $(if ($cc.pdf_sha256) { 'yes' } else { 'NO' })) 'Cyan'
 Say "Written: $out\clean_install.json, keyboard_walkthrough.json$(if ($pdfName) { ", $pdfName" })" 'Cyan'
-Say 'Done. Sign back in to your own account and run, from D:\rocket\rocketstudio:  tools\run_T18.ps1 -Stage verify   then   tools\run_T18.ps1 -Stage push' 'Green'
+Say "Done. Sign back in to your own account. The results are judged from $Repo (tools\run_T18.ps1 -Stage report, then tools\verify_T18.ps1 there)." 'Green'
 exit 0

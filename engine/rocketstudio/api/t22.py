@@ -191,12 +191,13 @@ def set_inputs(sc: Any, body: dict) -> dict:
 
 def solve(sc: Any, body: dict) -> dict:
     """POST /v1/structures/solve: create missing inputs (one undo step), then the pipeline job."""
+    from ..core.settings_file import module_defaults
     from .session import SessionError
     from .t14 import _design, _session_err
     if _design(sc) is None:
         raise RouteError("NO_ROCKET", "the project has no rocket yet", "the loads are those of the project's rocket in its flight",
                          "build or import a rocket first", "design", status=409)
-    missing = {m: {} for m in ("aero", "environment", "recovery", "flight", "structures") if sc.session.inputs_of(m) is None}
+    missing = {m: module_defaults(sc.prefs.get() or {}, m) for m in ("aero", "environment", "recovery", "flight", "structures") if sc.session.inputs_of(m) is None}      # T25 (SET-03, SET-04)
     try:
         if missing:
             sc.session.set_many(missing)

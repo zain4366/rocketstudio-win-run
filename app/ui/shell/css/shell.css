@@ -103,6 +103,7 @@ body.sidebar-overlay .app { padding-left: var(--sidebar-w-collapsed); }
 .input-col .card { border: 0; border-radius: 0; background: transparent; box-shadow: none; border-bottom: var(--bw) solid var(--border); }
 .input-col .card-head { padding: var(--s2) var(--s3) var(--s1) var(--s2); }
 .input-col .card-title { font-size: var(--fs-body); }
+.input-col .segmented { flex-wrap: wrap; }
 .input-col .card-body { padding: 0 var(--s4) var(--s3) var(--s5); gap: var(--s2); }
 .field.inline { display: grid; grid-template-columns: minmax(0, 1fr) minmax(calc(150px * var(--zoom)), 56%); align-items: center; column-gap: var(--s3); row-gap: 2px; }
 .field.inline .field-label { color: var(--text); font-weight: var(--fw-body); font-size: var(--fs-body); }
@@ -142,6 +143,8 @@ body.sidebar-overlay .app { padding-left: var(--sidebar-w-collapsed); }
   font-weight: var(--fw-label); white-space: nowrap; }
 .subtab:hover { color: var(--text); }
 .subtab[aria-selected="true"] { color: var(--text); border-bottom-color: var(--accent); }
+
+.sheet.unread > :not(.tab-error) { display: none; }
 
 /* ---------------------------------------------------------------- drawer (360 px; overlay below 1440 px) */
 .drawer { width: var(--drawer-w); flex: none; border-left: var(--bw) solid var(--border); background: var(--surface-1);
@@ -296,6 +299,18 @@ body.narrow .more-row { grid-template-columns: minmax(0, 1fr); }
 .drawing-title { font-size: var(--fs-caption); }
 .section-view { display: flex; flex-direction: column; gap: var(--s2); }
 .section .sec-grain, .xsec .xs-grain { fill: var(--drw-grain); stroke: var(--drw-grain-line); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+/* UX-SM7 (T21a): segments of another propellant in the hue of that propellant; the legend and the hover text name it */
+.prop-1 { --prop: var(--plot-1); } .prop-2 { --prop: var(--plot-3); } .prop-3 { --prop: var(--plot-4); } .prop-4 { --prop: var(--plot-5); }
+.prop-5 { --prop: var(--plot-6); } .prop-6 { --prop: var(--plot-7); } .prop-7 { --prop: var(--baseline); } .prop-8 { --prop: var(--text-muted); }
+.sec-seg[class*="prop-"], .prop-key[class*="prop-"]:not(.prop-0), .xsec-host[class*="prop-"], .xsec-big[class*="prop-"] {
+  --drw-grain: color-mix(in srgb, var(--prop, var(--plot-2)) 30%, var(--surface-2)); --drw-grain-line: color-mix(in srgb, var(--prop, var(--plot-2)) 75%, var(--text)); }
+.prop-legend { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); font-size: var(--fs-label); }
+.prop-key { display: inline-flex; align-items: center; gap: var(--s1); }
+.prop-key i { width: calc(14px * var(--zoom)); height: calc(14px * var(--zoom)); flex: none; background: var(--drw-grain); border: 1.5px solid var(--drw-grain-line); border-radius: 2px; }
+.add-propellant { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s1); }
+.prop-name .text-field, .seg-fields select.text-field { width: 100%; min-width: 0; }
+.prop-remove { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s2); }
+.prop-remove .btn[aria-disabled="true"] { color: var(--text-muted); border-style: dashed; }
 .section .sec-port, .xsec .xs-port { fill: var(--drw-port); stroke: var(--drw-grain-line); stroke-width: 1px; vector-effect: non-scaling-stroke; }
 .xsec .xs-inert { fill: var(--drw-inert); stroke: var(--drw-case-line); stroke-width: 1px; vector-effect: non-scaling-stroke; }
 .xsec .xs-inhibited, .section .sec-inhibited { fill: none; stroke: var(--drw-inhibit); stroke-width: 2.5px; vector-effect: non-scaling-stroke; }
