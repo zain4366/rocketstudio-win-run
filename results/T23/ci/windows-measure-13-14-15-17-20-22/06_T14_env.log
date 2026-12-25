@@ -1,0 +1,12 @@
+{
+ "source": "github-windows",
+ "python": "3.12.10",
+ "platform": "Windows-2025Server-10.0.26100-SP0",
+ "versions": {
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "pydantic": "2.14.3",
+  "pytest": "9.1.1"
+ },
+ "date": "2026-12-25T04:01:57"
+}
