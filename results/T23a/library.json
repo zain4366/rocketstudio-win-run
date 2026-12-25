@@ -1,0 +1,60 @@
+{
+ "source": "github-windows",
+ "code_hash": "28fec1236cb70caf533ae5a307d3d24d5b315dddb31248b088094f8eced726ad",
+ "date": "2026-12-25T04:04:58",
+ "origin": "the app's Download button",
+ "rockets": [
+  {
+   "rocket": "l1-generic-h",
+   "ranked": 342,
+   "fitting": 342,
+   "with_numbers": 317,
+   "too_weak": 24,
+   "other_reasons": [
+    "its file cannot be flown: the rocket is still climbing after 10 minutes"
+   ],
+   "failed_unexplained": [],
+   "seconds": 13.05837059999999,
+   "listed_by_the_app": 342
+  },
+  {
+   "rocket": "l2-generic-j",
+   "ranked": 591,
+   "fitting": 591,
+   "with_numbers": 505,
+   "too_weak": 84,
+   "other_reasons": [
+    "its file cannot be flown: the rocket is still climbing after 10 minutes"
+   ],
+   "failed_unexplained": [],
+   "seconds": 18.634796499999993,
+   "listed_by_the_app": 591
+  },
+  {
+   "rocket": "l3-generic-m",
+   "ranked": 924,
+   "fitting": 924,
+   "with_numbers": 678,
+   "too_weak": 246,
+   "other_reasons": [],
+   "failed_unexplained": [],
+   "seconds": 25.196912200000043,
+   "listed_by_the_app": 924
+  }
+ ],
+ "guard_catches": true,
+ "motors": 1076,
+ "connections_tried": 0,
+ "ci": {
+  "run_id": "51721134318",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "1794e1d097a6f49abc3966c1401af4e7e4af9e4e",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 26 Model 2 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "chosen by the libraries"
+ }
+}
