@@ -1,0 +1,62 @@
+........................................................................ [  5%]
+........................................................................ [ 11%]
+........................................................................ [ 16%]
+........................................................................ [ 22%]
+........................................................................ [ 27%]
+........................................................................ [ 33%]
+........................................................................ [ 38%]
+........................................................................ [ 44%]
+........................................................................ [ 50%]
+........................................................................ [ 55%]
+........................................................................ [ 61%]
+........................................................................ [ 66%]
+........................................................................ [ 72%]
+........................................................................ [ 77%]
+........................................................................ [ 83%]
+........................................................................ [ 88%]
+........................................................................ [ 94%]
+.......................................................................  [100%]
+============================== warnings summary ===============================
+engine/tests/unit/test_t23_control.py::test_target_apogee_is_held
+engine/tests/unit/test_t23_control.py::test_sensors_equal_rocketpys_own
+engine/tests/unit/test_t23a_calibrate.py::test_twice_the_drag_flies_lower_with_both_engines
+engine/tests/unit/test_t25_plugins.py::test_plugin_air_brake_is_the_built_in_one
+  D:\a\_temp\w\venv\Lib\site-packages\rocketpy\mathutils\_calc\polation_1d.py:119: RuntimeWarning: invalid value encountered in divide
+    self._slopes = np.diff(self._y) / np.diff(self._x)
+
+engine/tests/unit/test_t23_control.py::test_sensors_equal_rocketpys_own
+  D:\a\_temp\w\venv\Lib\site-packages\rocketpy\sensors\sensor.py:129: UserWarning: The Sensor class (and all its subclasses) is still under experimental development. Some features may be changed in future versions, although we will try to keep the changes to a minimum.
+    warnings.warn(
+
+engine/tests/unit/test_t23a_calibrate.py::test_twice_the_drag_flies_lower_with_both_engines
+  D:\a\_temp\w\venv\Lib\site-packages\rocketpy\mathutils\_calc\polation_1d.py:119: RuntimeWarning: divide by zero encountered in divide
+    self._slopes = np.diff(self._y) / np.diff(self._x)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================ slowest 25 durations =============================
+35.45s call     engine/tests/unit/test_mc_module.py::test_solve_cancel_resume_extend
+18.71s call     engine/tests/unit/test_t25_plugins.py::test_plugin_air_brake_is_the_built_in_one
+11.00s call     engine/tests/unit/test_t25_batch.py::test_the_command_line_writes_the_same_table
+10.04s call     engine/tests/unit/test_t25_batch.py::test_a_case_is_the_single_solve
+8.62s call     tools/t20/test_verify_T20.py::test_run_every_exported_column_has_a_unit_or_is_a_known_ratio
+8.52s call     engine/tests/unit/test_t23_control.py::test_sensors_equal_rocketpys_own
+8.42s call     engine/tests/unit/test_t25_plugins.py::test_trust_is_for_exact_bytes
+8.35s call     engine/tests/unit/test_t25_plugins.py::test_drag_thrust_and_wind_reach_the_flight
+7.97s call     engine/tests/unit/test_mc_module.py::test_read_time_checks
+7.82s call     engine/tests/unit/test_t25_batch.py::test_the_example_notebooks_run[02_parameter_study]
+7.14s call     engine/tests/unit/test_t23_control.py::test_target_apogee_is_held
+6.01s call     engine/tests/unit/test_t25_plugins.py::test_a_flight_with_plugins_can_be_cancelled
+5.75s call     engine/tests/unit/test_mc_module.py::test_stale_propagation
+5.32s call     engine/tests/unit/test_mc_module.py::test_field_on_a_project_without_a_site_stales_nothing
+5.27s call     engine/tests/unit/test_mc_module.py::test_project_files_stay_byte_identical
+5.12s call     engine/tests/unit/test_mc_module.py::test_failed_run_is_reported_and_left_out
+5.01s call     engine/tests/unit/test_hybrid_hazards_sizing.py::test_HYB_01_sizing_round_trip[n2o_pressurant]
+4.20s call     engine/tests/unit/test_api_t9_routes.py::test_cancel_within_200_ms_and_nothing_stored[solid.simulate-inputs0]
+3.93s call     engine/tests/unit/test_t25_batch.py::test_the_example_notebooks_run[01_first_flight]
+3.87s call     engine/tests/unit/test_t25_batch.py::test_a_report_from_the_command_line
+3.80s call     engine/tests/unit/test_t25_plugins.py::test_a_plugin_law_needs_brakes_and_only_one_moves_them
+3.79s call     engine/tests/unit/test_t25_plugins.py::test_a_looping_plugin_is_stopped[holds_interpreter]
+3.72s call     engine/tests/unit/test_api_t9_routes.py::test_solid_simulate_runs_in_the_engine_worker_and_stores_the_result
+3.59s call     engine/tests/unit/test_t24_api.py::test_vehicle_for_an_apogee_is_a_job
+3.15s call     engine/tests/unit/test_t25_plugins.py::test_failure_modes_fly_with_the_plugin
+1295 passed, 1 deselected, 6 warnings in 394.32s (0:06:34)
