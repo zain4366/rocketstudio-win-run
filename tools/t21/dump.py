@@ -16,13 +16,21 @@ def canon(x) -> str:
     return json.dumps(x, sort_keys=True, separators=(",", ":"), allow_nan=True, default=str)
 
 
+LATER_BLOCKS = ("by_segment",)       # whole blocks a later task added to a motor's result: T21a (SOL-14, SOL-15)
+
+
+def without_later_blocks(values: dict) -> dict:
+    """A solved motor without the blocks that did not exist before T21. Everything the code before T21 gave stays: every number and every text."""
+    return {k: v for k, v in values.items() if k not in LATER_BLOCKS}
+
+
 def solid(path: str) -> dict:
     from rocketstudio.solid import checks
     out = {}
     for c in json.loads(open(path, encoding="utf-8").read()):
         try:
             v = checks.solve(c["inputs"], c.get("settings") or {}).values
-            out[c["name"]] = hashlib.sha256(canon(v).encode()).hexdigest()
+            out[c["name"]] = hashlib.sha256(canon(without_later_blocks(v)).encode()).hexdigest()
         except Exception as exc:  # noqa: BLE001 - recorded, compared as text
             out[c["name"]] = f"error: {type(exc).__name__}: {exc}"[:300]
     return out

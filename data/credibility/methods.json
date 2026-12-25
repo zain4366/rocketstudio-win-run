@@ -622,6 +622,35 @@
       "notes": "Screening only: the ratio is reported, chamber pressure is not corrected (SOL-06)."
     },
     {
+      "method_id": "solid.ballistics.mixture",
+      "title": "Solid motor: segments of different propellants in one chamber",
+      "module": "solid",
+      "kind": "estimate",
+      "reference": "Conservation of mass and energy for ideal gas streams of constant heat capacity mixed by mass flow, no reaction between them; each propellant burns by its own law at the common pressure (ADR-026 decision 4)",
+      "verification": [
+        "V-SOL-14",
+        "verify_T21a S1",
+        "verify_T21a S2",
+        "verify_T21a S3"
+      ],
+      "validation": [],
+      "notes": "Compared with a separate solution written outside the engine; no published firing of a motor with two propellants that gives both propellants' data was found."
+    },
+    {
+      "method_id": "solid.core_mach",
+      "title": "Core Mach number of a grain segment and its guidance alert",
+      "module": "solid",
+      "kind": "estimate",
+      "reference": "Isentropic area-Mach relation at the aft end of each segment; limits 0.50 and 0.70 from C. E. Rogers, High Power Rocketry 36(1), January 2005 (editable)",
+      "verification": [
+        "V-SOL-15",
+        "verify_T21a M1",
+        "verify_T21a M2"
+      ],
+      "validation": [],
+      "notes": "One-dimensional and quasi-steady, from the end of ignition to web burnout. The alert is guidance, not a rule."
+    },
+    {
       "method_id": "solid.case.retention",
       "title": "Case wall and closure retention screening",
       "module": "solid",

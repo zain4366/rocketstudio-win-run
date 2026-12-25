@@ -1,12 +1,13 @@
-// Solid Motor page (T9; UI_SPEC 5.4; UX-SM1 to SM4, SM6; SOL-*). The T6 layout: page header with
+// Solid Motor page (T9, T21a; UI_SPEC 5.4; UX-SM1 to SM4, SM6 to SM9; SOL-*). The T6 layout: page header with
 // state, input sheet on the left, results drawing sheet on the right.
-//   Define     segment cards with a live cross-section each (UX-SM1), motor section to scale with
+//   Define     propellants (one, or one per segment: UX-SM7, T21a), segment cards with a live cross-section each (UX-SM1), motor section to scale with
 //              dimensions on hover (UX-SM2), grain definition or sizing targets
 //   Review     KPI row, class card, peak-pressure card, linked thrust and chamber-pressure plots
 //              with event markers, targets table in sizing mode, labels and warnings (UX-SM3)
 //   Burnback   the burning fronts the solver stored, coloured by time, slider and play; burning
 //              area and Kn against web (UX-SM4)
-//   Port flow  arrives in T29 (UX-SM5); says so and points to what exists today
+//   Port flow  core Mach number, port-to-throat ratio and mass flux of every segment, with the core
+//              Mach alert (UX-SM9, T21a); the CFD viewer joins in T29 (UX-SM5)
 //   Drawings   section and port drawings with title blocks, DXF and motor-file export (UX-SM6)
 // Every motor number comes from rocketstudio.solid through the sidecar (GET /v1/solid/*); the
 // page computes none. Simulate and Size are the cancellable jobs solid.simulate and solid.size.
@@ -26,6 +27,7 @@ import { defineTab } from "./solid_define.js";
 import { reviewTab } from "./solid_review.js";
 import { burnbackTab } from "./solid_burnback.js";
 import { drawingsTab } from "./solid_drawings.js";
+import { isRaised, portFlowTab } from "./solid_portflow.js";
 
 const isMotor = (inp) => !!(inp && typeof inp === "object" && inp.propellant && typeof inp.propellant === "object");
 
@@ -60,11 +62,8 @@ export function solidPage(id, p) {
   const review = reviewTab(ctx);
   const burnback = burnbackTab(ctx);
   const drawings = drawingsTab(ctx);
-  const tabs = { Define: define, Review: review, Burnback: burnback, Drawings: drawings };
-
-  sheets["Port flow"].append(emptyState({ iconName: "wind",
-    text: "Flow along the port (Mach number, mass flux and erosive burning by station) arrives in T29. Today the Review tab reports the highest port Mach number, the port-to-throat ratio and the erosive screening.",
-    action: "Open Review", onAction: () => ctx.go("Review") }));
+  const portflow = portFlowTab(ctx);
+  const tabs = { Define: define, Review: review, Burnback: burnback, "Port flow": portflow, Drawings: drawings };
 
   // ------------------------------------------------------------------ state
   function renderBadges(st) {
@@ -73,11 +72,12 @@ export function solidPage(id, p) {
     if (s) stateRow.append(stateBadge(s));
     const stale = (st && ((st.modules.solid || {}).why || []).map((w) => ({ severity: "note", what: `solid: ${w}`, why: "the stale graph compares the inputs a result used with the inputs now" }))) || [];
     const own = (S.kind === "motor" ? S.warnings : []).map((w) => ({ severity: "warning", what: w, why: "reported by the solid motor solver" }));
-    const warn = [...own, ...stale];
+    const core = S.kind === "motor" && isRaised(S.coreMach) ? [{ severity: "warning", what: S.coreMach.text, why: `${S.coreMach.guidance}; the Port flow tab shows it over the burn` }] : [];
+    const warn = [...own, ...core, ...stale];
     stateRow.append(pageWarnings(id, warn.length, () => openDrawer("warnings", warningsPanel({ warnings: warn,
       methods: ["Quasi-steady internal ballistics with burn rate a p^n by pressure range (rocketstudio.solid)",
         "Burnback: closed forms where they exist, else a fast-marching map", "Solve states from the stale graph (input hashes)"],
-      leftOut: ["flow along the port (T29)", "erosive burning correction (screening only)", "ignition transient detail", "nozzle erosion with time"] }))));
+      leftOut: ["flow inside the port (CFD, T29); the core Mach number is one-dimensional", "erosive burning correction (screening only)", "ignition transient detail", "nozzle erosion with time"] }))));
     // Define shows the inputs as they are now, so it is never dimmed; the result tabs are.
     frame.el.querySelector(".results").classList.toggle("stale", s === "stale" && (S.kind === "placeholder" || S.tab !== "Define"));
   }
@@ -92,7 +92,7 @@ export function solidPage(id, p) {
           S.kind = "motor";
           if (await commit("Motor definition started from the example")) define.renderInputs();
         } }));
-    for (const t of ["Review", "Burnback", "Drawings"]) {
+    for (const t of ["Review", "Burnback", "Port flow", "Drawings"]) {
       sheets[t].replaceChildren(emptyState({ iconName: p.icon, text: "No motor definition in this project yet.", action: "Open Define", onAction: () => ctx.go("Define") }));
     }
     generic.render();
@@ -131,7 +131,7 @@ export function solidPage(id, p) {
       for (const t of Object.values(tabs)) t.dirty = true;
       // the header's warning count, whichever tab is open (the Review tab reuses this answer)
       S.reviewP = api.get("/v1/solid/review").catch(() => null);
-      S.reviewP.then((v) => { if (v && S.reviewP) { S.warnings = v.warnings || []; renderBadges(project.status); } });
+      S.reviewP.then((v) => { if (v && S.reviewP) { S.warnings = v.warnings || []; S.coreMach = v.core_mach; renderBadges(project.status); } });
     }
     await showCurrent(st);
     renderBadges(st);
@@ -186,6 +186,6 @@ export function solidPage(id, p) {
     .then(([d, lib]) => { S.defs = d; S.lib = lib; pg.onState(project.status); renderTopbar(); })
     .catch((e) => { inputsHost.replaceChildren(banner("error", `The solid motor data could not be read: ${errText(e)}`)); });
   // test hooks for the end-to-end run (same origin only)
-  pg.test = { state: S, define, review, burnback, drawings, reload: () => { lastKey = ""; return onState(project.status); } };
+  pg.test = { state: S, define, review, burnback, portflow, drawings, reload: () => { lastKey = ""; return onState(project.status); } };
   return pg;
 }
