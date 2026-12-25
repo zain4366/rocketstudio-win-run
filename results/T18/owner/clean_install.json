@@ -1,0 +1,148 @@
+{
+ "source": "github-actions",
+ "date": "2026-12-25T04:40:09",
+ "account": "UAVKIhYwKeeH",
+ "code_hash": "bb33bee22a851ade0632e2827e8b31cad7d3ca51d30e52d844a1bb45a5a5c926",
+ "installer": "build/T2/installer/<APP_NAME>_0.5.0_x64-setup.exe",
+ "installer_sha256": "e658bca865c21f1f4840772207635da89223bfd995dbae915b7cbb3db32c190a",
+ "install_dir": "C:\\Users\\runneradmin\\AppData\\Local\\Programs\\rocketstudio-T18-clean",
+ "fresh_folder": true,
+ "install_seconds": 26.2,
+ "app_data_absent_before": true,
+ "dev_paths_in_env": [],
+ "warmup": {
+  "ran_at": "install",
+  "date_utc": "2026-12-25T04:38:38Z",
+  "imports": {
+   "numpy": 0.046,
+   "scipy": 0.008,
+   "scipy.integrate": 0.334,
+   "scipy.interpolate": 0.033,
+   "pydantic": 0.023,
+   "matplotlib": 0.077,
+   "matplotlib.font_manager": 3.737,
+   "matplotlib.pyplot": 0.246,
+   "netCDF4": 0.025,
+   "cftime": 0.0,
+   "rocketpy": 0.4,
+   "cea": 0.004,
+   "reportlab.platypus": 0.07,
+   "reportlab.pdfbase.ttfonts": 0.0,
+   "yaml": 0.013,
+   "skfmm": 0.002,
+   "rocketstudio.flight.module": 0.073,
+   "rocketstudio.solid.motor": 0.016,
+   "rocketstudio.reports.pdf": 0.009,
+   "rocketstudio.aero.barrowman": 0.01
+  },
+  "failed": [],
+  "frozen": true,
+  "executable": "C:\\Users\\runneradmin\\AppData\\Local\\Programs\\rocketstudio-T18-clean\\sidecar\\rocketstudio-sidecar.exe",
+  "mplconfigdir": "C:\\Users\\runneradmin\\AppData\\Local\\dev.rocketstudio.desktop\\mplconfig",
+  "font_cache_s": 0.002,
+  "font_cache_files": [
+   "fontlist-v3.11.0.json"
+  ],
+  "font_cache_dir": "C:\\Users\\runneradmin\\AppData\\Local\\dev.rocketstudio.desktop\\mplconfig",
+  "seconds": 5.129
+ },
+ "engines_ready_s": {
+  "thermo": 0.721,
+  "flight": 1.788
+ },
+ "sidecar_frozen": true,
+ "ui_bundled": true,
+ "sidecar_executable": "C:\\Users\\runneradmin\\AppData\\Local\\Programs\\rocketstudio-T18-clean\\sidecar\\rocketstudio-sidecar.exe",
+ "ui_dir": "C:\\Users\\runneradmin\\AppData\\Local\\Programs\\rocketstudio-T18-clean\\sidecar\\_internal\\ui",
+ "examples": {
+  "l1-generic-h": {
+   "jobs": {
+    "flight": "done",
+    "recovery": "done"
+   },
+   "values": 214,
+   "max_rel": 0,
+   "worst": null,
+   "bad": [],
+   "missing": [],
+   "extra": [],
+   "equal_golden": true
+  },
+  "l2-generic-j": {
+   "jobs": {
+    "flight": "done",
+    "recovery": "done"
+   },
+   "values": 218,
+   "max_rel": 0,
+   "worst": null,
+   "bad": [],
+   "missing": [],
+   "extra": [],
+   "equal_golden": true
+  },
+  "l3-generic-m": {
+   "jobs": {
+    "flight": "done",
+    "recovery": "done"
+   },
+   "values": 218,
+   "max_rel": 0,
+   "worst": null,
+   "bad": [],
+   "missing": [],
+   "extra": [],
+   "equal_golden": true
+  },
+  "knsb-dual-deploy": {
+   "jobs": {
+    "solid": "done",
+    "flight": "done",
+    "recovery": "done"
+   },
+   "values": 325,
+   "max_rel": 0,
+   "worst": null,
+   "bad": [],
+   "missing": [],
+   "extra": [],
+   "equal_golden": true
+  },
+  "rocketpy-valetudo": {
+   "jobs": {
+    "flight": "done",
+    "recovery": "done"
+   },
+   "values": 214,
+   "max_rel": 0,
+   "worst": null,
+   "bad": [],
+   "missing": [],
+   "extra": [],
+   "equal_golden": true
+  }
+ },
+ "pdf_sha256": "d174b49c84edec5d07c3202c9fa7b2c930cafcbfe168847d77cbdc91a5039c33",
+ "bundled_motors": {
+  "online_enabled": false,
+  "downloaded_files": 0,
+  "snapshot": null,
+  "listed": 0,
+  "flight": null,
+  "errors": [],
+  "total": 3,
+  "state": "no snapshot in this build"
+ },
+ "errors": [],
+ "ci": {
+  "run_id": "51721134318",
+  "run_attempt": "1",
+  "commit": "1794e1d097a6f49abc3966c1401af4e7e4af9e4e",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD EPYC 9V74 80-Core Processor                ",
+  "maths_code_path": "the laptop's (OPENBLAS_CORETYPE=Haswell, NumPy AVX-512 off); raw/native_cpu_check.json has the examples without these",
+  "keyboard": "operating-system keystrokes sent by tools/ci/keyboard_driver.ps1"
+ }
+}

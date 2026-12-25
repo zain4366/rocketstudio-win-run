@@ -1,0 +1,97 @@
+{
+ "source": "github-actions",
+ "date": "2026-12-25T04:40:09",
+ "account": "UAVKIhYwKeeH",
+ "code_hash": "bb33bee22a851ade0632e2827e8b31cad7d3ca51d30e52d844a1bb45a5a5c926",
+ "pointer_events": 0,
+ "key_events": 99,
+ "steps_done": [
+  "open_example",
+  "solve_motor",
+  "design",
+  "flight",
+  "pdf"
+ ],
+ "pointer_detail": {},
+ "events": [
+  {
+   "t_ms": 16273,
+   "step": "open_example",
+   "note": "knsb-dual-deploy"
+  },
+  {
+   "t_ms": 20504,
+   "step": "solve_motor",
+   "note": "solid"
+  },
+  {
+   "t_ms": 22758,
+   "step": "design",
+   "note": "Rocket Designer shown with the solved motor"
+  },
+  {
+   "t_ms": 31065,
+   "step": "flight",
+   "note": "flight solved"
+  },
+  {
+   "t_ms": 35791,
+   "step": "pdf",
+   "note": "KNSB_motor_with_dual_deployment_flight.pdf"
+  }
+ ],
+ "pdf": "keyboard_walkthrough.pdf",
+ "pdf_sha256": "27ddbf685617b4974069e37e7898708ba018bef3a5e3e2e57e47488395b02b25",
+ "cursor": [
+  {
+   "parked": true,
+   "x": 960,
+   "y": 1056,
+   "before": {
+    "y": 540,
+    "x": 960
+   },
+   "inside_before": false,
+   "process": "",
+   "windows": [],
+   "reason": "moved to the taskbar (bottom)"
+  },
+  {
+   "parked": true,
+   "x": 960,
+   "y": 1056,
+   "before": {
+    "y": 1056,
+    "x": 960
+   },
+   "inside_before": false,
+   "process": "rocketstudio",
+   "windows": [
+    {
+     "left": 78,
+     "right": 1534,
+     "bottom": 977,
+     "top": 78
+    },
+    {
+     "left": 0,
+     "right": 16,
+     "bottom": 16,
+     "top": 0
+    }
+   ],
+   "reason": "the cursor is already away from the app window; not moved"
+  }
+ ],
+ "ci": {
+  "run_id": "51721134318",
+  "run_attempt": "1",
+  "commit": "1794e1d097a6f49abc3966c1401af4e7e4af9e4e",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD EPYC 9V74 80-Core Processor                ",
+  "maths_code_path": "the laptop's (OPENBLAS_CORETYPE=Haswell, NumPy AVX-512 off); raw/native_cpu_check.json has the examples without these",
+  "keyboard": "operating-system keystrokes sent by tools/ci/keyboard_driver.ps1"
+ }
+}
