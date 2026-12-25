@@ -1,0 +1,158 @@
+{
+ "source": "github-windows-openmotor",
+ "code_hash": "3b7bc7c8fa5293d2d9ad54612745b1e577bff112fbe4d9a38de312fb10e9b823",
+ "date": "2026-12-25T04:02:28",
+ "bundled": false,
+ "openmotor_commit": "dcc7fd62045d55036451b833f60e16a786f4685d",
+ "openmotor_python": "3.12.10",
+ "method": "divergence 0 in both, openMotor's fixed thrust factors as our nozzle efficiency, classic quasi-steady, openMotor's burnout threshold, map size and erosion coefficient from the file",
+ "motors": [
+  {
+   "file": "bates_knsb.ric",
+   "ours": {
+    "pc_max_Pa": 5022280.677384581,
+    "it_Ns": 2911.6368535878764,
+    "burn_time_s": 3.105302275480224,
+    "propellant_mass_kg": 2.2300393604179156
+   },
+   "openmotor": {
+    "pc_max_Pa": 5022280.424105658,
+    "it_Ns": 2934.4477907730893,
+    "burn_time_s": 3.114999999999956,
+    "propellant_mass_kg": 2.2300393604179156
+   },
+   "rel": {
+    "pc_max": 5.043105955060412e-08,
+    "it": -0.007773502482115502,
+    "burn_time": -0.0031132341957406107,
+    "propellant_mass": 0.0
+   },
+   "openmotor_errors": [],
+   "settings": {
+    "burn_end_fraction": 0.001,
+    "map_size": 750,
+    "transients": false
+   }
+  },
+  {
+   "file": "finocyl_apcp.ric",
+   "ours": {
+    "pc_max_Pa": 6154236.161450463,
+    "it_Ns": 4079.7479927626255,
+    "burn_time_s": 2.121164096115147,
+    "propellant_mass_kg": 1.9223118174196117
+   },
+   "openmotor": {
+    "pc_max_Pa": 6066552.634768901,
+    "it_Ns": 4025.0625394736485,
+    "burn_time_s": 2.1099999999999772,
+    "propellant_mass_kg": 1.917463172354666
+   },
+   "rel": {
+    "pc_max": 0.014453600250499132,
+    "it": 0.013586236922452422,
+    "burn_time": 0.0052910408128765685,
+    "propellant_mass": 0.0025286770222510135
+   },
+   "openmotor_errors": [],
+   "settings": {
+    "burn_end_fraction": 0.001,
+    "map_size": 750,
+    "transients": false
+   }
+  },
+  {
+   "file": "moon_apcp.ric",
+   "ours": {
+    "pc_max_Pa": 6321035.99029906,
+    "it_Ns": 4225.219851761878,
+    "burn_time_s": 5.3933934197613365,
+    "propellant_mass_kg": 2.0682726870507486
+   },
+   "openmotor": {
+    "pc_max_Pa": 6186174.124023906,
+    "it_Ns": 4192.803713315597,
+    "burn_time_s": 5.3799999999999075,
+    "propellant_mass_kg": 2.062594918457823
+   },
+   "rel": {
+    "pc_max": 0.0218005286581604,
+    "it": 0.007731375151985631,
+    "burn_time": 0.0024894832270314637,
+    "propellant_mass": 0.0027527308159815966
+   },
+   "openmotor_errors": [],
+   "settings": {
+    "burn_end_fraction": 0.001,
+    "map_size": 750,
+    "transients": false
+   }
+  },
+  {
+   "file": "bates_knsb_erosion.ric",
+   "ours": {
+    "pc_max_Pa": 4155285.996881783,
+    "it_Ns": 2832.2958459571746,
+    "burn_time_s": 3.3500641617391143,
+    "propellant_mass_kg": 2.2300393604179156
+   },
+   "openmotor": {
+    "pc_max_Pa": 4159810.3457657867,
+    "it_Ns": 2862.787474628334,
+    "burn_time_s": 3.3699999999999504,
+    "propellant_mass_kg": 2.2300393604179156
+   },
+   "rel": {
+    "pc_max": -0.0010876334515127484,
+    "it": -0.010651027692902049,
+    "burn_time": -0.005915679009150243,
+    "propellant_mass": 0.0
+   },
+   "openmotor_errors": [],
+   "settings": {
+    "burn_end_fraction": 0.001,
+    "map_size": 750,
+    "transients": false
+   }
+  },
+  {
+   "file": "finocyl_apcp_erosion.ric",
+   "ours": {
+    "pc_max_Pa": 5604286.979455935,
+    "it_Ns": 4046.64236359609,
+    "burn_time_s": 2.1753588497120595,
+    "propellant_mass_kg": 1.9223118174196117
+   },
+   "openmotor": {
+    "pc_max_Pa": 5596033.579956486,
+    "it_Ns": 3995.1250474510502,
+    "burn_time_s": 2.164999999999976,
+    "propellant_mass_kg": 1.917463172354666
+   },
+   "rel": {
+    "pc_max": 0.0014748659709638012,
+    "it": 0.01289504471904035,
+    "burn_time": 0.004784688088722122,
+    "propellant_mass": 0.0025286770222510135
+   },
+   "openmotor_errors": [],
+   "settings": {
+    "burn_end_fraction": 0.001,
+    "map_size": 750,
+    "transients": false
+   }
+  }
+ ],
+ "ci": {
+  "run_id": "51721134318",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "1794e1d097a6f49abc3966c1401af4e7e4af9e4e",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}

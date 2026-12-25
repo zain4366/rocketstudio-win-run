@@ -1,0 +1,66 @@
+{
+ "openmotor_commit": "dcc7fd62045d55036451b833f60e16a786f4685d",
+ "python": "3.12.10",
+ "motors": [
+  {
+   "file": "bates_knsb_erosion.ric",
+   "seconds": 0.2730880999999954,
+   "errors": [],
+   "pc_max_Pa": 4159810.3457657867,
+   "it_Ns": 2862.787474628334,
+   "burn_time_s": 3.3699999999999504,
+   "propellant_mass_kg": 2.2300393604179156,
+   "isp_s": 130.9049003351035,
+   "pc_average_Pa": 3339905.2645087396,
+   "factors": {
+    "efficiency": 0.95,
+    "throat_aspect": 0.98334,
+    "skin": 0.99,
+    "cf_ideal_at_average_pressure": 1.5064490761563738,
+    "delivered_factor": 0.9310324288362714
+   },
+   "config": {
+    "burnoutThrustThres": 0.1,
+    "mapDim": 750,
+    "timestep": 0.005,
+    "ambPressure": 101325.0
+   }
+  },
+  {
+   "file": "finocyl_apcp_erosion.ric",
+   "seconds": 1.0059193000000164,
+   "errors": [],
+   "pc_max_Pa": 5596033.579956486,
+   "it_Ns": 3995.1250474510502,
+   "burn_time_s": 2.164999999999976,
+   "propellant_mass_kg": 1.917463172354666,
+   "isp_s": 212.4626872889175,
+   "pc_average_Pa": 4292336.031571584,
+   "factors": {
+    "efficiency": 0.95,
+    "throat_aspect": 0.98334,
+    "skin": 0.99,
+    "cf_ideal_at_average_pressure": 1.519925082982888,
+    "delivered_factor": 0.9309774479298139
+   },
+   "config": {
+    "burnoutThrustThres": 0.1,
+    "mapDim": 750,
+    "timestep": 0.005,
+    "ambPressure": 101325.0
+   }
+  }
+ ],
+ "ci": {
+  "run_id": "51721134318",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "1794e1d097a6f49abc3966c1401af4e7e4af9e4e",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
