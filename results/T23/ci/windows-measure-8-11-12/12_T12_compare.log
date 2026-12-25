@@ -1,0 +1,74 @@
+3D printable nose cone and fins.or CP -0.000 %L  margin -0.001 cal
+A simple model rocket.ork          CP -0.000 %L  margin -0.001 cal
+ARC payload rocket.ork             CP +0.003 %L  margin 0.001 cal
+Airstart timing.ork                CP +0.010 %L  margin 0.001 cal
+Base drag hack (short-wide).ork    CP +0.040 %L  margin 0.003 cal
+Chute release.ork                  CP -0.000 %L  margin -0.017 cal
+Clustered motors.ork               CP +0.013 %L  margin 0.001 cal
+Deployable payload.ork             CP +0.011 %L  margin 0.003 cal
+Dual parachute deployment.ork      CP +0.003 %L  margin 0.001 cal
+Parallel booster staging.ork       CP +0.002 %L  margin 0.0 cal
+Pods--airframes and winglets.ork   CP +0.287 %L  margin 0.039 cal
+Pods--powered with recovery deploy CP +0.021 %L  margin 0.018 cal
+Simulation extensions.ork          CP +0.020 %L  margin -0.0 cal
+Simulation scripting.ork           CP +0.020 %L  margin -0.0 cal
+Three stage low power rocket.ork   CP +0.016 %L  margin 0.002 cal
+Tube fin rocket.ork                CP -5.273 %L  margin -1.227 cal
+Two stage high power rocket.ork    CP +0.002 %L  margin 0.0 cal
+3D printable nose cone and fins.or [[A8-3]] Cd ours 0.807 OR 0.767 (+5.3 %)
+3D printable nose cone and fins.or [[B6-4]] Cd ours 0.807 OR 0.767 (+5.3 %)
+3D printable nose cone and fins.or [[C6-3]] Cd ours 0.807 OR 0.767 (+5.3 %)
+3D printable nose cone and fins.or [[C6-5]] Cd ours 0.807 OR 0.767 (+5.3 %)
+3D printable nose cone and fins.or [[C6-7]] Cd ours 0.807 OR 0.767 (+5.3 %)
+A simple model rocket.ork          [[A8-3]] Cd ours 0.681 OR 0.634 (+7.4 %)
+A simple model rocket.ork          [[B4-4]] Cd ours 0.681 OR 0.634 (+7.4 %)
+A simple model rocket.ork          [[C6-3]] Cd ours 0.681 OR 0.634 (+7.4 %)
+A simple model rocket.ork          [[C6-5]] Cd ours 0.681 OR 0.634 (+7.4 %)
+A simple model rocket.ork          [[C6-7]] Cd ours 0.681 OR 0.634 (+7.4 %)
+ARC payload rocket.ork             [[None; F50T-9]] Cd ours 0.665 OR 0.663 (+0.4 %)
+Airstart timing.ork                [[3× I211W-P, K] Cd ours 0.360 OR 0.358 (+0.5 %)
+Airstart timing.ork                [Airstart @2s] Cd ours 0.360 OR 0.358 (+0.5 %)
+Airstart timing.ork                [Airstart @1s] Cd ours 0.360 OR 0.358 (+0.5 %)
+Airstart timing.ork                [airstart @4s] Cd ours 0.360 OR 0.358 (+0.5 %)
+Airstart timing.ork                [airstart @6s] Cd ours 0.360 OR 0.358 (+0.5 %)
+Base drag hack (short-wide).ork    [[No motors]] Cd ours 0.280 OR 0.274 (+2.2 %)
+Base drag hack (short-wide).ork    [[C11-5]] Cd ours 0.280 OR 0.274 (+2.2 %)
+Base drag hack (short-wide).ork    [[D12-3]] Cd ours 0.280 OR 0.274 (+2.2 %)
+Base drag hack (short-wide).ork    [[E12-4]] Cd ours 0.280 OR 0.274 (+2.2 %)
+Chute release.ork                  [[G40W-7]] Cd ours 0.572 OR 0.536 (+6.8 %)
+Chute release.ork                  [[G80T-10]] Cd ours 0.572 OR 0.536 (+6.8 %)
+Clustered motors.ork               [[4× A8-3]] Cd ours 0.656 OR 0.624 (+5.1 %)
+Clustered motors.ork               [[4× B4-4]] Cd ours 0.656 OR 0.624 (+5.1 %)
+Clustered motors.ork               [[4× C6-3]] Cd ours 0.656 OR 0.624 (+5.1 %)
+Clustered motors.ork               [[4× C6-5]] Cd ours 0.656 OR 0.624 (+5.1 %)
+Clustered motors.ork               [[4× C6-7]] Cd ours 0.656 OR 0.624 (+5.1 %)
+Deployable payload.ork             [[None; A8-3]] Cd ours 0.709 OR 0.668 (+6.2 %)
+Deployable payload.ork             [[None; B4-4]] Cd ours 0.709 OR 0.668 (+6.2 %)
+Deployable payload.ork             [[None; C6-3]] Cd ours 0.709 OR 0.668 (+6.2 %)
+Deployable payload.ork             [[None; C6-5]] Cd ours 0.709 OR 0.668 (+6.2 %)
+Deployable payload.ork             [[None; C6-7]] Cd ours 0.709 OR 0.668 (+6.2 %)
+Dual parachute deployment.ork      [[H669N-P]] Cd ours 0.866 OR 0.815 (+6.3 %)
+Dual parachute deployment.ork      [[H242T-P]] Cd ours 0.866 OR 0.815 (+6.3 %)
+Dual parachute deployment.ork      [[J570W-P]] Cd ours 0.866 OR 0.815 (+6.3 %)
+Dual parachute deployment.ork      [[H999N-P]] Cd ours 0.866 OR 0.815 (+6.3 %)
+Dual parachute deployment.ork      [[I1299N-P]] Cd ours 0.866 OR 0.815 (+6.3 %)
+Dual parachute deployment.ork      [[G64W-P]] Cd ours 0.866 OR 0.815 (+6.3 %)
+Parallel booster staging.ork       [[I115W-10; 2× ] Cd ours 1.670 OR 1.618 (+3.2 %)
+Parallel booster staging.ork       [[I115W-10; Non] Cd ours 1.670 OR 1.618 (+3.2 %)
+Pods--airframes and winglets.ork   [[A8-3]] Cd ours 0.831 OR 0.818 (+1.6 %)
+Pods--airframes and winglets.ork   [[B6-4]] Cd ours 0.831 OR 0.818 (+1.6 %)
+Pods--airframes and winglets.ork   [[C6-5]] Cd ours 0.831 OR 0.818 (+1.6 %)
+Pods--airframes and winglets.ork   [[C12-6]] Cd ours 0.831 OR 0.818 (+1.6 %)
+Pods--airframes and winglets.ork   [[D16-6]] Cd ours 0.831 OR 0.818 (+1.6 %)
+Pods--powered with recovery deploy [[C6-7; 2× A3-4] Cd ours 1.296 OR 1.281 (+1.2 %)
+Pods--powered with recovery deploy [[C6-7; B6-0]] Cd ours 1.296 OR 1.281 (+1.2 %)
+Pods--powered with recovery deploy [[C6-5; None]] Cd ours 1.296 OR 1.281 (+1.2 %)
+Pods--powered with recovery deploy [[None; 2× A10-] Cd ours 1.296 OR 1.281 (+1.2 %)
+Simulation extensions.ork          [[2800CC172L-L5] Cd ours 0.567 OR 0.565 (+0.4 %)
+Simulation scripting.ork           [[2800CC172L-L5] Cd ours 0.567 OR 0.565 (+0.4 %)
+Three stage low power rocket.ork   [[A8-5; B6-0; B] Cd ours 1.266 OR 1.187 (+6.7 %)
+Three stage low power rocket.ork   [[C6-5; B6-0; B] Cd ours 1.266 OR 1.187 (+6.7 %)
+Three stage low power rocket.ork   [[C6-7; C6-0; C] Cd ours 1.266 OR 1.187 (+6.7 %)
+Tube fin rocket.ork                [[D12-7]] Cd ours 1.670 OR 1.781 (-6.3 %)
+Two stage high power rocket.ork    [[H148R-0; H148] Cd ours 0.926 OR 0.895 (+3.5 %)
+Two stage high power rocket.ork    [[I59WN-P; I357] Cd ours 0.926 OR 0.895 (+3.5 %)

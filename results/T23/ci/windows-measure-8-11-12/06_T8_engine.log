@@ -1,0 +1,41 @@
+-- kn_analytic
+   1.2 s
+-- own_fmm
+   8.2 s
+-- convergence
+   34.0 s
+-- impulse
+   0.6 s
+-- hand_calc
+   0.0 s
+-- grains
+   2.3 s
+-- ballistics
+   0.5 s
+-- erosive_temperature
+   0.2 s
+-- case
+   0.1 s
+-- sizing
+   0.3 s
+-- files
+   1.1 s
+-- ric
+   18.1 s
+-- fuzz
+   9.9 s
+-- thermo_source
+   0.3 s
+-- project
+   6.8 s
+-- cancel
+   10.6 s
+-- golden
+   V-SOL-01: reference pass (3 values, worst Rod and tube 75/50/30 0.080% of 0.50% allowed); golden pass max rel 0
+   V-SOL-02: reference pass (10 values, worst nakka-kn350-knsb chamber pressure, Pa 0.418% of 1.00% allowed); golden pass max rel 0
+   V-SOL-03: reference pass (8 values, worst Rod and tube transients on 0.132% of 0.50% allowed); golden pass max rel 0
+   V-SOL-12: reference pass (rate 0 bit for bit; constant-rate area 1.8e-16 (<= 1e-09); noise-free inversion 2.1e-11 (<= 0.0001)); golden pass max rel 0
+   V-SOL-14: reference pass (31 values, worst three_propellants pc_max_Pa 0.000% of 0.50% allowed); golden pass max rel 1.69e-16
+   V-SOL-15: reference pass (8 values, worst printed area ratio at Mach 0.5 0.273% of 0.37% allowed); golden pass max rel 0
+   4.5 s
+engine: 0 parts failed (none); 99 s

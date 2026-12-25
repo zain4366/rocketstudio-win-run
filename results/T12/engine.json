@@ -1,0 +1,1176 @@
+{
+ "source": "github-windows",
+ "date": "2026-12-25T04:04:55",
+ "code_hash": "4c71782dc08bf335d407f76f4a8de5f63d1ec2b7a728f091041f7eab65d45f16",
+ "barrowman_example": {
+  "case": "V-AERO-01",
+  "rows": [
+   {
+    "example": "ARCON-HI booster + sustainer",
+    "page": "pp. 27-30",
+    "ours_cp": 20.80314078413613,
+    "printed_cp": 20.8,
+    "ours_cna": 96.16293115113946,
+    "printed_cna": 96.2,
+    "length_in": 24.0,
+    "err_rel_length": 0.00013086600567202566,
+    "cna_rel": -0.0003853310692364075
+   },
+   {
+    "example": "ARCON-HI sustainer alone",
+    "page": "pp. 27-30",
+    "ours_cp": 17.845001907610364,
+    "printed_cp": 17.9,
+    "ours_cna": 32.257002028743656,
+    "printed_cna": 32.2,
+    "length_in": 20.0,
+    "err_rel_length": -0.0027499046194817468,
+    "cna_rel": 0.001770249339865014
+   },
+   {
+    "example": "Recruiter",
+    "page": "pp. 23-26",
+    "ours_cp": 15.679211961781592,
+    "printed_cp": 15.6,
+    "ours_cna": 36.59823421580051,
+    "printed_cna": 35.4,
+    "length_in": 18.0,
+    "err_rel_length": 0.004400664543421782,
+    "cna_rel": 0.033848424175155684
+   }
+  ]
+ },
+ "badges": {
+  "rows": [
+   {
+    "mach": 0.1,
+    "alpha_deg": 0.0,
+    "slender": 12.0,
+    "cp": "VERIFIED",
+    "cna": "VERIFIED",
+    "cd": "VERIFIED"
+   },
+   {
+    "mach": 0.1,
+    "alpha_deg": 5.0,
+    "slender": 12.0,
+    "cp": "VERIFIED",
+    "cna": "VERIFIED",
+    "cd": "VERIFIED"
+   },
+   {
+    "mach": 0.1,
+    "alpha_deg": 12.0,
+    "slender": 12.0,
+    "cp": "OUTSIDE VALIDATED RANGE",
+    "cna": "OUTSIDE VALIDATED RANGE",
+    "cd": "OUTSIDE VALIDATED RANGE"
+   },
+   {
+    "mach": 0.1,
+    "alpha_deg": 2.0,
+    "slender": 4.0,
+    "cp": "OUTSIDE VALIDATED RANGE",
+    "cna": "OUTSIDE VALIDATED RANGE",
+    "cd": "OUTSIDE VALIDATED RANGE"
+   },
+   {
+    "mach": 0.3,
+    "alpha_deg": 0.0,
+    "slender": 12.0,
+    "cp": "VERIFIED",
+    "cna": "VERIFIED",
+    "cd": "VERIFIED"
+   },
+   {
+    "mach": 0.3,
+    "alpha_deg": 5.0,
+    "slender": 12.0,
+    "cp": "VERIFIED",
+    "cna": "VERIFIED",
+    "cd": "VERIFIED"
+   },
+   {
+    "mach": 0.3,
+    "alpha_deg": 12.0,
+    "slender": 12.0,
+    "cp": "OUTSIDE VALIDATED RANGE",
+    "cna": "OUTSIDE VALIDATED RANGE",
+    "cd": "OUTSIDE VALIDATED RANGE"
+   },
+   {
+    "mach": 0.3,
+    "alpha_deg": 2.0,
+    "slender": 4.0,
+    "cp": "OUTSIDE VALIDATED RANGE",
+    "cna": "OUTSIDE VALIDATED RANGE",
+    "cd": "OUTSIDE VALIDATED RANGE"
+   },
+   {
+    "mach": 0.5,
+    "alpha_deg": 0.0,
+    "slender": 12.0,
+    "cp": "VERIFIED",
+    "cna": "VERIFIED",
+    "cd": "VERIFIED"
+   },
+   {
+    "mach": 0.5,
+    "alpha_deg": 5.0,
+    "slender": 12.0,
+    "cp": "VERIFIED",
+    "cna": "VERIFIED",
+    "cd": "VERIFIED"
+   },
+   {
+    "mach": 0.5,
+    "alpha_deg": 12.0,
+    "slender": 12.0,
+    "cp": "OUTSIDE VALIDATED RANGE",
+    "cna": "OUTSIDE VALIDATED RANGE",
+    "cd": "OUTSIDE VALIDATED RANGE"
+   },
+   {
+    "mach": 0.5,
+    "alpha_deg": 2.0,
+    "slender": 4.0,
+    "cp": "OUTSIDE VALIDATED RANGE",
+    "cna": "OUTSIDE VALIDATED RANGE",
+    "cd": "OUTSIDE VALIDATED RANGE"
+   },
+   {
+    "mach": 0.7,
+    "alpha_deg": 0.0,
+    "slender": 12.0,
+    "cp": "VERIFIED",
+    "cna": "VERIFIED",
+    "cd": "VERIFIED"
+   },
+   {
+    "mach": 0.7,
+    "alpha_deg": 5.0,
+    "slender": 12.0,
+    "cp": "VERIFIED",
+    "cna": "VERIFIED",
+    "cd": "VERIFIED"
+   },
+   {
+    "mach": 0.7,
+    "alpha_deg": 12.0,
+    "slender": 12.0,
+    "cp": "OUTSIDE VALIDATED RANGE",
+    "cna": "OUTSIDE VALIDATED RANGE",
+    "cd": "OUTSIDE VALIDATED RANGE"
+   },
+   {
+    "mach": 0.7,
+    "alpha_deg": 2.0,
+    "slender": 4.0,
+    "cp": "OUTSIDE VALIDATED RANGE",
+    "cna": "OUTSIDE VALIDATED RANGE",
+    "cd": "OUTSIDE VALIDATED RANGE"
+   },
+   {
+    "mach": 0.79,
+    "alpha_deg": 0.0,
+    "slender": 12.0,
+    "cp": "VERIFIED",
+    "cna": "VERIFIED",
+    "cd": "VERIFIED"
+   },
+   {
+    "mach": 0.79,
+    "alpha_deg": 5.0,
+    "slender": 12.0,
+    "cp": "VERIFIED",
+    "cna": "VERIFIED",
+    "cd": "VERIFIED"
+   },
+   {
+    "mach": 0.79,
+    "alpha_deg": 12.0,
+    "slender": 12.0,
+    "cp": "OUTSIDE VALIDATED RANGE",
+    "cna": "OUTSIDE VALIDATED RANGE",
+    "cd": "OUTSIDE VALIDATED RANGE"
+   },
+   {
+    "mach": 0.79,
+    "alpha_deg": 2.0,
+    "slender": 4.0,
+    "cp": "OUTSIDE VALIDATED RANGE",
+    "cna": "OUTSIDE VALIDATED RANGE",
+    "cd": "OUTSIDE VALIDATED RANGE"
+   },
+   {
+    "mach": 0.8,
+    "alpha_deg": 0.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 0.8,
+    "alpha_deg": 5.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 0.8,
+    "alpha_deg": 12.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 0.8,
+    "alpha_deg": 2.0,
+    "slender": 4.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 0.85,
+    "alpha_deg": 0.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 0.85,
+    "alpha_deg": 5.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 0.85,
+    "alpha_deg": 12.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 0.85,
+    "alpha_deg": 2.0,
+    "slender": 4.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 0.9,
+    "alpha_deg": 0.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 0.9,
+    "alpha_deg": 5.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 0.9,
+    "alpha_deg": 12.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 0.9,
+    "alpha_deg": 2.0,
+    "slender": 4.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 1.0,
+    "alpha_deg": 0.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 1.0,
+    "alpha_deg": 5.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 1.0,
+    "alpha_deg": 12.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 1.0,
+    "alpha_deg": 2.0,
+    "slender": 4.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 1.1,
+    "alpha_deg": 0.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 1.1,
+    "alpha_deg": 5.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 1.1,
+    "alpha_deg": 12.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 1.1,
+    "alpha_deg": 2.0,
+    "slender": 4.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 1.2,
+    "alpha_deg": 0.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 1.2,
+    "alpha_deg": 5.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 1.2,
+    "alpha_deg": 12.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 1.2,
+    "alpha_deg": 2.0,
+    "slender": 4.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 1.3,
+    "alpha_deg": 0.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 1.3,
+    "alpha_deg": 5.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 1.3,
+    "alpha_deg": 12.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 1.3,
+    "alpha_deg": 2.0,
+    "slender": 4.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 1.5,
+    "alpha_deg": 0.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 1.5,
+    "alpha_deg": 5.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 1.5,
+    "alpha_deg": 12.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 1.5,
+    "alpha_deg": 2.0,
+    "slender": 4.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 2.0,
+    "alpha_deg": 0.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 2.0,
+    "alpha_deg": 5.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 2.0,
+    "alpha_deg": 12.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 2.0,
+    "alpha_deg": 2.0,
+    "slender": 4.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 3.0,
+    "alpha_deg": 0.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 3.0,
+    "alpha_deg": 5.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 3.0,
+    "alpha_deg": 12.0,
+    "slender": 12.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   },
+   {
+    "mach": 3.0,
+    "alpha_deg": 2.0,
+    "slender": 4.0,
+    "cp": "ESTIMATE",
+    "cna": "ESTIMATE",
+    "cd": "ESTIMATE"
+   }
+  ],
+  "api_rows_carry_badge": true
+ },
+ "compressibility": {
+  "subsonic_fin_rel_max": 3.2389290857609733e-16,
+  "subsonic_samples": 18,
+  "supersonic_fin_rel_max": 1.7098438383326737e-12,
+  "supersonic_samples": 48,
+  "max_step": {
+   "cna": 2.068603961312862e-06,
+   "cp": 3.9417580455940594e-07,
+   "cd_total": 0.000840714145075777,
+   "cd_friction": 0.001603082451073945,
+   "cd_pressure": 0.0015958873856388234,
+   "cd_base": 0.0010202375064836883
+  },
+  "max_step_at_mach": {
+   "cna": 1.4999999999999987,
+   "cp": 1.4999999999999987,
+   "cd_total": 1.0009999999999992,
+   "cd_friction": 0.03399999999999998,
+   "cd_pressure": 1.0009999999999992,
+   "cd_base": 1.0009999999999992
+  },
+  "step_definition": "largest jump between samples 0.001 apart: |increment - mean of the two neighbouring increments|, as a fraction of the curve's largest value (a slope is not a step)"
+ },
+ "fin_lift": {
+  "case": "V-AERO-05",
+  "rows": [
+   {
+    "kind": "wind_tunnel",
+    "name": "NACA RM A8E05 wing U-2",
+    "mach": 1.53,
+    "ours": 0.056910379020941586,
+    "reference": 0.056,
+    "rel": 0.016256768231099672,
+    "judged": true,
+    "unit": "per degree"
+   },
+   {
+    "kind": "shock_expansion",
+    "name": "flat plate at 2 deg",
+    "mach": 1.5,
+    "ours": 3.5851634501983196,
+    "reference": 3.5856171512441724,
+    "rel": -0.00012653359985614898,
+    "judged": true,
+    "unit": "per radian"
+   },
+   {
+    "kind": "shock_expansion",
+    "name": "flat plate at 5 deg",
+    "mach": 1.5,
+    "ours": 3.6243005527412655,
+    "reference": 3.6307549336978804,
+    "rel": -0.0017776966703839658,
+    "judged": true,
+    "unit": "per radian"
+   },
+   {
+    "kind": "shock_expansion",
+    "name": "flat plate at 2 deg",
+    "mach": 2.0,
+    "ours": 2.3116772376669545,
+    "reference": 2.311778094396132,
+    "rel": -4.362734010765479e-05,
+    "judged": true,
+    "unit": "per radian"
+   },
+   {
+    "kind": "shock_expansion",
+    "name": "flat plate at 5 deg",
+    "mach": 2.0,
+    "ours": 2.323627082436323,
+    "reference": 2.324339457804493,
+    "rel": -0.0003064850815047704,
+    "judged": true,
+    "unit": "per radian"
+   },
+   {
+    "kind": "shock_expansion",
+    "name": "flat plate at 2 deg",
+    "mach": 3.0,
+    "ours": 1.4169225391863909,
+    "reference": 1.416842202237599,
+    "rel": 5.6701408713610846e-05,
+    "judged": true,
+    "unit": "per radian"
+   },
+   {
+    "kind": "shock_expansion",
+    "name": "flat plate at 5 deg",
+    "mach": 3.0,
+    "ours": 1.4311446674561952,
+    "reference": 1.4303373323117197,
+    "rel": 0.0005644368822916856,
+    "judged": true,
+    "unit": "per radian"
+   },
+   {
+    "kind": "exact_linear",
+    "name": "rectangular, aspect ratio 2",
+    "mach": 1.5,
+    "ours": 2.777708946491814,
+    "reference": 2.7777087639996636,
+    "rel": 6.569880639517578e-08,
+    "judged": true,
+    "unit": "per radian"
+   },
+   {
+    "kind": "exact_linear",
+    "name": "rectangular, aspect ratio 3",
+    "mach": 1.5,
+    "ours": 3.044375552327764,
+    "reference": 3.04437543066633,
+    "rel": 3.996269071215863e-08,
+    "judged": true,
+    "unit": "per radian"
+   },
+   {
+    "kind": "exact_linear",
+    "name": "rectangular, aspect ratio 4",
+    "mach": 1.5,
+    "ours": 3.1777088552457387,
+    "reference": 3.1777087639996635,
+    "rel": 2.8714423505604714e-08,
+    "judged": true,
+    "unit": "per radian"
+   },
+   {
+    "kind": "exact_linear",
+    "name": "triangular, 45 deg",
+    "mach": 1.5,
+    "ours": 3.5777087639996634,
+    "reference": 3.5777087639996634,
+    "rel": 0.0,
+    "judged": true,
+    "unit": "per radian"
+   },
+   {
+    "kind": "exact_linear",
+    "name": "rectangular, aspect ratio 2",
+    "mach": 2.0,
+    "ours": 1.976067866113675,
+    "reference": 1.97606774342517,
+    "rel": 6.208719582900812e-08,
+    "judged": true,
+    "unit": "per radian"
+   },
+   {
+    "kind": "exact_linear",
+    "name": "rectangular, aspect ratio 3",
+    "mach": 2.0,
+    "ours": 2.0871788694824915,
+    "reference": 2.087178854536281,
+    "rel": 7.1609629337388014e-09,
+    "judged": true,
+    "unit": "per radian"
+   },
+   {
+    "kind": "exact_linear",
+    "name": "rectangular, aspect ratio 4",
+    "mach": 2.0,
+    "ours": 2.1427346211668996,
+    "reference": 2.1427344100918364,
+    "rel": 9.850733828642433e-08,
+    "judged": true,
+    "unit": "per radian"
+   },
+   {
+    "kind": "exact_linear",
+    "name": "triangular, 45 deg",
+    "mach": 2.0,
+    "ours": 2.3094010767585034,
+    "reference": 2.3094010767585034,
+    "rel": 0.0,
+    "judged": true,
+    "unit": "per radian"
+   },
+   {
+    "kind": "exact_linear",
+    "name": "rectangular, aspect ratio 2",
+    "mach": 3.0,
+    "ours": 1.289213761833057,
+    "reference": 1.289213562373095,
+    "rel": 1.5471444592130013e-07,
+    "judged": true,
+    "unit": "per radian"
+   },
+   {
+    "kind": "exact_linear",
+    "name": "rectangular, aspect ratio 3",
+    "mach": 3.0,
+    "ours": 1.3308803620130698,
+    "reference": 1.3308802290397617,
+    "rel": 9.991380545137929e-08,
+    "judged": true,
+    "unit": "per radian"
+   },
+   {
+    "kind": "exact_linear",
+    "name": "rectangular, aspect ratio 4",
+    "mach": 3.0,
+    "ours": 1.3517136621030759,
+    "reference": 1.351713562373095,
+    "rel": 7.378041000372093e-08,
+    "judged": true,
+    "unit": "per radian"
+   },
+   {
+    "kind": "exact_linear",
+    "name": "triangular, 45 deg",
+    "mach": 3.0,
+    "ours": 1.414213562373095,
+    "reference": 1.414213562373095,
+    "rel": 0.0,
+    "judged": true,
+    "unit": "per radian"
+   },
+   {
+    "kind": "swept_linear",
+    "name": "T12 sample fin",
+    "mach": 1.5,
+    "ours": 3.22215328955173,
+    "reference": 2.911658107808426,
+    "rel": 0.1066386128613881,
+    "judged": false,
+    "unit": "per radian"
+   },
+   {
+    "kind": "swept_linear",
+    "name": "T12 sample fin",
+    "mach": 2.0,
+    "ours": 2.1612529385744956,
+    "reference": 2.0979213364048923,
+    "rel": 0.030187786868182354,
+    "judged": true,
+    "unit": "per radian"
+   },
+   {
+    "kind": "swept_linear",
+    "name": "T12 sample fin",
+    "mach": 2.5,
+    "ours": 1.661087039064809,
+    "reference": 1.6370932668653837,
+    "rel": 0.014656325748237498,
+    "judged": true,
+    "unit": "per radian"
+   },
+   {
+    "kind": "swept_linear",
+    "name": "T12 sample fin",
+    "mach": 3.0,
+    "ours": 1.3586580954664116,
+    "reference": 1.3466314978418312,
+    "rel": 0.008930875034376395,
+    "judged": true,
+    "unit": "per radian"
+   },
+   {
+    "kind": "swept_linear",
+    "name": "ARCAS sounding rocket fin (NASA TN D-4013)",
+    "mach": 1.5,
+    "ours": 2.93436551543114,
+    "reference": 2.5625981989486717,
+    "rel": 0.145074368910034,
+    "judged": false,
+    "unit": "per radian"
+   },
+   {
+    "kind": "swept_linear",
+    "name": "ARCAS sounding rocket fin (NASA TN D-4013)",
+    "mach": 2.0,
+    "ours": 2.041373914208483,
+    "reference": 1.94814702051087,
+    "rel": 0.0478541366314158,
+    "judged": true,
+    "unit": "per radian"
+   },
+   {
+    "kind": "swept_linear",
+    "name": "ARCAS sounding rocket fin (NASA TN D-4013)",
+    "mach": 2.5,
+    "ours": 1.5925929552397724,
+    "reference": 1.5560678523815201,
+    "rel": 0.023472692917825944,
+    "judged": true,
+    "unit": "per radian"
+   },
+   {
+    "kind": "swept_linear",
+    "name": "ARCAS sounding rocket fin (NASA TN D-4013)",
+    "mach": 3.0,
+    "ours": 1.3137118644434636,
+    "reference": 1.2952359481524782,
+    "rel": 0.014264517841200641,
+    "judged": true,
+    "unit": "per radian"
+   },
+   {
+    "kind": "swept_linear",
+    "name": "clipped delta",
+    "mach": 1.5,
+    "ours": 3.316484284455713,
+    "reference": 2.934102061435568,
+    "rel": 0.13032342263958507,
+    "judged": false,
+    "unit": "per radian"
+   },
+   {
+    "kind": "swept_linear",
+    "name": "clipped delta",
+    "mach": 2.0,
+    "ours": 2.2005575466641303,
+    "reference": 2.1307677896786617,
+    "rel": 0.032753337704618524,
+    "judged": true,
+    "unit": "per radian"
+   },
+   {
+    "kind": "swept_linear",
+    "name": "clipped delta",
+    "mach": 2.5,
+    "ours": 1.68354696835934,
+    "reference": 1.6579623282811728,
+    "rel": 0.015431375997964292,
+    "judged": true,
+    "unit": "per radian"
+   },
+   {
+    "kind": "swept_linear",
+    "name": "clipped delta",
+    "mach": 3.0,
+    "ours": 1.3733972367732765,
+    "reference": 1.3615530377705025,
+    "rel": 0.008699036081744271,
+    "judged": true,
+    "unit": "per radian"
+   },
+   {
+    "kind": "swept_linear",
+    "name": "swept 50 deg",
+    "mach": 1.5,
+    "ours": 3.2990572096440642,
+    "reference": 2.7784265978218246,
+    "rel": 0.18738325217243212,
+    "judged": false,
+    "unit": "per radian"
+   },
+   {
+    "kind": "swept_linear",
+    "name": "swept 50 deg",
+    "mach": 2.0,
+    "ours": 2.1751780121828497,
+    "reference": 2.131188880672159,
+    "rel": 0.020640653632172157,
+    "judged": true,
+    "unit": "per radian"
+   },
+   {
+    "kind": "swept_linear",
+    "name": "swept 50 deg",
+    "mach": 2.5,
+    "ours": 1.6633287466091553,
+    "reference": 1.6854339764262523,
+    "rel": -0.013115452830711471,
+    "judged": true,
+    "unit": "per radian"
+   },
+   {
+    "kind": "swept_linear",
+    "name": "swept 50 deg",
+    "mach": 3.0,
+    "ours": 1.3576500041757995,
+    "reference": 1.3780756027628693,
+    "rel": -0.0148218272975148,
+    "judged": true,
+    "unit": "per radian"
+   }
+  ]
+ },
+ "drag_closed_forms": {
+  "friction_turbulent": {
+   "ours": 0.0038278664192228497,
+   "closed": 0.0038278664192228497,
+   "rel": 0.0
+  },
+  "friction_rough": {
+   "ours": 0.004415134916675887,
+   "closed": 0.004415134916675887,
+   "rel": 0.0
+  },
+  "friction_lowre": {
+   "ours": 0.0148,
+   "closed": 0.0148,
+   "rel": 0.0
+  },
+  "compress_sub": {
+   "ours": 0.005302067642221854,
+   "closed": 0.005302067642221854,
+   "rel": 0.0
+  },
+  "compress_sup_turb": {
+   "ours": 0.0027069669206020272,
+   "closed": 0.0027069669206020272,
+   "rel": 0.0
+  },
+  "compress_sup_rough": {
+   "ours": 0.0031977152141162393,
+   "closed": 0.0031977152141162393,
+   "rel": 0.0
+  },
+  "nose_pressure_sub": {
+   "ours": 0.047058823529411764,
+   "closed": 0.047058823529411764,
+   "rel": 0.0
+  },
+  "nose_pressure_cone_sup": {
+   "ours": 0.10421465654438171,
+   "closed": 0.10421465654438171,
+   "rel": 0.0
+  },
+  "nose_pressure_ogive": {
+   "ours": 0.08845740047487119,
+   "closed": 0.08845740047487119,
+   "rel": 0.0
+  },
+  "nose_pressure_haack": {
+   "ours": 0.085456018366393,
+   "closed": 0.085456018366393,
+   "rel": 0.0
+  },
+  "boattail": {
+   "ours": 0.07625,
+   "closed": 0.07625,
+   "rel": 0.0
+  },
+  "shoulder": {
+   "ours": 0.08018515717434946,
+   "closed": 0.08018515717434946,
+   "rel": 0.0
+  },
+  "fin_le_rounded": {
+   "ours": 0.12745561324817123,
+   "closed": 0.12745561324817123,
+   "rel": 0.0
+  },
+  "fin_le_square": {
+   "ours": 0.9044531249999999,
+   "closed": 0.9044531249999999,
+   "rel": 0.0
+  },
+  "fin_te": {
+   "ours": 0.16666666666666666,
+   "closed": 0.16666666666666666,
+   "rel": 0.0
+  },
+  "base_off": {
+   "ours": 0.13169999999999998,
+   "closed": 0.13169999999999998,
+   "rel": 0.0
+  },
+  "stagnation": {
+   "ours": 1.41178359375,
+   "closed": 1.41178359375,
+   "rel": 0.0
+  },
+  "lug": {
+   "ours": 3.345447390566242e-05,
+   "closed": 3.345447390566242e-05,
+   "rel": 0.0
+  },
+  "rail_button": {
+   "ours": 7.458150380838258e-05,
+   "closed": 7.458150380838258e-05,
+   "rel": 0.0
+  },
+  "base_on": {
+   "ours": 0.10135631999999999,
+   "closed": 0.10135631999999999,
+   "rel": 0.0
+  },
+  "base_on_full": {
+   "ours": 0.0,
+   "closed": 0.0,
+   "rel": 0.0
+  },
+  "body_friction_total": {
+   "ours": 0.27880217637577825,
+   "closed": 0.2788021763757783,
+   "rel": 1.9910587482802916e-16
+  }
+ },
+ "power_on": {
+  "on_le_off_everywhere": true,
+  "base_equal_motor_cd": 0.0,
+  "base_off_m03": 0.13169999999999998,
+  "base_on_m03": 0.10135631999999999
+ },
+ "roll": {
+  "damping_trapezoid": {
+   "ours": 0.10717664412169714,
+   "closed": 0.10717664170644889,
+   "rel": 2.2535211151815235e-08
+  },
+  "forcing_trapezoid": {
+   "ours": 0.25775717154115024,
+   "closed": 0.25775715491165635,
+   "rel": 6.451612913995503e-08
+  },
+  "equilibrium_trapezoid": {
+   "ours": 1.9138184585056806,
+   "closed": 1.91381837816183,
+   "rel": 4.198091698684873e-08
+  },
+  "damping_elliptical": {
+   "ours": 0.13499278064653966,
+   "closed": 0.13499154969390745,
+   "rel": 9.118738432185156e-06
+  },
+  "forcing_elliptical": {
+   "ours": 0.1934901009736231,
+   "closed": 0.1934896204117074,
+   "rel": 2.4836573387400176e-06
+  }
+ },
+ "dynamics": {
+  "c1_corrective": {
+   "ours": 29.841142849914366,
+   "closed": 29.841142849914366,
+   "rel": 0.0
+  },
+  "c2_damping": {
+   "ours": 0.13351630523583358,
+   "closed": 0.13351630523583358,
+   "rel": 0.0
+  },
+  "natural_frequency": {
+   "ours": 19.31357775307127,
+   "closed": 19.31357775307127,
+   "rel": 0.0
+  },
+  "damping_ratio": {
+   "ours": 0.04320674907533691,
+   "closed": 0.04320674907533691,
+   "rel": 0.0
+  },
+  "pitch_damping_body": {
+   "ours": 0.010326074566965748,
+   "closed": 0.010326074566965748,
+   "rel": 0.0
+  },
+  "pitch_damping_fins": {
+   "ours": 0.0071285117038996475,
+   "closed": 0.0071285117038996475,
+   "rel": 0.0
+  },
+  "resonance": {
+   "warned_when_crossing": true,
+   "silent_when_not": true,
+   "crossing": [
+    {
+     "code": "ROLL_PITCH_RESONANCE",
+     "time_s": 2.0,
+     "message": "roll rate crosses the pitch natural frequency at t = 2.00 s (roll-pitch resonance, AER-08)"
+    }
+   ]
+  }
+ },
+ "stability": {
+  "samples": 41,
+  "t0_vs_launch_cal": 0.0,
+  "burnout_vs_burnout_cal": 0.0,
+  "launch_cal": 1.0115399312234885,
+  "burnout_cal": 2.5251166385150268,
+  "min_margin_cal": 1.0115399312234885,
+  "alpha_wind_rel": 0.0,
+  "alpha_wind_deg": 12.528807709151511,
+  "margin_at_wind_cal": -0.052858256365069245,
+  "body_lift_included": true
+ },
+ "warnings": {
+  "ALPHA_ABOVE_10": {
+   "warned": true,
+   "named": true,
+   "message": "angle of attack 12.0 deg > 10 deg: Barrowman assumes small angles (AER-06)"
+  },
+  "NOT_SLENDER": {
+   "warned": true,
+   "named": true,
+   "message": "length/diameter 3.00 < 6: Barrowman assumes a slender body (AER-06)"
+  },
+  "ESTIMATE_TRANSONIC": {
+   "warned": true,
+   "named": true,
+   "message": "Mach 1.00 is transonic: values are estimates (PLAN 8.6)"
+  },
+  "ESTIMATE_SUPERSONIC": {
+   "warned": true,
+   "named": true,
+   "message": "Mach 2.00 is supersonic: values are estimates (PLAN 8.6)"
+  },
+  "MULTIPLE_FIN_SETS": {
+   "warned": true,
+   "named": true,
+   "message": "2 fin sets summed as independent sets: approximate (AER-01)"
+  },
+  "TUBE_FIN_ESTIMATE": {
+   "warned": true,
+   "named": true,
+   "message": "tube fins: slender-body estimate, ESTIMATE (no published Barrowman method for tube fins)"
+  },
+  "clean_warnings": 0
+ },
+ "sweep": {
+  "mach": {
+   "points": 40,
+   "csv_roundtrip": true,
+   "units_in_header": true
+  },
+  "alpha": {
+   "points": 31,
+   "csv_roundtrip": true,
+   "units_in_header": true
+  },
+  "roll_rate": {
+   "points": 26,
+   "csv_roundtrip": true,
+   "units_in_header": true
+  }
+ },
+ "pitch_term": {
+  "case": "V-FLT-23, vertical rail, no wind",
+  "apogee_gravity_turn_m": 6135.718821452565,
+  "apogee_pitch_m": 6135.718821452565,
+  "no_wind_vertical_rel": 0.0,
+  "pitch_run_ms": 117.77499999999463
+ },
+ "errors": {},
+ "ci": {
+  "run_id": "51721134318",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "1794e1d097a6f49abc3966c1401af4e7e4af9e4e",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
