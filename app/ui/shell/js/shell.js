@@ -6,15 +6,18 @@ import { h, icon, announce, clamp, nextFrame } from "./dom.js";
 import { api, reportCrash } from "./api.js";
 import { GROUPS, PAGES, visibleIn, orderedPages, ENGINE_LABELS } from "./nav.js";
 import { prefs, set as setPrefs, onPrefs, pageLayout, setPageLayout, zoomStep } from "./prefs.js";
-import { project, onProject, pageState, STATE_TEXT, setMode, undo, redo, save, openText } from "./project.js";
+import { project, onProject, pageState, STATE_TEXT, setMode, undo, redo, save, openText, marksOf } from "./project.js";
 import * as jobs from "./jobs.js";
 import { popover, tooltip, menu } from "./components/overlay.js";
+import { contextMenu } from "./components/context_menu.js";
 import { segmented } from "./components/inputs.js";
-import { stateBadge, warningBadge, VERIFY } from "./components/badge.js";
+import { warningBadge, pluginMarks, VERIFY } from "./components/badge.js";
 import { toast, toastError } from "./components/toast.js";
 import { modal } from "./components/modal.js";
 import { unitTable } from "./format.js";
-import { register as registerKeys } from "./shortcuts.js";
+import { register as registerKeys, cheatSheet, bindings, keysOf } from "./shortcuts.js";
+import { openPalette } from "./search.js";
+import { autosaveText, onAutosave, take as takeAutosave } from "./recovery.js";
 
 export const shell = { engines: {}, gpu: { state: "starting", label: "" }, page: null, pages: new Map(), lastAction: "",
   primaryJob: null, switchSamples: [], warnings: [], pageWarn: new Map() };
@@ -38,9 +41,30 @@ export function buildFrame(root) {
   onPrefs((p, changed) => {
     if (changed.includes("sidebar_collapsed") || changed.includes("zoom")) applyResponsive();
     if (changed.some((k) => ["unit_system", "unit_overrides"].includes(k))) renderStatusbar();
+    if (changed.some((k) => ["unit_system", "shortcuts"].includes(k))) renderTopbar();
+    if (changed.includes("gpu")) detectGpu();
   });
   onProject(() => { renderSidebar(); renderTopbar(); renderStatusbar(); updatePageState(); });
+  onAutosave(renderStatusbar);
+  contextMenu(main, () => pageMenu(), "Page");
 }
+
+/** T25 (SH-07): the right-click menu of a page where nothing of its own has one. */
+function pageMenu() {
+  const st = project.status || {}, info = primaryInfo(), pg = shell.pages.get(shell.page);
+  return [
+    ...(info && !info.disabled && !(shell.primaryJob && !shell.primaryJob.finished) ? [{ label: info.text, onSelect: () => runPrimary() }, "-"] : []),
+    { label: "Undo", disabled: !st.undo, reason: "Nothing to undo", onSelect: () => doUndo() },
+    { label: "Redo", disabled: !st.redo, reason: "Nothing to redo", onSelect: () => doRedo() },
+    "-",
+    ...(pg && pg.frame ? [{ label: "Show or hide the inputs", onSelect: () => pg.frame.toggleInputs() }] : []),
+    { label: "Search everything", onSelect: () => openPalette() },
+    { label: "Keyboard shortcuts", onSelect: () => cheatSheet() },
+    { label: "Help for this page", onSelect: () => { window.__rsHelpFor = shell.page; location.hash = "#/help"; } },
+  ];
+}
+
+const withKeys = (label, id) => { const b = bindings.find((x) => x.id === id), k = b && keysOf(b); return k ? `${label} (${k})` : label; };
 
 // ------------------------------------------------------------------------ sidebar
 function dotFor(id) {
@@ -70,6 +94,7 @@ export function renderSidebar() {
       icon(p.icon, "nav"), h("span.nav-label", p.title), dot);
       a.addEventListener("click", () => { if (document.body.classList.contains("sidebar-overlay")) toggleSidebar(false); });
       tooltip(a, () => (dot ? dot.getAttribute("aria-label") : p.title), "right");
+      contextMenu(a, () => navMenu(id), p.title);
       list.append(h("li", a));
     }
     nav.append(h("div.nav-group", { role: "group", "aria-label": g.label || "Home" },
@@ -92,6 +117,17 @@ export function renderSidebar() {
     h("div.brand", h("span.logo", { "aria-hidden": "true" }),
       h("div.brand-text", h("div.app-name", consts.name || ""), h("div.app-version.mono", consts.version ? `v${consts.version}` : "")), collapseBtn),
     nav, footer);
+}
+
+function navMenu(id) {
+  const p = PAGES[id], st = (project.status || {}).modules || {};
+  const mods = (p.modules || []).filter((m) => st[m] && st[m].has_solver);
+  const need = mods.filter((m) => ["unsolved", "stale"].includes(st[m].status));
+  return [{ label: `Open ${p.title}`, onSelect: () => { location.hash = `#/${id}`; } },
+    ...(mods.length ? [{ label: "Solve", disabled: !need.length, reason: "Nothing to solve: it is up to date", onSelect: async () => {
+      try { followJob(await jobs.start("project.solve", { module: need[0] }, "/v1/project/solve"), `Solve ${p.title}`); } catch (e) { toastError("Could not start", e); }
+    } }] : []),
+    { label: "Help for this page", onSelect: () => { window.__rsHelpFor = id; location.hash = "#/help"; } }];
 }
 
 export function toggleSidebar(force) {
@@ -163,12 +199,12 @@ export function renderTopbar() {
     h("div.top-left", crumb),
     h("div.top-mid",
       tbtn("plus", "New project (wizard)", () => import("./pages/wizard.js").then((m) => m.openWizard())),
-      tbtn("folder-open", "Open project (Ctrl+O)", () => fileInput.click()),
-      tbtn("save", "Save (Ctrl+S)", () => doSave(false)),
-      tbtn("download", "Save as (Ctrl+Shift+S)", () => doSave(true)),
+      tbtn("folder-open", withKeys("Open project", "open"), () => fileInput.click()),
+      tbtn("save", withKeys("Save", "save"), () => doSave(false)),
+      tbtn("download", withKeys("Save as", "save_as"), () => doSave(true)),
       h("span.top-sep"),
-      tbtn("undo-2", `Undo (Ctrl+Z)${st.undo ? "" : ": nothing to undo"}`, () => doUndo(), !st.undo),
-      tbtn("redo-2", `Redo (Ctrl+Y)${st.redo ? "" : ": nothing to redo"}`, () => doRedo(), !st.redo),
+      tbtn("undo-2", `${withKeys("Undo", "undo")}${st.undo ? "" : ": nothing to undo"}`, () => doUndo(), !st.undo),
+      tbtn("redo-2", `${withKeys("Redo", "redo")}${st.redo ? "" : ": nothing to redo"}`, () => doRedo(), !st.redo),
       h("span.top-sep"), modeSwitch, unitPill, legend, fileInput),
     h("div.top-right", primaryButton()));
 }
@@ -254,24 +290,28 @@ export async function runPrimary() {
   const info = primaryInfo();
   if (!info || info.disabled || !info.run || (shell.primaryJob && !shell.primaryJob.finished)) return;
   try {
-    const job = await info.run();
-    job.label = info.text.replace(/…$/, "");
-    shell.primaryJob = job;
-    const t0 = performance.now();
-    // UX-P6: progress shows after 300 ms; the button already turns into progress + Cancel
-    job.onUpdate((j) => {
-      const tb = document.getElementById("primary");
-      if (tb) tb.replaceWith(primaryButton());
-      if (j.finished) {
-        const s = ((performance.now() - t0) / 1000).toFixed(2);
-        if (j.state === "done") setLastAction(`${job.label} done in ${s} s`);
-        if (j.state === "cancelled") setLastAction(`${job.label} cancelled`);
-        if (j.state === "failed") toast("error", `${job.label} failed`, j.error || {});
-        import("./project.js").then((m) => m.refresh());
-      }
-    });
-    renderTopbar();
+    followJob(await info.run(), info.text.replace(/…$/, ""));
   } catch (e) { toastError("Could not start", e); }
+}
+
+/** Show a job in the top bar (progress and Cancel in place of the primary button) until it ends; T25: any job, not only the page's own. */
+export function followJob(job, label) {
+  job.label = label;
+  shell.primaryJob = job;
+  const t0 = performance.now();
+  // UX-P6: progress shows after 300 ms; the button already turns into progress + Cancel
+  job.onUpdate((j) => {
+    const tb = document.getElementById("primary");
+    if (tb) tb.replaceWith(primaryButton());
+    if (j.finished) {
+      const s = ((performance.now() - t0) / 1000).toFixed(2);
+      if (j.state === "done") setLastAction(`${job.label} done in ${s} s`);
+      if (j.state === "cancelled") setLastAction(`${job.label} cancelled`);
+      if (j.state === "failed") toast("error", `${job.label} failed`, j.error || {});
+      import("./project.js").then((m) => m.refresh());
+    }
+  });
+  renderTopbar();
 }
 
 export function cancelPrimary() {
@@ -288,9 +328,13 @@ export function setLastAction(text) {
 
 // A page's header warning badge, also published to the status bar so both show the same count (T15).
 export function pageWarnings(pageId, n, onOpen) {
-  shell.pageWarn.set(pageId, { n, onOpen });
-  if (shell.page === pageId) renderStatusbar();
-  return warningBadge(n, onOpen);
+  const open = onOpen && (() => { onOpen(); drawerPage = drawerKind === "warnings" ? pageId : null; });
+  shell.pageWarn.set(pageId, { n, onOpen: open });
+  if (shell.page === pageId) {
+    renderStatusbar();
+    if (drawerKind === "warnings" && drawerPage === pageId) refreshWarnings(open);      // the open panel says what the header says
+  }
+  return warningBadge(n, open);
 }
 
 export function renderStatusbar() {
@@ -305,32 +349,49 @@ export function renderStatusbar() {
     warningBadge(n, pw && pw.onOpen ? pw.onOpen : () => openDrawer("warnings")),
     h("span.sb-item", { title: "GPU in use" }, icon("cpu"), shell.gpu.label ? shell.gpu.label.slice(0, 40) : "GPU: —"),
     h("span.sb-item", { title: "Units" }, icon("gauge"), `Units ${prefs.unit_system}`),
-    h("span.sb-item", { title: "Autosave (arrives in T25, SH-08)" }, icon("clock"), "Autosave —"),
+    h("span.sb-item.sb-autosave", { id: "sb-autosave", title: autosaveText()[1] }, icon("clock"), autosaveText()[0]),
     h("span.sb-item", { title: "Online data is off by default (ADR-003)" }, icon("wifi-off"), "Offline"));
 }
 
 // ------------------------------------------------------------------------ drawer (UX-S6, UX-C14, UX-C16)
-let drawerKind = null;
+let drawerKind = null, drawerPage = null, keepFocus = false;      // drawerPage: the page whose warnings badge opened the drawer
 export const drawerContent = { warnings: null, inspector: null, help: null };
+
+/** The page has new warnings while their panel is open: new text in it, without taking the focus from an input. */
+function refreshWarnings(open) {
+  if (!open) { closeDrawer(); return; }
+  const host = document.getElementById("drawer-host"), top = (host.querySelector(".drawer-body") || {}).scrollTop || 0;
+  keepFocus = !host.contains(document.activeElement);
+  try { open(); } finally { keepFocus = false; }
+  const body = host.querySelector(".drawer-body");
+  if (body) body.scrollTop = top;
+}
+
+/** Warnings and the inspector belong to the page they were opened on: another page must not show them as its own. */
+function leavePageDrawer() {
+  if (drawerKind === "warnings" || drawerKind === "inspector") closeDrawer();
+  drawerContent.warnings = drawerContent.inspector = null;
+}
 
 export function openDrawer(kind, content) {
   if (content) drawerContent[kind] = content;
   const host = document.getElementById("drawer-host");
   if (drawerKind === kind && !content) { closeDrawer(); return; }
   drawerKind = kind;
+  drawerPage = null;
   const titles = { warnings: "Warnings and basis", inspector: "Inspector", help: "Help" };
   const body = drawerContent[kind] || h("p.muted", kind === "warnings" ? "No warnings." : "Nothing to show yet.");
   const close = h("button.icon-btn", { type: "button", "aria-label": `Close ${titles[kind]}`, onclick: () => closeDrawer() }, icon("x"));
   const d = h("aside.drawer", { "aria-label": titles[kind], dataset: { kind } }, h("div.drawer-head", h("h3", titles[kind]), close), h("div.drawer-body", body));
   host.replaceChildren(d);
   document.body.classList.add("drawer-open");
-  requestAnimationFrame(() => close.focus());
+  if (!keepFocus) requestAnimationFrame(() => close.focus());
 }
 
 export function closeDrawer() {
   const host = document.getElementById("drawer-host");
   host.replaceChildren();
-  drawerKind = null;
+  drawerKind = drawerPage = null;
   document.body.classList.remove("drawer-open");
 }
 
@@ -345,7 +406,7 @@ export function pageFrame(pageId, { tabs = [], onTab, inputs, results }) {
   const splitter = h("div.splitter", { role: "separator", tabindex: "0", "aria-orientation": "vertical", "aria-label": "Resize the input column",
     "aria-valuemin": "320", "aria-valuemax": "520" });
   const tabsEl = h("div.subtabs", { role: "tablist", "aria-label": `${p.title || "Page"} sub-tabs` });
-  const badgeRow = h("div.results-state");
+  const badgeRow = h("div.results-state"), markRow = h("div.page-marks");
   const resultsBody = h("div.results-body", results);
   const resultsCol = h("section.results", { "aria-label": "Results", tabindex: "-1" }, resultsBody);
   const head = h("header.page-head",
@@ -424,7 +485,10 @@ export function pageFrame(pageId, { tabs = [], onTab, inputs, results }) {
     { label: "Reset layout", onSelect: () => { setPageLayout(pageId, { input_px: 380, preset: "default", input_collapsed: false }); setWidth(380); setPreset("default"); setCollapsed(false); } },
   ], { label: "Layout" }));
   badgeRow.append(layoutMenuBtn);
-  return { el, inputs: inputCol, results: resultsBody, setTab, cycleTab: (d) => setTab(current + d), tabsEl, badgeRow,
+  // T25 (UX-C20): the plugins that had a hand in this page's results, beside the solve state
+  const setMarks = (marks) => { if (markRow.dataset.marks !== marks.join("\n")) { markRow.dataset.marks = marks.join("\n"); markRow.replaceChildren(...[pluginMarks(marks)].filter(Boolean)); } };
+  head.append(markRow);
+  return { el, setMarks, inputs: inputCol, results: resultsBody, setTab, cycleTab: (d) => setTab(current + d), tabsEl, badgeRow,
     toggleInputs: () => setCollapsed(!el.classList.contains("inputs-collapsed")), setPreset, get tab() { return tabs[current]; } };
 }
 
@@ -435,6 +499,7 @@ export function registerPage(kind, factory) { factories[kind] = factory; }
 function updatePageState() {
   const pg = shell.pages.get(shell.page);
   if (pg && pg.onState) pg.onState(project.status);
+  if (pg && pg.frame && pg.frame.setMarks) pg.frame.setMarks(marksOf(PAGES[shell.page].modules));
 }
 
 const building = new Map();      // pageId -> Promise of a page being built (async factories)
@@ -474,6 +539,7 @@ export async function route() {
   }
   const prev = shell.page;
   shell.page = pageId;
+  if (prev && prev !== pageId) leavePageDrawer();
   renderStatusbar();
   document.title = `${PAGES[pageId].title} · ${(shell.app && shell.app.name) || ""}`;
   document.querySelectorAll(".nav-item").forEach((a) => a.toggleAttribute("aria-current", a.dataset.page === pageId));
@@ -481,6 +547,8 @@ export async function route() {
   renderTopbar();
   updatePageState();
   if (prev !== pageId) {
+    // T25 (UX-H3): when a page was last used, for Home's lanes; kept with the page's layout, nothing on the page waits for it
+    setPageLayout(pageId, { used: Date.now() }, { quiet: true });
     await nextFrame();
     await nextFrame();
     const ms = performance.now() - t0;
@@ -498,6 +566,7 @@ export async function pollEngines() {
       const s = await api.get("/v1/status");
       shell.status = s;
       shell.app = s.app;
+      if (s.autosave) takeAutosave(s.autosave);
       const before = JSON.stringify(Object.fromEntries(Object.entries(shell.engines).map(([k, v]) => [k, v.state])));
       shell.engines = s.engines || {};
       const after = JSON.stringify(Object.fromEntries(Object.entries(shell.engines).map(([k, v]) => [k, v.state])));
@@ -512,7 +581,8 @@ export async function pollEngines() {
 export async function detectGpu() {
   try {
     if (!navigator.gpu) throw new Error("WebGPU is not available in this webview");
-    const ad = await navigator.gpu.requestAdapter();
+    const want = (prefs.gpu || {}).preference;                    // T25 (SET-07): a request; which card answers is the system's choice
+    const ad = await navigator.gpu.requestAdapter(want === "high-performance" || want === "low-power" ? { powerPreference: want } : {});
     if (!ad) throw new Error("no WebGPU adapter");
     const info = ad.info || (ad.requestAdapterInfo ? await ad.requestAdapterInfo() : {});
     shell.gpu = { state: "ready", label: [info.vendor, info.description || info.architecture].filter(Boolean).join(" ") || "WebGPU adapter" };
@@ -526,23 +596,24 @@ export async function detectGpu() {
 // ------------------------------------------------------------------------ keyboard (UX-K1)
 export function bindShellKeys() {
   registerKeys([
-    { keys: "Ctrl+B", label: "Toggle sidebar", run: () => toggleSidebar() },
-    { keys: "Ctrl+\\", label: "Toggle input column", run: () => { const pg = shell.pages.get(shell.page); if (pg && pg.frame) pg.frame.toggleInputs(); } },
-    { keys: "Ctrl+Tab", label: "Next sub-tab", run: () => { const pg = shell.pages.get(shell.page); if (pg && pg.frame) pg.frame.cycleTab(1); } },
-    { keys: "Ctrl+Shift+Tab", label: "Previous sub-tab", run: () => { const pg = shell.pages.get(shell.page); if (pg && pg.frame) pg.frame.cycleTab(-1); } },
-    { keys: "Ctrl+=", alt: ["Ctrl++"], label: "Zoom in", run: () => setLastAction(`Zoom ${Math.round(100 * zoomStep(1))} %`), global: true },
-    { keys: "Ctrl+-", label: "Zoom out", run: () => setLastAction(`Zoom ${Math.round(100 * zoomStep(-1))} %`), global: true },
-    { keys: "Ctrl+0", label: "Reset zoom", run: () => setLastAction(`Zoom ${Math.round(100 * zoomStep(0))} %`), global: true },
-    { keys: "Ctrl+Enter", label: "Solve / run (primary button)", run: () => runPrimary(), global: true },
-    { keys: "Escape", label: "Cancel running job", run: () => cancelPrimary(), passive: true },
-    { keys: "Ctrl+S", label: "Save", run: () => doSave(false), global: true },
-    { keys: "Ctrl+Shift+S", label: "Save as", run: () => doSave(true), global: true },
-    { keys: "Ctrl+O", label: "Open", run: () => { const f = document.querySelector('#topbar input[type="file"]'); if (f) f.click(); }, global: true },
-    { keys: "Ctrl+Z", label: "Undo", run: () => doUndo(), inField: true },
-    { keys: "Ctrl+Y", label: "Redo", run: () => doRedo(), inField: true },
-    ...Array.from({ length: 9 }, (_, i) => ({ keys: `Alt+${i + 1}`, label: `Go to module ${i + 1}`, global: true,
+    { id: "toggle_sidebar", keys: "Ctrl+B", label: "Toggle sidebar", run: () => toggleSidebar() },
+    { id: "toggle_inputs", keys: "Ctrl+\\", label: "Toggle input column", run: () => { const pg = shell.pages.get(shell.page); if (pg && pg.frame) pg.frame.toggleInputs(); } },
+    { id: "next_tab", keys: "Ctrl+Tab", label: "Next sub-tab", run: () => { const pg = shell.pages.get(shell.page); if (pg && pg.frame) pg.frame.cycleTab(1); } },
+    { id: "prev_tab", keys: "Ctrl+Shift+Tab", label: "Previous sub-tab", run: () => { const pg = shell.pages.get(shell.page); if (pg && pg.frame) pg.frame.cycleTab(-1); } },
+    { id: "zoom_in", keys: "Ctrl+=", alt: ["Ctrl++"], label: "Zoom in", run: () => setLastAction(`Zoom ${Math.round(100 * zoomStep(1))} %`), global: true },
+    { id: "zoom_out", keys: "Ctrl+-", label: "Zoom out", run: () => setLastAction(`Zoom ${Math.round(100 * zoomStep(-1))} %`), global: true },
+    { id: "zoom_reset", keys: "Ctrl+0", label: "Reset zoom", run: () => setLastAction(`Zoom ${Math.round(100 * zoomStep(0))} %`), global: true },
+    { id: "solve_page", keys: "Ctrl+Enter", label: "Solve / run (primary button)", run: () => runPrimary(), global: true },
+    { id: "cancel", keys: "Escape", label: "Cancel running job", run: () => cancelPrimary(), passive: true, fixed: true },
+    { id: "new", keys: "Ctrl+N", label: "New project", run: () => import("./pages/wizard.js").then((m) => m.openWizard()), global: true },
+    { id: "save", keys: "Ctrl+S", label: "Save", run: () => doSave(false), global: true },
+    { id: "save_as", keys: "Ctrl+Shift+S", label: "Save as", run: () => doSave(true), global: true },
+    { id: "open", keys: "Ctrl+O", label: "Open", run: () => { const f = document.querySelector('#topbar input[type="file"]'); if (f) f.click(); }, global: true },
+    { id: "undo", keys: "Ctrl+Z", label: "Undo", run: () => doUndo(), inField: true },
+    { id: "redo", keys: "Ctrl+Y", label: "Redo", run: () => doRedo(), inField: true },
+    ...Array.from({ length: 9 }, (_, i) => ({ id: `module_${i + 1}`, keys: `Alt+${i + 1}`, label: i ? `Go to module ${i + 1}` : "Go to module 1 to 9", global: true, fixed: true,
       run: () => { const ids = orderedPages((project.status && project.status.mode) || "full"); if (ids[i]) location.hash = `#/${ids[i]}`; } })),
-    { keys: "F1", label: "Context help for the focused field", run: () => contextHelp(), global: true },
+    { id: "help", keys: "F1", label: "Context help for the focused field", run: () => contextHelp(), global: true },
   ]);
 }
 

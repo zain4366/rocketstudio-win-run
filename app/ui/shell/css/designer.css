@@ -199,6 +199,7 @@
 .rd-page[hidden] { display: none; }
 .rd-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); align-items: start; }
 .rd-cols.tables { grid-template-columns: minmax(0, 1fr); }
+.rd-span { grid-column: 1 / -1; min-width: 0; }
 .rd-col { display: flex; flex-direction: column; gap: var(--s3); min-width: 0; }
 @container designer-page (max-width: 700px) { .rd-cols { grid-template-columns: minmax(0, 1fr); } }
 @container designer-page (min-width: 1180px) { .rd-cols.tables { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -216,6 +217,21 @@
 #rd-bom :is(td, thead th):first-child { position: sticky; left: 0; background: var(--surface-1); }        /* the names stay in view when the table is wider than the page */
 #rd-bom thead th:first-child { z-index: 2; background: var(--surface-2); }
 #rd-bom :is(tfoot, .rd-sub) td:first-child { background: var(--surface-2); }
+.rd-step { font-size: var(--fs-caption); color: var(--text-muted); }          /* the change since the iteration before, under the number */
+#rd-margins td:nth-child(3) { white-space: normal; }
+.rd-source { display: flex; gap: 4px; }
+.rd-source .rd-cell { flex: 1 1 5rem; min-width: 5rem; }
+.rd-have { white-space: nowrap; }
+.rd-have .icon-btn { vertical-align: middle; margin-left: 2px; }
+@container designer-page (max-width: 960px) {          /* every column fits in the smallest window: supplier over part number, headings on two lines */
+  .rd-source { flex-direction: column; }
+  .rd-source .rd-cell { flex: none; width: 100% !important; }
+  #rd-bom :is(th, td) { padding-left: 6px; padding-right: 6px; }
+  #rd-iter :is(th, td) { padding-left: 4px; padding-right: 4px; }
+  :is(#rd-bom, #rd-iter) thead th { white-space: normal; }
+  #rd-bom .rd-wrap { min-width: 6.5rem; }
+  #rd-iter .rd-wrap { min-width: 5rem; }
+}
 .rd-cell { border: var(--bw) solid var(--border-strong); border-radius: 4px; background: var(--surface-1); height: calc(24px * var(--zoom)); padding: 0 6px; font-size: var(--fs-label); }
 .rd-cell[aria-invalid=true] { border-color: var(--danger); }
 .rd-table td.right .rd-cell { text-align: right; font-family: var(--font-mono); }

@@ -479,7 +479,10 @@ async function run(page) {
     await waitFor(() => document.querySelector('#set-online [data-value="on"]'), null, 10000);
     await ev(() => document.querySelector('#set-online [data-value="on"]').click());
     await sleep(800);
-    const on = (await api("GET", "/v1/online/status")).body.enabled === true;
+    const st = (await api("GET", "/v1/online/status")).body, on = st.enabled === true, inc = ((st.sources || {}).thrustcurve || {}).bundled;
+    const said = await ev(() => (document.getElementById("set-online-included") || {}).textContent || "");
+    cov("MOT-07", "Settings > Online data says how many ThrustCurve.org motors the app includes, as the engine counts them",
+      inc && inc.records ? said.startsWith(`${inc.records} ThrustCurve.org motors are included in the app`) : /includes no ThrustCurve\.org motors/.test(said), said);
     await shot("settings", "online_on", "dark");
     await ev(() => document.querySelector('#set-online [data-value="off"]').click());
     await sleep(800);
@@ -524,9 +527,9 @@ async function run(page) {
     await job("/v1/project/solve", { module: "solid", force: true });
     await refresh();
     await nav("solid");
-    await waitFor(() => document.querySelector(".page-head .badge-btn, .layout .badge-btn.warning"), null, 15000);
+    await waitFor(() => document.querySelector(".page:not([hidden]) .page-head .badge-btn, .page:not([hidden]) .layout .badge-btn.warning"), null, 15000);
     const w = await ev(async () => {
-      const b = document.querySelector(".page-head .badge-btn") || document.querySelector(".layout .badge-btn.warning");
+      const b = document.querySelector(".page:not([hidden]) .page-head .badge-btn") || document.querySelector(".page:not([hidden]) .layout .badge-btn.warning");
       if (!b) return { badge: null };
       b.click();
       await new Promise((r) => setTimeout(r, 700));
@@ -536,6 +539,15 @@ async function run(page) {
       return { badge: b.textContent.trim(), panel: !!panel, text: t.slice(0, 200) };
     });
     sweep("SH-05", "warnings badge with count opens the warnings and basis panel", !!w.badge && /\d/.test(w.badge) && w.panel, w);
+    // the panel belongs to the page it was opened on: no other page shows it as its own (v0.1.0 kept it open)
+    const inPanel = () => ev(() => { const d = document.querySelector('.drawer[data-kind="warnings"]'); return d ? d.textContent.slice(0, 120) : null; });
+    if (!(await inPanel())) { await ev(() => document.querySelector(".page:not([hidden]) .page-head .badge-btn").click()); await sleep(300); }
+    const kept = { opened: await inPanel() };
+    await nav("designer"); await sleep(500);
+    kept.on_next_page = await inPanel();
+    kept.designer = await ev(() => ({ strip: Number(((document.querySelector("#rd-warn-btn") || {}).textContent) || 0), bar: parseInt(document.querySelector("#statusbar .badge-btn").textContent, 10) }));
+    sweep("SH-05", "the panel closes with its page, and the status bar counts the open page's warnings", !!kept.opened && kept.on_next_page === null && kept.designer.strip === kept.designer.bar, kept);
+    await nav("solid");
     // UI-01..05: themes live, accents and zoom, bundled fonts, plot palette per theme, density
     const t = await ev(async () => {
       const cs = () => getComputedStyle(document.documentElement);

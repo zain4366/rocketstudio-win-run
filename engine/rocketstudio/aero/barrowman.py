@@ -12,8 +12,12 @@ Axially symmetric body parts (nose cones, transitions, body tubes), eq. 3.19 and
 Planar fins, one fin (alpha between the airflow and the fin):
   subsonic (M <= 0.9), eq. 3.40, beta = sqrt(1 - M^2) (Prandtl-Glauert):
     (CN_alpha)_1 = 2 pi s^2 / A_ref / (1 + sqrt(1 + (beta s^2 / (A_fin cos Gamma_c))^2))
-  supersonic (M >= 1.5), eq. 3.41-3.49 (Busemann third order, flat plate):
-    (CN_alpha)_1 = A_fin / A_ref (K1 + K2 alpha + K3 alpha^2)
+  supersonic (M >= 1.5), Barrowman's FIN (NASA Goddard X-721-66-162, 1966; Niskanen's reference [20]) for a flat
+  plate: Busemann's local pressure coefficient K1 eta + K2 eta^2 + K3 eta^3 at eta = +alpha below and -alpha
+  above, both sides carry lift (the K2 terms cancel), halved in the area A_tip behind the Mach line from the
+  tip's leading edge:
+    (CN_alpha)_1 = 2 (A_fin - A_tip / 2) / A_ref (K1 + K3 alpha^2),  K1 = 2 / beta
+  Niskanen's eqs. 3.45-3.49 count one side only, half of this (FR-T12-01, V-AERO-05; ADR-012 decision 15).
   transonic (0.9 < M < 1.5): cubic Hermite in M through both ends' values and slopes (ESTIMATE;
   Niskanen p. 19 interpolates this region).
   N fins of a set, eq. 3.52-3.54: (CN_alpha)_N = (CN_alpha)_1 * sum sin^2(theta - phi_k), which is N/2
@@ -36,6 +40,8 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass, field
+
+import numpy as np
 
 from . import geometry as geo
 
@@ -72,14 +78,27 @@ def beta(mach: float) -> float:
     return max(math.sqrt(abs(mach * mach - 1.0)), 1e-3)
 
 
-def busemann_k(mach: float) -> tuple[float, float, float]:
-    """Niskanen eqs. 3.42-3.44."""
+def busemann_k(mach: float) -> tuple[float, float]:
+    """K1 and K3 of Busemann's pressure coefficient (Barrowman, FIN, eqs. 2a and 2c; Niskanen eqs. 3.42 and 3.44, whose K3 lacks
+    the term -12 M^2). K2 has the same sign on both sides of a flat fin and carries no lift."""
     b = beta(mach)
     g = GAMMA
     k1 = 2.0 / b
-    k2 = ((g + 1) * mach ** 4 - 4 * b * b) / (4 * b ** 4)
-    k3 = ((g + 1) * mach ** 8 + (2 * g * g - 7 * g - 5) * mach ** 6 + 10 * (g + 1) * mach ** 4 + 8) / (6 * b ** 7)
-    return k1, k2, k3
+    k3 = ((g + 1) * mach ** 8 + (2 * g * g - 7 * g - 5) * mach ** 6 + 10 * (g + 1) * mach ** 4 - 12 * mach ** 2 + 8) / (6 * b ** 7)
+    return k1, k3
+
+
+def lifting_chords(f: geo.FinSet, mach: float) -> np.ndarray:
+    """AER-01, AER-03: each strip's chord with the part behind the Mach line from the tip's leading edge counted half (Barrowman,
+    FIN, pp. 5 and 13; exact in linear theory for a rectangular fin whose tip line meets the trailing edge)."""
+    y, c, le = f.strips_y, f.strips_c, f.strips_xle
+    on = np.flatnonzero(c > 0)
+    if len(on) < 2:
+        return c
+    i, j = on[-2], on[-1]
+    tip = le[j] + (le[j] - le[i]) * (f.span - y[j]) / (y[j] - y[i])          # the leading edge carried on to the tip
+    behind = le + c - np.maximum(tip + beta(mach) * (f.span - y), le)
+    return c - 0.5 * np.where(c > 0, np.maximum(behind, 0.0), 0.0)
 
 
 def _fin_cna1_sub(f: geo.FinSet, mach: float, aref: float) -> float:
@@ -91,9 +110,12 @@ def _fin_cna1_sub(f: geo.FinSet, mach: float, aref: float) -> float:
 
 
 def _fin_cna1_sup(f: geo.FinSet, mach: float, aref: float, alpha: float) -> float:
-    k1, k2, k3 = busemann_k(mach)
+    full = float(np.sum(f.strips_c))
+    if aref <= 0 or full <= 0:
+        return 0.0
+    k1, k3 = busemann_k(mach)
     a = min(abs(alpha), STALL_ANGLE)
-    return f.area / aref * (k1 + k2 * a + k3 * a * a) if aref > 0 else 0.0
+    return 2.0 * f.area / aref * (float(np.sum(lifting_chords(f, mach))) / full) * (k1 + k3 * a * a)
 
 
 def fin_cna1(f: geo.FinSet, mach: float, aref: float, alpha: float = 0.0) -> float:
@@ -133,7 +155,6 @@ def _cp_poly(ar: float):
     key = round(ar, 9)
     if key in _CP_POLY:
         return _CP_POLY[key]
-    import numpy as np
     h = 1e-5
     f2 = _cp_f(ar, 2.0)
     df = (_cp_f(ar, 2.0 + h) - _cp_f(ar, 2.0 - h)) / (2 * h)

@@ -3,7 +3,7 @@
 # Exact versions are fixed by Cargo.lock, committed after the first laptop build.
 [package]
 name = "rocketstudio"
-version = "0.1.0"
+version = "0.5.0"
 edition = "2021"
 publish = false
 license = "MIT"

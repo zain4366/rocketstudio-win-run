@@ -45,6 +45,25 @@ def test_errors_equal_the_verify_results():
     assert ok, msg
 
 
+def test_supersonic_fin_lift_rows_equal_the_verify_results(monkeypatch):
+    """V-AERO-05 (T12, FR-T12-01): one row per measured value; the swept fins at Mach 1.5 are reported, the others judged."""
+    import verify_T12
+    import verify_T18 as V
+    rel = {"wind_tunnel": 0.016, "shock_expansion": 0.002, "exact_linear": -1e-7, "swept_linear": 0.048}
+    rows = [{"kind": k, "name": f"case {k}", "mach": 2.0, "ours": 2.0 * (1 + e), "reference": 2.0, "rel": e, "judged": True, "unit": "per radian"} for k, e in rel.items()]
+    rows.append(dict(rows[-1], mach=1.5, rel=0.19, ours=2.38, judged=False))
+    page_load, check_load = validation._load, V.load
+    monkeypatch.setattr(validation, "_load", lambda f: dict(page_load(f), fin_lift={"rows": rows}) if f == "results/T12/engine.json" else page_load(f))
+    monkeypatch.setattr(V, "load", lambda n, d: dict(check_load(n, d) or {}, fin_lift={"rows": rows}) if (n, d.name) == ("engine.json", "T12") else check_load(n, d))
+    pg = validation.page()
+    mine = [r for r in pg["rows"] if r["case"] == "V-AERO-05"]
+    assert [r["status"] for r in mine] == ["pass"] * 4 + ["reported"] and [r["tolerance"] for r in mine[:4]] == list(verify_T12.FIN_LIFT_TOL.values())
+    ok, msg = V.v1({"source": "laptop", "validation_page": pg})
+    assert ok, msg
+    mine[0]["error"] = 0.03
+    assert not V.v1({"source": "laptop", "validation_page": pg})[0]
+
+
 def test_tolerances_equal_the_verify_scripts_constants():
     import verify_T11
     import verify_T12

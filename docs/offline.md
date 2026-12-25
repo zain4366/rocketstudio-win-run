@@ -9,15 +9,30 @@ run only from a Download button (ADR-003).
 
 Settings > Online data is a master switch, OFF on every new installation. While it is OFF the app sends
 nothing and shows no Download button. When it is ON, still nothing is sent until you press a Download
-button; today there is one, "Download ThrustCurve database" (Motor Library and Settings), which contacts
-only `www.thrustcurve.org` through the app's one network module (`rocketstudio.net`): metadata, one
+button. There are two kinds: "Download ThrustCurve database" (Motor Library and Settings), and the weather and
+terrain downloads for a place and a time (Flight page). Settings > Online data names the host of each. All go
+through the app's one network module (`rocketstudio.net`). The first contacts only `www.thrustcurve.org`: metadata, one
 search per impulse class, then the motor files 20 motors at a time, at least 1 s apart. Nothing about
 you, your project or your computer is sent. Every request is written to `logs/net_log.jsonl` in the
 app's data folder and summarised under "What was sent". The downloaded files stay on this computer with
-each file's licence and source (`cache/thrustcurve/manifest.json`); they are never bundled with the app.
+each file's licence and source (`cache/thrustcurve/manifest.json`). The installer brings ThrustCurve.org's database
+as it was on one day, with its written permission, so the motors are there without any download; your own download
+replaces it.
 
 Every release is checked with a packet and per-process network capture while the app tours itself
 with Wi-Fi on (`tools/offline_check.ps1`, verify_T2 K5, verify_T6 O1).
+
+## Plugins and AI agents (T25, ADR-025)
+
+Python plugins and the server for AI agents are off on every new installation, and a settings file you import cannot switch them on.
+
+- A plugin runs in a process of its own in which every connection, name look-up and new program is refused and noted in the result. This stops
+  mistakes and simple misuse; it is not a wall against a file written to break out, so read a file before you trust it (`docs/plugins.md`).
+- The agent server listens on 127.0.0.1 only and needs a key. It opens no connection of its own. What an AI program does with the answers it
+  gets, for example sending them to its own service, is outside the app (`docs/agents.md`).
+
+The network capture of T25 has both switched on, with a plugin that tries to reach other computers in five ways: no packet left the machine
+(tools/t25/capture.py, verify_T25 O1).
 
 ## Named platform exceptions
 
@@ -35,4 +50,4 @@ that this affects every app that uses WebView2 (Teams, Widgets, Outlook and othe
 
 Each release's capture of the shipped app touring itself with Wi-Fi on (tools/offline_check.ps1), newest first.
 
-- v0.1.0 (T18, 2026-12-23): WebView2 runtime 159.0.4402.78; tour of every page with an example solved and a PDF exported; 0 app network events and 0 DNS queries outside EX-01/EX-02, 3078 loopback events; PASS (results/T18/logs/offline/offline_check_app.json).
+- v0.1.0 (T18, 2026-12-24): WebView2 runtime 158.0.4370.61; tour of every page with an example solved and a PDF exported; 0 app network events and 0 DNS queries outside EX-01/EX-02, 3637 loopback events; PASS (results/T18/logs/offline/offline_check_app.json, GitHub Windows machine).
