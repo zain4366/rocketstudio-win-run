@@ -1,0 +1,861 @@
+{
+ "source": "github-windows-webview2",
+ "date": "2026-12-25T04:38:53.526Z",
+ "ids": {
+  "CERT-08": [
+   {
+    "name": "the rules' year, edition, date and address",
+    "ok": true,
+    "detail": "Rules of the American Rocketry Challenge (ARC-1), 2027 rules, revision 27, dated 2025-06-16, Aerospace Industries Association (AIA). Read on 2026-12-24. https://www.rocketrychallenge.org/wp-content/uploads/2027-American-Rocketry-Challenge-Rules-.pdf \n\nYear of the rules\n\nFor another season, enter its year and change the limits that differ; the project keeps them."
+   },
+   {
+    "name": "check the current rules",
+    "ok": true,
+    "detail": "Check the current rules: these limits were read from the 2027 rules, revision 27, on 24 December 2026, and can be changed here."
+   },
+   {
+    "name": "every rule with its section and year",
+    "ok": true,
+    "detail": [
+     {
+      "id": "liftoff_mass",
+      "year": true,
+      "limit": true
+     },
+     {
+      "id": "overall_length",
+      "year": true,
+      "limit": true
+     },
+     {
+      "id": "large_tube",
+      "year": true,
+      "limit": true
+     },
+     {
+      "id": "second_tube",
+      "year": true,
+      "limit": true
+     },
+     {
+      "id": "one_stage",
+      "year": true,
+      "limit": true
+     },
+     {
+      "id": "motor_class",
+      "year": true,
+      "limit": true
+     },
+     {
+      "id": "total_impulse",
+      "year": true,
+      "limit": true
+     },
+     {
+      "id": "parachute",
+      "year": true,
+      "limit": true
+     },
+     {
+      "id": "eggs",
+      "year": true,
+      "limit": true
+     },
+     {
+      "id": "guidance",
+      "year": true,
+      "limit": true
+     },
+     {
+      "id": "tethered",
+      "year": true,
+      "limit": true
+     },
+     {
+      "id": "approved_motor",
+      "year": true,
+      "limit": true
+     },
+     {
+      "id": "egg_size",
+      "year": true,
+      "limit": true
+     },
+     {
+      "id": "approved_altimeter",
+      "year": true,
+      "limit": true
+     },
+     {
+      "id": "no_external_control",
+      "year": true,
+      "limit": true
+     }
+    ]
+   },
+   {
+    "name": "a rule the rocket keeps passes, with its number",
+    "ok": true,
+    "detail": {
+     "verdict": "pass",
+     "text": "Mass at lift-off\nwith the motor and the eggs · 2027, 4.3\nHow it is checked\n\t0.4450 kg\t\nat most\nkg\ng\nmg\nlb\noz\ngrain\nslug\n\t\nPass",
+     "value": "0.4450 kg",
+     "badge": "Pass"
+    }
+   },
+   {
+    "name": "a rule it breaks fails and says why",
+    "ok": true,
+    "detail": {
+     "verdict": "fail",
+     "text": "The eggs on board\nraw hen's eggs, each with a mass in this range · 2027, 4.4\nHow it is checked\n\t0\t\nnumber\neach at least\nkg\ng\nmg\nlb\noz\ngrain\nslug\neach at most\nkg\ng\nmg\nlb\noz\ngrain\nslug\n\t\nFail\nadd the eggs on this page\nOpen the page",
+     "value": "0",
+     "badge": "Fail"
+    }
+   },
+   {
+    "name": "what the app cannot check is said",
+    "ok": true,
+    "detail": {
+     "verdict": "hand",
+     "text": "A motor on the approved list\ncommercially made and on the competition's own list · 2027, 4.3\nHow it is checked\n\t—\t—\t\nCheck by hand",
+     "value": "—",
+     "badge": "Check by hand"
+    }
+   },
+   {
+    "name": "the eggs are added and the rule passes",
+    "ok": true,
+    "detail": {
+     "before": 0,
+     "e2": {
+      "verdict": "pass",
+      "text": "The eggs on board\nraw hen's eggs, each with a mass in this range · 2027, 4.4\nHow it is checked\n\t2\t\nnumber\neach at least\nkg\ng\nmg\nlb\noz\ngrain\nslug\neach at most\nkg\ng\nmg\nlb\noz\ngrain\nslug\n\t\nPass",
+      "value": "2",
+      "badge": "Pass"
+     },
+     "eggs": 2
+    }
+   },
+   {
+    "name": "a changed limit is used at once and marked as the user's",
+    "ok": true,
+    "detail": {
+     "own": {
+      "verdict": "fail",
+      "text": "Mass at lift-off\nwith the motor and the eggs · 2027, 4.3\nHow it is checked\n\t0.5630 kg\t\nat most\nkg\ng\nmg\nlb\noz\ngrain\nslug\nThe rules'\n\t\nFail\ntoo heavy\nOpen the page",
+      "value": "0.5630 kg",
+      "badge": "Fail"
+     },
+     "marked": "1 limit changed by you."
+    }
+   },
+   {
+    "name": "one click takes the rules' limit again",
+    "ok": true
+   },
+   {
+    "name": "masses and lengths follow the chosen units, the score stays in feet",
+    "ok": true,
+    "detail": {
+     "imp": {
+      "verdict": "pass",
+      "text": "Mass at lift-off\nwith the motor and the eggs · 2027, 4.3\nHow it is checked\n\t1.241 lb\t\nat most\nkg\ng\nmg\nlb\noz\ngrain\nslug\n\t\nPass",
+      "value": "1.241 lb",
+      "badge": "Pass"
+     },
+     "len": {
+      "verdict": "pass",
+      "text": "Overall length\nfrom the lowest to the highest point, fins included · 2027, 4.3\nHow it is checked\n\t37.01 in\t\nat least\nm\nmm\ncm\nkm\nµm\nin\nft\nyd\nmi\nmil\n\t\nPass",
+      "value": "37.01 in",
+      "badge": "Pass"
+     }
+    }
+   },
+   {
+    "name": "without a flight the page says what to do",
+    "ok": true
+   },
+   {
+    "name": "score, altimeter reading and time of the simulated flight",
+    "ok": true,
+    "detail": {
+     "f": {
+      "status": "solved",
+      "engine": "6dof",
+      "apogee_m": 245.3501287896459,
+      "reading_ft": 805,
+      "time_s": 37.99131975219516,
+      "points": 5,
+      "altitude_points": 5,
+      "time_points": 0,
+      "why": ""
+     },
+     "shown": "SCORE OF THE SIMULATED FLIGHT\n5\npoints, fewer is better\nALTIMETER WOULD SHOW\n805 ft\n5 points for height\nTIME IN THE AIR\n37.99 s\n0 points for time\n\nThe altimeter turns air pressure into height for a standard day, so on a warm day it shows less than the true height."
+    }
+   },
+   {
+    "name": "without a Monte Carlo the page says what to do",
+    "ok": true
+   },
+   {
+    "name": "every run as a point, the histogram and the expected best two of three",
+    "ok": true,
+    "detail": {
+     "n": 60,
+     "dots": 60
+    }
+   },
+   {
+    "name": "the finals' goal is the user's, inside the rules' range",
+    "ok": true,
+    "detail": {
+     "mid": 800,
+     "goal": 815,
+     "refused": true
+    }
+   },
+   {
+    "name": "a flight entered with its altimeter and its watches is scored",
+    "ok": true,
+    "detail": {
+     "pts": [
+      14,
+      5,
+      46
+     ],
+     "live": "Score: 46 points (42 for height, 4 for time)."
+    }
+   },
+   {
+    "name": "the best two of the three count",
+    "ok": true,
+    "detail": "Best 2 qualification flights: 19 points."
+   }
+  ],
+  "UX-CE6": [
+   {
+    "name": "the rules' year, edition, date and address",
+    "ok": true,
+    "detail": "Rules of the American Rocketry Challenge (ARC-1), 2027 rules, revision 27, dated 2025-06-16, Aerospace Industries Association (AIA). Read on 2026-12-24. https://www.rocketrychallenge.org/wp-content/uploads/2027-American-Rocketry-Challenge-Rules-.pdf \n\nYear of the rules\n\nFor another season, enter its year and change the limits that differ; the project keeps them."
+   },
+   {
+    "name": "check the current rules",
+    "ok": true,
+    "detail": "Check the current rules: these limits were read from the 2027 rules, revision 27, on 24 December 2026, and can be changed here."
+   },
+   {
+    "name": "every rule with its section and year",
+    "ok": true,
+    "detail": [
+     {
+      "id": "liftoff_mass",
+      "year": true,
+      "limit": true
+     },
+     {
+      "id": "overall_length",
+      "year": true,
+      "limit": true
+     },
+     {
+      "id": "large_tube",
+      "year": true,
+      "limit": true
+     },
+     {
+      "id": "second_tube",
+      "year": true,
+      "limit": true
+     },
+     {
+      "id": "one_stage",
+      "year": true,
+      "limit": true
+     },
+     {
+      "id": "motor_class",
+      "year": true,
+      "limit": true
+     },
+     {
+      "id": "total_impulse",
+      "year": true,
+      "limit": true
+     },
+     {
+      "id": "parachute",
+      "year": true,
+      "limit": true
+     },
+     {
+      "id": "eggs",
+      "year": true,
+      "limit": true
+     },
+     {
+      "id": "guidance",
+      "year": true,
+      "limit": true
+     },
+     {
+      "id": "tethered",
+      "year": true,
+      "limit": true
+     },
+     {
+      "id": "approved_motor",
+      "year": true,
+      "limit": true
+     },
+     {
+      "id": "egg_size",
+      "year": true,
+      "limit": true
+     },
+     {
+      "id": "approved_altimeter",
+      "year": true,
+      "limit": true
+     },
+     {
+      "id": "no_external_control",
+      "year": true,
+      "limit": true
+     }
+    ]
+   },
+   {
+    "name": "a rule the rocket keeps passes, with its number",
+    "ok": true,
+    "detail": {
+     "verdict": "pass",
+     "text": "Mass at lift-off\nwith the motor and the eggs · 2027, 4.3\nHow it is checked\n\t0.4450 kg\t\nat most\nkg\ng\nmg\nlb\noz\ngrain\nslug\n\t\nPass",
+     "value": "0.4450 kg",
+     "badge": "Pass"
+    }
+   },
+   {
+    "name": "a rule it breaks fails and says why",
+    "ok": true,
+    "detail": {
+     "verdict": "fail",
+     "text": "The eggs on board\nraw hen's eggs, each with a mass in this range · 2027, 4.4\nHow it is checked\n\t0\t\nnumber\neach at least\nkg\ng\nmg\nlb\noz\ngrain\nslug\neach at most\nkg\ng\nmg\nlb\noz\ngrain\nslug\n\t\nFail\nadd the eggs on this page\nOpen the page",
+     "value": "0",
+     "badge": "Fail"
+    }
+   },
+   {
+    "name": "what the app cannot check is said",
+    "ok": true,
+    "detail": {
+     "verdict": "hand",
+     "text": "A motor on the approved list\ncommercially made and on the competition's own list · 2027, 4.3\nHow it is checked\n\t—\t—\t\nCheck by hand",
+     "value": "—",
+     "badge": "Check by hand"
+    }
+   },
+   {
+    "name": "the eggs are added and the rule passes",
+    "ok": true,
+    "detail": {
+     "before": 0,
+     "e2": {
+      "verdict": "pass",
+      "text": "The eggs on board\nraw hen's eggs, each with a mass in this range · 2027, 4.4\nHow it is checked\n\t2\t\nnumber\neach at least\nkg\ng\nmg\nlb\noz\ngrain\nslug\neach at most\nkg\ng\nmg\nlb\noz\ngrain\nslug\n\t\nPass",
+      "value": "2",
+      "badge": "Pass"
+     },
+     "eggs": 2
+    }
+   },
+   {
+    "name": "a changed limit is used at once and marked as the user's",
+    "ok": true,
+    "detail": {
+     "own": {
+      "verdict": "fail",
+      "text": "Mass at lift-off\nwith the motor and the eggs · 2027, 4.3\nHow it is checked\n\t0.5630 kg\t\nat most\nkg\ng\nmg\nlb\noz\ngrain\nslug\nThe rules'\n\t\nFail\ntoo heavy\nOpen the page",
+      "value": "0.5630 kg",
+      "badge": "Fail"
+     },
+     "marked": "1 limit changed by you."
+    }
+   },
+   {
+    "name": "one click takes the rules' limit again",
+    "ok": true
+   },
+   {
+    "name": "masses and lengths follow the chosen units, the score stays in feet",
+    "ok": true,
+    "detail": {
+     "imp": {
+      "verdict": "pass",
+      "text": "Mass at lift-off\nwith the motor and the eggs · 2027, 4.3\nHow it is checked\n\t1.241 lb\t\nat most\nkg\ng\nmg\nlb\noz\ngrain\nslug\n\t\nPass",
+      "value": "1.241 lb",
+      "badge": "Pass"
+     },
+     "len": {
+      "verdict": "pass",
+      "text": "Overall length\nfrom the lowest to the highest point, fins included · 2027, 4.3\nHow it is checked\n\t37.01 in\t\nat least\nm\nmm\ncm\nkm\nµm\nin\nft\nyd\nmi\nmil\n\t\nPass",
+      "value": "37.01 in",
+      "badge": "Pass"
+     }
+    }
+   },
+   {
+    "name": "without a flight the page says what to do",
+    "ok": true
+   },
+   {
+    "name": "score, altimeter reading and time of the simulated flight",
+    "ok": true,
+    "detail": {
+     "f": {
+      "status": "solved",
+      "engine": "6dof",
+      "apogee_m": 245.3501287896459,
+      "reading_ft": 805,
+      "time_s": 37.99131975219516,
+      "points": 5,
+      "altitude_points": 5,
+      "time_points": 0,
+      "why": ""
+     },
+     "shown": "SCORE OF THE SIMULATED FLIGHT\n5\npoints, fewer is better\nALTIMETER WOULD SHOW\n805 ft\n5 points for height\nTIME IN THE AIR\n37.99 s\n0 points for time\n\nThe altimeter turns air pressure into height for a standard day, so on a warm day it shows less than the true height."
+    }
+   },
+   {
+    "name": "without a Monte Carlo the page says what to do",
+    "ok": true
+   },
+   {
+    "name": "every run as a point, the histogram and the expected best two of three",
+    "ok": true,
+    "detail": {
+     "n": 60,
+     "dots": 60
+    }
+   },
+   {
+    "name": "the finals' goal is the user's, inside the rules' range",
+    "ok": true,
+    "detail": {
+     "mid": 800,
+     "goal": 815,
+     "refused": true
+    }
+   },
+   {
+    "name": "a flight entered with its altimeter and its watches is scored",
+    "ok": true,
+    "detail": {
+     "pts": [
+      14,
+      5,
+      46
+     ],
+     "live": "Score: 46 points (42 for height, 4 for time)."
+    }
+   },
+   {
+    "name": "the best two of the three count",
+    "ok": true,
+    "detail": "Best 2 qualification flights: 19 points."
+   },
+   {
+    "name": "every new page is walked with Tab",
+    "ok": true
+   },
+   {
+    "name": "no page shows a bare 'null', 'undefined' or 'NaN'",
+    "ok": true,
+    "detail": []
+   }
+  ],
+  "STR-14": [
+   {
+    "name": "a card for every bay of the rocket, with its own measures",
+    "ok": true,
+    "detail": [
+     "e6bcc2e9-a45c-4f2e-bbca-424086c75b45",
+     "449b3888-eeed-4645-b2f6-06579b9c07e3"
+    ]
+   },
+   {
+    "name": "estimate: confirm with a ground test",
+    "ok": true
+   },
+   {
+    "name": "another pressure gives other grams, in proportion",
+    "ok": true,
+    "detail": {
+     "g0": "1.010 g",
+     "g1": "0.5386 g"
+    }
+   },
+   {
+    "name": "the method and its sources, with their addresses",
+    "ok": true
+   },
+   {
+    "name": "what published ground tests needed",
+    "ok": true,
+    "detail": "In 5 published ground tests the charge that opened the rocket was more than the calculated one. The same shares here: 1.057 g to 2.244 g."
+   },
+   {
+    "name": "a bay with the user's own numbers",
+    "ok": true,
+    "detail": {
+     "g": 1.7500649693744992,
+     "name": "Test bay"
+    }
+   },
+   {
+    "name": "pins that hold in flight and let go",
+    "ok": true,
+    "detail": {
+     "v1": "ok",
+     "t1": "Holds and lets go\n2 × #4-40 nylon 6/6 screw\n\nAll pins together shear at 613.9 N at most, with the safety factor; the charge pushes with 884.8 N. Only 2 pins work."
+    }
+   },
+   {
+    "name": "a charge too small for the pins and too many pins are flagged with the reason",
+    "ok": true,
+    "detail": {
+     "v0": "charge_too_small",
+     "t0": "Charge too small\n#4-40 nylon 6/6 screw\n\nThe charge does not shear 2 pins with a factor of 2: raise the pressure or take a weaker pin.\n\n2 pins of this kind need 143.5 kPa.",
+     "v2": "too_many_pins",
+     "t2": "Too many pins\n12 × #4-40 nylon 6/6 screw\n\nThe charge shears 2 pins with a factor of 2, not 12.\n\n12 pins of this kind need 861.0 kPa."
+    }
+   },
+   {
+    "name": "the numbers follow the chosen units",
+    "ok": true,
+    "detail": {
+     "impF": "99.45 lbf"
+    }
+   },
+   {
+    "name": "the Recovery tab then solves with this charge",
+    "ok": true,
+    "detail": {
+     "pressure_Pa": 172368.93232920903,
+     "bp_g": 1.6830305982046387,
+     "kind": "bp",
+     "pin_id": "nylon-4-40",
+     "count": 2
+    }
+   },
+   {
+    "name": "the vent holes by two rules, each with its source and a drill",
+    "ok": true,
+    "detail": [
+     {
+      "id": "manual",
+      "hole": "3.377 mm",
+      "drill": "9/64 in or 3.4 mm",
+      "source": true
+     },
+     {
+      "id": "area",
+      "hole": "3.627 mm",
+      "drill": "5/32 in or 3.7 mm",
+      "source": true
+     }
+    ]
+   },
+   {
+    "name": "another number of holes shares the area",
+    "ok": true,
+    "detail": "Rule\tEach of 3 holes\tDrill to take\tWhere it comes from\n"
+   },
+   {
+    "name": "the level 3 package holds the charges",
+    "ok": true,
+    "detail": {
+     "status": "ready",
+     "on": true
+    }
+   }
+  ],
+  "UX-SR5": [
+   {
+    "name": "a card for every bay of the rocket, with its own measures",
+    "ok": true,
+    "detail": [
+     "e6bcc2e9-a45c-4f2e-bbca-424086c75b45",
+     "449b3888-eeed-4645-b2f6-06579b9c07e3"
+    ]
+   },
+   {
+    "name": "estimate: confirm with a ground test",
+    "ok": true
+   },
+   {
+    "name": "another pressure gives other grams, in proportion",
+    "ok": true,
+    "detail": {
+     "g0": "1.010 g",
+     "g1": "0.5386 g"
+    }
+   },
+   {
+    "name": "the method and its sources, with their addresses",
+    "ok": true
+   },
+   {
+    "name": "what published ground tests needed",
+    "ok": true,
+    "detail": "In 5 published ground tests the charge that opened the rocket was more than the calculated one. The same shares here: 1.057 g to 2.244 g."
+   },
+   {
+    "name": "a bay with the user's own numbers",
+    "ok": true,
+    "detail": {
+     "g": 1.7500649693744992,
+     "name": "Test bay"
+    }
+   },
+   {
+    "name": "pins that hold in flight and let go",
+    "ok": true,
+    "detail": {
+     "v1": "ok",
+     "t1": "Holds and lets go\n2 × #4-40 nylon 6/6 screw\n\nAll pins together shear at 613.9 N at most, with the safety factor; the charge pushes with 884.8 N. Only 2 pins work."
+    }
+   },
+   {
+    "name": "a charge too small for the pins and too many pins are flagged with the reason",
+    "ok": true,
+    "detail": {
+     "v0": "charge_too_small",
+     "t0": "Charge too small\n#4-40 nylon 6/6 screw\n\nThe charge does not shear 2 pins with a factor of 2: raise the pressure or take a weaker pin.\n\n2 pins of this kind need 143.5 kPa.",
+     "v2": "too_many_pins",
+     "t2": "Too many pins\n12 × #4-40 nylon 6/6 screw\n\nThe charge shears 2 pins with a factor of 2, not 12.\n\n12 pins of this kind need 861.0 kPa."
+    }
+   },
+   {
+    "name": "the numbers follow the chosen units",
+    "ok": true,
+    "detail": {
+     "impF": "99.45 lbf"
+    }
+   },
+   {
+    "name": "the Recovery tab then solves with this charge",
+    "ok": true,
+    "detail": {
+     "pressure_Pa": 172368.93232920903,
+     "bp_g": 1.6830305982046387,
+     "kind": "bp",
+     "pin_id": "nylon-4-40",
+     "count": 2
+    }
+   },
+   {
+    "name": "the vent holes by two rules, each with its source and a drill",
+    "ok": true,
+    "detail": [
+     {
+      "id": "manual",
+      "hole": "3.377 mm",
+      "drill": "9/64 in or 3.4 mm",
+      "source": true
+     },
+     {
+      "id": "area",
+      "hole": "3.627 mm",
+      "drill": "5/32 in or 3.7 mm",
+      "source": true
+     }
+    ]
+   },
+   {
+    "name": "another number of holes shares the area",
+    "ok": true,
+    "detail": "Rule\tEach of 3 holes\tDrill to take\tWhere it comes from\n"
+   },
+   {
+    "name": "the level 3 package holds the charges",
+    "ok": true,
+    "detail": {
+     "status": "ready",
+     "on": true
+    }
+   },
+   {
+    "name": "every new page is walked with Tab",
+    "ok": true
+   },
+   {
+    "name": "no page shows a bare 'null', 'undefined' or 'NaN'",
+    "ok": true,
+    "detail": []
+   }
+  ]
+ },
+ "features": {
+  "arc_year_and_link": true,
+  "arc_check_current_rules": true,
+  "arc_rules_listed": true,
+  "arc_rule_passes": true,
+  "arc_rule_fails": true,
+  "arc_by_hand": true,
+  "arc_eggs_added": true,
+  "arc_limit_edit": true,
+  "arc_limit_back": true,
+  "arc_units": true,
+  "arc_score_needs_flight": true,
+  "arc_score_shown": true,
+  "arc_score_needs_mc": true,
+  "arc_score_distribution": true,
+  "arc_finals_goal": true,
+  "arc_flight_sheet": true,
+  "arc_best_two": true,
+  "charges_bays_from_design": true,
+  "charges_label": true,
+  "charges_pressure_changes_grams": true,
+  "charges_source_shown": true,
+  "charges_ground_tests": true,
+  "charges_own_numbers": true,
+  "charges_pins_ok": true,
+  "charges_pins_flagged": true,
+  "charges_units": true,
+  "charges_use_in_recovery": true,
+  "vents_two_methods": true,
+  "vents_ports": true,
+  "charges_to_pack": true
+ },
+ "page_switch": {
+  "certification/Rocketry Challenge": {
+   "first_ms": 4.600000000005821,
+   "later_ms": [
+    13.299999999988358,
+    13.39999999999418,
+    13,
+    19.70000000001164,
+    12.299999999988358,
+    19
+   ]
+  },
+  "structures/Charge & vents": {
+   "first_ms": 28,
+   "later_ms": [
+    11.700000000011642,
+    13.799999999988358,
+    27.60000000000582,
+    28.10000000000582,
+    24.20000000001164,
+    25.89999999999418
+   ]
+  }
+ },
+ "contrast": {
+  "dark": {
+   "samples": 212,
+   "lines": 7,
+   "worst_text": 5.214736118699698,
+   "worst_line": 3.412359123981078,
+   "worst_text_where": "certification/Rocketry Challenge: button.seg \"Full\"",
+   "worst_line_where": "certification/Rocketry Challenge: select#cert-org.unit-select \"National Association of Rocket\"",
+   "tabs": [
+    "certification/Rocketry Challenge",
+    "structures/Charge & vents"
+   ],
+   "fails": []
+  },
+  "light": {
+   "samples": 212,
+   "lines": 7,
+   "worst_text": 5.168555560022562,
+   "worst_line": 3.4711512094635015,
+   "worst_text_where": "certification/Rocketry Challenge: button.seg \"Full\"",
+   "worst_line_where": "structures/Charge & vents: button#ch-to-pack.btn \"In the level 3 package\"",
+   "tabs": [
+    "certification/Rocketry Challenge",
+    "structures/Charge & vents"
+   ],
+   "fails": []
+  },
+  "hc-dark": {
+   "samples": 212,
+   "lines": 7,
+   "worst_text": 7.998433220198195,
+   "worst_line": 19.79814571052481,
+   "worst_text_where": "certification/Rocketry Challenge: button.seg \"Full\"",
+   "worst_line_where": "certification/Rocketry Challenge: select#cert-org.unit-select \"National Association of Rocket\"",
+   "tabs": [
+    "certification/Rocketry Challenge",
+    "structures/Charge & vents"
+   ],
+   "fails": []
+  },
+  "hc-light": {
+   "samples": 212,
+   "lines": 7,
+   "worst_text": 6.628103938980884,
+   "worst_line": 21,
+   "worst_text_where": "structures/Charge & vents: span \"Solved\"",
+   "worst_line_where": "certification/Rocketry Challenge: select#cert-org.unit-select \"National Association of Rocket\"",
+   "tabs": [
+    "certification/Rocketry Challenge",
+    "structures/Charge & vents"
+   ],
+   "fails": []
+  }
+ },
+ "keyboard": {
+  "tabs": {
+   "certification/Rocketry Challenge": {
+    "focusable": 64,
+    "reached": 64,
+    "missed": []
+   },
+   "structures/Charge & vents": {
+    "focusable": 22,
+    "reached": 22,
+    "missed": []
+   }
+  }
+ },
+ "screenshots": [
+  "T24a_rules.png",
+  "T24a_score.png",
+  "T24a_flight_form.png",
+  "T24a_flight_sheet.png",
+  "T24a_charges.png",
+  "T24a_pins_flagged.png",
+  "T24a_vents.png",
+  "T24a_level3_package.png",
+  "T24a_light_certification.png",
+  "T24a_light_structures.png"
+ ],
+ "notes": [],
+ "inputs": {
+  "file": "e2e_inputs.json",
+  "code_hash": "5d2b1db7723dddea1f474509c7a01f8ec09531e7a7e64ce0d28df07474b75e07",
+  "example": "knsb-dual-deploy"
+ },
+ "live_score": "Score: 46 points (42 for height, 4 for time).",
+ "stray_words": 0,
+ "strays": [],
+ "all_console_errors": [],
+ "console_errors": 0,
+ "external_requests": 0,
+ "external_urls": [],
+ "ci": {
+  "run_id": "51721134318",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "1794e1d097a6f49abc3966c1401af4e7e4af9e4e",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}

@@ -1,0 +1,11 @@
+04:38:55 -- switch
+04:39:04 -- rules
+04:39:15 -- score
+04:39:53 -- charges
+04:40:28 -- contrast
+04:40:47 contrast dark: 212 texts, worst text 5.21 (certification/Rocketry Challenge: button.seg "Full"), worst line 3.41 (certification/Rocketry Challenge: select#cert-org.unit-select "National Association of Rocket")
+04:40:50 contrast light: 212 texts, worst text 5.17 (certification/Rocketry Challenge: button.seg "Full"), worst line 3.47 (structures/Charge & vents: button#ch-to-pack.btn "In the level 3 package")
+04:40:53 contrast hc-dark: 212 texts, worst text 8.00 (certification/Rocketry Challenge: button.seg "Full"), worst line 19.80 (certification/Rocketry Challenge: select#cert-org.unit-select "National Association of Rocket")
+04:40:56 contrast hc-light: 212 texts, worst text 6.63 (structures/Charge & vents: span "Solved"), worst line 21.00 (certification/Rocketry Challenge: select#cert-org.unit-select "National Association of Rocket")
+04:40:57 -- keyboard
+04:41:16 e2e_T24a: 64 assertions, 0 failed; features failed: none; 0 console errors, 0 stray words, 0 external requests
