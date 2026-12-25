@@ -1,0 +1,176 @@
+{
+ "code_hash": "3b7bc7c8fa5293d2d9ad54612745b1e577bff112fbe4d9a38de312fb10e9b823",
+ "example": "knsb-dual-deploy",
+ "old_project": "D:\\a\\rocketstudio-win-run\\rocketstudio-win-run\\build\\T21a_e2e\\before_T21a.rocketstudio",
+ "levels": {
+  "none": {
+   "mode": "grain",
+   "propellant": {
+    "name": "Test propellant 1",
+    "density_kg_m3": 1840.0,
+    "combustion_efficiency": 1.0,
+    "reference": {
+     "Tc_K": 1600.0,
+     "M_kg_mol": 0.04,
+     "gamma": 1.13,
+     "source": "made-up values of tools/t21a/segment_sum.py"
+    },
+    "burn_rate": {
+     "ranges": [
+      {
+       "p_min_Pa": 0.0,
+       "p_max_Pa": 50000000.0,
+       "a_m_s_Pa_n": 2.9395026437583275e-05,
+       "n": 0.35
+      }
+     ],
+     "source": "made-up values of tools/t21a/segment_sum.py"
+    }
+   },
+   "segments": [
+    {
+     "shape": "bates",
+     "outer_diameter_m": 0.05,
+     "length_m": 0.085,
+     "core_diameter_m": 0.024
+    },
+    {
+     "shape": "bates",
+     "outer_diameter_m": 0.05,
+     "length_m": 0.085,
+     "core_diameter_m": 0.024
+    },
+    {
+     "shape": "bates",
+     "outer_diameter_m": 0.05,
+     "length_m": 0.085,
+     "core_diameter_m": 0.024
+    }
+   ],
+   "nozzle": {
+    "throat_diameter_m": 0.012,
+    "exit_diameter_m": 0.03,
+    "half_angle_rad": 0.2617993877991494,
+    "efficiency": 1.0
+   },
+   "ambient_p_Pa": 101325.0
+  },
+  "caution": {
+   "mode": "grain",
+   "propellant": {
+    "name": "Test propellant 1",
+    "density_kg_m3": 1840.0,
+    "combustion_efficiency": 1.0,
+    "reference": {
+     "Tc_K": 1600.0,
+     "M_kg_mol": 0.04,
+     "gamma": 1.13,
+     "source": "made-up values of tools/t21a/segment_sum.py"
+    },
+    "burn_rate": {
+     "ranges": [
+      {
+       "p_min_Pa": 0.0,
+       "p_max_Pa": 50000000.0,
+       "a_m_s_Pa_n": 2.9395026437583275e-05,
+       "n": 0.35
+      }
+     ],
+     "source": "made-up values of tools/t21a/segment_sum.py"
+    }
+   },
+   "segments": [
+    {
+     "shape": "bates",
+     "outer_diameter_m": 0.05,
+     "length_m": 0.085,
+     "core_diameter_m": 0.01325
+    },
+    {
+     "shape": "bates",
+     "outer_diameter_m": 0.05,
+     "length_m": 0.085,
+     "core_diameter_m": 0.01325
+    },
+    {
+     "shape": "bates",
+     "outer_diameter_m": 0.05,
+     "length_m": 0.085,
+     "core_diameter_m": 0.01325
+    }
+   ],
+   "nozzle": {
+    "throat_diameter_m": 0.012,
+    "exit_diameter_m": 0.03,
+    "half_angle_rad": 0.2617993877991494,
+    "efficiency": 1.0
+   },
+   "ambient_p_Pa": 101325.0
+  },
+  "strong": {
+   "mode": "grain",
+   "propellant": {
+    "name": "Test propellant 1",
+    "density_kg_m3": 1840.0,
+    "combustion_efficiency": 1.0,
+    "reference": {
+     "Tc_K": 1600.0,
+     "M_kg_mol": 0.04,
+     "gamma": 1.13,
+     "source": "made-up values of tools/t21a/segment_sum.py"
+    },
+    "burn_rate": {
+     "ranges": [
+      {
+       "p_min_Pa": 0.0,
+       "p_max_Pa": 50000000.0,
+       "a_m_s_Pa_n": 2.9395026437583275e-05,
+       "n": 0.35
+      }
+     ],
+     "source": "made-up values of tools/t21a/segment_sum.py"
+    }
+   },
+   "segments": [
+    {
+     "shape": "bates",
+     "outer_diameter_m": 0.05,
+     "length_m": 0.085,
+     "core_diameter_m": 0.0123
+    },
+    {
+     "shape": "bates",
+     "outer_diameter_m": 0.05,
+     "length_m": 0.085,
+     "core_diameter_m": 0.0123
+    },
+    {
+     "shape": "bates",
+     "outer_diameter_m": 0.05,
+     "length_m": 0.085,
+     "core_diameter_m": 0.0123
+    }
+   ],
+   "nozzle": {
+    "throat_diameter_m": 0.012,
+    "exit_diameter_m": 0.03,
+    "half_angle_rad": 0.2617993877991494,
+    "efficiency": 1.0
+   },
+   "ambient_p_Pa": 101325.0
+  }
+ },
+ "note": "made-up propellant values of tools/t21a/segment_sum.py; the example is the app's own",
+ "ci": {
+  "run_id": "51721134318",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "1794e1d097a6f49abc3966c1401af4e7e4af9e4e",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}

@@ -1,0 +1,15 @@
+launch_T6 e2e: app pid 9324, CDP port 9333
+04:38:55 one propellant: 4.1 s
+04:39:03 propellants: 7.9 s
+04:39:15 shares: 11.7 s
+04:39:29 alert: 14.1 s
+04:39:36 old result: 7.2 s
+04:39:52 tab switches: 4.4 s
+04:39:54 contrast dark: 409 texts, worst text 5.21 (Define: button.seg "Full"), worst line 3.41 (Define: button#solid-add-propellant.btn.small "Add another propellant")
+04:39:57 contrast light: 409 texts, worst text 5.17 (Define: button.seg "Full"), worst line 3.47 (Burnback: button#solid-burnback-play.btn.small "Play")
+04:39:59 contrast hc-dark: 409 texts, worst text 8.00 (Define: button.seg "Full"), worst line 19.80 (Define: button#solid-add-propellant.btn.small "Add another propellant")
+04:40:02 contrast hc-light: 409 texts, worst text 6.63 (Define: span "Solved"), worst line 21.00 (Define: button#solid-add-propellant.btn.small "Add another propellant")
+04:40:02 contrast: 10.7 s
+04:40:10 keyboard: 7.4 s
+04:40:10 page run finished: 23 features, failed: none; 0 console errors, 0 external requests
+launch_T6 e2e: node exit 0, 13 app processes seen
