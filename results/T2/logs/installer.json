@@ -1,0 +1,20 @@
+{
+ "installer_name": "<APP_NAME>_0.5.0_x64-setup.exe",
+ "installer_bytes": 84219371,
+ "install_dir": "D:\\a\\_temp\\w\\install",
+ "exe": "D:\\a\\_temp\\w\\install\\rocketstudio.exe",
+ "app_log_dir": "C:\\Users\\runneradmin\\AppData\\Local\\dev.rocketstudio.desktop\\logs",
+ "date": "2026-12-25T04:37:19",
+ "ci": {
+  "run_id": "51721134318",
+  "run_attempt": "1",
+  "job": "build",
+  "commit": "1794e1d097a6f49abc3966c1401af4e7e4af9e4e",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}

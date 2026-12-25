@@ -1,0 +1,77 @@
+== venv_t2_install ==  (D:\a\_temp\w\venv\Scripts\python.exe -m pip install --disable-pip-version-check --require-virtualenv --prefer-binary -r engine\requirements.txt -r tools\packaging\requirements-t2.txt)
+Requirement already satisfied: numpy==2.5.4 in d:\a\_temp\w\venv\lib\site-packages (from -r engine\requirements.txt (line 10)) (2.5.4)
+Requirement already satisfied: scipy==1.18.1 in d:\a\_temp\w\venv\lib\site-packages (from -r engine\requirements.txt (line 11)) (1.18.1)
+Requirement already satisfied: netCDF4==1.7.5.1 in d:\a\_temp\w\venv\lib\site-packages (from -r engine\requirements.txt (line 12)) (1.7.5.1)
+Requirement already satisfied: pydantic==2.14.3 in d:\a\_temp\w\venv\lib\site-packages (from -r engine\requirements.txt (line 13)) (2.14.3)
+Requirement already satisfied: cea==3.3.4 in d:\a\_temp\w\venv\lib\site-packages (from -r engine\requirements.txt (line 17)) (3.3.4)
+Requirement already satisfied: rocketpy==1.13.0 in d:\a\_temp\w\venv\lib\site-packages (from -r engine\requirements.txt (line 21)) (1.13.0)
+Requirement already satisfied: matplotlib==3.11.2 in d:\a\_temp\w\venv\lib\site-packages (from -r engine\requirements.txt (line 27)) (3.11.2)
+Requirement already satisfied: requests==2.34.2 in d:\a\_temp\w\venv\lib\site-packages (from -r engine\requirements.txt (line 28)) (2.34.2)
+Requirement already satisfied: pytz==2026.6 in d:\a\_temp\w\venv\lib\site-packages (from -r engine\requirements.txt (line 29)) (2026.6)
+Requirement already satisfied: simplekml==1.3.5 in d:\a\_temp\w\venv\lib\site-packages (from -r engine\requirements.txt (line 31)) (1.3.5)
+Requirement already satisfied: dill==0.4.1 in d:\a\_temp\w\venv\lib\site-packages (from -r engine\requirements.txt (line 32)) (0.4.1)
+Requirement already satisfied: cftime==1.6.6.1 in d:\a\_temp\w\venv\lib\site-packages (from -r engine\requirements.txt (line 33)) (1.6.6.1)
+Requirement already satisfied: scikit-fmm==2025.6.23 in d:\a\_temp\w\venv\lib\site-packages (from -r engine\requirements.txt (line 40)) (2025.6.23)
+Requirement already satisfied: PyYAML==6.0.3 in d:\a\_temp\w\venv\lib\site-packages (from -r engine\requirements.txt (line 41)) (6.0.3)
+Requirement already satisfied: reportlab==5.0.1 in d:\a\_temp\w\venv\lib\site-packages (from -r engine\requirements.txt (line 47)) (5.0.1)
+Requirement already satisfied: CoolProp==8.0.0 in d:\a\_temp\w\venv\lib\site-packages (from -r engine\requirements.txt (line 52)) (8.0.0)
+Collecting pyinstaller==6.22.3 (from -r tools\packaging\requirements-t2.txt (line 7))
+  Downloading pyinstaller-6.22.3-py3-none-win_amd64.whl.metadata (8.5 kB)
+Requirement already satisfied: certifi in d:\a\_temp\w\venv\lib\site-packages (from netCDF4==1.7.5.1->-r engine\requirements.txt (line 12)) (2026.11.20)
+Requirement already satisfied: packaging in d:\a\_temp\w\venv\lib\site-packages (from netCDF4==1.7.5.1->-r engine\requirements.txt (line 12)) (26.4)
+Requirement already satisfied: annotated-types>=0.6.0 in d:\a\_temp\w\venv\lib\site-packages (from pydantic==2.14.3->-r engine\requirements.txt (line 13)) (0.8.0)
+Requirement already satisfied: pydantic-core==2.50.4 in d:\a\_temp\w\venv\lib\site-packages (from pydantic==2.14.3->-r engine\requirements.txt (line 13)) (2.50.4)
+Requirement already satisfied: typing-extensions>=4.16.0 in d:\a\_temp\w\venv\lib\site-packages (from pydantic==2.14.3->-r engine\requirements.txt (line 13)) (4.16.0)
+Requirement already satisfied: typing-inspection>=0.4.4 in d:\a\_temp\w\venv\lib\site-packages (from pydantic==2.14.3->-r engine\requirements.txt (line 13)) (0.4.5)
+Requirement already satisfied: contourpy>=1.0.1 in d:\a\_temp\w\venv\lib\site-packages (from matplotlib==3.11.2->-r engine\requirements.txt (line 27)) (1.4.0)
+Requirement already satisfied: cycler>=0.10 in d:\a\_temp\w\venv\lib\site-packages (from matplotlib==3.11.2->-r engine\requirements.txt (line 27)) (0.12.1)
+Requirement already satisfied: fonttools>=4.28.2 in d:\a\_temp\w\venv\lib\site-packages (from matplotlib==3.11.2->-r engine\requirements.txt (line 27)) (4.69.1)
+Requirement already satisfied: kiwisolver>=1.3.1 in d:\a\_temp\w\venv\lib\site-packages (from matplotlib==3.11.2->-r engine\requirements.txt (line 27)) (1.5.1)
+Requirement already satisfied: pillow>=9 in d:\a\_temp\w\venv\lib\site-packages (from matplotlib==3.11.2->-r engine\requirements.txt (line 27)) (13.0.0)
+Requirement already satisfied: pyparsing>=3 in d:\a\_temp\w\venv\lib\site-packages (from matplotlib==3.11.2->-r engine\requirements.txt (line 27)) (3.3.4)
+Requirement already satisfied: python-dateutil>=2.7 in d:\a\_temp\w\venv\lib\site-packages (from matplotlib==3.11.2->-r engine\requirements.txt (line 27)) (4.0.0)
+Requirement already satisfied: charset_normalizer<4,>=2 in d:\a\_temp\w\venv\lib\site-packages (from requests==2.34.2->-r engine\requirements.txt (line 28)) (3.5.3)
+Requirement already satisfied: idna<4,>=2.5 in d:\a\_temp\w\venv\lib\site-packages (from requests==2.34.2->-r engine\requirements.txt (line 28)) (3.22)
+Requirement already satisfied: urllib3<3,>=1.26 in d:\a\_temp\w\venv\lib\site-packages (from requests==2.34.2->-r engine\requirements.txt (line 28)) (2.8.1)
+Collecting altgraph (from pyinstaller==6.22.3->-r tools\packaging\requirements-t2.txt (line 7))
+  Downloading altgraph-0.17.5-py2.py3-none-any.whl.metadata (7.5 kB)
+Collecting pefile>=2022.5.30 (from pyinstaller==6.22.3->-r tools\packaging\requirements-t2.txt (line 7))
+  Downloading pefile-2024.8.26-py3-none-any.whl.metadata (1.4 kB)
+Collecting pyinstaller-hooks-contrib>=2026.7 (from pyinstaller==6.22.3->-r tools\packaging\requirements-t2.txt (line 7))
+  Downloading pyinstaller_hooks_contrib-2026.11-py3-none-any.whl.metadata (16 kB)
+Collecting pywin32-ctypes>=0.2.1 (from pyinstaller==6.22.3->-r tools\packaging\requirements-t2.txt (line 7))
+  Downloading pywin32_ctypes-0.2.3-py3-none-any.whl.metadata (3.9 kB)
+Collecting setuptools>=42.0.0 (from pyinstaller==6.22.3->-r tools\packaging\requirements-t2.txt (line 7))
+  Downloading setuptools-84.2.1-py3-none-any.whl.metadata (6.6 kB)
+Requirement already satisfied: tzdata in d:\a\_temp\w\venv\lib\site-packages (from python-dateutil>=2.7->matplotlib==3.11.2->-r engine\requirements.txt (line 27)) (2026.6)
+Downloading pyinstaller-6.22.3-py3-none-win_amd64.whl (1.5 MB)
+   ---------------------------------------- 1.5/1.5 MB 25.4 MB/s eta 0:00:00
+Downloading pefile-2024.8.26-py3-none-any.whl (74 kB)
+Downloading pyinstaller_hooks_contrib-2026.11-py3-none-any.whl (469 kB)
+Downloading pywin32_ctypes-0.2.3-py3-none-any.whl (30 kB)
+Downloading setuptools-84.2.1-py3-none-any.whl (876 kB)
+   --------------------------------------- 876.3/876.3 kB 19.8 MB/s eta 0:00:00
+Downloading altgraph-0.17.5-py2.py3-none-any.whl (21 kB)
+Installing collected packages: altgraph, setuptools, pywin32-ctypes, pyinstaller-hooks-contrib, pefile, pyinstaller
+Successfully installed altgraph-0.17.5 pefile-2024.8.26 pyinstaller-6.22.3 pyinstaller-hooks-contrib-2026.11 pywin32-ctypes-0.2.3 setuptools-84.2.1
+== venv_t2_versions_rocketpy ==  (D:\a\_temp\w\venv\Scripts\python.exe -m pip index versions rocketpy)
+WARNING: pip index is currently an experimental command. It may be removed/changed in a future release without prior warning.
+rocketpy (1.14.0)
+Available versions: 1.14.0, 1.13.0, 1.12.1, 1.12.0, 1.11.0, 1.10.0, 1.9.0, 1.8.0, 1.7.1, 1.7.0, 1.6.2, 1.6.1, 1.6.0, 1.5.0, 1.4.3, 1.4.2, 1.4.1, 1.4.0, 1.3.0.post1, 1.2.2, 1.2.1, 1.2.0, 1.1.5, 1.1.4, 1.1.3, 1.1.2, 1.1.1, 1.1.0, 1.0.1, 1.0.0, 0.13.1, 0.13.0, 0.12.1, 0.12.0, 0.11.1, 0.11.0, 0.10.0, 0.9.9, 0.9.8, 0.9.7, 0.9.6, 0.9.5, 0.9.4, 0.9.3, 0.9.2, 0.9.1, 0.9.0
+  INSTALLED: 1.13.0
+  LATEST:    1.14.0
+System.Management.Automation.RemoteException
+[notice] A new release of pip is available: 25.0.1 -> 26.3.1
+[notice] To update, run: D:\a\_temp\w\venv\Scripts\python.exe -m pip install --upgrade pip
+== venv_t2_versions_pyinstaller ==  (D:\a\_temp\w\venv\Scripts\python.exe -m pip index versions pyinstaller)
+WARNING: pip index is currently an experimental command. It may be removed/changed in a future release without prior warning.
+pyinstaller (6.22.3)
+Available versions: 6.22.3, 6.22.2, 6.22.1, 6.22.0, 6.21.0, 6.20.0, 6.19.0, 6.18.0, 6.17.0, 6.16.0, 6.15.0, 6.14.2, 6.14.1, 6.14.0, 6.13.0, 6.12.0, 6.11.1, 6.11.0, 6.10.0, 6.9.0, 6.8.0, 6.7.0, 6.6.0, 6.5.0, 6.4.0, 6.3.0, 6.2.0, 6.1.0, 6.0.0, 5.13.2, 5.13.1, 5.13.0, 4.5.1, 4.5, 4.4, 4.3, 4.2, 4.1, 4.0, 3.6, 3.5, 3.4, 3.3.1, 3.3, 3.2.1, 3.2, 3.1.1, 3.1, 3.0, 2.1, 2.0
+  INSTALLED: 6.22.3
+  LATEST:    6.22.3
+System.Management.Automation.RemoteException
+[notice] A new release of pip is available: 25.0.1 -> 26.3.1
+[notice] To update, run: D:\a\_temp\w\venv\Scripts\python.exe -m pip install --upgrade pip
+== venv_t2_import ==  (D:\a\_temp\w\venv\Scripts\python.exe -c import cea, numpy, scipy, netCDF4, matplotlib, rocketpy, PyInstaller; print('cea', cea.__version__, 'numpy', numpy.__version__, 'scipy', scipy.__version__, 'netCDF4', netCDF4.__version__, 'matplotlib', matplotlib.__version__, 'rocketpy', getattr(rocketpy, '__version__', '?'), 'pyinstaller', PyInstaller.__version__))
+cea 3.3.4 numpy 2.5.4 scipy 1.18.1 netCDF4 1.7.5.1 matplotlib 3.11.2 rocketpy ? pyinstaller 6.22.3
+run_T2 venv: done
