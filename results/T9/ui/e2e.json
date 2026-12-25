@@ -1,0 +1,979 @@
+{
+ "source": "github-windows-webview2",
+ "date": "2026-12-25T04:40:58.162Z",
+ "screenshots": [
+  {
+   "page": "solid",
+   "tab": "Define",
+   "theme": "dark",
+   "file": "T9_solid_define_dark.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "solid",
+   "tab": "Review",
+   "theme": "dark",
+   "file": "T9_solid_review_dark.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "solid",
+   "tab": "Burnback",
+   "theme": "dark",
+   "file": "T9_solid_burnback_dark.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "solid",
+   "tab": "Drawings",
+   "theme": "dark",
+   "file": "T9_solid_drawings_dark.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "nozzle",
+   "tab": "Contour",
+   "theme": "dark",
+   "file": "T9_nozzle_contour_dark.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "nozzle",
+   "tab": "Export",
+   "theme": "dark",
+   "file": "T9_nozzle_export_dark.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "solid",
+   "tab": "Define",
+   "theme": "light",
+   "file": "T9_solid_define_light.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "solid",
+   "tab": "Review",
+   "theme": "light",
+   "file": "T9_solid_review_light.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "solid",
+   "tab": "Burnback",
+   "theme": "light",
+   "file": "T9_solid_burnback_light.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "solid",
+   "tab": "Drawings",
+   "theme": "light",
+   "file": "T9_solid_drawings_light.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "nozzle",
+   "tab": "Contour",
+   "theme": "light",
+   "file": "T9_nozzle_contour_light.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  },
+  {
+   "page": "nozzle",
+   "tab": "Export",
+   "theme": "light",
+   "file": "T9_nozzle_export_light.png",
+   "w": 1536,
+   "h": 864,
+   "dpr": 1,
+   "console_errors": [],
+   "overflow_x": false
+  }
+ ],
+ "extras": [],
+ "coverage": {
+  "UX-SM1": [
+   {
+    "name": "one card per segment, each with a live cross-section showing its port",
+    "ok": true,
+    "detail": {
+     "cards": 3,
+     "svgs": [
+      true,
+      true,
+      true
+     ],
+     "ports": [
+      1,
+      1,
+      1
+     ],
+     "mode": [
+      [
+       "Grain definition",
+       "true"
+      ],
+      [
+       "Size from targets",
+       "false"
+      ]
+     ],
+     "badge": true
+    }
+   },
+   {
+    "name": "mode control: grain definition or sizing",
+    "ok": true,
+    "detail": [
+     [
+      "Grain definition",
+      "true"
+     ],
+     [
+      "Size from targets",
+      "false"
+     ]
+    ]
+   },
+   {
+    "name": "burn-rate record with ranges not checked at source carries the badge on Define",
+    "ok": true
+   },
+   {
+    "name": "a typed core diameter reaches the project in SI and redraws the cross-section",
+    "ok": true,
+    "detail": {
+     "previewMs": [
+      19.699999999953434,
+      33.79999999998836,
+      16.599999999976717,
+      14.799999999988358,
+      14.5,
+      16.20000000001164,
+      14.799999999988358
+     ],
+     "coreNow": 0.0165
+    }
+   },
+   {
+    "name": "Add segment adds a card and a project segment; undo removes it",
+    "ok": true,
+    "detail": {
+     "nSeg0": 3,
+     "nSeg1": 4,
+     "cards1": 4,
+     "nSeg2": 3
+    }
+   }
+  ],
+  "UX-SM2": [
+   {
+    "name": "section to scale: every segment, the case, the nozzle and the axis",
+    "ok": true,
+    "detail": {
+     "svg": true,
+     "segs": 3,
+     "nozzle": true,
+     "case": true,
+     "axis": true
+    }
+   },
+   {
+    "name": "hovering a segment shows its dimensions",
+    "ok": true,
+    "detail": "Segment 3: Finocyl: Outer diameter 50.00 mm · Length 85.00 mm · Core diameter 16.00 mm · Fins 6 · Fin width 4.000 mm · Fin length 8.000 mm"
+   },
+   {
+    "name": "clicking a segment selects its card and shows its port at full size",
+    "ok": true,
+    "detail": {
+     "sel": [
+      "1"
+     ],
+     "port": "Port of segment 2: BATES"
+    }
+   }
+  ],
+  "UX-SM3": [
+   {
+    "name": "Simulate runs the solid.simulate job and stores a solved result",
+    "ok": true,
+    "detail": {
+     "ptext": "Simulate",
+     "simState": "solved",
+     "lastJob": {
+      "kind": "solid.simulate",
+      "state": "done",
+      "events": 15
+     }
+    }
+   },
+   {
+    "name": "six KPIs with values and the ESTIMATE badge",
+    "ok": true,
+    "detail": [
+     {
+      "label": "Total impulse",
+      "value": "1,130 N·s",
+      "badge": "ESTIMATE"
+     },
+     {
+      "label": "Average thrust",
+      "value": "631.4 N",
+      "badge": "ESTIMATE"
+     },
+     {
+      "label": "Burn time",
+      "value": "1.79 s",
+      "badge": "ESTIMATE"
+     },
+     {
+      "label": "Peak chamber pressure",
+      "value": "8.455 MPa",
+      "badge": "ESTIMATE"
+     },
+     {
+      "label": "Specific impulse",
+      "value": "146.4 s",
+      "badge": "ESTIMATE"
+     },
+     {
+      "label": "Propellant mass",
+      "value": "0.7867 kg",
+      "badge": "ESTIMATE"
+     }
+    ]
+   },
+   {
+    "name": "class card shows the motor class (letter and average thrust)",
+    "ok": true,
+    "detail": {
+     "cls": "J 631"
+    }
+   },
+   {
+    "name": "peak-pressure card with its value and the conditions at the peak",
+    "ok": true,
+    "detail": {
+     "peak": "8.455 MPa",
+     "facts": 8
+    }
+   },
+   {
+    "name": "thrust and chamber pressure plots (uPlot) with hot and cold grain and three event markers",
+    "ok": true,
+    "detail": {
+     "plots": [
+      {
+       "id": "solid-plot-thrust",
+       "canvas": true,
+       "series": 5
+      },
+      {
+       "id": "solid-plot-pc",
+       "canvas": true,
+       "series": 4
+      }
+     ],
+     "events": [
+      "ignition_end",
+      "peak_pressure",
+      "web_burnout"
+     ]
+    }
+   },
+   {
+    "name": "thermo source named on Review with its ESTIMATE badge",
+    "ok": true,
+    "detail": {
+     "source": "NASA CEA 3.3.4"
+    }
+   },
+   {
+    "name": "solver warnings listed",
+    "ok": true,
+    "detail": {
+     "warnings": 4
+    }
+   },
+   {
+    "name": "the two time plots share their cursor (hover on thrust moves the pressure cursor to the same sample)",
+    "ok": true,
+    "detail": [
+     {
+      "left": 320,
+      "idx": 192
+     },
+     {
+      "left": 323.14606741573033,
+      "idx": 192
+     }
+    ]
+   },
+   {
+    "name": "each item not checked at source has a badge that opens the credibility popover",
+    "ok": true,
+    "detail": {
+     "burn-rate ranges": {
+      "badge_shown": true,
+      "popover_opens": true,
+      "says_not_verified": true
+     },
+     "erosive screening": {
+      "badge_shown": true,
+      "popover_opens": true,
+      "says_not_verified": true
+     },
+     "retention screening": {
+      "badge_shown": true,
+      "popover_opens": true,
+      "says_not_verified": true
+     }
+    }
+   }
+  ],
+  "UX-SM4": [
+   {
+    "name": "stored fronts for every distinct port (closed-form and fast-marching), slider over the stored levels",
+    "ok": true,
+    "detail": {
+     "sets": 3,
+     "levels": [
+      33,
+      33,
+      33
+     ],
+     "methods": [
+      "closed form",
+      "closed form",
+      "fast-marching map"
+     ],
+     "fmm": 0,
+     "slider": 32,
+     "canvas": true,
+     "legend": true,
+     "plots": [
+      "solid-plot-area",
+      "solid-plot-kn"
+     ],
+     "picker": 3
+    }
+   },
+   {
+    "name": "time legend and burning area and Kn against web plots",
+    "ok": true,
+    "detail": {
+     "sets": 3,
+     "levels": [
+      33,
+      33,
+      33
+     ],
+     "methods": [
+      "closed form",
+      "closed form",
+      "fast-marching map"
+     ],
+     "fmm": 0,
+     "slider": 32,
+     "canvas": true,
+     "legend": true,
+     "plots": [
+      "solid-plot-area",
+      "solid-plot-kn"
+     ],
+     "picker": 3
+    }
+   },
+   {
+    "name": "segment picker when segments have different ports",
+    "ok": true,
+    "detail": {
+     "picker": 3,
+     "sets": 3
+    }
+   },
+   {
+    "name": "the drawn frame changes with the level shown",
+    "ok": true,
+    "detail": {
+     "h0": "47854:3631765161",
+     "h1": "311362:3925121187"
+    }
+   },
+   {
+    "name": "play animates the stored fronts without any request to the sidecar",
+    "ok": true,
+    "detail": {
+     "during": 0,
+     "runs": [
+      {
+       "fps": 64.11453470277,
+       "seconds": 3.213,
+       "frames": 206,
+       "distinct_levels": 27,
+       "levels_total": 33
+      },
+      {
+       "fps": 64.03248477276277,
+       "seconds": 3.2015,
+       "frames": 205,
+       "distinct_levels": 27,
+       "levels_total": 33
+      },
+      {
+       "fps": 64.37097681394889,
+       "seconds": 3.2002000000000117,
+       "frames": 206,
+       "distinct_levels": 27,
+       "levels_total": 33
+      }
+     ]
+    }
+   }
+  ],
+  "UX-SM6": [
+   {
+    "name": "section and port drawings drawn from the DXF entity lists",
+    "ok": true,
+    "detail": [
+     {
+      "id": "section",
+      "entities": 12,
+      "drawn": 12,
+      "tb": [
+       "Project",
+       "Drawing",
+       "Scale",
+       "Units",
+       "Date",
+       "Revision",
+       "State",
+       "Made with"
+      ]
+     },
+     {
+      "id": "port",
+      "entities": 6,
+      "drawn": 6,
+      "tb": [
+       "Project",
+       "Drawing",
+       "Scale",
+       "Units",
+       "Date",
+       "Revision",
+       "State",
+       "Made with"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "title block on each drawing (project, drawing, scale, units, date, revision, state)",
+    "ok": true,
+    "detail": [
+     [
+      "Project",
+      "Drawing",
+      "Scale",
+      "Units",
+      "Date",
+      "Revision",
+      "State",
+      "Made with"
+     ],
+     [
+      "Project",
+      "Drawing",
+      "Scale",
+      "Units",
+      "Date",
+      "Revision",
+      "State",
+      "Made with"
+     ]
+    ]
+   },
+   {
+    "name": "DXF, .eng, .rse and .csv export buttons enabled on a current result",
+    "ok": true,
+    "detail": [
+     [
+      "dxf_section",
+      false
+     ],
+     [
+      "dxf_port",
+      false
+     ],
+     [
+      "eng",
+      false
+     ],
+     [
+      "rse",
+      false
+     ],
+     [
+      "csv",
+      false
+     ]
+    ]
+   },
+   {
+    "name": "export from the page writes the files (toast with the saved path)",
+    "ok": true,
+    "detail": [
+     "~\\Downloads\\T9 e2e_motor_section.dxf",
+     "~\\Downloads\\T9 e2e_motor.eng"
+    ]
+   }
+  ],
+  "UX-N1": [
+   {
+    "name": "nozzle solved from the motor: wall drawn to scale (both walls, stations) and the wall-angle plot",
+    "ok": true,
+    "detail": {
+     "status": "solved",
+     "walls": 2,
+     "stations": 4,
+     "kpis": [
+      [
+       "Area ratio",
+       "6.382"
+      ],
+      [
+       "Exit Mach number",
+       "2.81"
+      ],
+      [
+       "Divergent length",
+       "27.30 mm"
+      ],
+      [
+       "Cf vacuum",
+       "1.694"
+      ],
+      [
+       "Exit pressure, burn average",
+       "0.1606 MPa"
+      ],
+      [
+       "Isp vacuum",
+       "157.4 s"
+      ]
+     ],
+     "linked": 3,
+     "owner": "solid",
+     "type": "conical",
+     "anglePlot": true
+    }
+   },
+   {
+    "name": "throat, exit and half angle are the motor's shared inputs (linked fields)",
+    "ok": true,
+    "detail": {
+     "owner": "solid",
+     "linked": 3
+    }
+   },
+   {
+    "name": "KPIs: area ratio, exit Mach, length, Cf, exit pressure, Isp",
+    "ok": true,
+    "detail": [
+     [
+      "Area ratio",
+      "6.382"
+     ],
+     [
+      "Exit Mach number",
+      "2.81"
+     ],
+     [
+      "Divergent length",
+      "27.30 mm"
+     ],
+     [
+      "Cf vacuum",
+      "1.694"
+     ],
+     [
+      "Exit pressure, burn average",
+      "0.1606 MPa"
+     ],
+     [
+      "Isp vacuum",
+      "157.4 s"
+     ]
+    ]
+   },
+   {
+    "name": "bell contour previewed at once (Sutton Table 3-4 angles, marked not checked at the printed source)",
+    "ok": true,
+    "detail": {
+     "previewType": "bell",
+     "badge": true,
+     "caption": "Parabolic bell, 80 % of a 15° cone; angles G. P. Sutton and O. Biblarz, Rocket Propulsion Elements, 7th ed., Wiley 2001, Table 3-4 'Data on Several Bell-Shaped Nozzles': nearest tabulated value (area ratio 10, 80% length); the table covers area ratios 10 to 50 and 60% to 80% length. Correction factor for divergence not tabulated (not tabulated at this area ratio and length; read it from Sutton and Biblarz, Figure 3-13). Drawn from the inputs as they are now (not solved yet).",
+     "fraction": true
+    }
+   }
+  ],
+  "UX-N2": [
+   {
+    "name": "Mach number and p/pc along the axis (quasi-1D)",
+    "ok": true,
+    "detail": {
+     "labels": [
+      {
+       "c": "summerfield",
+       "tag": "Screening",
+       "badge": "ESTIMATE"
+      },
+      {
+       "c": "schmucker",
+       "tag": "Screening",
+       "badge": "ESTIMATE"
+      }
+     ],
+     "rows": 4,
+     "altitudes": 3,
+     "agree": "Solid motor: not flagged at its ambient pressure; agrees with the motor's own warning. Summerfield at the motor's ambient pressure with its lowest steady exit pressure: the same call the motor makes.",
+     "motorAgrees": true,
+     "mach": true,
+     "p": true,
+     "thrust": true,
+     "isp": true,
+     "type": "bell"
+    }
+   },
+   {
+    "name": "Summerfield and Schmucker screening, both labelled Screening and ESTIMATE",
+    "ok": true,
+    "detail": [
+     {
+      "c": "summerfield",
+      "tag": "Screening",
+      "badge": "ESTIMATE"
+     },
+     {
+      "c": "schmucker",
+      "tag": "Screening",
+      "badge": "ESTIMATE"
+     }
+    ]
+   },
+   {
+    "name": "screening rows: sea level and every chosen altitude",
+    "ok": true,
+    "detail": {
+     "rows": 4,
+     "altitudes": 3
+    }
+   },
+   {
+    "name": "the Nozzle page's Summerfield call agrees with the motor's separation warning",
+    "ok": true,
+    "detail": "Solid motor: not flagged at its ambient pressure; agrees with the motor's own warning. Summerfield at the motor's ambient pressure with its lowest steady exit pressure: the same call the motor makes."
+   },
+   {
+    "name": "thrust and Isp against altitude",
+    "ok": true,
+    "detail": {
+     "labels": [
+      {
+       "c": "summerfield",
+       "tag": "Screening",
+       "badge": "ESTIMATE"
+      },
+      {
+       "c": "schmucker",
+       "tag": "Screening",
+       "badge": "ESTIMATE"
+      }
+     ],
+     "rows": 4,
+     "altitudes": 3,
+     "agree": "Solid motor: not flagged at its ambient pressure; agrees with the motor's own warning. Summerfield at the motor's ambient pressure with its lowest steady exit pressure: the same call the motor makes.",
+     "motorAgrees": true,
+     "mach": true,
+     "p": true,
+     "thrust": true,
+     "isp": true,
+     "type": "bell"
+    }
+   },
+   {
+    "name": "an altitude added on the page adds a screening row after solving",
+    "ok": true,
+    "detail": {
+     "before": 4,
+     "after": 5
+    }
+   }
+  ],
+  "UX-N3": [
+   {
+    "name": "DXF preview is the entity list the file will hold, with units, point count and hash",
+    "ok": true,
+    "detail": {
+     "drawn": 4,
+     "entities": 4,
+     "facts": {
+      "Units in the file": "millimetres",
+      "Points": "321",
+      "Entities": "4",
+      "Layers": "CONTOUR, AXIS, STATIONS",
+      "Content hash": "81236cfe0b2519279dd82646bd8439d0a0c09c5c94ad11c1b7ec94e24da7d27b"
+     },
+     "hash": "81236cfe0b2519279dd82646bd8439d0a0c09c5c94ad11c1b7ec94e24da7d27b",
+     "buttons": [
+      [
+       "dxf",
+       false
+      ],
+      [
+       "csv",
+       false
+      ]
+     ]
+    }
+   },
+   {
+    "name": "DXF export from the page writes the file",
+    "ok": true,
+    "detail": [
+     "~\\Downloads\\T9 e2e_nozzle.dxf"
+    ]
+   }
+  ]
+ },
+ "perf": {
+  "preview_ms": [
+   19.699999999953434,
+   33.79999999998836,
+   16.599999999976717,
+   14.799999999988358,
+   14.5,
+   16.20000000001164,
+   14.799999999988358
+  ],
+  "preview_shape": "bates (segment 1 core diameter)",
+  "burnback": {
+   "runs": [
+    {
+     "fps": 64.11453470277,
+     "seconds": 3.213,
+     "frames": 206,
+     "distinct_levels": 27,
+     "levels_total": 33
+    },
+    {
+     "fps": 64.03248477276277,
+     "seconds": 3.2015,
+     "frames": 205,
+     "distinct_levels": 27,
+     "levels_total": 33
+    },
+    {
+     "fps": 64.37097681394889,
+     "seconds": 3.2002000000000117,
+     "frames": 206,
+     "distinct_levels": 27,
+     "levels_total": 33
+    }
+   ],
+   "gpu_renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "requests_while_playing": 0,
+   "shell_status_polls_meanwhile": 5,
+   "requests_seen": [],
+   "fmm_calls_while_playing": 0,
+   "frames_differ": true,
+   "note": "fps = frames drawn per second while playing; each frame redraws every stored front up to the time shown; no request is made while playing"
+  },
+  "page_switch_during_job_ms": [
+   26.099999999976717,
+   37.5,
+   31.900000000023283,
+   32.40000000002328,
+   66.5,
+   32.90000000002328,
+   28,
+   35.300000000046566
+  ],
+  "job_running_during_switches": true,
+  "ui_cancel": {
+   "solid.simulate": {
+    "state": "cancelled",
+    "cancel_ms": 27.79999999998836,
+    "kind": "solid.simulate",
+    "cancel_button_shown": true,
+    "progress_shown": true,
+    "state_before": "stale",
+    "state_after": "stale",
+    "nothing_stored": true,
+    "note": "the run store is checked on the engine side (verify_T9 J1)"
+   },
+   "solid.size": {
+    "state": "cancelled",
+    "cancel_ms": 17.099999999976717,
+    "kind": "solid.size",
+    "cancel_button_shown": true,
+    "progress_shown": true,
+    "state_before": "stale",
+    "state_after": "stale",
+    "nothing_stored": true,
+    "note": "the run store is checked on the engine side (verify_T9 J1)"
+   }
+  }
+ },
+ "stale": {
+  "before": {
+   "solid": "solved",
+   "nozzle": "solved"
+  },
+  "edited_on": "solid",
+  "after_throat": {
+   "solid": "stale",
+   "nozzle": "stale",
+   "review_badge_stale": true,
+   "review_dimmed": true,
+   "primary_text": "Simulate again",
+   "nozzle_page_badge_stale": true,
+   "loss_inputs_stale_note": true
+  },
+  "after_solve": {
+   "solid": "solved",
+   "review_badge_stale": false
+  },
+  "from_nozzle_page": {
+   "solid": "stale",
+   "nozzle": "stale",
+   "motor_throat_m": 0.0095
+  },
+  "after_undo": {
+   "solid": "solved",
+   "nozzle": "solved"
+  },
+  "also_from_other_page": true
+ },
+ "loss_inputs": {
+  "from": "project",
+  "read_only": {
+   "half_angle_rad": true,
+   "throat_diameter_m": true,
+   "time_s": true,
+   "lstar_m": true
+  },
+  "values_match_project": true,
+  "page_layout_keeps_copy": false,
+  "shown": {
+   "half_angle_rad": {
+    "ro": true,
+    "value": 0.2617993877991494
+   },
+   "throat_diameter_m": {
+    "ro": true,
+    "value": 0.01
+   },
+   "time_s": {
+    "ro": true,
+    "value": 1.7894576596018066
+   },
+   "lstar_m": {
+    "ro": true,
+    "value": 3.6689157447896332
+   }
+  },
+  "project_throat_m": 0.01
+ },
+ "badges": {
+  "kpi_badges": [
+   "ESTIMATE"
+  ],
+  "kpi_badge_count": 6,
+  "thermo_source_shown": true,
+  "verified_shown_anywhere": false,
+  "unverified": {
+   "burn-rate ranges": {
+    "badge_shown": true,
+    "popover_opens": true,
+    "says_not_verified": true
+   },
+   "erosive screening": {
+    "badge_shown": true,
+    "popover_opens": true,
+    "says_not_verified": true
+   },
+   "retention screening": {
+    "badge_shown": true,
+    "popover_opens": true,
+    "says_not_verified": true
+   }
+  }
+ },
+ "requests": {
+  "total": 851,
+  "external": []
+ },
+ "notes": [],
+ "engine": "ready",
+ "all_console_errors": [],
+ "ci": {
+  "run_id": "51721134318",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "1794e1d097a6f49abc3966c1401af4e7e4af9e4e",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}

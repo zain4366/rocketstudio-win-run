@@ -1,0 +1,6 @@
+launch_T6 e2e: app pid 1204, CDP port 9333
+04:40:58 thermo engine: ready
+04:42:09 stale: {"solid":"stale","nozzle":"stale","review_badge_stale":true,"review_dimmed":true,"primary_text":"Simulate again","nozzle_page_badge_stale":true,"loss_inputs_stale_note":true}
+04:42:21 switches 26, 38, 32, 32, 67, 33, 28, 35 ms; preview 19.7, 33.8, 16.6, 14.8, 14.5, 16.2, 14.8 ms; cancel {"solid.simulate":{"state":"cancelled","cancel_ms":27.79999999998836,"kind":"solid.simulate","cancel_button_shown":true,"progress_shown":true,"state_before":"stale","state_after":"stale","nothing_stored":true,"note":"the run store is checked on the engine side (verify_T9 J1)"},"solid.size":{"state":"cancelled","cancel_ms":17.099999999976717,"kind":"solid.size","cancel_button_shown":true,"progress_shown":true,"state_before":"stale","state_after":"stale","nothing_stored":true,"note":"the run store is checked on the engine side (verify_T9 J1)"}}
+04:42:30 e2e_T9: 12 screenshots, 38 assertions, 0 failed; burnback 64, 64, 64 fps on ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11); 0 console errors
+launch_T6 e2e: node exit 0, 18 app processes seen
