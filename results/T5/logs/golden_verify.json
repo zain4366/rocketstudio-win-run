@@ -1,0 +1,1723 @@
+{
+ "tool": "rocketstudio golden run",
+ "date": "2026-12-25T04:03:08.056Z",
+ "engines": {
+  "rocketstudio": "0.0.0",
+  "python": "3.12.10",
+  "pydantic": "2.14.3"
+ },
+ "golden_rtol": 1e-09,
+ "cases": [
+  {
+   "id": "V-AERO-01",
+   "kind": "validation",
+   "title": "",
+   "runner": false,
+   "ran": false,
+   "error": null
+  },
+  {
+   "id": "V-AERO-02",
+   "kind": "aero_cross_tool",
+   "title": "RASAero II published comparison: ARCAS Short sounding rocket, CD and CP against Mach, with the NASA wind-tunnel drag",
+   "runner": false,
+   "ran": false,
+   "error": null
+  },
+  {
+   "id": "V-AERO-03",
+   "kind": "addon_drag",
+   "title": "Drag of small items on the body (AER-13): protuberances in a turbulent boundary layer, NACA TM 1299, and a windshield in a high-speed tunnel",
+   "runner": false,
+   "ran": false,
+   "error": null
+  },
+  {
+   "id": "V-AERO-04",
+   "kind": "recovery_temperature",
+   "title": "Turbulent temperature recovery factor against Prandtl number, profile exponent and Mach number (NACA TN 2296, Table I)",
+   "runner": false,
+   "ran": false,
+   "error": null
+  },
+  {
+   "id": "V-AERO-05",
+   "kind": "validation",
+   "title": "",
+   "runner": false,
+   "ran": false,
+   "error": null
+  },
+  {
+   "id": "V-FLT-01",
+   "kind": "validation",
+   "title": "",
+   "runner": false,
+   "ran": false,
+   "error": null
+  },
+  {
+   "id": "V-FLT-02",
+   "kind": "validation",
+   "title": "",
+   "runner": false,
+   "ran": false,
+   "error": null
+  },
+  {
+   "id": "V-FLT-03",
+   "kind": "validation",
+   "title": "",
+   "runner": false,
+   "ran": false,
+   "error": null
+  },
+  {
+   "id": "V-FLT-10",
+   "kind": "analytic",
+   "title": "",
+   "runner": false,
+   "ran": false,
+   "error": null
+  },
+  {
+   "id": "V-FLT-11",
+   "kind": "analytic",
+   "title": "",
+   "runner": false,
+   "ran": false,
+   "error": null
+  },
+  {
+   "id": "V-FLT-21",
+   "kind": "set",
+   "title": "",
+   "runner": false,
+   "ran": false,
+   "error": null
+  },
+  {
+   "id": "V-FLT-22",
+   "kind": "set",
+   "title": "",
+   "runner": false,
+   "ran": false,
+   "error": null
+  },
+  {
+   "id": "V-FLT-23",
+   "kind": "set",
+   "title": "",
+   "runner": false,
+   "ran": false,
+   "error": null
+  },
+  {
+   "id": "V-FLT-24",
+   "kind": "set",
+   "title": "",
+   "runner": false,
+   "ran": false,
+   "error": null
+  },
+  {
+   "id": "V-FLT-25",
+   "kind": "set",
+   "title": "",
+   "runner": false,
+   "ran": false,
+   "error": null
+  },
+  {
+   "id": "V-FLT-26",
+   "kind": "set",
+   "title": "",
+   "runner": false,
+   "ran": false,
+   "error": null
+  },
+  {
+   "id": "V-FLT-27",
+   "kind": "set",
+   "title": "",
+   "runner": false,
+   "ran": false,
+   "error": null
+  },
+  {
+   "id": "V-FLT-30",
+   "kind": "published",
+   "title": "",
+   "runner": false,
+   "ran": false,
+   "error": null
+  },
+  {
+   "id": "V-HYB-01",
+   "kind": "hybrid_regression_closed_form",
+   "title": "Hybrid: single circular port at constant oxidizer flow vs the closed-form regression",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 3.3234173999999825,
+   "reference": {
+    "status": "pass",
+    "compared": 9,
+    "worst_ratio": 1.1444464319976202e-11,
+    "summary": "9 values, worst HDPE/GOX law, n 0.498 fuel burned 0.0000% of 0.500% allowed"
+   },
+   "n_points": 3,
+   "engines": {},
+   "golden": {
+    "status": "pass",
+    "points": 3,
+    "values": 9,
+    "max_rel": 0.0,
+    "worst": "PE wax Marcus 200/GOX law, n 0.781:closed_form_R_end_m",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-23T11:03:00.488Z"
+   }
+  },
+  {
+   "id": "V-HYB-02",
+   "kind": "hybrid_mass_conservation",
+   "title": "Hybrid: mass conservation on every feed",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 14.014770200000015,
+   "reference": {
+    "status": "pass",
+    "compared": 12,
+    "worst_ratio": 0.01764404646581393,
+    "summary": "12 values, worst n2o_blowdown ox_rel 0.0018% of 0.100% allowed"
+   },
+   "n_points": 4,
+   "engines": {},
+   "golden": {
+    "status": "pass",
+    "points": 4,
+    "values": 8,
+    "max_rel": 1.4206948246980662e-16,
+    "worst": "gox_regulated:fuel_used_kg",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-23T11:03:00.488Z"
+   }
+  },
+  {
+   "id": "V-HYB-03",
+   "kind": "hybrid_n2o_saturation",
+   "title": "N2O saturation properties: CoolProp through the engine vs NIST WebBook (Lemmon and Span 2006)",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 0.08626850000001696,
+   "reference": {
+    "status": "pass",
+    "compared": 36,
+    "worst_ratio": 0.008783585542571082,
+    "summary": "36 values, worst 305 K ds_lv_rel 0.0009% of 0.100% allowed"
+   },
+   "n_points": 7,
+   "engines": {},
+   "golden": {
+    "status": "pass",
+    "points": 7,
+    "values": 21,
+    "max_rel": 0.0,
+    "worst": "305 K:p_Pa",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-23T11:03:00.488Z"
+   }
+  },
+  {
+   "id": "V-HYB-04",
+   "kind": "hybrid_dyer_injector",
+   "title": "N2O injector: Dyer NHNE (with SPI and HEM) vs Waxman et al. 2013, injector 3, Fig. 11",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 0.0003150999999661508,
+   "reference": {
+    "status": "pass",
+    "compared": 50,
+    "worst_ratio": 0.6184019757313617,
+    "summary": "50 values, worst dP 1.793 MPa 6.1840% of 10.000% allowed"
+   },
+   "n_points": 27,
+   "engines": {},
+   "golden": {
+    "status": "pass",
+    "points": 27,
+    "values": 81,
+    "max_rel": 0.0,
+    "worst": "2964746:dyer_kg_s",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-23T11:03:00.488Z"
+   }
+  },
+  {
+   "id": "V-HYB-05",
+   "kind": "hybrid_blowdown_test",
+   "title": "N2O self-pressurising blowdown vs Zilliac and Karabeyoglu 2005 test 1 (inputs and data via Fernandez 2009)",
+   "runner": false,
+   "ran": false,
+   "error": null
+  },
+  {
+   "id": "V-HYB-06",
+   "kind": "hybrid_law_library",
+   "title": "Hybrid regression law library: transcription of the published tables, SI conversion and curves",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 9.320000003754103e-05,
+   "reference": {
+    "status": "pass",
+    "compared": 42,
+    "worst_ratio": 0.0,
+    "summary": "42 values, worst ZK06-01 a_si 0.0000% of 0.000% allowed"
+   },
+   "n_points": 14,
+   "engines": {},
+   "golden": {
+    "status": "pass",
+    "points": 14,
+    "values": 28,
+    "max_rel": 0.0,
+    "worst": "IKN21-HDPE:a_si",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-23T11:03:00.488Z"
+   }
+  },
+  {
+   "id": "V-HYB-07",
+   "kind": "hybrid_grid_interpolation",
+   "title": "Hybrid thermochemistry grid: interpolation vs direct NASA CEA at off-grid points",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 29.014322900000025,
+   "reference": {
+    "status": "pass",
+    "compared": 20,
+    "worst_ratio": 0.5087383122494016,
+    "summary": "20 values, worst N2O/ABS Cf_vac 0.1017% of 0.200% allowed"
+   },
+   "n_points": 4,
+   "engines": {},
+   "golden": {
+    "status": "pass",
+    "points": 4,
+    "values": 20,
+    "max_rel": 3.709887719539716e-16,
+    "worst": "N2O/paraffin:gamma",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-23T11:03:00.488Z"
+   }
+  },
+  {
+   "id": "V-MC-01",
+   "kind": "sobol_analytic",
+   "title": "Variance-based sensitivity (MC-04): Sobol first-order and total indices of the Ishigami function vs their analytic values",
+   "runner": false,
+   "ran": false,
+   "error": null
+  },
+  {
+   "id": "V-NOZ-01",
+   "kind": "nozzle_isentropic",
+   "title": "Nozzle: quasi-1D isentropic area ratio and pressure ratio against the printed tables of NACA Report 1135",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 9.620000002996676e-05,
+   "reference": {
+    "status": "pass",
+    "compared": 10,
+    "worst_ratio": 0.296208530805523,
+    "summary": "10 values, worst area at M 2 0.030% of 0.10% allowed"
+   },
+   "n_points": 1,
+   "engines": {},
+   "golden": {
+    "status": "pass",
+    "points": 1,
+    "values": 6,
+    "max_rel": 0.0,
+    "worst": "gamma 1.4:area_M1.5",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-11-13T18:31:39.709Z"
+   }
+  },
+  {
+   "id": "V-NOZ-02",
+   "kind": "nozzle_rao_table",
+   "title": "Nozzle: Rao parabolic bell, length and wall angles against Sutton and Biblarz Table 3-4",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 0.0014176999999904183,
+   "reference": {
+    "status": "pass",
+    "compared": 20,
+    "worst_ratio": 0.08967550783929353,
+    "summary": "20 values, worst 80% eps 10 length_over_rt 0.090% of 1.00% allowed; not counted: length_over_rt 60% eps 25 printed 9.96"
+   },
+   "n_points": 6,
+   "engines": {},
+   "golden": {
+    "status": "pass",
+    "points": 6,
+    "values": 18,
+    "max_rel": 0.0,
+    "worst": "60% eps 50:length_over_rt",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-11-13T18:31:39.709Z"
+   }
+  },
+  {
+   "id": "V-NOZ-03",
+   "kind": "nozzle_altitude",
+   "title": "Nozzle: ambient pressure against altitude (U.S. Standard Atmosphere 1976), thrust against altitude, 15 degree cone",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 0.0001449999999749707,
+   "reference": {
+    "status": "pass",
+    "compared": 13,
+    "worst_ratio": 0.6400767579011566,
+    "summary": "13 values, worst lambda 15 deg 0.006% of 0.01% allowed"
+   },
+   "n_points": 1,
+   "engines": {},
+   "golden": {
+    "status": "pass",
+    "points": 1,
+    "values": 13,
+    "max_rel": 0.0,
+    "worst": "curve:pa_Pa[0]",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-11-13T18:31:39.709Z"
+   }
+  },
+  {
+   "id": "V-REC-01",
+   "kind": "validation",
+   "title": "",
+   "runner": false,
+   "ran": false,
+   "error": null
+  },
+  {
+   "id": "V-REC-02",
+   "kind": "validation",
+   "title": "",
+   "runner": false,
+   "ran": false,
+   "error": null
+  },
+  {
+   "id": "V-REC-03",
+   "kind": "validation",
+   "title": "",
+   "runner": false,
+   "ran": false,
+   "error": null
+  },
+  {
+   "id": "V-SOL-01",
+   "kind": "solid_kn_analytic",
+   "title": "Solid: burning area (Kn) of BATES and rod-and-tube grains, fast-marching map vs closed form",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 0.7278091999999674,
+   "reference": {
+    "status": "pass",
+    "compared": 3,
+    "worst_ratio": 0.1609242095090295,
+    "summary": "3 values, worst Rod and tube 75/50/30 0.080% of 0.50% allowed"
+   },
+   "n_points": 3,
+   "engines": {},
+   "golden": {
+    "status": "pass",
+    "points": 3,
+    "values": 50,
+    "max_rel": 0.0,
+    "worst": "Rod and tube 75/50/30:web_m[0]",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-11-11T05:08:05.642Z"
+   }
+  },
+  {
+   "id": "V-SOL-02",
+   "kind": "solid_hand_calc",
+   "title": "Solid: published hand calculations (R. Nakka): BATES Kn, chamber pressure and thrust",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 0.023112400000002253,
+   "reference": {
+    "status": "pass",
+    "compared": 10,
+    "worst_ratio": 0.41798005497512886,
+    "summary": "10 values, worst nakka-kn350-knsb chamber pressure, Pa 0.418% of 1.00% allowed"
+   },
+   "n_points": 3,
+   "engines": {},
+   "golden": {
+    "status": "pass",
+    "points": 3,
+    "values": 10,
+    "max_rel": 0.0,
+    "worst": "nakka-kn350-knsb:chamber pressure, Pa",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-11-11T05:08:05.642Z"
+   }
+  },
+  {
+   "id": "V-SOL-03",
+   "kind": "solid_impulse",
+   "title": "Solid: total impulse = c* x Cf,vac x propellant mass (mass conservation of the ballistics)",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 0.4108760000000302,
+   "reference": {
+    "status": "pass",
+    "compared": 8,
+    "worst_ratio": 0.26377026313606944,
+    "summary": "8 values, worst Rod and tube transients on 0.132% of 0.50% allowed"
+   },
+   "n_points": 4,
+   "engines": {},
+   "golden": {
+    "status": "pass",
+    "points": 4,
+    "values": 16,
+    "max_rel": 0.0,
+    "worst": "End burner:it_vac_Ns",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-11-11T05:08:05.642Z"
+   }
+  },
+  {
+   "id": "V-SOL-12",
+   "kind": "solid_throat_erosion",
+   "title": "Nozzle throat erosion (SOL-12) and its fit from a static fire (TST-08): openMotor's pressure-linked erosion model, its closed-form inversion, and the dev-only openMotor cross-check with an erosion coefficient set",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 0.21986340000000837,
+   "reference": {
+    "status": "pass",
+    "compared": 3,
+    "worst_ratio": 2.122274033172575e-07,
+    "summary": "rate 0 bit for bit; constant-rate area 1.8e-16 (<= 1e-09); noise-free inversion 2.1e-11 (<= 0.0001)"
+   },
+   "n_points": 3,
+   "engines": {},
+   "golden": {
+    "status": "pass",
+    "points": 3,
+    "values": 12,
+    "max_rel": 0.0,
+    "worst": "inverse:coeff_fitted_m_s_Pa",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-24T00:29:06.000Z"
+   }
+  },
+  {
+   "id": "V-SOL-14",
+   "kind": "solid_segment_stack",
+   "title": "A propellant per grain segment (SOL-14): five BATES stacks of two and three propellants against the segment-sum solution worked out outside the engine",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 1.644215700000018,
+   "reference": {
+    "status": "pass",
+    "compared": 31,
+    "worst_ratio": 9.704636270146949e-05,
+    "summary": "31 values, worst three_propellants pc_max_Pa 0.000% of 0.50% allowed"
+   },
+   "n_points": 5,
+   "engines": {},
+   "golden": {
+    "status": "pass",
+    "points": 5,
+    "values": 47,
+    "max_rel": 1.6871504857201574e-16,
+    "worst": "equal_exponent:impulse_fraction[0]",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-24T17:06:03.682Z"
+   }
+  },
+  {
+   "id": "V-SOL-15",
+   "kind": "solid_core_mach",
+   "title": "Core Mach number of each grain segment (SOL-15): hand calculations with the isentropic area-Mach relation, and the pairs printed with the guidance limits",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 0.01880629999999428,
+   "reference": {
+    "status": "pass",
+    "compared": 8,
+    "worst_ratio": 0.7426700270690033,
+    "summary": "8 values, worst printed area ratio at Mach 0.5 0.273% of 0.37% allowed"
+   },
+   "n_points": 4,
+   "engines": {},
+   "golden": {
+    "status": "pass",
+    "points": 4,
+    "values": 6,
+    "max_rel": 0.0,
+    "worst": "three BATES segments:mach_at_ignition[0]",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-24T17:06:03.682Z"
+   }
+  },
+  {
+   "id": "V-STR-01",
+   "kind": "fin_flutter",
+   "title": "Fin flutter speed: worked example of the NACA TN 4197 criterion (Apogee Peak of Flight 615)",
+   "runner": false,
+   "ran": false,
+   "error": null
+  },
+  {
+   "id": "V-THERMO-01",
+   "kind": "rp1311_rocket",
+   "title": "RP-1311 Example 8: LH2/LOX rocket, IAC, shifting equilibrium",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 0.07358279999999695,
+   "reference": {
+    "status": "pass",
+    "summary": "136 values, 0 over tolerance; worst col8:p_Pa rel 1.7e-05 vs 0.0005",
+    "compared": 136,
+    "worst_ratio": 0.033917381331198,
+    "fails": [],
+    "errors": [],
+    "worst": [
+     {
+      "where": "col8:p_Pa",
+      "ours": 4748.537466431653,
+      "ref": 4748.61799677535,
+      "rel": 1.6958690665599e-05,
+      "tol": 0.0005
+     },
+     {
+      "where": "col6:eps",
+      "ours": 25.00042176944249,
+      "ref": 25.0,
+      "rel": 1.687077769958023e-05,
+      "tol": 0.0005
+     },
+     {
+      "where": "col7:p_Pa",
+      "ours": 8146.559351770288,
+      "ref": 8146.44076157253,
+      "rel": 1.4557301922238226e-05,
+      "tol": 0.0005
+     },
+     {
+      "where": "col7:eps",
+      "ours": 49.99929436447652,
+      "ref": 50.0,
+      "rel": 1.4112710469618151e-05,
+      "tol": 0.0005
+     },
+     {
+      "where": "col8:rho_kg_m3",
+      "ours": 0.006928657355348269,
+      "ref": 0.0069287498277751,
+      "rel": 1.3346192188921354e-05,
+      "tol": 0.0005
+     }
+    ]
+   },
+   "n_points": 6,
+   "engines": {
+    "NASA CEA": "3.3.4"
+   },
+   "golden": {
+    "status": "pass",
+    "points": 6,
+    "values": 475,
+    "max_rel": 0.0,
+    "worst": "col=8:Tc_K",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-11-10T07:30:44.064Z"
+   }
+  },
+  {
+   "id": "V-THERMO-02",
+   "kind": "rp1311_rocket",
+   "title": "RP-1311 Example 11: Li/F2 rocket with ions and transport properties",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 0.006959600000016053,
+   "reference": {
+    "status": "pass",
+    "summary": "136 values, 0 over tolerance; worst col5:p_Pa rel 8.84e-06 vs 0.0005",
+    "compared": 136,
+    "worst_ratio": 0.017679153630476906,
+    "fails": [],
+    "errors": [],
+    "worst": [
+     {
+      "where": "col5:p_Pa",
+      "ours": 36831.26351829488,
+      "ref": 36831.5890939559,
+      "rel": 8.839576815238453e-06,
+      "tol": 0.0005
+     },
+     {
+      "where": "col5:rho_kg_m3",
+      "ours": 0.038252620295311665,
+      "ref": 0.0382528872754543,
+      "rel": 6.979346178760266e-06,
+      "tol": 0.0005
+     },
+     {
+      "where": "col2:Pr_eq",
+      "ours": 0.6616942696845545,
+      "ref": 0.661690062591856,
+      "rel": 6.358101679748742e-06,
+      "tol": 0.0005
+     },
+     {
+      "where": "col2:k_W_mK_eq",
+      "ours": 0.4320524850565939,
+      "ref": 0.43205520912683704,
+      "rel": 6.304912394551027e-06,
+      "tol": 0.0005
+     },
+     {
+      "where": "col2:eps",
+      "ours": 9.468526994327547,
+      "ref": 9.46846739353859,
+      "rel": 6.294660632964489e-06,
+      "tol": 0.0005
+     }
+    ]
+   },
+   "n_points": 4,
+   "engines": {
+    "NASA CEA": "3.3.4"
+   },
+   "golden": {
+    "status": "pass",
+    "points": 4,
+    "values": 428,
+    "max_rel": 0.0,
+    "worst": "col=6:Tc_K",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-11-10T07:30:44.064Z"
+   }
+  },
+  {
+   "id": "V-THERMO-03",
+   "kind": "rp1311_rocket",
+   "title": "RP-1311 Example 12: MMH/N2O4 rocket, frozen composition from the throat",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 0.012564999999995052,
+   "reference": {
+    "status": "pass",
+    "summary": "155 values, 0 over tolerance; worst col5:p_Pa rel 1.5e-05 vs 0.0005",
+    "compared": 155,
+    "worst_ratio": 0.02997251574124212,
+    "fails": [],
+    "errors": [],
+    "worst": [
+     {
+      "where": "col5:p_Pa",
+      "ours": 22781.514454864868,
+      "ref": 22781.8558696317,
+      "rel": 1.4986257870621061e-05,
+      "tol": 0.0005
+     },
+     {
+      "where": "col5:rho_kg_m3",
+      "ours": 0.05497924041596162,
+      "ref": 0.0549798911507316,
+      "rel": 1.183586864868112e-05,
+      "tol": 0.0005
+     },
+     {
+      "where": "col5:eps",
+      "ours": 25.000279173839424,
+      "ref": 25.0,
+      "rel": 1.1166953576946526e-05,
+      "tol": 0.0005
+     },
+     {
+      "where": "col10:p_Pa",
+      "ours": 1378.2685776997907,
+      "ref": 1378.26367988452,
+      "rel": 3.553612666671878e-06,
+      "tol": 0.0005
+     },
+     {
+      "where": "col5:T_K",
+      "ours": 1202.2883918854168,
+      "ref": 1202.29217976358,
+      "rel": 3.1505471190131355e-06,
+      "tol": 0.0005
+     }
+    ]
+   },
+   "n_points": 9,
+   "engines": {
+    "NASA CEA": "3.3.4"
+   },
+   "golden": {
+    "status": "pass",
+    "points": 9,
+    "values": 945,
+    "max_rel": 0.0,
+    "worst": "col=10:Tc_K",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-11-10T07:30:44.064Z"
+   }
+  },
+  {
+   "id": "V-THERMO-04",
+   "kind": "rp1311_rocket",
+   "title": "RP-1311 Example 13: N2H4/Be/H2O2 tripropellant, BeO(L) inserted",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 0.009073599999965154,
+   "reference": {
+    "status": "pass",
+    "summary": "116 values, 0 over tolerance; worst col5:eps rel 1.96e-06 vs 0.0005",
+    "compared": 116,
+    "worst_ratio": 0.003916585443895327,
+    "fails": [],
+    "errors": [],
+    "worst": [
+     {
+      "where": "col5:eps",
+      "ours": 30.00071226367217,
+      "ref": 30.0007710139637,
+      "rel": 1.9582927219476636e-06,
+      "tol": 0.0005
+     },
+     {
+      "where": "col4:eps",
+      "ours": 5.338596172008909,
+      "ref": 5.33860653924752,
+      "rel": 1.9419371954988e-06,
+      "tol": 0.0005
+     },
+     {
+      "where": "col3:eps",
+      "ours": 2.485656760386781,
+      "ref": 2.48566153759785,
+      "rel": 1.9219073058386574e-06,
+      "tol": 0.0005
+     },
+     {
+      "where": "col2:eps",
+      "ours": 1.2363034465242144,
+      "ref": 1.23630573482301,
+      "rel": 1.8509165905376954e-06,
+      "tol": 0.0005
+     },
+     {
+      "where": "throat:X[BeO(b)]",
+      "ours": 0.020208600208649813,
+      "ref": 0.0202085317184004,
+      "rel": 3.3891749468627374e-06,
+      "tol": 0.001
+     }
+    ]
+   },
+   "n_points": 4,
+   "engines": {
+    "NASA CEA": "3.3.4"
+   },
+   "golden": {
+    "status": "pass",
+    "points": 4,
+    "values": 379,
+    "max_rel": 0.0,
+    "worst": "col=5:Tc_K",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-11-10T07:30:44.064Z"
+   }
+  },
+  {
+   "id": "V-THERMO-05",
+   "kind": "rp1311_equilibrium",
+   "title": "RP-1311 Example 5: HP equilibrium, AP/Al/binder with a custom reactant (RQ3)",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 0.008593500000017684,
+   "reference": {
+    "status": "pass",
+    "summary": "101 values, 0 over tolerance; worst col0:X[H2S] rel 5.11e-06 vs 0.001",
+    "compared": 101,
+    "worst_ratio": 0.005108032438218046,
+    "fails": [],
+    "errors": [],
+    "worst": [
+     {
+      "where": "col0:X[H2S]",
+      "ours": 0.001396909327195925,
+      "ref": 0.00139691646269053,
+      "rel": 5.108032438218046e-06,
+      "tol": 0.001
+     },
+     {
+      "where": "col1:cp_J_kgK",
+      "ours": 2550.103069137436,
+      "ref": 2550.097554942016,
+      "rel": 2.1623468518705367e-06,
+      "tol": 0.0005
+     },
+     {
+      "where": "col2:cp_J_kgK",
+      "ours": 2714.683605384613,
+      "ref": 2714.6781551233007,
+      "rel": 2.007700729533461e-06,
+      "tol": 0.0005
+     },
+     {
+      "where": "col0:cp_J_kgK",
+      "ours": 2418.7184946830043,
+      "ref": 2418.714658837163,
+      "rel": 1.5859025897938767e-06,
+      "tol": 0.0005
+     },
+     {
+      "where": "col3:cp_J_kgK",
+      "ours": 2989.7549802525455,
+      "ref": 2989.7526930269273,
+      "rel": 7.650216767031453e-07,
+      "tol": 0.0005
+     }
+    ]
+   },
+   "n_points": 5,
+   "engines": {
+    "NASA CEA": "3.3.4"
+   },
+   "golden": {
+    "status": "pass",
+    "points": 5,
+    "values": 244,
+    "max_rel": 0.0,
+    "worst": "col=4:state.p_Pa",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-11-10T07:30:44.064Z"
+   }
+  },
+  {
+   "id": "V-THERMO-06",
+   "kind": "rp1311_equilibrium",
+   "title": "RP-1311 Example 14: TP equilibrium H2/O2 with condensed water",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 0.0029083999999670596,
+   "reference": {
+    "status": "pass",
+    "summary": "100 values, 0 over tolerance; worst col0:cp_J_kgK rel 2.99e-07 vs 0.0005",
+    "compared": 100,
+    "worst_ratio": 0.0005989930224994274,
+    "fails": [],
+    "errors": [],
+    "worst": [
+     {
+      "where": "col0:cp_J_kgK",
+      "ours": 2110.8440705950056,
+      "ref": 2110.84343840476,
+      "rel": 2.994965112497137e-07,
+      "tol": 0.0005
+     },
+     {
+      "where": "col0:gamma_s",
+      "ours": 1.256652323491194,
+      "ref": 1.25665241016565,
+      "rel": 6.89724981670842e-08,
+      "tol": 0.0005
+     },
+     {
+      "where": "col0:a_m_s",
+      "ours": 736.0361201871218,
+      "ref": 736.036145570251,
+      "rel": 3.44862536900242e-08,
+      "tol": 0.0005
+     },
+     {
+      "where": "col0:s_J_kgK",
+      "ours": 13535.615026905132,
+      "ref": 13535.6149771243,
+      "rel": 3.677766575495152e-09,
+      "tol": 0.0005
+     },
+     {
+      "where": "col5:X[H2O(L)]",
+      "ours": 0.18073152877843715,
+      "ref": 0.180731527825129,
+      "rel": 5.274719724391819e-09,
+      "tol": 0.001
+     }
+    ]
+   },
+   "n_points": 8,
+   "engines": {
+    "NASA CEA": "3.3.4"
+   },
+   "golden": {
+    "status": "pass",
+    "points": 8,
+    "values": 132,
+    "max_rel": 0.0,
+    "worst": "col=7:state.p_Pa",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-11-10T07:30:44.064Z"
+   }
+  },
+  {
+   "id": "V-THERMO-10",
+   "kind": "cantera_rocket",
+   "title": "LOX/RP-1: NASA CEA vs independent Cantera equilibrium + isentropic expansion",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 0.056733699999995224,
+   "reference": {
+    "status": "pass",
+    "summary": "90 values, 0 over tolerance; worst of=2.0|pc=2e+06|frozen_chamber:Tc_K rel 0.000881 vs 0.005",
+    "compared": 90,
+    "worst_ratio": 0.17612958027107548,
+    "fails": [],
+    "errors": [],
+    "worst": [
+     {
+      "where": "of=2.0|pc=2e+06|frozen_chamber:Tc_K",
+      "ours": 3241.500308805005,
+      "ref": 3244.357445380526,
+      "rel": 0.0008806479013553774,
+      "tol": 0.005
+     },
+     {
+      "where": "of=2.0|pc=2e+06|shifting:Tc_K",
+      "ours": 3241.500308805022,
+      "ref": 3244.357445380526,
+      "rel": 0.0008806479013500512,
+      "tol": 0.005
+     },
+     {
+      "where": "of=2.6|pc=2e+07|shifting:Tc_K",
+      "ours": 3822.702479306427,
+      "ref": 3825.9755076258684,
+      "rel": 0.0008554755023699689,
+      "tol": 0.005
+     },
+     {
+      "where": "of=2.6|pc=2e+07|frozen_chamber:Tc_K",
+      "ours": 3822.7024793122937,
+      "ref": 3825.9755076258684,
+      "rel": 0.0008554755008365834,
+      "tol": 0.005
+     },
+     {
+      "where": "of=2.6|pc=7e+06|shifting:Tc_K",
+      "ours": 3672.331578907021,
+      "ref": 3675.2580262869415,
+      "rel": 0.000796256306084954,
+      "tol": 0.005
+     }
+    ],
+    "reference_file": "results/T1/cantera_ref.json"
+   },
+   "n_points": 18,
+   "engines": {
+    "NASA CEA": "3.3.4"
+   },
+   "golden": {
+    "status": "pass",
+    "points": 18,
+    "values": 360,
+    "max_rel": 0.0,
+    "worst": "of=3.0|pc_Pa=20000000.0|model=frozen_chamber:Tc_K",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "T1 laptop measurements: results/T1/cea_grid.json (tools/run_T1.py grid, NASA CEA 3.3.4); seeded into golden files by tools/seed_golden_T1.py in T5"
+   }
+  },
+  {
+   "id": "V-THERMO-11",
+   "kind": "cantera_rocket",
+   "title": "LOX/LH2: NASA CEA vs independent Cantera equilibrium + isentropic expansion",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 0.02810859999999593,
+   "reference": {
+    "status": "pass",
+    "summary": "90 values, 0 over tolerance; worst of=6.0|pc=7e+06|shifting:Tc_K rel 0.00135 vs 0.005",
+    "compared": 90,
+    "worst_ratio": 0.2703117014146048,
+    "fails": [],
+    "errors": [],
+    "worst": [
+     {
+      "where": "of=6.0|pc=7e+06|shifting:Tc_K",
+      "ours": 3485.023295680118,
+      "ref": 3489.7398833068733,
+      "rel": 0.001351558507073024,
+      "tol": 0.005
+     },
+     {
+      "where": "of=6.0|pc=7e+06|frozen_chamber:Tc_K",
+      "ours": 3485.023295680118,
+      "ref": 3489.7398833068733,
+      "rel": 0.001351558507073024,
+      "tol": 0.005
+     },
+     {
+      "where": "of=6.0|pc=2e+06|shifting:Tc_K",
+      "ours": 3341.7564578460997,
+      "ref": 3346.2507388556874,
+      "rel": 0.0013430795718328537,
+      "tol": 0.005
+     },
+     {
+      "where": "of=6.0|pc=2e+06|frozen_chamber:Tc_K",
+      "ours": 3341.7564578460997,
+      "ref": 3346.2507388556874,
+      "rel": 0.0013430795718328537,
+      "tol": 0.005
+     },
+     {
+      "where": "of=6.0|pc=2e+07|shifting:Tc_K",
+      "ours": 3595.4253023746205,
+      "ref": 3600.0726252949444,
+      "rel": 0.001290896991263646,
+      "tol": 0.005
+     }
+    ],
+    "reference_file": "results/T1/cantera_ref.json"
+   },
+   "n_points": 18,
+   "engines": {
+    "NASA CEA": "3.3.4"
+   },
+   "golden": {
+    "status": "pass",
+    "points": 18,
+    "values": 360,
+    "max_rel": 0.0,
+    "worst": "of=8.0|pc_Pa=20000000.0|model=frozen_chamber:Tc_K",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "T1 laptop measurements: results/T1/cea_grid.json (tools/run_T1.py grid, NASA CEA 3.3.4); seeded into golden files by tools/seed_golden_T1.py in T5"
+   }
+  },
+  {
+   "id": "V-THERMO-12",
+   "kind": "cantera_rocket",
+   "title": "LOX/CH4: NASA CEA vs independent Cantera equilibrium + isentropic expansion",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 0.05747949999999946,
+   "reference": {
+    "status": "pass",
+    "summary": "90 values, 0 over tolerance; worst of=2.8|pc=2e+06|shifting:Tc_K rel 0.0012 vs 0.005",
+    "compared": 90,
+    "worst_ratio": 0.23986501735761626,
+    "fails": [],
+    "errors": [],
+    "worst": [
+     {
+      "where": "of=2.8|pc=2e+06|shifting:Tc_K",
+      "ours": 3261.729066643769,
+      "ref": 3265.6456373812402,
+      "rel": 0.0011993250867880813,
+      "tol": 0.005
+     },
+     {
+      "where": "of=2.8|pc=2e+06|frozen_chamber:Tc_K",
+      "ours": 3261.729066644134,
+      "ref": 3265.6456373812402,
+      "rel": 0.0011993250866762619,
+      "tol": 0.005
+     },
+     {
+      "where": "of=2.8|pc=7e+06|shifting:Tc_K",
+      "ours": 3380.2222829568304,
+      "ref": 3384.1824066717018,
+      "rel": 0.0011701862485497773,
+      "tol": 0.005
+     },
+     {
+      "where": "of=2.8|pc=7e+06|frozen_chamber:Tc_K",
+      "ours": 3380.2222829568304,
+      "ref": 3384.1824066717018,
+      "rel": 0.0011701862485497773,
+      "tol": 0.005
+     },
+     {
+      "where": "of=2.8|pc=2e+07|shifting:Tc_K",
+      "ours": 3466.1299874810734,
+      "ref": 3469.8404563057875,
+      "rel": 0.0010693485396341535,
+      "tol": 0.005
+     }
+    ],
+    "reference_file": "results/T1/cantera_ref.json"
+   },
+   "n_points": 18,
+   "engines": {
+    "NASA CEA": "3.3.4"
+   },
+   "golden": {
+    "status": "pass",
+    "points": 18,
+    "values": 360,
+    "max_rel": 0.0,
+    "worst": "of=4.0|pc_Pa=20000000.0|model=frozen_chamber:Tc_K",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "T1 laptop measurements: results/T1/cea_grid.json (tools/run_T1.py grid, NASA CEA 3.3.4); seeded into golden files by tools/seed_golden_T1.py in T5"
+   }
+  },
+  {
+   "id": "V-THERMO-13",
+   "kind": "cantera_rocket",
+   "title": "N2O/HTPB: NASA CEA vs independent Cantera equilibrium + isentropic expansion",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 0.08335550000003877,
+   "reference": {
+    "status": "pass",
+    "summary": "90 values, 0 over tolerance; worst of=5.0|pc=1e+06|shifting:Tc_K rel 0.0005 vs 0.005",
+    "compared": 90,
+    "worst_ratio": 0.09999172622181642,
+    "fails": [],
+    "errors": [],
+    "worst": [
+     {
+      "where": "of=5.0|pc=1e+06|shifting:Tc_K",
+      "ours": 3151.704644801652,
+      "ref": 3153.2811549313737,
+      "rel": 0.0004999586311090821,
+      "tol": 0.005
+     },
+     {
+      "where": "of=5.0|pc=1e+06|frozen_chamber:Tc_K",
+      "ours": 3151.704644801764,
+      "ref": 3153.2811549313737,
+      "rel": 0.0004999586310736055,
+      "tol": 0.005
+     },
+     {
+      "where": "of=5.0|pc=3e+06|shifting:Tc_K",
+      "ours": 3230.6229979450877,
+      "ref": 3232.1125788970294,
+      "rel": 0.000460869142265455,
+      "tol": 0.005
+     },
+     {
+      "where": "of=5.0|pc=3e+06|frozen_chamber:Tc_K",
+      "ours": 3230.622997945111,
+      "ref": 3232.1125788970294,
+      "rel": 0.00046086914225827946,
+      "tol": 0.005
+     },
+     {
+      "where": "of=5.0|pc=6e+06|shifting:Tc_K",
+      "ours": 3273.1051789409744,
+      "ref": 3274.453440146205,
+      "rel": 0.00041175152735430424,
+      "tol": 0.005
+     }
+    ],
+    "reference_file": "results/T1/cantera_ref.json"
+   },
+   "n_points": 18,
+   "engines": {
+    "NASA CEA": "3.3.4"
+   },
+   "golden": {
+    "status": "pass",
+    "points": 18,
+    "values": 360,
+    "max_rel": 0.0,
+    "worst": "of=9.0|pc_Pa=6000000.0|model=frozen_chamber:Tc_K",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "T1 laptop measurements: results/T1/cea_grid.json (tools/run_T1.py grid, NASA CEA 3.3.4); seeded into golden files by tools/seed_golden_T1.py in T5"
+   }
+  },
+  {
+   "id": "V-THERMO-14",
+   "kind": "cantera_rocket",
+   "title": "N2O/paraffin: NASA CEA vs independent Cantera equilibrium + isentropic expansion",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 0.08345500000001493,
+   "reference": {
+    "status": "pass",
+    "summary": "90 values, 0 over tolerance; worst of=6.0|pc=1e+06|shifting:Tc_K rel 0.000612 vs 0.005",
+    "compared": 90,
+    "worst_ratio": 0.1224985966887179,
+    "fails": [],
+    "errors": [],
+    "worst": [
+     {
+      "where": "of=6.0|pc=1e+06|shifting:Tc_K",
+      "ours": 3107.941674331318,
+      "ref": 3109.846433451394,
+      "rel": 0.0006124929834435895,
+      "tol": 0.005
+     },
+     {
+      "where": "of=6.0|pc=1e+06|frozen_chamber:Tc_K",
+      "ours": 3107.9416743314173,
+      "ref": 3109.846433451394,
+      "rel": 0.0006124929834117117,
+      "tol": 0.005
+     },
+     {
+      "where": "of=6.0|pc=3e+06|shifting:Tc_K",
+      "ours": 3185.379016672367,
+      "ref": 3187.179075276652,
+      "rel": 0.000564781131455146,
+      "tol": 0.005
+     },
+     {
+      "where": "of=6.0|pc=3e+06|frozen_chamber:Tc_K",
+      "ours": 3185.3790166723784,
+      "ref": 3187.179075276652,
+      "rel": 0.0005647811314515791,
+      "tol": 0.005
+     },
+     {
+      "where": "of=6.0|pc=6e+06|shifting:Tc_K",
+      "ours": 3227.2178392535034,
+      "ref": 3228.858939440722,
+      "rel": 0.0005082601061237789,
+      "tol": 0.005
+     }
+    ],
+    "reference_file": "results/T1/cantera_ref.json"
+   },
+   "n_points": 18,
+   "engines": {
+    "NASA CEA": "3.3.4"
+   },
+   "golden": {
+    "status": "pass",
+    "points": 18,
+    "values": 360,
+    "max_rel": 0.0,
+    "worst": "of=10.0|pc_Pa=6000000.0|model=frozen_chamber:Tc_K",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "T1 laptop measurements: results/T1/cea_grid.json (tools/run_T1.py grid, NASA CEA 3.3.4); seeded into golden files by tools/seed_golden_T1.py in T5"
+   }
+  },
+  {
+   "id": "V-THERMO-15",
+   "kind": "cantera_rocket",
+   "title": "KNSB: NASA CEA vs independent Cantera equilibrium + isentropic expansion",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 0.08670310000002246,
+   "reference": {
+    "status": "pass",
+    "summary": "45 values, 0 over tolerance; worst of=2.3333333333333335|pc=1e+06|shifting:M_kg_mol rel 0.0017 vs 0.005",
+    "compared": 45,
+    "worst_ratio": 0.33984713232197106,
+    "fails": [],
+    "errors": [],
+    "worst": [
+     {
+      "where": "of=2.3333333333333335|pc=1e+06|shifting:M_kg_mol",
+      "ours": 0.0431971625236305,
+      "ref": 0.04312388488057427,
+      "rel": 0.0016992356616098553,
+      "tol": 0.005
+     },
+     {
+      "where": "of=1.5|pc=3e+06|shifting:Tc_K",
+      "ours": 1332.3433587147717,
+      "ref": 1334.001806609706,
+      "rel": 0.0012432126303854314,
+      "tol": 0.005
+     },
+     {
+      "where": "of=1.5|pc=1e+06|shifting:Tc_K",
+      "ours": 1328.3937813375387,
+      "ref": 1329.9868048578105,
+      "rel": 0.0011977739286233825,
+      "tol": 0.005
+     },
+     {
+      "where": "of=2.3333333333333335|pc=1e+06|shifting:Tc_K",
+      "ours": 1705.3027762362472,
+      "ref": 1703.4714645158715,
+      "rel": 0.0010750469018840376,
+      "tol": 0.005
+     },
+     {
+      "where": "of=1.5|pc=6e+06|shifting:Tc_K",
+      "ours": 1337.7744811169714,
+      "ref": 1339.203154631889,
+      "rel": 0.0010668086540688408,
+      "tol": 0.005
+     }
+    ],
+    "reference_file": "results/T1/cantera_ref.json"
+   },
+   "n_points": 18,
+   "engines": {
+    "NASA CEA": "3.3.4"
+   },
+   "golden": {
+    "status": "pass",
+    "points": 18,
+    "values": 180,
+    "max_rel": 0.0,
+    "worst": "of=2.3333333333333335|pc_Pa=6000000.0|model=shifting:Tc_K",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "T1 laptop measurements: results/T1/cea_grid.json (tools/run_T1.py grid, NASA CEA 3.3.4); seeded into golden files by tools/seed_golden_T1.py in T5"
+   }
+  },
+  {
+   "id": "V-THERMO-20",
+   "kind": "published_rocket",
+   "title": "NASA SP-125 Table 1-9: LOX/RP-1, 1000 psia to 14.7 psia, shifting",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 0.012997900000016216,
+   "reference": {
+    "status": "pass",
+    "summary": "18 values, 0 over tolerance; worst of=2.0:Isp_amb_s rel 0.0138 vs 0.015",
+    "compared": 18,
+    "worst_ratio": 0.9213251987819303,
+    "fails": [],
+    "errors": [],
+    "worst": [
+     {
+      "where": "of=2.0:Isp_amb_s",
+      "ours": 289.9369558733717,
+      "ref": 294,
+      "rel": 0.013819877981728955,
+      "tol": 0.015
+     },
+     {
+      "where": "of=2.0:M_kg_mol",
+      "ours": 0.0208311546615333,
+      "ref": 0.0211,
+      "rel": 0.012741485235388593,
+      "tol": 0.015
+     },
+     {
+      "where": "of=2.0:Cf_amb",
+      "ours": 1.58816142020489,
+      "ref": 1.605,
+      "rel": 0.01049132697514645,
+      "tol": 0.015
+     },
+     {
+      "where": "of=2.4:Tc_K",
+      "ours": 3616.5554931427528,
+      "ref": 3644.261111111111,
+      "rel": 0.007602533716337062,
+      "tol": 0.015
+     },
+     {
+      "where": "of=2.4:cstar_m_s",
+      "ours": 1804.899449379304,
+      "ref": 1814.4744,
+      "rel": 0.00527698303194356,
+      "tol": 0.015
+     }
+    ]
+   },
+   "n_points": 4,
+   "engines": {
+    "NASA CEA": "3.3.4"
+   },
+   "golden": {
+    "status": "pass",
+    "points": 4,
+    "values": 80,
+    "max_rel": 0.0,
+    "worst": "of=2.73:Tc_K",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "T1 laptop measurements: results/T1/cea_grid.json (tools/run_T1.py grid, NASA CEA 3.3.4); seeded into golden files by tools/seed_golden_T1.py in T5"
+   }
+  },
+  {
+   "id": "V-THERMO-21",
+   "kind": "published_rocket",
+   "title": "NASA SP-125 Table 1-10: LOX/LH2, 1000 psia to 14.7 psia, shifting",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 0.0022152000000232874,
+   "reference": {
+    "status": "pass",
+    "summary": "5 values, 0 over tolerance; worst of=4.02:Tc_K rel 0.0143 vs 0.015",
+    "compared": 5,
+    "worst_ratio": 0.9500607740211466,
+    "fails": [],
+    "errors": [],
+    "worst": [
+     {
+      "where": "of=4.02:Tc_K",
+      "ours": 2954.32835259065,
+      "ref": 2997.038888888889,
+      "rel": 0.0142509116103172,
+      "tol": 0.015
+     },
+     {
+      "where": "of=4.02:cstar_m_s",
+      "ours": 2416.6838390064495,
+      "ref": 2432.304,
+      "rel": 0.00642196082132439,
+      "tol": 0.015
+     },
+     {
+      "where": "of=4.02:Isp_amb_s",
+      "ours": 389.1654254075463,
+      "ref": 391,
+      "rel": 0.004692006630316346,
+      "tol": 0.015
+     },
+     {
+      "where": "of=4.02:M_kg_mol",
+      "ours": 0.010039903914850054,
+      "ref": 0.01,
+      "rel": 0.003990391485005421,
+      "tol": 0.015
+     },
+     {
+      "where": "of=4.02:Cf_amb",
+      "ours": 1.579192551989722,
+      "ref": 1.578,
+      "rel": 0.0007557363686451284,
+      "tol": 0.015
+     }
+    ]
+   },
+   "n_points": 1,
+   "engines": {
+    "NASA CEA": "3.3.4"
+   },
+   "golden": {
+    "status": "pass",
+    "points": 1,
+    "values": 20,
+    "max_rel": 0.0,
+    "worst": "of=4.02:Tc_K",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "T1 laptop measurements: results/T1/cea_grid.json (tools/run_T1.py grid, NASA CEA 3.3.4); seeded into golden files by tools/seed_golden_T1.py in T5"
+   }
+  },
+  {
+   "id": "V-THERMO-30",
+   "kind": "custom_vs_database",
+   "title": "RQ3: custom KNO3 (formula + dHf) reproduces CEA database KNO3(a) in KNSB 65/35",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 0.02363279999997303,
+   "reference": {
+    "status": "pass",
+    "summary": "6 values, 0 over tolerance; worst shifting:Tc_K rel 3.92e-09 vs 0.0001",
+    "compared": 6,
+    "worst_ratio": 3.9199069549084064e-05,
+    "fails": [],
+    "errors": [],
+    "worst": [
+     {
+      "where": "shifting:Tc_K",
+      "ours": 1587.0465809301045,
+      "ref": 1587.0465871511794,
+      "rel": 3.919906954908407e-09,
+      "tol": 0.0001
+     },
+     {
+      "where": "shifting:cstar_m_s",
+      "ours": 910.194366484415,
+      "ref": 910.1943686180023,
+      "rel": 2.344100702476836e-09,
+      "tol": 0.0001
+     },
+     {
+      "where": "shifting:Isp_vac_s",
+      "ours": 163.438039245606,
+      "ref": 163.4380396082497,
+      "rel": 2.2188451622409646e-09,
+      "tol": 0.0001
+     },
+     {
+      "where": "shifting:M_kg_mol",
+      "ours": 0.03967861965204169,
+      "ref": 0.03967861962779902,
+      "rel": 6.109756488144211e-10,
+      "tol": 0.0001
+     },
+     {
+      "where": "shifting:gamma",
+      "ours": 1.124920991118462,
+      "ref": 1.1249209909218956,
+      "rel": 1.747380859708451e-10,
+      "tol": 0.0001
+     }
+    ]
+   },
+   "n_points": 4,
+   "engines": {
+    "NASA CEA": "3.3.4"
+   },
+   "golden": {
+    "status": "pass",
+    "points": 4,
+    "values": 40,
+    "max_rel": 0.0,
+    "worst": "model=shifting|def=database:Tc_K",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "T1 laptop measurements: results/T1/cea_grid.json (tools/run_T1.py grid, NASA CEA 3.3.4); seeded into golden files by tools/seed_golden_T1.py in T5"
+   }
+  },
+  {
+   "id": "V-TST-01",
+   "kind": "test_data_reduction",
+   "title": "Static-fire reduction (TST-03): Hypertek J250 hybrid (N2O), TMT test-stand thrust history vs the certified totals",
+   "runner": false,
+   "ran": false,
+   "error": null
+  }
+ ],
+ "summary": {
+  "cases": 55,
+  "ran": 30,
+  "no_runner": [
+   "V-AERO-01",
+   "V-AERO-02",
+   "V-AERO-03",
+   "V-AERO-04",
+   "V-AERO-05",
+   "V-FLT-01",
+   "V-FLT-02",
+   "V-FLT-03",
+   "V-FLT-10",
+   "V-FLT-11",
+   "V-FLT-21",
+   "V-FLT-22",
+   "V-FLT-23",
+   "V-FLT-24",
+   "V-FLT-25",
+   "V-FLT-26",
+   "V-FLT-27",
+   "V-FLT-30",
+   "V-HYB-05",
+   "V-MC-01",
+   "V-REC-01",
+   "V-REC-02",
+   "V-REC-03",
+   "V-STR-01",
+   "V-TST-01"
+  ],
+  "errors": [],
+  "reference_fail": [],
+  "golden_fail": [],
+  "seeded": [],
+  "missing_golden": []
+ },
+ "pass": true,
+ "via_cli": true,
+ "ci": {
+  "run_id": "51721134318",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "1794e1d097a6f49abc3966c1401af4e7e4af9e4e",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
