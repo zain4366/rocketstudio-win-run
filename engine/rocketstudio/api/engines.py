@@ -266,14 +266,15 @@ class EngineProcess:
                                   fix=str(err.get("fix") or "restart the app"))
             with self._cond:
                 proc, q = self._proc, self._q
-            assert proc is not None and q is not None and proc.stdin is not None
+            if proc is None or q is None or proc.stdin is None:             # T25: stopped a moment ago, by a cancelled flight with plugins
+                raise EngineError("ENGINE_UNAVAILABLE", f"{self.name} engine is not available", why=self.state, fix="restart the app")
             self._seq += 1
             rid = self._seq
             line = PROTO + json.dumps({"id": rid, "op": op, "args": dict(args or {})}) + "\n"
             try:
                 proc.stdin.write(line.encode("utf-8"))
                 proc.stdin.flush()
-            except OSError:
+            except (OSError, ValueError):                       # ValueError: a cancel closed the pipe between taking the worker and writing to it
                 code = self._wait(proc, 2)
                 self._restart(proc)
                 raise EngineError("ENGINE_CRASHED", f"{self.name} engine stopped unexpectedly",

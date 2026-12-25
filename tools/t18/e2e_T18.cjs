@@ -479,7 +479,10 @@ async function run(page) {
     await waitFor(() => document.querySelector('#set-online [data-value="on"]'), null, 10000);
     await ev(() => document.querySelector('#set-online [data-value="on"]').click());
     await sleep(800);
-    const on = (await api("GET", "/v1/online/status")).body.enabled === true;
+    const st = (await api("GET", "/v1/online/status")).body, on = st.enabled === true, inc = ((st.sources || {}).thrustcurve || {}).bundled;
+    const said = await ev(() => (document.getElementById("set-online-included") || {}).textContent || "");
+    cov("MOT-07", "Settings > Online data says how many ThrustCurve.org motors the app includes, as the engine counts them",
+      inc && inc.records ? said.startsWith(`${inc.records} ThrustCurve.org motors are included in the app`) : /includes no ThrustCurve\.org motors/.test(said), said);
     await shot("settings", "online_on", "dark");
     await ev(() => document.querySelector('#set-online [data-value="off"]').click());
     await sleep(800);

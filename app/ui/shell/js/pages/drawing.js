@@ -61,6 +61,7 @@ export function crossSectionSvg(pv, { small = false } = {}) {
 async function dimText(dims) {
   const out = [];
   for (const [k, d] of Object.entries(dims || {})) {
+    if (d.text) { out.push(`${k} ${d.text}`); continue; }                        // a name, not a length (the propellant of a segment, T21a)
     if (d.value === null || d.value === undefined) continue;
     let text = String(d.value);
     if (d.quantity === "count") text = String(d.value);
@@ -100,7 +101,7 @@ export function sectionSvg(sec, { onPick, selected = null } = {}) {
         g.append(r);
       }
     } else if (part.kind === "segment") {
-      const grp = svgEl("g", { class: `sec-seg${selected === part.index ? " selected" : ""}`, "data-segment": part.index });
+      const grp = svgEl("g", { class: `sec-seg${selected === part.index ? " selected" : ""}${part.propellant ? ` prop-${part.propellant_index}` : ""}`, "data-segment": part.index });
       const w = part.x1_m - part.x0_m;
       grp.append(svgEl("rect", { x: part.x0_m, y: -part.r_m, width: w, height: 2 * part.r_m, class: "sec-grain" }));
       const inner = part.inner_r_m || [];

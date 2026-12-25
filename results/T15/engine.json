@@ -1,14 +1,14 @@
 {
- "source": "laptop",
- "date": "2026-12-23T21:18:49",
- "code_hash": "6c9b8f497d9be8cd947e225ebe678cf2b43d047a92a65e35c9785020e84bb438",
+ "source": "github-windows",
+ "date": "2026-12-24T22:21:55",
+ "code_hash": "db957d693e14949d753a4e1f382b2799a539b4b0e00105e1a8bdb6904384f4d0",
  "rebuilt": {
   "rocketpy_version": "1.13.0",
   "rows": [
    {
     "case": "V-FLT-21",
     "name": "Calisto (RocketPy example rocket)",
-    "run_s": 2.1403551000003063,
+    "run_s": 1.601883000000015,
     "ours": {
      "apogee_agl_m": 3316.3580099973033,
      "max_speed_m_s": 285.80752363318567,
@@ -29,7 +29,7 @@
    {
     "case": "V-FLT-01",
     "name": "Bella Lui (EPFL Rocket Team, 2020)",
-    "run_s": 0.9043785999965621,
+    "run_s": 0.6473078000000214,
     "ours": {
      "apogee_agl_m": 460.4745588832194,
      "max_speed_m_s": 86.21052535557317,
@@ -277,7 +277,7 @@
       44.262170480816565
      ],
      "deployments": [],
-     "run_s": 0.6001819999983127,
+     "run_s": 0.4372103999999979,
      "sampling_rate_hz": 100.0,
      "max_deploy_speed_m_s": null
     },
@@ -318,7 +318,7 @@
      ],
      "deployments": [
       {
-       "id": "440dea0d-6b7a-4f22-aef0-0c56dfa637d0",
+       "id": "238cc290-e500-4662-97ea-ade66455e0d6",
        "name": "Drogue",
        "trigger_t_s": 9.9,
        "inflated_t_s": 9.9,
@@ -326,7 +326,7 @@
        "speed_m_s": 3.7800857937999877
       }
      ],
-     "run_s": 0.39870040000096196,
+     "run_s": 0.33604729999998995,
      "sampling_rate_hz": 100.0,
      "max_deploy_speed_m_s": 3.7800857937999877
     },
@@ -367,7 +367,7 @@
      ],
      "deployments": [
       {
-       "id": "440dea0d-6b7a-4f22-aef0-0c56dfa637d0",
+       "id": "238cc290-e500-4662-97ea-ade66455e0d6",
        "name": "Drogue",
        "trigger_t_s": 9.9,
        "inflated_t_s": 9.9,
@@ -375,7 +375,7 @@
        "speed_m_s": 3.7800857937999885
       },
       {
-       "id": "cd236b96-9d69-43bd-8ce5-0552e334da87",
+       "id": "cdd5653e-6854-4b8e-b26d-1216992ba544",
        "name": "Main",
        "trigger_t_s": 9.9,
        "inflated_t_s": 9.9,
@@ -383,7 +383,7 @@
        "speed_m_s": 3.7800857937999885
       }
      ],
-     "run_s": 0.4659769999998389,
+     "run_s": 0.3816566999999793,
      "sampling_rate_hz": 100.0,
      "max_deploy_speed_m_s": 3.7800857937999885
     },
@@ -425,7 +425,7 @@
      ],
      "deployments": [
       {
-       "id": "440dea0d-6b7a-4f22-aef0-0c56dfa637d0",
+       "id": "238cc290-e500-4662-97ea-ade66455e0d6",
        "name": "Drogue",
        "trigger_t_s": 8.370000000000001,
        "inflated_t_s": 8.370000000000001,
@@ -433,7 +433,7 @@
        "speed_m_s": 2.92921088310667
       },
       {
-       "id": "cd236b96-9d69-43bd-8ce5-0552e334da87",
+       "id": "cdd5653e-6854-4b8e-b26d-1216992ba544",
        "name": "Main",
        "trigger_t_s": 29.96,
        "inflated_t_s": 29.96,
@@ -441,7 +441,7 @@
        "speed_m_s": 13.997772835659475
       }
      ],
-     "run_s": 0.3380572999994911,
+     "run_s": 0.24701239999998847,
      "sampling_rate_hz": 100.0,
      "max_deploy_speed_m_s": 13.997772835659475
     },
@@ -483,7 +483,7 @@
      ],
      "deployments": [
       {
-       "id": "440dea0d-6b7a-4f22-aef0-0c56dfa637d0",
+       "id": "238cc290-e500-4662-97ea-ade66455e0d6",
        "name": "Drogue",
        "trigger_t_s": 1.3,
        "inflated_t_s": 1.3,
@@ -491,7 +491,7 @@
        "speed_m_s": 248.09465951453404
       },
       {
-       "id": "cd236b96-9d69-43bd-8ce5-0552e334da87",
+       "id": "cdd5653e-6854-4b8e-b26d-1216992ba544",
        "name": "Main",
        "trigger_t_s": 1.3,
        "inflated_t_s": 1.3,
@@ -499,7 +499,7 @@
        "speed_m_s": 248.09465951453404
       }
      ],
-     "run_s": 0.27448919999733334,
+     "run_s": 0.19938700000000154,
      "sampling_rate_hz": 100.0,
      "deploy_t_s": 1.3,
      "set_t_s": 1.2961,
@@ -806,7 +806,7 @@
    "motor_library",
    "recovery"
   ],
-  "pipeline_s": 0.9663250999983575
+  "pipeline_s": 0.6608897000000127
  },
  "byte_identity": {
   "files": 6,
@@ -821,17 +821,29 @@
  },
  "errors": {},
  "timing_s": {
-  "rebuilt": 4.666,
-  "margin": 3.604,
-  "ballistic": 11.07,
-  "events": 5.893,
-  "failure": 4.742,
-  "ceiling": 1.037,
-  "warnings": 4.11,
-  "variables": 0.008,
-  "environment": 1.232,
-  "stale": 1.068,
-  "carry": 0.974,
-  "byte_identity": 0.021
+  "rebuilt": 3.525,
+  "margin": 2.658,
+  "ballistic": 7.799,
+  "events": 4.248,
+  "failure": 3.358,
+  "ceiling": 0.679,
+  "warnings": 2.531,
+  "variables": 0.007,
+  "environment": 0.649,
+  "stale": 0.768,
+  "carry": 0.666,
+  "byte_identity": 0.015
+ },
+ "ci": {
+  "run_id": "51677352411",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "22800f10d62052c9e664f818a097901cef404ba6",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
  }
 }

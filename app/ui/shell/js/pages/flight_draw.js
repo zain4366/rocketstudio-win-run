@@ -270,7 +270,7 @@ function drawOverlay(ctx, o, P, s, muted) {
   }
   placeLabels(ctx, labels, avoid);
   ctx.fillStyle = muted;
-  ctx.fillText("Dots: landing points of the runs · lines: 1σ, 2σ, 95 %, 3σ ellipses · failure modes: filled 6-DOF, open 3-DOF", 10, 16);
+  ctx.fillText(o.key || "Dots: landing points of the runs · lines: 1σ, 2σ, 95 %, 3σ ellipses · failure modes: filled 6-DOF, open 3-DOF", 10, 16);
 }
 
 /** Greedy label placement: try slots stepping away from the anchor (alternately below and

@@ -207,7 +207,7 @@ def record(fl: Any, built: Any, cfg: Avionics, env_values: dict) -> dict:
     return out
 
 
-def to_csv(rec: dict, cfg: Avionics, title: str = "") -> str:
+def to_csv(rec: dict, cfg: Avionics, title: str = "", marks: list[str] | tuple = ()) -> str:
     """One row per moment at which a sensor reads; a sensor without a reading there leaves its cells empty."""
     names = [k for k in COLUMNS if k in rec]
     rows: dict[float, dict] = {}
@@ -217,7 +217,7 @@ def to_csv(rec: dict, cfg: Avionics, title: str = "") -> str:
             rows.setdefault(round(float(t), 6), {})[k] = [f"{float(x):.{d}f}" for x, d in zip(v, dg)]
     head = [f"# {app_ref()['name']} avionics data: made from a simulated flight, not measured" + (f" ({title})" if title else ""),
             "# time_s counts from ignition; accelerometer in body axes (z towards the nose), +g at rest; heights above sea level",
-            "# settings: " + json.dumps(cfg.model_dump(), sort_keys=True)]
+            "# settings: " + json.dumps(cfg.model_dump(), sort_keys=True), *(f"# {m}" for m in marks)]                                   # T25 (FLT-16)
     out = [*head, ",".join(["time_s", *(c for k in names for c in COLUMNS[k])])]
     for t in sorted(rows):
         r = rows[t]
@@ -234,6 +234,7 @@ def export(document: str, config: dict | None = None, title: str = "") -> dict:
 
     from ..core import state
     from ..io import project_file
+    from ..plugins import marks_of
     from . import module as fm
     from .project_adapter import AdapterError
     p = project_file.loads(document)
@@ -251,6 +252,7 @@ def export(document: str, config: dict | None = None, title: str = "") -> dict:
         notes.append("The GNSS was left out: the launch site has no latitude and longitude.")
     fl, built, _ = fm.run_6dof(p.results["design"].values["design"], p.results["motor_library"].values, p.results["aero"].values, env, inp)
     rec = record(fl, built, cfg, env)
-    text = to_csv(rec, cfg, title or p.project.name)
-    return {"text": text, "rows": text.count("\n") - 4, "sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(), "seed": int(cfg.seed), "notes": notes,
+    marks = marks_of(v)
+    text = to_csv(rec, cfg, title or p.project.name, marks)
+    return {"text": text, "rows": text.count("\n") - 4 - len(marks), "sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(), "seed": int(cfg.seed), "notes": notes,
             "sensors": [{"id": k, "samples": len(r["t"]), "rate_hz": float(getattr(cfg, k).rate_hz)} for k, r in rec.items()]}

@@ -7,6 +7,9 @@ runs fast marching: previews come from the port function, burning fronts from th
   section()         motor section to scale, parts with their dimensions (UX-SM2)
   review()          KPIs, class card, peak-pressure card, curves, events, targets, labels (UX-SM3)
   burnback()        stored fronts with their time, burning area and Kn against web (UX-SM4)
+  shares()          what each segment gives: propellant, impulse, Kn, pressure and thrust (UX-SM8)
+  port_flow()       core Mach number, port-to-throat ratio and mass flux of each segment, with the
+                    guidance alert against the project's limits (UX-SM9)
   drawings()        the DXF entity lists with a title block (UX-SM6)
 """
 
@@ -19,7 +22,7 @@ import numpy as np
 
 from ..core.appinfo import app_ref, utc_now
 from . import burnback as bb
-from . import burnrate, export, fmm, grains
+from . import bore, burnrate, export, fmm, grains
 
 ESTIMATE = "ESTIMATE"
 PREVIEW_MAP = 192
@@ -122,11 +125,27 @@ def _dim(value, quantity="length") -> dict:
     return {"value": value, "quantity": quantity}
 
 
+class _Names(dict):
+    def __missing__(self, key):
+        return f"{key} (not in the motor's list)"
+
+
+def propellant_names(inputs: Mapping[str, Any]) -> dict[str | None, str]:
+    """{propellant_key: name} of a motor that lists other propellants (SOL-14); {} for any other."""
+    more = inputs.get("more_propellants") or []
+    if not more:
+        return {}
+    from .motor import propellant_name
+    return _Names({None: propellant_name(inputs.get("propellant") or {}), **{p.get("key"): propellant_name(p) for p in more}})
+
+
 def section(inputs: Mapping[str, Any], values: Mapping[str, Any] | None = None) -> dict[str, Any]:
     """Longitudinal section to scale: case, segments (with inhibited faces) and nozzle as parts
     with the dimensions shown on hover. x from the forward end, r radial, metres."""
     parts: list[dict] = []
     x, rmax, errors = 0.0, 0.0, []
+    names = propellant_names(inputs)
+    keys = {k: i for i, k in enumerate(names)}
     for i, seg in enumerate(inputs.get("segments") or []):
         try:
             s = grains.validate(seg)
@@ -150,10 +169,12 @@ def section(inputs: Mapping[str, Any], values: Mapping[str, Any] | None = None) 
         row = (values or {}).get("geometry", {}).get("segments", [])
         if i < len(row):
             dims["Web"] = _dim(row[i]["web_m"])
+        if names:                                                # SOL-14 (T21a): only a motor that lists other propellants
+            dims["Propellant"] = {"text": names[seg.get("propellant_key")]}
         parts.append({"kind": "segment", "index": i, "label": f"Segment {i + 1}: {next(sh['label'] for sh in SHAPES if sh['id'] == s['shape'])}",
                       "shape": s["shape"], "x0_m": x, "x1_m": x + L, "r_m": R, "inner_r_m": inner,
                       "offset_m": s.get("core_offset_m", 0.0) if s["shape"] == "moon" else 0.0, "inhibited": dict(s["inhibited"]),
-                      "dimensions": dims})
+                      "dimensions": dims, **({"propellant": names[seg.get("propellant_key")], "propellant_index": keys.get(seg.get("propellant_key"), 0)} if names else {})})
         x += L
     grain_len = x
     case = inputs.get("case")
@@ -195,10 +216,15 @@ def unverified_items(values: Mapping[str, Any], cred: list[Mapping[str, Any]]) -
     """Things in this result whose numbers or formulas have not been checked against their source
     (verified: false in the data, T8 open issues). Shown with a badge, never as verified."""
     out = []
-    br = values.get("burn_rate") or {}
-    ranges = br.get("ranges") or []
-    bad = [r for r in ranges if r.get("verified") is False]
-    if bad:
+    by = values.get("by_segment") or {}
+    laws = [p["burn_rate"] for p in by["propellants"]] if by.get("mixed") else [values.get("burn_rate") or {}]
+    seen: set[str] = set()
+    for br in laws:
+        ranges = br.get("ranges") or []
+        bad = [r for r in ranges if r.get("verified") is False]
+        if not bad or str(br.get("id")) in seen:
+            continue
+        seen.add(str(br.get("id")))
         c = _cred_for(cred, "solid.ballistics.quasi_steady", str(br.get("source", ""))[:300])
         c["input_sources"] = dict(c.get("input_sources") or {}, **{"burn rate": f"{br.get('id')}: {str(br.get('source', ''))[:240]}"})
         out.append({"item": "burn-rate ranges", "title": "Burn-rate ranges not checked at source", "verified": False, "shown_as_verified": False,
@@ -240,12 +266,65 @@ def _targets(values: Mapping[str, Any]) -> list[dict] | None:
     return rows
 
 
+def _names_of(values: Mapping[str, Any]) -> list[str]:
+    """Name of every propellant of the result, told apart when two carry the same one."""
+    names = [p["name"] for p in values["by_segment"]["propellants"]]
+    return [f"{n} ({p['key'] or 'first'})" if names.count(n) > 1 else n for n, p in zip(names, values["by_segment"]["propellants"])]
+
+
+def shares(values: Mapping[str, Any]) -> dict[str, Any] | None:
+    """UX-SM8 (SOL-14): the Review tab's table and curves by segment. None for a result made before T21a."""
+    by = values.get("by_segment")
+    if not by:
+        return None
+    names, c = _names_of(values), by["curves"]
+    m0 = sum(r["propellant_mass_kg"] for r in by["segments"])
+    rows = [{"segment": r["segment"], "shape": g["shape"], "propellant": names[r["propellant"]], "propellant_index": r["propellant"],
+             "propellant_mass_kg": r["propellant_mass_kg"], "mass_fraction": r["propellant_mass_kg"] / m0, "total_impulse_Ns": r["total_impulse_Ns"],
+             "impulse_fraction": r["impulse_fraction"], "t_burnout_s": r["t_burnout_s"], "kn_initial": r["kn_initial"], "kn_max": r["kn_max"],
+             "core_mach_max": (r["core"] or {}).get("mach_max"), "unburnt_kg": r["unburnt_kg"]}
+            for r, g in zip(by["segments"], values["geometry"]["segments"])]
+    share = [np.asarray(s, dtype=float) for s in c["share"]]
+    pc, f = np.asarray(c["pc_Pa"], dtype=float), np.asarray(c["thrust_amb_N"], dtype=float)
+    props = []
+    for k, p in enumerate(by["propellants"]):
+        mine = [r for r in rows if r["propellant_index"] == k]
+        props.append({"name": names[k], "key": p["key"], "segments": p["segments"], "density_kg_m3": p["density_kg_m3"], "propellant_mass_kg": p["propellant_mass_kg"],
+                      "impulse_fraction": sum(r["impulse_fraction"] for r in mine),
+                      "thermo_source": (p.get("thermo") or values["thermo"])["source"], "badge": (p.get("thermo") or values["thermo"])["badge"]})
+    return {"mixed": by["mixed"], "segments": rows, "propellants": props,
+            "curves": {"t_s": c["t_s"], "kn": c["kn"], "pc_Pa": [(s * pc).tolist() for s in share], "thrust_amb_N": [(s * f).tolist() for s in share]},
+            "method": by["methods"]["shares"], "mixture": by["methods"].get("mixture")}
+
+
+def port_flow(values: Mapping[str, Any] | None, status: str, limit: Mapping[str, Any]) -> dict[str, Any]:
+    """UX-SM9 (SOL-15): the flow down the bore, from the stored result; `limit`: the project's core_mach limits (recovery/limits.resolve_solid)."""
+    out: dict[str, Any] = {"status": status, "stale": status == "stale", "solved": bool(values), "segments": [], "curves": None, "alert": None, "badge": None,
+                           "thermo_source": None, "method": "", "burn_time_s": None, "t_ignition_s": None, "t_web_burnout_s": None}
+    if not values:
+        return out
+    by, n = values.get("by_segment"), values["nominal"]
+    out.update(alert=bore.alert(by, limit), badge=values.get("badge", ESTIMATE), thermo_source=values.get("source"), burn_time_s=n["burn_time_s"],
+               t_ignition_s=n["t_ignition_s"], t_web_burnout_s=n["t_web_burnout_s"])
+    if not by:
+        return out
+    names = _names_of(values)
+    level = {a["segment"]: a for a in out["alert"]["segments"]}
+    for r, g in zip(by["segments"], values["geometry"]["segments"]):
+        a = level.get(r["segment"], {})
+        out["segments"].append(dict(segment=r["segment"], shape=g["shape"], propellant=names[r["propellant"]], length_m=g["length_m"], core=r["core"],
+                                    level=a.get("level", "na"), above=a.get("above", [])))
+    out["curves"] = {k: by["curves"][k] for k in ("t_s", "core_mach", "port_to_throat", "mass_flux_kg_m2s")}
+    out["method"] = by["methods"]["mach"]
+    return out
+
+
 def review(values: Mapping[str, Any] | None, inputs: Mapping[str, Any] | None, credibility: list[Mapping[str, Any]],
-           warnings: list[str], status: str) -> dict[str, Any]:
+           warnings: list[str], status: str, core_limit: Mapping[str, Any] | None = None) -> dict[str, Any]:
     out: dict[str, Any] = {"status": status, "stale": status == "stale", "mode": (inputs or {}).get("mode"), "badge": None,
                            "thermo_source": None, "kpis": [], "class": None, "peak": None, "curves": None, "events": [], "targets": None,
                            "warnings": list(warnings or []), "unverified": [], "credibility": list(credibility or []), "case": None,
-                           "erosive": None, "temperature": None, "proposal": None, "separation": None, "notes": []}
+                           "erosive": None, "temperature": None, "proposal": None, "separation": None, "notes": [], "by_segment": None, "core_mach": None}
     if not values:
         return out
     n = values["nominal"]
@@ -294,6 +373,9 @@ def review(values: Mapping[str, Any] | None, inputs: Mapping[str, Any] | None, c
     out["unverified"] = unverified_items(values, credibility)
     out["case"], out["erosive"], out["temperature"] = values.get("case"), values.get("erosive"), values.get("temperature")
     out["separation"] = n.get("separation")
+    out["by_segment"] = shares(values)                                    # SOL-14 (T21a)
+    if core_limit is not None:
+        out["core_mach"] = bore.alert(values.get("by_segment"), core_limit)      # SOL-15 (T21a), against the limits in force now
     out["summary"] = {k: n[k] for k in ("isp_vac_s", "total_impulse_vac_Ns", "peak_thrust_N", "pc_average_Pa", "cstar_effective_m_s",
                                          "cf_vac_delivered", "expansion_ratio", "volumetric_loading", "lstar_mean_m", "port_mach_max",
                                          "propellant_unburnt_kg", "t_ignition_s", "t_tailoff_s")}
@@ -314,14 +396,20 @@ def burnback(values: Mapping[str, Any] | None, status: str = "solved") -> dict[s
     t, w = np.asarray(nom["curves"]["t_s"], dtype=float), np.asarray(nom["curves"]["web_m"], dtype=float)
     w_mono = np.maximum.accumulate(w)
     t_burnout = float(nom["t_web_burnout_s"])
-    for s in (geo.get("contours") or {}).get("sets", []):
+
+    def add(s: Mapping[str, Any], time_of, **more: Any) -> None:
         levels = []
         for web, front in zip(s["web_m"], s["fronts"]):
-            ts = float(np.interp(web, w_mono, t)) if web < w_mono[-1] else t_burnout
-            levels.append({"web_m": web, "t_s": min(ts, float(nom["burn_time_s"])), "lines": front})
+            levels.append({"web_m": web, "t_s": min(time_of(web), float(nom["burn_time_s"])), "lines": front})
         levels[0]["t_s"] = 0.0
         out["sets"].append({"shape": s["shape"], "method": s["method"], "map_size": s.get("map_size"), "backend": s.get("backend"),
-                            "outer_radius_m": s["outer_radius_m"], "inert_radius_m": s.get("inert_radius_m", 0.0), "levels": levels})
+                            "outer_radius_m": s["outer_radius_m"], "inert_radius_m": s.get("inert_radius_m", 0.0), "levels": levels, **more})
+    sets = (geo.get("contours") or {}).get("sets", [])
+    by = values.get("by_segment") or {}
+    if by.get("mixed"):
+        return _burnback_mixed(values, out, sets, add, before)
+    for s in sets:
+        add(s, lambda web: float(np.interp(web, w_mono, t)) if web < w_mono[-1] else t_burnout)
     out["segments"] = [{"index": i, "shape": r["shape"], "contour_set": r.get("contour_set"), "web_m": r["web_m"], "length_m": r["length_m"],
                         "burnback": r["burnback"]} for i, r in enumerate(geo["segments"])]
     out["plots"] = dict(geo["burnback"])
@@ -331,6 +419,35 @@ def burnback(values: Mapping[str, Any] | None, status: str = "solved") -> dict[s
                web_steps=geo.get("web_steps"),
                note=f"Fronts stored by the solver at {(geo.get('contours') or {}).get('levels')} equal web steps; "
                     f"the plots use all {geo.get('web_steps')} web steps.")
+    out["fmm_calls"] = fmm.CALLS - before
+    return out
+
+
+def _burnback_mixed(values: Mapping[str, Any], out: dict[str, Any], sets: list, add, before: int) -> dict[str, Any]:
+    """SOL-14 (T21a): the same cross-section burns through sooner in a faster propellant, so every pair of cross-section and propellant is a set of
+    fronts with its own times."""
+    geo, nom, by = values["geometry"], values["nominal"], values["by_segment"]
+    names, t = _names_of(values), np.asarray(by["curves"]["t_s"], dtype=float)
+    pairs: dict[tuple, int] = {}
+
+    def clock(k: int):
+        w = np.maximum.accumulate(np.asarray(by["curves"]["web_m"][k], dtype=float))
+        last = int(np.searchsorted(w, w[-1] * (1.0 - 1e-6)))              # the instant its web stops growing
+        return lambda web: float(np.interp(web, w[: last + 1], t[: last + 1]))
+    for i, (r, seg) in enumerate(zip(geo["segments"], by["segments"])):
+        pair = (r.get("contour_set"), seg["propellant"])
+        if pair[0] is not None and pair not in pairs:
+            pairs[pair] = len(out["sets"])
+            add(sets[pair[0]], clock(pair[1]), propellant=names[pair[1]])
+        out["segments"].append({"index": i, "shape": r["shape"], "contour_set": pairs.get(pair), "web_m": r["web_m"], "length_m": r["length_m"],
+                                "burnback": r["burnback"], "propellant": names[seg["propellant"]], "t_burnout_s": seg["t_burnout_s"]})
+    g = dict(geo["burnback"])
+    out["plots"] = {k: g[k] for k in ("web_m", "burning_area_m2", "kn")}
+    out["plots"]["t_of_web_s"] = g["t_s"]
+    levels = (geo.get("contours") or {}).get("levels")
+    out.update(mixed=True, badge=values.get("badge", ESTIMATE), thermo_source=values.get("source"), burn_time_s=nom["burn_time_s"], web_end_m=geo["web_end_m"],
+               levels=levels, map_size=geo.get("map_size"), web_steps=geo.get("web_steps"),
+               note=f"Fronts stored by the solver at {levels} equal web steps, with the time each propellant reached them. The plots follow {g['from']}.")
     out["fmm_calls"] = fmm.CALLS - before
     return out
 

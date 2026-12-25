@@ -14,6 +14,7 @@ Imports pydantic lazily (A2: the HTTP process answers before the engine packages
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 import threading
 from pathlib import Path
@@ -80,6 +81,7 @@ class ProjectSession:
         self.revision = 0
         self._undo: list[str] = []
         self._redo: list[str] = []
+        self._photos: dict[str, str] = {}                # T23a: the logbook's photos of the undo steps, by their hash
         self._coalesce: tuple[str, int] | None = None   # (key, revision) of the last coalescing edit (T13 drags)
 
     # ------------------------------------------------------------------ helpers
@@ -99,7 +101,22 @@ class ProjectSession:
         # restore that order for save -> undo -> save to be byte-identical (PLAN 8.12; T13 R1).
         p = self._ensure()
         return json.dumps({"modules": {m: d.inputs for m, d in p.modules.items()},
-                           "settings": p.settings.model_dump(mode="json")})
+                           "settings": self._photos_out(p.settings.model_dump(mode="json"))})
+
+    def _photos_out(self, settings: dict) -> dict:
+        """T23a: the logbook's photos go into the undo steps by name only, once each: a hundred steps must not hold a hundred copies."""
+        for f in (settings.get("logbook") or {}).get("flights") or []:
+            for q in f.get("photos") or []:
+                k = hashlib.sha256(q["base64"].encode("ascii", "replace")).hexdigest()
+                self._photos[k] = q["base64"]
+                q["base64"] = k
+        return settings
+
+    def _photos_in(self, settings: dict) -> dict:
+        for f in (settings.get("logbook") or {}).get("flights") or []:
+            for q in f.get("photos") or []:
+                q["base64"] = self._photos[q["base64"]]
+        return settings
 
     def _restore(self, snap: str) -> None:
         from ..core.schema import ModuleData, ProjectSettings
@@ -108,7 +125,7 @@ class ProjectSession:
         order = sorted(d["modules"], key=self._reg().sort_key)
         p.modules = {m: ModuleData(inputs=d["modules"][m]) for m in order}
         runs = (p.settings.simulations or {}).get("runs")
-        p.settings = ProjectSettings.model_validate(d["settings"])
+        p.settings = ProjectSettings.model_validate(self._photos_in(d["settings"]))
         if runs and p.settings.simulations is not None:        # T23: what a row gave is a result, not an edit: undo leaves it, as it does results
             p.settings.simulations["runs"] = {k: v for k, v in runs.items() if any(r["id"] == k for r in p.settings.simulations.get("rows") or [])}
 
@@ -130,6 +147,7 @@ class ProjectSession:
         self.project, self.path, self.dirty = project, path, False
         self._undo.clear()
         self._redo.clear()
+        self._photos.clear()
         self._coalesce = None
         self.revision += 1
 
@@ -146,9 +164,26 @@ class ProjectSession:
                 mods[m] = {"status": s, "why": state.explain(p, m, reg) if s == "stale" else [],
                            "title": spec.title if spec else m,
                            "has_solver": bool(spec and spec.solver is not None)}
+            for m, marks in self._plugin_marks(p, reg).items():
+                mods[m]["marks"] = marks
             return {"name": p.project.name, "path": self.path, "dirty": self.dirty, "mode": p.settings.mode,
                     "modules": mods, "undo": len(self._undo), "redo": len(self._redo),
                     "revision": self.revision, "default_dir": default_dir()}
+
+    @staticmethod
+    def _plugin_marks(p: Any, reg: Any) -> dict[str, list[str]]:
+        """T25 (FLT-16): "modified by plugin ..." for the modules whose results came from a flight with plugins, or stand on one. Only present
+        when there is one."""
+        from ..plugins import marks_of
+        own = {m: x for m, r in p.results.items() if (x := marks_of(r.values))}
+        out = dict(own)
+        if own:
+            for m, r in p.results.items():
+                if m not in own and r.status == "solved" and m in reg:
+                    got = [x for u in reg.deps_of(p, m) for x in own.get(u, [])]
+                    if got:
+                        out[m] = list(dict.fromkeys(got))
+        return out
 
     def module(self, mid: str) -> dict[str, Any]:
         from ..core import state
@@ -162,16 +197,32 @@ class ProjectSession:
                     "result": res.model_dump(mode="json") if res is not None else None,
                     "status": state.status(p, mid, reg), "why": state.explain(p, mid, reg)}
 
-    def document(self) -> str:
+    def document(self, photos: bool = True) -> str:
+        """The project file's text. `photos` False leaves the logbook out (T23a): what a solve in an engine does not need to read."""
         from ..io import project_file
         with self._lock:
-            return project_file.dumps(self._ensure())
+            p = self._ensure()
+            if not photos and p.settings.logbook is not None:
+                p = p.model_copy(update={"settings": p.settings.model_copy(update={"logbook": None})})
+            return project_file.dumps(p)
 
     # ------------------------------------------------------------------ files
     def new(self, name: str = "Untitled") -> dict:
         from ..core.schema import new_project
         with self._lock:
             self._replace(new_project(str(name or "Untitled")[:200]), None)
+            return self.status()
+
+    def start_with(self, modules: dict, reports: dict | None) -> dict:
+        """T25 (SET-03, SET-04, SET-08): the user's defaults as ordinary inputs of the project just made; no undo step and nothing unsaved."""
+        from ..core.schema import ModuleData
+        reg = self._reg()
+        with self._lock:
+            p = self._ensure()
+            p.modules = {m: ModuleData(inputs=copy.deepcopy(modules[m])) for m in sorted(modules, key=reg.sort_key)}
+            if reports:
+                p.settings = p.settings.model_copy(update={"fly_day": {"reports": copy.deepcopy(reports)}})
+            self.revision += 1
             return self.status()
 
     def open_text(self, text: str, filename: str = "") -> dict:
@@ -353,7 +404,7 @@ class ProjectSession:
             return copy.deepcopy(new)
 
     # ------------------------------------------------------------------ T17 fly day
-    FLY_DAY_KEYS = ("card", "cert", "reports")
+    FLY_DAY_KEYS = ("card", "cert", "reports", "irec", "fmea", "packs", "arc", "charges")           # irec to packs: T25; the last two: T24a
 
     def fly_day(self) -> dict:
         """T17: the project's fly-day settings ({card, cert, reports}); {} when none are set."""
@@ -400,6 +451,35 @@ class ProjectSession:
                 self._changed()
                 self._coalesce = (coalesce, self.revision) if coalesce else None
             return copy.deepcopy(new or {})
+
+    # ------------------------------------------------------------------ T23a logbook, go/no-go
+    def logbook(self) -> dict:
+        """T23a (FLT-23): {flights, calibrations} (a copy; empty lists when the project has none)."""
+        from ..flight import logbook
+        with self._lock:
+            return logbook.of(self._ensure().settings)
+
+    def set_logbook(self, book: dict, coalesce: str | None = None) -> None:
+        """T23a: replace it (one undo step). Not module inputs: nothing becomes stale. The caller checks it (rocketstudio.flight.logbook)."""
+        from ..flight import logbook
+        self._set_block("logbook", logbook.stored(book), coalesce)
+
+    def field_day(self) -> dict | None:
+        """T23a (FLT-24): what the go/no-go page is set to; None when untouched."""
+        with self._lock:
+            return copy.deepcopy(self._ensure().settings.field_day)
+
+    def set_field_day(self, new: dict | None, coalesce: str | None = None) -> None:
+        self._set_block("field_day", new, coalesce)
+
+    def _set_block(self, name: str, new: dict | None, coalesce: str | None) -> None:
+        with self._lock:
+            p = self._ensure()
+            if new != getattr(p.settings, name):
+                self._push_undo(coalesce)
+                p.settings = p.settings.model_copy(update={name: copy.deepcopy(new)})
+                self._changed()
+                self._coalesce = (coalesce, self.revision) if coalesce else None
 
     # ------------------------------------------------------------------ T23 simulation table
     def simulations(self) -> dict:
@@ -452,7 +532,7 @@ class ProjectSession:
                 raise SessionError("NO_CHECKPOINT", f"there are {len(self._undo)} undo checkpoints", field="undo")
             d = json.loads(self._undo[-n])
             p = self._ensure()
-            return {"schema_version": p.schema_version, "project": p.project.model_dump(mode="json"), "settings": d["settings"],
+            return {"schema_version": p.schema_version, "project": p.project.model_dump(mode="json"), "settings": self._photos_in(d["settings"]),
                     "modules": {m: {"inputs": v} for m, v in d["modules"].items()}, "results": {}}
 
     def document_copy(self):
