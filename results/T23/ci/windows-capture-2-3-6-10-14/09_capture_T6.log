@@ -1,0 +1,7 @@
+Running tour: tools\t6\tour_T6.ps1
+tour_T6: app pid 5864; the UI tours itself for at least 100 s
+tour_T6: report yes after 112 s, 19 app processes seen
+Whole machine (pktmon): 2796 non-loopback packets of 2811
+App (20 processes): 0 non-loopback events, 0 non-local DNS queries, 3849 loopback events (control)
+Details: D:\a\rocketstudio-win-run\rocketstudio-win-run\results\T6\logs\offline\offline_check_app.json
+offline_check: PASS

@@ -1,0 +1,56 @@
+{
+ "written_ms": 1798173895311.3787,
+ "app": {
+  "name_status": "codename; product name chosen at G1 (ADR-005)",
+  "version": "0.5.0"
+ },
+ "sidecar": {
+  "pid": 3564,
+  "started_ms": 1798173830528.2913,
+  "frozen": true,
+  "executable": "D:\\a\\_temp\\w\\install\\sidecar\\rocketstudio-sidecar.exe",
+  "parent_pid": 10216,
+  "in_job": true,
+  "shell_t0_ms": 1798173830282.0,
+  "log_dir": "C:\\Users\\runneradmin\\AppData\\Local\\dev.rocketstudio.desktop\\logs"
+ },
+ "tour": {
+  "kind": "structures",
+  "errors": [],
+  "steps": [
+   [
+    1798173831212,
+    "rocket, motor, wind"
+   ],
+   [
+    1798173831881,
+    "recovery done"
+   ],
+   [
+    1798173895302,
+    "done"
+   ]
+  ],
+  "pages": [
+   "structures",
+   "settings",
+   "designer"
+  ],
+  "recovery_status": "solved",
+  "external": [],
+  "net_requests": 0,
+  "duration_s": 64.36999999999995
+ },
+ "ci": {
+  "run_id": "51721134318",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "1794e1d097a6f49abc3966c1401af4e7e4af9e4e",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 26 Model 2 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}

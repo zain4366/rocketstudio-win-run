@@ -1,0 +1,22 @@
+{
+ "job_assigned_ms": 1798173517360,
+ "navigate_ms": 1798173523952,
+ "pid": 8048,
+ "port": 49647,
+ "sidecar_ready_ms": 1798173517631,
+ "sidecar_spawned_ms": 1798173517360,
+ "t0_ms": 1798173517351,
+ "window_built_ms": 1798173523952,
+ "ci": {
+  "run_id": "51721134318",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "1794e1d097a6f49abc3966c1401af4e7e4af9e4e",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 26 Model 2 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
