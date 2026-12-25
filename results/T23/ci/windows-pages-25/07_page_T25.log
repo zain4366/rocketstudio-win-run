@@ -1,0 +1,23 @@
+node: C:\Program Files\nodejs\node.exe; playwright-core: D:\a\_temp\node\node_modules\playwright-core
+== e2e_e2e_T25 ==  (powershell -NoProfile -ExecutionPolicy Bypass -File D:\a\rocketstudio-win-run\rocketstudio-win-run\tools\t6\launch_T6.ps1 -Mode e2e -Port 9333 -Script D:\a\rocketstudio-win-run\rocketstudio-win-run\tools\t25\e2e_T25.cjs -OutDir D:\a\rocketstudio-win-run\rocketstudio-win-run\results\T25)
+launch_T6 e2e: app pid 3448, CDP port 9333
+04:39:12 -- switch
+04:39:37 -- home
+04:39:51 -- settings
+04:40:30 -- palette
+04:40:52 -- tree
+04:41:00 -- autosave
+04:41:13 -- cert
+04:41:40 -- reports
+04:41:47 -- plugins
+04:42:28 -- agent
+04:42:35 -- fit
+04:42:54 -- contrast
+04:43:28 contrast dark: 3466 texts, worst text 4.53 (home, violet: button.seg "Full"), worst line 3.41 (home: button#home-new.btn "New project…")
+04:43:59 contrast light: 3466 texts, worst text 5.02 (home, green: button.seg "Full"), worst line 3.33 (settings/Appearance: input#set-search.text-field "")
+04:44:29 contrast hc-dark: 3466 texts, worst text 7.13 (certification/Document packs: span "Missing"), worst line 7.13 (settings/Advanced: button#set-reset-all.btn.danger "Reset all settings")
+04:44:59 contrast hc-light: 3466 texts, worst text 5.92 (home: span#home-offline.pill.success "Offline ready"), worst line 7.38 (settings/Advanced: button#set-reset-all.btn.danger "Reset all settings")
+04:45:00 -- keyboard
+04:45:27 e2e_T25: 93 assertions, 0 failed; features failed: none; 0 console errors, 0 stray words, 0 external requests
+launch_T6 e2e: node exit 0, 25 app processes seen
+run_T6 e2e: done
