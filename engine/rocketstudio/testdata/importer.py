@@ -42,11 +42,11 @@ QUANTITIES: dict[str, tuple[str, str, str]] = {
 }
 MEASURED = tuple(q for q in QUANTITIES if q != "time")
 _GUESS = (("time", r"^(t|time|zeit|tiempo|sec|seconds?)\b|time"), ("thrust", r"thrust|force|load|kraft|\bf\b"),
-          ("pc", r"chamber|\bpc\b|p_?c\b|combustion"), ("p_tank", r"tank|run"), ("p_injector", r"inj|manifold|feed"),
+          ("pc", r"chamber|\bpc\b|p_?c\b|combustion|^pressure\b"), ("p_tank", r"tank|run"), ("p_injector", r"inj|manifold|feed"),
           ("dp", r"\bdp\b|delta.?p|diff"), ("mdot_ox", r"ox.*(flow|mdot)|mdot.?ox"), ("mdot_fuel", r"fuel.*(flow|mdot)|mdot.?f"),
           ("mdot", r"mdot|flow|m_dot"), ("m_tank", r"mass|weight|scale"), ("T_tank", r"temp|\bt_?tank"))
-_UNIT_ALIASES = {"sec": "s", "secs": "s", "seconds": "s", "second": "s", "msec": "ms", "n": "N", "kn": "kN", "lb": "lbf", "lbs": "lbf",
-                 "lbf": "lbf", "kgf": "kgf", "pa": "Pa", "kpa": "kPa", "mpa": "MPa", "bar": "bar", "psi": "psi", "psia": "psia",
+_UNIT_ALIASES = {"sec": "s", "secs": "s", "seconds": "s", "second": "s", "msec": "ms", "n": "N", "newton": "N", "newtons": "N", "kn": "kN", "lb": "lbf", "lbs": "lbf",
+                 "lbf": "lbf", "kgf": "kgf", "pa": "Pa", "pascal": "Pa", "pascals": "Pa", "kpa": "kPa", "mpa": "MPa", "bar": "bar", "psi": "psi", "psia": "psia",
                  "psig": "psi", "barg": "bar", "kpag": "kPa", "mpag": "MPa", "bara": "bar", "atm": "atm", "kg/s": "kg/s", "g/s": "g/s", "lb/s": "lb/s", "lbm/s": "lb/s", "kg": "kg",
                  "g": "g", "k": "K", "c": "degC", "degc": "degC", "°c": "degC", "f": "degF", "degf": "degF", "°f": "degF"}
 _GAUGE = ("psig", "barg", "kpag", "mpag", "gauge")

@@ -1,0 +1,36 @@
+{
+ "cases": {
+  "knsb-dual-deploy": {
+   "file": "221e6aea5819b97e552bac1caa4d4afdd498e30b96aec3f23c0e24f2427b9485",
+   "flight_3dof": "c3b233211b9c5336136ab27603a52b645e63265955680d2e79205f7997cb14ea",
+   "input_hash": "d6778f8752f5a4ec04c7bf2169426e856f0ff006c4994407555d6dd0800bd2c1"
+  },
+  "l1-generic-h": {
+   "file": "94cc91af86cbc5efca49b6e01eee74d7f59516f66abdba16f7502a1d0c07abaf",
+   "flight_3dof": "0447a4f58e6993d0fb03efa5d21fe37c43ba5e63ae17ffd35983e73b673c211c",
+   "input_hash": "d0a72db707a4ebe9df6b803d842e25d39ed655e7aec8fa25fc1847234ff510a5"
+  },
+  "l2-generic-j": {
+   "file": "735227983de04173d4c44735a0d81b4903bdb3e44a3b9d52f169b1e4081bc01d",
+   "flight_3dof": "1f759b7ed3ce7add2739d9982d763daed1cf2b732d44bfe26aff334a3042ba79",
+   "input_hash": "56b3c517fd5d34f2b3a08f1d9a060f07bc32b2d15db540977a5cfb6c4d6a98ac"
+  },
+  "l3-generic-m": {
+   "file": "4181821ad04bb77c59f7ffbbc68f9cbf00f51c0cb40daf9a50b6b0b5390bbdb6",
+   "flight_3dof": "d962158e22c2e292075f29f4a5c1c84b3c226122f0785504e17ccde9f13fddab",
+   "input_hash": "de164b44a6ea9179af3caf8c5b6ca26f3ea133f2b11d65c169a3e8d7948546b5"
+  },
+  "rocketpy-valetudo": {
+   "file": "7580faac02921c858b933fe23a0c8fbc2f96a50e40e495d937aa7aee20efd5b9",
+   "flight_3dof": "561e37b995a67d3c97696f8403367585949c8dac05fb1bfe88283346d9ae5df4",
+   "input_hash": "caa1b90bb168d49c1ca62a02d1e8133a5d9d8d34082a1a06a0f8c56ccd14f4fb"
+  },
+  "three-stage-model": {
+   "file": "a4f6713243a11fe9e38b32b5b98cca085f56c0db1368d3f5eab2c312657999d5",
+   "flight_3dof": "d904e7c4e0fda85796f73c38200798a42a96ee23c0464769d4fd5824bd5f3264",
+   "input_hash": "47005d4ad162e1b545feeb1a37271093cf6731e65b057fe644ca183cdc5f01ff"
+  }
+ },
+ "commit": "9c2365c14d42d17946aa1c83fa81dd9a5495d177",
+ "system": "Linux x86_64"
+}

@@ -60,6 +60,14 @@ class Hub:
         for q in clients:
             q.put(ev)
 
+    def push(self, kind: str, data: dict) -> None:
+        """T25: something the page must know now that is no job (the agent server's question to the user). Not replayed: the page asks for the
+        state itself after a reconnect."""
+        with self._lock:
+            clients = list(self._clients)
+        for q in clients:
+            q.put({"push": kind, "data": data})
+
     def latest_seq(self) -> int:
         evs = [e["seq"] for j in self.jobs.list() for e in self.jobs.events(j["id"])]
         return max(evs, default=0)
@@ -125,6 +133,8 @@ def serve(sock: socket.socket, hub: Hub, since: int | None) -> None:
         sock.sendall(frame(json.dumps(obj, default=str).encode("utf-8")))
 
     def send_event(ev: dict) -> None:
+        if "push" in ev:
+            return send_json({"type": "push", "kind": ev["push"], "data": ev["data"]})
         jid = ev["job_id"]
         if ev["seq"] <= last.get(jid, 0):
             return

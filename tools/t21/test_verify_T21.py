@@ -408,12 +408,17 @@ def test_thresholds_as_written():
                                                         "source": "PLAN 8.4 (frozen at G1)"}
 
 
-def test_d1_fingerprint_leaves_out_only_the_sentences_on_left_out_effects():
-    """ADR-021 decision 19: a reworded sentence is no difference, everything else still is."""
+def _dump_module():
     import importlib.util
     spec = importlib.util.spec_from_file_location("t21_dump", ROOT / "tools" / "t21" / "dump.py")
     dump = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(dump)
+    return dump
+
+
+def test_d1_fingerprint_leaves_out_only_the_sentences_on_left_out_effects():
+    """ADR-021 decision 19: a reworded sentence is no difference, everything else still is."""
+    dump = _dump_module()
     from rocketstudio.mc import runner
     case = {"seed": 1, "rows": [{"id": "wind", "sd": 1.0}], "aero": {"cd": [0.4, 0.5], "method": {"name": "Barrowman", "effects_left_out": ["a", "b"]}}}
     before = copy.deepcopy(case)
@@ -427,3 +432,26 @@ def test_d1_fingerprint_leaves_out_only_the_sentences_on_left_out_effects():
         c = copy.deepcopy(case)
         change(c)
         assert runner.case_key(dump.without_notes(c)) != key
+
+
+def test_z1_leaves_out_only_the_block_a_later_task_added(tmp_path, monkeypatch, capsys):
+    """T21a adds by_segment to a motor's result. Z1 compares all the rest: a changed bit, a lost value or another new one still shows."""
+    dump = _dump_module()
+    from rocketstudio.solid import checks
+    before = {"nominal": {"pc_max_Pa": 4.1e6, "note": "a text"}, "geometry": {"kn": [100.0, 101.5]}}
+    now = {**before, "by_segment": {"core_mach": [0.31]}}
+    f = tmp_path / "cases.json"
+    f.write_text(json.dumps([{"name": "m", "inputs": {}}]), encoding="utf-8")
+
+    def digest(values: dict) -> str:
+        monkeypatch.setattr(checks, "solve", lambda inputs, settings: type("R", (), {"values": values})())
+        return dump.solid(str(f))["m"]
+    same = digest(before)
+    assert digest(now) == same
+    bit = copy.deepcopy(now)
+    bit["nominal"]["pc_max_Pa"] = math.nextafter(4.1e6, 5e6)
+    text = copy.deepcopy(now)
+    text["nominal"]["note"] = "another text"
+    lost = {k: v for k, v in now.items() if k != "geometry"}
+    for other in (bit, text, lost, {**now, "new_block": 1}, {**before, "nominal": {**before["nominal"], "by_segment": 1}}):
+        assert digest(other) != same

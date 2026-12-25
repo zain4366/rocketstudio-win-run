@@ -1,4 +1,4 @@
-// Solid Motor, Define tab (UX-SM1, UX-SM2): the input sheet of the motor (mode, propellant and burn
+// Solid Motor, Define tab (UX-SM1, UX-SM2, UX-SM7): the input sheet of the motor (mode, propellant and burn
 // rate, one card per segment with its live cross-section, nozzle, sizing targets, conditions) and,
 // on the results side, the motor section to scale with dimensions on hover and the selected
 // segment's port at full size. Previews come from POST /v1/solid/preview (port outlines from the
@@ -7,7 +7,6 @@ import { h, icon } from "../dom.js";
 import { setLastAction, renderTopbar } from "../shell.js";
 import { card } from "../components/card.js";
 import { numberInput, segmented, combobox } from "../components/inputs.js";
-import { tooltip } from "../components/overlay.js";
 import { banner } from "../components/toast.js";
 import { api } from "../api.js";
 import { project, pageState, STATE_TEXT } from "../project.js";
@@ -15,6 +14,7 @@ import { prefs } from "../prefs.js";
 import { crossSectionSvg, sectionSvg } from "./drawing.js";
 import { clone, figureFrame, titleBlock, errText } from "./sheet.js";
 import { erosionBlock } from "./solid_erosion.js";
+import { addPropellantButton, hueOf, morePropellantCards, propellantFields, propellantLegend, propellantProblem, segmentPropellant } from "./solid_propellants.js";
 
 const MODES = [["grain", "Grain definition"], ["sizing", "Size from targets"]];
 const COUNT = { quantity: "ratio", units: ["1"], sig: 3 };
@@ -52,53 +52,20 @@ export function defineTab(ctx) {
     return card({ title: "Motor", id: "card-solid-mode", body: [h("div.field", h("span.field-label", "Mode"), seg), h("p.small.muted", note)] });
   }
 
+  const PROP = { S, num, commit, rerender: () => renderInputs() };                 // what solid_propellants.js needs (UX-SM7, T21a)
+
   function propellantCard() {
     const pr = S.inp.propellant;
-    const solids = (S.lib && S.lib.solids) || [];
-    const laws = S.defs.burn_rates;
-    const brId = (pr.burn_rate || {}).library_id || null;
-    const law = laws.find((l) => l.id === brId);
-    const body = [
-      combobox({ label: "Propellant", id: "in-solid-propellant", value: pr.library_id || null,
-        items: solids.map((r) => ({ value: r.id, label: r.name || r.id })),
-        onChange: async (v) => {
-          const rec = solids.find((r) => r.id === v);
-          pr.library_id = v;
-          pr.name = v;
-          const match = laws.find((l) => l.available && l.id.split(" ")[0] === v);
-          pr.burn_rate = match ? { library_id: match.id } : (pr.burn_rate && pr.burn_rate.ranges ? pr.burn_rate : { library_id: null });
-          if (rec && rec.of_default) pr.of = null;
-          renderInputs();
-          await commit("Propellant changed");
-        } }),
-      num("Density", pr, "density_kg_m3", "density", { id: "in-solid-density", min: 500, max: 5000, path: "propellant.density_kg_m3",
-        tip: "Grain density as cast (measured; the theoretical value is an upper bound)" }),
-      combobox({ label: "Burn-rate record", id: "in-solid-burnrate", value: brId,
-        items: laws.map((l) => ({ value: l.id, label: l.name, hint: l.available ? (l.unverified_ranges ? "not checked" : "") : "unavailable" })),
-        onChange: async (v) => {
-          const l = laws.find((x) => x.id === v);
-          if (l && !l.available) { renderInputs(); return; }
-          pr.burn_rate = { library_id: v };
-          renderInputs();
-          await commit("Burn-rate record changed");
-        } }),
-    ];
-    if (law && !law.available) body.push(banner("warning", `Unavailable: ${law.reason}`));
-    if (law && law.unverified_ranges) {
-      const b = h("span.badge.warning.not-checked", { tabindex: "0", dataset: { unverified: "burn-rate ranges" } }, icon("triangle-exclamation-point"),
-        `${law.unverified_ranges} of ${law.ranges} ranges not checked at source`);
-      tooltip(b, law.note || "Written from memory of the source table; compare with the source before relying on the result.", "bottom");
-      body.push(h("div.unverified-row", b));
-    }
-    if (law && law.sigma_p_per_K === null) body.push(h("p.small.muted", "No published temperature sensitivity for this record: the hot and cold runs use the app's assumed value and say so on the Review tab."));
-    if (law && law.source) body.push(h("p.small.muted.prop-source", h("strong", "Source: "), law.source));
+    const body = propellantFields(PROP, pr, { ids: { propellant: "in-solid-propellant", density: "in-solid-density", burnrate: "in-solid-burnrate" }, path: "propellant" });
+    if (S.inp.mode !== "sizing") body.push(addPropellantButton(PROP));
+    else if ((S.inp.more_propellants || []).length) body.push(h("p.small.muted", "Sizing proposes a motor of this one propellant. The additional propellants stay with the grain definition."));
     return card({ title: "Propellant", id: "card-solid-propellant", body, getValues: () => pr });
   }
 
   function segmentCard(seg, i) {
     const sh = shapeOf(seg.shape);
     const pick = S.defs.shapes.filter((s) => s.id !== "custom" || seg.shape === "custom");
-    const host = h("div.xsec-host", { id: `solid-xsec-${i}` });
+    const host = h("div.xsec-host", { id: `solid-xsec-${i}`, class: hueOf(S.inp, seg) });
     const msg = h("div.field-msg.xsec-msg", { "aria-live": "polite" });
     const fid = (k) => `in-seg-${i}-${k}`;
     const after = () => { preview(i); section(); };
@@ -107,18 +74,20 @@ export function defineTab(ctx) {
         onChange: async (v) => {
           const ns = shapeOf(v);
           const keep = { shape: v, outer_diameter_m: seg.outer_diameter_m, length_m: seg.length_m, inhibited: {} };
+          if (seg.propellant_key) keep.propellant_key = seg.propellant_key;
           for (const f of ns.fields) keep[f.key] = f.default;
           S.inp.segments[i] = keep;
           renderInputs();
           await commit(`Segment ${i + 1}: shape ${ns.label}`);
         } }),
       h("p.small.muted", sh.note),
+      segmentPropellant(PROP, seg, i),
       num("Outer diameter", seg, "outer_diameter_m", "length", { id: fid("outer_diameter_m"), min: 1e-3, max: 2, after, path: `segments.${i}.outer_diameter_m` }),
       num("Length", seg, "length_m", "length", { id: fid("length_m"), min: 1e-3, max: 10, after, path: `segments.${i}.length_m` }),
       ...sh.fields.map((f) => (f.quantity === "count"
         ? num(f.label, seg, f.key, "ratio", { ...COUNT, id: fid(f.key), min: 1, max: 32, after, path: `segments.${i}.${f.key}` })
         : num(f.label, seg, f.key, f.quantity, { id: fid(f.key), min: 0, max: 2, after, path: `segments.${i}.${f.key}` }))),
-    ];
+    ].filter(Boolean);
     seg.inhibited = seg.inhibited || {};
     const eff = (T.previews[i] && T.previews[i].inhibited) || {};
     const box = (key, label) => {
@@ -203,6 +172,7 @@ export function defineTab(ctx) {
     if (S.inp.mode === "sizing") cards.push(sizingCard());
     else {
       S.inp.segments = S.inp.segments || [];
+      cards.push(...morePropellantCards(PROP));
       S.inp.segments.forEach((seg, i) => cards.push(segmentCard(seg, i)));
       cards.push(addSegmentButton(), nozzleCard());
     }
@@ -270,7 +240,7 @@ export function defineTab(ctx) {
     }
     if (!pv) { bigFig.body.replaceChildren(h("p.small.muted", "…")); return; }
     bigFig.cap.firstChild.textContent = `Port of segment ${T.selected + 1}${pv.shape ? `: ${shapeOf(pv.shape).label}` : ""}`;
-    bigFig.body.replaceChildren(h("div.xsec-big", crossSectionSvg(pv)),
+    bigFig.body.replaceChildren(h("div.xsec-big", { class: hueOf(S.inp, S.inp.segments[T.selected]) }, crossSectionSvg(pv)),
       pv.error ? banner("error", `${pv.error.message}${pv.error.fix ? `. Fix: ${pv.error.fix}` : ""}`) : "",
       h("p.small.muted", "Grain in the propellant colour, port open, inhibited faces outlined; drawn from the engine's grain functions without solving."));
   }
@@ -295,13 +265,13 @@ export function defineTab(ctx) {
     }
     const v = sectionSvg(sec, { onPick: (part) => { if (part.kind === "segment") select(part.index); else if (part.kind === "nozzle") document.getElementById("in-solid-nozzle-throat_diameter_m")?.focus(); }, selected: T.selected });
     const errs = (sec.errors || []).map((e) => banner("error", `Segment ${e.segment === undefined ? "?" : e.segment + 1}: ${e.message}${e.fix ? `. Fix: ${e.fix}` : ""}`));
-    secFig.body.replaceChildren(v.el, ...errs);
+    secFig.body.replaceChildren(v.el, ...[propellantLegend(sec.parts)].filter(Boolean), ...errs);
   }
 
   function renderBanner() {
     bannerHost.replaceChildren();
     const s = pageState(ctx.p.modules);
-    if (s === "stale") bannerHost.append(banner("warning", "The inputs changed since the last run: the Review, Burnback and Drawings tabs show the old result, dimmed, until you simulate again."));
+    if (s === "stale") bannerHost.append(banner("warning", "The inputs changed since the last run: the Review, Burnback, Port flow and Drawings tabs show the old result, dimmed, until you simulate again."));
     if (!S.hasModule) bannerHost.append(banner("info", "These are example values, not yet in the project. Edit them or press Simulate to add the motor to the project."));
   }
 
@@ -328,10 +298,7 @@ export function defineTab(ctx) {
       if (!S.inp.nozzle) return "Enter the nozzle";
       const bad = T.previews.findIndex((pv, i) => i < S.inp.segments.length && pv && pv.error);
       if (bad >= 0) return `Segment ${bad + 1}: ${T.previews[bad].error.message}`;
-      const law = S.defs.burn_rates.find((l) => l.id === ((S.inp.propellant.burn_rate || {}).library_id));
-      if (law && !law.available) return `Burn-rate record unavailable: ${law.reason}`;
-      if (!(S.inp.propellant.burn_rate || {}).library_id && !(S.inp.propellant.burn_rate || {}).ranges) return "Choose a burn-rate record";
-      return null;
+      return propellantProblem(S);
     },
     select,
     get previews() { return T.previews; },

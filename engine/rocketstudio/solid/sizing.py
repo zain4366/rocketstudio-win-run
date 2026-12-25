@@ -84,7 +84,8 @@ def _proposal(D: float, d: float, n: int, L: float, dt: float, de: float) -> dic
 
 
 def _inputs(d: Mapping[str, Any], prop: Mapping[str, Any]) -> dict[str, Any]:
-    out = {k: v for k, v in d.items() if k not in ("sizing", "mode", "segments", "nozzle")}
+    # SOL-14 (T21a): the proposal is a motor of one propellant, `propellant`; the others play no part in it
+    out = {k: v for k, v in d.items() if k not in ("sizing", "mode", "segments", "nozzle", "more_propellants")}
     nz = dict(d.get("nozzle") or {})
     out["mode"] = "grain"
     out["segments"] = [{"shape": "bates", "outer_diameter_m": prop["grain_od_m"], "length_m": prop["segment_length_m"],

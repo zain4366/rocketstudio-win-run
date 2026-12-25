@@ -1,12 +1,12 @@
-// UX-K1 keyboard shortcuts (UI_SPEC 7): one registry, a cheat sheet on "?", Ctrl+K command
-// palette over pages and actions (the full search index with settings and glossary is A16, T25).
-// Shortcuts that would change text while typing are skipped in text fields unless marked global.
-import { h, icon } from "./dom.js";
+// UX-K1 keyboard shortcuts (UI_SPEC 7): one registry, a cheat sheet on "?", Ctrl+K command palette (search.js: the same index as the
+// search in Settings, A16). T25 (SH-07): every shortcut has an id and can be given other keys in Settings, Shortcuts; the changed ones are the
+// preference `shortcuts` {id: keys}, "" takes one away. Shortcuts that would change text while typing are skipped in text fields unless global.
+import { h } from "./dom.js";
 import { modal } from "./components/modal.js";
-import { PAGES, orderedPages } from "./nav.js";
-import { project } from "./project.js";
+import { prefs } from "./prefs.js";
+import { openPalette } from "./search.js";
 
-const bindings = [];
+export const bindings = [];
 const norm = (s) => s.toLowerCase().replace(/\s+/g, "");
 
 function comboOf(e) {
@@ -23,25 +23,33 @@ function comboOf(e) {
   return parts.join("+");
 }
 
+/** The keys a shortcut has now: the user's own, or the ones it came with. */
+export const keysOf = (b) => { const own = (prefs.shortcuts || {})[b.id]; return own === undefined ? b.keys : own; };
+const combosOf = (b) => { const own = (prefs.shortcuts || {})[b.id]; return own === undefined ? b.combos : own ? [norm(own)] : []; };
+
+/** list: {id, keys, alt?, label, run, global?, inField?, passive?, fixed?}. fixed: cannot be given other keys; without run it is only listed. */
 export function register(list) {
-  for (const b of list) {
-    bindings.push({ ...b, combos: [b.keys, ...(b.alt || [])].map(norm) });
-  }
+  for (const b of list) bindings.push({ ...b, combos: [b.keys, ...(b.alt || [])].map(norm) });
 }
 
 function typing(t) {
   return t && (t.isContentEditable || (t.tagName === "INPUT" && !["button", "checkbox", "radio", "range"].includes(t.type)) || t.tagName === "TEXTAREA" || t.tagName === "SELECT");
 }
 
+let capturing = false;
+
 export function install() {
   register([
-    { keys: "Ctrl+K", label: "Command palette", run: () => palette(), global: true },
-    { keys: "?", alt: ["Shift+?"], label: "Keyboard shortcuts", run: () => cheatSheet() },
+    { id: "palette", keys: "Ctrl+K", label: "Search everything (command palette)", run: () => openPalette(), global: true },
+    { id: "shortcuts", keys: "?", alt: ["Shift+?"], label: "Keyboard shortcuts", run: () => cheatSheet() },
+    { id: "menu", keys: "Shift+F10", label: "Menu of the focused element (as a right-click)", fixed: true },
+    { id: "part_delete", keys: "Delete", label: "Delete the selected part (Rocket Designer)", fixed: true },
+    { id: "part_duplicate", keys: "Ctrl+D", label: "Duplicate the selected part (Rocket Designer)", fixed: true },
   ]);
   document.addEventListener("keydown", (e) => {
-    if (e.defaultPrevented) return;
+    if (e.defaultPrevented || capturing) return;
     const c = comboOf(e);
-    const b = bindings.find((x) => x.combos.includes(c));
+    const b = bindings.find((x) => x.run && combosOf(x).includes(c));
     if (!b) return;
     // in a number field with no unsaved typing, Ctrl+Z / Ctrl+Y are the project's undo/redo (UX-X4)
     const fieldOk = b.inField && e.target && e.target.classList && e.target.classList.contains("num-field") && !e.target.dataset.dirty;
@@ -52,42 +60,49 @@ export function install() {
   });
 }
 
+/** The shortcuts as they are listed: Alt+1 to Alt+9 are one line. */
+export const listed = () => bindings.filter((b) => !/^module_[2-9]$/.test(b.id));
+export const shownKeys = (b) => (b.id === "module_1" ? "Alt+1…Alt+9" : keysOf(b));
+
 export function cheatSheet() {
-  const rows = bindings.filter((b) => !/^Alt\+[2-9]$/.test(b.keys)).map((b) => h("tr", h("td", b.label),
-    h("td", h("kbd", b.keys.replace("Alt+1", "Alt+1…Alt+9")))));
+  const rows = listed().filter((b) => shownKeys(b)).map((b) => h("tr", h("td", b.label), h("td", h("kbd", shownKeys(b)))));
   modal({ title: "Keyboard shortcuts", wide: true,
-    body: h("table.keys-table", h("thead", h("tr", h("th", { scope: "col" }, "Action"), h("th", { scope: "col" }, "Keys"))), h("tbody", rows)),
+    body: [h("table.keys-table", h("thead", h("tr", h("th", { scope: "col" }, "Action"), h("th", { scope: "col" }, "Keys"))), h("tbody", rows)),
+      h("p.small.muted", "Give an action other keys in Settings, Shortcuts.")],
     actions: [{ label: "Close", primary: true }] });
 }
 
-export function palette() {
-  const mode = (project.status && project.status.mode) || "full";
-  const items = [
-    ...orderedPages(mode).map((id) => ({ label: `Go to ${PAGES[id].title}`, run: () => { location.hash = `#/${id}`; } })),
-    ...bindings.filter((b) => b.keys !== "Ctrl+K" && !/^Alt\+\d$/.test(b.keys)).map((b) => ({ label: b.label, hint: b.keys, run: b.run })),
-    { label: "Open the UI gallery", run: () => { location.hash = "#/gallery"; } },
-    { label: "Open Diagnostics", run: () => { location.hash = "#/diagnostics"; } },
-  ];
-  const input = h("input.text-field.palette-input", { type: "text", placeholder: "Type a page or an action", "aria-label": "Command", role: "combobox",
-    "aria-expanded": "true", "aria-controls": "palette-list", autocomplete: "off" });
-  const list = h("ul.palette-list#palette-list", { role: "listbox", "aria-label": "Commands" });
-  let shown = [], active = 0, dlg;
-  const render = () => {
-    const q = input.value.trim().toLowerCase();
-    shown = items.filter((i) => !q || i.label.toLowerCase().includes(q)).slice(0, 12);
-    active = Math.min(active, Math.max(0, shown.length - 1));
-    list.replaceChildren(...shown.map((it, k) => h(`li.palette-item${k === active ? ".active" : ""}`, { role: "option", id: `pal-${k}`, "aria-selected": String(k === active),
-      onmousedown: (e) => { e.preventDefault(); go(k); } }, icon("arrow-right"), h("span", it.label), it.hint ? h("kbd", it.hint) : null)));
-    if (shown.length) input.setAttribute("aria-activedescendant", `pal-${active}`);
-  };
-  const go = (k) => { const it = shown[k]; dlg.close(); if (it) setTimeout(() => it.run(), 0); };
-  input.addEventListener("input", () => { active = 0; render(); });
-  input.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowDown") { e.preventDefault(); active = (active + 1) % Math.max(1, shown.length); render(); }
-    if (e.key === "ArrowUp") { e.preventDefault(); active = (active - 1 + shown.length) % Math.max(1, shown.length); render(); }
-    if (e.key === "Enter") { e.preventDefault(); go(active); }
+// ------------------------------------------------------------------------ other keys (Settings, Shortcuts)
+const NAMED = { " ": "Space", Enter: "Enter", Tab: "Tab", Insert: "Insert", Delete: "Delete", Home: "Home", End: "End", PageUp: "PageUp", PageDown: "PageDown",
+  ArrowUp: "ArrowUp", ArrowDown: "ArrowDown", ArrowLeft: "ArrowLeft", ArrowRight: "ArrowRight" };
+// what moves through the page and what copies text stays as it is everywhere
+const KEPT = new Set(["tab", "shift+tab", "enter", "space", "arrowup", "arrowdown", "arrowleft", "arrowright", "shift+arrowup", "shift+arrowdown", "shift+arrowleft",
+  "shift+arrowright", "home", "end", "pageup", "pagedown", "delete", "ctrl+c", "ctrl+x", "ctrl+v", "ctrl+a", "ctrl+d", "alt+f4", "shift+f10", ...Array.from({ length: 9 }, (_, i) => `alt+${i + 1}`)]);
+
+/** Why these keys cannot belong to action `id`; null when they can. */
+export function refusal(id, keys) {
+  const n = norm(keys);
+  if (KEPT.has(n)) return `${keys} already moves through the page or edits text`;
+  const other = bindings.find((b) => b.id !== id && combosOf(b).includes(n));
+  return other ? `${keys} is already "${other.label}"` : null;
+}
+
+/** The next keys pressed, as text ("Ctrl+Shift+E"); null when Esc was pressed. onHint tells what is held so far. */
+export function capture(onHint = () => {}) {
+  capturing = true;
+  return new Promise((resolve) => {
+    const end = (v) => { capturing = false; document.removeEventListener("keydown", down, true); resolve(v); };
+    function down(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      const mods = [e.ctrlKey || e.metaKey ? "Ctrl" : "", e.altKey ? "Alt" : "", e.shiftKey ? "Shift" : ""].filter(Boolean);
+      if (["Control", "Alt", "Shift", "Meta", "AltGraph"].includes(e.key)) { onHint(`${mods.join("+")}+…`); return; }
+      if (e.key === "Escape") { end(null); return; }
+      const sign = e.key.length === 1 && !/[a-z0-9]/i.test(e.key);
+      const k = NAMED[e.key] || (/^F([1-9]|1[0-2])$/.test(e.key) ? e.key : /^[!-~]$/.test(e.key) ? e.key.toUpperCase() : null);
+      if (!k) { onHint("That key cannot be used; try another"); return; }
+      end([...mods.filter((m) => !(sign && m === "Shift")), k].join("+"));
+    }
+    document.addEventListener("keydown", down, true);
   });
-  dlg = modal({ title: "Command palette", body: h("div.palette", input, list) });
-  render();
-  requestAnimationFrame(() => input.focus());
 }

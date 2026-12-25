@@ -32,6 +32,8 @@ def good_engine() -> dict:
         "compressibility": {"subsonic_fin_rel_max": 1e-15, "subsonic_samples": 18, "supersonic_fin_rel_max": 1e-15,
                             "supersonic_samples": 16, "max_step": {q: 0.004 for q in ("cna", "cp", "cd_total", "cd_friction",
                                                                                       "cd_pressure", "cd_base")}},
+        "fin_lift": {"rows": [{"kind": k, "name": f"{k} {i}", "mach": 2.0, "ours": 2.0, "reference": 2.0, "rel": 0.0, "judged": True}
+                              for k, n in v.FIN_LIFT_MIN.items() for i in range(n)]},
         "drag_closed_forms": {k: {"ours": 1.0, "closed": 1.0, "rel": 0.0} for k in v.DRAG_PIECES},
         "power_on": {"on_le_off_everywhere": True, "base_equal_motor_cd": 0.0},
         "roll": {k: {"rel": 2e-6} for k in v.ROLL_CASES},
@@ -82,7 +84,7 @@ def test_all_pass_on_good_results(tmp_path, monkeypatch):
     assert v.b1(good_engine(), case)[0]
     assert v.c1(good_cert(), good_ref(), {})[0]
     assert v.d1(good_cert(), good_aref(), {})[0]
-    for fn in (v.e1, v.k1, v.l1, v.y1, v.s1, v.w1, v.v1):
+    for fn in (v.e1, v.k1, v.k2, v.l1, v.y1, v.s1, v.w1, v.v1):
         assert fn(good_engine())[0], fn.__name__
     assert v.g1(good_t3(), good_engine(), "abc")[0]
     shots = tmp_path / "ui"
@@ -95,7 +97,7 @@ def test_all_pass_on_good_results(tmp_path, monkeypatch):
 
 # ----------------------------------------------------------------------------- sources
 
-@pytest.mark.parametrize("fn", [v.e1, v.k1, v.l1, v.y1, v.s1, v.w1, v.v1])
+@pytest.mark.parametrize("fn", [v.e1, v.k1, v.k2, v.l1, v.y1, v.s1, v.w1, v.v1])
 def test_cloud_source_never_counts(fn):
     e = good_engine()
     e["source"] = "cloud-dry-run"
@@ -239,6 +241,21 @@ def test_k1_compressibility_and_steps():
     e = good_engine()
     del e["compressibility"]["max_step"]["cp"]
     assert not v.k1(e)[0]
+
+
+@pytest.mark.parametrize("kind", sorted(v.FIN_LIFT_TOL))
+def test_k2_fin_lift_limits_and_coverage(kind):
+    tol = v.FIN_LIFT_TOL[kind]
+    for factor, good in ((1 + 0.9 * tol, True), (1 + 1.1 * tol, False), (1 - 1.1 * tol, False), (0.5, False)):    # 0.5: one side only
+        e = good_engine()
+        next(r for r in e["fin_lift"]["rows"] if r["kind"] == kind)["ours"] *= factor
+        assert v.k2(e)[0] is good, (kind, factor)
+    e = good_engine()
+    e["fin_lift"]["rows"].remove(next(r for r in e["fin_lift"]["rows"] if r["kind"] == kind))
+    assert not v.k2(e)[0]
+    e = good_engine()
+    next(r for r in e["fin_lift"]["rows"] if r["kind"] == kind)["judged"] = False
+    assert not v.k2(e)[0]
 
 
 def test_f1_drag_pieces(tmp_path):

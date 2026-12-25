@@ -1,4 +1,6 @@
-"""PDF reports (RPT-01 solid motor, flight and design review; RPT-06 flight card; EXP-04 design diff; UX-RP1..RP3; T17).
+"""PDF reports (RPT-01 solid motor, flight and design review; RPT-06 flight card; EXP-04 design diff; UX-RP1..RP3; T17), and since T25 the
+combined review of every module (RPT-01), the failure table (CERT-10), the document packs (CERT-02, CERT-03) and every one of them as a single
+HTML file (RPT-05, reports.html).
 
     result = build(kind, sc, options)
 
@@ -9,6 +11,8 @@
     card        the flight card's fields (default: the project's fly-day card); cert {org, level}
     diff        {"a": source, "b": source} for the design diff; a source is {"current": true}, {"path": file}, {"text": json,
                 "name": label} or {"undo": n} (an undo checkpoint of the open project: inputs only)
+    docs        the documents of a pack, by id (default: the project's choice, else all that the pack has)
+    html        also write the report as one HTML file ("html" in the result)
 The result: pdf bytes, pages, the document model as JSON (the live preview draws it, UX-RP2), the manifest of every printed
 number with its page (verify_T17 R1), the status of the modules it quotes (stale propagation), the pages that hold plots.
 Engine: reportlab (ADR-017), fully offline.
@@ -20,7 +24,12 @@ import time
 from typing import Any
 
 from .doc import Document, Formatter, Num
-from .kinds import BUILDERS, KINDS, SECTIONS, Ctx, T, _details, _stale_section, doc_for, quoted_status
+from .kinds import BUILDERS, KINDS, SECTIONS, SUBTITLES, Ctx, T, _details, _stale_section, doc_for, quoted_status
+from . import full as _full
+
+SECTIONS["full_review"], BUILDERS["full_review"] = _full.FULL_SECTIONS, _full.build_full
+SECTIONS["fmea"] = [("fmea", "Failure modes and effects")]
+SECTIONS.update({k: [] for k in ("l1_package", "l2_package", "l3_package", "competition_pack")})     # their documents are picked, not sections
 
 
 class ReportError(ValueError):
@@ -46,6 +55,7 @@ def _prefs(sc: Any) -> dict:
 
 def build(kind: str, sc: Any, options: dict | None = None) -> dict:
     from . import pdf
+    from ..cert import packs
     if kind not in KINDS:
         raise ReportError("UNKNOWN_KIND", f"no report kind {kind!r}", "kind", "one of: " + ", ".join(KINDS))
     o = dict(options or {})
@@ -62,6 +72,8 @@ def build(kind: str, sc: Any, options: dict | None = None) -> dict:
         fly = sc.session.fly_day()
     except Exception:  # noqa: BLE001
         fly = {}
+    cover = {**(fly.get("reports") or {}).get("cover", {}), **(o.get("cover") or {})}
+    doc.logo = str(((_prefs(sc).get("report_defaults") or {}).get("logo")) or "")
     card_fields = None
     if kind == "flight_card":
         from .flightcard import build_card
@@ -73,22 +85,54 @@ def build(kind: str, sc: Any, options: dict | None = None) -> dict:
         card_fields = build_card(ctx, doc, card, cert)
     elif kind == "design_diff":
         _build_diff(ctx, doc, sel, o)
+    elif kind == "fmea":
+        from ..cert import fmea
+        doc.status = quoted_status(ctx, kind)
+        _details(ctx, doc, {**o, "cover": cover})
+        fmea.section(ctx, doc, fly.get("fmea"))
+    elif kind in packs.KIND_OF:
+        try:
+            packs.build(ctx, doc, packs.KIND_OF[kind], fly, {**o, "cover": cover})
+        except packs.CertError as exc:
+            raise ReportError(exc.code, exc.message, exc.field, exc.fix) from None
     else:
         doc.status = quoted_status(ctx, kind)
-        BUILDERS[kind](ctx, doc, sel, {**o, "cover": {**(fly.get("reports") or {}).get("cover", {}), **(o.get("cover") or {})}})
+        BUILDERS[kind](ctx, doc, sel, {**o, "cover": cover})
         if o.get("sections"):
-            keep = ["details"] + sel_order
+            keep = ["details", "contents"] + sel_order
             doc.sections.sort(key=lambda s: keep.index(s.id) if s.id in keep else len(keep))
+    doc.marks = _marks(ctx, doc, kind, o)
+    if doc.marks:                                                                # FLT-16: said on the first page, and by the writers on every page
+        at = next((s for s in doc.sections if s.id == "details"), doc.sections[0])
+        at.callout("warning", "This report quotes a flight that was ", *[x for i, m in enumerate(doc.marks) for x in ([" and "] if i else []) + [T(fmt, m, f"mark.first.{i}")]],
+                   ". The numbers are not the app's alone.")
+        at.blocks.insert(0, at.blocks.pop())
     pdf_bytes, pages = pdf.write(doc)
     plot_pages = sorted({b.data.get("_page", 0) for s in doc.sections for b in s.blocks if b.type == "plot" and b.data.get("_page")})
     out = {"kind": kind, "title": doc.title, "pdf": pdf_bytes, "pages": pages, "doc": doc.to_json(), "manifest": doc.manifest(),
            "status": doc.status, "plot_pages": plot_pages, "build_ms": (time.perf_counter() - t0) * 1000.0,
-           "errors": ctx.errors, "page_size": page_size}
+           "errors": ctx.errors, "page_size": page_size, "marks": doc.marks}
+    if hasattr(doc, "documents"):
+        out["documents"] = doc.documents
+    if o.get("html"):
+        from . import html
+        out["html"] = html.write(doc)
     if card_fields is not None:
         out["card_fields"] = [{"id": f["id"], "label": f["label"], "status": f["status"], "module": f.get("module"),
                                "stale": f.get("stale", False), "entered": bool(f.get("entered")), "flag": f.get("flag"),
                                "text": "".join(x.text if isinstance(x, Num) else str(x) for x in f.get("runs") or [])} for f in card_fields]
     return out
+
+
+def _marks(ctx: Ctx, doc: Document, kind: str, o: dict) -> list[str]:
+    """"modified by plugin <name> <hash>" for every plugin behind a result this report quotes (FLT-16)."""
+    from ..plugins import marks_of
+    if kind == "design_diff":
+        docs = [doc.diff_docs[k] for k in ("doc_a", "doc_b")] if getattr(doc, "diff_docs", None) else []
+        got = [m for d in docs for r in (d.get("results") or {}).values() for m in marks_of((r or {}).get("values"))]
+    else:
+        got = [m for r in doc.status.get("quoted") or [] for m in marks_of(_full.values(ctx, r["id"]))]
+    return list(dict.fromkeys(got))
 
 
 def _diff_source(sc: Any, src: dict) -> tuple[dict, str, dict]:
@@ -127,6 +171,7 @@ def _build_diff(ctx: Ctx, doc: Document, sel: set, o: dict) -> None:
     fmt = doc.fmt
     spec = o.get("diff") or {}
     d = run_diff(ctx.sc, spec) if spec else None
+    doc.diff_docs = d
     cur = any((s or {}).get("current") for s in ((spec or {}).get("a"), (spec or {}).get("b")))
     st = ctx.status() or {}
     present = [m for m in ("design", "aero", "environment", "recovery", "flight", "solid", "mc") if m in (st.get("modules") or {})]
