@@ -1,0 +1,296 @@
+{
+ "timing": {
+  "case": "V-FLT-21",
+  "n_flights": 100,
+  "one_flight_s": 0.41716650000000755,
+  "one_flight_first_s": 1.2116359000000045,
+  "serial_s": 41.42735969999998,
+  "pools": {
+   "2": {
+    "workers": 2,
+    "workers_started_before_batch": 2,
+    "s": 23.237284699999975,
+    "startup_s": 0.9517563999999936,
+    "run_s": 22.117854899999998,
+    "identical": true,
+    "errors": [],
+    "extrapolated_1000_s": 222.13030539999997,
+    "timeout_s": 300.0,
+    "attempt": 1,
+    "speedup": 1.782796924633799
+   },
+   "4": {
+    "workers": 4,
+    "workers_started_before_batch": 4,
+    "s": 19.13901819999998,
+    "startup_s": 1.356887400000005,
+    "run_s": 17.496537700000005,
+    "identical": true,
+    "errors": [],
+    "extrapolated_1000_s": 176.32226440000005,
+    "timeout_s": 300.0,
+    "attempt": 1,
+    "speedup": 2.1645498879352143
+   },
+   "6": {
+    "workers": 6,
+    "workers_started_before_batch": 6,
+    "s": 19.881789700000013,
+    "startup_s": 2.0279443000000015,
+    "run_s": 17.433334599999966,
+    "identical": true,
+    "errors": [],
+    "extrapolated_1000_s": 176.36129029999967,
+    "timeout_s": 300.0,
+    "attempt": 1,
+    "speedup": 2.083683628340559
+   },
+   "8": {
+    "workers": 8,
+    "workers_started_before_batch": 8,
+    "s": 20.947302500000035,
+    "startup_s": 2.83366060000003,
+    "run_s": 17.538016300000038,
+    "identical": true,
+    "errors": [],
+    "extrapolated_1000_s": 178.2138236000004,
+    "timeout_s": 300.0,
+    "attempt": 1,
+    "speedup": 1.977694249653382
+   }
+  },
+  "extrapolated_1000_s": {
+   "serial": 414.2735969999998,
+   "pool_2": 222.13030539999997,
+   "pool_4": 176.32226440000005,
+   "pool_6": 176.36129029999967,
+   "pool_8": 178.2138236000004
+  },
+  "machine_load": [
+   {
+    "label": "before single flights",
+    "time": "04:02:12",
+    "total_mb": 16379,
+    "free_mb": 13592,
+    "battery_status": null,
+    "top": [
+     {
+      "name": "windowsterminal",
+      "cpu_pct": 1.2
+     },
+     {
+      "name": "svchost",
+      "cpu_pct": 0.4
+     },
+     {
+      "name": "svchost",
+      "cpu_pct": 0
+     },
+     {
+      "name": "svchost",
+      "cpu_pct": 0
+     },
+     {
+      "name": "taskhostw",
+      "cpu_pct": 0
+     },
+     {
+      "name": "defendersessionhelper",
+      "cpu_pct": 0
+     }
+    ],
+    "cpu_load_pct": 2
+   },
+   {
+    "label": "before pool 2",
+    "time": "04:02:59",
+    "total_mb": 16379,
+    "free_mb": 13496,
+    "battery_status": null,
+    "top": [
+     {
+      "name": "windowsterminal",
+      "cpu_pct": 1.2
+     },
+     {
+      "name": "svchost",
+      "cpu_pct": 0.4
+     },
+     {
+      "name": "system",
+      "cpu_pct": 0.4
+     },
+     {
+      "name": "defendersessionhelper",
+      "cpu_pct": 0
+     },
+     {
+      "name": "svchost",
+      "cpu_pct": 0
+     },
+     {
+      "name": "taskhostw",
+      "cpu_pct": 0
+     }
+    ],
+    "cpu_load_pct": 5
+   },
+   {
+    "label": "before pool 4",
+    "time": "04:03:25",
+    "total_mb": 16379,
+    "free_mb": 13518,
+    "battery_status": null,
+    "top": [
+     {
+      "name": "windowsterminal",
+      "cpu_pct": 0.8
+     },
+     {
+      "name": "defendersessionhelper",
+      "cpu_pct": 0
+     },
+     {
+      "name": "svchost",
+      "cpu_pct": 0
+     },
+     {
+      "name": "taskhostw",
+      "cpu_pct": 0
+     },
+     {
+      "name": "svchost",
+      "cpu_pct": 0
+     },
+     {
+      "name": "winlogon",
+      "cpu_pct": 0
+     }
+    ],
+    "cpu_load_pct": 4
+   },
+   {
+    "label": "before pool 6",
+    "time": "04:03:46",
+    "total_mb": 16379,
+    "free_mb": 13513,
+    "battery_status": null,
+    "top": [
+     {
+      "name": "windowsterminal",
+      "cpu_pct": 1.2
+     },
+     {
+      "name": "runner.listener",
+      "cpu_pct": 0.4
+     },
+     {
+      "name": "dwm",
+      "cpu_pct": 0
+     },
+     {
+      "name": "defendersessionhelper",
+      "cpu_pct": 0
+     },
+     {
+      "name": "taskhostw",
+      "cpu_pct": 0
+     },
+     {
+      "name": "fontdrvhost",
+      "cpu_pct": 0
+     }
+    ],
+    "cpu_load_pct": 1
+   },
+   {
+    "label": "before pool 8",
+    "time": "04:04:09",
+    "total_mb": 16379,
+    "free_mb": 13536,
+    "battery_status": null,
+    "top": [
+     {
+      "name": "windowsterminal",
+      "cpu_pct": 0.8
+     },
+     {
+      "name": "defendersessionhelper",
+      "cpu_pct": 0
+     },
+     {
+      "name": "dwm",
+      "cpu_pct": 0
+     },
+     {
+      "name": "taskhostw",
+      "cpu_pct": 0
+     },
+     {
+      "name": "svchost",
+      "cpu_pct": 0
+     },
+     {
+      "name": "csrss",
+      "cpu_pct": 0
+     }
+    ],
+    "cpu_load_pct": 2
+   },
+   {
+    "label": "after timing",
+    "time": "04:04:32",
+    "total_mb": 16379,
+    "free_mb": 13583,
+    "battery_status": null,
+    "top": [
+     {
+      "name": "windowsterminal",
+      "cpu_pct": 1.6
+     },
+     {
+      "name": "defendersessionhelper",
+      "cpu_pct": 0
+     },
+     {
+      "name": "dwm",
+      "cpu_pct": 0
+     },
+     {
+      "name": "taskhostw",
+      "cpu_pct": 0
+     },
+     {
+      "name": "svchost",
+      "cpu_pct": 0
+     },
+     {
+      "name": "csrss",
+      "cpu_pct": 0
+     }
+    ],
+    "cpu_load_pct": 2
+   }
+  ],
+  "dispersions": "mass x N(1, 0.5 %), inclination +N(0, 1 deg), heading +N(0, 3 deg), wind speeds x N(1, 15 %); per-run seed SeedSequence([42, i])",
+  "flight": "full flight to landing, two parachutes, LSODA rtol 1e-6",
+  "pool": "ProcessPoolExecutor, spawn context, workers warmed (RocketPy imported) before timing the batch, one flight per task, watchdog 3 x serial (min 300 s)"
+ },
+ "guard": {
+  "flights": 504,
+  "attempts": 0,
+  "examples": []
+ },
+ "ci": {
+  "run_id": "51721134318",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "1794e1d097a6f49abc3966c1401af4e7e4af9e4e",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 26 Model 2 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}

@@ -1,0 +1,11 @@
+== analytic ==
+D:\a\_temp\w\venv\Lib\site-packages\rocketpy\simulation\flight.py:610: UnstableRocketWarning: The rocket has a negative static margin (-11.88 cal) at motor ignition (t=0), indicating an aerodynamically unstable configuration. Check the placement of fins and nose cone relative to the center of mass.
+  self.rocket.warn_if_unstable()
+V-FLT-10 rocketpy burnout_altitude_m      798.05859 vs    798.05101  +0.000950 %
+V-FLT-10 fast3dof burnout_altitude_m      798.05101 vs    798.05101  -0.000000 %
+V-FLT-10 rocketpy burnout_speed_m_s       421.06183 vs    421.06472  -0.000686 %
+V-FLT-10 fast3dof burnout_speed_m_s       421.06472 vs    421.06472  +0.000000 %
+V-FLT-11 rocketpy apogee_altitude_m      9837.39375 vs   9837.60555  -0.002153 %
+V-FLT-11 fast3dof apogee_altitude_m      9837.60555 vs   9837.60555  +0.000000 %
+V-FLT-11 rocketpy apogee_time_s            46.93577 vs     46.93665  -0.001872 %
+V-FLT-11 fast3dof apogee_time_s            46.93665 vs     46.93665  -0.000000 %
