@@ -220,7 +220,7 @@ def build() -> dict:
              "verification": [], "validation": [],
              "notes": "Screening only: says whether a full-flowing nozzle is plausible, not what the separated thrust is. The "
                       "thrust against altitude assumes a full-flowing nozzle (NOZ-03, NOZ-04)."},
-        ] + hybrid_methods() + testdata_methods() + mc_methods() + structures_methods() + aero_methods(),
+        ] + hybrid_methods() + testdata_methods() + mc_methods() + structures_methods() + aero_methods() + liquid_methods(),
     }
 
 
@@ -386,6 +386,43 @@ def aero_methods() -> list[dict]:
          "reference": "NASA Glenn Research Center, Beginner's Guide to Rockets, Rocket Weather Cocking",
          "verification": ["verify_T22 A11"], "validation": [],
          "notes": "The largest angle by which a stable rocket turns into the wind as it leaves the rail."},
+    ]
+
+
+# T26 (LIQ-01..17, ADR-029): the liquid engine. Everything is a screening or an estimate; the numbers behind each line are in results/T26.
+def liquid_methods() -> list[dict]:
+    m = "liquid"
+    return [
+        {"method_id": "liquid.performance", "title": "Liquid engine: performance, flows, throat, tanks", "module": m, "kind": "estimate",
+         "reference": "NASA CEA shifting equilibrium times one efficiency on c* and one on the vacuum thrust coefficient; chamber by characteristic length and contraction ratio (NASA SP-125); compared with the "
+                      "Apollo lunar module ascent engine (NASA TN D-7082, MSC-07230)",
+         "verification": ["V-LIQ-01", "V-LIQ-02", "verify_T26 L3"], "validation": [],
+         "notes": "The Apollo engine is met with the app's default efficiencies, not with its own measured ones: thrust per flow, flows, throat, tanks and helium within 3 %. One engine is a check, not a validated range."},
+        {"method_id": "liquid.coupled", "title": "Liquid engine: chamber, injector and feed solved together", "module": m, "kind": "estimate",
+         "reference": "Incompressible orifice, valve (Cv) and pipe friction against the throat's flow; Newton's method with a step limit (ADR-029)",
+         "verification": ["verify_T26 L4"], "validation": [],
+         "notes": "Steady state. An operating point that does not converge is named and gives no numbers."},
+        {"method_id": "liquid.heat", "title": "Wall temperature and coolant: one-dimensional jacket", "module": m, "kind": "estimate",
+         "reference": "Bartz's heat flux in enthalpy form; Gnielinski's equation for the coolant with Krasnoshchekov and Protopopov's property correction above the critical pressure; ribs as fins; real-fluid coolant (CoolProp); "
+                      "compared with the RL10A-3-3A at test point 1 (NASA TM-107318) and the hydrogen-cooled channel-wall cylinder of NASA Lewis (NASA TM X-73665, CR-165241)",
+         "verification": ["V-LIQ-03", "V-LIQ-04", "verify_T26 H3"], "validation": [],
+         "notes": "Screening. Nothing is fitted: the RL10's coolant rise is met within 15 %, wall and flux within 20 %. Curvature of the throat, coking and boiling are left out."},
+        {"method_id": "liquid.film", "title": "Film cooling (entrainment model)", "module": m, "kind": "estimate",
+         "reference": "NASA SP-8124, Liquid Rocket Engine Self-Cooled Combustion Chambers (1977), Appendices A and B",
+         "verification": ["verify_T26 H4"], "validation": [],
+         "notes": "Screening. The film's entrainment multiplier is yours to change; the impulse lost is that of a film that never mixes, so it is the greatest loss."},
+        {"method_id": "liquid.cycle", "title": "Turbopump cycle power balance", "module": m, "kind": "estimate",
+         "reference": "Isentropic pump head of the real fluid; turbine work from the drive gas's heat capacity (NASA CEA; NASA SP-8110 Table III for kerosene); compared with the RL10A-3-3A (NASA CR-190786), J-2 and F-1 (NASA SP-8107)",
+         "verification": ["V-LIQ-05", "V-LIQ-06", "verify_T26 C1"], "validation": [],
+         "notes": "Screening: not turbomachinery design. Efficiencies are inputs. A cycle that does not balance is refused with the greatest chamber pressure that would."},
+        {"method_id": "liquid.stability", "title": "Acoustic modes and chugging", "module": m, "kind": "estimate",
+         "reference": "Closed cylinder modes (NASA SP-194, chapter 3); one dead time and one residence time per chamber (Summerfield 1951, NASA TN D-3080)",
+         "verification": ["V-LIQ-07"], "validation": [],
+         "notes": "Screening for liquid and hybrid motors: it says which frequencies to look for and which way to change the injector's pressure drop. It cannot say that an engine is stable."},
+        {"method_id": "liquid.dry_mass", "title": "Engine dry mass (rough estimate)", "module": m, "kind": "estimate",
+         "reference": "Shells, injector plate and turbopumps from geometry, materials and power; compared with the lunar module ascent engine, RL10A-3-3A and J-2",
+         "verification": ["verify_T26 M1"], "validation": [],
+         "notes": "Within a factor of two of three published engines. It enters the rocket's mass budget only when you choose it."},
     ]
 
 

@@ -137,7 +137,7 @@ DECLARED: tuple[ModuleSpec, ...] = (
 PROVIDERS: tuple[str, ...] = ("rocketstudio.propellants.module", "rocketstudio.solid.module", "rocketstudio.nozzle.module",
                               "rocketstudio.motors.module", "rocketstudio.design.module", "rocketstudio.aero.module",
                               "rocketstudio.flight.environment", "rocketstudio.recovery.module", "rocketstudio.flight.module",
-                              "rocketstudio.mc.module", "rocketstudio.hybrid.module",
+                              "rocketstudio.mc.module", "rocketstudio.hybrid.module", "rocketstudio.liquid.module",
                               "rocketstudio.testdata.module", "rocketstudio.structures.module")
 
 

@@ -1,6 +1,6 @@
 {
  "tool": "rocketstudio golden run",
- "date": "2026-12-24T22:23:02.496Z",
+ "date": "2026-12-25T04:03:08.056Z",
  "engines": {
   "rocketstudio": "0.0.0",
   "python": "3.12.10",
@@ -159,7 +159,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 4.721948900000029,
+   "seconds": 3.3234173999999825,
    "reference": {
     "status": "pass",
     "compared": 9,
@@ -187,7 +187,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 21.022717400000033,
+   "seconds": 14.014770200000015,
    "reference": {
     "status": "pass",
     "compared": 12,
@@ -215,7 +215,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.11628189999998995,
+   "seconds": 0.08626850000001696,
    "reference": {
     "status": "pass",
     "compared": 36,
@@ -243,7 +243,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.00043999999996913175,
+   "seconds": 0.0003150999999661508,
    "reference": {
     "status": "pass",
     "compared": 50,
@@ -279,7 +279,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.00010220000001481822,
+   "seconds": 9.320000003754103e-05,
    "reference": {
     "status": "pass",
     "compared": 42,
@@ -307,7 +307,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 37.17267910000004,
+   "seconds": 29.014322900000025,
    "reference": {
     "status": "pass",
     "compared": 20,
@@ -343,7 +343,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.0001155999999582491,
+   "seconds": 9.620000002996676e-05,
    "reference": {
     "status": "pass",
     "compared": 10,
@@ -371,7 +371,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.002056900000013684,
+   "seconds": 0.0014176999999904183,
    "reference": {
     "status": "pass",
     "compared": 20,
@@ -399,7 +399,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.0002390999999875021,
+   "seconds": 0.0001449999999749707,
    "reference": {
     "status": "pass",
     "compared": 13,
@@ -451,7 +451,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.9012422999999785,
+   "seconds": 0.7278091999999674,
    "reference": {
     "status": "pass",
     "compared": 3,
@@ -479,7 +479,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.029748299999994288,
+   "seconds": 0.023112400000002253,
    "reference": {
     "status": "pass",
     "compared": 10,
@@ -507,7 +507,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.6077050000000099,
+   "seconds": 0.4108760000000302,
    "reference": {
     "status": "pass",
     "compared": 8,
@@ -535,7 +535,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.29091390000002093,
+   "seconds": 0.21986340000000837,
    "reference": {
     "status": "pass",
     "compared": 3,
@@ -563,7 +563,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 2.631801899999971,
+   "seconds": 1.644215700000018,
    "reference": {
     "status": "pass",
     "compared": 31,
@@ -591,7 +591,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.024876300000016727,
+   "seconds": 0.01880629999999428,
    "reference": {
     "status": "pass",
     "compared": 8,
@@ -627,7 +627,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.09659399999998186,
+   "seconds": 0.07358279999999695,
    "reference": {
     "status": "pass",
     "summary": "136 values, 0 over tolerance; worst col8:p_Pa rel 1.7e-05 vs 0.0005",
@@ -696,7 +696,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.009501600000021426,
+   "seconds": 0.006959600000016053,
    "reference": {
     "status": "pass",
     "summary": "136 values, 0 over tolerance; worst col5:p_Pa rel 8.84e-06 vs 0.0005",
@@ -765,7 +765,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.01812229999995907,
+   "seconds": 0.012564999999995052,
    "reference": {
     "status": "pass",
     "summary": "155 values, 0 over tolerance; worst col5:p_Pa rel 1.5e-05 vs 0.0005",
@@ -834,7 +834,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.012448600000027454,
+   "seconds": 0.009073599999965154,
    "reference": {
     "status": "pass",
     "summary": "116 values, 0 over tolerance; worst col5:eps rel 1.96e-06 vs 0.0005",
@@ -903,7 +903,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.01124040000001969,
+   "seconds": 0.008593500000017684,
    "reference": {
     "status": "pass",
     "summary": "101 values, 0 over tolerance; worst col0:X[H2S] rel 5.11e-06 vs 0.001",
@@ -972,7 +972,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.004018499999972391,
+   "seconds": 0.0029083999999670596,
    "reference": {
     "status": "pass",
     "summary": "100 values, 0 over tolerance; worst col0:cp_J_kgK rel 2.99e-07 vs 0.0005",
@@ -1041,7 +1041,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.08277780000003077,
+   "seconds": 0.056733699999995224,
    "reference": {
     "status": "pass",
     "summary": "90 values, 0 over tolerance; worst of=2.0|pc=2e+06|frozen_chamber:Tc_K rel 0.000881 vs 0.005",
@@ -1111,7 +1111,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.03880320000001802,
+   "seconds": 0.02810859999999593,
    "reference": {
     "status": "pass",
     "summary": "90 values, 0 over tolerance; worst of=6.0|pc=7e+06|shifting:Tc_K rel 0.00135 vs 0.005",
@@ -1181,7 +1181,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.07754219999998213,
+   "seconds": 0.05747949999999946,
    "reference": {
     "status": "pass",
     "summary": "90 values, 0 over tolerance; worst of=2.8|pc=2e+06|shifting:Tc_K rel 0.0012 vs 0.005",
@@ -1251,7 +1251,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.10789470000003121,
+   "seconds": 0.08335550000003877,
    "reference": {
     "status": "pass",
     "summary": "90 values, 0 over tolerance; worst of=5.0|pc=1e+06|shifting:Tc_K rel 0.0005 vs 0.005",
@@ -1321,7 +1321,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.1069112000000132,
+   "seconds": 0.08345500000001493,
    "reference": {
     "status": "pass",
     "summary": "90 values, 0 over tolerance; worst of=6.0|pc=1e+06|shifting:Tc_K rel 0.000612 vs 0.005",
@@ -1391,7 +1391,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.11231449999996812,
+   "seconds": 0.08670310000002246,
    "reference": {
     "status": "pass",
     "summary": "45 values, 0 over tolerance; worst of=2.3333333333333335|pc=1e+06|shifting:M_kg_mol rel 0.0017 vs 0.005",
@@ -1461,7 +1461,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.017305000000021664,
+   "seconds": 0.012997900000016216,
    "reference": {
     "status": "pass",
     "summary": "18 values, 0 over tolerance; worst of=2.0:Isp_amb_s rel 0.0138 vs 0.015",
@@ -1530,7 +1530,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.002847999999971762,
+   "seconds": 0.0022152000000232874,
    "reference": {
     "status": "pass",
     "summary": "5 values, 0 over tolerance; worst of=4.02:Tc_K rel 0.0143 vs 0.015",
@@ -1599,7 +1599,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.03306479999997691,
+   "seconds": 0.02363279999997303,
    "reference": {
     "status": "pass",
     "summary": "6 values, 0 over tolerance; worst shifting:Tc_K rel 3.92e-09 vs 0.0001",
@@ -1709,14 +1709,14 @@
  "pass": true,
  "via_cli": true,
  "ci": {
-  "run_id": "51677352411",
+  "run_id": "51721134318",
   "run_attempt": "1",
   "job": "measure",
-  "commit": "22800f10d62052c9e664f818a097901cef404ba6",
+  "commit": "1794e1d097a6f49abc3966c1401af4e7e4af9e4e",
   "image": "win25-vs2026",
   "image_version": "20261213.340.1",
   "os": "Windows-2025Server-10.0.26100-SP0",
-  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
   "cpus": 4,
   "maths_code_path": "Haswell"
  }
