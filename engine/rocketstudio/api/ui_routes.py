@@ -40,7 +40,7 @@ DEFAULT_PREFS: dict[str, Any] = {
     "launch_site": None,                            # T25: was missing here, so the default site (SET-04, T15) was lost at every restart
 }
 PREF_GROUPS = ("plot_style", "solver_defaults", "gpu", "report_defaults")
-EXPORT_EXT = (".html", ".csv", ".tsv", ".png", ".svg", ".json", ".txt", ".pdf", ".eng", ".rse", ".dxf", ".kml", ".obj", ".stl", ".zip", ".rkt", ".cdx1")
+EXPORT_EXT = (".html", ".csv", ".tsv", ".png", ".svg", ".json", ".txt", ".pdf", ".eng", ".rse", ".dxf", ".kml", ".obj", ".stl", ".step", ".zip", ".rkt", ".cdx1", ".vtk")
 CRASH_LOG_MAX = 1 << 20
 MAX_ITEMS = 5000
 
@@ -172,6 +172,9 @@ class Prefs:
                 saved = json.loads(self.path.read_text(encoding="utf-8"))
                 if isinstance(saved, dict):
                     self._data.update({k: v for k, v in saved.items() if k in DEFAULT_PREFS})
+                    if isinstance(self._data.get("solver_defaults"), dict):                  # T28: settings of older versions that did nothing yet
+                        from ..core.settings_file import of_today
+                        self._data["solver_defaults"] = {k.partition(".")[2]: v for k, v in of_today({f"solver_defaults.{k}": v for k, v in self._data["solver_defaults"].items()}).items()}
             except (OSError, ValueError):
                 pass
 
@@ -506,7 +509,7 @@ def solve_everything(sc: Any, ctx: Any, solve: Callable) -> dict:
     asked again when its turn comes; one that fails does not stop the others."""
     from ..core.modules import Registry
     reg = Registry.default()
-    todo = [m for m in reg.topo_order(sc.session.document_copy()) if m in reg and reg.get(m).solver is not None]
+    todo = [m for m in reg.topo_order(sc.session.document_copy()) if m in reg and reg.get(m).solver is not None and not reg.get(m).manual]
     needs = lambda m: ((sc.session.status()["modules"].get(m) or {}).get("status")) in ("unsolved", "stale")  # noqa: E731
     todo = [m for m in todo if needs(m)]
     out: list[dict] = []

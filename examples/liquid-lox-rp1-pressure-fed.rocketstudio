@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "project": {
+    "name": "Oxygen and kerosene engine, pressure-fed (5 kN)",
+    "created_utc": "2026-12-30T00:00:00.000Z",
+    "description": "A small engine for the ground: liquid oxygen and kerosene pushed out of their tanks by helium, 5 kN in vacuum, a 15 degree cone that flows full at sea level. Follow the pressure from tank to chamber on the Feed tab, change the target and watch the drawing, then save the nozzle as STEP. Our own design, sized with the app's default efficiencies (ESTIMATE); no strength or heat design stands behind it."
+  },
+  "settings": {
+    "mode": "full",
+    "solver": {}
+  },
+  "modules": {
+    "liquid": {
+      "inputs": {
+        "propellant": {
+          "oxidizer": "LOX",
+          "fuel": "RP-1",
+          "oxidizer_T_K": null,
+          "fuel_T_K": null,
+          "oxidizer_density_kg_m3": null,
+          "fuel_density_kg_m3": null,
+          "model": "shifting"
+        },
+        "operating": {
+          "pc_Pa": 2400000.0,
+          "of": 2.2,
+          "eps": 4.0,
+          "pe_Pa": null,
+          "ambient_p_Pa": 101325.0
+        },
+        "target": {
+          "kind": "vacuum_thrust",
+          "value": 5000.0
+        },
+        "efficiency": {
+          "cstar": null,
+          "nozzle": null
+        },
+        "chamber": {
+          "lstar_m": null,
+          "contraction_ratio": null,
+          "convergent_half_angle_rad": null,
+          "nozzle": "conical",
+          "bell_fraction": null,
+          "nozzle_half_angle_rad": null
+        },
+        "injector": {
+          "element": "doublet",
+          "elements": null,
+          "impingement_rad": null,
+          "pintle_diameter_m": null,
+          "post_wall_m": null,
+          "oxidizer": {
+            "cd": null,
+            "dp_over_pc": null,
+            "orifices": null,
+            "diameter_m": null,
+            "area_m2": null
+          },
+          "fuel": {
+            "cd": null,
+            "dp_over_pc": null,
+            "orifices": null,
+            "diameter_m": null,
+            "area_m2": null
+          }
+        },
+        "feed": {
+          "kind": "pressure_fed",
+          "oxidizer": {
+            "line_diameter_m": 0.018,
+            "line_length_m": 1.2,
+            "friction_factor": null,
+            "fittings_k": 2.0,
+            "valve_cv": null,
+            "valve_id": "bv-3/4",
+            "extra_dp_Pa": null
+          },
+          "fuel": {
+            "line_diameter_m": 0.012,
+            "line_length_m": 0.6,
+            "friction_factor": null,
+            "fittings_k": 2.0,
+            "valve_cv": null,
+            "valve_id": "bv-1/2",
+            "extra_dp_Pa": null
+          }
+        },
+        "tanks": {
+          "burn_time_s": 10.0,
+          "residual_fraction": null,
+          "ullage_fraction": null,
+          "shape": "cylinder",
+          "radius_m": null,
+          "wall_m": null,
+          "material": null,
+          "strength_Pa": null,
+          "density_kg_m3": null,
+          "safety_factor": null,
+          "oxidizer_Pa": null,
+          "fuel_Pa": null
+        },
+        "pressurant": {
+          "mode": "regulated",
+          "gas": "helium",
+          "temperature_K": null,
+          "bottle_Pa": null,
+          "bottle_end_Pa": null,
+          "expansion": "adiabatic",
+          "margin": null
+        },
+        "cooling": {
+          "kind": "ablative",
+          "material": null,
+          "wall_K": null,
+          "regenerative": {
+            "channels": null,
+            "rib_m": null,
+            "height_m": null,
+            "height_injector_m": null,
+            "height_nozzle_m": null,
+            "wall_m": null,
+            "to_area_ratio": null,
+            "direction": "counterflow",
+            "roughness_m": null,
+            "stations": null
+          },
+          "film": {
+            "fraction": 0.0,
+            "x_m": null,
+            "entrainment_fraction": null
+          },
+          "ablative": {
+            "thickness_m": null,
+            "density_kg_m3": null,
+            "x_to_m": null
+          }
+        },
+        "cycle": {
+          "kind": "gas_generator",
+          "oxidizer_pump_efficiency": null,
+          "fuel_pump_efficiency": null,
+          "turbine_efficiency": null,
+          "mechanical_efficiency": null,
+          "turbine_inlet_K": null,
+          "preburner": "fuel_rich",
+          "arrangement": "one_turbine",
+          "generator_Pa": null,
+          "pressure_ratio": null,
+          "exhaust_Pa": null,
+          "turbine_share": null,
+          "drive_gas": null,
+          "electric_efficiency": null,
+          "battery_specific_energy_J_kg": null,
+          "battery_specific_power_W_kg": null,
+          "motor_specific_power_W_kg": null
+        },
+        "stability": {
+          "dead_time_s": null,
+          "oxidizer_sound_speed_m_s": null,
+          "fuel_sound_speed_m_s": null
+        },
+        "mass": {
+          "accessories_share": null,
+          "shell_material": null,
+          "oxidizer_pump_speed_rad_s": null,
+          "fuel_pump_speed_rad_s": null
+        }
+      }
+    },
+    "nozzle": {
+      "inputs": {
+        "engine": {
+          "source": "liquid"
+        },
+        "contour": {
+          "type": "conical",
+          "bell_fraction": 0.8,
+          "theta_n_rad": null,
+          "theta_e_rad": null,
+          "upstream_radius_ratio": 1.5,
+          "downstream_radius_ratio": 0.382,
+          "convergent_half_angle_rad": 0.5235987755982988,
+          "inlet_diameter_m": null,
+          "points": 240
+        },
+        "geometry": null,
+        "gas": null,
+        "altitudes_m": [
+          1500.0,
+          3000.0,
+          10000.0
+        ],
+        "curve": {
+          "max_altitude_m": 30000.0,
+          "points": 61
+        }
+      }
+    }
+  },
+  "results": {}
+}
