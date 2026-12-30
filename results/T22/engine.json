@@ -1,7 +1,7 @@
 {
  "source": "github-windows",
- "code_hash": "e0c1a2f9abb7d5e663b24cbf9a89d163926f747a9eeab158cbcbb48e7fbf5a29",
- "date": "2026-12-24T22:23:48",
+ "code_hash": "b442316b4bcb52b64ffef9f83bf1d109ae476e319613290b968944d1fb7cb0b7",
+ "date": "2026-12-25T04:03:20",
  "addons": {
   "rows": [
    {
@@ -15935,14 +15935,14 @@
   "undo_restores": true
  },
  "ci": {
-  "run_id": "51677352411",
+  "run_id": "51721134318",
   "run_attempt": "1",
   "job": "measure",
-  "commit": "22800f10d62052c9e664f818a097901cef404ba6",
+  "commit": "1794e1d097a6f49abc3966c1401af4e7e4af9e4e",
   "image": "win25-vs2026",
   "image_version": "20261213.340.1",
   "os": "Windows-2025Server-10.0.26100-SP0",
-  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
   "cpus": 4,
   "maths_code_path": "Haswell"
  }

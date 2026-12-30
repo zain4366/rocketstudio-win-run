@@ -50,4 +50,5 @@ that this affects every app that uses WebView2 (Teams, Widgets, Outlook and othe
 
 Each release's capture of the shipped app touring itself with Wi-Fi on (tools/offline_check.ps1), newest first.
 
-- v0.1.0 (T18, 2026-12-24): WebView2 runtime 158.0.4370.61; tour of every page with an example solved and a PDF exported; 0 app network events and 0 DNS queries outside EX-01/EX-02, 3637 loopback events; PASS (results/T18/logs/offline/offline_check_app.json, GitHub Windows machine).
+- v0.5.0 (T18, 2026-12-25): WebView2 runtime 158.0.4370.61; tour of every page with an example solved and a PDF exported; 0 app network events and 0 DNS queries outside EX-01/EX-02, 3630 loopback events; PASS (results/T18/logs/offline/offline_check_app.json).
+- v0.1.0 (T18, 2026-11-29): WebView2 runtime 158.0.4370.45; tour of every page with an example solved and a PDF exported; 0 app network events and 0 DNS queries outside EX-01/EX-02, 3039 loopback events; PASS (results/T18/logs/offline/offline_check_app.json).
