@@ -1,0 +1,25 @@
+node: C:\Program Files\nodejs\node.exe; playwright-core: D:\a\_temp\node\node_modules\playwright-core
+== e2e_e2e_T24 ==  (powershell -NoProfile -ExecutionPolicy Bypass -File D:\a\rocketstudio-win-run\rocketstudio-win-run\tools\t6\launch_T6.ps1 -Mode e2e -Port 9333 -Script D:\a\rocketstudio-win-run\rocketstudio-win-run\tools\t24\e2e_T24.cjs -OutDir D:\a\rocketstudio-win-run\rocketstudio-win-run\results\T24)
+launch_T6 e2e: app pid 8572, CDP port 9333
+15:01:17 -- view3d
+15:01:38 -- looks
+15:02:10 -- cluster
+15:02:29 -- aids
+15:03:03 -- budgets
+15:03:20 -- parts
+15:03:53 -- files
+15:04:28 -- units
+15:04:49 -- stays
+15:05:12 -- frames
+15:05:27 200 parts: 221 drawn, 0.40 ms of work, 26 draw calls, 117816 triangles, 18 fps on ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11)
+15:05:27 -- fill
+15:05:33 -- switch
+15:05:47 -- contrast
+15:05:56 contrast dark: 779 texts, worst text 4.82 (designer/3D view: span.rd-motor-tag "C 6"), worst line 3.41
+15:06:05 contrast light: 779 texts, worst text 5.17 (designer/3D view: button.seg "Full"), worst line 3.33
+15:06:14 contrast hc-dark: 779 texts, worst text 7.54 (designer/3D view: span.rd-motor-tag "C 6"), worst line 19.80
+15:06:22 contrast hc-light: 779 texts, worst text 6.63 (designer/3D view: span "Verified"), worst line 21.00
+15:06:23 -- keyboard
+15:06:50 e2e_T24: 37 assertions, 0 failed; features failed: none; 0 console errors
+launch_T6 e2e: node exit 0, 14 app processes seen
+run_T6 e2e: done
