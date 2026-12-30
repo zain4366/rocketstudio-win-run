@@ -262,3 +262,12 @@
   --drw-entity-2: var(--accent-text);
   --drw-entity-3: var(--warning);
 }
+
+/* ---------------------------------------------------------------- Liquid Engine drawings (T27): UX-T3's domain colours, moved towards the text colour until a line
+   of them stands out from every surface in every theme (3:1, UX-A1) */
+:root {
+  --lq-ox: color-mix(in srgb, var(--dom-oxidizer) 78%, var(--text));
+  --lq-fuel: color-mix(in srgb, var(--dom-fuel) 74%, var(--text));
+  --lq-hot: color-mix(in srgb, var(--danger) 85%, var(--text));
+  --lq-shaft: color-mix(in srgb, var(--dom-structure) 60%, var(--text));
+}

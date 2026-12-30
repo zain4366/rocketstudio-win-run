@@ -54,6 +54,13 @@ class Src:
         from ..api import t9
         return self._get("solid", lambda: t9.solid_review(self.sc)) or {}
 
+    def liquid(self) -> dict:
+        r = self._get("liquid", lambda: self.sc.session.module("liquid").get("result")) or {}
+        return (r.get("values") or {}) if r.get("status") == "solved" else {}
+
+    def flowfield(self) -> dict:
+        return self._get("cfd", lambda: self.sc.session.peek("cfd", lambda v, rs, *_: {k: x for k, x in v.items() if k != "field"} if v and rs == "solved" else None)) or {}
+
     def mc(self) -> dict:
         from ..api import t16
         return ((self._get("mc", lambda: t16.state(self.sc)) or {}).get("result")) or {}
@@ -302,13 +309,48 @@ entry("solid-kpi-propellant_mass", "Propellant mass", "m_p = \\rho_p\\, V_{grain
                     I("L^*", "Mean L*", (s.solid().get("summary") or {}).get("lstar_mean_m"), "length")],
       lambda s, c: (_sk(s, "propellant_mass"), "mass", None))
 
+# ---- Liquid engine (LIQ; T27). The cards show the whole engine: a gas generator's flow and exhaust are part of thrust, Isp and flows.
+def _lq(s: Src, *path: str):
+    d: Any = s.liquid()
+    for k in path:
+        d = d.get(k) if isinstance(d, dict) else None
+    return d
+
+
+def _lq_flow(s: Src) -> list:
+    return [I("\\dot m_o", "Oxidizer flow", _lq(s, "engine", "mdot_oxidizer_kg_s"), "mass_flow"), I("\\dot m_f", "Fuel flow", _lq(s, "engine", "mdot_fuel_kg_s"), "mass_flow")]
+
+
+LIQ_NOTE = "Thrust, Isp and flows are the whole engine's: a gas generator's or a bleed's flow and exhaust are counted."
+entry("liquid-kpi-thrust_vac", "Vacuum thrust", "F_{vac} = C_{F,vac}\\, p_c\\, A_t \\;(+\\ \\text{turbine exhaust}) = I_{sp,vac}\\, g_0\\, \\dot m", ("sutton9_ch3", "sp125"),
+      lambda s, c: [I("C_{F,vac}", "Vacuum thrust coefficient", _lq(s, "performance", "cf_vac")), I("p_c", "Chamber pressure", _lq(s, "operating", "pc_Pa"), "pressure"), I("A_t", "Throat area", _lq(s, "performance", "throat_area_m2"), "area"),
+                    I("I_{sp,vac}", "Vacuum Isp", _lq(s, "engine", "isp_vac_s"), "isp")], lambda s, c: (_lq(s, "engine", "thrust_vac_N"), "thrust", None), LIQ_NOTE)
+entry("liquid-kpi-thrust", "Thrust at the ambient pressure", "F = F_{vac} - p_a\\, A_e", ("sutton9_ch3",),
+      lambda s, c: [I("F_{vac}", "Vacuum thrust", _lq(s, "engine", "thrust_vac_N"), "thrust"), I("p_a", "Ambient pressure", _lq(s, "operating", "ambient_p_Pa"), "pressure"), I("A_e", "Exit area", _lq(s, "chamber", "exit_area_m2"), "area")],
+      lambda s, c: (_lq(s, "engine", "thrust_N"), "thrust", None), "Assumes that the nozzle flows full; the page warns when the flow would separate. " + LIQ_NOTE)
+entry("liquid-kpi-isp_vac", "Vacuum specific impulse", "I_{sp,vac} = \\frac{c^*\\, C_{F,vac}}{g_0} \\;(\\text{chamber}) = \\frac{F_{vac}}{\\dot m\\, g_0}\\;(\\text{engine})", ("sutton9_ch3", "rp1311"),
+      lambda s, c: [I("c^*", "Characteristic velocity", _lq(s, "performance", "cstar_m_s"), "cstar"), I("C_{F,vac}", "Vacuum thrust coefficient", _lq(s, "performance", "cf_vac")), I("I_{sp,c}", "Vacuum Isp of the chamber", _lq(s, "performance", "isp_vac_s"), "isp")],
+      lambda s, c: (_lq(s, "engine", "isp_vac_s"), "isp", None), LIQ_NOTE + " " + G0)
+entry("liquid-kpi-isp", "Specific impulse at the ambient pressure", "I_{sp} = \\frac{F}{\\dot m\\, g_0}", ("sutton9_ch3",),
+      lambda s, c: [I("F", "Thrust at the ambient pressure", _lq(s, "engine", "thrust_N"), "thrust"), I("\\dot m", "Total flow", _lq(s, "engine", "mdot_kg_s"), "mass_flow")], lambda s, c: (_lq(s, "engine", "isp_s"), "isp", None), G0)
+entry("liquid-kpi-cstar", "Characteristic velocity", "c^* = \\eta_{c^*}\\, c^*_{ideal}, \\qquad c^*_{ideal} = \\frac{p_c A_t}{\\dot m}", ("rp1311", "sutton9_ch3"),
+      lambda s, c: [I("c^*_{ideal}", "Ideal, from NASA CEA", _lq(s, "performance", "cstar_ideal_m_s"), "cstar"), I("\\eta_{c^*}", "Efficiency on c*", _lq(s, "performance", "cstar_efficiency"))], lambda s, c: (_lq(s, "performance", "cstar_m_s"), "cstar", None))
+entry("liquid-kpi-cf_vac", "Vacuum thrust coefficient of the chamber", "C_{F,vac} = \\eta_n\\, C_{F,vac,ideal}", ("rp1311", "sutton9_ch3"),
+      lambda s, c: [I("C_{F,vac,ideal}", "Ideal, from NASA CEA", _lq(s, "performance", "cf_vac_ideal")), I("\\eta_n", "Nozzle efficiency", _lq(s, "performance", "nozzle_efficiency")), I("\\varepsilon", "Area ratio", _lq(s, "performance", "eps"))],
+      lambda s, c: (_lq(s, "performance", "cf_vac"), "ratio", None))
+entry("liquid-kpi-mdot", "Total flow", "\\dot m = \\dot m_o + \\dot m_f", ("sutton9_ch2",), lambda s, c: _lq_flow(s), lambda s, c: (_lq(s, "engine", "mdot_kg_s"), "mass_flow", None), LIQ_NOTE)
+entry("liquid-kpi-mdot_ox", "Oxidizer flow", "\\dot m_o = \\dot m\\, \\frac{O/F}{1 + O/F}", ("sutton9_ch2",),
+      lambda s, c: [I("\\dot m", "Total flow", _lq(s, "engine", "mdot_kg_s"), "mass_flow"), I("O/F", "Mixture ratio of the engine", _lq(s, "engine", "of"), "of")], lambda s, c: (_lq(s, "engine", "mdot_oxidizer_kg_s"), "mass_flow", None), LIQ_NOTE)
+entry("liquid-kpi-mdot_fuel", "Fuel flow", "\\dot m_f = \\frac{\\dot m}{1 + O/F}", ("sutton9_ch2",),
+      lambda s, c: [I("\\dot m", "Total flow", _lq(s, "engine", "mdot_kg_s"), "mass_flow"), I("O/F", "Mixture ratio of the engine", _lq(s, "engine", "of"), "of")], lambda s, c: (_lq(s, "engine", "mdot_fuel_kg_s"), "mass_flow", None), LIQ_NOTE)
+
 # ---- Nozzle (NOZ)
 entry("noz-kpi-area_ratio", "Area ratio", "\\varepsilon = \\frac{A_e}{A_t} = \\left(\\frac{D_e}{D_t}\\right)^2", ("sutton9_ch3",),
       lambda s, c: [I("D_t", "Throat diameter", C(c, "throat_diameter_m"), "length"), I("D_e", "Exit diameter", C(c, "exit_diameter_m"), "length")], None)
 entry("noz-kpi-exit_mach", "Exit Mach number",
       "\\varepsilon = \\frac{1}{M_e}\\left[\\frac{2}{\\gamma+1}\\left(1+\\frac{\\gamma-1}{2}M_e^2\\right)\\right]^{\\frac{\\gamma+1}{2(\\gamma-1)}}", ("anderson_mcf", "sutton9_ch3"),
       lambda s, c: [I("\\varepsilon", "Area ratio", C(c, "area_ratio")), I("\\gamma", "Isentropic exponent", C(c, "gamma"))], None)
-entry("noz-kpi-length", "Divergent length", "L_d = \\frac{r_e - r_t}{\\tan \\alpha}\\ \\text{(conical; bell: Rao contour)}", ("sutton9_ch3",),
+entry("noz-kpi-length", "Divergent length", "L_d = \\frac{r_e - r_t}{\\tan \\alpha}\\ \\text{(conical; bell: Rao contour; others: method of characteristics)}", ("sutton9_ch3",),
       lambda s, c: [I("D_t", "Throat diameter", C(c, "throat_diameter_m"), "length"), I("D_e", "Exit diameter", C(c, "exit_diameter_m"), "length")], None)
 entry("noz-kpi-cf_vac", "Vacuum thrust coefficient", "C_{F,vac} = C_{F}\\big|_{p_a = 0}", ("sutton9_ch3",),
       lambda s, c: [I("\\varepsilon", "Area ratio", C(c, "area_ratio")), I("\\gamma", "Isentropic exponent", C(c, "gamma"))], None)
@@ -376,6 +418,29 @@ entry("mc-kpi-e95", "95 % landing ellipse", "(\\mathbf x-\\bar{\\mathbf x})^T S^
 entry("mc-kpi-landing", "Mean landing distance", "\\bar d = \\frac1N \\sum_{i=1}^N \\sqrt{x_i^2 + y_i^2}", ("montgomery_runger",),
       lambda s, c: [I("N", "Runs", s.mc().get("runs_ok")), I("s", "Standard deviation", _mstat(s, "landing_distance_m", "sd"), "altitude")],
       lambda s, c: (_mstat(s, "landing_distance_m", "mean"), "altitude", None))
+
+# ---- Flowfield Studio (CFD; T28). Every number is worked out again from the finished field by the engine.
+def _ff(s: Src, *path: str):
+    d: Any = s.flowfield()
+    for k in path:
+        d = d.get(k) if isinstance(d, dict) else None
+    return d
+
+
+FLOW_NOTE = "From the finished flow field. An estimate: one perfect gas that does not react, no turbulence, no measured plume compared."
+entry("cfd-kpi-cells", "Cells of the mesh", "N = \\sum \\text{cells that hold gas}", ("app_methods",),
+      lambda s, c: [I("n_i", "Columns", _ff(s, "mesh", "columns")), I("n_j", "Rows", _ff(s, "mesh", "rows"))], lambda s, c: (_ff(s, "mesh", "cells"), "ratio", None), "Above the nozzle's wall the block has empty cells, so N is less than columns times rows.")
+entry("cfd-kpi-orders", "Residual drop", "\\log_{10} \\frac{\\max(R_1 \\ldots R_5)}{\\min R}, \\qquad R = \\sqrt{\\tfrac1N \\sum_i (\\Delta\\rho_i / \\Delta t_i)^2}", ("app_methods", "blazek2015"),
+      lambda s, c: [I("n", "Iterations", _ff(s, "convergence", "iterations")), I("\\dot m_{out}/\\dot m_{in} - 1", "Mass balance", _ff(s, "convergence", "balance")), I("\\Delta", "Change of thrust and Mach number over 2,000 iterations", _ff(s, "convergence", "change"))],
+      lambda s, c: (_ff(s, "convergence", "orders"), "mach", None), "Four orders of ten end a run. With 32-bit numbers it may stop earlier; the run then ends when thrust, Mach number and mass flow stand still.")
+entry("cfd-kpi-mach", "Exit Mach number", "\\bar M_e = \\frac{\\int M\\,\\rho u\\, \\mathrm dA}{\\int \\rho u\\, \\mathrm dA}", ("blazek2015", "app_methods"),
+      lambda s, c: [I("M_{1D}", "One-dimensional flow at this area ratio", _ff(s, "one_dimensional", "mach"), "mach"), I("\\dot m", "Mass flow through the exit", _ff(s, "exit", "mdot_kg_s"), "mass_flow")], lambda s, c: (_ff(s, "exit", "mach"), "mach", None),
+      "The average weighted with the mass flow. " + FLOW_NOTE)
+entry("cfd-kpi-thrust", "Thrust", "F = \\int_{A_e} (\\rho u^2 + p)\\, \\mathrm dA - p_a A_e", ("sutton9_ch2", "app_methods"),
+      lambda s, c: [I("F_{vac}", "Thrust in a vacuum", _ff(s, "exit", "thrust_vac_N"), "thrust"), I("p_a", "Ambient pressure", _ff(s, "case", "ambient_p_Pa"), "pressure"), I("r_e", "Exit radius", _ff(s, "mesh", "exit_radius_m"), "length")],
+      lambda s, c: (_ff(s, "exit", "thrust_N"), "thrust", None), FLOW_NOTE)
+entry("cfd-kpi-isp", "Specific impulse", "I_{sp} = \\frac{F}{\\dot m\\, g_0}", ("sutton9_ch2",),
+      lambda s, c: [I("F", "Thrust", _ff(s, "exit", "thrust_N"), "thrust"), I("\\dot m", "Mass flow through the exit", _ff(s, "exit", "mdot_kg_s"), "mass_flow")], lambda s, c: (_ff(s, "exit", "isp_s"), "isp", None), FLOW_NOTE + " " + G0)
 
 # ---- Flight Card and Certification pages (T17)
 entry(("fc-kpi-it", "cert-kpi-it"), "Total impulse of the motor configuration", "I_t = \\sum_{motors} \\int F\\, dt", ("sutton9_ch2", "nfpa1127"),
