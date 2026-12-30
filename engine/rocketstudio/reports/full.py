@@ -162,6 +162,74 @@ def t_hybrid(ctx: Ctx, doc: Document, sec: Section) -> None:
         sec.para(T(fmt, _get(v, "hazards.label"), "hybrid.haz.label"), style="muted")
 
 
+def t_liquid(ctx: Ctx, doc: Document, sec: Section) -> None:
+    """T26: the liquid engine. Everything here is a screening or a rough estimate and says so."""
+    fmt, v = doc.fmt, values(ctx, "liquid")
+    pic = pictures.liquid(v)
+    if pic:
+        sec.picture(pictures.spec(pic))
+        if pic["note"]:
+            sec.para(pic["note"], style="muted")
+    _badge(ctx, sec, {"badge": "ESTIMATE", "source": v.get("source")}, "liq")
+    _kv(ctx, sec, v, [("Vacuum thrust", "engine.thrust_vac_N", "thrust"), ("Vacuum Isp", "engine.isp_vac_s", "isp"), ("Thrust at the ambient pressure", "engine.thrust_N", "thrust"), ("Isp at the ambient pressure", "engine.isp_s", "isp"),
+                      ("Chamber pressure", "operating.pc_Pa", "pressure"), ("Mixture ratio (chamber)", "operating.of", "of"), ("Expansion ratio", "operating.eps", None), ("Characteristic velocity", "performance.cstar_m_s", "cstar"),
+                      ("c* efficiency", "performance.cstar_efficiency", None), ("Nozzle efficiency", "performance.nozzle_efficiency", None), ("Oxidizer flow", "engine.mdot_oxidizer_kg_s", "mass_flow"), ("Fuel flow", "engine.mdot_fuel_kg_s", "mass_flow"),
+                      ("Throat diameter", "chamber.throat_diameter_m", "length"), ("Chamber diameter", "chamber.chamber_diameter_m", "length"), ("Exit diameter", "chamber.exit_diameter_m", "length"), ("L*", "chamber.lstar_m", "altitude"),
+                      ("Contraction ratio", "chamber.contraction_ratio", None), ("Total length", "chamber.total_length_m", "length")], "liq")
+    inj = v.get("injector") or {}
+    if inj:
+        sec.para("Injector: ", T(fmt, inj.get("title"), "liq.inj.t"), ", ", count(fmt, inj.get("elements"), "liq.inj.n"), " elements; oxidizer to fuel momentum ratio ", fmt.n(inj.get("momentum_ratio_ox_fuel"), "liq.inj.mr", 3), ".")
+        rows = []
+        for i, s in enumerate(inj.get("streams") or []):
+            k = f"liq.inj.{i}"
+            rows.append([T(fmt, str(s.get("stream")).capitalize(), f"{k}.s"), fmt.q(s.get("mdot_kg_s"), "mass_flow", f"{k}.m"), count(fmt, s.get("orifices"), f"{k}.o") if s.get("orifices") else "Annular", fmt.q(s.get("diameter_m") or s.get("gap_m"), "length", f"{k}.d"),
+                         fmt.q(s.get("dp_Pa"), "pressure", f"{k}.dp"), fmt.q(s.get("velocity_m_s"), "speed", f"{k}.v")])
+        sec.table(["Side", "Flow", "Holes", "Diameter or gap", "Pressure drop", "Speed"], rows, [0.16, 0.16, 0.14, 0.2, 0.18, 0.16])
+    fd = v.get("feed") or {}
+    rows = [[T(fmt, name.capitalize(), f"liq.f.{name}{i}.n"), T(fmt, x.get("title"), f"liq.f.{name}{i}.t"), fmt.q(x.get("dp_Pa"), "pressure", f"liq.f.{name}{i}.p")] for name in ("oxidizer", "fuel") for i, x in enumerate((fd.get(name) or {}).get("items") or [])]
+    if rows:
+        sec.table(["Side", "Pressure budget, from the chamber back", "Pressure"], rows, [0.2, 0.55, 0.25])
+    c = v.get("coupled") or {}
+    if c.get("converged"):
+        sec.para("With these supply pressures the engine settles at a chamber pressure of ", fmt.q(c.get("pc_Pa"), "pressure", "liq.c.pc"), " and a mixture ratio of ", fmt.n(c.get("of"), "liq.c.of", 3), ".")
+    elif c.get("message"):
+        sec.para(T(fmt, c["message"], "liq.c.msg"))
+    cool = v.get("cooling") or {}
+    fx = (cool.get("flux") or {}).get("curves") or {}
+    _curve(ctx, sec, "liq.flux", "Heat flux along the wall (screening)", ("length", "From the throat"), ("heat_flux", "Heat flux"), [{"name": "Bartz", "x": fx.get("x_m") or [], "y": fx.get("q_W_m2") or []}])
+    if fx:
+        sec.para("For a wall held at ", fmt.q(cool["flux"].get("wall_K"), "temperature", "liq.flux.w"), "." + (" Below zero the wall is warmer than the film on it." if min(fx["q_W_m2"]) < 0 else ""), style="muted")
+    j = cool.get("jacket") or {}
+    if j:
+        _kv(ctx, sec, j, [("Hottest wall", "wall_max_K", "temperature"), ("Wall material good to", "service_K", "temperature"), ("Coolant warms by", "coolant_rise_K", "temperature_delta"), ("Pressure drop of the jacket", "pressure_drop_Pa", "pressure")], "liq.j")
+        sec.para(count(fmt, (j.get("geometry") or {}).get("channels"), "liq.j.n"), " channels.")
+        jc = j.get("curves") or {}
+        _curve(ctx, sec, "liq.wall", "Cooling jacket: temperatures along the wall (screening)", ("length", "From the throat"), ("temperature", "Temperature"),
+               [{"name": n, "x": jc.get("x_m") or [], "y": jc.get(k) or []} for n, k in (("Wall, gas side", "wall_hot_K"), ("Wall, coolant side", "wall_cold_K"), ("Coolant", "coolant_K"))])
+    if cool.get("film"):
+        _kv(ctx, sec, cool["film"], [("Film, share of the whole flow", "fraction", None), ("Film effectiveness at the throat", "throat_effectiveness", None), ("Vacuum Isp without the film", "isp_vac_without_s", "isp")], "liq.film")
+    cy = v.get("cycle") or {}
+    if cy:
+        sec.para("Pump cycle: ", T(fmt, cy.get("title"), "liq.cy.t"), " (", T(fmt, cy.get("label"), "liq.cy.l"), ").")
+        sec.table(["Pump", "Flow", "Head", "Power"], [[T(fmt, x.get("name"), f"liq.cy.{i}.n"), fmt.q(x.get("mdot_kg_s"), "mass_flow", f"liq.cy.{i}.m"), fmt.q(x.get("head_m"), "altitude", f"liq.cy.{i}.h"), fmt.q(x.get("power_W"), "power", f"liq.cy.{i}.p")] for i, x in enumerate(cy.get("pumps") or [])], [0.4, 0.2, 0.2, 0.2])
+        rows = [[T(fmt, x.get("name"), f"liq.tu.{i}.n"), fmt.q(x.get("inlet_K"), "temperature", f"liq.tu.{i}.T"), fmt.q(x.get("inlet_Pa"), "pressure", f"liq.tu.{i}.p"), fmt.n(x.get("pressure_ratio"), f"liq.tu.{i}.r", 3), fmt.q(x.get("mdot_kg_s"), "mass_flow", f"liq.tu.{i}.m")] for i, x in enumerate(cy.get("turbines") or [])]
+        if rows:
+            sec.table(["Turbine", "Inlet temperature", "Inlet pressure", "Pressure ratio", "Flow"], rows, [0.24, 0.2, 0.2, 0.18, 0.18])
+        _kv(ctx, sec, cy, [("Isp given up for the turbine", "isp_loss_s", "isp"), ("Battery", "battery_mass_kg", "mass")], "liq.cy")
+    tk = v.get("tanks") or {}
+    if tk:
+        sec.table(["Tank", "Propellant", "Volume", "Pressure", "Wall", "Tank mass"], [[T(fmt, s.capitalize(), f"liq.tk.{s}.n"), fmt.q(tk[s].get("loaded_kg"), "mass", f"liq.tk.{s}.m"), fmt.q(tk[s].get("volume_m3"), "volume", f"liq.tk.{s}.v"), fmt.q(tk[s].get("pressure_Pa"), "pressure", f"liq.tk.{s}.p"),
+                                                                                      fmt.q(tk[s].get("wall_m"), "length", f"liq.tk.{s}.w"), fmt.q(tk[s].get("mass_kg"), "mass", f"liq.tk.{s}.k")] for s in ("oxidizer", "fuel") if tk.get(s)], [0.16, 0.18, 0.18, 0.16, 0.14, 0.18])
+    st = v.get("stability") or {}
+    if st:
+        m = st.get("modes_Hz") or {}
+        sec.para("Acoustic modes of the chamber (", T(fmt, st.get("label"), "liq.st.l"), "): ", *(x for i, k in enumerate(("1L", "1T", "1R")) for x in ((", " if i else ""), f"{k} ", fmt.q(m.get(k), "frequency", f"liq.st.{k}"))), ".")
+    dm = v.get("dry_mass") or {}
+    if dm:
+        sec.table([f"Dry mass ({dm.get('label')})", "Mass"], [*([T(fmt, x.get("title"), f"liq.dm.{i}.t"), fmt.q(x.get("mass_kg"), "mass", f"liq.dm.{i}.m")] for i, x in enumerate(dm.get("parts") or [])), ["Engine", fmt.q(dm.get("total_kg"), "mass", "liq.dm.total")]], [0.7, 0.3])
+    sec.para("Left out: " + "; ".join(v.get("effects_left_out") or []) + ".", style="muted")
+
+
 def t_nozzle(ctx: Ctx, doc: Document, sec: Section) -> None:
     v = values(ctx, "nozzle")
     _badge(ctx, sec, v, "nozzle")
@@ -392,7 +460,7 @@ TITLES = {"summary": "Summary", "contents": "Contents", "checks": "Safety checks
           "environment": "Launch site, rail, atmosphere and wind", "recovery": "Recovery", "flight": "Flight", "mc": "Dispersion (Monte Carlo)", "structures": "Structures and loads",
           "opt": "Optimisation", "cfd": "Flowfield"}
 TOPICS: dict[str, Callable[[Ctx, Document, Section], None]] = {
-    "summary": t_summary, "checks": t_checks, "thermo": t_thermo, "solid": t_solid, "hybrid": t_hybrid, "nozzle": t_nozzle, "test_data": t_test_data, "motor_library": t_motor_library,
+    "summary": t_summary, "checks": t_checks, "thermo": t_thermo, "solid": t_solid, "hybrid": t_hybrid, "liquid": t_liquid, "nozzle": t_nozzle, "test_data": t_test_data, "motor_library": t_motor_library,
     "design": t_design, "aero": t_aero, "environment": t_environment, "recovery": t_recovery, "flight": t_flight, "mc": t_mc, "structures": t_structures}
 
 

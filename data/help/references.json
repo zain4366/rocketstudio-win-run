@@ -36,6 +36,13 @@
     "infocentral_powder": {"source": "D. A. Roth, J. Jannuzzo, D. McDonald and T. Apke, Black Powder Sizing, Info Central", "section": "Worked example, number of shear pins, ground testing"},
     "perfectflite_manual": {"source": "StratoLogger SL100 Users Manual, PerfectFlite", "section": "Page 9, static ports of the altimeter bay: rule and table"},
     "freecad_vents": {"source": "Rocket Vent Hole Size Calculator, FreeCAD documentation, after V. Knowles, Altimeter Port Sizing", "section": "Area of a quarter-inch hole for every 100 cubic inches"},
+    "naca1135": {"source": "Ames Research Staff, Equations, Tables, and Charts for Compressible Flow, NACA Report 1135, 1953", "section": "Prandtl-Meyer angle, Mach angle and area ratio of a perfect gas; Table II"},
+    "rp1104": {"source": "J. L. Tuttle and D. H. Blount, Perfect Bell Nozzle Parametric and Optimization Curves, NASA RP-1104, 1983", "section": "Method of characteristics for a round nozzle with parallel exit flow, and its shortened contours"},
+    "aldo_argrow1993": {"source": "A. C. Aldo and B. M. Argrow, Supersonic minimum length nozzle design for dense gases, 1993 (NTRS 19940019183)", "section": "Plane and round nozzles of minimum length: a round one has an inflection point behind the throat"},
+    "sp125": {"source": "D. K. Huzel and D. H. Huang, Design of Liquid Propellant Rocket Engines, NASA SP-125, 1967", "section": "Chapters III and IV: engine parameters, characteristic length, contraction ratio, injector pressure drop, discharge coefficients and element types"},
+    "sp194": {"source": "D. T. Harrje and F. H. Reardon (eds.), Liquid Propellant Rocket Combustion Instability, NASA SP-194, 1972", "section": "Chapter 3: acoustic modes of a closed cylinder"},
+    "sp8107": {"source": "Turbopump Systems for Liquid Rocket Engines, NASA SP-8107, 1974 (NTRS 19750012398)", "section": "Pump cycles and the data of engines that flew"},
+    "tm107318": {"source": "RL10A-3-3A Rocket Engine Modeling Project, NASA TM-107318", "section": "Appendix D: heat from burned hydrogen and oxygen into a cooled wall; measured test points"},
     "app_methods": {"source": "This application's methods note (Help > Methods), with the validation cases listed on the Validation page", "section": "The page that produces the number: method, effects left out and validated range"}
   }
 }
