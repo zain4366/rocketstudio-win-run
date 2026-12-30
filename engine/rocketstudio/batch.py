@@ -43,6 +43,7 @@ OUTPUTS = {
                "summary.landing_distance_m", "summary.flight_time_s"),
     "solid": ("nominal.total_impulse_Ns", "nominal.burn_time_s", "nominal.pc_max_Pa", "nominal.average_thrust_N", "nominal.isp_vac_s"),
     "hybrid": ("nominal.total_impulse_Ns", "nominal.burn_time_s", "nominal.pc_max_Pa", "nominal.average_thrust_N"),
+    "liquid": ("engine.thrust_vac_N", "engine.isp_vac_s", "engine.mdot_kg_s", "performance.throat_diameter_m", "coupled.pc_Pa", "coupled.of", "cooling.jacket.wall_max_K", "dry_mass.total_kg"),
     "design": ("length_m", "structure.mass_kg"),
     "aero": ("cna_alpha0", "cp_x_alpha0_m"),
 }

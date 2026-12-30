@@ -6,7 +6,7 @@
 // values. Plots with the same syncKey share hover and zoom (UX-X2). Keyboard: arrows move the
 // cursor, +/- zoom, 0 resets, Enter pins. Baseline = grey dashed, current = accent solid (UI-04,
 // UX-T4); other series use the colour-blind-safe palette with line styles (UX-A3).
-import { h, icon, uid, cssVar, announce } from "../dom.js";
+import { h, icon, uid, cssVar, announce, debounce } from "../dom.js";
 import { menu } from "./overlay.js";
 import { modal } from "./modal.js";
 import { dataTable } from "./table.js";
@@ -104,7 +104,7 @@ export function plot(opts) {
     h("figcaption.plot-head", h("span.plot-title", opts.title), h("span.plot-tools", resetBtn, menuBtn)), host, readout);
   const state = { log: !!(opts.y && opts.y.log), u: null, labels: null, pins: [], xmin: null, xmax: null, destroyed: false };
   const handle = { el, state, opts };
-  const xs = opts.x.values;
+  let xs = opts.x.values;
   state.xmin = xs[0];
   state.xmax = xs[xs.length - 1];
 
@@ -459,6 +459,16 @@ export function plot(opts) {
     formatValues();
   }).catch((e) => { host.replaceChildren(h("p.muted", `Plot unavailable: ${e.message}`)); });
   el.handle = handle;
+  /** T28: other values in the same plot, for a run that goes on: the x values and one array per series. */
+  const formatLater = debounce(() => { if (!state.destroyed) formatValues(); }, 700);
+  el.setValues = (x, values) => {
+    xs = opts.x.values = x;
+    opts.series.forEach((s, k) => { s.values = values[k]; });
+    state.xmin = x[0]; state.xmax = x[x.length - 1];
+    fmtCache.length = 0;
+    if (state.u) state.u.setData([xs, ...values], !state.zoom || state.zoom.min <= x[0]);
+    formatLater();
+  };
   el.destroy = () => {
     if (state.destroyed) return;
     state.destroyed = true;
