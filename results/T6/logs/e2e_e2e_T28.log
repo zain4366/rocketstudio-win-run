@@ -1,0 +1,18 @@
+launch_T6 e2e: app pid 3188, CDP port 9333
+20:43:59 -- switch
+20:44:19 page switch: flowfield/Field 34 then 76 ms, flowfield/Residuals 18 then 66 ms, flowfield/Export 35 then 39 ms
+20:44:19 -- inputs
+20:44:45 -- run
+20:45:20 -- field
+20:46:06 -- residuals
+20:46:13 -- export
+20:46:20 -- processor
+20:46:30 -- windows
+20:46:43 -- contrast
+20:46:49 contrast dark: 321 texts, worst text 5.21 (flowfield/Field: button.seg "Full"), worst line 3.44 (flowfield/Field: select#cfd-field.text-field "Mach numberStatic pressureDens")
+20:46:57 contrast light: 321 texts, worst text 5.17 (flowfield/Field: button.seg "Full"), worst line 3.47 (flowfield/Field: select#cfd-field.text-field "Mach numberStatic pressureDens")
+20:47:02 contrast hc-dark: 321 texts, worst text 8.00 (flowfield/Field: button.seg "Full"), worst line 19.89 (flowfield/Field: select#cfd-field.text-field "Mach numberStatic pressureDens")
+20:47:06 contrast hc-light: 321 texts, worst text 6.63 (flowfield/Field: span "Solved"), worst line 21.00 (flowfield/Field: select#cfd-field.text-field "Mach numberStatic pressureDens")
+20:47:06 -- keyboard
+20:47:14 e2e_T28: 106 assertions, 0 failed; features failed: none; 0 console errors, 0 stray words, 0 external requests
+launch_T6 e2e: node exit 0, 14 app processes seen
