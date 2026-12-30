@@ -1,0 +1,1392 @@
+-- huzel_huang: 0.8 s
+-- lm: 2.9 s
+-- rl10_jacket: 3.2 s
+-- lewis_cylinder: 0.7 s
+-- targets: 21.6 s
+-- hardware: 23.8 s
+-- film: 8.7 s
+-- published_cycles: 0.1 s
+WARNING: Singular update matrix encountered at iteration 0
+D:\a\rocketstudio-win-run\rocketstudio-win-run\engine\rocketstudio\thermo\api.py:506: RuntimeWarning: EqSolver.solve: CEA_NOT_CONVERGED
+  solver.solve(soln, c.HP, h0 / c.R, p_bar, w)
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+-- published_engines: 0.6 s
+WARNING: Singular update matrix encountered at iteration 0
+D:\a\rocketstudio-win-run\rocketstudio-win-run\engine\rocketstudio\thermo\api.py:506: RuntimeWarning: EqSolver.solve: CEA_NOT_CONVERGED
+  solver.solve(soln, c.HP, h0 / c.R, p_bar, w)
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+D:\a\rocketstudio-win-run\rocketstudio-win-run\engine\rocketstudio\thermo\api.py:506: RuntimeWarning: EqSolver.solve: CEA_NOT_CONVERGED
+  solver.solve(soln, c.HP, h0 / c.R, p_bar, w)
+-- coupled: 33.8 s
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+-- cooling_numerics: 32.0 s
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+-- cycles: 18.6 s
+-- separation: 4.4 s
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+-- cycle_limits: 14.8 s
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+-- golden: 4.2 s
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Singular update matrix encountered at iteration 0
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Convergence failed to establish set of condensed species.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+WARNING: Mixture temperature outside of allowable bounds.
+-- dry_mass: 5.0 s
+-- speed: 7.6 s
+-- stability: 28.2 s
+-- api: 35.1 s
+-- unchanged: 50.9 s
+engine: 20 parts measured

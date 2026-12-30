@@ -1,0 +1,93 @@
+{
+ "source": "github-actions",
+ "run": "52779371282",
+ "commit": "78cadf015533aabe33a0d9998124279e220203d9",
+ "job": "measure-27-26-5-9",
+ "system": "Windows-2025Server-10.0.26100-SP0",
+ "cpu": "Intel64 Family 6 Model 207 Stepping 2, GenuineIntel",
+ "logical_cpus": 4,
+ "steps": [
+  {
+   "name": "venv",
+   "exit": 0,
+   "seconds": 4.9
+  },
+  {
+   "name": "pip",
+   "exit": 0,
+   "seconds": 28.9
+  },
+  {
+   "name": "pip_freeze",
+   "exit": 0,
+   "seconds": 0.4
+  },
+  {
+   "name": "T27_env",
+   "exit": 0,
+   "seconds": 0.3
+  },
+  {
+   "name": "T27_engine",
+   "exit": 0,
+   "seconds": 68.7
+  },
+  {
+   "name": "T26_env",
+   "exit": 0,
+   "seconds": 0.1
+  },
+  {
+   "name": "T26_engine",
+   "exit": 0,
+   "seconds": 97.3
+  },
+  {
+   "name": "T26_report",
+   "exit": 0,
+   "seconds": 0.3
+  },
+  {
+   "name": "T5_env",
+   "exit": 0,
+   "seconds": 0.6
+  },
+  {
+   "name": "T5_golden",
+   "exit": 0,
+   "seconds": 64.0
+  },
+  {
+   "name": "T5_cli",
+   "exit": 0,
+   "seconds": 3.0
+  },
+  {
+   "name": "T5_golden_verify",
+   "exit": 0,
+   "seconds": 62.7
+  },
+  {
+   "name": "T9_env",
+   "exit": 0,
+   "seconds": 0.3
+  },
+  {
+   "name": "T9_engine",
+   "exit": 0,
+   "seconds": 19.0
+  }
+ ],
+ "ci": {
+  "run_id": "52779371282",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "78cadf015533aabe33a0d9998124279e220203d9",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "Intel64 Family 6 Model 207 Stepping 2, GenuineIntel",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
