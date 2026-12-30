@@ -1,0 +1,22 @@
+{
+ "case": "V-LIQ-03",
+ "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-30T10:12:29.503Z",
+ "tolerance_rel": 1e-09,
+ "engines": {},
+ "points": [
+  {
+   "key": "V-LIQ-03",
+   "values": {
+    "coolant_rise_K": 187.27740978140002,
+    "wall_max_K": 1143.6058085312309,
+    "flux_max_W_m2": 27897857.968590196,
+    "pressure_drop_Pa": 281982.30419534165,
+    "fitted_factor": 1.0,
+    "heat_from_flux_W": 7770900.363247892,
+    "heat_into_coolant_W": 7770900.36324789,
+    "tube_height_factor": 0.6190425390345935,
+    "exposed_factor": 1.1789385830904953
+   }
+  }
+ ]
+}

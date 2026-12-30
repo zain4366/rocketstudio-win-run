@@ -263,6 +263,9 @@ def _owner(sc: Any) -> tuple[str, dict[str, str], dict | None]:
         if cur is not None:
             cur.setdefault("half_angle_rad", DEFAULT_HALF_ANGLE)      # the motor's own default when it is not written out
         return "solid", {k: f"nozzle.{k}" for k in GEOMETRY_KEYS}, cur
+    if src == "liquid":                                               # T26: the engine's own result, nothing to enter here
+        ch = ((_module(sc, "liquid").get("result") or {}).get("values") or {}).get("chamber") or {}
+        return "liquid", {}, {**{k: ch[k] for k in ("throat_diameter_m", "exit_diameter_m")}, "half_angle_rad": DEFAULT_HALF_ANGLE} if ch else None
     g = (n["inputs"] or {}).get("geometry") if n["inputs"] else None
     return "nozzle", {k: f"geometry.{k}" for k in GEOMETRY_KEYS}, dict(g) if isinstance(g, dict) else None
 
@@ -337,6 +340,8 @@ def nozzle_geometry(sc: Any, body: dict) -> dict:
         if isinstance(v, bool) or not isinstance(v, (int, float)) or not v > 0:
             raise RouteError("BAD_VALUE", f"{k} must be a positive number", field=k)
     module, paths, _ = _owner(sc)
+    if not paths:
+        raise RouteError("SET_BY_ENGINE", "this nozzle is the liquid engine's: its throat and exit follow from the engine's target and area ratio", fix="change them on the engine, or give the nozzle its own geometry", field=next(iter(body)), status=409)
     return sc.session.set_inputs(module, set_={paths[k]: float(v) for k, v in body.items()})
 
 
