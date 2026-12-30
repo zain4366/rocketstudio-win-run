@@ -25,9 +25,11 @@
     "Define",
     "Injector",
     "Feed",
-    "Thermal"
+    "Thermal",
+    "Cycle",
+    "Stability"
    ],
-   "words": "engine"
+   "words": "engine bipropellant lox kerosene thrust chamber"
   },
   {
    "id": "solid",
@@ -57,6 +59,7 @@
    "title": "Nozzle",
    "tabs": [
     "Contour",
+    "3-D",
     "Export"
    ],
    "words": "contour expansion"
@@ -914,6 +917,103 @@
    "tab": "Port flow"
   },
   {
+   "id": "LIQ-01",
+   "title": "Operating point of a liquid engine",
+   "page": "liquid",
+   "tab": "Define",
+   "words": "propellants chamber pressure mixture ratio ambient"
+  },
+  {
+   "id": "LIQ-02",
+   "title": "Sizing a liquid engine from one target",
+   "page": "liquid",
+   "tab": "Define",
+   "words": "thrust mass flow throat injector tank pressure"
+  },
+  {
+   "id": "LIQ-03",
+   "title": "Chamber, injector and feed solved together",
+   "page": "liquid",
+   "tab": "Define",
+   "words": "coupled converged"
+  },
+  {
+   "id": "LIQ-04",
+   "title": "Chamber and nozzle of a liquid engine",
+   "page": "liquid",
+   "tab": "Define",
+   "words": "characteristic length contraction ratio drawing"
+  },
+  {
+   "id": "LIQ-05",
+   "title": "Injector elements and their holes",
+   "page": "liquid",
+   "tab": "Injector",
+   "words": "doublet triplet pintle coaxial swirl showerhead orifice momentum"
+  },
+  {
+   "id": "LIQ-06",
+   "title": "Pressure budget from tank to chamber",
+   "page": "liquid",
+   "tab": "Feed",
+   "words": "waterfall pressurant"
+  },
+  {
+   "id": "LIQ-07",
+   "title": "Results of a liquid engine",
+   "page": "liquid",
+   "tab": "Define",
+   "words": "isp thrust c* cf flow separation"
+  },
+  {
+   "id": "LIQ-08",
+   "title": "Heat flux along the wall of a liquid engine",
+   "page": "liquid",
+   "tab": "Thermal",
+   "words": "bartz"
+  },
+  {
+   "id": "LIQ-10",
+   "title": "Valves and lines of the feed system",
+   "page": "liquid",
+   "tab": "Feed",
+   "words": "cv swagelok"
+  },
+  {
+   "id": "LIQ-12",
+   "title": "Acoustic modes and chugging",
+   "page": "liquid",
+   "tab": "Stability",
+   "words": "combustion instability"
+  },
+  {
+   "id": "LIQ-14",
+   "title": "Cooling jacket: wall and coolant temperature",
+   "page": "liquid",
+   "tab": "Thermal",
+   "words": "regenerative channels"
+  },
+  {
+   "id": "LIQ-15",
+   "title": "Film cooling",
+   "page": "liquid",
+   "tab": "Thermal"
+  },
+  {
+   "id": "LIQ-16",
+   "title": "Dry mass of a liquid engine",
+   "page": "liquid",
+   "tab": "Stability",
+   "words": "weight"
+  },
+  {
+   "id": "LIQ-17",
+   "title": "Pump cycles: gas generator, expander, staged combustion, electric pump",
+   "page": "liquid",
+   "tab": "Cycle",
+   "words": "turbopump turbine power balance"
+  },
+  {
    "id": "HYB-01",
    "title": "Sizing a hybrid motor",
    "page": "hybrid",
@@ -963,9 +1063,10 @@
   },
   {
    "id": "NOZ-01",
-   "title": "Conical and bell contours",
+   "title": "Nozzle contours: cone, bell, truncated ideal, minimum length",
    "page": "nozzle",
-   "tab": "Contour"
+   "tab": "Contour",
+   "words": "tic moc characteristics rao prandtl meyer"
   },
   {
    "id": "NOZ-02",
@@ -987,9 +1088,16 @@
   },
   {
    "id": "NOZ-05",
-   "title": "Contour as a DXF drawing",
+   "title": "Nozzle as a drawing (DXF) and in 3-D",
    "page": "nozzle",
    "tab": "Export"
+  },
+  {
+   "id": "NOZ-06",
+   "title": "Nozzle as a STEP or STL solid",
+   "page": "nozzle",
+   "tab": "Export",
+   "words": "cad 3d print freecad mould wall"
   },
   {
    "id": "TST-01",
