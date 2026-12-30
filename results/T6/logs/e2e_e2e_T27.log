@@ -1,0 +1,17 @@
+launch_T6 e2e: app pid 7688, CDP port 9333
+20:43:00 -- switch
+20:43:34 -- inputs
+20:44:12 -- define
+20:44:19 -- tabs
+20:44:34 -- cycle
+20:44:52 -- nozzle
+20:45:14 -- examples
+20:45:27 -- windows
+20:45:57 -- contrast
+20:46:10 contrast dark: 1029 texts, worst text 5.21 (liquid/Define: button.seg "Full"), worst line 3.41 (liquid/Injector: select#in-liquid-injector-oxidizer-by.text-field "DropHolesArea")
+20:46:22 contrast light: 1029 texts, worst text 5.17 (liquid/Define: button.seg "Full"), worst line 3.47 (nozzle/Export: button#noz-export-dxf.btn.small "Nozzle contour (DXF)")
+20:46:33 contrast hc-dark: 1029 texts, worst text 8.00 (liquid/Define: button.seg "Full"), worst line 7.02 (liquid/Injector: button.seg "Like doublet")
+20:46:44 contrast hc-light: 1029 texts, worst text 6.63 (liquid/Define: span "Solved"), worst line 7.35 (liquid/Injector: button.seg "Like doublet")
+20:46:45 -- keyboard
+20:47:01 e2e_T27: 94 assertions, 0 failed; features failed: none; 0 console errors, 0 stray words, 0 external requests
+launch_T6 e2e: node exit 0, 14 app processes seen
