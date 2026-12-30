@@ -1,0 +1,260 @@
+{
+ "case": "V-MOC-01",
+ "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-30T13:16:12.097Z",
+ "tolerance_rel": 1e-09,
+ "engines": {},
+ "points": [
+  {
+   "key": "angle M 1.5",
+   "values": {
+    "angle_deg": 11.905208826739656
+   }
+  },
+  {
+   "key": "angle M 2",
+   "values": {
+    "angle_deg": 26.379760813416457
+   }
+  },
+  {
+   "key": "angle M 2.5",
+   "values": {
+    "angle_deg": 39.1235638278973
+   }
+  },
+  {
+   "key": "angle M 3",
+   "values": {
+    "angle_deg": 49.75734674434607
+   }
+  },
+  {
+   "key": "angle M 4",
+   "values": {
+    "angle_deg": 65.78481979774853
+   }
+  },
+  {
+   "key": "angle M 5",
+   "values": {
+    "angle_deg": 76.92021550853879
+   }
+  },
+  {
+   "key": "plane gamma 1.15 M 2",
+   "values": {
+    "area_ratio": 1.9518245383778223,
+    "length": 5.538018345234321,
+    "throat_angle_deg": 16.527696076700327,
+    "cf_vac": 1.4624217649902085
+   }
+  },
+  {
+   "key": "round gamma 1.15 M 2",
+   "values": {
+    "area_ratio": 1.9520899142076467,
+    "length": 3.8615430079860937,
+    "throat_angle_deg": 7.327447536479313,
+    "cf_vac": 1.4624763054997527
+   }
+  },
+  {
+   "key": "plane gamma 1.15 M 2.8",
+   "values": {
+    "area_ratio": 5.849797388657725,
+    "length": 21.41912548057824,
+    "throat_angle_deg": 31.020050604918644,
+    "cf_vac": 1.690379810482026
+   }
+  },
+  {
+   "key": "round gamma 1.15 M 2.8",
+   "values": {
+    "area_ratio": 5.850858103239485,
+    "length": 9.176027591642907,
+    "throat_angle_deg": 14.86219804392593,
+    "cf_vac": 1.690467926601817
+   }
+  },
+  {
+   "key": "plane gamma 1.15 M 3.6",
+   "values": {
+    "area_ratio": 21.48438025507367,
+    "length": 93.80843098792396,
+    "throat_angle_deg": 43.33694229532822,
+    "cf_vac": 1.8733395218986257
+   }
+  },
+  {
+   "key": "round gamma 1.15 M 3.6",
+   "values": {
+    "area_ratio": 21.485769974689568,
+    "length": 21.40013100824193,
+    "throat_angle_deg": 21.728570181302313,
+    "cf_vac": 1.8734092659956563
+   }
+  },
+  {
+   "key": "plane gamma 1.15 M 4.4",
+   "values": {
+    "area_ratio": 83.7912176977063,
+    "length": 427.44200174371485,
+    "throat_angle_deg": 53.439221559610395,
+    "cf_vac": 2.010711265884659
+   }
+  },
+  {
+   "key": "round gamma 1.15 M 4.4",
+   "values": {
+    "area_ratio": 83.7661707933069,
+    "length": 49.27283066532511,
+    "throat_angle_deg": 27.585962561962855,
+    "cf_vac": 2.010631112358071
+   }
+  },
+  {
+   "key": "plane gamma 1.25 M 2",
+   "values": {
+    "area_ratio": 1.8245991578676801,
+    "length": 5.199346561741624,
+    "throat_angle_deg": 14.991536419169968,
+    "cf_vac": 1.441688864627025
+   }
+  },
+  {
+   "key": "round gamma 1.25 M 2",
+   "values": {
+    "area_ratio": 1.8248425033849276,
+    "length": 3.727491740214383,
+    "throat_angle_deg": 6.597370327813925,
+    "cf_vac": 1.4417379488404538
+   }
+  },
+  {
+   "key": "plane gamma 1.25 M 2.8",
+   "values": {
+    "area_ratio": 4.54584009794113,
+    "length": 16.92488052172977,
+    "throat_angle_deg": 27.075842810675905,
+    "cf_vac": 1.613314143092802
+   }
+  },
+  {
+   "key": "round gamma 1.25 M 2.8",
+   "values": {
+    "area_ratio": 4.546702757222959,
+    "length": 8.132384336371832,
+    "throat_angle_deg": 12.811217699211847,
+    "cf_vac": 1.6133889496562486
+   }
+  },
+  {
+   "key": "plane gamma 1.25 M 3.6",
+   "values": {
+    "area_ratio": 12.469852038827907,
+    "length": 55.603490661936064,
+    "throat_angle_deg": 36.644242567977535,
+    "cf_vac": 1.7372160910607082
+   }
+  },
+  {
+   "key": "round gamma 1.25 M 3.6",
+   "values": {
+    "area_ratio": 12.471648339775967,
+    "length": 16.509930903175743,
+    "throat_angle_deg": 18.075460484853078,
+    "cf_vac": 1.7372961482184146
+   }
+  },
+  {
+   "key": "plane gamma 1.25 M 4.4",
+   "values": {
+    "area_ratio": 33.84968841748663,
+    "length": 176.11176889176664,
+    "throat_angle_deg": 44.063708378762,
+    "cf_vac": 1.8226911505314347
+   }
+  },
+  {
+   "key": "round gamma 1.25 M 4.4",
+   "values": {
+    "area_ratio": 33.848788030250745,
+    "length": 31.84248846912893,
+    "throat_angle_deg": 22.31860890977202,
+    "cf_vac": 1.82273964529276
+   }
+  },
+  {
+   "key": "plane gamma 1.4 M 2",
+   "values": {
+    "area_ratio": 1.6874069065262072,
+    "length": 4.830494057788262,
+    "throat_angle_deg": 13.181948444647153,
+    "cf_vac": 1.4233722796344086
+   }
+  },
+  {
+   "key": "round gamma 1.4 M 2",
+   "values": {
+    "area_ratio": 1.6876258222792646,
+    "length": 3.576069670384764,
+    "throat_angle_deg": 5.748231495182896,
+    "cf_vac": 1.4234148054520814
+   }
+  },
+  {
+   "key": "plane gamma 1.4 M 2.8",
+   "values": {
+    "area_ratio": 3.4998632897479465,
+    "length": 13.274246146490398,
+    "throat_angle_deg": 22.86501301933041,
+    "cf_vac": 1.544506798820148
+   }
+  },
+  {
+   "key": "round gamma 1.4 M 2.8",
+   "values": {
+    "area_ratio": 3.5005409201847284,
+    "length": 7.169353418105617,
+    "throat_angle_deg": 10.661402560739862,
+    "cf_vac": 1.5445678857533556
+   }
+  },
+  {
+   "key": "plane gamma 1.4 M 3.6",
+   "values": {
+    "area_ratio": 7.449785035725441,
+    "length": 34.04451142767653,
+    "throat_angle_deg": 30.037795834725447,
+    "cf_vac": 1.6236409989258038
+   }
+  },
+  {
+   "key": "round gamma 1.4 M 3.6",
+   "values": {
+    "area_ratio": 7.451213564113968,
+    "length": 12.914757851797047,
+    "throat_angle_deg": 14.547690977059194,
+    "cf_vac": 1.623713259450468
+   }
+  },
+  {
+   "key": "plane gamma 1.4 M 4.4",
+   "values": {
+    "area_ratio": 15.210556324081493,
+    "length": 81.08970669908753,
+    "throat_angle_deg": 35.345150660882865,
+    "cf_vac": 1.6745060879466616
+   }
+  },
+  {
+   "key": "round gamma 1.4 M 4.4",
+   "values": {
+    "area_ratio": 15.212466189219459,
+    "length": 21.699460326821818,
+    "throat_angle_deg": 17.53497449586135,
+    "cf_vac": 1.6745782046799436
+   }
+  }
+ ]
+}

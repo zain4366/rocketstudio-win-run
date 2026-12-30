@@ -125,6 +125,7 @@ class Build(_M):
     checklist: Checklist | None = None
     log: list[LogEntry] | None = Field(None, max_length=1000)
     iterations: list[Iteration] | None = Field(None, max_length=200)
+    liquid_engine: bool | None = None                                                  # LIQ-16 (T26): the liquid engine's dry-mass estimate counts in the budget
 
     @model_validator(mode="after")
     def _ids(self):
@@ -231,7 +232,19 @@ def assigned(design: dict, build: dict | None) -> dict[str, str]:
     return out
 
 
-def mass_budget(design: dict, ml_values: dict | None, build: dict | None = None) -> dict[str, Any]:
+ENGINE_LABEL = "rough estimate"
+
+
+def engine_part(build: dict | None, liquid: dict | None) -> dict[str, Any] | None:
+    """LIQ-16: the liquid engine's row of the mass budget, once the user has chosen it. `liquid`: the solved values of the liquid module."""
+    m = (liquid or {}).get("dry_mass") or {}
+    if not (build or {}).get("liquid_engine") or not m.get("total_kg"):
+        return None
+    return {"id": "liquid_engine", "name": f"Liquid engine ({ENGINE_LABEL})", "mass_kg": float(m["total_kg"]), "label": ENGINE_LABEL}
+
+
+def mass_budget(design: dict, ml_values: dict | None, build: dict | None = None, liquid: dict | None = None) -> dict[str, Any]:
+    """`liquid`: with the project's choice (build.liquid_engine) the engine's estimate is a part of the propulsion row. It is not in the rocket's flown mass."""
     rocket, places, masses, loose = _parts(design)
     link = mounts.link(design, ml_values)
     of = assigned({"rocket": rocket}, build)
@@ -246,6 +259,11 @@ def mass_budget(design: dict, ml_values: dict | None, build: dict | None = None)
         s = of[x["mount_id"]] if x["mount_id"] in own or "propulsion" not in rows else "propulsion"
         rows[s]["mass_kg"] += x["mass_kg"]
         rows[s]["parts"].append({"id": f"motor:{x['mount_id']}", "name": f"{x['class_designation'] or x['designation']} motor", "mass_kg": x["mass_kg"]})
+    eng = engine_part(build, liquid)
+    if eng:
+        s = "propulsion" if "propulsion" in rows else next(iter(rows))
+        rows[s]["mass_kg"] += eng["mass_kg"]
+        rows[s]["parts"].append(eng)
     total = sum(r["mass_kg"] for r in rows.values())
     for r in rows.values():
         r["predicted_kg"] = r["mass_kg"] * (1 + r["growth"])
@@ -256,7 +274,8 @@ def mass_budget(design: dict, ml_values: dict | None, build: dict | None = None)
     limit = ((build or {}).get("targets") or {}).get("mass_kg")
     allot = [r["allotted_kg"] for r in rows.values() if r["allotted_kg"] is not None]
     return {"rows": list(rows.values()), "mass_kg": total, "predicted_kg": pred, "growth_kg": pred - total, "target_kg": limit, "margin_kg": limit - pred if limit is not None else None,
-            "allotted_kg": sum(allot) if allot else None, "with_motor": bool(link["motors"])}
+            "allotted_kg": sum(allot) if allot else None, "with_motor": bool(link["motors"]),
+            **({"engine": eng} if eng else {})}
 
 
 # ================================================================================ impulse budget
@@ -394,10 +413,10 @@ def _heavier(design: dict, dm: float, x: float) -> dict:
     return d
 
 
-def record(design: dict, ml_values: dict | None, build: dict | None, limits: dict | None, launch: dict | None, date: str, name: str = "") -> dict[str, Any]:
+def record(design: dict, ml_values: dict | None, build: dict | None, limits: dict | None, launch: dict | None, date: str, name: str = "", liquid: dict | None = None) -> dict[str, Any]:
     """An iteration: the numbers of the design as it is, to be kept as they are."""
     m = margins(design, ml_values, build, limits, launch)
-    b = mass_budget(design, ml_values, build)
+    b = mass_budget(design, ml_values, build, liquid)
     by = {r["id"]: r for r in m["rows"]}
     link = mounts.link(design, ml_values)
     num = {"mass_kg": b["mass_kg"], "predicted_kg": b["predicted_kg"], "length_m": m["live"]["length_m"], "cg_x_m": m["live"]["cg_x_m"], "cp_x_m": m["live"]["cp_x_m"],
@@ -547,9 +566,9 @@ def steps(design: dict, build: dict | None = None) -> dict[str, Any]:
     return {"rows": rows, "done": sum(r["done"] for r in rows), "total": len(rows), "hidden": sum(s["id"] in hide for s in made)}
 
 
-def state(design: dict, ml_values: dict | None, build: dict | None, limits: dict | None, launch: dict | None) -> dict[str, Any]:
+def state(design: dict, ml_values: dict | None, build: dict | None, limits: dict | None, launch: dict | None, liquid: dict | None = None) -> dict[str, Any]:
     """Everything the Budgets and Parts & build pages show."""
-    return {"build": build or {}, "mass": mass_budget(design, ml_values, build), "impulse": impulse_budget(design, ml_values, build), "margins": margins(design, ml_values, build, limits, launch),
+    return {"build": build or {}, "mass": mass_budget(design, ml_values, build, liquid), "impulse": impulse_budget(design, ml_values, build), "margins": margins(design, ml_values, build, limits, launch),
             "parts": parts_list(design, ml_values, build), "checklist": steps(design, build)}
 
 
