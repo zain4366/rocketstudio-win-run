@@ -1,0 +1,25 @@
+{
+ "source": "github-windows",
+ "date": "2026-12-30T15:37:31",
+ "code_hash": "b1c81cb5e6b548c4af7a25575eda013a10f5bb3c951ff0fa0270d190d2f93f74",
+ "installer": "build/T2/installer/<APP_NAME>_0.5.0_x64-setup.exe",
+ "sha256": "9a9ce83857c35c2bc7822a5df0bbafbe6a277e069ee3d9e4a787032e42def79e",
+ "bytes": 84555263,
+ "install_dir": "D:\\a\\_temp\\w\\install",
+ "exe": "D:\\a\\_temp\\w\\install\\rocketstudio.exe",
+ "installed_date": "2026-12-30T15:37:31",
+ "fresh_folder": true,
+ "tc_snapshot": null,
+ "ci": {
+  "run_id": "52779371282",
+  "run_attempt": "1",
+  "job": "build",
+  "commit": "78cadf015533aabe33a0d9998124279e220203d9",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
