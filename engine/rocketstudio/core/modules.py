@@ -108,7 +108,8 @@ DECLARED: tuple[ModuleSpec, ...] = (
     ModuleSpec("thermo", "Propellants and thermochemistry (engine T1, page T7)", "T5"),
     ModuleSpec("solid", "Solid motor", "T8"),
     ModuleSpec("hybrid", "Hybrid motor", "T19", ("thermo",)),
-    ModuleSpec("liquid", "Liquid engine", "T26", ("thermo",)),
+    # T26: the engine has propellants of its own, as the solid motor: the Propellants page's point is another calculation (ADR-029 decision 33)
+    ModuleSpec("liquid", "Liquid engine", "T26"),
     ModuleSpec("nozzle", "Nozzle", "T9", (), _engine_source),
     ModuleSpec("test_data", "Test data", "T20"),
     ModuleSpec("motor_library", "Motor library: motor configurations", "T10", (), _library_sources),
@@ -137,7 +138,7 @@ DECLARED: tuple[ModuleSpec, ...] = (
 PROVIDERS: tuple[str, ...] = ("rocketstudio.propellants.module", "rocketstudio.solid.module", "rocketstudio.nozzle.module",
                               "rocketstudio.motors.module", "rocketstudio.design.module", "rocketstudio.aero.module",
                               "rocketstudio.flight.environment", "rocketstudio.recovery.module", "rocketstudio.flight.module",
-                              "rocketstudio.mc.module", "rocketstudio.hybrid.module",
+                              "rocketstudio.mc.module", "rocketstudio.hybrid.module", "rocketstudio.liquid.module",
                               "rocketstudio.testdata.module", "rocketstudio.structures.module")
 
 

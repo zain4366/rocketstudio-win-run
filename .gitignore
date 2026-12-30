@@ -16,3 +16,5 @@ results/*/logs/offline/*.txt
 results/T4/raw/dxdiag.txt
 # a ThrustCurve.org snapshot put here by hand for a dev run (the build ships build/thrustcurve_bundle); never committed
 data/motors/thrustcurve/
+# T27: the STEP and STL files that FreeCAD reads, written again by every run
+results/T27/logs/files/

@@ -50,6 +50,9 @@ Routes (T2, T6)
      /v1/testdata/erosion, /v1/testdata/apply-erosion
   -- T19: hybrid motor engine (t19.py): GET /v1/hybrid/defaults, laws, review; POST /v1/hybrid/law_curve, law_check, injector, n2o,
      inputs (solving: POST /v1/project/solve {module: "hybrid"})
+  -- T26: liquid engine (t26.py): GET /v1/liquid/options, defaults, view; POST /v1/liquid/inputs, evaluate, contour, heat, cycles, stability
+     (solving: POST /v1/project/solve {module: "liquid"})
+  -- T27: Liquid Engine page and the nozzle as a solid (t27.py): GET /v1/liquid/page; POST /v1/liquid/point, compare, dead-time, /v1/nozzle/scene
   -- T10: Motor Library and Online data (t10.py): /v1/motors/*, /v1/online/*, job kinds motors.import,
      motors.reindex; thrustcurve.download only from POST /v1/online/download (the Download button)
   -- T9: Solid Motor and Nozzle pages (t9.py): /v1/solid/*, /v1/nozzle/*, job kinds solid.simulate, solid.size
@@ -575,6 +578,10 @@ class Handler(BaseHTTPRequestHandler):
             from . import t7
             t7.handle(self, method, path)
             return None
+        if path.startswith(("/v1/liquid/", "/v1/nozzle/")):
+            from . import t27                    # T27: the liquid engine's page, the nozzle as a solid
+            if t27.handle(self, method, path):
+                return None
         if path.startswith(("/v1/solid/", "/v1/nozzle/")):
             from . import t9
             t9.handle(self, method, path)
@@ -591,6 +598,10 @@ class Handler(BaseHTTPRequestHandler):
         if path.startswith("/v1/hybrid/"):
             from . import t19                    # T19: hybrid motor engine
             t19.handle(self, method, path)
+            return None
+        if path.startswith("/v1/liquid/"):
+            from . import t26                    # T26: liquid engine
+            t26.handle(self, method, path, q)
             return None
         if path.startswith(("/v1/motors/", "/v1/online/")):
             from . import t10

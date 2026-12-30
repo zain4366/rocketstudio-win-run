@@ -1,0 +1,92 @@
+{
+ "id": "V-LIQ-05",
+ "title": "Published power balances of expander cycles: RL10A-3-3A cycle table, MIT 16.512 example",
+ "kind": "liquid_cycle_tables",
+ "reference_status": "available",
+ "equation": "turbine power = pump power; pump power = rho g H Q / eta; turbine work from the drive gas's own properties",
+ "tolerance": {
+  "relative": 0.05,
+  "source": "PLAN T26: a published cycle power-balance example <= 5 %"
+ },
+ "data": {
+  "rl10": {
+   "pc_Pa": 3278457.0,
+   "mdot_oxidizer_kg_s": 13.94797,
+   "mdot_fuel_kg_s": 2.794583,
+   "fuel_inlet_Pa": 187468.5,
+   "fuel_inlet_K": 21.44444,
+   "oxidizer_inlet_Pa": 275514.5,
+   "oxidizer_inlet_K": 97.05556,
+   "fuel_pump_1_efficiency": 0.5854,
+   "fuel_pump_2_efficiency": 0.5686,
+   "oxidizer_pump_efficiency": 0.6408,
+   "oxidizer_discharge_Pa": 4282334.0,
+   "interstage_Pa": 3687316.0,
+   "mdot_stage_1_kg_s": 2.775078,
+   "mdot_stage_2_kg_s": 2.758749,
+   "mdot_turbine_kg_s": 2.746955,
+   "turbine_efficiency": 0.7353,
+   "jacket_heat_W": 8138912.0,
+   "drop_discharge_to_jacket_Pa": 280616.6,
+   "drop_jacket_Pa": 1349304.0,
+   "drop_jacket_to_turbine_Pa": 117900.3,
+   "drop_turbine_to_chamber_Pa": 724639.0,
+   "drag_W": 7452.579
+  },
+  "rl10_published": {
+   "fuel_pump_1_W": {
+    "value": 240532.0,
+    "tol": 0.05
+   },
+   "fuel_pump_2_W": {
+    "value": 261101.1,
+    "tol": 0.05
+   },
+   "oxidizer_pump_W": {
+    "value": 78865.69,
+    "tol": 0.05
+   },
+   "turbine_W": {
+    "value": 587933.9,
+    "tol": 0.05
+   },
+   "turbine_work_J_kg": {
+    "value": 214038.5,
+    "tol": 0.05
+   },
+   "turbine_pressure_ratio": {
+    "value": 1.402,
+    "tol": 0.05
+   },
+   "turbine_exit_K": {
+    "value": 200.5,
+    "tol": 0.05
+   },
+   "fuel_pump_discharge_Pa": {
+    "value": 7358774.0,
+    "tol": 0.05
+   }
+  },
+  "mit": {
+   "of": 5.0,
+   "fuel_density_kg_m3": 69.0,
+   "oxidizer_density_kg_m3": 1140.0,
+   "turbine_inlet_K": 200.0,
+   "cp_J_kgK": 14600.0,
+   "gamma": 1.4,
+   "efficiency": 0.7,
+   "cooling_drop_over_injector": 0.2,
+   "tank_over_injector": 0.1
+  },
+  "mit_published": {
+   "injector_pressure_max_Pa": {
+    "value": 7903350.0,
+    "tol": 0.05
+   },
+   "turbine_pressure_ratio_at_max": {
+    "value": 2.68,
+    "tol": 0.05
+   }
+  }
+ }
+}

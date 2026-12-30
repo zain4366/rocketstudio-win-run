@@ -4,7 +4,10 @@
 //            Table 3-4), the wall to scale and its angle (UX-N1), Mach number and pressure along
 //            the axis (quasi-1D), Summerfield and Schmucker separation screening at sea level and
 //            chosen altitudes (UX-N2), thrust and Isp against altitude
-//   Export   the DXF entity list with units and point count, DXF and CSV export (UX-N3)
+//   3-D      the solved nozzle turned about its axis, with a section cut (T27; UX-N4, NOZ-05; nozzle_3d.js)
+//   Export   the DXF entity list with units and point count, DXF and CSV export (UX-N3), STEP and STL of the solid (T27; NOZ-06)
+// T27 adds two contours by the method of characteristics (truncated ideal, minimum length) and the liquid engine as the nozzle's owner:
+// throat and exit are then the engine's own and are only shown here.
 // Every number comes from rocketstudio.nozzle through GET /v1/nozzle/view (the solved module) or
 // POST /v1/nozzle/preview (contour only, while editing). The Summerfield screening is the same
 // call the solid motor makes (rocketstudio.nozzle.separation), so it agrees with its warning.
@@ -25,19 +28,28 @@ import { format, onUnits } from "../format.js";
 import { project, pageState, refresh, STATE_TEXT } from "../project.js";
 import { prefs } from "../prefs.js";
 import { nozzleSvg, entitySvg } from "./drawing.js";
+import { nozzleSolid } from "./nozzle_3d.js";
+import { facts } from "./liquid_tabs.js";
 import { clone, same, figureFrame, titleBlock, sourceRow, notCheckedBadge, seriesInUnit, exportButton, errText } from "./sheet.js";
 
-const TYPES = [["conical", "Cone"], ["bell", "Parabolic bell (Rao)"]];
+const TYPES = [["conical", "Cone"], ["bell", "Parabolic bell (Rao)"], ["tic", "Truncated ideal"], ["moc", "Minimum length"]];
+const CONTOUR = { conical: "cone", bell: "parabolic bell", tic: "truncated ideal contour", moc: "minimum-length nozzle" };
 const ANGLES = [["table", "From the table"], ["entered", "Entered"]];
 
 export function nozzlePage(id, p) {
   const inputsHost = h("div.inputs-stack");
-  const sheets = { Contour: h("div.sheet", { dataset: { tab: "Contour" } }), Export: h("div.sheet", { dataset: { tab: "Export" }, hidden: true }) };
-  const frame = pageFrame(id, { tabs: p.tabs, inputs: inputsHost, results: h("div.sheet-stack", Object.values(sheets)), onTab: (i, t) => showTab(t) });
+  const sheets = { Contour: h("div.sheet", { dataset: { tab: "Contour" } }), "3-D": null, Export: h("div.sheet", { dataset: { tab: "Export" }, hidden: true }) };
+  const solid = {};
+  const frame = pageFrame(id, { tabs: p.tabs, inputs: inputsHost, results: h("div.sheet-stack"), onTab: (i, t) => showTab(t) });
   const pg = { el: frame.el, frame, tab: p.tabs[0] };
   const stateRow = h("div.state-badges");
   frame.badgeRow.prepend(stateRow);
   const S = { defs: null, view: null, inp: null, hasModule: false, tab: "Contour", preview: null, exp: null, plots: [], seq: 0, perf: { preview_ms: [] } };
+  Object.assign(solid, nozzleSolid(S, { openContour: () => frame.setTab(0) }));
+  sheets["3-D"] = solid.sheet;
+  frame.el.querySelector(".sheet-stack").append(...Object.values(sheets));
+  S.solid = solid;
+  const owner = () => { const s = S.inp && S.inp.engine && S.inp.engine.source; return s === "solid" || s === "liquid" ? s : "standalone"; };
 
   // ------------------------------------------------------------------ project writes
   let commitSeq = 0;
@@ -60,32 +72,43 @@ export function nozzlePage(id, p) {
   // ------------------------------------------------------------------ input sheet
   function num(label, obj, key, quantity, extra = {}) {
     return numberInput({ label, quantity, value: obj ? obj[key] : null, inline: true, id: extra.id || `in-noz-${key}`, min: extra.min, max: extra.max,
-      units: extra.units, sig: extra.sig, linked: extra.linked,
+      units: extra.units, sig: extra.sig, linked: extra.linked, optional: !!extra.optional, auto: extra.auto, empty: extra.empty,
       tip: { definition: extra.tip || `Project input nozzle.${extra.path || key}; stored in SI`, source: extra.source || "project file" },
       onCommit: extra.onCommit || (async (v) => { obj[key] = v; await commit(`${label} changed`); preview(); }) });
   }
 
   function sourceCard() {
     const v = S.view;
-    const src = S.inp.engine && S.inp.engine.source === "solid" ? "solid" : "standalone";
-    const seg = segmented({ label: "Nozzle on", options: [["solid", "The solid motor"], ["standalone", "Its own (entered gas)"]], value: src, small: true,
+    const src = owner();
+    const seg = segmented({ label: "Nozzle on", options: [["solid", "The solid motor"], ["liquid", "The liquid engine"], ["standalone", "Its own (entered gas)"]], value: src, small: true,
       onChange: async (x) => {
         const keep = { contour: S.inp.contour, altitudes_m: S.inp.altitudes_m, curve: S.inp.curve };
-        S.inp = { ...clone(x === "solid" ? S.defs.with_motor : S.defs.standalone), ...clone(keep) };
+        if (x === "liquid") { S.defs = await api.get("/v1/nozzle/defaults"); keep.contour = src === "liquid" ? keep.contour : S.defs.with_engine.contour; }     // starts as the engine's own nozzle
+        S.inp = { ...clone({ solid: S.defs.with_motor, liquid: S.defs.with_engine, standalone: S.defs.standalone }[x]), ...clone(keep) };
         if (x === "standalone" && v && v.shared_geometry) S.inp.geometry = { ...S.inp.geometry, ...v.shared_geometry };
         renderInputs();
-        await commit(x === "solid" ? "Nozzle takes its gas and geometry from the solid motor" : "Nozzle on its own");
+        await commit(x === "standalone" ? "Nozzle on its own" : `Nozzle takes its gas and geometry from the ${x === "solid" ? "solid motor" : "liquid engine"}`);
         preview();
       } });
     const body = [h("div.field", h("span.field-label", "Source"), seg)];
     if (src === "solid" && v && !v.has_motor) body.push(banner("warning", "The project has no solid motor definition. Define one on the Solid Motor page, or use the nozzle on its own."));
     if (src === "solid" && v && v.motor_status && v.motor_status !== "solved") body.push(h("p.small.muted", `The solid motor is ${STATE_TEXT[v.motor_status] || v.motor_status}; solving the nozzle runs it first.`));
+    if (src === "liquid" && v && !v.has_engine) body.push(banner("warning", "The project has no liquid engine. Define one on the Liquid Engine page, or use the nozzle on its own."));
+    if (src === "liquid" && v && v.has_engine && v.engine_status !== "solved") body.push(h("p.small.muted", `The liquid engine is ${STATE_TEXT[v.engine_status] || v.engine_status}; solving the nozzle runs it first.`));
     return card({ title: "Gas and operating point", id: "card-noz-source", body });
   }
 
   function geometryCard() {
     const v = S.view || {};
     const own = v.geometry_owner || { module: "solid" };
+    if (owner() === "liquid") {                                             // T27: the engine's result, nothing to enter
+      const e = own.module === "liquid" ? v.shared_geometry : null;
+      return card({ title: "Geometry", id: "card-noz-geometry", subtitle: "the liquid engine's", body: [
+        e ? facts([{ id: "throat", title: "Throat diameter", value: e.throat_diameter_m, kind: "length" }, { id: "exit", title: "Exit diameter", value: e.exit_diameter_m, kind: "length" },
+          ...(S.inp.contour && S.inp.contour.type === "conical" ? [{ id: "angle", title: "Cone half angle", value: e.half_angle_rad, kind: "angle" }] : [])], "noz-engine-geometry")
+          : h("p.small.muted", "Known once the engine is solved."),
+        h("p.small.muted", "They follow from the engine's target and area ratio. ", h("a", { href: "#/liquid", id: "noz-open-engine" }, "Change them on the Liquid Engine page"))] });
+    }
     const cur = v.shared_geometry || (S.inp.geometry || {});
     const where = own.module === "solid" ? "solid motor inputs" : "nozzle inputs";
     const shared = `Kept once in the project (${where}): the Solid Motor page, this page and the Propellants loss inputs read the same values, and a change on any of them marks the others stale.`;
@@ -99,7 +122,8 @@ export function nozzlePage(id, p) {
 
   function contourCard() {
     const c = S.inp.contour = S.inp.contour || clone(S.defs.with_motor.contour);
-    const type = segmented({ label: "Contour", options: TYPES, value: c.type, small: true, onChange: async (x) => { c.type = x; renderInputs(); await commit(`Contour: ${x === "bell" ? "parabolic bell" : "cone"}`); preview(); } });
+    const byRays = c.type === "tic" || c.type === "moc";                    // T27: method of characteristics
+    const type = segmented({ label: "Contour", options: TYPES, value: c.type, small: true, onChange: async (x) => { c.type = x; renderInputs(); await commit(`Contour: ${CONTOUR[x]}`); preview(); } });
     const body = [h("div.field", h("span.field-label", "Type"), type)];
     if (c.type === "bell") {
       const entered = c.theta_n_rad !== null && c.theta_n_rad !== undefined;
@@ -120,15 +144,30 @@ export function nozzlePage(id, p) {
       const t = S.defs.table;
       body.push(h("p.small.muted", `Angles from ${t.source.split(":")[0]}, tabulated for area ratios ${t.area_ratios.join(", ")} and lengths ${t.length_fractions.map((f) => `${Math.round(100 * f)} %`).join(", ")}; outside that range the nearest tabulated angles are used and the result says so.`));
     }
+    if (c.type === "tic") {
+      const by = c.tic_design_mach ? "mach" : "length";
+      const mode = segmented({ label: "Length from", options: [["length", "A length"], ["mach", "The ideal nozzle's Mach"]], value: by, small: true, onChange: async (x) => {
+        const geo = (S.preview && S.preview.geometry) || (S.view && S.view.geometry) || {};
+        if (x === "mach") { c.tic_fraction = null; c.tic_design_mach = geo.design_mach || 4; } else { c.tic_design_mach = null; c.tic_fraction = null; }
+        renderInputs();
+        await commit(x === "mach" ? "Truncated ideal contour by its design Mach number" : "Truncated ideal contour by its length");
+        preview();
+      } });
+      body.push(h("div.field", h("span.field-label", "Given by"), mode), by === "mach"
+        ? num("Design Mach number", c, "tic_design_mach", "mach", { id: "in-noz-tic_design_mach", min: 1.01, max: 12, path: "contour.tic_design_mach", tip: "Exit Mach number of the ideal nozzle this one is cut from. Greater: shorter and wider at the exit angle" })
+        : num("Length, fraction of a 15° cone", c, "tic_fraction", "ratio", { id: "in-noz-tic_fraction", optional: true, auto: 1, min: 0.5, max: 4, path: "contour.tic_fraction", tip: "Length over the length of a 15 degree cone with the same throat and exit; left empty: 1" }));
+    }
+    if (byRays) body.push(h("p.small.muted", c.type === "tic" ? "An ideal nozzle for a greater Mach number, cut off at this exit: no shock inside, a small loss for the angle left at the exit."
+      : "The shortest wall that ends in parallel flow: it turns at a sharp corner in the throat. Longer than a bell; the exact case to compare with."));
     body.push(num("Upstream throat radius / throat radius", c, "upstream_radius_ratio", "ratio", { id: "in-noz-upstream_radius_ratio", min: 0.1, max: 10, path: "contour.upstream_radius_ratio" }),
-      num("Downstream throat radius / throat radius", c, "downstream_radius_ratio", "ratio", { id: "in-noz-downstream_radius_ratio", min: 0.05, max: 10, path: "contour.downstream_radius_ratio" }),
+      c.type === "moc" ? null : num("Downstream throat radius / throat radius", c, "downstream_radius_ratio", "ratio", { id: "in-noz-downstream_radius_ratio", min: 0.05, max: 10, path: "contour.downstream_radius_ratio" }),
       num("Convergent half angle", c, "convergent_half_angle_rad", "angle", { id: "in-noz-convergent_half_angle_rad", min: 0.087, max: 1.39, path: "contour.convergent_half_angle_rad" }),
       num("Points on the wall", c, "points", "ratio", { id: "in-noz-points", units: ["1"], sig: 3, min: 20, max: 4000, path: "contour.points" }));
-    return card({ title: "Contour", id: "card-noz-contour", body, getValues: () => c });
+    return card({ title: "Contour", id: "card-noz-contour", body: body.filter(Boolean), getValues: () => c });
   }
 
   function gasCard() {
-    if (S.inp.engine && S.inp.engine.source === "solid") return null;
+    if (owner() !== "standalone") return null;
     const gas = S.inp.gas = S.inp.gas || clone(S.defs.standalone.gas);
     return card({ title: "Gas", id: "card-noz-gas", body: [
       num("Ratio of specific heats", gas, "gamma", "ratio", { id: "in-noz-gamma", min: 1.02, max: 1.66, path: "gas.gamma" }),
@@ -164,7 +203,8 @@ export function nozzlePage(id, p) {
     const seq = ++pvSeq;
     const t0 = performance.now();
     let pv = null;
-    try { pv = await api.post("/v1/nozzle/preview", {}); } catch (e) { pv = { error: (e && e.info) || { message: String(e) } }; }
+    const known = (S.view && S.view.shared_geometry) || (S.inp && S.inp.geometry && S.hasModule);               // T27: nothing to draw from yet, so nothing is asked
+    if (known) try { pv = await api.post("/v1/nozzle/preview", {}); } catch (e) { pv = { error: (e && e.info) || { message: String(e) } }; }
     if (seq !== pvSeq) return;
     S.preview = pv;
     S.perf.preview_ms.push(performance.now() - t0);
@@ -182,17 +222,35 @@ export function nozzlePage(id, p) {
   const readout = h("div.section-readout", { "aria-live": "polite" }, h("span.muted", "Point at a station for its position and wall angle."));
   const angleFig = figureFrame("Wall angle and flow along the axis", null, "noz-profile-figure");
   const screenFig = figureFrame("Flow separation screening", null, "noz-screening-figure");
+  const mocFig = figureFrame("By the method of characteristics", null, "noz-moc-figure");
+  mocFig.el.hidden = true;
   const altFig = figureFrame("Thrust and Isp against altitude", null, "noz-altitude-figure");
   const warnFig = figureFrame("Warnings", null, "noz-warnings");
   const title = h("table.title-block", { "aria-label": "Title block" });
-  sheets.Contour.append(bannerHost, h("div.kpi-row.sheet-kpis.kpis-3", Object.values(kpis)), srcHost, tableHost, contourFig.el, angleFig.el, screenFig.el, altFig.el, warnFig.el, title);
+  sheets.Contour.append(bannerHost, h("div.kpi-row.sheet-kpis.kpis-3", Object.values(kpis)), srcHost, tableHost, contourFig.el, mocFig.el, angleFig.el, screenFig.el, altFig.el, warnFig.el, title);
+
+  const byRays = (g) => !!g && (g.type === "tic" || g.type === "moc");
+  /** T27: what the method of characteristics says about the wall. */
+  function drawMoc(g) {
+    mocFig.el.hidden = !byRays(g);
+    if (!byRays(g)) return;
+    const row = (id, title, value, kind, note) => ({ id, title, value, kind, note });
+    mocFig.body.replaceChildren(facts([row("design_mach", g.type === "tic" ? "Mach number of the ideal nozzle it is cut from" : "Mach number at the exit", g.design_mach, "mach"),
+      ...(g.type === "tic" ? [row("exit_wall_mach", "Mach number at the exit, on the wall", g.exit_wall_mach, "mach"), row("ideal_length", "Length of that ideal nozzle", g.ideal_length_m, "length")] : []),
+      row("length", "Length from the throat", g.length_m, "length"), row("fraction", "Length over a 15° cone's", g.length_fraction, "ratio"),
+      row("throat_angle", g.type === "moc" ? "Corner in the throat" : "Angle where the throat arc ends", g.theta_n_rad, "angle"), row("steepest", "Steepest wall angle", g.steepest_angle_rad, "angle"),
+      row("exit_angle", "Wall angle at the exit", g.theta_e_rad, "angle"), row("factor", "Thrust kept after divergence", g.divergence ? g.divergence.factor : null, "ratio"),
+      row("cf_vac", "Vacuum thrust coefficient of this wall", g.cf_vac, "ratio"), row("gamma", "Isentropic exponent used", g.gamma, "ratio")], "noz-moc-facts"),
+      h("p.small.muted", "Constant isentropic exponent, no friction, no boundary layer. The curves below stay quasi-1D."));
+  }
 
   function drawContour() {
     const solved = S.view && S.view.contour && S.view.status !== "absent";
     const src = (S.view && S.view.status === "solved") ? S.view : (S.preview && !S.preview.error ? S.preview : (solved ? S.view : null));
+    drawMoc(src && src.geometry);
     if (!src) {
       const e = S.preview && S.preview.error;
-      contourFig.body.replaceChildren(e ? banner("warning", `${e.message}${e.fix ? `. Fix: ${e.fix}` : ""}`) : emptyState({ iconName: "cone", text: "Enter a throat and an exit diameter to draw the contour." }));
+      contourFig.body.replaceChildren(e ? banner("warning", `${e.message}${e.fix ? `. Fix: ${e.fix}` : ""}`) : emptyState({ iconName: "cone", text: owner() === "liquid" ? "Solve to draw the nozzle of the liquid engine." : "Enter a throat and an exit diameter to draw the contour." }));
       return;
     }
     const g = src.geometry;
@@ -202,7 +260,7 @@ export function nozzlePage(id, p) {
     };
     const fromPreview = src === S.preview && !(S.view && S.view.status === "solved");
     contourFig.body.replaceChildren(h("div.drawing-frame", nozzleSvg(src.contour, g, { onStation: show })), readout,
-      h("p.small.muted", `${g.type === "bell" ? `Parabolic bell, ${Math.round(100 * g.length_fraction)} % of a 15° cone; angles ${g.angles_from || "entered"}.` : "Cone with circular throat arcs."} `
+      h("p.small.muted", `${byRays(g) ? `${CONTOUR[g.type][0].toUpperCase()}${CONTOUR[g.type].slice(1)}. ` : g.type === "bell" ? `Parabolic bell, ${Math.round(100 * g.length_fraction)} % of a 15° cone; angles ${g.angles_from || "entered"}.` : "Cone with circular throat arcs."} `
         + `Correction factor for divergence ${g.divergence && g.divergence.factor !== null ? g.divergence.factor.toFixed(4) : "not tabulated"} (${g.divergence ? g.divergence.basis : ""}).`
         + (fromPreview ? " Drawn from the inputs as they are now (not solved yet)." : "")),
       ...((src.warnings || []).length && fromPreview ? [banner("warning", src.warnings.join(" "))] : []));
@@ -234,7 +292,7 @@ export function nozzlePage(id, p) {
       series: [{ label: "Isp", values: I.arrays[0], role: "current" }], height: 200, syncKey: "noz-alt", filename: "nozzle_isp_altitude.csv" });
     S.plots = [pAngle, pMach, pP, pF, pI];
     angleFig.body.replaceChildren(pAngle, pMach, pP, h("p.small.muted", `${v.operating.exit_mach_basis}; gamma ${Number(v.operating.gamma).toPrecision(4)}.`));
-    altFig.body.replaceChildren(pF, pI, h("p.small.muted", `${v.altitude.note}. Burn averages of the ${v.source === "solid" ? "solid motor" : "entered gas"}.`));
+    altFig.body.replaceChildren(pF, pI, h("p.small.muted", `${v.altitude.note}. ${v.source === "liquid" ? "At the liquid engine's design point." : `Burn averages of the ${v.source === "solid" ? "solid motor" : "entered gas"}.`}`));
   }
 
   async function renderScreening(v) {
@@ -247,17 +305,17 @@ export function nozzlePage(id, p) {
     };
     const rows = await Promise.all(sc.rows.map(async (r) => {
       const [alt, pa] = await Promise.all([format({ value: r.altitude_m, kind: "altitude" }), format({ value: r.pa_Pa, kind: "pressure" })]);
-      const flag = (c) => (r.criteria[c].separates ? "separation likely" : "no");
+      const flag = (c) => (r.criteria[c].separates ? "likely" : "no");
       return { altitude: r.label || alt.text, pa: pa.text, pe_pa: r.pe_over_pa, pe_min: r.pe_min_over_pa, expansion: r.expansion, summerfield: flag("summerfield"),
-        schmucker: `${flag("schmucker")} (p_sep/pa ${Number(r.criteria.schmucker.p_sep_over_pa).toPrecision(3)})` };
+        schmucker: `${flag("schmucker")} (${Number(r.criteria.schmucker.p_sep_over_pa).toPrecision(3)})` };
     }));
     const m = sc.motor;
     screenFig.body.replaceChildren(h("div.screen-labels", labelBtn("summerfield"), labelBtn("schmucker")),
       dataTable({ id: "noz-screening-table", label: "Separation screening at sea level and the chosen altitudes", height: 60 + 34 * rows.length, filename: "nozzle_screening.csv",
-        columns: [{ key: "altitude", label: "Altitude", width: 105 }, { key: "pa", label: "Ambient", width: 120 }, { key: "pe_pa", label: "pe / pa, mean", numeric: true, sig: 3, width: 120 },
-          { key: "pe_min", label: "pe / pa, low", numeric: true, sig: 3, width: 115 }, { key: "expansion", label: "Expansion", width: 140 },
-          { key: "summerfield", label: "Summerfield", width: 150 }, { key: "schmucker", label: "Schmucker", width: 250 }], rows }),
-      h("p.small.muted", `Summerfield flags pe < ${sc.ratio} pa; Schmucker flags pe below its p_sep/pa. Exit pressure used: ${sc.exit_pressure_used}. Both are screening criteria for where separation may start, not a separation model.`),
+        columns: [{ key: "altitude", label: "Altitude", width: 90 }, { key: "pa", label: "Ambient", width: 104 }, { key: "pe_pa", label: "pe/pa", numeric: true, sig: 3, width: 84 },
+          { key: "pe_min", label: "pe/pa low", numeric: true, sig: 3, width: 106 }, { key: "expansion", label: "Expansion", width: 120 },
+          { key: "summerfield", label: "Summerfield", width: 120 }, { key: "schmucker", label: "Schmucker", width: 116 }], rows }),                               // fits the smallest window (T27)
+      h("p.small.muted", `Separation from the wall by two criteria: Summerfield flags pe < ${sc.ratio} pa; Schmucker flags pe below its p_sep/pa (in brackets). ${sc.motor ? "pe/pa: mean over the burn, and its lowest. " : ""}Exit pressure used: ${sc.exit_pressure_used}. Both are screening criteria for where separation may start, not a separation model.`),
       m ? h("p.small", { id: "noz-motor-agreement" }, h("strong", "Solid motor: "), `${m.flag ? "separation likely" : "not flagged"} at its ambient pressure; ${m.agrees ? "agrees with" : "DIFFERS from"} the motor's own warning. ${m.note}`) : "");
   }
 
@@ -275,6 +333,8 @@ export function nozzlePage(id, p) {
     if (v.stale) bannerHost.append(banner("warning", "Inputs changed since this result was computed (here, on the Solid Motor page or in the shared geometry). It is dimmed until you solve again.",
       { action: "Why?", onAction: () => openDrawer("warnings", warningsPanel({ warnings: (v.why_stale || []).map((w) => ({ severity: "note", what: w, why: "stale graph" })) })) }));
     if (v.error) bannerHost.append(banner("error", `${v.error.message}${v.error.why ? ` (${v.error.why})` : ""}${v.error.fix ? `. Fix: ${v.error.fix}` : ""}`));
+    if (v.engine_note) bannerHost.append(h("div", { id: "noz-engine-note" }, banner("info", v.engine_note)));                                     // T27
+    kpis.pe.querySelector(".kpi-label").textContent = v.source === "liquid" ? "Exit pressure" : "Exit pressure, burn average";
     const t = v.table;
     const bell = (S.inp && S.inp.contour && S.inp.contour.type === "bell") || (v.geometry && v.geometry.type === "bell");
     tableHost.replaceChildren(t.verified || !bell ? "" : notCheckedBadge({ item: "rao table", title: "Bell angles table not checked at the printed source",
@@ -325,6 +385,7 @@ export function nozzlePage(id, p) {
       h("table.title-block", { "aria-label": "Title block" }, titleBlock([["Project", (st && st.name) || "Untitled"], ["Drawing", "Nozzle contour"], ["Units", "mm in the file"],
         ["State", STATE_TEXT[ex.status] || ex.status], ["Revision", st ? `r${st.revision}` : "—"], ["Credibility", "ESTIMATE"]]).firstChild)].filter(Boolean));
     sheets.Export.replaceChildren(fig.el);
+    solid.show("Export", sheets.Export);
   }
 
   // ------------------------------------------------------------------ state
@@ -335,20 +396,20 @@ export function nozzlePage(id, p) {
     const stale = (st && ((st.modules.nozzle || {}).why || []).map((w) => ({ severity: "note", what: `nozzle: ${w}`, why: "the stale graph compares the inputs a result used with the inputs now" }))) || [];
     const own = ((S.view && S.view.warnings) || []).map((w) => ({ severity: "warning", what: w, why: "reported by the nozzle solver" }));
     stateRow.append(pageWarnings(id, own.length + stale.length, () => openDrawer("warnings", warningsPanel({ warnings: [...own, ...stale],
-      methods: ["Cone, or parabolic bell from Sutton and Biblarz Table 3-4 angles", "Quasi-1D isentropic flow at constant gamma", "Summerfield and Schmucker separation screening"],
-      leftOut: ["method of characteristics contour", "boundary layer", "shock position after separation", "2-D flow (Flowfield page, T29)"] }))));
+      methods: ["Cone, or parabolic bell from Sutton and Biblarz Table 3-4 angles", "Truncated ideal and minimum-length walls by the method of characteristics", "Quasi-1D isentropic flow at constant gamma", "Summerfield and Schmucker separation screening"],
+      leftOut: ["boundary layer", "shock position after separation", "2-D flow (Flowfield page, T29)"] }))));
     frame.el.querySelector(".results").classList.toggle("stale", s === "stale");
   }
 
   let lastKey = "";
   async function onState(st) {
     if (!S.defs || !st) return;
-    const key = `${st.revision}|${(st.modules.nozzle || {}).status}|${(st.modules.solid || {}).status}`;
+    const key = `${st.revision}|${(st.modules.nozzle || {}).status}|${(st.modules.solid || {}).status}|${(st.modules.liquid || {}).status}`;
     if (key !== lastKey) {
       lastKey = key;
       try { S.view = await api.get("/v1/nozzle/view"); } catch (e) { S.view = null; }
       if (!S.view) return;
-      const next = S.view.inputs ? clone(S.view.inputs) : (S.inp && !S.hasModule ? S.inp : clone(S.view.has_motor ? S.defs.with_motor : S.defs.standalone));
+      const next = S.view.inputs ? clone(S.view.inputs) : (S.inp && !S.hasModule ? S.inp : clone(S.view.has_motor ? S.defs.with_motor : S.view.has_engine ? (S.defs = await api.get("/v1/nozzle/defaults")).with_engine : S.defs.standalone));
       S.hasModule = !!S.view.inputs;
       const changed = !same(next, S.inp);
       if (changed) S.inp = next;            // keep the object the cards write into unless the project changed
@@ -356,7 +417,7 @@ export function nozzlePage(id, p) {
       else if (!inputsHost.contains(document.activeElement)) renderInputs();   // shared geometry may have changed
       if (S.view.status !== "solved") await preview();
       renderContourSheet();
-      if (S.tab === "Export") await renderExport();
+      if (S.tab === "Export") await renderExport(); else if (S.tab === "3-D") solid.update();
     }
     renderBadges(st);
     renderTopbar();
@@ -366,7 +427,7 @@ export function nozzlePage(id, p) {
     S.tab = t;
     pg.tab = t;
     for (const [n, el] of Object.entries(sheets)) el.hidden = n !== t;
-    if (t === "Export") renderExport();
+    if (t === "Export") { solid.show(t); renderExport(); } else solid.show(t);
     renderBadges(project.status);
   }
 
@@ -375,8 +436,9 @@ export function nozzlePage(id, p) {
     const st = pageState(p.modules);
     const text = st === "stale" ? "Solve again" : "Solve";
     if (S.inp.engine && S.inp.engine.source === "solid" && S.view && !S.view.has_motor) return { text, disabled: true, reason: "No solid motor in the project: define one or use the nozzle on its own" };
+    if (owner() === "liquid" && S.view && !S.view.has_engine) return { text, disabled: true, reason: "No liquid engine in the project: define one or use the nozzle on its own" };
     const eng = shell.engines.thermo;
-    if (eng && eng.state === "starting" && S.inp.engine && S.inp.engine.source === "solid") return { text: "starting…", disabled: true, reason: "Thermochemistry is starting" };
+    if (eng && eng.state === "starting" && owner() !== "standalone") return { text: "starting…", disabled: true, reason: "Thermochemistry is starting" };
     return { text, run: async () => {
       if (!S.hasModule && !(await commit("Nozzle added to the project"))) throw new Error("the nozzle inputs were not accepted");
       return jobs.start("project.solve", { module: "nozzle" }, "/v1/project/solve");
