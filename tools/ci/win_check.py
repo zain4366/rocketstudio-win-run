@@ -1,4 +1,4 @@
-"""The checks of tasks 1 to 25 that need Windows, on GitHub's own machines: every measurement that verify_T2 to verify_T25 read and that the laptop
+"""The checks of tasks 1 to 28 that need Windows, on GitHub's own machines: every measurement that verify_T2 to verify_T28 read and that the laptop
 did not make on this code, the installer build, the page runs in the installed app, the network captures, the first launch, the clean install and
 the unit suite. Called by tools/ci/public/win-check.yml in the public repository the owner made for these jobs (ADR-023).
 
@@ -43,16 +43,29 @@ STAGES = {"3": ("env", "analytic", "validation", "set", "timing", "report"), "5"
           "9": ("env", "engine"), "10": ("env", "engine"), "11": ("env", "engine", "compare"), "12": ("env", "engine", "compare"), "13": ("env", "engine"),
           "14": ("env", "engine"), "15": ("env", "engine"), "16": ("env", "engine"), "17": ("env", "fixtures", "engine"), "18": ("env", "engine", "upstream"),
           "19": ("env", "golden", "engine"), "20": ("env", "engine"), "21": ("env", "golden", "engine"), "22": ("env", "engine"), "23": ("env",), "24": ("env",), "25": ("env",),
-          "21a": ("env",), "23a": ("env",), "24a": ("env",)}
+          "21a": ("env",), "23a": ("env",), "24a": ("env",), "26": ("env",), "27": ("env",), "28": ("env",)}
 T2_FOLDER = Path(r"D:\rocket\install\T2")          # where run_T2.ps1's own stages install the app and look for it
 T24_PARTS = ("roundtrip", "fidelity", "hostile", "meshes", "scene3d", "fin_files", "templates", "aids", "clusters", "budgets", "bom", "stale", "api")
 NOTEBOOK = "engine/requirements-notebook.txt"          # T25 (API-02): pandas, for the tests and T25's measurement; never in the build's environment
 MINUTES = {"timing": 40, "engine": 60, "upstream": 40}
+# T28: Dawn, the WebGPU of Chromium, for Node. These machines have no graphics card: Windows' own software adapter does the arithmetic, and WebView2
+# draws and calculates with the software adapter that it brings along (its switches, as in the page run of tools/run_T28.py)
+DAWN = "webgpu@0.6.2"
+T28_FLOWS = ("sod", "nozzle_q1d", "normal_shock", "wedge", "as_t4", "f32_f64", "couette", "memory")          # the known flows that take minutes here; all of them run in the cloud
+WEBGPU = "--enable-unsafe-webgpu --use-webgpu-adapter=swiftshader --enable-unsafe-swiftshader --ignore-gpu-blocklist"
+
+
+def dawn(j: C.Job) -> dict:
+    d = j.work / "dawn"
+    if not d.is_dir():
+        d.mkdir()
+        j.run("dawn", ["cmd", "/c", "npm", "install", "--prefix", d, "--no-audit", "--no-fund", DAWN], 10)
+    return {"DAWN_NODE": str(d)}
 
 
 def label(j: C.Job) -> None:
     """This machine's own label for every task, and T21 at the laptop's sizes."""
-    j.env.update({f"ROCKET_T{n}_SOURCE": M.GITHUB["laptop"] for n in (*range(8, 26), "21A", "23A", "24A")}, ROCKET_T21_FULL="1",
+    j.env.update({f"ROCKET_T{n}_SOURCE": M.GITHUB["laptop"] for n in (*range(8, 29), "21A", "23A", "24A")}, ROCKET_T21_FULL="1",
                  PYTHONFAULTHANDLER="1")          # a crash of Python itself names its place in the step's log
 
 
@@ -145,6 +158,17 @@ def measure(j: C.Job, tasks: list[str]) -> None:
         if t == "24a":
             with libraries_choose(j):
                 j.python("T24a_engine", ["tools/run_T24a.py", "engine"], 20, env={"ROCKET_BEFORE_ENGINE": str(ROOT / "before" / "T24a.tar")})
+        if t == "26":
+            # its golden cases and "unchanged" (Z1) are compared at 1e-9 and to the last digit, so with the laptop's maths path
+            j.python("T26_engine", ["tools/run_T26.py", "engine"], 20, env={"ROCKET_BEFORE_ENGINE": str(ROOT / "before" / "T26.tar")})
+            j.python("T26_report", ["tools/run_T26.py", "report"], 5)
+        if t == "27":
+            # as T26: "unchanged" (Z1) to the last digit. The STEP files are read by FreeCAD in the cloud, not here
+            j.python("T27_engine", ["tools/run_T27.py", "engine"], 20, env={"ROCKET_BEFORE_ENGINE": str(ROOT / "before" / "T27.tar")})
+        if t == "28":
+            # as T27; then the known flows through the app's own kernels on this machine's adapter, two at a time on four processors
+            j.python("T28_engine", ["tools/run_T28.py", "engine"], 30, env={"ROCKET_BEFORE_ENGINE": str(ROOT / "before" / "T28.tar")})
+            j.python("T28_flow", ["tools/run_T28.py", "flow", *T28_FLOWS], 60, env=dawn(j) | {"ROCKET_T28_AT_ONCE": "2"})
 
 
 def repeat(j: C.Job, tasks: list[str]) -> None:
@@ -219,6 +243,12 @@ def installed(j: C.Job) -> bool:
     return ready == [True]
 
 
+def packaged(j: C.Job) -> None:
+    """The four starting engines of the Liquid Engine page solved by the installed program itself, every number against the source on this machine."""
+    if installed(j):
+        j.python("T26_packaged", ["tools/t26/packaged.py", next((j.work / "install").rglob("rocketstudio-sidecar.exe"))], 15, ("pip", "install"))
+
+
 def pages(j: C.Job, tasks: list[str]) -> None:
     if not installed(j):
         return
@@ -226,18 +256,21 @@ def pages(j: C.Job, tasks: list[str]) -> None:
         j.ps("T6_env", "tools/run_T6.ps1", ["-Stage", "env", "-Venv", j.venv], 5, ("pip",))
         j.python("T10_installer", ["tools/run_T10.py", "installer"], 5, ("pip", "install"))
     for t in tasks:
-        if t in ("21", "22", "23", "24", "25", "21a", "24a"):
+        if t in ("21", "22", "23", "24", "25", "21a", "24a", "27"):
             j.python(f"e2edata_T{t}", [f"tools/run_T{t}.py", "e2edata"], 5)
         env = user_data(j, f"T{t}")
         if t == "23a":          # its made-up motors and weather go into this user's data folder
             j.python("e2edata_T23a", ["tools/run_T23a.py", "e2edata"], 10, env=env)
+        if t == "28":          # one flow field that ran to its end, and WebGPU in the installed app
+            j.python("e2edata_T28", ["tools/run_T28.py", "e2edata"], 30, env=dawn(j))
+            env["WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS"] = WEBGPU
         if t == "10":
             # its page shows a downloaded motor's licence and source; the laptop's library has motors from the app's own Download button
             j.python("T10_motors", ["tools/ci/win_library.py", env["ROCKETSTUDIO_USER_DATA"]], 20)
             user_data(j, "T10")          # and Online data off again
         with libraries_choose(j, t == "21"):
             j.ps(f"page_T{t}", "tools/run_T6.ps1", ["-Stage", "e2e", "-Venv", j.venv, "-E2EScript", f"tools\\t{t}\\e2e_T{t}.cjs", "-E2EOutDir", f"results\\T{t}"],
-                 35, ("pip", "install"), env=env)
+                 60 if t == "28" else 35, ("pip", "install"), env=env)
         if j.steps[-1]["exit"] != 0:          # what the app itself logged, for the fault
             for f in sorted((Path(os.environ["LOCALAPPDATA"]) / "dev.rocketstudio.desktop" / "logs").glob("*")):
                 if f.is_file() and f.stat().st_size < 5e6:
@@ -334,7 +367,7 @@ def collect(j: C.Job, dest: Path) -> None:
 
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    jobs = {"tests": tests, "measure": measure, "repeat": repeat, "openmotor": openmotor, "build": build, "pages": pages, "capture": capture, "launches": launches, "clean": clean}
+    jobs = {"tests": tests, "measure": measure, "repeat": repeat, "openmotor": openmotor, "build": build, "pages": pages, "capture": capture, "launches": launches, "clean": clean, "packaged": packaged}
     ap = argparse.ArgumentParser()
     ap.add_argument("job", choices=sorted(jobs))
     ap.add_argument("--work", type=Path, required=True)
