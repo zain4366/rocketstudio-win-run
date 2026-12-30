@@ -28,6 +28,7 @@ SERIES: dict[str, dict[str, str]] = {
     "flight": {"time": "series.vars"},
     "solid": {"time": "nominal.curves", "burnback": "geometry.burnback"},
     "hybrid": {"time": "nominal.curves"},
+    "liquid": {"wall": "contour", "heat": "cooling.flux.curves", "jacket": "cooling.jacket.curves"},
     "nozzle": {"wall": "contour", "profile": "profile", "altitude": "altitude"},
     "aero": {"drag": "drag.power_off", "drag_burning": "drag.power_on"},
     "environment": {"profile": "profile"},
