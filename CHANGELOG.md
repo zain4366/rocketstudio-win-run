@@ -2,7 +2,26 @@
 
 All notable changes to the app are recorded here, newest first. Format: one section per release slice or task merge; task IDs in brackets.
 
-## v0.5.0 (release candidate; the tag is made at Gate G3)
+## Next version
+
+### Added
+- [T27] Liquid Engine page (UX-L1 to UX-L7, LIQ-17): six tabs. Define: propellants, chamber pressure and one of five targets on the left; the engine drawn to scale with its dimensions, headline numbers and how the solve went on the right. Injector, Feed (the pressure budget as a waterfall), Thermal, Cycle (five pump cycles with power balance, flow diagram and a comparison) and Stability (acoustic modes, chugging with a dead time to try, dry mass). Every estimate says so. The cooling jacket's pressure drop is marked "not validated" wherever it is shown.
+- [T27] Two nozzle contours by the method of characteristics (NOZ-01): truncated ideal and minimum length, compared with two published nozzles. The Nozzle page can take throat, exit and gas from the liquid engine.
+- [T27] The nozzle in 3-D with a section cut (NOZ-05, UX-N4), saved as STEP for CAD or STL for printing (NOZ-06): the inside as one body, or a wall of a thickness you choose, with or without the chamber.
+- [T27] Two example engines with tutorials (SH-09): oxygen and kerosene fed by pressure (5 kN), and the class of the lunar module's ascent engine from NASA's published numbers. "Design a liquid engine" on the start page works.
+- [T27] `tools/run_T27.py`, `tools/run_T27.ps1`, `tools/verify_T27.py`, `tools/t27/`, `GET /v1/liquid/page`, `/v1/liquid/point`, `/targets`, `/compare`, `/dead-time`, `/v1/nozzle/scene`, validation cases V-MOC-01 to V-MOC-03.
+- [T26] Liquid engines, the calculation (LIQ-01 to 08, 10, 14, 15): from the propellants, a chamber pressure and one target (thrust, flow, throat, injector area or tank pressure) the whole engine: performance, chamber and nozzle contour, six kinds of injector, lines and valves, tanks with their walls, pressurant and blowdown, heat flux, a regenerative jacket, an ablative wall and film cooling. The chamber, the injector and the feed are solved together, and an engine that does not settle says so and shows no numbers. The pages come with T27; until then it is there for the command line, the reports, the agent server and the program interface.
+- [T26] Pump cycles (LIQ-17): gas generator, two expanders, staged combustion and electric pumps, each balanced or refused with the chamber pressure up to which it would balance. Label: "screening: not turbomachinery design".
+- [T26] Stability screening (LIQ-12) for liquid engines and hybrid motors: acoustic modes, chugging against the injector's pressure drop, and lines in tune with the chamber. The dry mass of the engine (LIQ-16), a rough estimate, counts in the mass budget when you choose so.
+- [T26] The Nozzle module can take its throat, exit and gas from the liquid engine; the combined review has a liquid engine section with drawing, tables and sources.
+- [T26] `tools/run_T26.py`, `tools/run_T26.ps1`, `tools/verify_T26.py`, `tools/t26/`, routes under `/v1/liquid`, validation cases V-LIQ-01 to V-LIQ-07 (Apollo lunar module ascent engine, NASA SP-125, RL10A-3-3A, a NASA Lewis cooled chamber, J-2 and F-1).
+
+### Fixed
+- [T27] Rocket Designer: the button that turns the section cut round had no picture on it.
+- [T27] Nozzle page: the table of the separation screening fits its box, also in the smallest window.
+- [T27] Nozzle page: opened once without a motor, it kept "its own gas" when a project with a motor or an engine was opened after it.
+
+## v0.5.0 (2026-12-25, Gate G3)
 
 ### Added
 - [T23a] Motor finder (MOT-05, UX-ML4): every motor of the library that fits your rocket, flown in it and ranked by apogee, rail-exit speed, thrust-to-weight, Mach number or delay, with filters for class, certification, availability, maker and "passes the safety checks". One click puts a motor into the rocket.
@@ -82,8 +101,9 @@ All notable changes to the app are recorded here, newest first. Format: one sect
 - **FR-T15-01 (open)** and **FR-T17-01 (open):** as in v0.1.0, see its known issues below.
 - **FR-T19-02 (open):** the N2O blowdown's tank pressure differs from Zilliac and Karabeyoglu's published test 1 by more than the 10 % check (verify_T19 B1) in the early pressure dip and in the vapour phase, which an equilibrium tank model does not capture (ADR-019). A non-equilibrium tank model is in the backlog.
 - **FR-T20-01 (open):** the reduction of a real static fire is not compared with published totals (verify_T20 R1): no source with a trace and its own totals was found that may be cited and used (ADR-020). The reduction is checked on synthetic and measured curves instead.
+- **Two checks by hand (open):** a printed fin template has not been measured with a ruler yet (verify_T24 P2; in the PDF the 100 mm bar is right to 0.01 mm). The final installer has not been run in a second Windows account (verify_T18 C1, M2): a clean install on GitHub's Windows machine and a first start on the owner's laptop without any app data stand in for it (ADR-018, amendment).
 
-## v0.1.0 (release candidate; the tag is made at Gate G2)
+## v0.1.0 (2026-12-23, Gate G2)
 
 v0.1 is the first release slice (PLAN 10, KICKOFF Part G): solid-motor rocketry from propellant to fly day, fully offline on Windows.
 
