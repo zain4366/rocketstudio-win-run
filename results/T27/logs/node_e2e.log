@@ -1,0 +1,15 @@
+15:39:12 -- switch
+15:39:46 -- inputs
+15:40:25 -- define
+15:40:32 -- tabs
+15:40:47 -- cycle
+15:41:07 -- nozzle
+15:41:29 -- examples
+15:41:42 -- windows
+15:42:13 -- contrast
+15:42:26 contrast dark: 1029 texts, worst text 5.21 (liquid/Define: button.seg "Full"), worst line 3.41 (liquid/Injector: select#in-liquid-injector-oxidizer-by.text-field "DropHolesArea")
+15:42:38 contrast light: 1029 texts, worst text 5.17 (liquid/Define: button.seg "Full"), worst line 3.47 (nozzle/Export: button#noz-export-dxf.btn.small "Nozzle contour (DXF)")
+15:42:50 contrast hc-dark: 1029 texts, worst text 8.00 (liquid/Define: button.seg "Full"), worst line 7.02 (liquid/Injector: button.seg "Like doublet")
+15:43:01 contrast hc-light: 1029 texts, worst text 6.63 (liquid/Define: span "Solved"), worst line 7.35 (liquid/Injector: button.seg "Like doublet")
+15:43:01 -- keyboard
+15:43:18 e2e_T27: 94 assertions, 0 failed; features failed: none; 0 console errors, 0 stray words, 0 external requests

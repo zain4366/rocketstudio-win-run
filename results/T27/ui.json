@@ -1,0 +1,2003 @@
+{
+ "source": "github-windows-webview2",
+ "code_hash": "e23796b52adbee571937f88f09ea0a77a7827256df9ff1645e55dca312267830",
+ "date": "2026-12-30T15:39:10.260Z",
+ "ids": {
+  "UX-L1": [
+   {
+    "name": "before the first solve every tab has an empty state with a button (UX-P4)",
+    "ok": true,
+    "detail": [
+     [
+      "Define",
+      [
+       "Solve"
+      ]
+     ],
+     [
+      "Injector",
+      [
+       "Solve"
+      ]
+     ],
+     [
+      "Feed",
+      [
+       "Solve"
+      ]
+     ],
+     [
+      "Thermal",
+      [
+       "Solve"
+      ]
+     ],
+     [
+      "Cycle",
+      [
+       "Solve"
+      ]
+     ],
+     [
+      "Stability",
+      [
+       "Solve"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "a card for the operating point, the target, chamber, injector, feed system and nozzle",
+    "ok": true
+   },
+   {
+    "name": "one press fills the page with an engine that solves",
+    "ok": true,
+    "detail": {
+     "got": {
+      "kind": "vacuum_thrust",
+      "value": 5000
+     },
+     "want": {
+      "kind": "vacuum_thrust",
+      "value": 5000
+     }
+    }
+   },
+   {
+    "name": "the Solve button solves the engine",
+    "ok": true,
+    "detail": {
+     "st": "solved"
+    }
+   },
+   {
+    "name": "the other four quantities are shown beside the target",
+    "ok": true,
+    "detail": [
+     [
+      "vacuum_thrust",
+      "5,000 N\nasked"
+     ],
+     [
+      "mass_flow",
+      "1.983 kg/s"
+     ],
+     [
+      "throat_diameter",
+      "45.58 mm"
+     ],
+     [
+      "injector",
+      "50.93 mm²"
+     ],
+     [
+      "tank_pressure",
+      "2.486 MPa"
+     ]
+    ]
+   },
+   {
+    "name": "thrust, mass flow, throat, injector and tank pressure each size the same engine",
+    "ok": true,
+    "detail": {
+     "engineWas": 5000,
+     "five": {
+      "vacuum_thrust": {
+       "label": "Thrust",
+       "kind": "vacuum_thrust",
+       "value": 5000,
+       "thrust": 5000
+      },
+      "mass_flow": {
+       "label": "Mass flow",
+       "kind": "mass_flow",
+       "value": 1.9829537277246239,
+       "thrust": 5000
+      },
+      "throat_diameter": {
+       "label": "Throat ⌀",
+       "kind": "throat_diameter",
+       "value": 0.045579824521413174,
+       "thrust": 5000.000000000001
+      },
+      "injector": {
+       "label": "Injector",
+       "kind": "injector",
+       "value": 5.0929835398476015e-05,
+       "thrust": 5000.000000000001
+      },
+      "tank_pressure": {
+       "label": "Tank pressure",
+       "kind": "tank_pressure",
+       "value": 2485697.47978499,
+       "thrust": 4999.999999999998
+      }
+     }
+    }
+   },
+   {
+    "name": "every injector element has a small diagram and can be picked",
+    "ok": true,
+    "detail": [
+     {
+      "id": "doublet",
+      "drawn": 6,
+      "name": "Unlike doublet"
+     },
+     {
+      "id": "like_doublet",
+      "drawn": 11,
+      "name": "Like doublet"
+     },
+     {
+      "id": "triplet",
+      "drawn": 8,
+      "name": "Triplet"
+     },
+     {
+      "id": "showerhead",
+      "drawn": 9,
+      "name": "Showerhead"
+     },
+     {
+      "id": "pintle",
+      "drawn": 9,
+      "name": "Pintle"
+     },
+     {
+      "id": "coaxial_swirl",
+      "drawn": 9,
+      "name": "Coaxial swirl"
+     }
+    ]
+   },
+   {
+    "name": "the feed table holds lines, losses and valves of both streams; an entry reaches the project",
+    "ok": true,
+    "detail": {
+     "fuel": {
+      "fittings_k": 2,
+      "line_diameter_m": 0.012,
+      "line_length_m": 0.8,
+      "valve_id": "bv-1/2"
+     },
+     "kind": "pressure_fed",
+     "oxidizer": {
+      "fittings_k": 2,
+      "line_diameter_m": 0.014,
+      "line_length_m": 1.5,
+      "valve_id": "bv-3/4"
+     }
+    }
+   },
+   {
+    "name": "Ctrl+Z takes an input back, on the page too",
+    "ok": true,
+    "detail": {
+     "fittings_k": 2,
+     "line_diameter_m": 0.015,
+     "line_length_m": 1.5,
+     "valve_id": "bv-3/4"
+    }
+   },
+   {
+    "name": "the operating point can come from the Propellants page",
+    "ok": true,
+    "detail": {
+     "ambient_p_Pa": 101325,
+     "of": 2.3,
+     "pc_Pa": 3100000,
+     "pe_Pa": 70000
+    }
+   },
+   {
+    "name": "an engine that cannot be is refused with the reason and a fix",
+    "ok": true,
+    "detail": {
+     "failed": "failed",
+     "said": "a tank at 1 bar cannot feed a chamber at 20 bar (the chamber and the injector alone take 24 bar). Fix: raise the tank pressure, or lower the chamber pressure or the injector's drop"
+    }
+   },
+   {
+    "name": "'Design a liquid engine' on Home opens this page in a new project",
+    "ok": true,
+    "detail": {
+     "ask": true,
+     "name": "New liquid engine"
+    }
+   },
+   {
+    "name": "numbers, inputs and the drawing follow the chosen units, the project does not change",
+    "ok": true,
+    "detail": {
+     "si": "VACUUM THRUST\n50,550 N\nEstimate",
+     "im": {
+      "kpi": "VACUUM THRUST\n11,360 lbf\nEstimate",
+      "grid": "\tOxidizer\tFuel\nLine diameter (in)\t\nLine diameter, oxidizer\n\t\nLine diameter, fuel\n\nLine length (ft)\t\nLine length, oxidizer\n\t\nLine length, fuel\n\nFriction factor\t\nFriction factor, oxidizer\n\t\nFriction factor, fuel\n\nBends and fittings K\t\nBends and fittings K, oxidizer\n\t\nBends and fittings K, fuel\n\nMain valve\t\nNone\n1/4 in\n3/8 in\n1/2 in\n3/4 in\n1 in\n1 1/2 in\n2 in\nBy Cv\n\t\nNone\n1/4 in\n3/8 in\n1/2 in\n3/4 in\n1 in\n1 1/2 in\n2 in\nBy Cv\n\nOther losses (psi)\t\nOther losses, oxidizer\n\t\nOther losses, fuel",
+      "dim": "Chamber diameter\n6.280 in\nThroat diameter\n3.380 in\nExit diameter\n11.71 in\nCylindrical chamber length\n11.29 in\nInjector face to throat\n14.49 in\nThroat to exit\n12.43 in\nInjector face to exit\n26.92 in",
+      "same": 50000
+     }
+    }
+   },
+   {
+    "name": "the nozzle card leads to the Nozzle page",
+    "ok": true
+   },
+   {
+    "name": "nothing is cut off or wider than its box in three window sizes",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "every new page is walked with Tab",
+    "ok": true
+   },
+   {
+    "name": "no page shows a bare 'null', 'undefined' or 'NaN'",
+    "ok": true,
+    "detail": []
+   }
+  ],
+  "UX-L3": [
+   {
+    "name": "before the first solve every tab has an empty state with a button (UX-P4)",
+    "ok": true,
+    "detail": [
+     [
+      "Define",
+      [
+       "Solve"
+      ]
+     ],
+     [
+      "Injector",
+      [
+       "Solve"
+      ]
+     ],
+     [
+      "Feed",
+      [
+       "Solve"
+      ]
+     ],
+     [
+      "Thermal",
+      [
+       "Solve"
+      ]
+     ],
+     [
+      "Cycle",
+      [
+       "Solve"
+      ]
+     ],
+     [
+      "Stability",
+      [
+       "Solve"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "openings, sizes, speeds and drops of both streams",
+    "ok": true,
+    "detail": [
+     "Openings 58 58",
+     "Hole diameter 1.495 mm 0.9817 mm",
+     "Total area 101.9 mm² 43.90 mm²",
+     "Cd 0.7500 0.7500",
+     "Pressure drop 0.1000 MPa 0.4000 MPa",
+     "Drop / chamber 5.000 % 20.00 %",
+     "Velocity 13.21 m/s 31.88 m/s",
+     "Flow 1.157 kg/s 0.8262 kg/s",
+     "Momentum flow 15.28 N 26.34 N",
+     "Density 1,146 kg/m³ 787.2 kg/m³"
+    ]
+   },
+   {
+    "name": "the face seen from the chamber with every hole",
+    "ok": true,
+    "detail": {
+     "holes": 116,
+     "orifices": 116
+    }
+   },
+   {
+    "name": "each check with its value and what is wanted",
+    "ok": true,
+    "detail": [
+     {
+      "id": "dp_oxidizer",
+      "ok": "false",
+      "text": "Oxidizer side: pressure drop over chamber pressure: 5.000 %, wanted 15 to 20 % (NASA SP-125) a low drop lets chamber and feed swing together (chugging)"
+     },
+     {
+      "id": "hole_oxidizer",
+      "ok": "true",
+      "text": "Oxidizer side: hole diameter: 1.495 mm, wanted 0.4 mm or more (guidance)"
+     },
+     {
+      "id": "cd_oxidizer",
+      "ok": "true",
+      "text": "Oxidizer side: discharge coefficient: 0.7500, wanted 0.5 to 0.92 (NASA SP-125)"
+     },
+     {
+      "id": "dp_fuel",
+      "ok": "true",
+      "text": "Fuel side: pressure drop over chamber pressure: 20.00 %, wanted 15 to 20 % (NASA SP-125)"
+     },
+     {
+      "id": "hole_fuel",
+      "ok": "true",
+      "text": "Fuel side: hole diameter: 0.9817 mm, wanted 0.4 mm or more (guidance)"
+     },
+     {
+      "id": "cd_fuel",
+      "ok": "true",
+      "text": "Fuel side: discharge coefficient: 0.7500, wanted 0.5 to 0.92 (NASA SP-125)"
+     },
+     {
+      "id": "web",
+      "ok": "true",
+      "text": "Metal between neighbouring openings (oxidizer holes at 6.3 mm): 7.460 mm, wanted 1.50 mm or more (guidance)"
+     },
+     {
+      "id": "impingement",
+      "ok": "true",
+      "text": "Angle between the jets: 45.00°, wanted 20 to 45 deg (NASA SP-125)"
+     },
+     {
+      "id": "resultant",
+      "ok": "true",
+      "text": "Direction of the joined jet, towards the oxidizer side: 6.282°, wanted 10 deg or less off the axis (guidance)"
+     }
+    ]
+   },
+   {
+    "name": "a drop of 5 % of the chamber pressure is flagged, with the reason",
+    "ok": true,
+    "detail": [
+     {
+      "id": "dp_oxidizer",
+      "ok": "false",
+      "text": "Oxidizer side: pressure drop over chamber pressure: 5.000 %, wanted 15 to 20 % (NASA SP-125) a low drop lets chamber and feed swing together (chugging)"
+     }
+    ]
+   }
+  ],
+  "UX-L4": [
+   {
+    "name": "before the first solve every tab has an empty state with a button (UX-P4)",
+    "ok": true,
+    "detail": [
+     [
+      "Define",
+      [
+       "Solve"
+      ]
+     ],
+     [
+      "Injector",
+      [
+       "Solve"
+      ]
+     ],
+     [
+      "Feed",
+      [
+       "Solve"
+      ]
+     ],
+     [
+      "Thermal",
+      [
+       "Solve"
+      ]
+     ],
+     [
+      "Cycle",
+      [
+       "Solve"
+      ]
+     ],
+     [
+      "Stability",
+      [
+       "Solve"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "the pressure budget of each stream as a waterfall from tank to chamber",
+    "ok": true,
+    "detail": [
+     [
+      "supply",
+      "line",
+      "valve",
+      "injector",
+      "chamber"
+     ],
+     [
+      "supply",
+      "line",
+      "valve",
+      "injector",
+      "chamber"
+     ]
+    ]
+   },
+   {
+    "name": "tank pressure less every drop is the chamber pressure, in the table and in the bars",
+    "ok": true,
+    "detail": {
+     "left": [
+      0,
+      0
+     ],
+     "budget": [
+      "Tank 2.186 MPa 2.540 MPa",
+      "− Line and fittings 0.07476 MPa 0.1130 MPa",
+      "− Main valve 0.01094 MPa 0.02673 MPa",
+      "− Injector 0.1000 MPa 0.4000 MPa",
+      "= Chamber 2.000 MPa 2.000 MPa"
+     ]
+    }
+   },
+   {
+    "name": "pressurant: gas, mass, bottle",
+    "ok": true,
+    "detail": {
+     "Gas needed": "0.3055 kg adiabatic expansion",
+     "if the gas stays at one temperature": "0.1833 kg",
+     "if it takes up no heat": "0.3055 kg",
+     "Bottle pressure": "30.00 MPa",
+     "Bottle volume": "7.076 L",
+     "Bottle wall": "14.01 mm",
+     "Bottle mass, empty": "6.741 kg"
+    }
+   },
+   {
+    "name": "both tanks with volume, wall and mass",
+    "ok": true,
+    "detail": [
+     {
+      "Propellant loaded": "23.60 kg",
+      "of it left at the end": "0.4627 kg",
+      "Pressure": "2.186 MPa",
+      "Volume": "21.67 L",
+      "Ullage": "5.000 %",
+      "Radius": "109.0 mm",
+      "Length": "653.7 mm",
+      "Wall thickness": "2.054 mm from strength",
+      "Safety factor reached": "2.000",
+      "Shell mass": "2.481 kg"
+     },
+     {
+      "Propellant loaded": "16.86 kg",
+      "of it left at the end": "0.3305 kg",
+      "Pressure": "2.540 MPa",
+      "Volume": "22.54 L",
+      "Ullage": "5.000 %",
+      "Radius": "110.4 mm",
+      "Length": "662.3 mm",
+      "Wall thickness": "2.419 mm from strength",
+      "Safety factor reached": "2.000",
+      "Shell mass": "2.999 kg"
+     }
+    ]
+   },
+   {
+    "name": "the jacket's pressure drop is marked as not validated",
+    "ok": true,
+    "detail": {
+     "Feed": "The pressure drop of the cooling jacket is not validated. For the RL10A-3-3A test the app calculates 41 psi and the engine measured 226 psi: the drop goes with about the third power of the channel height, and manifolds and turns are left out. Do not size a pump or a tank by it.",
+     "Thermal": "The pressure drop of the cooling jacket is not validated. For the RL10A-3-3A test the app calculates 41 psi and the engine measured 226 psi: the drop goes with about the third power of the channel height, and manifolds and turns are left out. Do not size a pump or a tank by it.",
+     "Cycle": "The pressure drop of the cooling jacket is not validated. For the RL10A-3-3A test the app calculates 41 psi and the engine measured 226 psi: the drop goes with about the third power of the channel height, and manifolds and turns are left out. Do not size a pump or a tank by it."
+    }
+   }
+  ],
+  "UX-L5": [
+   {
+    "name": "before the first solve every tab has an empty state with a button (UX-P4)",
+    "ok": true,
+    "detail": [
+     [
+      "Define",
+      [
+       "Solve"
+      ]
+     ],
+     [
+      "Injector",
+      [
+       "Solve"
+      ]
+     ],
+     [
+      "Feed",
+      [
+       "Solve"
+      ]
+     ],
+     [
+      "Thermal",
+      [
+       "Solve"
+      ]
+     ],
+     [
+      "Cycle",
+      [
+       "Solve"
+      ]
+     ],
+     [
+      "Stability",
+      [
+       "Solve"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "a chamber without cooling: the curve is for a wall held at a temperature, which is said",
+    "ok": true,
+    "detail": "Wall: OFHC copper\nPeak heat flux\n20.91 MW/m²\nPlace of the peak\n-1.401 mm\nfrom the throat; minus is towards the injector\nHeat into the wall, chamber and nozzle\n607.5 kW\nWall held at\n800.0 K\n\nThis chamber has no cooling. The curve is the heat that flows into a wall held at 800 K; an uncooled wall gets"
+   },
+   {
+    "name": "heat flux along the wall, greatest near the throat",
+    "ok": true,
+    "detail": {
+     "n": 121,
+     "peak_x": -0.005906110802255227,
+     "span": 1.553252695596533
+    }
+   },
+   {
+    "name": "the curve says that it is a screening estimate",
+    "ok": true
+   },
+   {
+    "name": "hot wall, coolant temperature and pressure along the jacket",
+    "ok": true,
+    "detail": "Wall: OFHC copper\nPeak heat flux\n25.39 MW/m²\nPlace of the peak\n-5.906 mm\nfrom the throat; minus is towards the injector\nHeat into the wall, chamber and nozzle\n5,861 kW\nWall held at\n800.0 K\nHottest wall, gas side\n451.4 K\nthe material is good for 800 K\nCoolant warms by\n101.5 K\nJacket pressure drop\n0.4698 MPa\nnot validated\nThe pressure drop of the cooling jacket is not validated. For the RL10A-3-3A t"
+   },
+   {
+    "name": "the jacket's pressure drop is marked as not validated",
+    "ok": true,
+    "detail": {
+     "Feed": "The pressure drop of the cooling jacket is not validated. For the RL10A-3-3A test the app calculates 41 psi and the engine measured 226 psi: the drop goes with about the third power of the channel height, and manifolds and turns are left out. Do not size a pump or a tank by it.",
+     "Thermal": "The pressure drop of the cooling jacket is not validated. For the RL10A-3-3A test the app calculates 41 psi and the engine measured 226 psi: the drop goes with about the third power of the channel height, and manifolds and turns are left out. Do not size a pump or a tank by it.",
+     "Cycle": "The pressure drop of the cooling jacket is not validated. For the RL10A-3-3A test the app calculates 41 psi and the engine measured 226 psi: the drop goes with about the third power of the channel height, and manifolds and turns are left out. Do not size a pump or a tank by it."
+    }
+   }
+  ],
+  "UX-L6": [
+   {
+    "name": "before the first solve every tab has an empty state with a button (UX-P4)",
+    "ok": true,
+    "detail": [
+     [
+      "Define",
+      [
+       "Solve"
+      ]
+     ],
+     [
+      "Injector",
+      [
+       "Solve"
+      ]
+     ],
+     [
+      "Feed",
+      [
+       "Solve"
+      ]
+     ],
+     [
+      "Thermal",
+      [
+       "Solve"
+      ]
+     ],
+     [
+      "Cycle",
+      [
+       "Solve"
+      ]
+     ],
+     [
+      "Stability",
+      [
+       "Solve"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "the jacket's pressure drop is marked as not validated",
+    "ok": true,
+    "detail": {
+     "Feed": "The pressure drop of the cooling jacket is not validated. For the RL10A-3-3A test the app calculates 41 psi and the engine measured 226 psi: the drop goes with about the third power of the channel height, and manifolds and turns are left out. Do not size a pump or a tank by it.",
+     "Thermal": "The pressure drop of the cooling jacket is not validated. For the RL10A-3-3A test the app calculates 41 psi and the engine measured 226 psi: the drop goes with about the third power of the channel height, and manifolds and turns are left out. Do not size a pump or a tank by it.",
+     "Cycle": "The pressure drop of the cooling jacket is not validated. For the RL10A-3-3A test the app calculates 41 psi and the engine measured 226 psi: the drop goes with about the third power of the channel height, and manifolds and turns are left out. Do not size a pump or a tank by it."
+    }
+   },
+   {
+    "name": "the five cycles to choose from",
+    "ok": true,
+    "detail": 5
+   },
+   {
+    "name": "what the turbine gives and the pumps take adds up to nothing",
+    "ok": true,
+    "detail": [
+     {
+      "id": "turbine0",
+      "role": "gives",
+      "si": 165057.9031014043,
+      "text": "Turbine 165.1 kW"
+     },
+     {
+      "id": "mechanical",
+      "role": "takes",
+      "si": -3301.1580620280893,
+      "text": "Bearings and seals mechanical efficiency 0.98 -3.301 kW"
+     },
+     {
+      "id": "pump0",
+      "role": "takes",
+      "si": -95122.10059739121,
+      "text": "Oxidizer pump -95.12 kW"
+     },
+     {
+      "id": "pump1",
+      "role": "takes",
+      "si": -66634.64444198516,
+      "text": "Fuel pump -66.63 kW"
+     },
+     {
+      "id": "sum",
+      "role": "sum",
+      "si": 0,
+      "text": "Left over 0 kW"
+     }
+    ]
+   },
+   {
+    "name": "the flow diagram: tanks, pumps, turbine, generator, chamber and the lines between them",
+    "ok": true,
+    "detail": [
+     [
+      "tank_ox",
+      "LOX tank0.3011 MPa"
+     ],
+     [
+      "tank_fuel",
+      "RP-1 tank0.2000 MPa"
+     ],
+     [
+      "pump_ox",
+      "Oxidizer pump6.013 MPa95.12 kW"
+     ],
+     [
+      "pump_fuel",
+      "Fuel pump6.622 MPa66.63 kW"
+     ],
+     [
+      "turbine",
+      "Turbine165.1 kW920.0 K"
+     ],
+     [
+      "generator",
+      "Gas generator920.0 KO/F 0.400"
+     ],
+     [
+      "chamber",
+      "Chamber5.000 MPa50,000 N"
+     ],
+     [
+      "jacket",
+      "Cooling jacket472.7 K"
+     ]
+    ]
+   },
+   {
+    "name": "marked as a screening estimate",
+    "ok": true,
+    "detail": "screening: not turbomachinery design"
+   },
+   {
+    "name": "the five cycles side by side, the ones that cannot be with the reason",
+    "ok": true,
+    "detail": {
+     "five": [
+      "Gas generator balances 288.7 s 161.8 kW 0.4884 kg/s —",
+      "Expander (closed) not possible here — — — —",
+      "Expander (bleed) not possible here — — — —",
+      "Staged combustion balances 293.6 s 185.4 kW 0 kg/s 15.18 MPa",
+      "Electric pump balances 293.6 s 156.4 kW 0 kg/s —"
+     ],
+     "no": [
+      "Expander (closed): RP-1 cannot drive an expander: the app has no properties of it as a hot gas. Fix: another cycle, or another fuel.",
+      "Expander (bleed): RP-1 cannot drive an expander: the app has no properties of it as a hot gas. Fix: another cycle, or another fuel."
+     ]
+    }
+   },
+   {
+    "name": "a cycle that cannot reach the chamber pressure is refused with the greatest it could",
+    "ok": true,
+    "detail": {
+     "st": "failed",
+     "why": "the heated fuel does not carry enough energy to drive the pumps at this chamber pressure (even at the best turbine pressure ratio (1.50) the turbine gives 1455 kW less than the pumps need). Fix: a chamber pressure below about 55.8 bar, or a hotter jacket (longer chamber), or another cycle\n\nSolve the"
+    }
+   },
+   {
+    "name": "an engine fed by its tanks has no cycle; one press gives it pumps",
+    "ok": true,
+    "detail": {
+     "had": true,
+     "none": "No pump cycle\n\nThis engine is fed by the pressure in its tanks. There is no pump and no cycle to balance.\n\nFeed it with pumps"
+    }
+   }
+  ],
+  "UX-L7": [
+   {
+    "name": "before the first solve every tab has an empty state with a button (UX-P4)",
+    "ok": true,
+    "detail": [
+     [
+      "Define",
+      [
+       "Solve"
+      ]
+     ],
+     [
+      "Injector",
+      [
+       "Solve"
+      ]
+     ],
+     [
+      "Feed",
+      [
+       "Solve"
+      ]
+     ],
+     [
+      "Thermal",
+      [
+       "Solve"
+      ]
+     ],
+     [
+      "Cycle",
+      [
+       "Solve"
+      ]
+     ],
+     [
+      "Stability",
+      [
+       "Solve"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "that button solves the engine and the tab fills",
+    "ok": true
+   },
+   {
+    "name": "the chamber's acoustic modes with their frequencies",
+    "ok": true,
+    "detail": {
+     "modes": [
+      "1L First lengthwise 2,418 Hz",
+      "1T First sideways (tangential) 5,636 Hz",
+      "1R First radial 11,730 Hz"
+     ]
+    }
+   },
+   {
+    "name": "a combustion dead time can be tried; the verdict changes and the project only when it is kept",
+    "ok": true,
+    "detail": {
+     "before": "null",
+     "tried": [
+      [
+       "0.1 ms",
+       "true",
+       "steady"
+      ],
+      [
+       "20 ms",
+       "false",
+       "swings grow"
+      ]
+     ],
+     "untouched": null,
+     "val": [
+      "modes_Hz",
+      "sound_speed_m_s",
+      "diameter_m",
+      "length_m",
+      "chugging",
+      "injector",
+      "feed",
+      "warnings",
+      "label",
+      "lines_not_checked"
+     ]
+    }
+   },
+   {
+    "name": "dry mass by part, which adds up, marked as an estimate",
+    "ok": true,
+    "detail": [
+     "Chamber and nozzle 4.258 kg",
+     "Ablative liner 16.37 kg",
+     "Injector 0.9575 kg",
+     "Valves, lines, ignition, mounts, wiring 17.66 kg",
+     "Total 39.24 kg"
+    ]
+   }
+  ],
+  "UX-L2": [
+   {
+    "name": "the Solve button solves the engine",
+    "ok": true,
+    "detail": {
+     "st": "solved"
+    }
+   },
+   {
+    "name": "after a change the result is marked stale and dimmed until it is solved again",
+    "ok": true,
+    "detail": {
+     "note": true,
+     "dimmed": true,
+     "banner": true
+    }
+   },
+   {
+    "name": "an engine that cannot be is refused with the reason and a fix",
+    "ok": true,
+    "detail": {
+     "failed": "failed",
+     "said": "a tank at 1 bar cannot feed a chamber at 20 bar (the chamber and the injector alone take 24 bar). Fix: raise the tank pressure, or lower the chamber pressure or the injector's drop"
+    }
+   },
+   {
+    "name": "two tanks that do not fit each other: not converged, with the reason",
+    "ok": true,
+    "detail": {
+     "state": "not_converged",
+     "title": "Not converged",
+     "why": "Solve\nNot converged\n\nNo chamber pressure lets both propellants flow: the oxidizer alone (2.83 kg/s) holds the chamber at the pressure of the other tank.\n\nSteps\n2\nResidual\n—\nshare of the flow left over\nPasses over jacket and cycle\n1\nChamber pressure found\n—\nMixture ratio found\n—\nSolve time\n0.295 s\n\n2 warnings: read them"
+    }
+   },
+   {
+    "name": "thrust, specific impulse, c*, thrust coefficient and flows as headline numbers",
+    "ok": true,
+    "detail": [
+     {
+      "id": "liquid-kpi-thrust_vac",
+      "si": 50545.48831661598,
+      "text": "VACUUM THRUST 50,550 N Estimate"
+     },
+     {
+      "id": "liquid-kpi-isp_vac",
+      "si": 288.7198846705225,
+      "text": "VACUUM ISP 288.7 s Estimate"
+     },
+     {
+      "id": "liquid-kpi-thrust",
+      "si": 43063.17747115137,
+      "text": "THRUST AT AMBIENT 43,060 N Estimate"
+     },
+     {
+      "id": "liquid-kpi-isp",
+      "si": 245.9803247944854,
+      "text": "ISP AT AMBIENT 246.0 s Estimate"
+     },
+     {
+      "id": "liquid-kpi-cstar",
+      "si": 1667.0256744429448,
+      "text": "C* 1,667 m/s Estimate"
+     },
+     {
+      "id": "liquid-kpi-cf_vac",
+      "si": 1.7273889562769296,
+      "text": "VACUUM CF 1.727 Estimate"
+     },
+     {
+      "id": "liquid-kpi-mdot",
+      "si": 17.851923842432203,
+      "text": "TOTAL FLOW 17.85 kg/s Estimate"
+     },
+     {
+      "id": "liquid-kpi-mdot_ox",
+      "si": 12.396143039183245,
+      "text": "OXIDIZER FLOW 12.40 kg/s Estimate"
+     },
+     {
+      "id": "liquid-kpi-mdot_fuel",
+      "si": 5.455780803248959,
+      "text": "FUEL FLOW 5.456 kg/s Estimate"
+     }
+    ]
+   },
+   {
+    "name": "they are the engine's own numbers",
+    "ok": true,
+    "detail": {
+     "eng": {
+      "thrust_vac": 50000,
+      "isp_vac": 293.63765810575916,
+      "cstar": 1667.0256744429448,
+      "mdot_ox": 12.256596861460395
+     },
+     "cards": [
+      [
+       "liquid-kpi-thrust_vac",
+       50545.48831661598
+      ],
+      [
+       "liquid-kpi-isp_vac",
+       288.7198846705225
+      ],
+      [
+       "liquid-kpi-thrust",
+       43063.17747115137
+      ],
+      [
+       "liquid-kpi-isp",
+       245.9803247944854
+      ],
+      [
+       "liquid-kpi-cstar",
+       1667.0256744429448
+      ],
+      [
+       "liquid-kpi-cf_vac",
+       1.7273889562769296
+      ],
+      [
+       "liquid-kpi-mdot",
+       17.851923842432203
+      ],
+      [
+       "liquid-kpi-mdot_ox",
+       12.396143039183245
+      ],
+      [
+       "liquid-kpi-mdot_fuel",
+       5.455780803248959
+      ]
+     ]
+    }
+   },
+   {
+    "name": "the engine cut along its axis with its parts and its dimensions named",
+    "ok": true,
+    "detail": {
+     "px_per_m": 764.7280435894985,
+     "width": 712,
+     "place": [
+      "Injector",
+      "Chamber",
+      "Throat",
+      "Exit"
+     ],
+     "rows": [
+      {
+       "what": "chamber_diameter",
+       "size_m": 0.15951460546943644,
+       "drawn_px": 121.98529052734375,
+       "name": "Chamber diameter: 159.5 mm"
+      },
+      {
+       "what": "throat_diameter",
+       "size_m": 0.08585389244050558,
+       "drawn_px": 65.65484619140625,
+       "name": "Throat diameter: 85.85 mm"
+      },
+      {
+       "what": "exit_diameter",
+       "size_m": 0.2974066074690184,
+       "drawn_px": 227.4351806640625,
+       "name": "Exit diameter: 297.4 mm"
+      },
+      {
+       "what": "cylinder_length",
+       "size_m": 0.2868792914715281,
+       "drawn_px": 219.3846435546875,
+       "name": "Cylindrical chamber length: 286.9 mm"
+      },
+      {
+       "what": "length_to_throat",
+       "size_m": 0.36792470107533404,
+       "drawn_px": 281.3623046875,
+       "name": "Injector face to throat: 367.9 mm"
+      },
+      {
+       "what": "nozzle_length",
+       "size_m": 0.31581019238622,
+       "drawn_px": 241.509033203125,
+       "name": "Throat to exit: 315.8 mm"
+      },
+      {
+       "what": "total_length",
+       "size_m": 0.683734893461554,
+       "drawn_px": 522.871337890625,
+       "name": "Injector face to exit: 683.7 mm"
+      }
+     ]
+    }
+   },
+   {
+    "name": "pointing at a dimension reads it out",
+    "ok": true,
+    "detail": "Throat diameter: 85.85 mm"
+   },
+   {
+    "name": "converged or not, steps, residual and warnings",
+    "ok": true,
+    "detail": {
+     "Steps": "1",
+     "Residual": "0 share of the flow left over",
+     "Passes over jacket and cycle": "5",
+     "Pump cycle balance": "-8.882e-16 turbine power left over, as a share of the pumps'",
+     "Chamber pressure found": "5.000 MPa",
+     "Mixture ratio found": "2.40",
+     "Solve time": "2.66 s"
+    }
+   },
+   {
+    "name": "numbers, inputs and the drawing follow the chosen units, the project does not change",
+    "ok": true,
+    "detail": {
+     "si": "VACUUM THRUST\n50,550 N\nEstimate",
+     "im": {
+      "kpi": "VACUUM THRUST\n11,360 lbf\nEstimate",
+      "grid": "\tOxidizer\tFuel\nLine diameter (in)\t\nLine diameter, oxidizer\n\t\nLine diameter, fuel\n\nLine length (ft)\t\nLine length, oxidizer\n\t\nLine length, fuel\n\nFriction factor\t\nFriction factor, oxidizer\n\t\nFriction factor, fuel\n\nBends and fittings K\t\nBends and fittings K, oxidizer\n\t\nBends and fittings K, fuel\n\nMain valve\t\nNone\n1/4 in\n3/8 in\n1/2 in\n3/4 in\n1 in\n1 1/2 in\n2 in\nBy Cv\n\t\nNone\n1/4 in\n3/8 in\n1/2 in\n3/4 in\n1 in\n1 1/2 in\n2 in\nBy Cv\n\nOther losses (psi)\t\nOther losses, oxidizer\n\t\nOther losses, fuel",
+      "dim": "Chamber diameter\n6.280 in\nThroat diameter\n3.380 in\nExit diameter\n11.71 in\nCylindrical chamber length\n11.29 in\nInjector face to throat\n14.49 in\nThroat to exit\n12.43 in\nInjector face to exit\n26.92 in",
+      "same": 50000
+     }
+    }
+   }
+  ],
+  "SH-09": [
+   {
+    "name": "'Design a liquid engine' on Home opens this page in a new project",
+    "ok": true,
+    "detail": {
+     "ask": true,
+     "name": "New liquid engine"
+    }
+   },
+   {
+    "name": "opens from Home with a picture, on its own page, and solves",
+    "ok": true,
+    "detail": {
+     "pic": 3,
+     "at": "#/liquid",
+     "s": "solved",
+     "fuel": "RP-1"
+    }
+   },
+   {
+    "name": "opens from Home with a picture, on its own page, and solves",
+    "ok": true,
+    "detail": {
+     "pic": 3,
+     "at": "#/liquid",
+     "s": "solved",
+     "fuel": "Aerozine-50"
+    }
+   }
+  ],
+  "LIQ-17": [
+   {
+    "name": "the five cycles to choose from",
+    "ok": true,
+    "detail": 5
+   },
+   {
+    "name": "what the turbine gives and the pumps take adds up to nothing",
+    "ok": true,
+    "detail": [
+     {
+      "id": "turbine0",
+      "role": "gives",
+      "si": 165057.9031014043,
+      "text": "Turbine 165.1 kW"
+     },
+     {
+      "id": "mechanical",
+      "role": "takes",
+      "si": -3301.1580620280893,
+      "text": "Bearings and seals mechanical efficiency 0.98 -3.301 kW"
+     },
+     {
+      "id": "pump0",
+      "role": "takes",
+      "si": -95122.10059739121,
+      "text": "Oxidizer pump -95.12 kW"
+     },
+     {
+      "id": "pump1",
+      "role": "takes",
+      "si": -66634.64444198516,
+      "text": "Fuel pump -66.63 kW"
+     },
+     {
+      "id": "sum",
+      "role": "sum",
+      "si": 0,
+      "text": "Left over 0 kW"
+     }
+    ]
+   },
+   {
+    "name": "the flow diagram: tanks, pumps, turbine, generator, chamber and the lines between them",
+    "ok": true,
+    "detail": [
+     [
+      "tank_ox",
+      "LOX tank0.3011 MPa"
+     ],
+     [
+      "tank_fuel",
+      "RP-1 tank0.2000 MPa"
+     ],
+     [
+      "pump_ox",
+      "Oxidizer pump6.013 MPa95.12 kW"
+     ],
+     [
+      "pump_fuel",
+      "Fuel pump6.622 MPa66.63 kW"
+     ],
+     [
+      "turbine",
+      "Turbine165.1 kW920.0 K"
+     ],
+     [
+      "generator",
+      "Gas generator920.0 KO/F 0.400"
+     ],
+     [
+      "chamber",
+      "Chamber5.000 MPa50,000 N"
+     ],
+     [
+      "jacket",
+      "Cooling jacket472.7 K"
+     ]
+    ]
+   },
+   {
+    "name": "marked as a screening estimate",
+    "ok": true,
+    "detail": "screening: not turbomachinery design"
+   },
+   {
+    "name": "the five cycles side by side, the ones that cannot be with the reason",
+    "ok": true,
+    "detail": {
+     "five": [
+      "Gas generator balances 288.7 s 161.8 kW 0.4884 kg/s —",
+      "Expander (closed) not possible here — — — —",
+      "Expander (bleed) not possible here — — — —",
+      "Staged combustion balances 293.6 s 185.4 kW 0 kg/s 15.18 MPa",
+      "Electric pump balances 293.6 s 156.4 kW 0 kg/s —"
+     ],
+     "no": [
+      "Expander (closed): RP-1 cannot drive an expander: the app has no properties of it as a hot gas. Fix: another cycle, or another fuel.",
+      "Expander (bleed): RP-1 cannot drive an expander: the app has no properties of it as a hot gas. Fix: another cycle, or another fuel."
+     ]
+    }
+   },
+   {
+    "name": "a cycle that cannot reach the chamber pressure is refused with the greatest it could",
+    "ok": true,
+    "detail": {
+     "st": "failed",
+     "why": "the heated fuel does not carry enough energy to drive the pumps at this chamber pressure (even at the best turbine pressure ratio (1.50) the turbine gives 1455 kW less than the pumps need). Fix: a chamber pressure below about 55.8 bar, or a hotter jacket (longer chamber), or another cycle\n\nSolve the"
+    }
+   }
+  ],
+  "UX-N1": [
+   {
+    "name": "the nozzle takes gas, throat and exit from the liquid engine",
+    "ok": true,
+    "detail": {
+     "src": "true",
+     "st": "solved"
+    }
+   },
+   {
+    "name": "its geometry is shown, not edited; a link leads to the engine",
+    "ok": true,
+    "detail": {
+     "facts": "Throat diameter\n45.58 mm\nExit diameter\n91.16 mm",
+     "inputs": 0,
+     "link": "#/liquid"
+    }
+   },
+   {
+    "name": "truncated ideal contour from the method of characteristics",
+    "ok": true,
+    "detail": {
+     "s": "solved",
+     "type": "tic"
+    }
+   },
+   {
+    "name": "design Mach number, wall angles and how far the wall can be trusted",
+    "ok": true,
+    "detail": {
+     "facts": "Mach number of the ideal nozzle it is cut from\n2.75\nMach number at the exit, on the wall\n2.41\nLength of that ideal nozzle\n202.7 mm\nLength from the throat\n85.05 mm\nLength over a 15° cone's\n1.000\nAngle where the throat arc ends\n14.83°\nSteepest wall angle\n18.62°\nWall angle at the exit\n9.561°\nThrust kept after divergence\n0.9914\nVacuum thrust coefficient of this wall\n1.611\nIsentropic exponent used\n1.146",
+     "note": "The engine was solved with a bell 68.04 mm long; this page draws a truncated ideal contour 85.05 mm long. The engine's thrust and Isp do not follow this page: the nozzle efficiency on the Liquid Engine page is where a better contour counts."
+    }
+   },
+   {
+    "name": "minimum length contour from the method of characteristics",
+    "ok": true,
+    "detail": {
+     "s": "solved",
+     "type": "moc"
+    }
+   },
+   {
+    "name": "design Mach number, wall angles and how far the wall can be trusted",
+    "ok": true,
+    "detail": {
+     "facts": "Mach number at the exit\n2.54\nLength from the throat\n159.2 mm\nLength over a 15° cone's\n1.871\nCorner in the throat\n12.52°\nSteepest wall angle\n16.64°\nWall angle at the exit\n0°\nThrust kept after divergence\n1.000\nVacuum thrust coefficient of this wall\n1.623\nIsentropic exponent used\n1.146",
+     "note": "The engine was solved with a bell 68.04 mm long; this page draws a minimum-length nozzle 159.2 mm long. The engine's thrust and Isp do not follow this page: the nozzle efficiency on the Liquid Engine page is where a better contour counts."
+    }
+   },
+   {
+    "name": "nothing is cut off or wider than its box in three window sizes",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "every new page is walked with Tab",
+    "ok": true
+   },
+   {
+    "name": "no page shows a bare 'null', 'undefined' or 'NaN'",
+    "ok": true,
+    "detail": []
+   }
+  ],
+  "NOZ-01": [
+   {
+    "name": "the nozzle takes gas, throat and exit from the liquid engine",
+    "ok": true,
+    "detail": {
+     "src": "true",
+     "st": "solved"
+    }
+   },
+   {
+    "name": "truncated ideal contour from the method of characteristics",
+    "ok": true,
+    "detail": {
+     "s": "solved",
+     "type": "tic"
+    }
+   },
+   {
+    "name": "design Mach number, wall angles and how far the wall can be trusted",
+    "ok": true,
+    "detail": {
+     "facts": "Mach number of the ideal nozzle it is cut from\n2.75\nMach number at the exit, on the wall\n2.41\nLength of that ideal nozzle\n202.7 mm\nLength from the throat\n85.05 mm\nLength over a 15° cone's\n1.000\nAngle where the throat arc ends\n14.83°\nSteepest wall angle\n18.62°\nWall angle at the exit\n9.561°\nThrust kept after divergence\n0.9914\nVacuum thrust coefficient of this wall\n1.611\nIsentropic exponent used\n1.146",
+     "note": "The engine was solved with a bell 68.04 mm long; this page draws a truncated ideal contour 85.05 mm long. The engine's thrust and Isp do not follow this page: the nozzle efficiency on the Liquid Engine page is where a better contour counts."
+    }
+   },
+   {
+    "name": "minimum length contour from the method of characteristics",
+    "ok": true,
+    "detail": {
+     "s": "solved",
+     "type": "moc"
+    }
+   },
+   {
+    "name": "design Mach number, wall angles and how far the wall can be trusted",
+    "ok": true,
+    "detail": {
+     "facts": "Mach number at the exit\n2.54\nLength from the throat\n159.2 mm\nLength over a 15° cone's\n1.871\nCorner in the throat\n12.52°\nSteepest wall angle\n16.64°\nWall angle at the exit\n0°\nThrust kept after divergence\n1.000\nVacuum thrust coefficient of this wall\n1.623\nIsentropic exponent used\n1.146",
+     "note": "The engine was solved with a bell 68.04 mm long; this page draws a minimum-length nozzle 159.2 mm long. The engine's thrust and Isp do not follow this page: the nozzle efficiency on the Liquid Engine page is where a better contour counts."
+    }
+   }
+  ],
+  "UX-N4": [
+   {
+    "name": "the nozzle turned about its axis, with its sizes",
+    "ok": true,
+    "detail": {
+     "shape": "Length\n212.3 mm\nThroat diameter\n45.58 mm\nExit diameter\n91.16 mm\nLargest diameter\n96.36 mm\nVolume inside\n0.9740 L",
+     "png": 67638,
+     "px": "page.evaluate: TypeError: Cannot read properties of undefined (reading 'view')\n    at eval (eval at "
+    }
+   },
+   {
+    "name": "a section cut opens it",
+    "ok": true
+   },
+   {
+    "name": "a wall needs its thickness first; then it is saved with the chamber",
+    "ok": true,
+    "detail": {
+     "needs": {
+      "why": "First enter the wall thickness.",
+      "off": true
+     },
+     "wall": {
+      "status": 200,
+      "name": "Page run_nozzle_wall_chamber.step",
+      "bytes": 40777,
+      "head": "ISO-10303-21;\nHEADER;\nFILE_DESCRIPTION(('millimetres; the axis of the nozzle is ",
+      "told": "Solid (STEP, for CAD) saved | C:\\Users\\runneradmin\\Downloads\\Page run_nozzle_wall_chamber.step"
+     }
+    }
+   },
+   {
+    "name": "STEP for CAD, saved from the page",
+    "ok": true,
+    "detail": {
+     "status": 200,
+     "name": "Page run_nozzle_gas.step",
+     "bytes": 19521,
+     "head": "ISO-10303-21;\nHEADER;\nFILE_DESCRIPTION(('millimetres; the axis of the nozzle is ",
+     "told": "Solid (STEP, for CAD) saved | C:\\Users\\runneradmin\\Downloads\\Page run_nozzle_gas.step"
+    }
+   },
+   {
+    "name": "STL for printing, saved from the page",
+    "ok": true,
+    "detail": {
+     "status": 200,
+     "name": "Page run_nozzle_gas.stl",
+     "bytes": 1548084,
+     "head": "binary STL, millimetres. minimum-length nozzle, throat 45.58 mm, exit 91.16 mm, ",
+     "told": "Solid (STEP, for CAD) saved | C:\\Users\\runneradmin\\Downloads\\Page run_nozzle_gas.step Solid (STL, for printing) saved | C:\\Users\\runneradmin\\Downloads\\Page run_nozzle_gas.stl"
+    }
+   }
+  ],
+  "NOZ-05": [
+   {
+    "name": "the nozzle turned about its axis, with its sizes",
+    "ok": true,
+    "detail": {
+     "shape": "Length\n212.3 mm\nThroat diameter\n45.58 mm\nExit diameter\n91.16 mm\nLargest diameter\n96.36 mm\nVolume inside\n0.9740 L",
+     "png": 67638,
+     "px": "page.evaluate: TypeError: Cannot read properties of undefined (reading 'view')\n    at eval (eval at "
+    }
+   },
+   {
+    "name": "a section cut opens it",
+    "ok": true
+   }
+  ],
+  "UX-N3": [
+   {
+    "name": "a wall needs its thickness first; then it is saved with the chamber",
+    "ok": true,
+    "detail": {
+     "needs": {
+      "why": "First enter the wall thickness.",
+      "off": true
+     },
+     "wall": {
+      "status": 200,
+      "name": "Page run_nozzle_wall_chamber.step",
+      "bytes": 40777,
+      "head": "ISO-10303-21;\nHEADER;\nFILE_DESCRIPTION(('millimetres; the axis of the nozzle is ",
+      "told": "Solid (STEP, for CAD) saved | C:\\Users\\runneradmin\\Downloads\\Page run_nozzle_wall_chamber.step"
+     }
+    }
+   },
+   {
+    "name": "STEP for CAD, saved from the page",
+    "ok": true,
+    "detail": {
+     "status": 200,
+     "name": "Page run_nozzle_gas.step",
+     "bytes": 19521,
+     "head": "ISO-10303-21;\nHEADER;\nFILE_DESCRIPTION(('millimetres; the axis of the nozzle is ",
+     "told": "Solid (STEP, for CAD) saved | C:\\Users\\runneradmin\\Downloads\\Page run_nozzle_gas.step"
+    }
+   },
+   {
+    "name": "STL for printing, saved from the page",
+    "ok": true,
+    "detail": {
+     "status": 200,
+     "name": "Page run_nozzle_gas.stl",
+     "bytes": 1548084,
+     "head": "binary STL, millimetres. minimum-length nozzle, throat 45.58 mm, exit 91.16 mm, ",
+     "told": "Solid (STEP, for CAD) saved | C:\\Users\\runneradmin\\Downloads\\Page run_nozzle_gas.step Solid (STL, for printing) saved | C:\\Users\\runneradmin\\Downloads\\Page run_nozzle_gas.stl"
+    }
+   }
+  ],
+  "NOZ-06": [
+   {
+    "name": "a wall needs its thickness first; then it is saved with the chamber",
+    "ok": true,
+    "detail": {
+     "needs": {
+      "why": "First enter the wall thickness.",
+      "off": true
+     },
+     "wall": {
+      "status": 200,
+      "name": "Page run_nozzle_wall_chamber.step",
+      "bytes": 40777,
+      "head": "ISO-10303-21;\nHEADER;\nFILE_DESCRIPTION(('millimetres; the axis of the nozzle is ",
+      "told": "Solid (STEP, for CAD) saved | C:\\Users\\runneradmin\\Downloads\\Page run_nozzle_wall_chamber.step"
+     }
+    }
+   },
+   {
+    "name": "STEP for CAD, saved from the page",
+    "ok": true,
+    "detail": {
+     "status": 200,
+     "name": "Page run_nozzle_gas.step",
+     "bytes": 19521,
+     "head": "ISO-10303-21;\nHEADER;\nFILE_DESCRIPTION(('millimetres; the axis of the nozzle is ",
+     "told": "Solid (STEP, for CAD) saved | C:\\Users\\runneradmin\\Downloads\\Page run_nozzle_gas.step"
+    }
+   },
+   {
+    "name": "STL for printing, saved from the page",
+    "ok": true,
+    "detail": {
+     "status": 200,
+     "name": "Page run_nozzle_gas.stl",
+     "bytes": 1548084,
+     "head": "binary STL, millimetres. minimum-length nozzle, throat 45.58 mm, exit 91.16 mm, ",
+     "told": "Solid (STEP, for CAD) saved | C:\\Users\\runneradmin\\Downloads\\Page run_nozzle_gas.step Solid (STL, for printing) saved | C:\\Users\\runneradmin\\Downloads\\Page run_nozzle_gas.stl"
+    }
+   }
+  ]
+ },
+ "features": {
+  "define_cards": true,
+  "start_from_a_preset": true,
+  "solve_button": true,
+  "target_answers_shown": true,
+  "target_five_kinds": true,
+  "element_diagrams": true,
+  "budget_table_inputs": true,
+  "stale_flag": true,
+  "undo": true,
+  "point_from_propellants": true,
+  "refusal_said": true,
+  "not_converged_said": true,
+  "wizard_liquid": true,
+  "kpi_row": true,
+  "kpis_equal_engine": true,
+  "drawing_labels": true,
+  "drawing_hover": true,
+  "solve_summary": true,
+  "units": true,
+  "nozzle_link": true,
+  "injector_table": true,
+  "injector_face": true,
+  "injector_checks": true,
+  "injector_warns": true,
+  "feed_waterfall": true,
+  "feed_adds_up": true,
+  "feed_pressurant": true,
+  "feed_tanks": true,
+  "thermal_uncooled": true,
+  "thermal_curve": true,
+  "thermal_screening_label": true,
+  "thermal_wall_and_coolant": true,
+  "cycle_picker": true,
+  "cycle_balance_table": true,
+  "cycle_diagram": true,
+  "cycle_label": true,
+  "cycle_compare": true,
+  "cycle_refused": true,
+  "cycle_pressure_fed_said": true,
+  "stability_modes": true,
+  "stability_dead_time": true,
+  "mass_estimate": true,
+  "nozzle_liquid_source": true,
+  "nozzle_liquid_read_only": true,
+  "nozzle_tic": true,
+  "nozzle_moc_facts": true,
+  "nozzle_moc": true,
+  "nozzle_3d": true,
+  "nozzle_3d_section": true,
+  "nozzle_export_wall": true,
+  "nozzle_export_step": true,
+  "nozzle_export_stl": true,
+  "example_lox_rp1": true,
+  "example_lm": true
+ },
+ "page_switch": {
+  "liquid/Define": {
+   "first_ms": 20.400000000023283,
+   "later_ms": [
+    21.800000000046566,
+    20.5,
+    28.099999999976717,
+    20.900000000023283,
+    27.099999999976717,
+    27.599999999976717
+   ]
+  },
+  "liquid/Injector": {
+   "first_ms": 24.5,
+   "later_ms": [
+    12.199999999953434,
+    11.799999999988358,
+    12.79999999993015,
+    11.099999999976717,
+    12,
+    11.699999999953434
+   ]
+  },
+  "liquid/Feed": {
+   "first_ms": 20.099999999976717,
+   "later_ms": [
+    18.400000000023283,
+    18,
+    19.599999999976717,
+    17.79999999993015,
+    18.199999999953434,
+    17.20000000006985
+   ]
+  },
+  "liquid/Thermal": {
+   "first_ms": 19.899999999906868,
+   "later_ms": [
+    14.099999999976717,
+    14,
+    13.599999999976717,
+    13.5,
+    13.79999999993015,
+    13
+   ]
+  },
+  "liquid/Cycle": {
+   "first_ms": 21.399999999906868,
+   "later_ms": [
+    12.800000000046566,
+    11.800000000046566,
+    14.400000000023283,
+    12,
+    13,
+    12.699999999953434
+   ]
+  },
+  "liquid/Stability": {
+   "first_ms": 16.79999999993015,
+   "later_ms": [
+    12.800000000046566,
+    12.400000000023283,
+    10.699999999953434,
+    12.29999999993015,
+    12.79999999993015,
+    11.699999999953434
+   ]
+  },
+  "nozzle/Contour": {
+   "first_ms": 49.70000000006985,
+   "later_ms": [
+    32.59999999997672,
+    27,
+    23.400000000023283,
+    27.79999999993015,
+    26.800000000046566,
+    27.099999999976717
+   ]
+  },
+  "nozzle/3-D": {
+   "first_ms": 13.800000000046566,
+   "later_ms": [
+    12.29999999993015,
+    17.29999999993015,
+    13.199999999953434,
+    17.199999999953434,
+    12.800000000046566,
+    19
+   ]
+  },
+  "nozzle/Export": {
+   "first_ms": 17.79999999993015,
+   "later_ms": [
+    16.300000000046566,
+    18.300000000046566,
+    18.099999999976717,
+    10.099999999976717,
+    17.800000000046566,
+    17.5
+   ]
+  }
+ },
+ "contrast": {
+  "dark": {
+   "samples": 1029,
+   "lines": 9,
+   "worst_text": 5.214736118699698,
+   "worst_line": 3.412359123981078,
+   "worst_text_where": "liquid/Define: button.seg \"Full\"",
+   "worst_line_where": "liquid/Injector: select#in-liquid-injector-oxidizer-by.text-field \"DropHolesArea\"",
+   "tabs": [
+    "liquid/Define",
+    "liquid/Injector",
+    "liquid/Feed",
+    "liquid/Thermal",
+    "liquid/Cycle",
+    "liquid/Stability",
+    "nozzle/Contour",
+    "nozzle/3-D",
+    "nozzle/Export"
+   ],
+   "fails": []
+  },
+  "light": {
+   "samples": 1029,
+   "lines": 9,
+   "worst_text": 5.168555560022562,
+   "worst_line": 3.4711512094635015,
+   "worst_text_where": "liquid/Define: button.seg \"Full\"",
+   "worst_line_where": "nozzle/Export: button#noz-export-dxf.btn.small \"Nozzle contour (DXF)\"",
+   "tabs": [
+    "liquid/Define",
+    "liquid/Injector",
+    "liquid/Feed",
+    "liquid/Thermal",
+    "liquid/Cycle",
+    "liquid/Stability",
+    "nozzle/Contour",
+    "nozzle/3-D",
+    "nozzle/Export"
+   ],
+   "fails": []
+  },
+  "hc-dark": {
+   "samples": 1029,
+   "lines": 9,
+   "worst_text": 7.998433220198195,
+   "worst_line": 7.016734500127612,
+   "worst_text_where": "liquid/Define: button.seg \"Full\"",
+   "worst_line_where": "liquid/Injector: button.seg \"Like doublet\"",
+   "tabs": [
+    "liquid/Define",
+    "liquid/Injector",
+    "liquid/Feed",
+    "liquid/Thermal",
+    "liquid/Cycle",
+    "liquid/Stability",
+    "nozzle/Contour",
+    "nozzle/3-D",
+    "nozzle/Export"
+   ],
+   "fails": []
+  },
+  "hc-light": {
+   "samples": 1029,
+   "lines": 9,
+   "worst_text": 6.628103938980884,
+   "worst_line": 7.349832354491059,
+   "worst_text_where": "liquid/Define: span \"Solved\"",
+   "worst_line_where": "liquid/Injector: button.seg \"Like doublet\"",
+   "tabs": [
+    "liquid/Define",
+    "liquid/Injector",
+    "liquid/Feed",
+    "liquid/Thermal",
+    "liquid/Cycle",
+    "liquid/Stability",
+    "nozzle/Contour",
+    "nozzle/3-D",
+    "nozzle/Export"
+   ],
+   "fails": []
+  }
+ },
+ "keyboard": {
+  "tabs": {
+   "liquid/Define": {
+    "focusable": 80,
+    "reached": 80,
+    "missed": []
+   },
+   "liquid/Injector": {
+    "focusable": 13,
+    "reached": 13,
+    "missed": []
+   },
+   "liquid/Feed": {
+    "focusable": 43,
+    "reached": 43,
+    "missed": []
+   },
+   "liquid/Thermal": {
+    "focusable": 39,
+    "reached": 39,
+    "missed": []
+   },
+   "liquid/Cycle": {
+    "focusable": 19,
+    "reached": 19,
+    "missed": []
+   },
+   "liquid/Stability": {
+    "focusable": 16,
+    "reached": 16,
+    "missed": []
+   },
+   "nozzle/Contour": {
+    "focusable": 82,
+    "reached": 82,
+    "missed": []
+   },
+   "nozzle/3-D": {
+    "focusable": 51,
+    "reached": 51,
+    "missed": []
+   },
+   "nozzle/Export": {
+    "focusable": 40,
+    "reached": 40,
+    "missed": []
+   }
+  }
+ },
+ "screenshots": [
+  "T27_before_solve.png",
+  "T27_stale.png",
+  "T27_refused.png",
+  "T27_not_converged.png",
+  "T27_wizard.png",
+  "T27_define.png",
+  "T27_define_imperial.png",
+  "T27_injector.png",
+  "T27_feed.png",
+  "T27_thermal.png",
+  "T27_cycle.png",
+  "T27_cycle_compared.png",
+  "T27_stability.png",
+  "T27_nozzle_tic.png",
+  "T27_nozzle_moc.png",
+  "T27_nozzle_3d.png",
+  "T27_nozzle_3d_wall.png",
+  "T27_nozzle_export.png",
+  "T27_example_lox_rp1.png",
+  "T27_home_examples.png",
+  "T27_example_lm.png",
+  "T27_light_liquid_define.png",
+  "T27_light_liquid_injector.png",
+  "T27_light_liquid_feed.png",
+  "T27_light_liquid_thermal.png",
+  "T27_light_liquid_cycle.png",
+  "T27_light_liquid_stability.png",
+  "T27_light_nozzle_contour.png",
+  "T27_light_nozzle_3-d.png",
+  "T27_light_nozzle_export.png",
+  "T27_hc-dark_liquid_define.png",
+  "T27_hc-dark_liquid_cycle.png"
+ ],
+ "notes": [],
+ "inputs": {
+  "code_hash": "e23796b52adbee571937f88f09ea0a77a7827256df9ff1645e55dca312267830"
+ },
+ "scale": {
+  "px_per_m": 764.7280435894985,
+  "rows": [
+   {
+    "what": "chamber_diameter",
+    "size_m": 0.15951460546943644,
+    "drawn_px": 121.98529052734375
+   },
+   {
+    "what": "throat_diameter",
+    "size_m": 0.08585389244050558,
+    "drawn_px": 65.65484619140625
+   },
+   {
+    "what": "exit_diameter",
+    "size_m": 0.2974066074690184,
+    "drawn_px": 227.4351806640625
+   },
+   {
+    "what": "cylinder_length",
+    "size_m": 0.2868792914715281,
+    "drawn_px": 219.3846435546875
+   },
+   {
+    "what": "length_to_throat",
+    "size_m": 0.36792470107533404,
+    "drawn_px": 281.3623046875
+   },
+   {
+    "what": "nozzle_length",
+    "size_m": 0.31581019238622,
+    "drawn_px": 241.509033203125
+   },
+   {
+    "what": "total_length",
+    "size_m": 0.683734893461554,
+    "drawn_px": 522.871337890625
+   }
+  ]
+ },
+ "jacket_warning": {
+  "Feed": "The pressure drop of the cooling jacket is not validated. For the RL10A-3-3A test the app calculates 41 psi and the engine measured 226 psi: the drop goes with about the third power of the channel height, and manifolds and turns are left out. Do not size a pump or a tank by it.",
+  "Thermal": "The pressure drop of the cooling jacket is not validated. For the RL10A-3-3A test the app calculates 41 psi and the engine measured 226 psi: the drop goes with about the third power of the channel height, and manifolds and turns are left out. Do not size a pump or a tank by it.",
+  "Cycle": "The pressure drop of the cooling jacket is not validated. For the RL10A-3-3A test the app calculates 41 psi and the engine measured 226 psi: the drop goes with about the third power of the channel height, and manifolds and turns are left out. Do not size a pump or a tank by it."
+ },
+ "windows": {
+  "1280x720": {
+   "liquid/Define": {
+    "sideways_px": 0,
+    "cut_off": []
+   },
+   "liquid/Injector": {
+    "sideways_px": 0,
+    "cut_off": []
+   },
+   "liquid/Feed": {
+    "sideways_px": 0,
+    "cut_off": []
+   },
+   "liquid/Thermal": {
+    "sideways_px": 0,
+    "cut_off": []
+   },
+   "liquid/Cycle": {
+    "sideways_px": 0,
+    "cut_off": []
+   },
+   "liquid/Stability": {
+    "sideways_px": 0,
+    "cut_off": []
+   },
+   "nozzle/Contour": {
+    "sideways_px": 0,
+    "cut_off": []
+   },
+   "nozzle/3-D": {
+    "sideways_px": 0,
+    "cut_off": []
+   },
+   "nozzle/Export": {
+    "sideways_px": 0,
+    "cut_off": []
+   }
+  },
+  "1536x864": {
+   "liquid/Define": {
+    "sideways_px": 0,
+    "cut_off": []
+   },
+   "liquid/Injector": {
+    "sideways_px": 0,
+    "cut_off": []
+   },
+   "liquid/Feed": {
+    "sideways_px": 0,
+    "cut_off": []
+   },
+   "liquid/Thermal": {
+    "sideways_px": 0,
+    "cut_off": []
+   },
+   "liquid/Cycle": {
+    "sideways_px": 0,
+    "cut_off": []
+   },
+   "liquid/Stability": {
+    "sideways_px": 0,
+    "cut_off": []
+   },
+   "nozzle/Contour": {
+    "sideways_px": 0,
+    "cut_off": []
+   },
+   "nozzle/3-D": {
+    "sideways_px": 0,
+    "cut_off": []
+   },
+   "nozzle/Export": {
+    "sideways_px": 0,
+    "cut_off": []
+   }
+  },
+  "1920x1080": {
+   "liquid/Define": {
+    "sideways_px": 0,
+    "cut_off": []
+   },
+   "liquid/Injector": {
+    "sideways_px": 0,
+    "cut_off": []
+   },
+   "liquid/Feed": {
+    "sideways_px": 0,
+    "cut_off": []
+   },
+   "liquid/Thermal": {
+    "sideways_px": 0,
+    "cut_off": []
+   },
+   "liquid/Cycle": {
+    "sideways_px": 0,
+    "cut_off": []
+   },
+   "liquid/Stability": {
+    "sideways_px": 0,
+    "cut_off": []
+   },
+   "nozzle/Contour": {
+    "sideways_px": 0,
+    "cut_off": []
+   },
+   "nozzle/3-D": {
+    "sideways_px": 0,
+    "cut_off": []
+   },
+   "nozzle/Export": {
+    "sideways_px": 0,
+    "cut_off": []
+   }
+  }
+ },
+ "stray_words": 0,
+ "strays": [],
+ "all_console_errors": [],
+ "console_errors": 0,
+ "external_requests": 0,
+ "external_urls": [],
+ "ci": {
+  "run_id": "52779371282",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "78cadf015533aabe33a0d9998124279e220203d9",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
