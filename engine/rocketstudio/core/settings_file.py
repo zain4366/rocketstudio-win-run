@@ -156,11 +156,12 @@ SETTINGS: tuple[Setting, ...] = (
     _range("solver_defaults.flight_max_time_s", S, "Longest flight", 600.0, 10.0, 7200.0, "A flight that is still in the air then is stopped.", "s"),
     _range("solver_defaults.mc_runs", S, "Monte Carlo runs", 500, 10, 10000, "How many flights a new Monte Carlo flies.", whole=True, words="dispersion"),
     _range("solver_defaults.mc_seed", S, "Monte Carlo seed", 42, 0, 2**31 - 1, "The same seed gives the same flights.", whole=True, words="random"),
-    _pick("solver_defaults.cfd_mesh", S, "Flow field mesh", {"coarse": "Coarse", "medium": "Medium", "fine": "Fine"}, "medium", "Kept for the flow field solver, which arrives later.", "cfd grid"),
-    _pick("solver_defaults.cfd_model", S, "Flow field model", {"euler": "Inviscid (Euler)", "laminar": "Laminar", "rans": "Turbulent (RANS)"}, "euler",
-          "Kept for the flow field solver, which arrives later.", "cfd viscous"),
-    _range("solver_defaults.cfd_max_iterations", S, "Flow field iterations", 20000, 100, 1000000, "Kept for the flow field solver, which arrives later.", whole=True, words="cfd"),
-    _range("solver_defaults.cfd_residual", S, "Flow field residual target", 1e-6, 1e-12, 1e-2, "Kept for the flow field solver, which arrives later.", words="cfd convergence"),
+    _pick("solver_defaults.cfd_mesh", S, "Flow field mesh", {"draft": "Draft, 6,000 cells", "coarse": "Coarse, 25,000", "medium": "Medium, 100,000", "fine": "Fine, 200,000"}, "medium",
+          "The mesh a new flow field starts with.", "cfd grid cells"),
+    _pick("solver_defaults.cfd_model", S, "Flow field model", {"euler": "Inviscid (Euler)", "laminar": "Laminar"}, "euler", "Whether a new flow field has friction.", "cfd viscous"),
+    _range("solver_defaults.cfd_iterations", S, "Flow field iterations", 200000, 100, 200000, "A run that has not converged by then ends, and says so.", whole=True, words="cfd"),
+    _range("solver_defaults.cfd_orders", S, "Flow field residual, orders of ten", 4.0, 4.0, 8.0, "How far the residual has to fall. 32-bit numbers often stop before that; a run also ends when thrust and Mach number stand still.",
+           words="cfd convergence"),
     _range("launch_site.elevation_m", L, "Elevation", None, -500.0, 9000.0, "The ground's height above sea level.", "m", none=True, words="altitude"),
     _range("launch_site.latitude_deg", L, "Latitude", None, -90.0, 90.0, "North is positive.", "deg", none=True, words="position"),
     _range("launch_site.longitude_deg", L, "Longitude", None, -180.0, 180.0, "East is positive.", "deg", none=True, words="position"),
@@ -180,6 +181,14 @@ SETTINGS: tuple[Setting, ...] = (
     _range("plugins.limit_s", "Plugins", "Time limit of one plugin call", 2.0, 0.1, 60.0, "A plugin that takes longer is stopped, and the flight with it.", "s", words="python"),
 )
 BY_KEY = {s.key: s for s in SETTINGS}
+# Settings of older versions that did nothing yet; a file or a folder that still has them is read without them (T28).
+RETIRED = ("solver_defaults.cfd_max_iterations", "solver_defaults.cfd_residual")
+RETIRED_VALUES = {("solver_defaults.cfd_model", "rans"): "euler"}
+
+
+def of_today(values: dict) -> dict:
+    """{key: value} of an older version as this one keeps it."""
+    return {k: RETIRED_VALUES.get((k, v), v) if isinstance(v, str) else v for k, v in values.items() if k not in RETIRED}
 GROUPS = tuple(dict.fromkeys(s.key.split(".")[0] for s in SETTINGS if "." in s.key and not s.key.startswith("plugins.")))
 
 
@@ -258,6 +267,7 @@ def loads(text: str) -> dict:
     s = d.get("settings")
     if not isinstance(s, dict) or not s:
         raise SettingsError("SETTINGS_EMPTY", "there are no settings in that file", fix="export it again")
+    s = of_today(s)
     for k, x in s.items():
         check(str(k), x)
     return s
@@ -299,6 +309,8 @@ def module_defaults(prefs: dict, module: str) -> dict:
         return {**({"engine": own("solver_defaults.flight_engine")} if own("solver_defaults.flight_engine") else {}), **({"integrator": integ} if integ else {})}
     if module == "mc":
         return {f: own(f"solver_defaults.{k}") for k, f in (("mc_runs", "runs"), ("mc_seed", "seed")) if own(f"solver_defaults.{k}") is not None}
+    if module == "cfd":
+        return {f: own(f"solver_defaults.{k}") for k, f in (("cfd_mesh", "mesh"), ("cfd_model", "model"), ("cfd_iterations", "max_iterations"), ("cfd_orders", "orders")) if own(f"solver_defaults.{k}") is not None}
     if module == "environment":
         from ..flight import environment
         try:

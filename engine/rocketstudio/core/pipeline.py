@@ -157,7 +157,7 @@ def _solve_one(project: Any, mid: str, reg: Registry, store: Any, use_cache: boo
                      "engines": engines, "settings": settings_used})
     inputs_doc = {"inputs": state.normalised_inputs(project, mid, reg), "upstream": upstream_values}
 
-    if store is not None and use_cache:
+    if store is not None and use_cache and spec.history is None:
         hit = store.lookup(key)
         if hit is not None:
             cred = [CredibilityRecord.model_validate(c) for c in (hit["credibility"] or [])]
@@ -193,7 +193,7 @@ def _solve_one(project: Any, mid: str, reg: Registry, store: Any, use_cache: boo
         run_id = store.record(
             module=mid, kind="solve", status=status, cache_key=key, input_hash=eff, own_input_hash=own,
             inputs=inputs_doc, versions=engines, settings=settings_used,
-            values=None if error else values, warnings=None if error else warnings,
+            values=None if error else spec.history(values) if spec.history is not None else values, warnings=None if error else warnings,
             credibility=None if error else [c.model_dump(mode="python") for c in cred],
             error=None if error is None else error.model_dump(), started_utc=started, finished_utc=finished,
             duration_s=dur, project_name=project.project.name)
@@ -237,7 +237,7 @@ def solve_all(project: Any, *, registry: Registry | None = None, store: Any = No
     reg = _reg(registry)
     outcomes = []
     for m in reg.topo_order(project):
-        if m not in reg or reg.get(m).solver is None:
+        if m not in reg or reg.get(m).solver is None or reg.get(m).manual:
             continue
         if state.status(project, m, reg) in ("unsolved", "stale"):
             if ctx is not None:
@@ -262,6 +262,8 @@ def rerun(store: Any, run_id: int, registry: Registry | None = None, ctx: Any = 
     if isinstance(out, dict):
         out = SolverOutput(values=out)
     dur = time.perf_counter() - t0
+    if spec.history is not None:
+        out.values = spec.history(out.values)
     new_id = store.record(module=run["module"], kind="rerun", status="solved", cache_key=run["cache_key"]
                           if engines == run["versions"] else sha256_of({"rerun_of": run_id, "engines": engines}),
                           input_hash=run["input_hash"], own_input_hash=run["own_input_hash"],

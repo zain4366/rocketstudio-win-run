@@ -32,7 +32,7 @@ GOLDEN_RTOL = 1e-9          # PLAN 8.3 "frozen app vs development venv" identity
 CASES_DIR = REPO / "validation" / "cases"
 GOLDEN_DIR = REPO / "engine" / "tests" / "golden"
 RUNNER_PROVIDERS: tuple[str, ...] = ("rocketstudio.propellants.golden", "rocketstudio.solid.golden", "rocketstudio.nozzle.golden",
-                                     "rocketstudio.hybrid.golden")
+                                     "rocketstudio.hybrid.golden", "rocketstudio.liquid.golden", "rocketstudio.cfd_host.golden")
 
 _KINDS: dict[str, Callable] = {}
 _loaded = False
