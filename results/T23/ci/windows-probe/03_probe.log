@@ -1,0 +1,7 @@
+visit : {"liquid":21,"nozzle":29,"asked":[[10692,0,38]],"t0":10515,"flowfield":212,"again":29,"frames":[{"at":10517,"ms":182,"block":132,"render":5,"scripts":["import.then 177  main.js"]}]}
+visit : {"liquid":61,"nozzle":34,"asked":[[10888,0,12]],"t0":10844,"flowfield":80,"again":30,"frames":[{"at":10845,"ms":51,"block":0,"render":6,"scripts":["import.then 45  main.js"]}]}
+card : {"card":[{"sync":0,"all":0,"longest_frame":17,"got":false},{"sync":0,"all":1,"longest_frame":17,"got":false},{"sync":0,"all":1,"longest_frame":16,"got":false}],"liquid":57,"nozzle":32,"asked":[[11744,0,12]],"t0":11730,"flowfield":48,"again":31,"frames":[]}
+card : {"card":[{"sync":0,"all":0,"longest_frame":17,"got":false},{"sync":0,"all":0,"longest_frame":16,"got":false},{"sync":0,"all":0,"longest_frame":17,"got":false}],"liquid":52,"nozzle":33,"asked":[[11734,0,11]],"t0":11720,"flowfield":46,"again":27,"frames":[]}
+visit --enable-unsafe-webgpu --ignore-gpu-blocklist: {"liquid":62,"nozzle":75,"asked":[[10972,0,2]],"t0":10932,"flowfield":76,"again":14,"frames":[{"at":10933,"ms":55,"block":0,"render":7,"scripts":["import.then 41  main.js"]},{"at":11014,"ms":76,"block":0,"render":35,"scripts":[]}]}
+late : {"liquid":55,"nozzle":32,"asked":[[11237,0,0]],"t0":10814,"flowfield":38,"again":30,"frames":[]}
+late : {"liquid":61,"nozzle":31,"asked":[[11224,0,0]],"t0":10807,"flowfield":25,"again":24,"frames":[]}
