@@ -1,0 +1,56 @@
+{
+ "source": "github-windows",
+ "code_hash": "54af7b1c177b2c31dda0bbac5304e72cc606fc84a31865413210b45dfa19403a",
+ "program": "rocketstudio-sidecar.exe",
+ "engines": {
+  "pressure_fed": {
+   "status": "solved",
+   "job": "done",
+   "seconds": 4.430344200000036,
+   "numbers": 1605,
+   "difference": 0.0,
+   "at": "",
+   "drawn": true
+  },
+  "gas_generator": {
+   "status": "solved",
+   "job": "done",
+   "seconds": 3.0291645999999446,
+   "numbers": 2767,
+   "difference": 0.0,
+   "at": "",
+   "drawn": true
+  },
+  "expander": {
+   "status": "solved",
+   "job": "done",
+   "seconds": 2.9952401000000464,
+   "numbers": 2703,
+   "difference": 0.0,
+   "at": "",
+   "drawn": true
+  },
+  "storable": {
+   "status": "solved",
+   "job": "done",
+   "seconds": 1.157658099999935,
+   "numbers": 1607,
+   "difference": 0.0,
+   "at": "",
+   "drawn": true
+  }
+ },
+ "ok": true,
+ "ci": {
+  "run_id": "53048841279",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "8511b92b4054d803d55cc3793261d25356e89496",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
