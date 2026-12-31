@@ -1,0 +1,435 @@
+{
+ "source": "github-windows",
+ "code_hash": "e024d0913aeccbb879611fd27ad2b9841280dada9ff5b0a464b76075f2cbf8dc",
+ "date": "2026-12-31T12:25:08",
+ "meshes": {
+  "rows": [
+   {
+    "source": "solid",
+    "preset": "draft",
+    "cells": 6132,
+    "bytes": 1041376
+   },
+   {
+    "source": "solid",
+    "preset": "coarse",
+    "cells": 24968,
+    "bytes": 4202272
+   },
+   {
+    "source": "solid",
+    "preset": "medium",
+    "cells": 100352,
+    "bytes": 16911264
+   },
+   {
+    "source": "solid",
+    "preset": "fine",
+    "cells": 199670,
+    "bytes": 33604480
+   },
+   {
+    "source": "design",
+    "preset": "draft",
+    "cells": 6012,
+    "bytes": 791584
+   },
+   {
+    "source": "design",
+    "preset": "coarse",
+    "cells": 24990,
+    "bytes": 3256544
+   },
+   {
+    "source": "design",
+    "preset": "medium",
+    "cells": 100006,
+    "bytes": 12970832
+   },
+   {
+    "source": "design",
+    "preset": "fine",
+    "cells": 200031,
+    "bytes": 25904640
+   }
+  ]
+ },
+ "api": {
+  "three_cases_offered": true,
+  "port_without_grain_said": true,
+  "body_without_rocket_said": true,
+  "send_without_table_refused": true,
+  "port_unsolved_grain_said": true,
+  "port_instants": true,
+  "port_custom_time": true,
+  "port_custom_outside_refused": true,
+  "estimate_memory_limit": true,
+  "port_estimate_and_case": true,
+  "port_finish": true,
+  "finish_judges_itself": true,
+  "port_round_ports_exact": true,
+  "finish_wrong_size_refused": true,
+  "port_compared_with_one_dimensional": true,
+  "port_lines_start_at_the_wall": true,
+  "port_after_change_is_outdated": true,
+  "cpu_port": true,
+  "port_other_ports_equivalent_said": true,
+  "port_shape_refused": true,
+  "port_inhibited_faces": true,
+  "port_two_propellants": true,
+  "body_from_rocket": true,
+  "estimate_presets": true,
+  "body_fins_left_out_said": true,
+  "body_friction_refused": true,
+  "sweep_wrong_points_refused": true,
+  "body_estimate_and_case": true,
+  "body_finish": true,
+  "body_no_angle_said": true,
+  "body_drag_by_part": true,
+  "field_every_name": true,
+  "probe": true,
+  "line": true,
+  "vtk": true,
+  "streamlines": true,
+  "body_altitude": true,
+  "body_mach_near_one_said": true,
+  "cpu_body": true,
+  "sweep_stopped_keeps_points": true,
+  "send_leaves_out_unsettled_points": true,
+  "sweep_points": true,
+  "calc_steps": true,
+  "sweep_table": true,
+  "sweep_one_field_kept": true,
+  "report_section": true,
+  "history_without_field": true,
+  "aero_source_cfd_needs_table": true,
+  "send_table": true,
+  "aero_source_cfd": true,
+  "aero_normal_force_stays": true,
+  "aero_overlay": true,
+  "flight_uses_table": true,
+  "aero_table_of_another_shape_said": true,
+  "undo_send": true,
+  "nozzle_case_as_before": true,
+  "t28_project_opens": true,
+  "search_finds": true
+ },
+ "unchanged": {
+  "before_commit": "04bb710b7312e0344e04a712db679892a2abec7e",
+  "system": "Windows AMD64",
+  "rows": [
+   {
+    "case": "solid: BATES x3",
+    "what": "result",
+    "before": "5a0fb1c64e60aa7530761862890c6d670980150094d6f054e1abff6fbbb7ffc2",
+    "now": "5a0fb1c64e60aa7530761862890c6d670980150094d6f054e1abff6fbbb7ffc2"
+   },
+   {
+    "case": "solid: Finocyl",
+    "what": "result",
+    "before": "33c96f288fb6b324cf909682a5b407e792c4a9aa4918e13629d5ae368e156135",
+    "now": "33c96f288fb6b324cf909682a5b407e792c4a9aa4918e13629d5ae368e156135"
+   },
+   {
+    "case": "solid: Moon",
+    "what": "result",
+    "before": "7b891dd5db4f0a7e005b1ad2415a3ae5cac9fc5a37a43dae7b4369d0f4fa0755",
+    "now": "7b891dd5db4f0a7e005b1ad2415a3ae5cac9fc5a37a43dae7b4369d0f4fa0755"
+   },
+   {
+    "case": "solid: Star",
+    "what": "result",
+    "before": "a8f2ca2531689066aeeb7e624a0fe7f48a84acfa2451dbbcfa8724cfc78a2fb3",
+    "now": "a8f2ca2531689066aeeb7e624a0fe7f48a84acfa2451dbbcfa8724cfc78a2fb3"
+   },
+   {
+    "case": "solid: Rod and tube",
+    "what": "result",
+    "before": "1e808b90a02c8dd2066f22df91a96a686ccb22ee2340ede2578f6a014f6a60e6",
+    "now": "1e808b90a02c8dd2066f22df91a96a686ccb22ee2340ede2578f6a014f6a60e6"
+   },
+   {
+    "case": "solid: Tubular",
+    "what": "result",
+    "before": "492fb31c4c7a65c09280ff47a03322071ee7f7d9f5b6348c400e2a079557441c",
+    "now": "492fb31c4c7a65c09280ff47a03322071ee7f7d9f5b6348c400e2a079557441c"
+   },
+   {
+    "case": "solid: End burner",
+    "what": "result",
+    "before": "c0d9ac40ddb5ba4561048238a0fc0fd11cbb1bdbfb038c43f65f0c6e22098763",
+    "now": "c0d9ac40ddb5ba4561048238a0fc0fd11cbb1bdbfb038c43f65f0c6e22098763"
+   },
+   {
+    "case": "cfd: nozzle and plume",
+    "what": "result",
+    "before": "21c885e9bc14a3c4801d177833c4e878fee38e1eee21b864016ffa8070f08a5a",
+    "now": "21c885e9bc14a3c4801d177833c4e878fee38e1eee21b864016ffa8070f08a5a"
+   },
+   {
+    "case": "cfd: nozzle alone, laminar",
+    "what": "result",
+    "before": "1451569c0cfe38ce403c19bf275fa589d553d75f20d3ea06072df84a2c2f301c",
+    "now": "1451569c0cfe38ce403c19bf275fa589d553d75f20d3ea06072df84a2c2f301c"
+   },
+   {
+    "case": "cfd: sudden start",
+    "what": "result",
+    "before": "fcfa5001f42385c8ff2d8e07e65eaaab8638b3c24a9611ea7cc1ec9e0caedbd9",
+    "now": "fcfa5001f42385c8ff2d8e07e65eaaab8638b3c24a9611ea7cc1ec9e0caedbd9"
+   },
+   {
+    "case": "aero: l1-generic-h",
+    "what": "result",
+    "before": "0e0c8664524f4ab8fcc022f5657ae0c76e774e9a1f726fa9b74791385b3c5b2f",
+    "now": "0e0c8664524f4ab8fcc022f5657ae0c76e774e9a1f726fa9b74791385b3c5b2f"
+   },
+   {
+    "case": "flight: l1-generic-h",
+    "what": "result",
+    "before": "22c2c33911412be19a2690333f3f52e6c252cc78c24a203f53a39bd01428c83c",
+    "now": "22c2c33911412be19a2690333f3f52e6c252cc78c24a203f53a39bd01428c83c"
+   },
+   {
+    "case": "aero: l2-generic-j",
+    "what": "result",
+    "before": "41302b02b70c527e7642abd800db97d8e8788f0905573c9cb15a70933a84e7dd",
+    "now": "41302b02b70c527e7642abd800db97d8e8788f0905573c9cb15a70933a84e7dd"
+   },
+   {
+    "case": "flight: l2-generic-j",
+    "what": "result",
+    "before": "f7fba5d1c21303fdf8fa3773753d68d02b5ad2e912d1d7a2fe06954444c3acef",
+    "now": "f7fba5d1c21303fdf8fa3773753d68d02b5ad2e912d1d7a2fe06954444c3acef"
+   },
+   {
+    "case": "aero: l3-generic-m",
+    "what": "result",
+    "before": "160c05e2fbacf615435b28fcbed15ad42cc36154af2cbb3ea3bb4ad48325281e",
+    "now": "160c05e2fbacf615435b28fcbed15ad42cc36154af2cbb3ea3bb4ad48325281e"
+   },
+   {
+    "case": "flight: l3-generic-m",
+    "what": "result",
+    "before": "a066a6250e452a9c26802bc2cf4883f0896d343b9fad787706d1ba89c5739007",
+    "now": "a066a6250e452a9c26802bc2cf4883f0896d343b9fad787706d1ba89c5739007"
+   },
+   {
+    "case": "knsb-dual-deploy",
+    "what": "file",
+    "before": "221e6aea5819b97e552bac1caa4d4afdd498e30b96aec3f23c0e24f2427b9485",
+    "now": "221e6aea5819b97e552bac1caa4d4afdd498e30b96aec3f23c0e24f2427b9485"
+   },
+   {
+    "case": "knsb-dual-deploy",
+    "what": "input_hash",
+    "before": "d6778f8752f5a4ec04c7bf2169426e856f0ff006c4994407555d6dd0800bd2c1",
+    "now": "d6778f8752f5a4ec04c7bf2169426e856f0ff006c4994407555d6dd0800bd2c1"
+   },
+   {
+    "case": "l1-generic-h",
+    "what": "file",
+    "before": "94cc91af86cbc5efca49b6e01eee74d7f59516f66abdba16f7502a1d0c07abaf",
+    "now": "94cc91af86cbc5efca49b6e01eee74d7f59516f66abdba16f7502a1d0c07abaf"
+   },
+   {
+    "case": "l1-generic-h",
+    "what": "input_hash",
+    "before": "d0a72db707a4ebe9df6b803d842e25d39ed655e7aec8fa25fc1847234ff510a5",
+    "now": "d0a72db707a4ebe9df6b803d842e25d39ed655e7aec8fa25fc1847234ff510a5"
+   },
+   {
+    "case": "l2-generic-j",
+    "what": "file",
+    "before": "735227983de04173d4c44735a0d81b4903bdb3e44a3b9d52f169b1e4081bc01d",
+    "now": "735227983de04173d4c44735a0d81b4903bdb3e44a3b9d52f169b1e4081bc01d"
+   },
+   {
+    "case": "l2-generic-j",
+    "what": "input_hash",
+    "before": "56b3c517fd5d34f2b3a08f1d9a060f07bc32b2d15db540977a5cfb6c4d6a98ac",
+    "now": "56b3c517fd5d34f2b3a08f1d9a060f07bc32b2d15db540977a5cfb6c4d6a98ac"
+   },
+   {
+    "case": "l3-generic-m",
+    "what": "file",
+    "before": "4181821ad04bb77c59f7ffbbc68f9cbf00f51c0cb40daf9a50b6b0b5390bbdb6",
+    "now": "4181821ad04bb77c59f7ffbbc68f9cbf00f51c0cb40daf9a50b6b0b5390bbdb6"
+   },
+   {
+    "case": "l3-generic-m",
+    "what": "input_hash",
+    "before": "de164b44a6ea9179af3caf8c5b6ca26f3ea133f2b11d65c169a3e8d7948546b5",
+    "now": "de164b44a6ea9179af3caf8c5b6ca26f3ea133f2b11d65c169a3e8d7948546b5"
+   },
+   {
+    "case": "rocketpy-valetudo",
+    "what": "file",
+    "before": "7580faac02921c858b933fe23a0c8fbc2f96a50e40e495d937aa7aee20efd5b9",
+    "now": "7580faac02921c858b933fe23a0c8fbc2f96a50e40e495d937aa7aee20efd5b9"
+   },
+   {
+    "case": "rocketpy-valetudo",
+    "what": "input_hash",
+    "before": "caa1b90bb168d49c1ca62a02d1e8133a5d9d8d34082a1a06a0f8c56ccd14f4fb",
+    "now": "caa1b90bb168d49c1ca62a02d1e8133a5d9d8d34082a1a06a0f8c56ccd14f4fb"
+   },
+   {
+    "case": "three-stage-model",
+    "what": "file",
+    "before": "a4f6713243a11fe9e38b32b5b98cca085f56c0db1368d3f5eab2c312657999d5",
+    "now": "a4f6713243a11fe9e38b32b5b98cca085f56c0db1368d3f5eab2c312657999d5"
+   },
+   {
+    "case": "three-stage-model",
+    "what": "input_hash",
+    "before": "47005d4ad162e1b545feeb1a37271093cf6731e65b057fe644ca183cdc5f01ff",
+    "now": "47005d4ad162e1b545feeb1a37271093cf6731e65b057fe644ca183cdc5f01ff"
+   },
+   {
+    "case": "hybrid-n2o-htpb-blowdown",
+    "what": "file",
+    "before": "e385b06754104c5f6c09cd54d3ca0555018b4d2b9d588a690d800a3c817990db",
+    "now": "e385b06754104c5f6c09cd54d3ca0555018b4d2b9d588a690d800a3c817990db"
+   },
+   {
+    "case": "hybrid-n2o-htpb-blowdown",
+    "what": "input_hash",
+    "before": "180d9145037c49c6489470192416fd05eede56a0dc31c40c0a75c6d492f0242a",
+    "now": "180d9145037c49c6489470192416fd05eede56a0dc31c40c0a75c6d492f0242a"
+   },
+   {
+    "case": "hybrid-gox-htpb-regulated",
+    "what": "file",
+    "before": "8142950e99e0034a4be8d049efd9e2e21fd277d2b1696e7d547dc6e2b185882b",
+    "now": "8142950e99e0034a4be8d049efd9e2e21fd277d2b1696e7d547dc6e2b185882b"
+   },
+   {
+    "case": "hybrid-gox-htpb-regulated",
+    "what": "input_hash",
+    "before": "7dc2eca7dc144cce11267eb503050b4acfcbfa90ce9b9afe72a2da2935157e29",
+    "now": "7dc2eca7dc144cce11267eb503050b4acfcbfa90ce9b9afe72a2da2935157e29"
+   },
+   {
+    "case": "liquid-lox-rp1-pressure-fed",
+    "what": "file",
+    "before": "6f294d09c4560c6f59a873439ed7d4bbbb62ddf976e56fb9563287d8616097e2",
+    "now": "6f294d09c4560c6f59a873439ed7d4bbbb62ddf976e56fb9563287d8616097e2"
+   },
+   {
+    "case": "liquid-lox-rp1-pressure-fed",
+    "what": "input_hash",
+    "before": "d199591271749cf6dd8b8ca06be4c1653d542ad57d6064f3827789d7e6fee277",
+    "now": "d199591271749cf6dd8b8ca06be4c1653d542ad57d6064f3827789d7e6fee277"
+   },
+   {
+    "case": "liquid-lm-ascent-class",
+    "what": "file",
+    "before": "e3037dd010b1106b6398261251a80d5733f5671f0b99e6df7cc8be845caf909b",
+    "now": "e3037dd010b1106b6398261251a80d5733f5671f0b99e6df7cc8be845caf909b"
+   },
+   {
+    "case": "liquid-lm-ascent-class",
+    "what": "input_hash",
+    "before": "7b2208cc1ece844244dbd64c9ae4e77a8ae591a3b33b1a66a553cfae3082a4a4",
+    "now": "7b2208cc1ece844244dbd64c9ae4e77a8ae591a3b33b1a66a553cfae3082a4a4"
+   },
+   {
+    "case": "project with a nozzle flow",
+    "what": "file",
+    "before": "3909dc55ece0b30bb9883ddeccf77b82c35ec6502b5c923f08f34ba199f926d7",
+    "now": "3909dc55ece0b30bb9883ddeccf77b82c35ec6502b5c923f08f34ba199f926d7"
+   },
+   {
+    "case": "project with a nozzle flow",
+    "what": "input_hash",
+    "before": "3a91af27b741b7edb07527108f62f5259007825a5fe14fffb6beb0d0158f31e7",
+    "now": "3a91af27b741b7edb07527108f62f5259007825a5fe14fffb6beb0d0158f31e7"
+   }
+  ]
+ },
+ "drag_table": {
+  "rows": [
+   {
+    "mach": 0.6,
+    "cd": 0.887955791981162,
+    "cd_without_body_pressure": 0.8712679507154465,
+    "cd_body_pressure": 0.016687841265715552,
+    "cd_body_pressure_build_up": 4.914962817827139e-05,
+    "verdict": "converged",
+    "iterations": 3600
+   },
+   {
+    "mach": 1.2,
+    "cd": 0.951224046310802,
+    "cd_without_body_pressure": 0.8953532209505217,
+    "cd_body_pressure": 0.05587082536028037,
+    "cd_body_pressure_build_up": 0.13176805777006195,
+    "verdict": "converged",
+    "iterations": 2200
+   },
+   {
+    "mach": 1.6,
+    "cd": 0.8497668603072508,
+    "cd_without_body_pressure": 0.7981439155967567,
+    "cd_body_pressure": 0.05162294471049418,
+    "cd_body_pressure_build_up": 0.0653397696621704,
+    "verdict": "converged",
+    "iterations": 1000
+   },
+   {
+    "mach": 2.2,
+    "cd": 0.7339741092201126,
+    "cd_without_body_pressure": 0.686591185931784,
+    "cd_body_pressure": 0.047382923288328604,
+    "cd_body_pressure_build_up": 0.05007092753285816,
+    "verdict": "converged",
+    "iterations": 1500
+   }
+  ],
+  "build_up_as_before": true,
+  "flight_source_named": true,
+  "ends_held": true,
+  "other_shape_warned": true,
+  "drag_source": "drag build-up with the body's pressure drag from the flow field, 1,988 cells (Aerodynamics)",
+  "apogee_build_up_m": 754.3458316356309,
+  "apogee_cfd_m": 746.4176492186564,
+  "max_mach": 0.5493783290733975
+ },
+ "golden": {
+  "cases": [
+   {
+    "id": "V-CFD-06",
+    "status": "pass",
+    "summary": "3 values, worst fan at 0.62 of its tolerance; golden values: pass"
+   },
+   {
+    "id": "V-CFD-07",
+    "status": "pass",
+    "summary": "2 values, worst pressure on the cone at 0.04 of its tolerance; golden values: pass"
+   },
+   {
+    "id": "V-CFD-08",
+    "status": "pass",
+    "summary": "3 values, worst pressure drop at 0.40 of its tolerance; golden values: pass"
+   },
+   {
+    "id": "V-CFD-09",
+    "status": "pass",
+    "summary": "1 values, worst drag of the nose at 0.14 of its tolerance; golden values: pass"
+   }
+  ]
+ },
+ "ci": {
+  "run_id": "52964050437",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "f7d67c76fb7bab342d2a460b72075e40c148a500",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
