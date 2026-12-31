@@ -1,0 +1,30 @@
+name: Serial pair trial
+on:
+  push:
+    branches: ['t30a/run-0*']
+permissions:
+  contents: read
+jobs:
+  pair:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - shell: pwsh
+        run: |
+          try { "secure boot: $(Confirm-SecureBootUEFI)" } catch { "secure boot: $_" }
+          bcdedit /enum | Select-String -Pattern 'testsigning|nointegritychecks'
+          $ErrorActionPreference = 'Continue'
+          mkdir C:\c0 | Out-Null; cd C:\c0
+          foreach ($u in 'https://downloads.sourceforge.net/project/com0com/com0com/3.0.0.0/com0com-3.0.0.0-i386-and-x64-signed.zip') { curl.exe -sSL -o c.zip $u; (Get-Item c.zip).Length; Get-FileHash c.zip }
+          Expand-Archive c.zip x -Force; Get-ChildItem x -Recurse | Select-Object FullName, Length | Format-Table -AutoSize
+          $env:CNC_INSTALL_CNCA0_CNCB0_PORTS = 'YES'; $env:CNC_INSTALL_COMX_COMX_PORTS = 'NO'
+          $exe = Get-ChildItem x -Recurse -Filter '*x64*.exe' | Select-Object -First 1
+          (Get-AuthenticodeSignature $exe.FullName | Format-List | Out-String)
+          $p = Start-Process $exe.FullName -ArgumentList '/S' -PassThru; if (-not $p.WaitForExit(120000)) { 'installer still running'; $p.Kill() }
+          $d = 'C:\Program Files (x86)\com0com'; Get-ChildItem $d | Select-Object Name
+          cd $d; $q = Start-Process .\setupc.exe -ArgumentList '--output','C:\c0\out.txt','--silent','install','PortName=COM20','PortName=COM21' -PassThru; if (-not $q.WaitForExit(90000)) { 'setupc still running'; $q.Kill() }; Get-Content C:\c0\out.txt
+          .\setupc.exe --silent list
+          Get-CimInstance Win32_PnPEntity | Where-Object { $_.Name -match 'com0com' } | Format-List Name, Status, ConfigManagerErrorCode
+          pip install -q pyserial==3.5
+          python -c "import serial,serial.tools.list_ports as l; print([(p.device,p.description,p.hwid) for p in l.comports()])"
+          python -c "import serial; a=serial.Serial('COM20',115200,timeout=2); b=serial.Serial('COM21',115200,timeout=2); a.write(b'hello'); print(b.read(5)); a.rts=True; print('cts',b.cts); a.rts=False; print('cts',b.cts)"
