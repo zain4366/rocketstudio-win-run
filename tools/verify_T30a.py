@@ -99,7 +99,7 @@ NEW_CODE = ("bench/__init__.py", "bench/settings.py", "bench/trace.py", "bench/t
 NEW_JS = ("pages/bench.js", "pages/bench_parts.js")
 NET_MODULES = ("socket", "http", "urllib", "ssl", "requests", "ftplib", "smtplib", "asyncio", "socketserver", "serial.rfc2217", "serial.urlhandler", "multiprocessing")
 SOURCES = ("cloud", "github-windows", "laptop")
-UI_SOURCES = ("webview2", "chrome-cloud", "chrome-github", "chrome-laptop")
+UI_SOURCES = ("webview2", "chrome-cloud", "chrome-github", "github-windows-webview2")
 SIZE_SOURCES = ("github-windows", "laptop")
 RUN_HINT = "tools/run_T30a.py"
 
