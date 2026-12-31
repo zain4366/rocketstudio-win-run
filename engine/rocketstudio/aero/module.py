@@ -169,7 +169,7 @@ from ..design.inputs import AsGiven  # noqa: E402
 
 
 class FlightSource(AsGiven):
-    """UX-AE2: where each curve the flight uses comes from (built-in, an imported table (T22), CFD from T29)."""
+    """UX-AE2: where each curve the flight uses comes from (built-in, an imported table (T22), a flow field's drag table (T29))."""
     model_config = ConfigDict(extra="forbid")
     cd: str = Field("builtin", pattern="^(builtin|imported|cfd)$")
     cna: str = Field("builtin", pattern="^(builtin|imported|cfd)$")
@@ -210,12 +210,42 @@ class ImportedTable(AsGiven):
         return self
 
 
+class CfdPart(AsGiven):
+    model_config = ConfigDict(extra="forbid")
+    id: str | None = None
+    name: str = Field("", max_length=200)
+    cd: list[float]
+
+
+class CfdTable(AsGiven):
+    """AER-04 (T29): the body's pressure drag against Mach from a sweep of Flowfield Studio (cfd_host/sweep.for_flight; one is stored)."""
+    model_config = ConfigDict(extra="forbid")
+    name: str = Field("", max_length=120)
+    mach: list[float] = Field(default_factory=list, max_length=200)
+    parts: list[CfdPart] = Field(default_factory=list, max_length=200)
+    ref_area_m2: float = Field(gt=0)
+    outline_key: str = ""
+    altitude_m: float = 0.0
+    cells: int = 0
+    left_out_points: list[float] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def _lengths(self):
+        n = len(self.mach)
+        if n < 2 or any(b <= a for a, b in zip(self.mach, self.mach[1:])):
+            raise ValueError("a drag table from the flow field needs at least two rising Mach numbers")
+        if not self.parts or any(len(p.cd) != n for p in self.parts):
+            raise ValueError("every part of the drag table needs one value for each Mach number")
+        return self
+
+
 class AeroInputs(AsGiven):
     """modules.aero.inputs: the flight's curve sources (T12 /v1/aero/source), the solved condition and the imported table."""
     model_config = ConfigDict(extra="forbid")
     flight_source: FlightSource = Field(default_factory=FlightSource)
     condition: Condition = Field(default_factory=Condition)
     imported: ImportedTable | None = None                     # AER-04 (T22)
+    cfd: CfdTable | None = None                               # AER-04 (T29)
 
 
 def solve(inputs, upstream: dict, settings: dict, ctx):
@@ -239,6 +269,16 @@ def solve(inputs, upstream: dict, settings: dict, ctx):
             raise ModuleError(exc.code, exc.message, exc.why, fix=exc.fix, field=exc.field) from None
         r["flight_curves"] = curves
         r["warnings"] += warns
+    if "cfd" in r["flight_source"].values():                  # AER-04 (T29)
+        from . import flowfield as ff
+        if inp.flight_source.cna == "cfd":
+            raise ModuleError("CFD_NO_NORMAL_FORCE", ff.NO_NORMAL_FORCE, fix="choose the built-in estimate or an imported table for CN_alpha", field="flight_source.cna")
+        if inp.cfd is None:
+            raise ModuleError("CFD_MISSING", "the flight's drag is set to CFD, but no drag table from the flow field is stored", fix="run a sweep in Flowfield Studio and send it to Aerodynamics, or choose the built-in estimate", field="flight_source.cd")
+        stages = configuration(design, None)[0]
+        m, table = geo.build(design, stages), inp.cfd.model_dump()
+        r["flight_curves"] = {**(r.get("flight_curves") or {}), "cd": ff.flight_curve(m, table, MACH_GRID, dg.isa(c.altitude_m), st.motor_base_areas(design, m, motors))}
+        r["warnings"] += ff.warnings(m, table)
     return SolverOutput(values=r, warnings=[w["message"] for w in r.get("warnings") or []])
 
 

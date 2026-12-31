@@ -1,7 +1,7 @@
 {
  "source": "github-windows",
- "date": "2026-12-24T22:24:09",
- "code_hash": "5717f7f6e80b73ba6061a2432f0f66fd458c9c78201aedb76ec224acc58bdbca",
+ "date": "2026-12-25T04:04:55",
+ "code_hash": "4c71782dc08bf335d407f76f4a8de5f63d1ec2b7a728f091041f7eab65d45f16",
  "barrowman_example": {
   "case": "V-AERO-01",
   "rows": [
@@ -1158,18 +1158,18 @@
   "apogee_gravity_turn_m": 6135.718821452565,
   "apogee_pitch_m": 6135.718821452565,
   "no_wind_vertical_rel": 0.0,
-  "pitch_run_ms": 74.31919999999081
+  "pitch_run_ms": 117.77499999999463
  },
  "errors": {},
  "ci": {
-  "run_id": "51677352411",
+  "run_id": "51721134318",
   "run_attempt": "1",
   "job": "measure",
-  "commit": "22800f10d62052c9e664f818a097901cef404ba6",
+  "commit": "1794e1d097a6f49abc3966c1401af4e7e4af9e4e",
   "image": "win25-vs2026",
   "image_version": "20261213.340.1",
   "os": "Windows-2025Server-10.0.26100-SP0",
-  "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
   "cpus": 4,
   "maths_code_path": "Haswell"
  }
