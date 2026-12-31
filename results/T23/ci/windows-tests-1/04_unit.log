@@ -1,0 +1,71 @@
+........................................................................ [  4%]
+........................................................................ [  9%]
+........................................................................ [ 14%]
+........................................................................ [ 19%]
+........................................................................ [ 23%]
+........................................................................ [ 28%]
+........................................................................ [ 33%]
+........................................................................ [ 38%]
+........................................................................ [ 43%]
+........................................................................ [ 47%]
+........................................................................ [ 52%]
+........................................................................ [ 57%]
+........................................................................ [ 62%]
+........................................................................ [ 67%]
+........................................................................ [ 71%]
+........................................................................ [ 76%]
+........................................................................ [ 81%]
+........................................................................ [ 86%]
+........................................................................ [ 91%]
+........................................................................ [ 95%]
+..............................................................           [100%]
+============================== warnings summary ===============================
+engine/tests/unit/test_t23_control.py::test_target_apogee_is_held
+engine/tests/unit/test_t23_control.py::test_sensors_equal_rocketpys_own
+engine/tests/unit/test_t23a_calibrate.py::test_twice_the_drag_flies_lower_with_both_engines
+engine/tests/unit/test_t25_plugins.py::test_plugin_air_brake_is_the_built_in_one
+  D:\a\_temp\w\venv\Lib\site-packages\rocketpy\mathutils\_calc\polation_1d.py:119: RuntimeWarning: invalid value encountered in divide
+    self._slopes = np.diff(self._y) / np.diff(self._x)
+
+engine/tests/unit/test_t23_control.py::test_sensors_equal_rocketpys_own
+  D:\a\_temp\w\venv\Lib\site-packages\rocketpy\sensors\sensor.py:129: UserWarning: The Sensor class (and all its subclasses) is still under experimental development. Some features may be changed in future versions, although we will try to keep the changes to a minimum.
+    warnings.warn(
+
+engine/tests/unit/test_t23a_calibrate.py::test_twice_the_drag_flies_lower_with_both_engines
+  D:\a\_temp\w\venv\Lib\site-packages\rocketpy\mathutils\_calc\polation_1d.py:119: RuntimeWarning: divide by zero encountered in divide
+    self._slopes = np.diff(self._y) / np.diff(self._x)
+
+engine/tests/unit/test_t26_cycles.py::test_LIQ_17_a_hotter_generator_burns_less
+engine/tests/unit/test_t26_cycles.py::test_LIQ_17_drive_gas_leaves_at_the_temperature_asked_for
+engine/tests/unit/test_t26_cycles.py::test_LIQ_17_the_comparison_keeps_every_row
+  D:\a\rocketstudio-win-run\rocketstudio-win-run\engine\rocketstudio\thermo\api.py:506: RuntimeWarning: EqSolver.solve: CEA_NOT_CONVERGED
+    solver.solve(soln, c.HP, h0 / c.R, p_bar, w)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================ slowest 25 durations =============================
+43.82s call     engine/tests/unit/test_mc_module.py::test_solve_cancel_resume_extend
+22.33s call     engine/tests/unit/test_t25_plugins.py::test_plugin_air_brake_is_the_built_in_one
+13.99s call     engine/tests/unit/test_t25_batch.py::test_the_command_line_writes_the_same_table
+13.10s call     engine/tests/unit/test_t25_batch.py::test_a_case_is_the_single_solve
+11.69s call     engine/tests/unit/test_t26_stability_mass.py::test_LIQ_12_a_hybrid_motor_is_read_not_changed[n2o_blowdown]
+9.99s call     engine/tests/unit/test_t25_batch.py::test_the_example_notebooks_run[02_parameter_study]
+9.59s call     engine/tests/unit/test_t23_control.py::test_sensors_equal_rocketpys_own
+9.52s call     engine/tests/unit/test_t25_plugins.py::test_drag_thrust_and_wind_reach_the_flight
+9.46s call     engine/tests/unit/test_t25_plugins.py::test_trust_is_for_exact_bytes
+8.62s call     engine/tests/unit/test_mc_module.py::test_read_time_checks
+8.48s call     engine/tests/unit/test_t23_control.py::test_target_apogee_is_held
+6.80s call     engine/tests/unit/test_t28_post.py::test_the_forces_of_the_parts_add_up_to_the_thrust
+6.66s call     engine/tests/unit/test_mc_module.py::test_project_files_stay_byte_identical
+6.64s call     engine/tests/unit/test_hybrid_hazards_sizing.py::test_HYB_01_sizing_round_trip[n2o_pressurant]
+6.44s call     engine/tests/unit/test_t29_body.py::test_expansion_and_cones_have_their_limits
+6.43s call     engine/tests/unit/test_mc_module.py::test_field_on_a_project_without_a_site_stales_nothing
+6.41s call     engine/tests/unit/test_mc_module.py::test_stale_propagation
+6.01s call     engine/tests/unit/test_t25_plugins.py::test_a_flight_with_plugins_can_be_cancelled
+5.73s call     engine/tests/unit/test_mc_module.py::test_failed_run_is_reported_and_left_out
+5.67s call     engine/tests/unit/test_t25_batch.py::test_a_report_from_the_command_line
+5.65s call     tools/t29/test_verify_T29.py::test_the_second_method_for_noses_is_tested_itself
+5.50s call     engine/tests/unit/test_t26_cycles.py::test_LIQ_17_a_hotter_generator_burns_less
+4.95s call     engine/tests/unit/test_t25_batch.py::test_the_example_notebooks_run[01_first_flight]
+4.84s call     tools/t18/test_verify_T18.py::test_e1_positive_and_negatives
+4.48s call     engine/tests/unit/test_api_t9_routes.py::test_cancel_within_200_ms_and_nothing_stored[solid.simulate-inputs0]
+1502 passed, 2 deselected, 9 warnings in 551.06s (0:09:11)
