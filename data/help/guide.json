@@ -366,6 +366,30 @@
    ]
   },
   {
+   "page": "bench",
+   "what": "Plays the simulated flight to a real flight computer on your desk, one line for each sensor reading, and shows whether it reports launch, apogee and the parachutes at the right moments.",
+   "steps": [
+    "Solve a flight with the full six-degree-of-freedom model on the Flight page.",
+    "Try it without hardware first: choose Loop-back, press Start the test and watch the events land on the timeline.",
+    "Read the Format tab: your firmware has to take its sensor readings from these lines. Copy the receiver in C++ as a start.",
+    "Say under What must come back which text, pin or output stands for each event, and how early or late it may be.",
+    "Take every igniter, e-match and charge off the board, choose Serial or USB port, tick the box and start the test."
+   ],
+   "tabs": {
+    "Test": "The connection, what is sent and what must come back; the timeline while it runs, a verdict for each event and the tests you kept.",
+    "Format": "The columns, units and check value of a line, or MAVLink for a board with PX4, described to the byte, with example lines and a receiver to copy."
+   },
+   "read": "Read the verdict of each event first: on time, too early, too late or did not come. Then the pace: when lines left late, close other programs and test again before you trust a small difference.",
+   "limits": "The flight was worked out before the test, so a parachute that the computer fires late does not change it. The board's own sensors are not used, and nothing measures whether an output can fire an e-match. The app never replaces a test on the ground with your club's rules.",
+   "methods": [
+    "bench"
+   ],
+   "tutorials": [
+    "tut-l1",
+    "tut-knsb"
+   ]
+  },
+  {
    "page": "simple",
    "what": "Leads through a whole flight in five steps with only the numbers that matter: rocket, stability, motor, parachute and flight card.",
    "steps": [
@@ -587,12 +611,12 @@
     "New here? Start the tour, or follow Evaluate in 15 minutes with an example project."
    ],
    "tabs": {
-    "Guide": "One guide for every page: what it is for, how to use it, what each tab shows and what it cannot do.",
     "Docs": "Methods and assumptions: every equation and correlation with its symbols, its range of validity and its source.",
     "Glossary": "The words of rocketry used in the app, each explained in a sentence or two.",
     "Validation": "Every reference case the app is tested against, with the published value, our value and the error.",
     "About": "The version, the licences of everything inside the app, and the list of its network connections.",
-    "Tutorials": "One walk-through for each example project, with the numbers you should get."
+    "Tutorials": "One walk-through for each example project, with the numbers you should get.",
+    "Guide": "One guide for every page: what it is for, how to use it, what each tab shows and what it cannot do."
    },
    "read": "A result with a question about it is best followed through Show calculation on its own page: that leads to the equation here and from there to its source.",
    "limits": "The help describes this version of the app. It cannot replace the rules of your club, your country's law or the advice of an experienced flyer. Cases that miss their limit are listed on the validation page as well.",

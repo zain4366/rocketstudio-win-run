@@ -797,17 +797,19 @@ export function createView3d({ onSelect, onHover, id: ID = "rd3", what = "rocket
     gl.readPixels(0, 0, w, hh, gl.RGBA, gl.UNSIGNED_BYTE, d);
     return [w, hh, d];
   }
-  /** Turning frames for `seconds`: the page's own work per frame, and the frames the screen showed. */
-  async function bench(seconds = 3) {
+  /** Turning frames for `seconds`: the page's own work per frame, and the frames the screen showed. `readback`: one point of every frame is read, so that it is finished before the next one starts, and the
+   *  screen is not waited for: how fast the view can be drawn, as view2d.js measures it (T32). */
+  async function bench(seconds = 3, readback = false) {
     const work = [], times = [], az = V.az;
     let seen = null, differ = 0;
     const t0 = performance.now();
     while (performance.now() - t0 < seconds * 1000) {
-      await nextFrame();
+      if (!readback || work.length % 20 === 19) await nextFrame();
       const a = performance.now();
       V.az += 1.5;
       drawCube();
       draw();
+      if (readback) gl.readPixels(canvas.width >> 1, canvas.height >> 1, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
       work.push(performance.now() - a);
       times.push(a);
       if (work.length % 10 === 1) {

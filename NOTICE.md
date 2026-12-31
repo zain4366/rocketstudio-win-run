@@ -36,6 +36,7 @@ file. `data/materials.json` is derived from its `generic_materials.orc`.
 | pydantic | MIT | Pydantic Services Inc. and contributors |
 | matplotlib | Matplotlib License (PSF-based) | Matplotlib Development Team |
 | reportlab | BSD-3-Clause | ReportLab Inc. |
+| pyserial | BSD-3-Clause | Chris Liechti |
 | ezdxf | MIT | Manfred Moitzi |
 | scikit-fmm (if used) | BSD-3-Clause | the scikit-fmm team |
 | CoolProp (if used) | MIT | Ian H. Bell and other CoolProp developers |

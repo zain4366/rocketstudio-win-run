@@ -86,6 +86,8 @@ WALK_STEPS = ("open_example", "solve_motor", "design", "flight", "pdf")
 STALE = ("flight", "mc", "structures")
 # C7 (UX-PF1, PLAN 8.11)
 TYPING_MS, PAGE_SWITCH_MS, VIEW_FPS, PLOT_FPS, VIEW_PARTS, PLOT_POINTS, SCATTER_POINTS = 50.0, 150.0, 60.0, 30.0, 200, 10000, 5000
+VIEW_WORK_MS = 4.0          # the page's own work for one picture of the 3-D view (PLAN 8.11, frozen at T24)
+SOFTWARE_GPU = re.compile(r"swiftshader|basic render|llvmpipe|softpipe|\bwarp\b", re.I)          # names under which the processor draws in place of a graphics unit
 LATER_VISITS_MIN = 5
 # G2, G3 (SH-11)
 TOUR_STEPS, TOUR_WORDS = (5, 9), 45
@@ -262,6 +264,28 @@ def c6(ui):
     return _fail(probs) if probs else (True, f"{', '.join(STALE)} stale after a changed throat, solved again after Solve, said in words, in {len(THEMES)} themes")
 
 
+def rate_3d(here: dict, renderer: str, root: Path = ROOT) -> tuple[bool, str]:
+    """60 pictures a second of the 3-D view with 200 parts. PLAN 8.11 names the laptop's UHD 620 for it, and T24 judged it so (its G1 and G2): the rate where there is a graphics unit, the work of a picture anywhere.
+    A page run whose pictures were drawn by the processor therefore needs a rate measured on that unit (run_T32.ps1 -Stage fps, or T24's own) with at least as much to draw in every picture as here."""
+    parts, fps = _num(here.get("parts")), _num(here.get("fps"))
+    if not parts >= VIEW_PARTS:
+        return False, f"view_3d: {here.get('parts')} parts (>= {VIEW_PARTS})"
+    if not SOFTWARE_GPU.search(renderer or ""):
+        return (True, f"{fps:.0f}") if fps >= VIEW_FPS else (False, f"view_3d: {here.get('fps')} per second with {here.get('parts')} parts (>= {VIEW_FPS:g} with {VIEW_PARTS})")
+    ours, there, there_scene = load("laptop_speed.json", root / "results" / "T32"), None, None
+    if ours and (ours.get("view_3d") or {}).get("fps"):
+        there, there_scene, task = {**ours["view_3d"], "renderer": ours.get("renderer")}, ours["view_3d"], "T32"
+    else:
+        t24 = load("laptop_fps.json", root / "results" / "T24") or {}
+        there, there_scene, task = {**t24, "parts": t24.get("components")}, (load("ui.json", root / "results" / "T24") or {}).get("view3d") or {}, "T24"
+    if SOFTWARE_GPU.search(str(there.get("renderer"))) or "UHD Graphics 620" not in str(there.get("renderer")) or not _num(there.get("fps")) >= VIEW_FPS or not _num(there.get("parts")) >= VIEW_PARTS:
+        return False, f"view_3d: drawn here by the processor ({fps:.0f} per second), and no rate of {VIEW_FPS:g} with {VIEW_PARTS} parts from the laptop's graphics unit ({there.get('fps')} with {there.get('parts')}, {there.get('renderer')})"
+    more = [f"{k} {here.get(k)} (there {there_scene.get(k)})" for k in ("draw_calls", "triangles") if not 0 < _num(here.get(k)) <= _num(there_scene.get(k))]
+    if more or not _num(here.get("work_ms")) <= VIEW_WORK_MS or here.get("frames_differ") is not True:
+        return False, f"view_3d: the picture is heavier than the one measured on the laptop: {', '.join(more) or here}; page work {here.get('work_ms')} ms (<= {VIEW_WORK_MS:g})"
+    return True, f"{_num(there['fps']):.0f} on the laptop's UHD 620 ({task}; the same picture or less here: {here['draw_calls']} draw calls, {here['triangles']} triangles; {fps:.0f} when the processor draws it)"
+
+
 def c7(ui, root: Path = ROOT):
     p, why = need_ui(ui, "speed")
     if p is None:
@@ -270,14 +294,17 @@ def c7(ui, root: Path = ROOT):
     typing = [_num(x) for x in p.get("typing_ms") or []]
     if len(typing) < 10 or not max(typing) < TYPING_MS:
         probs.append(f"typing: {len(typing)} keys, slowest {max(typing, default=math.nan):.0f} ms (< {TYPING_MS:g})")
-    for k, need_fps, count, least in (("view_2d", VIEW_FPS, "parts", VIEW_PARTS), ("view_3d", VIEW_FPS, "parts", VIEW_PARTS), ("plot", PLOT_FPS, "points", PLOT_POINTS), ("scatter", PLOT_FPS, "points", SCATTER_POINTS), ("flow", PLOT_FPS, "width", 1280)):
+    fine, said = rate_3d(p.get("view_3d") or {}, str(p.get("renderer")), root)
+    if not fine:
+        probs.append(said)
+    for k, need_fps, count, least in (("view_2d", VIEW_FPS, "parts", VIEW_PARTS), ("plot", PLOT_FPS, "points", PLOT_POINTS), ("scatter", PLOT_FPS, "points", SCATTER_POINTS), ("flow", PLOT_FPS, "width", 1280)):
         r = p.get(k) or {}
         if not _num(r.get("fps")) >= need_fps or not _num(r.get(count)) >= least:
             probs.append(f"{k}: {r.get('fps')} per second with {r.get(count)} {count} (>= {need_fps:g} with {least})")
     ok, msg = p2(ui, root)
     if not ok:
         probs.append(f"page switch: {msg}")
-    return _fail(probs) if probs else (True, f"typing {max(typing):.0f} ms (< {TYPING_MS:g}); 2-D {p['view_2d']['fps']:.0f}, 3-D {p['view_3d']['fps']:.0f} per second with {p['view_2d']['parts']} parts (>= {VIEW_FPS:g}); plot of {p['plot']['points']} points {p['plot']['fps']:.0f}, "
+    return _fail(probs) if probs else (True, f"typing {max(typing):.0f} ms (< {TYPING_MS:g}); 2-D {p['view_2d']['fps']:.0f}, 3-D {said} per second with {VIEW_PARTS} parts and more (>= {VIEW_FPS:g}); plot of {p['plot']['points']} points {p['plot']['fps']:.0f}, "
                                              f"scatter of {p['scatter']['points']} {p['scatter']['fps']:.0f}, flow {p['flow']['fps']:.0f} per second (>= {PLOT_FPS:g}); {p.get('renderer')}")
 
 

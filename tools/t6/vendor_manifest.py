@@ -37,7 +37,7 @@ PACKAGES = [
     {"name": "Lucide icons", "version": "1.69.0", "repo": "github.com/lucide-icons/lucide", "tag": "1.69.0",
      "commit": "91a1359b5ea235f620ba3a9682015ab8d6ada3af", "licence": "ISC (+ MIT for Feather-derived icons)",
      "dir": "vendor/lucide", "licence_file": "vendor/lucide/LICENSE",
-     "use": "icons (UI_SPEC 2.3, A9); icons.js generated from 92 SVGs by tools/t6/make_icons.py; shipped",
+     "use": "icons (UI_SPEC 2.3, A9); icons.js generated from 93 SVGs by tools/t6/make_icons.py; shipped",
      "files": ["icons.js"]},
     # T17 (HLP-01, UX-HE1): equations in Help and Show calculation, rendered offline. Files from the v0.19.1 release asset
     # katex.tar.gz (github.com/KaTeX/KaTeX/releases/download/v0.19.1/katex.tar.gz, SHA-256 751e29ff...7bf7affe... see

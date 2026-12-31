@@ -188,7 +188,15 @@ _grids = ROOT / "data" / "hybrid" / "grids"
 if not any(_grids.glob("*.json")):
     raise SystemExit("rocketstudio spec: no hybrid thermochemistry grids in data/hybrid/grids; run tools\\run_T19.ps1 -Stage grids")
 print("rocketstudio spec: CoolProp bundled;", len(list(_grids.glob("*.json"))), "hybrid grids")
-for dist in ("scikit-fmm", "PyYAML", "reportlab", "pillow", "charset-normalizer", "CoolProp"):
+# T30a (ADR-035 decision 6): pySerial opens the flight computer's port and lists the ports; both are imported when they are needed. Its
+# handlers for addresses (socket://, rfc2217://) open network connections: the bench never calls them, and they are not shipped.
+if importlib.util.find_spec("serial") is None:
+    raise SystemExit("rocketstudio spec: pyserial is NOT in the build venv; run tools\\run_T2.ps1 -Stage venv (engine\\requirements.txt)")
+_SERIAL_UNUSED = ("serial.urlhandler", "serial.rfc2217", "serial.tools.miniterm")
+hidden = sorted({m for m in hidden if not m.startswith(_SERIAL_UNUSED)} | {"serial", "serial.tools.list_ports"}
+                | ({"serial.serialwin32", "serial.win32", "serial.tools.list_ports_windows"} if sys.platform == "win32" else set()))
+print("rocketstudio spec: pyserial bundled, without its handlers for network addresses")
+for dist in ("scikit-fmm", "PyYAML", "reportlab", "pillow", "charset-normalizer", "CoolProp", "pyserial"):
     try:
         datas += copy_metadata(dist)
     except Exception as exc:  # noqa: BLE001
@@ -204,7 +212,7 @@ a = Analysis(
     # user can replace it with a modified version; its source is also copied to licenses/python/simplekml/source
     module_collection_mode={"simplekml": "py"},
     excludes=["tkinter", "_tkinter", "IPython", "jupyter", "notebook", "pytest", "PyQt5", "PyQt6",
-              "PySide2", "PySide6", "pyvista", "vtk", "sphinx", "Cython", "pandas", "rocketstudio.notebook", *_CP_UNUSED, *lgpl_excluded],
+              "PySide2", "PySide6", "pyvista", "vtk", "sphinx", "Cython", "pandas", "rocketstudio.notebook", *_CP_UNUSED, *_SERIAL_UNUSED, *lgpl_excluded],
     noarchive=False,
 )
 pyz = PYZ(a.pure)

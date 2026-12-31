@@ -68,4 +68,4 @@ def put_back(session: Any, store: Any, run_id: int, into: str = "project") -> di
     changed = session.put_design(snapshot.take(project), results, expect=revision)
     after = state.statuses(project)
     return {"into": "project", "changed": changed, "whole": whole, "module": run["module"], "brought_back": sorted(m for m, v in after.items() if v == "solved" and (m not in was or results.get(m) is not now.results.get(m))),
-            "to_solve": sorted(m for m, v in after.items() if v in ("unsolved", "stale") and m in Registry.default() and Registry.default().get(m).solver is not None), "same_project": key is not None and key == now.project.created_utc}
+            "to_solve": sorted(m for m, v in after.items() if v in ("unsolved", "stale") and m in Registry.default() and Registry.default().get(m).solver is not None), "same_project": snapshot.is_of(now, key, run["project_name"])}

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import shutil
@@ -20,7 +21,7 @@ needs_node = pytest.mark.skipif(NODE is None, reason="Node.js is not installed")
 
 
 def node(code: str):
-    out = subprocess.run([NODE, "--input-type=module", "-e", code + " process.exit(0);"], capture_output=True, text=True, timeout=60, cwd=ROOT)
+    out = subprocess.run([NODE, "--input-type=module", "-e", code + " process.exit(0);"], capture_output=True, text=True, encoding="utf-8", timeout=60, cwd=ROOT)
     assert out.returncode == 0, out.stderr[-800:]
     return json.loads(out.stdout)
 
@@ -28,7 +29,7 @@ def node(code: str):
 @needs_node
 @pytest.mark.parametrize("name", NEW)
 def test_the_new_modules_parse(name):
-    out = subprocess.run([NODE, "--input-type=module", "--check"], input=(JS / name).read_text(encoding="utf-8"), capture_output=True, text=True, timeout=60)
+    out = subprocess.run([NODE, "--input-type=module", "--check"], input=(JS / name).read_text(encoding="utf-8"), capture_output=True, text=True, encoding="utf-8", timeout=60)
     assert out.returncode == 0, out.stderr[-800:]
 
 
@@ -108,3 +109,11 @@ def test_a_style_of_the_new_pages_belongs_to_them_alone():
             continue
         used = {c for sel in re.findall(r"""h\(\s*["'`]([a-z0-9]*[.#][^"'`$]*)""", f.read_text(encoding="utf-8")) for c in re.findall(r"\.([a-z][a-z0-9-]*)", sel)}
         assert not used & ours, (f.name, used & ours)
+
+
+def test_every_vendored_file_is_the_one_that_is_written_down():
+    """An icon was added after the list of vendored files had been written: only the page run of T6 would have said so."""
+    shell = ROOT / "app/ui/shell"
+    for p in json.loads((shell / "vendor/manifest.json").read_text(encoding="utf-8"))["packages"]:
+        for f in p["files"]:
+            assert hashlib.sha256((shell / f["path"]).read_bytes()).hexdigest() == f["sha256"], f["path"]

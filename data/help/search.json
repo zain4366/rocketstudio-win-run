@@ -160,6 +160,15 @@
    "words": "optimise optimiser optimizer best ballast target altitude gradient sensitivity derivative"
   },
   {
+   "id": "bench",
+   "title": "Flight Computer Bench",
+   "tabs": [
+    "Test",
+    "Format"
+   ],
+   "words": "hardware in the loop hil serial usb com port altimeter avionics arduino teensy mavlink px4 pyro loop-back loopback stream sensors"
+  },
+  {
    "id": "simple",
    "title": "Simple flight wizard",
    "tabs": [],

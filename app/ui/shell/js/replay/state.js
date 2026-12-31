@@ -97,11 +97,12 @@ export function setAttitude(R, a) {
 }
 
 // ------------------------------------------------------------------ directions
-/** Rocket frame from the attitude: columns aft, y, z in the world. The attitude's third axis points to the nose. */
-function frameOf(e0, e1, e2, e3) {
-  const n = Math.hypot(e0, e1, e2, e3), a = e0 / n, b = e1 / n, c = e2 / n, d = e3 / n;
-  const nose = [2 * (b * d + a * c), 2 * (c * d - a * b), 1 - 2 * (b * b + c * c)];
-  return { nose, aft: [-nose[0], -nose[1], -nose[2]], y: [1 - 2 * (c * c + d * d), 2 * (b * c + a * d), 2 * (b * d - a * c)], z: [-2 * (b * c - a * d), -(1 - 2 * (b * b + d * d)), -2 * (c * d + a * b)] };
+/** Rocket frame from the attitude: columns aft, y, z in the world. The attitude's third axis points to the nose. The solver's four numbers have the length 1 to seven digits only; the nose is
+ *  worked out of them as the flight works its attitude out, so that the drawn axis is the flight's own (verify_T31 L1), and the other two axes stand square on it. */
+function frameOf(a, b, c, d) {
+  const nose = unit([2 * (b * d + a * c), 2 * (c * d - a * b), 1 - 2 * (b * b + c * c)]), aft = [-nose[0], -nose[1], -nose[2]], y0 = [1 - 2 * (c * c + d * d), 2 * (b * c + a * d), 2 * (b * d - a * c)];
+  const y = unit(add(y0, nose, -dot(y0, nose)));
+  return { nose, aft, y, z: cross(aft, y) };
 }
 /** Rocket frame when only the direction of the nose is known: not rolled, z as near to `side` as it goes. */
 export function frameAlong(nose, side) {
@@ -150,7 +151,7 @@ export function stateAt(R, time) {
     }
   } else F = frameAlong(len(vel) > 1 ? unit(mix(R.railDir, unit(vel), smooth((len(vel) - 1) / 4))) : R.railDir, R.side);
   S.attitudeKnown = !!R.e;
-  S.noseUp = Math.asin(Math.max(-1, Math.min(1, F.nose[2])));                // of the axis that is drawn, before a parachute opens (verify_T31 L1)
+  S.noseUp = Math.atan2(F.nose[2], Math.hypot(F.nose[0], F.nose[1]));                // of the axis that is drawn, before a parachute opens (verify_T31 L1)
   // under a parachute the attitude is not simulated: from the moment it is released the rocket swings under its lines
   S.canopies = canopiesAt(R.canopies, t);
   S.hanging = t >= R.hangs;

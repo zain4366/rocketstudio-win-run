@@ -34,6 +34,13 @@ Python plugins and the server for AI agents are off on every new installation, a
 The network capture of T25 has both switched on, with a plugin that tries to reach other computers in five ways: no packet left the machine
 (tools/t25/capture.py, verify_T25 O1).
 
+## Flight Computer Bench (T30a, ADR-035)
+
+- A test with a flight computer sends its readings to a serial or USB port of this computer and to nothing else. The bench opens no connection
+  and listens on none. The parts of pySerial that open connections (`socket://`, `rfc2217://`) are left out of the installed program, and an
+  address typed in the place of a port is refused.
+- The loop-back runs inside the app.
+
 ## Named platform exceptions
 
 | ID | What | Why it is not blocked | Decided |

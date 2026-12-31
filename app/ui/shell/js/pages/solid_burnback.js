@@ -90,8 +90,8 @@ export function burnbackTab(ctx) {
   }
 
   // ------------------------------------------------------------------ draw one frame (stored paths only)
-  /** The section with its fronts up to `level` (and the next one coming, `part` of the way), radius r points about (cx, cy), lines u points wide. */
-  function section(g, cx, cy, r, u, level, part, turn = 0) {
+  /** The section with its fronts up to `level` (and the next one coming, `part` of the way), radius r points about (cx, cy), lines u points wide; of the fronts behind it every `every`-th. */
+  function section(g, cx, cy, r, u, level, part, turn = 0, every = 1) {
     const P = B.paths, n = Math.min(level, P.levels.length - 1);
     g.save();
     g.translate(cx, cy);
@@ -105,7 +105,7 @@ export function burnbackTab(ctx) {
     if (P.levels.length) { g.fillStyle = B.colors.port; g.fill(P.levels[0], "evenodd"); }                // the port as it was cast is open
     if (P.hasInert) { g.fillStyle = B.colors.inert; g.fill(P.inert); }
     g.lineWidth = (1.2 * u) / r;
-    for (let i = 0; i < n; i++) { g.strokeStyle = B.colors.levels[i]; g.stroke(P.levels[i]); }
+    for (let i = 0; i < n; i += every) { g.strokeStyle = B.colors.levels[i]; g.stroke(P.levels[i]); }
     g.lineWidth = (3 * u) / r;
     if (part > 0 && n + 1 < P.levels.length) {
       g.globalAlpha = 1 - 0.6 * part; g.strokeStyle = B.colors.levels[n]; g.stroke(P.levels[n]);
@@ -139,7 +139,9 @@ export function burnbackTab(ctx) {
     const side = wide ? hh : w, cx = wide ? hh / 2 : w / 2, cy = wide ? hh / 2 : 0.46 * w + 40 * u, r = 0.43 * side * near;
     g.save();                                                            // the push-in stays in its own part of the picture
     g.beginPath(); g.rect(wide ? 0 : 0, 0, wide ? hh : w, wide ? hh : 0.95 * w + 40 * u); g.clip();
-    section(g, cx, cy, r, 1.6 * u, level, part, turn);
+    // a video keeps colour at half the sharpness of light and dark: thin lines side by side would turn grey, so its lines are stronger and no nearer than 13 points
+    const last = set.levels[set.levels.length - 1], apart = (0.43 * side * last.web_m) / set.outer_radius_m / Math.max(1, set.levels.length - 1);
+    section(g, cx, cy, r, 2.6 * u, level, part, turn, Math.max(1, Math.ceil((13 * u) / Math.max(apart, 1e-6))));
     g.restore();
     const x0 = wide ? hh + 34 * u : 44 * u, x1 = w - 44 * u, y0 = wide ? 96 * u : 0.95 * w + 110 * u, y1 = numbers ? hh - (wide ? 250 : 290) * u : hh - 80 * u;
     g.textBaseline = "alphabetic"; g.textAlign = "left"; g.fillStyle = C.text; g.font = `600 ${24 * u}px ${FONT}`;

@@ -7,7 +7,7 @@ const state = (page) => page.evaluate(async () => (await import("/static/js/eval
 const DO = {
   open: async (p) => { await p.click('[data-example="l1-generic-h"]'); },
   fly: async (p) => { await p.click("#primary .primary-action"); },
-  watch: async (p) => { await p.click("#rpl-play"); },
+  watch: async (p) => { await p.click("#rp-play"); },
   change: async (p) => {
     await p.click('[role="treeitem"][data-type="trapezoid_fins"]');
     await p.waitForSelector("#rd-f-span_m");
@@ -25,8 +25,8 @@ const DO = {
 /** Until the button of the page can be pressed: the engines and the page may still be starting. */
 const ready = (p) => p.waitForFunction(() => { const b = document.querySelector("#primary .primary-action"); return b && !b.disabled; }, null, { timeout: 60000 });
 
-async function evaluateWalk(page, { shots = null, limit_s = 240 } = {}) {
-  const ids = await page.evaluate(async () => (await (await import("/static/js/guided.js")).guidedSteps()).evaluate.map((s) => s.id));
+async function evaluateWalk(page, { shots = null, limit_s = 240, only = null } = {}) {
+  const ids = await page.evaluate(async () => (await (await import("/static/js/guided.js")).guidedSteps()).evaluate.map((s) => s.id)).then((l) => (only ? l.slice(0, only) : l));
   const out = [];
   for (const id of ids) {
     const go = await page.$("#eval-go");
@@ -41,7 +41,7 @@ async function evaluateWalk(page, { shots = null, limit_s = 240 } = {}) {
       while (!(await state(page)).done.includes(id) && Date.now() - t0 < 1000 * limit_s) await sleep(100);
       row.done_by_itself = (await state(page)).done.includes(id);
       row.waited_s = (Date.now() - t0) / 1000;
-    } catch (e) { row.error = String(e.message).split("\n")[0]; }
+    } catch (e) { row.error = String(e.message).replace(/\u001b\[\d+m/g, "").slice(0, 700); }
     await sleep(600);
     row.says = await page.evaluate(() => (document.querySelector("#evaluate .eval-text p") || {}).textContent);
     if (shots) await page.screenshot({ path: `${shots}/e-${out.length}-${id}.png` });

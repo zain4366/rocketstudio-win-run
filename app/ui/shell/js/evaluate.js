@@ -21,7 +21,7 @@ const ours = () => !!project.status && project.status.name === E.data.example_ti
 const TESTS = {
   example: () => ours() && !!project.status.modules.design,
   flown: () => ours() && mod("flight") === "solved",
-  replay: () => tabOf("flight") === "Replay" && (document.getElementById("rpl-play") || { getAttribute() {} }).getAttribute("aria-pressed") === "true",
+  replay: () => tabOf("flight") === "Replay" && (document.getElementById("rp-play") || { getAttribute() {} }).getAttribute("aria-pressed") === "true",
   fins: () => ours() && E.fins !== null && E.data.fins.span_m !== E.fins,
   flown_again: () => isDone("change") && mod("flight") === "solved",
   motor: () => { const pg = shell.page === "motor-library" && shell.pages.get("motor-library"); const s = pg && pg.test.state; return !!s && s.selected === E.data.motor.key && /generic/i.test(s.filters.text || ""); },

@@ -134,8 +134,11 @@ def table(store: Any, f: dict | None = None, sort: str = "date", down: bool = Tr
     order, _ = _order(sort, down)
     limit, offset = max(1, min(int(limit), PAGE_MAX)), max(0, int(offset))
     total = store._all(f"SELECT COUNT(*) n {FROM} WHERE {where}", args)[0]["n"]
-    rows = store._all(f"SELECT runs.id, created_utc, module, kind, status, project_name, duration_s, versions_json, numbers_json, error_json, EXISTS(SELECT 1 FROM run_designs d WHERE d.run_id=runs.id) whole "
-                      f"{FROM} WHERE {where} {order} LIMIT ? OFFSET ?", [*args, limit, offset])
+    # first which runs, then what they hold: some columns stand behind the result, and SQLite walks through half a megabyte per flight to reach them
+    ids_ = [r["id"] for r in store._all(f"SELECT runs.id {FROM} WHERE {where} {order} LIMIT ? OFFSET ?", [*args, limit, offset])]
+    held = {r["id"]: r for r in store._all(f"SELECT runs.id, created_utc, module, kind, status, project_name, duration_s, versions_json, numbers_json, error_json, EXISTS(SELECT 1 FROM run_designs d WHERE d.run_id=runs.id) whole "
+                                           f"{FROM} WHERE runs.id IN ({','.join('?' * len(ids_))})", ids_)} if ids_ else {}
+    rows = [held[i] for i in ids_ if i in held]
     tags = store.tags_of([r["id"] for r in rows])
     all_runs = store._all("SELECT module, COUNT(*) n FROM runs GROUP BY module")
     return {"rows": [_row(r, tags.get(r["id"], [])) for r in rows], "total": total, "offset": offset, "limit": limit, "unread": left, "count": sum(r["n"] for r in all_runs),
@@ -144,9 +147,15 @@ def table(store: Any, f: dict | None = None, sort: str = "date", down: bool = Tr
             "tags": [{"tag": r["tag"], "runs": r["n"]} for r in store._all("SELECT tag, COUNT(*) n FROM tags GROUP BY tag ORDER BY tag COLLATE NOCASE")]}
 
 
+def named(versions: dict) -> dict:
+    """The versions of a run as the page shows them: the history keeps this app's own under the name of its engine package."""
+    own = __name__.partition(".")[0]
+    return {"app" if k == own else k: v for k, v in versions.items()}
+
+
 def _row(r: Any, tags: list[str]) -> dict:
     n = json.loads(r["numbers_json"]) if r["numbers_json"] else {}
-    v = json.loads(r["versions_json"])
+    v = named(json.loads(r["versions_json"]))
     return {"id": r["id"], "created_utc": r["created_utc"], "module": r["module"], "type": title(r["module"]), "kind": r["kind"], "status": r["status"], "project": r["project_name"], "duration_s": r["duration_s"], "whole": bool(r["whole"]), "tags": tags,
             "inputs": n.get("inputs") or [], "results": C.key_results(r["module"], n.get("results") or {}), "versions": v, "error": (json.loads(r["error_json"]) or {}).get("message") if r["error_json"] else None}
 
@@ -166,12 +175,12 @@ def details(store: Any, run_id: int, project: Any = None) -> dict:
     kept = store.design_of(run_id)
     cols = columns_of(store, [kept[0]]).get(kept[0], {}) if kept else nums.get("columns") or {}
     out = {"id": run["id"], "created_utc": run["created_utc"], "module": run["module"], "type": title(run["module"]), "kind": run["kind"], "status": run["status"], "project": run["project_name"], "duration_s": run["duration_s"], "whole": kept is not None,
-           "tags": store.tags_of([run_id]).get(run_id, []), "versions": run["versions"], "settings": run["settings"], "warnings": run["warnings"] or [], "error": run["error"],
+           "tags": store.tags_of([run_id]).get(run_id, []), "versions": named(run["versions"]), "settings": run["settings"], "warnings": run["warnings"] or [], "error": run["error"],
            "inputs": [_cell(c, x) for c, x in cols.items() if c.split(".")[0] == run["module"]], "results": [_cell(c, x) for c, x in nums["results"].items()], "key_inputs": nums["inputs"], "rerun": how_to_rerun(run)}
     if project is not None:
         reg = Registry.default()
         now = snapshot.take(project, reg)
-        same_project = bool(kept and kept[1] == project.project.created_utc)
+        same_project = snapshot.is_of(project, kept[1] if kept else None, run["project_name"])
         if not kept:
             now = {"schema_version": now["schema_version"], "settings": {}, "modules": {run["module"]: now["modules"].get(run["module"], {})}}
         try:

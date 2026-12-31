@@ -19,7 +19,7 @@ const MOST = 6, NEAR = 9, PLOTS = 7;
 const short = (v) => { const a = Math.abs(v); return v === 0 ? "0" : a >= 1e5 || a < 1e-3 ? v.toExponential(1).replace("e+", "e") : String(+v.toPrecision(4)); };
 
 export function matrixTab({ sheet, side, filter, inspector, go, tagRuns }) {
-  const S = { axes: null, cols: null, data: null, shown: [], colour: "module", seq: 0, brush: null, picked: null, at: null, panel: null };
+  const S = { axes: null, cols: null, own: false, data: null, shown: [], colour: "module", seq: 0, brush: null, picked: null, at: null, panel: null };
   const count = h("p.ex-count", { id: "cg-count", "aria-live": "polite" });
   const tools = h("div.btn-row.ex-tools", { id: "cg-tools" });
   const base = h("canvas.cg-canvas"), top = h("canvas.cg-canvas.cg-top", { id: "cg-canvas", tabindex: "0", role: "application", "aria-label": "Correlogram", "aria-describedby": "cg-keys" });
@@ -44,8 +44,8 @@ export function matrixTab({ sheet, side, filter, inspector, go, tagRuns }) {
         if (k !== S.seq) return;
         S.axes = a;
         const have = new Set(a.columns.map((c) => c.column));
-        S.cols = (S.cols || []).filter((c) => have.has(c));
-        if (!S.cols.length) S.cols = a.suggested.slice();
+        S.cols = S.own ? S.cols.filter((c) => have.has(c)) : [];                                   // until someone chooses numbers, those that vary most between the runs on show
+        if (!S.cols.length) { S.cols = a.suggested.slice(); S.own = false; }
         if (S.colour !== "module" && S.colour !== "none" && !have.has(S.colour)) S.colour = "module";
       }
       picks();
@@ -82,11 +82,11 @@ export function matrixTab({ sheet, side, filter, inspector, go, tagRuns }) {
   function picks() {
     const by = new Map(S.axes.columns.map((c) => [c.column, c]));
     put(chosen, S.cols.map((c, i) => h("div.cg-pick", { dataset: { column: c } }, h("span", (by.get(c) || {}).label || c),
-      h("button.icon-btn", { type: "button", "aria-label": `Move ${(by.get(c) || {}).label || c} up`, disabled: i === 0 || null, onclick: () => { S.cols.splice(i - 1, 0, S.cols.splice(i, 1)[0]); load({ axes: false }); } }, icon("arrow-up")),
-      h("button.icon-btn", { type: "button", "aria-label": `Leave out ${(by.get(c) || {}).label || c}`, disabled: S.cols.length === 1 || null, onclick: () => { S.cols.splice(i, 1); load({ axes: false }); } }, icon("x")))));
+      h("button.icon-btn", { type: "button", "aria-label": `Move ${(by.get(c) || {}).label || c} up`, disabled: i === 0 || null, onclick: () => { S.own = true; S.cols.splice(i - 1, 0, S.cols.splice(i, 1)[0]); load({ axes: false }); } }, icon("arrow-up")),
+      h("button.icon-btn", { type: "button", "aria-label": `Leave out ${(by.get(c) || {}).label || c}`, disabled: S.cols.length === 1 || null, onclick: () => { S.own = true; S.cols.splice(i, 1); load({ axes: false }); } }, icon("x")))));
     const rest = S.axes.columns.filter((c) => !S.cols.includes(c.column));
     put(adder, S.cols.length < MOST ? combobox({ label: "Add a number", id: "cg-add", placeholder: "Apogee, fin span, …", items: rest.map((c) => ({ value: c.column, label: c.label, hint: c.differs ? c.group.toLowerCase() : "never varies" })),
-      onChange: (v) => { S.cols.push(v); load({ axes: false }); } }) : h("p.small.muted", `${MOST} numbers at most. Leave one out to add another.`));
+      onChange: (v) => { S.own = true; S.cols.push(v); load({ axes: false }); } }) : h("p.small.muted", `${MOST} numbers at most. Leave one out to add another.`));
     put(colourSel, h("option", { value: "module" }, "Type of run"), h("option", { value: "none" }, "One colour"),
       h("optgroup", { label: "A number" }, S.axes.columns.filter((c) => c.differs || c.column === S.colour).map((c) => h("option", { value: c.column }, c.label))));
     colourSel.value = S.colour;
@@ -275,7 +275,7 @@ export function matrixTab({ sheet, side, filter, inspector, go, tagRuns }) {
     say.textContent = `Run ${d.runs[hit.q]}. ${words.join(". ")}.`;
   }
   top.addEventListener("pointermove", (e) => {
-    if (!S.data) return;
+    if (!S.data || !S.g) return;                                              // the numbers are there and the first picture is not (T32)
     const [X, Y] = where(e);
     if (S.brush && S.brush.id === e.pointerId) {
       const [i, j] = S.brush.panel, g = S.g, cx = Math.max(g.x(i), Math.min(g.x(i) + g.w, X)), cy = Math.max(g.y(j), Math.min(g.y(j) + g.h, Y));
@@ -289,14 +289,14 @@ export function matrixTab({ sheet, side, filter, inspector, go, tagRuns }) {
   });
   top.addEventListener("pointerleave", () => { if (!S.brush && document.activeElement !== top) point(null); else if (!S.brush) tip.hidden = true; });
   top.addEventListener("pointerdown", (e) => {
-    if (!S.data || e.button !== 0) return;
+    if (!S.data || !S.g || e.button !== 0) return;
     const [X, Y] = where(e), p = panelAt(X, Y);
     if (!p) return;
     S.panel = p;
     S.brush = { panel: p, ax: X, ay: Y, id: e.pointerId };
     top.setPointerCapture(e.pointerId);
   });
-  top.addEventListener("pointercancel", () => { S.brush = null; if (S.data) drawTop(); });
+  top.addEventListener("pointercancel", () => { S.brush = null; if (S.data && S.g) drawTop(); });
   top.addEventListener("pointerup", (e) => {
     const b = S.brush;
     if (!b || b.id !== e.pointerId) return;
@@ -315,7 +315,7 @@ export function matrixTab({ sheet, side, filter, inspector, go, tagRuns }) {
   }
   function letGo() { S.picked = null; S.at = null; tip.hidden = true; drawTools(); draw(); }
   top.addEventListener("keydown", (e) => {
-    if (!S.data || S.data.cols.length < 2) return;
+    if (!S.data || !S.g || S.data.cols.length < 2) return;
     const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key], other = { ArrowUp: -1, ArrowDown: 1 }[e.key], list = [...S.points.keys()];
     if (step || other || e.key === "Home" || e.key === "End") {
       e.preventDefault();
@@ -342,5 +342,5 @@ export function matrixTab({ sheet, side, filter, inspector, go, tagRuns }) {
   new ResizeObserver(again).observe(box);
   onUnits(() => { if (S.data && !sheet.hidden) load({ axes: false }); else S.stale = true; });
   onPrefs((p, changed) => { if (changed.some((k) => ["theme", "accent", "zoom", "font_size", "density"].includes(k))) setTimeout(draw, 60); });
-  return { load, draw, state: S, set: (cols, colour) => { S.cols = cols.slice(0, MOST); if (colour) S.colour = colour; return load({ axes: !S.axes }); }, point: (i, j, q) => { const p = (S.points.get(`${i},${j}`) || []).find((t) => t[2] === q); return p && { x: p[0], y: p[1] }; } };
+  return { load, draw, state: S, set: (cols, colour) => { S.own = true; S.cols = cols.slice(0, MOST); if (colour) S.colour = colour; return load({ axes: !S.axes }); }, point: (i, j, q) => { const p = (S.points.get(`${i},${j}`) || []).find((t) => t[2] === q); return p && { x: p[0], y: p[1] }; } };
 }

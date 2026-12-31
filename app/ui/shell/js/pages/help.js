@@ -201,7 +201,7 @@ export function helpPage(id, p) {
         h("button.btn.small", { type: "button", id: `tut-open-${t.example}`, onclick: async () => {
           try { const { openExample } = await import("../project.js"); await openExample(t.example); setLastAction(`Opened the example for ${t.title}`); } catch (e) { put(tutHost, banner("error", errText(e))); }
         } }, icon("folder-open"), "Open this example"),
-        h("ol.tut-steps", (t.steps || []).map((st) => h("li", h("span.badge.neutral", { dataset: { page: st.page } }, (PAGES[st.page] || {}).title || st.page), " ", st.text, st.keys ? h("kbd.small", ` ${st.keys}`) : null)))))));
+        h("ol.tut-steps", (t.steps || []).map((st) => h("li", h("button.badge.neutral.badge-btn", { type: "button", dataset: { page: st.page }, "aria-label": `Open ${(PAGES[st.page] || {}).title || st.page}`, onclick: () => { location.hash = `#/${st.page}`; } }, (PAGES[st.page] || {}).title || st.page), " ", st.text, st.keys ? h("kbd.small", ` ${st.keys}`) : null)))))));
   }
 
   async function doSearch() {

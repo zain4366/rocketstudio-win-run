@@ -18,7 +18,7 @@ import { kindOf } from "./optimize_common.js";
 export const PAGE = 50;
 export const put = (el, ...k) => el.replaceChildren(...k.flat(Infinity).filter((x) => x !== null && x !== undefined && x !== false));
 const STATUS_WORD = { solved: "solved", failed: "failed" };
-const VERSION_WORD = { app: "App", git: "Code", python: "Python", rocketpy: "RocketPy", cea: "NASA CEA", numpy: "NumPy", scipy: "SciPy", coolprop: "CoolProp" };
+const VERSION_WORD = { app: "App", git: "Code", python: "Python", rocketpy: "Flight engine", cea: "Thermochemistry", numpy: "NumPy", scipy: "SciPy", coolprop: "Fluid properties" };          // About names the libraries behind them
 
 /** "31 Dec 2026, 19:54" in the computer's own time. */
 export const when = (utc) => { const d = new Date(/[zZ]|[+-]\d\d:?\d\d$/.test(utc) ? utc : `${utc}Z`); return Number.isNaN(+d) ? String(utc)
@@ -266,7 +266,7 @@ export function runsTab({ sheet, side, filter, inspector, go }) {
     const all = h("input", { type: "checkbox", id: "ex-all", "aria-label": "Choose every run in the table", checked: S.rows.every((r) => S.picked.has(r.id)) || null });
     all.addEventListener("change", () => { S.picked = new Set(all.checked ? S.rows.map((r) => r.id) : []); render(); document.getElementById("ex-all").focus(); });
     const now = inspector.run && inspector.run.id;
-    put(body, h("div.table-scroll", { tabindex: "0", role: "region", "aria-label": "Runs" }, h("table.ex-table", { id: "ex-table", "aria-label": "Runs", "aria-rowcount": String(t.total) },
+    put(body, h("div.table-scroll.ex-scroll", { tabindex: "0", role: "region", "aria-label": "Runs" }, h("table.ex-table", { id: "ex-table", "aria-label": "Runs", "aria-rowcount": String(t.total) },
       h("thead", h("tr", h("th", { scope: "col" }, all), head("Date", "date"), head("Type", "module"), h("th", { scope: "col" }, "Key inputs"), h("th", { scope: "col" }, "Key results"), head("Project", "project"), h("th", { scope: "col" }, "Versions"))),
       h("tbody", S.rows.map((r) => row(r, now))))));
     put(more, S.rows.length < t.total ? h("button.btn", { type: "button", id: "ex-more", onclick: () => next() }, icon("chevron-down"), `Show ${Math.min(PAGE, t.total - S.rows.length)} more`) : null,
@@ -286,7 +286,7 @@ export function runsTab({ sheet, side, filter, inspector, go }) {
       h("td", box),
       h("td.ex-when", h("button.ex-open", { type: "button", "aria-label": `Open run ${r.id}: ${r.type}, ${when(r.created_utc)}`, onclick: () => open(r.id) }, when(r.created_utc)), h("span.small.muted", `#${r.id}${r.kind === "rerun" ? " · run again" : ""}`)),
       h("td", h("span", r.type), r.status === "failed" ? h("span.pill.error", icon("circle-x"), "failed") : null, r.tags.length ? h("span.ex-rowtags", r.tags.map((t) => h("button.ex-tag", { type: "button", "aria-label": `Show the runs tagged ${t}`, onclick: (e) => { e.stopPropagation(); filter.set({ tag: t }); } }, t))) : null),
-      h("td", facts(r.inputs)), h("td", r.error ? h("span.small.ex-error", r.error) : facts(r.results)),
+      h("td", facts(r.inputs), h("span.small.muted.ex-narrow", [r.project, v.app && `App ${v.app}`, ...engine].filter(Boolean).join(", "))), h("td", r.error ? h("span.small.ex-error", r.error) : facts(r.results)),
       h("td", h("span", r.project || "—")), h("td.small", h("span", v.app ? `App ${v.app}` : "—"), engine.length ? h("span.muted", engine.join(", ")) : null));
     tr.addEventListener("click", (e) => { if (!e.target.closest("button, input, a")) open(r.id); });
     return tr;
@@ -317,7 +317,7 @@ export function runsTab({ sheet, side, filter, inspector, go }) {
   }
   async function remove() {
     const runs = [...S.picked], n = runs.length;
-    if (!await confirm({ title: `Delete ${n} ${n === 1 ? "run" : "runs"}?`, message: `The ${n === 1 ? "run leaves" : "runs leave"} the history for good, with the design and results kept there. The project itself does not change.`, confirmLabel: "Delete" })) return null;
+    if (!await confirm({ title: `Delete ${n} ${n === 1 ? "run" : "runs"}?`, message: `The ${n === 1 ? "run leaves" : "runs leave"} the history for good, with the design, the results and the pictures of a sudden start kept there. The project itself does not change.`, confirmLabel: "Delete" })) return null;
     try {
       const v = await api.post("/v1/explorer/delete", { runs });
       S.picked.clear();

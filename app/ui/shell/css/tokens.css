@@ -209,6 +209,10 @@
   --dom-cg: #6BA4FF;
   --dom-cp: #FF8080;
   --plot-grid: #484848;
+  /* the report's page stays white, as it prints; its soft inks are darker here than on paper (T32: 7:1 on white and on the tinted boxes) */
+  --paper-muted: #3F4653;
+  --paper-accent: #0B3FA0;
+  --paper-warn-ink: #6B4600;
   --paper-minor: rgba(255, 255, 255, 0.07);
   --paper-major: rgba(255, 255, 255, 0.13);
   --focus-w: 3px;
@@ -255,6 +259,10 @@
   --dom-cg: #0A52C8;
   --dom-cp: #B80E0E;
   --plot-grid: #B8B8B8;
+  /* the report's page stays white, as it prints; its soft inks are darker here than on paper (T32: 7:1 on white and on the tinted boxes) */
+  --paper-muted: #3F4653;
+  --paper-accent: #0B3FA0;
+  --paper-warn-ink: #6B4600;
   --paper-minor: rgba(0, 0, 0, 0.05);
   --paper-major: rgba(0, 0, 0, 0.1);
   --focus-w: 3px;

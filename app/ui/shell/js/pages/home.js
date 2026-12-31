@@ -221,6 +221,7 @@ export function homePage() {
   const shown = () => el.isConnected && !el.closest("[hidden]");
   onProject(() => { render(); if (shown()) loadStrip(); });
   onPrefs((p, changed) => { if (changed.includes("zoom")) render(); });
+  window.addEventListener("rs:tour", () => { if (project.status) render(); });                    // the tour was answered: its offer goes (T32)
   setInterval(() => { if (shown()) render(); }, 1500);                       // the engines' states arrive without an event
   const pg = { el, onVisible: (on) => { if (on) { render(); loadLists(); loadStrip(); } }, reload: loadLists, state: () => ({ examples, recents, strip }) };
   window.__home = pg;

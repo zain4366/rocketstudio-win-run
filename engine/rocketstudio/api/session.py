@@ -512,6 +512,10 @@ class ProjectSession:
     def set_field_day(self, new: dict | None, coalesce: str | None = None) -> None:
         self._set_block("field_day", new, coalesce)
 
+    def set_bench(self, new: dict | None, coalesce: str | None = None) -> None:
+        """T30a (FLT-25): the bench's settings and kept tests; one undo step. The caller checks them (rocketstudio.bench.settings)."""
+        self._set_block("bench", new, coalesce)
+
     def _set_block(self, name: str, new: dict | None, coalesce: str | None) -> None:
         with self._lock:
             p = self._ensure()

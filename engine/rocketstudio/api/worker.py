@@ -350,8 +350,21 @@ class OptHandler:
         return t30.op_run(args, self._emit)
 
 
+class BenchHandler:
+    """T30a (FLT-25): a flight's sensor readings to a flight computer at their own moments, in a process of their own (api/t30a.py). RocketPy loads when a test first needs it."""
+
+    def warm(self):
+        t = time.perf_counter()
+        from rocketstudio.bench import runner  # noqa: F401
+        return {"engine": "bench", "warm_s": time.perf_counter() - t}
+
+    def op_bench_run(self, args):
+        from rocketstudio.api import t30a
+        return t30a.op_run(args, self._emit)
+
+
 HANDLERS = {"echo": EchoHandler, "echo_failwarm": EchoFailWarm,
-            "thermo": ThermoHandler, "flight": FlightHandler, "thermo_tables": ThermoTablesHandler, "plugins": PluginHandler, "opt": OptHandler}
+            "thermo": ThermoHandler, "flight": FlightHandler, "thermo_tables": ThermoTablesHandler, "plugins": PluginHandler, "opt": OptHandler, "bench": BenchHandler}
 
 
 # ------------------------------------------------------------------------------ loop

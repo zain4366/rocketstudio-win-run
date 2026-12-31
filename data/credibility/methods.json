@@ -1149,6 +1149,18 @@
       ],
       "validation": [],
       "notes": "Slopes at one design: a large change of an input bends away from them. They are exact for the app's own flight in three degrees of freedom, and as good as that flight is."
+    },
+    {
+      "method_id": "flight.bench",
+      "title": "Simulated sensors sent to a flight computer",
+      "module": "flight",
+      "kind": "estimate",
+      "reference": "The solved flight in six degrees of freedom read by sensor models with noise, offset and resolution, each line sent at its own moment. Text lines read back by two independent receivers, MAVLink by pymavlink (common messages, HIL_SENSOR and HIL_GPS)",
+      "verification": [
+        "verify_T30a C1, C2, J1, J2, E1 to E3"
+      ],
+      "validation": [],
+      "notes": "Open loop: the flight was worked out before the test, and what the computer fires has no effect on it. The noise is the one you set, not that of the real sensor; vibration, drift with temperature and wind at the pressure ports are left out. Tried with software at the other end and through virtual serial ports, not yet with a flight computer."
     }
   ]
 }

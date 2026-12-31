@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import shutil
+import sys
 
 import pytest
 
@@ -153,7 +154,15 @@ def test_a_history_from_before_opens_and_gives_back_what_it_has(tmp_path):
         assert out["whole"] is False and now.modules["environment"].inputs["rail"]["length_m"] != 1.23 and {m: v.inputs for m, v in now.modules.items() if m != "environment"} == rest
         with pytest.raises(restore.RestoreError, match="before designs were kept"):
             restore.put_back(s, store, aero["id"], "new")
-        assert pipeline.rerun(store, aero["id"])["identical"] is True
+        again = pipeline.rerun(store, aero["id"])
+        # that history was written on Linux; on another system the last digit of a sine may be another one
+        assert again["identical"] is True if sys.platform == "linux" else numbers(store.get(again["run_id"])["result"]) == pytest.approx(numbers(store.get(aero["id"])["result"]), rel=1e-12, abs=1e-15)
+
+
+def numbers(v) -> list[float]:
+    if isinstance(v, (dict, list)):
+        return [n for x in (v.values() if isinstance(v, dict) else v) for n in numbers(x)]
+    return [v] if isinstance(v, (int, float)) else []
 
 
 def test_a_history_of_this_version_opens_in_the_one_before(store):

@@ -56,6 +56,7 @@ Routes (T2, T6)
   -- T28: Flowfield Studio (t28.py): GET /v1/cfd/page, field; POST /v1/cfd/create, estimate, case, finish, probe, line, streamlines, vtk, picture, rate
   -- T29: port flow, flow round the body, Mach sweeps (t29.py): POST /v1/cfd/next, send, table
      (without a graphics card: POST /v1/project/solve {module: "cfd"})
+  -- T31: Explorer, launch replay, video, frames of a sudden start (t31.py, t31_video.py, t31_frames.py): /v1/explorer/*, /v1/flight/replay[/attitude], /v1/video/*, /v1/cfd/frames[/*]
   -- T10: Motor Library and Online data (t10.py): /v1/motors/*, /v1/online/*, job kinds motors.import,
      motors.reindex; thrustcurve.download only from POST /v1/online/download (the Download button)
   -- T9: Solid Motor and Nozzle pages (t9.py): /v1/solid/*, /v1/nozzle/*, job kinds solid.simulate, solid.size
@@ -242,6 +243,9 @@ class Sidecar:
         self.job_kinds.update(t30.job_kinds(self))                                   # T30: opt.run
         from . import t31
         self.job_kinds.update(t31.job_kinds(self))                                   # T31: explorer.rerun
+        from . import t30a
+        self.bench_worker = self.bench_live = self.bench_last = None                 # T30a: the flight computer bench's own engine process and its last test
+        self.job_kinds.update(t30a.job_kinds(self))                                  # T30a: bench.run
         from ..core.autosave import Autosave
         self.autosave = Autosave(self.session, self.user_dir)                        # T25 (SH-08): serve() starts it
         self.agent = None                                                            # T25 (API-04): the agent server while it is switched on (api/t25.py)
@@ -271,6 +275,8 @@ class Sidecar:
         t16.stop(self)
         from . import t30
         t30.stop(self)
+        from . import t30a
+        t30a.stop(self)
         if self.agent is not None:                                                   # T25
             self.agent.stop()
         self.autosave.close()
@@ -667,6 +673,10 @@ class Handler(BaseHTTPRequestHandler):
         if path.startswith("/v1/opt/"):
             from . import t30                    # T30: the design optimiser, the engine optimiser, the local sensitivity table
             t30.handle(self, method, path, q)
+            return None
+        if path.startswith("/v1/bench/"):
+            from . import t30a                   # T30a: the flight computer test bench
+            t30a.handle(self, method, path, q)
             return None
         if path.startswith(("/v1/examples", "/v1/recent", "/v1/walkthrough/")) or path in ("/v1/help/validation", "/v1/help/tutorials",
                                                                                          "/v1/help/licences"):

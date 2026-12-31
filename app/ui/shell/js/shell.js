@@ -427,7 +427,7 @@ export function pageFrame(pageId, { tabs = [], onTab, inputs, results }) {
   function setPreset(preset, persist = true) {
     el.dataset.preset = preset;
     if (preset === "plots") setWidth(320, false);
-    if (preset === "default") setWidth(lay.input_px || 380, false);
+    if (preset === "default") setWidth(pageLayout(pageId).input_px || 380, false);                 // the width stored now, not the one of the start (T32)
     if (persist) setPageLayout(pageId, { preset });
   }
   function setCollapsed(c, persist = true) {

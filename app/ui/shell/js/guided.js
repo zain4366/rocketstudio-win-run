@@ -11,7 +11,7 @@ const LATE_MS = 4000;                   // how long a step waits for its page
 let steps = null, run = null;
 
 /** Remember an answer or a step without losing the rest of the preference. */
-export const remember = (patch) => setPrefs({ tour: { ...prefs.tour, ...patch } }, { quiet: true });
+export const remember = (patch) => { setPrefs({ tour: { ...prefs.tour, ...patch } }, { quiet: true }); window.dispatchEvent(new CustomEvent("rs:tour")); };          // Home takes its offer away
 export const answered = () => !!(prefs.tour && prefs.tour.answer);
 export async function guidedSteps() { return steps || (steps = await api.get("/v1/help/evaluate")); }
 
@@ -112,6 +112,6 @@ export function offer() {
     h("div.welcome-actions",
       h("button.btn.primary", { type: "button", id: "welcome-tour", onclick: () => startTour() }, "Show me around"),
       h("button.btn", { type: "button", id: "welcome-evaluate", onclick: async () => { remember({ answer: "evaluate" }); (await import("./evaluate.js")).openEvaluate(); } }, "Evaluate in 15 minutes"),
-      h("button.btn", { type: "button", id: "welcome-no", onclick: () => { remember({ answer: "no" }); announce("The tour is in Help when you want it."); window.dispatchEvent(new CustomEvent("rs:tour")); document.getElementById("main").focus(); } }, "No, thank you")));
+      h("button.btn", { type: "button", id: "welcome-no", onclick: () => { remember({ answer: "no" }); announce("The tour is in Help when you want it."); document.getElementById("main").focus(); } }, "No, thank you")));
   return el;
 }

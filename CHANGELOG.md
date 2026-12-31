@@ -30,6 +30,9 @@ Four checks of the plan do not pass, and the owner accepted each of them. The th
 - [T31] Flowfield Studio, sudden start (CFD-09, UX-CF5): up to 240 moments of the run are kept and play back with the frame number and the physical time; the probe, the line, the VTK file and the picture work at every one of them.
 - [T31] Help pages, glossary and search for the Explorer, the replay and the frames.
 - [T31] `tools/run_T31.py`, `tools/run_T31.ps1`, `tools/verify_T31.py`, `tools/t31/`, routes under `/v1/explorer`, `/v1/flight/replay`, `/v1/video` and `/v1/cfd/frames`; Mediabunny 1.66.8 (MPL-2.0) writes the video files.
+- [T30a] Flight Computer Bench (FLT-25, UX-HB1 to UX-HB4): the app plays the simulated flight to your flight computer over a serial or USB port in real time, one line for each sensor reading, and shows when the computer reports launch, apogee and the parachutes beside the planned events. A loop-back tries it without hardware. Before each test with a real port the app asks for your word that nothing is connected that can fire.
+- [T30a] The stream is text lines with columns, units, separator and check value of your choice, or MAVLink for boards with the PX4 autopilot. The Format tab describes it to the byte and gives a receiver in C++ for your firmware. Events come back as lines of text, on an input pin of the port, or as MAVLink outputs.
+- [T30a] `tools/run_T30a.py`, `tools/run_T30a.ps1`, `tools/verify_T30a.py`, `tools/t30a/`, routes under `/v1/bench`, `docs/flight_computer_bench.md`. New package: pySerial 3.5.
 - [T30] Optimize page (OPT-01, OPT-02, UX-OP1 to UX-OP3): choose which numbers of the rocket may change and how far, one goal (largest, smallest or a target, for example 3,000 m) and the limits to keep; the app flies one rocket after the other and shows the best so far. Before and after stand side by side as numbers and as a picture, flown again in six degrees of freedom; "Apply to design" is one undo step. Ballast, fins, tubes, a solid motor's throat and exit and the parachute's opening height can all change, and several motors are tried one by one.
 - [T30] Best engine (OPT-03): the mixture ratio, expansion ratio and chamber pressure of a hybrid motor or a liquid engine for the largest specific impulse, or for the highest apogee of your rocket with the engine in it.
 - [T30] What counts most (OPT-05): the exact effect of every input on apogee, Mach number, rail-exit speed, stability, landing distance and total impulse, ranked, on the Optimize page and beside the Monte Carlo's sensitivity. The optimiser can use the same slopes ("with gradients").
@@ -62,6 +65,7 @@ Four checks of the plan do not pass, and the owner accepted each of them. The th
 - [T32] Motor Library at the largest text size: the table fits its box.
 - [T32] The offline note in the help named one fixed version; it names the app's own.
 - [T32] The empty tab "Photo studio" is gone from the Rocket Designer.
+- [T32] "Reset layout" put the input column back only at the next start; it does so at once.
 - [T30] Open project: a project file with many results (over 1 MB, such as a flight, a Monte Carlo and a study together) was refused with "request body over 1048576 bytes". Files up to 64 MB open now.
 - [T30] Monte Carlo > Sensitivity: the ranked table, the row of outputs and the lines with the nominal values fit their boxes in small windows; the last output was cut off.
 - [T30] Hybrid motor: a regulated oxygen feed without a pressurant bottle stopped the calculation with an error.

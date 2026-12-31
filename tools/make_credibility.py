@@ -13,7 +13,7 @@ Each validation entry carries the reference, the max relative error per quantity
 tolerance (PLAN 8.3), pass/fail, and the validated range: the propellant definition, the O/F and
 chamber-pressure span of the case and its area ratio(s). Later tasks add their methods here (T8 solid,
 T9 nozzle, T19 hybrid, T20 test data, T21 Monte Carlo
-sensitivity and throat erosion, T30 optimiser).
+sensitivity and throat erosion, T30 optimiser, T30a flight computer bench).
 
 Usage:  python tools/make_credibility.py          (write)
         python tools/make_credibility.py --check  (exit 1 if the file differs from a fresh build)
@@ -228,7 +228,7 @@ def build() -> dict:
              "verification": [], "validation": [],
              "notes": "Screening only: says whether a full-flowing nozzle is plausible, not what the separated thrust is. The "
                       "thrust against altitude assumes a full-flowing nozzle (NOZ-03, NOZ-04)."},
-        ] + hybrid_methods() + testdata_methods() + mc_methods() + structures_methods() + aero_methods() + liquid_methods() + cfd_methods() + opt_methods(),
+        ] + hybrid_methods() + testdata_methods() + mc_methods() + structures_methods() + aero_methods() + liquid_methods() + cfd_methods() + opt_methods() + bench_methods(),
     }
 
 
@@ -486,6 +486,16 @@ def liquid_methods() -> list[dict]:
          "reference": "Shells, injector plate and turbopumps from geometry, materials and power; compared with the lunar module ascent engine, RL10A-3-3A and J-2",
          "verification": ["verify_T26 M1"], "validation": [],
          "notes": "Within a factor of two of three published engines. It enters the rocket's mass budget only when you choose it."},
+    ]
+
+
+# T30a (FLT-25; ADR-035): what the bench sends is read back by receivers that were not written with it; the sensors are models, so the result stays an ESTIMATE.
+def bench_methods() -> list[dict]:
+    return [
+        {"method_id": "flight.bench", "title": "Simulated sensors sent to a flight computer", "module": "flight", "kind": "estimate",
+         "reference": "The solved flight in six degrees of freedom read by sensor models with noise, offset and resolution, each line sent at its own moment. Text lines read back by two independent receivers, MAVLink by pymavlink (common messages, HIL_SENSOR and HIL_GPS)",
+         "verification": ["verify_T30a C1, C2, J1, J2, E1 to E3"], "validation": [],
+         "notes": "Open loop: the flight was worked out before the test, and what the computer fires has no effect on it. The noise is the one you set, not that of the real sensor; vibration, drift with temperature and wind at the pressure ports are left out. Tried with software at the other end and through virtual serial ports, not yet with a flight computer."},
     ]
 
 

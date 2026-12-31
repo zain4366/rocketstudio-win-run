@@ -34,7 +34,7 @@ def of_tour(report: dict) -> dict:
     """What the tour itself reports, for capture.json."""
     report = report.get("tour") or report                                     # the sidecar puts its own facts around it
     return {"pages": len(report.get("pages") or []), "seconds": round(report.get("duration_s") or 0), "plugin_refused": report.get("refused") or [], "plugin_tried_to_connect": "connect" in " ".join(report.get("refused") or []),
-            "mcp_server_on": report.get("agent_on") is True, "reports_written": report.get("html") is True and report.get("review") is True, "tour_errors": report.get("errors") or [], "external_requests_of_the_page": report.get("external") or []}
+            "mcp_server_on": report.get("agent_on") is True, "bench": report.get("bench"), "reports_written": report.get("html") is True and report.get("review") is True, "tour_errors": report.get("errors") or [], "external_requests_of_the_page": report.get("external") or []}
 
 
 # --------------------------------------------------------------------------------- Linux

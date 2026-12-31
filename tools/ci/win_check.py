@@ -43,7 +43,7 @@ STAGES = {"3": ("env", "analytic", "validation", "set", "timing", "report"), "5"
           "9": ("env", "engine"), "10": ("env", "engine"), "11": ("env", "engine", "compare"), "12": ("env", "engine", "compare"), "13": ("env", "engine"),
           "14": ("env", "engine"), "15": ("env", "engine"), "16": ("env", "engine"), "17": ("env", "fixtures", "engine"), "18": ("env", "engine", "upstream"),
           "19": ("env", "golden", "engine"), "20": ("env", "engine"), "21": ("env", "golden", "engine"), "22": ("env", "engine"), "23": ("env",), "24": ("env",), "25": ("env",),
-          "21a": ("env",), "23a": ("env",), "24a": ("env",), "26": ("env",), "27": ("env",), "28": ("env",), "28n": ("env",), "29": ("env",), "29p": ("env",), "30": ("env",), "32": ("env",), "32g": ()}
+          "21a": ("env",), "23a": ("env",), "24a": ("env",), "26": ("env",), "27": ("env",), "28": ("env",), "28n": ("env",), "29": ("env",), "29p": ("env",), "30": ("env",), "30a": ("env",), "31": ("env",), "32": ("env",), "32g": ()}
 T2_FOLDER = Path(r"D:\rocket\install\T2")          # where run_T2.ps1's own stages install the app and look for it
 T24_PARTS = ("roundtrip", "fidelity", "hostile", "meshes", "scene3d", "fin_files", "templates", "aids", "clusters", "budgets", "bom", "stale", "api")
 NOTEBOOK = "engine/requirements-notebook.txt"          # T25 (API-02): pandas, for the tests and T25's measurement; never in the build's environment
@@ -64,9 +64,25 @@ def dawn(j: C.Job) -> dict:
     return {"DAWN_NODE": str(d)}
 
 
+def pymavlink(j: C.Job) -> dict:
+    """T30a: the MAVLink project's own reader, in an environment of its own (LGPL: test only, never shipped)."""
+    v = j.work / "mav"
+    j.python("mav_venv", ["-m", "venv", v], 5)
+    py = v / "Scripts" / "python.exe"
+    j.run("pymavlink", [py, "-m", "pip", "install", "-q", "--only-binary", ":all:", "pymavlink==2.4.50"], 10)
+    return {"ROCKET_PYMAVLINK": str(py)}
+
+
+def port_pair(j: C.Job) -> dict:
+    """T30a: two virtual serial ports joined like the ends of a cable (com0com's driver; test only)."""
+    j.ps("port_pair", "tools/t30a/port_pair.ps1", ["-Work", j.work / "pair"], 8)
+    f = j.work / "pair" / "pair.txt"
+    return {"ROCKET_PORT_PAIR": f.read_text(encoding="utf-8").strip()} if f.is_file() else {}
+
+
 def label(j: C.Job) -> None:
     """This machine's own label for every task, and T21 at the laptop's sizes."""
-    j.env.update({f"ROCKET_T{n}_SOURCE": M.GITHUB["laptop"] for n in (*range(8, 33), "21A", "23A", "24A")}, ROCKET_T21_FULL="1",
+    j.env.update({f"ROCKET_T{n}_SOURCE": M.GITHUB["laptop"] for n in (*range(8, 33), "21A", "23A", "24A", "30A")}, ROCKET_T21_FULL="1",
                  PYTHONFAULTHANDLER="1")          # a crash of Python itself names its place in the step's log
 
 
@@ -177,6 +193,10 @@ def measure(j: C.Job, tasks: list[str]) -> None:
             j.python("T29_flow", ["tools/run_T29.py", "flow", *T29_FLOWS], 110, env=dawn(j) | {"ROCKET_T29_AT_ONCE": "2"})
         if t == "30":          # its times are printed, not judged, but for the sensitivity table's, which is measured alone at the end
             j.python("T30_engine", ["tools/run_T30.py", "engine"], 80, env={"ROCKET_BEFORE_ENGINE": str(ROOT / "before" / "T30.tar")})
+        if t == "31":          # its times are measured by a share of its own, at the end and alone
+            j.python("T31_engine", ["tools/run_T31.py", "engine"], 60, env={"ROCKET_BEFORE_ENGINE": str(ROOT / "before" / "T31.tar")})
+        if t == "32":          # "unchanged" (Z1) to the last digit and the goldens at 1e-9, so with the laptop's maths path; the coverage of the plan is counted in the project's own repository
+            j.python("T32_engine", ["tools/run_T32.py", "engine"], 45, env={"ROCKET_BEFORE_ENGINE": str(ROOT / "before" / "T32.tar")})
         if t == "32g":          # the stored results of the examples that have none yet (QA-01: once, on Windows, with the real engines), then all of them solved again
             j.python("T32_seed", ["tools/t32/goldens.py", "seed"], 15)
             new = ROOT / "results/T32/goldens"
@@ -185,6 +205,8 @@ def measure(j: C.Job, tasks: list[str]) -> None:
                 if f.stat().st_mtime >= START:
                     shutil.copyfile(f, new / f.name)
             j.python("T32_goldens", ["tools/t32/goldens.py", "compare"], 15, ("pip", "T32_seed"))
+        if t == "30a":          # real-time streams: the pace and the serial ports are measured alone, after the rest
+            j.python("T30a_engine", ["tools/run_T30a.py", "engine"], 45, env=pymavlink(j) | port_pair(j) | {"ROCKET_BEFORE_ENGINE": str(ROOT / "before" / "T30a.tar")})
         if t == "29p":          # the motors' ports two at a time, then the time estimates with nothing beside them
             j.python("T29_ports", ["tools/run_T29.py", "flow", "ports"], 110, env=dawn(j) | {"ROCKET_T29_AT_ONCE": "2"})
             j.python("T29_time", ["tools/run_T29.py", "flow", "time_estimate"], 60, env=dawn(j) | {"ROCKET_T29_AT_ONCE": "1"})
@@ -230,6 +252,15 @@ def build(j: C.Job) -> None:
     if (ROOT / "tools/t30/built.py").is_file():          # not in a run of an earlier task's own code
         j.python("T30_built", ["tools/t30/built.py"], 15, ("t2_installer",))
         j.python("T30_sizes", ["tools/run_T30.py", "sizes", "results/T30/logs/built.json"], 2, ("T30_built",))
+    if (ROOT / "tools/t31/built.py").is_file():
+        j.python("T31_built", ["tools/t31/built.py"], 15, ("t2_installer",))
+        j.python("T31_sizes", ["tools/run_T31.py", "sizes", "results/T31/logs/built.json"], 2, ("T31_built",))
+    if (ROOT / "tools/t30a/built.py").is_file():
+        j.python("T30a_built", ["tools/t30a/built.py"], 15, ("t2_installer",))
+        j.python("T30a_sizes", ["tools/run_T30a.py", "sizes", "results/T30a/logs/built.json"], 2, ("T30a_built",))
+    if (ROOT / "tools/t32/built.py").is_file():
+        j.python("T32_built", ["tools/t32/built.py"], 15, ("t2_installer",))
+        j.python("T32_sizes", ["tools/run_T32.py", "sizes", "results/T32/logs/built.json"], 2, ("T32_built",))
     stamp(j)
     out = j.work / "carry"
     if (measured := Path(os.environ["CARRY"]) / "results").is_dir():           # not when the run holds no measuring job: the results are in the snapshot
@@ -278,6 +309,12 @@ def pages(j: C.Job, tasks: list[str]) -> None:
         j.ps("T6_env", "tools/run_T6.ps1", ["-Stage", "env", "-Venv", j.venv], 5, ("pip",))
         j.python("T10_installer", ["tools/run_T10.py", "installer"], 5, ("pip", "install"))
     for t in tasks:
+        if t.startswith("31"):          # "31.explorer+matrix": groups of its page run (tools/run_T31.py GROUPS), each in a newly started app with an empty history
+            t31_pages(j, t.partition(".")[2])
+            continue
+        if t.startswith("32"):          # "32.a": one part of its page run (tools/run_T32.py SHARES), in a newly started app with an empty user folder
+            t32_pages(j, t.partition(".")[2])
+            continue
         if t in ("21", "22", "23", "24", "25", "21a", "24a", "27"):
             j.python(f"e2edata_T{t}", [f"tools/run_T{t}.py", "e2edata"], 5)
         env = user_data(j, f"T{t}")
@@ -285,6 +322,8 @@ def pages(j: C.Job, tasks: list[str]) -> None:
             j.python("e2edata_T23a", ["tools/run_T23a.py", "e2edata"], 10, env=env)
         if t == "30":          # a project with finished studies
             j.python("e2edata_T30", ["tools/run_T30.py", "e2edata"], 15)
+        if t == "30a":          # a project with a flight, and one with a test kept in it
+            j.python("e2edata_T30a", ["tools/run_T30a.py", "e2edata"], 10)
         if t in ("28", "29"):          # flow fields that ran to their end
             j.python(f"e2edata_T{t}", [f"tools/run_T{t}.py", "e2edata"], 40, env=dawn(j))
         if t == "10":
@@ -294,11 +333,38 @@ def pages(j: C.Job, tasks: list[str]) -> None:
         with libraries_choose(j, t == "21"):
             j.ps(f"page_T{t}", "tools/run_T6.ps1", ["-Stage", "e2e", "-Venv", j.venv, "-E2EScript", f"tools\\t{t}\\e2e_T{t}.cjs", "-E2EOutDir", f"results\\T{t}", *(("-E2EBrowserArgs", WEBGPU) if t in ("28", "29") else ())],
                  {"28": 60, "29": 90}.get(t, 35), ("pip", "install"), env=env)
-        if j.steps[-1]["exit"] != 0:          # what the app itself logged, for the fault
-            for f in sorted((Path(os.environ["LOCALAPPDATA"]) / "dev.rocketstudio.desktop" / "logs").glob("*")):
-                if f.is_file() and f.stat().st_size < 5e6:
-                    (j.out / f"app_logs_T{t}").mkdir(exist_ok=True)
-                    shutil.copyfile(f, j.out / f"app_logs_T{t}" / f.name)
+        app_logs(j, f"T{t}")
+
+
+def app_logs(j: C.Job, name: str) -> None:
+    """What the app itself logged, for the fault of the step before."""
+    if j.steps[-1]["exit"] != 0:
+        for f in sorted((Path(os.environ["LOCALAPPDATA"]) / "dev.rocketstudio.desktop" / "logs").glob("*")):
+            if f.is_file() and f.stat().st_size < 5e6:
+                (j.out / f"app_logs_{name}").mkdir(exist_ok=True)
+                shutil.copyfile(f, j.out / f"app_logs_{name}" / f.name)
+
+
+def t32_pages(j: C.Job, names: str) -> None:
+    """Each part writes results/T32/parts/ui_<part>.json; `run_T32.py join` puts them together where all five are."""
+    j.python("e2edata_T32", ["tools/run_T32.py", "e2edata"], 15)
+    for k in names or "abcde":
+        j.ps(f"page_T32_{k}", "tools/run_T6.ps1", ["-Stage", "e2e", "-Venv", j.venv, "-E2EScript", "tools\\t32\\e2e_T32.cjs", "-E2EOutDir", "results\\T32"], 40, ("pip", "install", "e2edata_T32"),
+             env=user_data(j, f"T32_{k}") | {"ROCKET_T32_SHARE": k})
+        app_logs(j, f"T32_{k}")
+
+
+def t31_pages(j: C.Job, names: str) -> None:
+    """The answers stay one file per group (results/T31/logs/ui_<group>.json); `run_T31.py join` puts them together where all of them are."""
+    from run_T31 import GROUPS
+    j.python("e2edata_T31", ["tools/run_T31.py", "e2edata"], 5)
+    for g in names.split("+") if names else GROUPS:
+        env = user_data(j, f"T31_{g}") | {"ROCKET_T31_SECTIONS": GROUPS[g], "ROCKET_T31_UI": f"logs/ui_{g}.json"}
+        j.ps(f"page_T31_{g}", "tools/run_T6.ps1", ["-Stage", "e2e", "-Venv", j.venv, "-E2EScript", "tools\\t31\\e2e_T31.cjs", "-E2EOutDir", "results\\T31", "-E2EBrowserArgs", WEBGPU], 35, ("pip", "install"), env=env)
+        app_logs(j, f"T31_{g}")
+        log = ROOT / "results" / "T31" / "logs"
+        for f in log.glob("node_e2e*.log"):          # the launcher's names are the same for every group
+            f.replace(log / f"{f.stem}_{g}.log")
 
 
 def online_off() -> None:
@@ -315,18 +381,18 @@ def capture(j: C.Job, tasks: list[str]) -> None:
     for t in tasks:
         if t == "3":
             j.ps("baseline_T3", "tools/offline_check.ps1", ["-Task", "T3", "-Seconds", "60", "-Baseline"], 10, ("pip",))
-        if t == "25":
-            # the same capture, and its record as verify_T25 O1 reads it
-            j.python("capture_T25", ["tools/run_T25.py", "capture"], 30, ("pip", "install"))
+        if t in ("25", "30a", "32"):
+            # the same capture, and its record as verify_T25 O1, verify_T30a N2 and verify_T32 C8 read it
+            j.python(f"capture_T{t}", [f"tools/run_T{t}.py", "capture"], 30, ("pip", "install"))
         tour = {"2": "tools\\packaging\\tour_T2.ps1", "3": "tools\\T3_offline_tour.ps1"}.get(t, f"tools\\t{t}\\tour_T{t}.ps1")
-        if t != "25":
+        if t not in ("25", "30a", "32"):
             j.ps(f"capture_T{t}", "tools/offline_check.ps1", ["-Task", f"T{t}", "-Tour", tour], 25, ("pip", "install"))
         if t == "3":
             # RocketPy flights without the app: no loopback traffic for offline_check's own control, on the laptop either. As in run_T3.ps1 its
             # exit code is printed only; verify_T3 F10 reads the record
             j.steps[-1]["informative"] = True
         # the raw captures hold every packet of the machine: only the summary stays
-        for f in (ROOT / "results" / f"T{t}" / "logs" / "offline").glob("*"):
+        for f in (ROOT / "results" / ("T25" if t in ("30a", "32") else f"T{t}") / "logs" / "offline").glob("*"):          # T30a's and T32's are T25's tour
             if f.suffix == ".etl" or f.name.startswith("capture_"):
                 f.unlink()
 
@@ -347,6 +413,14 @@ def clean(j: C.Job) -> None:
     clear_screen(j, "-KeepWindows")
     copy_in(Path(os.environ["CARRY"]), CARRY)
     j.ps("clean_install", "tools/ci/t18_clean_install.ps1", [], 45)
+
+
+def clean32(j: C.Job) -> None:
+    """Version 1.0 on a machine that never had the app: installed without a question, the ten examples solved in it, removed again (verify_T32 I1). The examples are compared at 1e-9, so with the laptop's maths path."""
+    clear_screen(j, "-KeepWindows")
+    copy_in(Path(os.environ["CARRY"]), CARRY)
+    j.ps("clean_T32", "tools/t32/clean_install.ps1", [], 40)
+    j.run("clean_T32_record", [sys.executable, "tools/run_T32.py", "clean", "results/T32/logs/clean.json"], 2)
 
 
 def openmotor(j: C.Job, tasks: list[str]) -> None:
@@ -390,7 +464,7 @@ def collect(j: C.Job, dest: Path) -> None:
 
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    jobs = {"tests": tests, "measure": measure, "repeat": repeat, "openmotor": openmotor, "build": build, "pages": pages, "capture": capture, "launches": launches, "clean": clean, "packaged": packaged}
+    jobs = {"tests": tests, "measure": measure, "repeat": repeat, "openmotor": openmotor, "build": build, "pages": pages, "capture": capture, "launches": launches, "clean": clean, "clean32": clean32, "packaged": packaged}
     ap = argparse.ArgumentParser()
     ap.add_argument("job", choices=sorted(jobs))
     ap.add_argument("--work", type=Path, required=True)

@@ -197,9 +197,9 @@ export function flightPage(id, p) {
 
   function renderRec() {
     const devs = S.st.devices || [];
-    H.rec.replaceChildren(devs.length ? dataTable({ id: "fl-devices", label: "Recovery devices", height: 120, filename: "devices.csv",
-      columns: [{ key: "name", label: "Device", width: 120 }, { key: "event_label", label: "Deploys at", width: 150 }, { key: "altitude_m", label: "Altitude", unit: "m", numeric: true, sig: 3 },
-        { key: "delay_s", label: "Delay", unit: "s", numeric: true, sig: 3 }, { key: "cda_m2", label: "Cd S", unit: "m²", numeric: true, sig: 3 }],
+    H.rec.replaceChildren(devs.length ? dataTable({ id: "fl-devices", label: "Recovery devices", height: 220, filename: "devices.csv", fit: true,
+      columns: [{ key: "name", label: "Device", width: 124 }, { key: "event_label", label: "Deploys at", width: 108 }, { key: "altitude_m", label: "Altitude", unit: "m", numeric: true, sig: 3, width: 100 },
+        { key: "delay_s", label: "Delay", unit: "s", numeric: true, sig: 3, width: 76 }, { key: "cda_m2", label: "Cd S", unit: "m²", numeric: true, sig: 3, width: 85 }],
       rows: devs.map((d) => ({ ...d, event_label: EVENT_LABEL[d.event] || d.event })) }) : h("p.muted", "No parachute or streamer: the flight is ballistic. Add one in the Rocket Designer."),
     h("div.btn-row", h("button.btn.small", { type: "button", id: "fl-edit-events", onclick: () => { location.hash = "#/structures"; } }, icon("umbrella"), "Edit deployments")),
     h("p.muted.small", "Triggers flown as functions: apogee, altitude (barometric, with the sensor noise set in Advanced), timer, motor ejection, accelerometer."));

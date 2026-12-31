@@ -129,15 +129,15 @@
    "commit": "91a1359b5ea235f620ba3a9682015ab8d6ada3af",
    "licence": "ISC (+ MIT for Feather-derived icons)",
    "licence_file": "vendor/lucide/LICENSE",
-   "use": "icons (UI_SPEC 2.3, A9); icons.js generated from 92 SVGs by tools/t6/make_icons.py; shipped",
+   "use": "icons (UI_SPEC 2.3, A9); icons.js generated from 93 SVGs by tools/t6/make_icons.py; shipped",
    "files": [
     {
      "path": "vendor/lucide/icons.js",
-     "bytes": 14384,
-     "sha256": "f3417c97244d373f4b09c994885eecf2acb86efc84a4f2891c72de1a23049b35"
+     "bytes": 14502,
+     "sha256": "e4af449514fc96f1389d746db8eb49635be5b842eff8ef5daeb773bbc63a3189"
     }
    ],
-   "bundle_bytes": 14384
+   "bundle_bytes": 14502
   },
   {
    "name": "KaTeX",

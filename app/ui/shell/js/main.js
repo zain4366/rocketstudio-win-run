@@ -39,6 +39,7 @@ registerPage("structures", (id, p) => import("./pages/structures.js").then((m) =
 registerPage("flight", (id, p) => import("./pages/flight.js").then((m) => m.flightPage(id, p)));            // T15
 registerPage("mc", (id, p) => import("./pages/mc.js").then((m) => m.mcPage(id, p)));                        // T16
 registerPage("optimize", (id, p) => import("./pages/optimize.js").then((m) => m.optimizePage(id, p)));            // T30
+registerPage("bench", (id, p) => import("./pages/bench.js").then((m) => m.benchPage(id, p)));                     // T30a
 // T17: Reports, Fly Day (Simple flight wizard, Certification, Flight Card), Explorer (Design diff), Help
 registerPage("flowfield", (id, p) => import("./pages/flowfield.js").then((m) => m.flowfieldPage(id, p)));       // T28
 registerPage("reports", (id, p) => import("./pages/reports.js").then((m) => m.reportsPage(id, p)));
@@ -88,7 +89,7 @@ async function start() {
   // T13: the Rocket Designer and its wizard too (UX-PF1 first visit, verify_T13 S1)
   // T14: Structures & Recovery too (verify_T14 P1). T27: Liquid Engine, which brings its drawings and tabs; the Nozzle page brings its 3-D view.
   // T28: Flowfield Studio, which brings the solver and the viewer
-  setTimeout(() => { for (const m of ["./pages/solid.js", "./pages/liquid.js", "./pages/nozzle.js", "./pages/aero.js", "./pages/designer.js", "./pages/wizard.js", "./pages/structures.js", "./pages/flight.js", "./pages/mc.js", "./pages/optimize.js", "./pages/flowfield.js",
+  setTimeout(() => { for (const m of ["./pages/solid.js", "./pages/liquid.js", "./pages/nozzle.js", "./pages/aero.js", "./pages/designer.js", "./pages/wizard.js", "./pages/structures.js", "./pages/flight.js", "./pages/mc.js", "./pages/optimize.js", "./pages/bench.js", "./pages/flowfield.js",
     "./pages/reports.js", "./pages/report_view.js", "./pages/simple.js", "./pages/flyday.js", "./pages/gonogo.js", "./pages/logbook.js", "./pages/motor_library.js", "./pages/explorer.js", "./pages/help.js", "./pages/settings.js", "./pages/settings_more.js", "./pages/packs.js", "./katex.js", "./walkthrough.js", "./guided.js", "./evaluate.js"]) import(m).catch(() => {});
     // T18: KaTeX and its fonts too, so the first equation drawn (a methods page, Show calculation) does not load them on a click
     setTimeout(() => { import("./katex.js").then((k) => k.warm()).catch(() => {}); }, 1500); }, 2500);

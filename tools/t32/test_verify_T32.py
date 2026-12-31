@@ -208,3 +208,47 @@ def test_contrast_of_mixed_colours():
 
 def test_reads_every_page_from_nav():
     assert len(PAGES) >= 24 and "home/" in KEYS and "certification/FMEA" in KEYS and "gallery/" not in KEYS
+
+
+SOFT = "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero)), SwiftShader driver)"
+UHD = "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00005917) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+
+
+def _laptop(tmp_path, fps=60.06, renderer=UHD, parts=221, ours=None):
+    d = tmp_path / "results" / "T24"
+    d.mkdir(parents=True)
+    (d / "laptop_fps.json").write_text(json.dumps({"fps": fps, "components": parts, "renderer": renderer}), encoding="utf-8")
+    (d / "ui.json").write_text(json.dumps({"view3d": {"draw_calls": 26, "triangles": 117816}}), encoding="utf-8")
+    if ours:
+        (tmp_path / "results" / "T32").mkdir()
+        (tmp_path / "results" / "T32" / "laptop_speed.json").write_text(json.dumps(ours), encoding="utf-8")
+    return tmp_path
+
+
+HERE = {"fps": 34.3, "parts": 221, "work_ms": 0.4, "frames_differ": True, "draw_calls": 26, "triangles": 117816}
+
+
+def test_the_3d_rate_comes_from_the_laptop_when_the_processor_draws(tmp_path):
+    ok, msg = V.rate_3d(HERE, SOFT, _laptop(tmp_path))
+    assert ok and "60 on the laptop's UHD 620 (T24" in msg and "34 when the processor draws it" in msg
+
+
+@pytest.mark.parametrize("change", [{"draw_calls": 27}, {"triangles": 117817}, {"triangles": None}, {"work_ms": 4.1}, {"frames_differ": False}, {"parts": 199}])
+def test_a_heavier_picture_needs_a_new_measurement(tmp_path, change):
+    assert not V.rate_3d({**HERE, **change}, SOFT, _laptop(tmp_path))[0]
+
+
+@pytest.mark.parametrize("laptop", [{"fps": 59.9}, {"renderer": SOFT}, {"renderer": "ANGLE (NVIDIA)"}, {"parts": 199}])
+def test_the_laptop_must_have_shown_it(tmp_path, laptop):
+    assert not V.rate_3d(HERE, SOFT, _laptop(tmp_path, **laptop))[0]
+
+
+def test_a_newer_laptop_measurement_counts_before_the_old_one(tmp_path):
+    slow = {"renderer": UHD, "view_3d": {**HERE, "fps": 55.0}}
+    assert not V.rate_3d(HERE, SOFT, _laptop(tmp_path, ours=slow))[0]
+
+
+def test_with_a_graphics_unit_only_the_rate_here_counts(tmp_path):
+    assert V.rate_3d({"fps": 60.0, "parts": 200}, UHD, _laptop(tmp_path))[0]
+    assert not V.rate_3d({**HERE, "fps": 59.9}, UHD, tmp_path / "none")[0]
+    assert not V.rate_3d(HERE, SOFT, tmp_path / "none")[0]

@@ -168,7 +168,7 @@ def p_recorded() -> dict:
         with a.store() as s:
             run, kept = s.get(r["id"]), s.design_of(r["id"])
             text = snapshot.text(s.design(kept[0])) if kept else None
-        rows.append({"module": m, "in_history": True, "design_complete": text == whole, "versions": bool(run["versions"].get("app")), "inputs": isinstance(run["inputs"].get("inputs"), dict) and "upstream" in run["inputs"], "result": bool(run["result"]),
+        rows.append({"module": m, "in_history": True, "design_complete": text == whole, "versions": {"python", "rocketstudio"} <= {k.lower() for k in run["versions"]}, "inputs": isinstance(run["inputs"].get("inputs"), dict) and "upstream" in run["inputs"], "result": bool(run["result"]),
                      "key_results": bool(r["results"]) and all(isinstance(x["value"], (int, float)) for x in r["results"])})
     try:
         a.open("l1-generic-h")
@@ -288,7 +288,7 @@ def p_values() -> dict:
     from rocketstudio.explore import runs as X
     table, plot, wrong = 0, 0, []
     with history() as store:
-        for name, f in (("l1-generic-h", (1.0, 0.8, 1.2, 1.3, 0.9)), ("l2-generic-j", (1.0, 1.1, 0.9)), ("knsb-dual-deploy", (1.0, 1.15))):
+        for name, f in (("l1-generic-h", (1.0, 0.8, 1.2, 1.3, 0.9)), ("l2-generic-j", (1.0, 1.1, 0.9, 1.2)), ("knsb-dual-deploy", (1.0, 1.15, 0.9))):
             for k in f:
                 p = example(name)
                 p.modules["design"].inputs = _scaled(p.modules["design"].inputs, "span_m", k)

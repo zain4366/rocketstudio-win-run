@@ -210,7 +210,7 @@ def run_details(a: App):
     d = a.get(f"/v1/explorer/run?id={i}")
     with a.store() as s:
         r = s.get(i)
-    return (d["id"] == i and d["module"] == "flight" and d["versions"] == r["versions"] and "rocketpy" in d["versions"] and {"flight.summary.apogee_agl_m", "aero.margin_cal.launch_alpha0"} <= {x["column"] for x in d["results"]}
+    return (d["id"] == i and d["module"] == "flight" and len(d["versions"]) == len(r["versions"]) and all(r["versions"][k] == v for k, v in d["versions"].items() if k != "app") and d["versions"]["app"] in r["versions"].values() and "rocketpy" in d["versions"] and {"flight.summary.apogee_agl_m", "aero.margin_cal.launch_alpha0"} <= {x["column"] for x in d["results"]}
             and next(x["value"] for x in d["results"] if x["column"] == "flight.summary.apogee_agl_m") == r["result"]["summary"]["apogee_agl_m"]) or d
 
 

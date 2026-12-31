@@ -50,7 +50,7 @@ def test_the_table_lists_filters_searches_and_sorts(box):
     assert {m["id"] for m in t["modules"]} == {*FAST, "recovery", "flight", "solid"} and len(t["projects"]) == 2
     flight = rows(box, "?module=flight")["rows"][0]
     assert [i["label"] for i in flight["inputs"]] == ["Motor", "Engine", "Rail angle", "Wind at the ground"] and flight["inputs"][1]["value"] == "6-DOF"
-    assert [r["label"] for r in flight["results"]] == ["Apogee", "Max speed", "Max Mach"] and "rocketpy" in flight["versions"] and flight["whole"]
+    assert [r["label"] for r in flight["results"]] == ["Apogee", "Max speed", "Max Mach"] and {"app", "rocketpy", "python"} <= set(flight["versions"]) and "rocketstudio" not in flight["versions"] and flight["whole"]
     assert rows(box, "?q=knsb")["total"] == 1 and rows(box, "?q=aerodynamics")["total"] == 4 and rows(box, "?q=aerodynamics%20nothing")["total"] == 0 and rows(box, f"?q=%23{flight['id']}")["rows"][0]["id"] == flight["id"]
     a = [r["results"] for r in rows(box, "?module=aero&sort=aero.margin_cal.launch_alpha0&down=0")["rows"]]
     margin = [next(x["value"] for x in r if x["column"] == "aero.cp_x_alpha0_m") for r in a]
@@ -71,6 +71,9 @@ def test_one_run_in_detail_and_how_it_differs(box):
     assert d["same_project"] and not d["same_design"] and [x["label"] for x in d["differences"]] == ["Rocket › Fins › span"] and d["differences"][0]["value"] == 0.07 and d["differences"][0]["now"] != 0.07
     assert {"flight.summary.apogee_agl_m", "aero.margin_cal.launch_alpha0", "design.launch.mass_kg"} <= {x["column"] for x in d["results"]} and d["rerun"] == {"how": "here"}
     assert refused(box, "GET", "/v1/explorer/run?id=99999")["code"] == "NO_RUN"
+    # two examples carry the same time of creation: they are two projects all the same
+    ok(box, "POST", "/v1/project/open", {"path": str(__import__("t31_helpers").EXAMPLES / "knsb-dual-deploy.rocketstudio")})
+    assert ok(box, "GET", f"/v1/explorer/run?id={i}")["same_project"] is False
 
 
 def test_the_correlogram_has_the_stored_numbers(box):

@@ -16,6 +16,7 @@ import routes  # noqa: E402
 from t26.packaged import compare  # noqa: E402
 
 TOL = 1e-9
+LATER = {"pyserial"}          # packages that later tasks added, each with a check of its own (T30a: verify_T30a S1); T30 itself added none
 LOGS = ROOT / "results" / "T2" / "logs"          # what tools/run_T2.ps1 wrote about its build
 BUILD = ROOT / "build" / "T2"
 
@@ -50,7 +51,7 @@ def main(argv: list[str]) -> int:
         rows[k] = {"numbers": n, "difference": worst if math.isfinite(worst) else None, "at": at, "equal": n > 0 and worst <= TOL}
         print(k, rows[k], flush=True)
     index = json.loads((BUILD / "licenses" / "licences_index.json").read_text(encoding="utf-8"))
-    now = {e["name"] for e in index["entries"] if e["kind"] == "python"}
+    now = {e["name"] for e in index["entries"] if e["kind"] == "python"} - LATER
     before = set(json.loads((ROOT / "tools" / "t30" / "packages_before.json").read_text(encoding="utf-8"))["python"])
     out = {"sidecar_bytes": json.loads((LOGS / "sizes_sidecar.json").read_text(encoding="utf-8-sig"))["bytes"], "installer_bytes": json.loads((LOGS / "installer.json").read_text(encoding="utf-8-sig"))["installer_bytes"],
            "optimiser_in_build": all(r["equal"] for r in rows.values()), "packages_as_before": now == before, "added": sorted(now - before), "gone": sorted(before - now), "studies": rows}
