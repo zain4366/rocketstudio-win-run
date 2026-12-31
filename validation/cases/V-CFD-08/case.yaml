@@ -1,0 +1,22 @@
+{
+ "id": "V-CFD-08",
+ "title": "Gas from the wall of a long round port (Culick)",
+ "kind": "cfd_culick",
+ "reference_status": "available",
+ "reference": "F. E. C. Culick, Rotational axisymmetric mean flow and damping of acoustic waves in a solid propellant rocket, AIAA Journal 4(8), 1966, 1462-1464",
+ "tolerance": {
+  "axial": 0.02,
+  "radial": 0.03,
+  "pressure_drop": 0.03,
+  "source": "PLAN 8.19, frozen at T29"
+ },
+ "data": {
+  "gamma": 1.2,
+  "length_over_radius": 6.0,
+  "injection_mach": 0.005,
+  "cells": [
+   60,
+   24
+  ]
+ }
+}

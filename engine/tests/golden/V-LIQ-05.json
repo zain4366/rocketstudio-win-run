@@ -1,0 +1,28 @@
+{
+ "case": "V-LIQ-05",
+ "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-30T10:12:29.503Z",
+ "tolerance_rel": 1e-09,
+ "engines": {},
+ "points": [
+  {
+   "key": "RL10A-3-3A",
+   "values": {
+    "fuel_pump_1_W": 234052.0401604786,
+    "fuel_pump_2_W": 248658.48319201512,
+    "oxidizer_pump_W": 78621.21795872273,
+    "turbine_W": 568784.3204911394,
+    "turbine_work_J_kg": 207059.93381440156,
+    "turbine_pressure_ratio": 1.3796960237181157,
+    "turbine_exit_K": 201.4451264504861,
+    "fuel_pump_discharge_Pa": 7270876.533761894
+   }
+  },
+  {
+   "key": "MIT example",
+   "values": {
+    "injector_pressure_max_Pa": 7939474.582672119,
+    "turbine_pressure_ratio_at_max": 2.6805268249987555
+   }
+  }
+ ]
+}
