@@ -1,0 +1,20 @@
+launch_T6 e2e: app pid 1868, CDP port 9333
+14:52:20 -- switch
+14:52:46 -- home
+14:53:02 -- settings
+14:53:42 -- palette
+14:54:04 -- tree
+14:54:12 -- autosave
+14:54:26 -- cert
+14:54:53 -- reports
+14:55:00 -- plugins
+14:55:41 -- agent
+14:55:48 -- fit
+14:56:07 -- contrast
+14:56:41 contrast dark: 3465 texts, worst text 4.53 (home, violet: button.seg "Full"), worst line 3.41 (home: button#home-new.btn "New project…")
+14:57:12 contrast light: 3465 texts, worst text 5.02 (home, green: button.seg "Full"), worst line 3.33 (settings/Appearance: input#set-search.text-field "")
+14:57:43 contrast hc-dark: 3465 texts, worst text 7.13 (certification/Document packs: span "Missing"), worst line 7.13 (settings/Advanced: button#set-reset-all.btn.danger "Reset all settings")
+14:58:13 contrast hc-light: 3465 texts, worst text 5.92 (home: span#home-offline.pill.success "Offline ready"), worst line 7.38 (settings/Advanced: button#set-reset-all.btn.danger "Reset all settings")
+14:58:13 -- keyboard
+14:58:41 e2e_T25: 93 assertions, 0 failed; features failed: none; 0 console errors, 0 stray words, 0 external requests
+launch_T6 e2e: node exit 0, 24 app processes seen
