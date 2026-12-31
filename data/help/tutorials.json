@@ -57,6 +57,32 @@
     {"page": "designer", "text": "On Rocket Designer, the rebuilt rocket carries its measured mass and inertia in one mass component, the way a team enters measured mass properties; the other parts weigh nothing on purpose.", "keys": "Alt+number of Rocket Designer"},
     {"page": "help", "text": "On Help > About, the licences list shows where every piece of this example's data comes from.", "controls": ["help-licences"]}
    ]
+  },
+  {
+   "id": "tut-liquid-lox-rp1", "example": "liquid-lox-rp1-pressure-fed", "title": "Oxygen and kerosene engine: from thrust to a nozzle file",
+   "summary": "Size a small pressure-fed engine, follow the pressure from tank to chamber, and save its nozzle for CAD. Our own design; the app's default efficiencies stand behind the numbers (ESTIMATE).",
+   "steps": [
+    {"page": "home", "text": "On Home, open \"Oxygen and kerosene engine, pressure-fed (5 kN)\".", "controls": ["home-examples"], "keys": "Tab, Enter"},
+    {"page": "liquid", "text": "On Liquid Engine, press Solve. The row of numbers shows about 5,000 N in vacuum, an Isp near 269 s in vacuum and near 240 s at sea level, and 1.9 kg of propellant every second.", "controls": ["liquid-kpis"], "keys": "Ctrl+Enter"},
+    {"page": "liquid", "text": "Point at the engine drawing to read a dimension. The solve summary beside it says whether chamber, injector and feed system agree, and lists the warnings.", "controls": ["liquid-dimensions", "liquid-summary"]},
+    {"page": "liquid", "text": "Open the Feed tab. Each bar is a pressure lost between tank and chamber; the injector takes the most, on purpose, because it keeps the chamber from chugging. Both tanks need about 2.9 MPa.", "controls": ["liquid-budget-table"]},
+    {"page": "liquid", "text": "Back on Define, change the sizing target from thrust to throat diameter. The app fills in the throat of this engine, so nothing jumps; type a larger one and solve again.", "controls": ["card-liquid-target"]},
+    {"page": "nozzle", "text": "On Nozzle, press Solve. The nozzle takes its throat, exit and gas from the engine. Choose a parabolic bell and solve again to compare the lengths.", "keys": "Ctrl+Enter"},
+    {"page": "nozzle", "text": "Open the 3-D tab, cut the nozzle lengthwise, and save it as STEP for CAD or as STL for printing. For a wall, enter its thickness first: the app does not choose one for you.", "controls": ["noz-solid", "noz-export-step"]}
+   ]
+  },
+  {
+   "id": "tut-liquid-lm", "example": "liquid-lm-ascent-class", "title": "A lunar module class engine against NASA's numbers",
+   "summary": "Enter only the design point NASA published for the Apollo lunar module's ascent engine and compare what the app works out: impulse, flows, throat and exit.",
+   "steps": [
+    {"page": "home", "text": "On Home, open \"Lunar module ascent engine class\".", "controls": ["home-examples"], "keys": "Tab, Enter"},
+    {"page": "liquid", "text": "On Liquid Engine, press Solve. NASA gives 311.8 s of vacuum Isp, 6.9 lb/s of oxidizer and 4.3 lb/s of fuel (3.13 and 1.95 kg/s). The app says about 306 s, 3.19 and 2.00 kg/s: within 3 %, with no efficiency entered.", "controls": ["liquid-kpis"], "keys": "Ctrl+Enter"},
+    {"page": "liquid", "text": "Compare the drawing: the published throat is 16.44 square inches (116 mm across) and the exit 31 inches (787 mm).", "controls": ["liquid-dimensions"]},
+    {"page": "liquid", "text": "Open the Feed tab. The tanks of the lunar module held 184 psia (1.27 MPa); this example needs less, because its lines, valves and injector are ours. Enter a larger injector drop and see the tank pressure follow.", "controls": ["liquid-budget-table"]},
+    {"page": "liquid", "text": "Open the Stability tab and try a combustion dead time. The app says whether the feed system would chug; it is a screening estimate and stores nothing until you keep it.", "controls": ["liquid-try-dead-time"]},
+    {"page": "nozzle", "text": "On Nozzle, choose a truncated ideal contour and solve. The page shows the ideal nozzle it is cut from, and says how it differs from the bell the engine was solved with.", "controls": ["card-noz-contour"], "keys": "Ctrl+Enter"},
+    {"page": "help", "text": "On Help > Validation, find V-LIQ-01: the comparison with NASA's documents, with every source and tolerance.", "controls": ["val-search"]}
+   ]
   }
  ]
 }

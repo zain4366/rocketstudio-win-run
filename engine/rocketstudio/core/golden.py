@@ -32,7 +32,7 @@ GOLDEN_RTOL = 1e-9          # PLAN 8.3 "frozen app vs development venv" identity
 CASES_DIR = REPO / "validation" / "cases"
 GOLDEN_DIR = REPO / "engine" / "tests" / "golden"
 RUNNER_PROVIDERS: tuple[str, ...] = ("rocketstudio.propellants.golden", "rocketstudio.solid.golden", "rocketstudio.nozzle.golden",
-                                     "rocketstudio.hybrid.golden")
+                                     "rocketstudio.hybrid.golden", "rocketstudio.liquid.golden", "rocketstudio.cfd_host.golden", "rocketstudio.opt.golden")
 
 _KINDS: dict[str, Callable] = {}
 _loaded = False
@@ -163,10 +163,11 @@ def golden_path(case_id: str, golden_dir: Path = GOLDEN_DIR) -> Path:
 
 
 def write_golden(case_id: str, points: list[dict], seeded_from: str, golden_dir: Path = GOLDEN_DIR,
-                 engines: dict | None = None) -> Path:
+                 engines: dict | None = None, rtol: float | None = None) -> Path:
+    """`rtol`: a runner whose numbers end a search (T30) says how far another machine's may lie from them; the reference check does not use it."""
     p = golden_path(case_id, golden_dir)
     p.parent.mkdir(parents=True, exist_ok=True)
-    doc = {"case": case_id, "seeded_from": seeded_from, "tolerance_rel": GOLDEN_RTOL,
+    doc = {"case": case_id, "seeded_from": seeded_from, "tolerance_rel": rtol or GOLDEN_RTOL,
            "engines": engines or {}, "points": points}
     p.write_text(json.dumps(doc, indent=1, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8",
                  newline="\n")
@@ -204,7 +205,7 @@ def run(cases_dir: Path = CASES_DIR, golden_dir: Path = GOLDEN_DIR, only: list[s
             entry["golden"] = _compare_points(out["points"], gold, float(gold.get("tolerance_rel", GOLDEN_RTOL)))
         elif seed_missing:
             write_golden(case.id, out["points"], f"seeded by `rocketstudio golden run --seed-missing` on "
-                         f"{report['date']}", golden_dir, out.get("engines"))
+                         f"{report['date']}", golden_dir, out.get("engines"), out.get("golden_rtol"))
             entry["golden"] = {"status": "seeded", "points": len(out["points"])}
         else:
             entry["golden"] = {"status": "missing", "points": 0}

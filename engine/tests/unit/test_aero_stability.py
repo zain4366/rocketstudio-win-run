@@ -86,6 +86,9 @@ class _Session:
     def module(self, mid):
         return dict(self.mods[mid])
 
+    def inputs_of(self, mid):                    # the session has it since T23; the page's state asks for the drag table with it (T29)
+        return self.mods[mid]["inputs"]
+
     def set_inputs(self, module, set_=None, inputs=None):
         self.mods[module]["inputs"] = inputs
 

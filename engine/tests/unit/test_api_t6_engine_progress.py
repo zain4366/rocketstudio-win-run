@@ -2,6 +2,7 @@
 (the hard stop behind a job's Cancel). Uses the built-in "echo" engine, so it runs without CEA."""
 
 import os
+import sys
 import threading
 import time
 from pathlib import Path
@@ -56,7 +57,12 @@ def test_interrupt_stops_the_request_and_restarts_without_counting(echo):
     assert echo.request("echo", {"after": True}) == {"after": True}
 
 
-def test_pipeline_solve_op_runs_the_t5_pipeline(echo):
+NO_OPT = ("import runpy, sys; from dataclasses import replace; from rocketstudio.core.modules import Registry; r = Registry.default(); "
+          "r._specs['opt'] = replace(r.get('opt'), solver=None); sys.argv = ['rocketstudio.api', '--worker', 'echo']; "
+          "runpy.run_module('rocketstudio.api', run_name='__main__')")
+
+
+def test_pipeline_solve_op_runs_the_t5_pipeline():
     """A module without a solver comes back with the pipeline's own error (same as the CLI).
     T13: design and aero have solvers now, so p4's placeholder design (T5 shape) is replaced by a real rocket.
     T14: recovery has a solver too (and p4's T5 placeholder recovery inputs fail its input model; so would the T5
@@ -64,7 +70,7 @@ def test_pipeline_solve_op_runs_the_t5_pipeline(echo):
     module without a solver on the way is flight itself (T15). T15: flight has a solver now; flight is taken out too and the
     module without a solver is Monte Carlo (T16). T16: Monte Carlo has a solver now; the module without one is structures
     (T22), which depends on flight only (taken out above). T22: structures has a solver now; the module without one is
-    Optimise (T30). Intent unchanged."""
+    Optimise (T30). T30: every module has a solver now, so this worker starts with Optimise's taken away. Intent unchanged."""
     import json as _json
     from rocketstudio.design.edit import starter
     doc = _json.loads((PROJECTS / "p4_pipeline_stale.rocketstudio").read_text(encoding="utf-8"))
@@ -73,6 +79,12 @@ def test_pipeline_solve_op_runs_the_t5_pipeline(echo):
     del doc["modules"]["flight"]
     doc["modules"]["opt"] = {"inputs": {}}
     text = _json.dumps(doc)
-    with pytest.raises(EngineError) as ei:
-        echo.request("pipeline_solve", {"document": text, "module": "opt", "store": None})
+    e = EngineProcess("echo", [sys.executable, "-c", NO_OPT], env=dict(os.environ, PYTHONPATH=str(ENGINE_DIR)), ready_timeout=60.0)
+    e.start()
+    try:
+        assert e.wait_ready(60.0), e.status()
+        with pytest.raises(EngineError) as ei:
+            e.request("pipeline_solve", {"document": text, "module": "opt", "store": None})
+    finally:
+        e.stop()
     assert ei.value.code == "NO_SOLVER"

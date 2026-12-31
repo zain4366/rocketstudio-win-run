@@ -122,14 +122,18 @@ const hex = (c, d) => { const m = /^#([0-9a-f]{6})$/i.exec(c || ""); if (!m) ret
 const mix3 = (a, b, t) => [0, 1, 2].map((k) => a[k] + (b[k] - a[k]) * t);
 function bytes(b64) { const s = atob(b64), n = s.length, a = new Uint8Array(n); for (let i = 0; i < n; i++) a[i] = s.charCodeAt(i); return a.buffer; }
 
-export function createView3d({ onSelect, onHover }) {
-  const canvas = h("canvas.rd-canvas", { id: "rd3-canvas", role: "img", "aria-label": "3-D view of the rocket" });
+/**
+ * T31 (UX-F5): `layer` makes a view without tools for the launch replay: `paint({w, h, cam, near, far, cut, key, shows})` draws the parts that `shows(component id)`
+ * names on nothing (a transparent picture), seen by a camera {eye, right, up, back, f} given in the rocket's own frame.
+ * T27: `id` starts every element's id, `what` and `ends` name the thing shown, `plain` leaves out what only a rocket has (exploded view, see-through body). */
+export function createView3d({ onSelect, onHover, id: ID = "rd3", what = "rocket", ends = ["Nose", "Tail"], plain = false, layer = false }) {
+  const canvas = h("canvas.rd-canvas", { id: `${ID}-canvas`, role: "img", "aria-label": `3-D view of the ${what}` });
   const hover = h("div.rd-hover", { hidden: true, role: "status", "aria-live": "off" });
-  const note = h("div.rd3-note", { id: "rd3-note", hidden: true });
-  const cube = h("div.rd3-cube", { id: "rd3-cube", role: "group", "aria-label": "View cube" });
-  const wrap = h("div.rd-canvas-wrap.rd3-wrap", { tabindex: "0", id: "rd3-view", role: "group",
-    "aria-label": "3-D view: arrow keys turn, Shift and arrow keys move, plus and minus zoom, Home fits, 1 to 6 look at a side", "aria-describedby": "rd3-help" }, canvas, note, hover, cube,
-  h("span", { id: "rd3-help", hidden: true }, "Drag to turn, drag with Shift or the right button to move, use the wheel to zoom. Click a part to select it."));
+  const note = h("div.rd3-note", { id: `${ID}-note`, hidden: true });
+  const cube = h("div.rd3-cube", { id: `${ID}-cube`, role: "group", "aria-label": "View cube" });
+  const wrap = h("div.rd-canvas-wrap.rd3-wrap", { tabindex: "0", id: `${ID}-view`, role: "group",
+    "aria-label": "3-D view: arrow keys turn, Shift and arrow keys move, plus and minus zoom, Home fits, 1 to 6 look at a side", "aria-describedby": `${ID}-help` }, canvas, note, hover, cube,
+  h("span", { id: `${ID}-help`, hidden: true }, `Drag to turn, drag with Shift or the right button to move, use the wheel to zoom.${plain ? "" : " Click a part to select it."}`));
   const V = { az: HOME.az, el: HOME.el, dist: 1, target: [0, 0, 0], auto: true, mode: "solid", see: 1, explode: 0, up: "lying", cut: { on: "off", at: 0.5, turn: 0, flip: false },
     scene: null, comps: new Map(), sel: new Set(), store: new Map(), groups: [], decals: [], preview: new Map(), w: 0, h: 0, dpr: 1, dirty: true, visible: false, frames: 0,
     stats: { draws: 0, triangles: 0 }, colors: null, lost: false, move: null };
@@ -154,7 +158,7 @@ export function createView3d({ onSelect, onHover }) {
   function start() {
     if (gl || V.failed) return !!gl;
     try {
-      gl = canvas.getContext("webgl2", { antialias: true, alpha: false, powerPreference: "high-performance" });
+      gl = canvas.getContext("webgl2", { antialias: true, alpha: layer, powerPreference: "high-performance" });
       if (!gl) throw new Error("no WebGL 2");
       P = { part: program(VS, FS), line: program(VS, FS_LINE), decal: program(VS_DECAL, FS_DECAL) };
       inst = gl.createBuffer();
@@ -162,7 +166,7 @@ export function createView3d({ onSelect, onHover }) {
       gl = null;
       V.failed = String(e.message || e);
       note.hidden = false;
-      note.textContent = "The 3-D view needs WebGL 2, which this computer's graphics driver does not offer. The Side view, the design aids and every export work without it.";
+      note.textContent = `The 3-D view needs WebGL 2, which this computer's graphics driver does not offer. ${plain ? "The drawing and every export work" : "The Side view, the design aids and every export work"} without it.`;
       return false;
     }
     return true;
@@ -221,7 +225,7 @@ export function createView3d({ onSelect, onHover }) {
     V.scene = sc;
     explodePlan();
     rebuild();
-    if (other || (V.auto && grew) || !V.fitted) fit(); else invalidate();
+    if (layer) { V.bodyKey = null; V.shows = null; } else if (other || (V.auto && grew) || !V.fitted) fit(); else invalidate();
   }
   /** The design's components by id: colours, patterns, decals and what is hidden (they change without a new scene). */
   function setDesign(compById) { V.comps = compById; V.preview.clear(); if (V.scene && gl) { rebuild(); invalidate(); } }
@@ -272,6 +276,7 @@ export function createView3d({ onSelect, onHover }) {
     for (const p of V.scene.parts) {
       const cid = p.type === "motor" ? p.parent : p.id, c = V.comps.get(cid);
       if (c && c.hidden) continue;
+      if (V.shows && !V.shows(cid)) continue;
       const ap = p.type === "motor" ? {} : ownLook(cid), m = V.store.get(p.mesh[0]);
       if (!m) continue;
       const col = hex(ap.color, C[p.kind] || C.body), t = real && !(p.type === "motor") ? TEXTURE[ap.texture] || 0 : p.type === "motor" && real ? 1 : 0;
@@ -461,18 +466,18 @@ export function createView3d({ onSelect, onHover }) {
   const svg = document.createElementNS(SVG_NS, "svg");
   svg.setAttribute("viewBox", "-50 -50 100 100");
   cube.append(svg);
-  const cubeEls = {};
+  const cubeEls = {}, SIDE = { nose: ends[0].toLowerCase(), tail: ends[1].toLowerCase(), bottom: "underside" };
   const el = (tag, attrs, parent = svg) => { const e = document.createElementNS(SVG_NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); parent.append(e); return e; };
   function press(e, fn) { e.addEventListener("click", (ev) => { ev.stopPropagation(); fn(); }); e.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); ev.stopPropagation(); fn(); } }); }
   FACES.forEach(([key, label, az, elv, n], i) => {
-    const g = el("g", { class: "rd3-face", role: "button", tabindex: "0", id: `rd3-face-${key}`, "aria-label": `Look at the ${key === "bottom" ? "underside" : key} (${i + 1})` });
+    const g = el("g", { class: "rd3-face", role: "button", tabindex: "0", id: `${ID}-face-${key}`, "aria-label": `Look at the ${SIDE[key] || key} (${i + 1})` });
     cubeEls[key] = { g, az, el: elv, n, poly: el("polygon", {}, g), text: el("text", { "text-anchor": "middle", "dominant-baseline": "central" }, g) };
-    cubeEls[key].text.textContent = label;
-    press(g, () => { look(az, elv); announce(`Looking at the ${key === "bottom" ? "underside" : key}`); });
+    cubeEls[key].text.textContent = { nose: ends[0], tail: ends[1] }[key] || label;
+    press(g, () => { look(az, elv); announce(`Looking at the ${SIDE[key] || key}`); });
   });
   const corners = [];
   for (const x of [-1, 1]) for (const y of [-1, 1]) for (const z of [-1, 1]) {
-    const c = el("circle", { r: 5.5, class: "rd3-corner", role: "button", tabindex: "-1", "aria-label": `Look from the ${x < 0 ? "nose" : "tail"}, ${y < 0 ? "left" : "right"}, ${z < 0 ? "below" : "above"}` });
+    const c = el("circle", { r: 5.5, class: "rd3-corner", role: "button", tabindex: "-1", "aria-label": `Look from the ${x < 0 ? SIDE.nose : SIDE.tail}, ${y < 0 ? "left" : "right"}, ${z < 0 ? "below" : "above"}` });
     corners.push({ c, at: [x, y, z] });
     press(c, () => look(Math.atan2(x, -y) / RAD, z * 28));
   }
@@ -508,6 +513,27 @@ export function createView3d({ onSelect, onHover }) {
     m[12] = a * T[0]; m[13] = t * T[1]; m[14] = c * T[2] + d; m[15] = -T[2];
     return m;
   }
+  /** T31: the matrix of a camera from outside (`paint`): its lens `f` counts from the picture's height; `shift` moves the picture's window (a part of a larger picture). */
+  function lensMatrix(O) {
+    const { cam, near, far } = O, t = cam.f * O.full[1] / O.h, a = cam.f * O.full[1] / O.w, c = (far + near) / (near - far), d = 2 * far * near / (near - far), [sx, sy] = O.shift;
+    const m = new Float32Array(16), T = [cam.right, cam.up, cam.back].map((q) => -dot(q, cam.eye));
+    for (let j = 0; j < 3; j++) { const b = cam.back[j]; m[4 * j] = a * cam.right[j] - sx * b; m[4 * j + 1] = t * cam.up[j] - sy * b; m[4 * j + 2] = c * b; m[4 * j + 3] = -b; }
+    m[12] = a * T[0] - sx * T[2]; m[13] = t * T[1] - sy * T[2]; m[14] = c * T[2] + d; m[15] = -T[2];
+    return m;
+  }
+  /**
+   * T31 (UX-F5): the rocket as seen by `cam`, on a transparent picture of w x h points, which is the window at [x, y] of a picture of `full` points. `shows` says which components are on this body;
+   * `key` names that choice (the parts are laid out again only when it changes). Returns false when there is nothing to draw with.
+   */
+  function paint({ cam, w, h: hh, x = 0, y = 0, full = [w, hh], near, far, cut = null, key = "", shows = null }) {
+    if (!V.scene || !start() || V.lost) return false;
+    if (!V.colors) readColors();
+    if (V.w !== w || V.h !== hh || canvas.width !== w || canvas.height !== hh) { V.w = w; V.h = hh; V.dpr = 1; canvas.width = w; canvas.height = hh; }
+    if (V.bodyKey !== key) { V.bodyKey = key; V.shows = shows; rebuild(); }
+    V.outside = { cam, w, h: hh, near, far, cut, full, shift: [(full[0] - 2 * x - w) / w, -(full[1] - 2 * y - hh) / hh] };
+    draw();
+    return true;
+  }
   /** The plane [n, d]: what lies beyond it (n·p > d) is cut away. */
   function cutPlane() {
     const c = V.cut, s = c.flip ? -1 : 1;
@@ -529,11 +555,11 @@ export function createView3d({ onSelect, onHover }) {
   }
   function draw() {
     if (!gl || V.lost || !V.scene || !V.w) return;
-    const A = axes(), eye = eyeOf(A), vp = matrix(A, eye), C = V.colors, mode = { wireframe: 0, solid: 1, realistic: 2 }[V.mode];
-    const cutOn = V.cut.on !== "off" ? 1 : 0, cut = cutOn ? cutPlane() : [0, 0, 0, 0];
+    const O = V.outside, A = O ? O.cam : axes(), eye = O ? O.cam.eye : eyeOf(A), vp = O ? lensMatrix(O) : matrix(A, eye), C = V.colors, mode = { wireframe: 0, solid: 1, realistic: 2 }[V.mode];
+    const cutOn = (O ? O.cut : V.cut.on !== "off") ? 1 : 0, cut = cutOn ? (O ? O.cut : cutPlane()) : [0, 0, 0, 0];
     let draws = 0, tris = 0;
     gl.viewport(0, 0, canvas.width, canvas.height);
-    gl.clearColor(...C.bg, 1);
+    if (layer) gl.clearColor(0, 0, 0, 0); else gl.clearColor(...C.bg, 1);
     gl.depthMask(true);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.enable(gl.DEPTH_TEST);
@@ -580,7 +606,7 @@ export function createView3d({ onSelect, onHover }) {
     if (mode > 0 && V.groups.some((g) => g.count[1])) {              // see-through parts: their far sides, then their near ones
       use(P.part);
       gl.enable(gl.BLEND);
-      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
       gl.depthMask(false);
       gl.enable(gl.CULL_FACE);
       if (cutOn) gl.disable(gl.CULL_FACE);
@@ -592,7 +618,7 @@ export function createView3d({ onSelect, onHover }) {
     if (V.decals.length) {
       use(P.decal);
       gl.enable(gl.BLEND);
-      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
       gl.enable(gl.CULL_FACE);
       gl.cullFace(gl.BACK);
       gl.activeTexture(gl.TEXTURE0);
@@ -715,8 +741,8 @@ export function createView3d({ onSelect, onHover }) {
     else if (arrow) { V.moveSeq = (V.moveSeq || 0) + 1; V.az += arrow[0] * 10; V.el += arrow[1] * 10; turned(); }
     else if (e.key === "+" || e.key === "=") { zoom(1.25); announce("Closer"); }
     else if (e.key === "-" || e.key === "_") { zoom(0.8); announce("Farther"); }
-    else if (e.key === "Home" || e.key === "0") { look(HOME.az, HOME.el); announce("The whole rocket"); }
-    else if (e.key >= "1" && e.key <= "6") { const f = FACES[+e.key - 1]; look(f[2], f[3]); announce(`Looking at the ${f[0] === "bottom" ? "underside" : f[0]}`); }
+    else if (e.key === "Home" || e.key === "0") { look(HOME.az, HOME.el); announce(`The whole ${what}`); }
+    else if (e.key >= "1" && e.key <= "6") { const f = FACES[+e.key - 1]; look(f[2], f[3]); announce(`Looking at the ${SIDE[f[0]] || f[0]}`); }
     else return;
     e.preventDefault();
   });
@@ -732,21 +758,21 @@ export function createView3d({ onSelect, onHover }) {
   };
   const btn = (ic, label, fn, idv) => { const b = h("button.icon-btn", { type: "button", "aria-label": label, id: idv, onclick: fn }, icon(ic)); tooltip(b, label); return b; };
   const modeSeg = segmented({ label: "Drawn as", small: true, value: V.mode, options: [["wireframe", "Wireframe"], ["solid", "Solid"], ["realistic", "Realistic"]], onChange: (v) => setMode(v) });
-  modeSeg.id = "rd3-mode";
-  const ex = range("rd3-explode", "Exploded view (percent)", 0, 100, 1, 0, (v, first) => { V.explode = v / 100; if (!first) { if (V.auto) fit(); else invalidate(); } return `${v} %`; });
+  modeSeg.id = `${ID}-mode`;
+  const ex = range(`${ID}-explode`, "Exploded view (percent)", 0, 100, 1, 0, (v, first) => { V.explode = v / 100; if (!first) { if (V.auto) fit(); else invalidate(); } return `${v} %`; });
   const seg = segmented({ label: "Section cut", small: true, value: "off", options: [["off", "None"], ["along", "Lengthwise"], ["across", "Across"]], onChange: (v) => setCut({ on: v }) });
-  seg.id = "rd3-cut";
-  const cutAt = range("rd3-cut-at", "Position of the cut (percent)", 0, 100, 1, 50, (v, first) => { V.cut.at = v / 100; if (!first) invalidate(); return `${v} %`; });
-  const cutTurn = range("rd3-cut-turn", "Turn of the cut about the axis (degrees)", 0, 180, 5, 0, (v, first) => { V.cut.turn = v * RAD; if (!first) invalidate(); return `${v}°`; });
-  const cutFlip = btn("repeat", "Cut away the other side", () => setCut({ flip: !V.cut.flip }), "rd3-cut-flip");
-  const cutBox = h("span.rd3-cutbox", { hidden: true }, h("label.rd-dial", { for: "rd3-cut-at" }, "At", cutAt.i, cutAt.o), h("label.rd-dial", { for: "rd3-cut-turn" }, "Turn", cutTurn.i, cutTurn.o), cutFlip);
-  const see = h("input", { type: "checkbox", id: "rd3-see" });
+  seg.id = `${ID}-cut`;
+  const cutAt = range(`${ID}-cut-at`, "Position of the cut (percent)", 0, 100, 1, 50, (v, first) => { V.cut.at = v / 100; if (!first) invalidate(); return `${v} %`; });
+  const cutTurn = range(`${ID}-cut-turn`, "Turn of the cut about the axis (degrees)", 0, 180, 5, 0, (v, first) => { V.cut.turn = v * RAD; if (!first) invalidate(); return `${v}°`; });
+  const cutFlip = btn("move-horizontal", "Cut away the other side", () => setCut({ flip: !V.cut.flip }), `${ID}-cut-flip`);
+  const cutBox = h("span.rd3-cutbox", { hidden: true }, h("label.rd-dial", { for: `${ID}-cut-at` }, "At", cutAt.i, cutAt.o), h("label.rd-dial", { for: `${ID}-cut-turn` }, "Turn", cutTurn.i, cutTurn.o), cutFlip);
+  const see = h("input", { type: "checkbox", id: `${ID}-see` });
   see.addEventListener("change", () => setSee(see.checked));
-  const stand = h("input", { type: "checkbox", id: "rd3-stand" });
+  const stand = h("input", { type: "checkbox", id: `${ID}-stand` });
   stand.addEventListener("change", () => { V.up = stand.checked ? "standing" : "lying"; drawCube(); fit(); });
-  const bar = h("div.rd-viewbar.rd3-bar", { role: "toolbar", "aria-label": "3-D view" }, modeSeg, h("label.rd-dial", { for: "rd3-explode" }, "Exploded", ex.i, ex.o), h("span.grow"),
-    h("span.rd3-group", btn("zoom-in", "Closer (+)", () => zoom(1.25), "rd3-zin"), btn("zoom-out", "Farther (-)", () => zoom(0.8), "rd3-zout"), btn("maximize-2", "Fit (Home)", () => fit(), "rd3-fit")),
-    h("span.rd3-group", h("span.rd3-label", "Section"), seg), cutBox, h("label.rd-check", see, "See-through body"), h("label.rd-check", stand, "Nose up"));
+  const bar = h("div.rd-viewbar.rd3-bar", { role: "toolbar", "aria-label": "3-D view" }, modeSeg, plain ? null : h("label.rd-dial", { for: `${ID}-explode` }, "Exploded", ex.i, ex.o), h("span.grow"),
+    h("span.rd3-group", btn("zoom-in", "Closer (+)", () => zoom(1.25), `${ID}-zin`), btn("zoom-out", "Farther (-)", () => zoom(0.8), `${ID}-zout`), btn("maximize-2", "Fit (Home)", () => fit(), `${ID}-fit`)),
+    h("span.rd3-group", h("span.rd3-label", "Section"), seg), cutBox, plain ? null : h("label.rd-check", see, "See-through body"), h("label.rd-check", stand, `${ends[0]} up`));
 
   function setMode(m) { V.mode = m; modeSeg.setValue(m); if (V.scene && gl) { rebuild(); invalidate(); } }
   function setSee(on) { V.see = on ? 0.22 : 1; see.checked = on; if (V.scene && gl) { rebuild(); invalidate(); } }
@@ -803,6 +829,6 @@ export function createView3d({ onSelect, onHover }) {
   }
 
   drawCube();
-  return { el: wrap, bar, canvas, V, setScene, setDesign, setSelection, previewLook, setMode, setSee, setExplode, setCut, setVisible, readColors, fit, look, zoom, pan, pick, have, pixels, bench, invalidate,
+  return { el: wrap, bar, canvas, V, paint, setScene, setDesign, setSelection, previewLook, setMode, setSee, setExplode, setCut, setVisible, readColors, fit, look, zoom, pan, pick, have, pixels, bench, invalidate,
     failed: () => V.failed || null };
 }

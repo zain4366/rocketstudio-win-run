@@ -1,0 +1,28 @@
+{
+ "id": "V-CFD-01",
+ "title": "Shock tube of Sod against the exact solution",
+ "kind": "cfd_sod",
+ "reference_status": "available",
+ "reference": "G. A. Sod, A survey of several finite difference methods for systems of nonlinear hyperbolic conservation laws, Journal of Computational Physics 27, 1978, 1-31; exact solution of the Riemann problem",
+ "tolerance": {
+  "shock_cells": 2.0,
+  "contact_cells": 3.0,
+  "density_l1": 0.005,
+  "source": "PLAN 8.10, tolerances of T4, frozen at G1"
+ },
+ "data": {
+  "cells": 400,
+  "time": 0.2,
+  "gamma": 1.4,
+  "left": [
+   1.0,
+   0.0,
+   1.0
+  ],
+  "right": [
+   0.125,
+   0.0,
+   0.1
+  ]
+ }
+}
