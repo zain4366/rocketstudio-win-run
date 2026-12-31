@@ -102,7 +102,9 @@ def entry() -> dict:
 
 def index_text() -> str:
     ix = json.loads((EX / "index.json").read_text(encoding="utf-8"))
-    ix["examples"] = [x for x in ix.get("examples") or [] if x.get("id") != ID] + [entry()]
+    old = ix.get("examples") or []
+    at = next((i for i, x in enumerate(old) if x.get("id") == ID), len(old))                 # its own place: T27's entries come after it
+    ix["examples"] = old[:at] + [entry()] + [x for x in old[at:] if x.get("id") != ID]
     return json.dumps(ix, indent=1, ensure_ascii=False) + "\n"
 
 
