@@ -46,7 +46,7 @@ def of_project(project: Any, recovery: bool = False) -> dict:
 
 def with_motors(case: dict, ml: dict) -> dict:
     """The case with other motors: the power-on base drag follows the motors' diameter, as a new solve of the aerodynamics would give."""
-    from ..aero import drag, geometry, module as am, stability
+    from ..aero import drag, flowfield, geometry, module as am, stability
     from ..design import mounts
     aero, link = case["aero"], mounts.link(case["design"], ml, _config(case, ml))
     if aero.get("drag") and (aero.get("condition") or {}).get("altitude_m") is not None:
@@ -56,6 +56,9 @@ def with_motors(case: dict, ml: dict) -> dict:
         air = drag.isa(aero["condition"]["altitude_m"])
         on = drag.curve(model, am.MACH_GRID, air, True, areas) if areas else dict(aero["drag"]["power_off"], power_on=True)
         aero = {**aero, "drag": {**aero["drag"], "power_on": on}}
+        curve = (aero.get("flight_curves") or {}).get("cd")
+        if curve and curve.get("source") == "cfd":                     # AER-04 (T29)
+            aero["flight_curves"] = {**aero["flight_curves"], "cd": flowfield.with_motor_areas(model, curve, air, areas)}
     return {**case, "ml": ml, "aero": aero}
 
 

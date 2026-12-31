@@ -36,8 +36,9 @@ function matches(f, v) {
   return String(v).toLowerCase().includes(s.toLowerCase());
 }
 
-/** columns: [{key, label, unit?, numeric?, int?, sig?, width?}]; rows: array of objects. */
-export function dataTable({ columns, rows, label = "Table", height = 320, filename = "table.csv", onRowHover, id: given } = {}) {
+/** columns: [{key, label, unit?, numeric?, int?, sig?, width?}]; rows: array of objects.
+ *  fit (T29): a table of few rows that takes the width of its box: the headings and the words wrap, there is no filter row, and `width` is only the share of a column. */
+export function dataTable({ columns, rows, label = "Table", height = 320, filename = "table.csv", onRowHover, id: given, fit = false } = {}) {
   const id = given || uid("tbl");
   let view = rows.map((_, i) => i);          // indices into rows after filter + sort
   let sortKey = null, sortDir = 1;
@@ -50,14 +51,14 @@ export function dataTable({ columns, rows, label = "Table", height = 320, filena
   const colgroup = h("colgroup", columns.map((c, i) => h("col", { dataset: { i } })));
   const headRow = h("tr");
   const filterRow = h("tr.filter-row");
-  const thead = h("thead", headRow, filterRow);
+  const thead = h("thead", headRow, fit ? null : filterRow);
   const topPad = h("tr.pad", h("td", { colspan: columns.length }));
   const botPad = h("tr.pad", h("td", { colspan: columns.length }));
   const tbody = h("tbody");
-  const table = h("table.dtable", { role: "grid", "aria-label": label, "aria-rowcount": String(rows.length + 1),
+  const table = h(fit ? "table.dtable.fit" : "table.dtable", { role: "grid", "aria-label": label, "aria-rowcount": String(rows.length + 1),
     "aria-multiselectable": "true", tabindex: "0" }, colgroup, thead, tbody);
   const scroller = h("div.dtable-scroll", table);
-  scroller.style.height = `${height}px`;
+  if (fit) scroller.style.maxHeight = `${height}px`; else scroller.style.height = `${height}px`;
   const count = h("span.muted.small");
   const toolbar = h("div.dtable-tools",
     count,
@@ -66,8 +67,9 @@ export function dataTable({ columns, rows, label = "Table", height = 320, filena
   const el = h("div.dtable-wrap", { id, dataset: { component: "UX-C8" } }, toolbar, scroller);
 
   function applyWidths() {
-    [...colgroup.children].forEach((c, i) => { c.style.width = `${widths[i]}px`; });
-    table.style.width = `${widths.reduce((a, b) => a + b, 0)}px`;
+    const all = widths.reduce((a, b) => a + b, 0);
+    [...colgroup.children].forEach((c, i) => { c.style.width = fit ? `${(100 * widths[i]) / all}%` : `${widths[i]}px`; });
+    table.style.width = fit ? "100%" : `${all}px`;
   }
 
   columns.forEach((c, i) => {
@@ -135,8 +137,8 @@ export function dataTable({ columns, rows, label = "Table", height = 320, filena
     const rh = ROW_PX();
     const top = scroller.scrollTop;
     const viewH = scroller.clientHeight || height;
-    const start = Math.max(0, Math.floor(top / rh) - OVERSCAN);
-    const end = Math.min(view.length, Math.ceil((top + viewH) / rh) + OVERSCAN);
+    const start = fit ? 0 : Math.max(0, Math.floor(top / rh) - OVERSCAN);
+    const end = fit ? view.length : Math.min(view.length, Math.ceil((top + viewH) / rh) + OVERSCAN);
     if (!force && start === lastStart && end === lastEnd) return;
     lastStart = start; lastEnd = end;
     topPad.firstChild.style.height = `${start * rh}px`;

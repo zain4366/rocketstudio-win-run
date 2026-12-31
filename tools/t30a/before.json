@@ -1,0 +1,52 @@
+{
+ "cases": {
+  "flight: l1-generic-h": {
+   "result": "ae92ac02fee995480492c9988bf20102d4d90453b7de8c88847babb1d1b5a45d"
+  },
+  "hybrid-gox-htpb-regulated": {
+   "file": "8142950e99e0034a4be8d049efd9e2e21fd277d2b1696e7d547dc6e2b185882b",
+   "input_hash": "7dc2eca7dc144cce11267eb503050b4acfcbfa90ce9b9afe72a2da2935157e29"
+  },
+  "hybrid-n2o-htpb-blowdown": {
+   "file": "e385b06754104c5f6c09cd54d3ca0555018b4d2b9d588a690d800a3c817990db",
+   "input_hash": "180d9145037c49c6489470192416fd05eede56a0dc31c40c0a75c6d492f0242a"
+  },
+  "knsb-dual-deploy": {
+   "file": "221e6aea5819b97e552bac1caa4d4afdd498e30b96aec3f23c0e24f2427b9485",
+   "input_hash": "d6778f8752f5a4ec04c7bf2169426e856f0ff006c4994407555d6dd0800bd2c1"
+  },
+  "l1-generic-h": {
+   "file": "94cc91af86cbc5efca49b6e01eee74d7f59516f66abdba16f7502a1d0c07abaf",
+   "input_hash": "d0a72db707a4ebe9df6b803d842e25d39ed655e7aec8fa25fc1847234ff510a5"
+  },
+  "l2-generic-j": {
+   "file": "735227983de04173d4c44735a0d81b4903bdb3e44a3b9d52f169b1e4081bc01d",
+   "input_hash": "56b3c517fd5d34f2b3a08f1d9a060f07bc32b2d15db540977a5cfb6c4d6a98ac"
+  },
+  "l3-generic-m": {
+   "file": "4181821ad04bb77c59f7ffbbc68f9cbf00f51c0cb40daf9a50b6b0b5390bbdb6",
+   "input_hash": "de164b44a6ea9179af3caf8c5b6ca26f3ea133f2b11d65c169a3e8d7948546b5"
+  },
+  "liquid-lm-ascent-class": {
+   "file": "e3037dd010b1106b6398261251a80d5733f5671f0b99e6df7cc8be845caf909b",
+   "input_hash": "7b2208cc1ece844244dbd64c9ae4e77a8ae591a3b33b1a66a553cfae3082a4a4"
+  },
+  "liquid-lox-rp1-pressure-fed": {
+   "file": "6f294d09c4560c6f59a873439ed7d4bbbb62ddf976e56fb9563287d8616097e2",
+   "input_hash": "d199591271749cf6dd8b8ca06be4c1653d542ad57d6064f3827789d7e6fee277"
+  },
+  "rocketpy-valetudo": {
+   "file": "7580faac02921c858b933fe23a0c8fbc2f96a50e40e495d937aa7aee20efd5b9",
+   "input_hash": "caa1b90bb168d49c1ca62a02d1e8133a5d9d8d34082a1a06a0f8c56ccd14f4fb"
+  },
+  "sensors: l1-generic-h": {
+   "sensor file": "875293866ec363ef8274bd2fa3f0afb8760e1534445974df960138f3ff4046e2"
+  },
+  "three-stage-model": {
+   "file": "a4f6713243a11fe9e38b32b5b98cca085f56c0db1368d3f5eab2c312657999d5",
+   "input_hash": "47005d4ad162e1b545feeb1a37271093cf6731e65b057fe644ca183cdc5f01ff"
+  }
+ },
+ "commit": "a037368d3c78fe1926eef9a370da70d67b92d9ee",
+ "system": "Linux x86_64"
+}

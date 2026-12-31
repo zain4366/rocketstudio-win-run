@@ -145,6 +145,7 @@ class ProjectSession:
 
     def _replace(self, project, path: str | None) -> None:
         self.project, self.path, self.dirty = project, path, False
+        self.opened = getattr(self, "opened", 0) + 1           # T28: tells one open project from the next
         self._undo.clear()
         self._redo.clear()
         self._photos.clear()
@@ -204,6 +205,9 @@ class ProjectSession:
             p = self._ensure()
             if not photos and p.settings.logbook is not None:
                 p = p.model_copy(update={"settings": p.settings.model_copy(update={"logbook": None})})
+            if not photos and "cfd" in p.results:                  # T28: nor the flow field itself, a megabyte that no solve reads
+                r = p.results["cfd"]
+                p = p.model_copy(update={"results": {**p.results, "cfd": r.model_copy(update={"values": {k: v for k, v in r.values.items() if k != "field"}})}})
             return project_file.dumps(p)
 
     # ------------------------------------------------------------------ files
@@ -317,6 +321,18 @@ class ProjectSession:
             self._changed()
             self._coalesce = (coalesce, self.revision) if coalesce else None
             return self.status()
+
+    def adopt(self, module: str, values: dict) -> None:
+        """T28: fields of a module's inputs that another module's result gives (the gas of the engine): no undo step of their own, because the user entered nothing."""
+        from ..core.schema import ModuleData
+        with self._lock:
+            p = self._ensure()
+            if module not in p.modules:
+                return
+            mods = dict(p.modules)
+            mods[module] = ModuleData(inputs={**copy.deepcopy(mods[module].inputs), **values})
+            p.modules = mods
+            self._changed()
 
     def set_many(self, changes: dict, coalesce: str | None = None) -> dict:
         """Several modules' inputs replaced as ONE undo step (T13: an .ork import writes the rocket and its motor
@@ -471,6 +487,10 @@ class ProjectSession:
 
     def set_field_day(self, new: dict | None, coalesce: str | None = None) -> None:
         self._set_block("field_day", new, coalesce)
+
+    def set_bench(self, new: dict | None, coalesce: str | None = None) -> None:
+        """T30a (FLT-25): the bench's settings and kept tests; one undo step. The caller checks them (rocketstudio.bench.settings)."""
+        self._set_block("bench", new, coalesce)
 
     def _set_block(self, name: str, new: dict | None, coalesce: str | None) -> None:
         with self._lock:

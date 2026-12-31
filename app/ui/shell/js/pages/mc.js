@@ -488,7 +488,7 @@ export function mcPage(id, p) {
   function show(t) {
     S.tab = t;
     for (const [k, el] of Object.entries(sheets)) el.hidden = k !== t;
-    if (t === "Sensitivity" && S.st) { ADV.renderSens(); return; }
+    if (t === "Sensitivity" && S.st) { ADV.renderSens(); ADV.loadLocal(); return; }
     if (!S.st || !S.st.result) return;
     if (t === "Distributions") renderDistributions();
     if (t === "Convergence") renderConvergence();

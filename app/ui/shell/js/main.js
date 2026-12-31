@@ -28,6 +28,7 @@ registerPage("gallery", () => import("./pages/gallery.js").then((m) => m.gallery
 registerPage("propellants", (id, p) => import("./pages/propellants.js").then((m) => m.propellantsPage(id, p)));
 registerPage("solid", (id, p) => import("./pages/solid.js").then((m) => m.solidPage(id, p)));
 registerPage("hybrid", (id, p) => import("./pages/hybrid.js").then((m) => m.hybridPage(id, p)));             // T20
+registerPage("liquid", (id, p) => import("./pages/liquid.js").then((m) => m.liquidPage(id, p)));             // T27
 registerPage("test_data", (id, p) => import("./pages/testdata.js").then((m) => m.testDataPage(id, p)));       // T20
 registerPage("nozzle", (id, p) => import("./pages/nozzle.js").then((m) => m.nozzlePage(id, p)));
 registerPage("motor_library", (id, p) => import("./pages/motor_library.js").then((m) => m.motorLibraryPage(id, p)));
@@ -36,7 +37,10 @@ registerPage("designer", (id, p) => import("./pages/designer.js").then((m) => m.
 registerPage("structures", (id, p) => import("./pages/structures.js").then((m) => m.structuresPage(id, p)));
 registerPage("flight", (id, p) => import("./pages/flight.js").then((m) => m.flightPage(id, p)));            // T15
 registerPage("mc", (id, p) => import("./pages/mc.js").then((m) => m.mcPage(id, p)));                        // T16
+registerPage("optimize", (id, p) => import("./pages/optimize.js").then((m) => m.optimizePage(id, p)));            // T30
+registerPage("bench", (id, p) => import("./pages/bench.js").then((m) => m.benchPage(id, p)));                     // T30a
 // T17: Reports, Fly Day (Simple flight wizard, Certification, Flight Card), Explorer (Design diff), Help
+registerPage("flowfield", (id, p) => import("./pages/flowfield.js").then((m) => m.flowfieldPage(id, p)));       // T28
 registerPage("reports", (id, p) => import("./pages/reports.js").then((m) => m.reportsPage(id, p)));
 registerPage("simple", (id, p) => import("./pages/simple.js").then((m) => m.simplePage(id, p)));
 registerPage("certification", (id, p) => import("./pages/flyday.js").then((m) => m.certPage(id, p)));
@@ -81,8 +85,9 @@ async function start() {
   // visit (often during a running job) only builds the page (UX-PF1 page switch < 150 ms; T12 laptop round 1:
   // the first Aerodynamics visit took 389 ms with its code fetched and compiled on the switch)
   // T13: the Rocket Designer and its wizard too (UX-PF1 first visit, verify_T13 S1)
-  // T14: Structures & Recovery too (verify_T14 P1)
-  setTimeout(() => { for (const m of ["./pages/solid.js", "./pages/nozzle.js", "./pages/aero.js", "./pages/designer.js", "./pages/wizard.js", "./pages/structures.js", "./pages/flight.js", "./pages/mc.js",
+  // T14: Structures & Recovery too (verify_T14 P1). T27: Liquid Engine, which brings its drawings and tabs; the Nozzle page brings its 3-D view.
+  // T28: Flowfield Studio, which brings the solver and the viewer
+  setTimeout(() => { for (const m of ["./pages/solid.js", "./pages/liquid.js", "./pages/nozzle.js", "./pages/aero.js", "./pages/designer.js", "./pages/wizard.js", "./pages/structures.js", "./pages/flight.js", "./pages/mc.js", "./pages/optimize.js", "./pages/bench.js", "./pages/flowfield.js",
     "./pages/reports.js", "./pages/report_view.js", "./pages/simple.js", "./pages/flyday.js", "./pages/gonogo.js", "./pages/logbook.js", "./pages/motor_library.js", "./pages/explorer.js", "./pages/help.js", "./pages/settings.js", "./pages/settings_more.js", "./pages/packs.js", "./katex.js", "./walkthrough.js"]) import(m).catch(() => {});
     // T18: KaTeX and its fonts too, so the first equation drawn (a methods page, Show calculation) does not load them on a click
     setTimeout(() => { import("./katex.js").then((k) => k.warm()).catch(() => {}); }, 1500); }, 2500);

@@ -102,6 +102,15 @@ def main(out: Path) -> int:
         from rocketstudio.testdata import erosion as _te  # noqa: F401
     except Exception as exc:  # noqa: BLE001
         not_importable.append(f"mc advanced/erosion: {type(exc).__name__}: {exc}")
+    # T30a (ADR-035): the bench reads the list of ports and opens one with pySerial, both imported when they are needed; and a test needs
+    # its modules, which the bench's process loads by name. A failure is recorded and stops the spec
+    try:
+        from rocketstudio.api import t30a as _bt  # noqa: F401
+        from rocketstudio.bench import compare as _bc, example as _be, mavlink as _bm, players as _bp, ports as _bo, runner as _br, text as _bx, trace as _bz  # noqa: F401
+        import serial as _ser  # noqa: F401
+        _bo.listed()
+    except Exception as exc:  # noqa: BLE001
+        not_importable.append(f"bench/pyserial: {type(exc).__name__}: {exc}")
     from rocketstudio import examples as _ex  # noqa: F401
     from rocketstudio.help import validation as _hv, licences as _hl  # noqa: F401
     _hv.page()

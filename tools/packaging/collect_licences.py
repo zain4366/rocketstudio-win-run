@@ -96,6 +96,16 @@ def python_rows(mods: set[str], out: Path) -> tuple[list[dict], list[str]]:
                 if row["files"] and name in missing:
                     missing.remove(name)
             row["use"] = "N2O properties for the hybrid motor (Lemmon and Span 2006); compiled with miniz 3.1.1 (MIT), incbin (Unlicense) and the header-only libraries in header-only-NOTICES.txt"
+        if name.lower() == "pyserial" and not copied:
+            # T30a (ADR-035 decision 6): the wheel carries no licence file; the text is LICENSE.txt of the 3.5 sdist (data/licences/pyserial)
+            for f in sorted((ROOT / "data" / "licences" / "pyserial").glob("*.txt")):
+                dst = out / "python" / name / f.name
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(f, dst)
+                row["files"].append(f"python/{name}/{f.name}")
+            if row["files"]:
+                missing.remove(name)
+            row["use"] = "opens the serial port of a flight computer on the bench (its handlers for network addresses are not shipped)"
         rows.append(row)
     return rows, missing
 

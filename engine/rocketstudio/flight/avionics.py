@@ -164,13 +164,14 @@ def _measure(true: np.ndarray, s: Sensor, rng: Any, sd: Any = None) -> np.ndarra
     return v
 
 
-def times_of(motion: Motion, rate_hz: float, pad_s: float) -> np.ndarray:
-    a, b = math.ceil(-pad_s * rate_hz - 1e-9), math.floor(motion.t1 * rate_hz + 1e-9)
+def times_of(motion: Motion, rate_hz: float, pad_s: float, until_s: float | None = None) -> np.ndarray:
+    t1 = motion.t1 if until_s is None else min(motion.t1, until_s)
+    a, b = math.ceil(-pad_s * rate_hz - 1e-9), math.floor(t1 * rate_hz + 1e-9)
     return np.arange(a, b + 1) / float(rate_hz)
 
 
-def record(fl: Any, built: Any, cfg: Avionics, env_values: dict) -> dict:
-    """{sensor: {"t": [...], "values": rows, "true": rows}} for the sensors that are on."""
+def record(fl: Any, built: Any, cfg: Avionics, env_values: dict, until_s: float | None = None) -> dict:
+    """{sensor: {"t": [...], "values": rows, "true": rows}} for the sensors that are on; `until_s` stops earlier than the landing with the same readings up to there (T30a)."""
     from . import geodesy
     from .project_adapter import AdapterError
     motion = Motion(fl, built)
@@ -179,7 +180,7 @@ def record(fl: Any, built: Any, cfg: Avionics, env_values: dict) -> dict:
     on = [k for k in COLUMNS if getattr(cfg, k).enabled]
     if not on:
         raise AdapterError("NO_SENSOR", "no sensor is switched on", "the file would be empty", "switch on at least one sensor", "avionics")
-    total = sum((motion.t1 + cfg.pad_s) * getattr(cfg, k).rate_hz for k in on)
+    total = sum(((motion.t1 if until_s is None else min(motion.t1, until_s)) + cfg.pad_s) * getattr(cfg, k).rate_hz for k in on)
     if total > MAX_ROWS:
         raise AdapterError("TOO_MANY_SAMPLES", f"{total:,.0f} samples are more than {MAX_ROWS:,}", "the file would be too large to be useful",
                            "lower the sensors' rates", "avionics")
@@ -188,7 +189,7 @@ def record(fl: Any, built: Any, cfg: Avionics, env_values: dict) -> dict:
         s = getattr(cfg, k)
         if not s.enabled:
             continue
-        t = times_of(motion, s.rate_hz, cfg.pad_s)
+        t = times_of(motion, s.rate_hz, cfg.pad_s, until_s)
         if s.rate_hz not in seen:
             seen[s.rate_hz] = truth(motion, t, cfg.position_m, elev)
         tr, rng = seen[s.rate_hz], np.random.default_rng([int(cfg.seed), n])
@@ -227,14 +228,10 @@ def to_csv(rec: dict, cfg: Avionics, title: str = "", marks: list[str] | tuple =
 
 # ----------------------------------------------------------------------------- from a project
 
-def export(document: str, config: dict | None = None, title: str = "") -> dict:
-    """FLT-21: fly the project's solved 6-DOF flight again and read the sensors along it (the stored result has no attitude rates at every
-    step). {"text", "rows", "sha256", "sensors", "notes", "seed"}; the same project and seed give the same text."""
-    import hashlib
-
+def flown(document: str, config: dict | None = None) -> dict:
+    """The project's solved 6-DOF flight flown again, for its sensors: {project, values, cfg, env, flight, built, notes}."""
     from ..core import state
     from ..io import project_file
-    from ..plugins import marks_of
     from . import module as fm
     from .project_adapter import AdapterError
     p = project_file.loads(document)
@@ -251,8 +248,19 @@ def export(document: str, config: dict | None = None, title: str = "") -> dict:
         cfg = cfg.model_copy(update={"gnss": cfg.gnss.model_copy(update={"enabled": False})})
         notes.append("The GNSS was left out: the launch site has no latitude and longitude.")
     fl, built, _ = fm.run_6dof(p.results["design"].values["design"], p.results["motor_library"].values, p.results["aero"].values, env, inp)
-    rec = record(fl, built, cfg, env)
-    marks = marks_of(v)
-    text = to_csv(rec, cfg, title or p.project.name, marks)
-    return {"text": text, "rows": text.count("\n") - 4 - len(marks), "sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(), "seed": int(cfg.seed), "notes": notes,
+    return {"project": p, "values": v, "cfg": cfg, "env": env, "flight": fl, "built": built, "notes": notes}
+
+
+def export(document: str, config: dict | None = None, title: str = "") -> dict:
+    """FLT-21: fly the project's solved 6-DOF flight again and read the sensors along it (the stored result has no attitude rates at every
+    step). {"text", "rows", "sha256", "sensors", "notes", "seed"}; the same project and seed give the same text."""
+    import hashlib
+
+    from ..plugins import marks_of
+    f = flown(document, config)
+    cfg = f["cfg"]
+    rec = record(f["flight"], f["built"], cfg, f["env"])
+    marks = marks_of(f["values"])
+    text = to_csv(rec, cfg, title or f["project"].project.name, marks)
+    return {"text": text, "rows": text.count("\n") - 4 - len(marks), "sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(), "seed": int(cfg.seed), "notes": f["notes"],
             "sensors": [{"id": k, "samples": len(r["t"]), "rate_hz": float(getattr(cfg, k).rate_hz)} for k, r in rec.items()]}
