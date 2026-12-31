@@ -18,7 +18,7 @@ from .doc import Document, Num, Section
 from .kinds import (DEG, SECTIONS, Ctx, T, _check_rows, _details, _flight_kpis, _provenance, _stale_section, build_flight, build_review, build_solid, count,
                     deg, quoted_status, utc_text)
 
-HEAVY = ("series", "runs", "histograms", "burnback", "flown_inputs", "catalogue", "categories", "presets", "instants", "trajectory")
+HEAVY = ("field", "series", "runs", "histograms", "burnback", "flown_inputs", "catalogue", "categories", "presets", "instants", "trajectory")
 INPUT_ROWS = 90                 # per module; the rest stays in the project file, and the report says so
 SKIP_INPUTS = {"id", "color", "opacity", "appearance", "comment", "hidden", "locked", "points", "key", "sha256", "thrust_curve", "channels", "outline", "polygons"}
 
@@ -162,6 +162,74 @@ def t_hybrid(ctx: Ctx, doc: Document, sec: Section) -> None:
         sec.para(T(fmt, _get(v, "hazards.label"), "hybrid.haz.label"), style="muted")
 
 
+def t_liquid(ctx: Ctx, doc: Document, sec: Section) -> None:
+    """T26: the liquid engine. Everything here is a screening or a rough estimate and says so."""
+    fmt, v = doc.fmt, values(ctx, "liquid")
+    pic = pictures.liquid(v)
+    if pic:
+        sec.picture(pictures.spec(pic))
+        if pic["note"]:
+            sec.para(pic["note"], style="muted")
+    _badge(ctx, sec, {"badge": "ESTIMATE", "source": v.get("source")}, "liq")
+    _kv(ctx, sec, v, [("Vacuum thrust", "engine.thrust_vac_N", "thrust"), ("Vacuum Isp", "engine.isp_vac_s", "isp"), ("Thrust at the ambient pressure", "engine.thrust_N", "thrust"), ("Isp at the ambient pressure", "engine.isp_s", "isp"),
+                      ("Chamber pressure", "operating.pc_Pa", "pressure"), ("Mixture ratio (chamber)", "operating.of", "of"), ("Expansion ratio", "operating.eps", None), ("Characteristic velocity", "performance.cstar_m_s", "cstar"),
+                      ("c* efficiency", "performance.cstar_efficiency", None), ("Nozzle efficiency", "performance.nozzle_efficiency", None), ("Oxidizer flow", "engine.mdot_oxidizer_kg_s", "mass_flow"), ("Fuel flow", "engine.mdot_fuel_kg_s", "mass_flow"),
+                      ("Throat diameter", "chamber.throat_diameter_m", "length"), ("Chamber diameter", "chamber.chamber_diameter_m", "length"), ("Exit diameter", "chamber.exit_diameter_m", "length"), ("L*", "chamber.lstar_m", "altitude"),
+                      ("Contraction ratio", "chamber.contraction_ratio", None), ("Total length", "chamber.total_length_m", "length")], "liq")
+    inj = v.get("injector") or {}
+    if inj:
+        sec.para("Injector: ", T(fmt, inj.get("title"), "liq.inj.t"), ", ", count(fmt, inj.get("elements"), "liq.inj.n"), " elements; oxidizer to fuel momentum ratio ", fmt.n(inj.get("momentum_ratio_ox_fuel"), "liq.inj.mr", 3), ".")
+        rows = []
+        for i, s in enumerate(inj.get("streams") or []):
+            k = f"liq.inj.{i}"
+            rows.append([T(fmt, str(s.get("stream")).capitalize(), f"{k}.s"), fmt.q(s.get("mdot_kg_s"), "mass_flow", f"{k}.m"), count(fmt, s.get("orifices"), f"{k}.o") if s.get("orifices") else "Annular", fmt.q(s.get("diameter_m") or s.get("gap_m"), "length", f"{k}.d"),
+                         fmt.q(s.get("dp_Pa"), "pressure", f"{k}.dp"), fmt.q(s.get("velocity_m_s"), "speed", f"{k}.v")])
+        sec.table(["Side", "Flow", "Holes", "Diameter or gap", "Pressure drop", "Speed"], rows, [0.16, 0.16, 0.14, 0.2, 0.18, 0.16])
+    fd = v.get("feed") or {}
+    rows = [[T(fmt, name.capitalize(), f"liq.f.{name}{i}.n"), T(fmt, x.get("title"), f"liq.f.{name}{i}.t"), fmt.q(x.get("dp_Pa"), "pressure", f"liq.f.{name}{i}.p")] for name in ("oxidizer", "fuel") for i, x in enumerate((fd.get(name) or {}).get("items") or [])]
+    if rows:
+        sec.table(["Side", "Pressure budget, from the chamber back", "Pressure"], rows, [0.2, 0.55, 0.25])
+    c = v.get("coupled") or {}
+    if c.get("converged"):
+        sec.para("With these supply pressures the engine settles at a chamber pressure of ", fmt.q(c.get("pc_Pa"), "pressure", "liq.c.pc"), " and a mixture ratio of ", fmt.n(c.get("of"), "liq.c.of", 3), ".")
+    elif c.get("message"):
+        sec.para(T(fmt, c["message"], "liq.c.msg"))
+    cool = v.get("cooling") or {}
+    fx = (cool.get("flux") or {}).get("curves") or {}
+    _curve(ctx, sec, "liq.flux", "Heat flux along the wall (screening)", ("length", "From the throat"), ("heat_flux", "Heat flux"), [{"name": "Bartz", "x": fx.get("x_m") or [], "y": fx.get("q_W_m2") or []}])
+    if fx:
+        sec.para("For a wall held at ", fmt.q(cool["flux"].get("wall_K"), "temperature", "liq.flux.w"), "." + (" Below zero the wall is warmer than the film on it." if min(fx["q_W_m2"]) < 0 else ""), style="muted")
+    j = cool.get("jacket") or {}
+    if j:
+        _kv(ctx, sec, j, [("Hottest wall", "wall_max_K", "temperature"), ("Wall material good to", "service_K", "temperature"), ("Coolant warms by", "coolant_rise_K", "temperature_delta"), ("Pressure drop of the jacket", "pressure_drop_Pa", "pressure")], "liq.j")
+        sec.para(count(fmt, (j.get("geometry") or {}).get("channels"), "liq.j.n"), " channels.")
+        jc = j.get("curves") or {}
+        _curve(ctx, sec, "liq.wall", "Cooling jacket: temperatures along the wall (screening)", ("length", "From the throat"), ("temperature", "Temperature"),
+               [{"name": n, "x": jc.get("x_m") or [], "y": jc.get(k) or []} for n, k in (("Wall, gas side", "wall_hot_K"), ("Wall, coolant side", "wall_cold_K"), ("Coolant", "coolant_K"))])
+    if cool.get("film"):
+        _kv(ctx, sec, cool["film"], [("Film, share of the whole flow", "fraction", None), ("Film effectiveness at the throat", "throat_effectiveness", None), ("Vacuum Isp without the film", "isp_vac_without_s", "isp")], "liq.film")
+    cy = v.get("cycle") or {}
+    if cy:
+        sec.para("Pump cycle: ", T(fmt, cy.get("title"), "liq.cy.t"), " (", T(fmt, cy.get("label"), "liq.cy.l"), ").")
+        sec.table(["Pump", "Flow", "Head", "Power"], [[T(fmt, x.get("name"), f"liq.cy.{i}.n"), fmt.q(x.get("mdot_kg_s"), "mass_flow", f"liq.cy.{i}.m"), fmt.q(x.get("head_m"), "altitude", f"liq.cy.{i}.h"), fmt.q(x.get("power_W"), "power", f"liq.cy.{i}.p")] for i, x in enumerate(cy.get("pumps") or [])], [0.4, 0.2, 0.2, 0.2])
+        rows = [[T(fmt, x.get("name"), f"liq.tu.{i}.n"), fmt.q(x.get("inlet_K"), "temperature", f"liq.tu.{i}.T"), fmt.q(x.get("inlet_Pa"), "pressure", f"liq.tu.{i}.p"), fmt.n(x.get("pressure_ratio"), f"liq.tu.{i}.r", 3), fmt.q(x.get("mdot_kg_s"), "mass_flow", f"liq.tu.{i}.m")] for i, x in enumerate(cy.get("turbines") or [])]
+        if rows:
+            sec.table(["Turbine", "Inlet temperature", "Inlet pressure", "Pressure ratio", "Flow"], rows, [0.24, 0.2, 0.2, 0.18, 0.18])
+        _kv(ctx, sec, cy, [("Isp given up for the turbine", "isp_loss_s", "isp"), ("Battery", "battery_mass_kg", "mass")], "liq.cy")
+    tk = v.get("tanks") or {}
+    if tk:
+        sec.table(["Tank", "Propellant", "Volume", "Pressure", "Wall", "Tank mass"], [[T(fmt, s.capitalize(), f"liq.tk.{s}.n"), fmt.q(tk[s].get("loaded_kg"), "mass", f"liq.tk.{s}.m"), fmt.q(tk[s].get("volume_m3"), "volume", f"liq.tk.{s}.v"), fmt.q(tk[s].get("pressure_Pa"), "pressure", f"liq.tk.{s}.p"),
+                                                                                      fmt.q(tk[s].get("wall_m"), "length", f"liq.tk.{s}.w"), fmt.q(tk[s].get("mass_kg"), "mass", f"liq.tk.{s}.k")] for s in ("oxidizer", "fuel") if tk.get(s)], [0.16, 0.18, 0.18, 0.16, 0.14, 0.18])
+    st = v.get("stability") or {}
+    if st:
+        m = st.get("modes_Hz") or {}
+        sec.para("Acoustic modes of the chamber (", T(fmt, st.get("label"), "liq.st.l"), "): ", *(x for i, k in enumerate(("1L", "1T", "1R")) for x in ((", " if i else ""), f"{k} ", fmt.q(m.get(k), "frequency", f"liq.st.{k}"))), ".")
+    dm = v.get("dry_mass") or {}
+    if dm:
+        sec.table([f"Dry mass ({dm.get('label')})", "Mass"], [*([T(fmt, x.get("title"), f"liq.dm.{i}.t"), fmt.q(x.get("mass_kg"), "mass", f"liq.dm.{i}.m")] for i, x in enumerate(dm.get("parts") or [])), ["Engine", fmt.q(dm.get("total_kg"), "mass", "liq.dm.total")]], [0.7, 0.3])
+    sec.para("Left out: " + "; ".join(v.get("effects_left_out") or []) + ".", style="muted")
+
+
 def t_nozzle(ctx: Ctx, doc: Document, sec: Section) -> None:
     v = values(ctx, "nozzle")
     _badge(ctx, sec, v, "nozzle")
@@ -173,6 +241,62 @@ def t_nozzle(ctx: Ctx, doc: Document, sec: Section) -> None:
     _curve(ctx, sec, "nozzle.contour", "Contour: radius along the axis", ("length", "Along the axis"), ("length", "Radius"), [{"name": "Wall", "x": c.get("x_m") or [], "y": c.get("r_m") or []}])
     a = v.get("altitude") or {}
     _curve(ctx, sec, "nozzle.alt", "Thrust against altitude", ("altitude", "Altitude"), ("thrust", "Thrust"), [{"name": "Thrust", "x": a.get("altitude_m") or [], "y": a.get("thrust_N") or []}])
+
+
+def t_cfd(ctx: Ctx, doc: Document, sec: Section) -> None:
+    """T28: the flow field's numbers. The picture is saved on the Flowfield Studio page: a report draws from stored results only, and has no graphics card."""
+    fmt, v = doc.fmt, values(ctx, "cfd")
+    c, m, k = v.get("convergence") or {}, v.get("mesh") or {}, v.get("case") or {}
+    _badge(ctx, sec, {"badge": v.get("badge"), "source": (v.get("solver") or {}).get("name")}, "cfd")
+    sec.para(T(fmt, v.get("label"), "cfd.label"), style="muted")
+    sec.para(T(fmt, k.get("name"), "cfd.case"), ", ", T(fmt, str(k.get("model_name") or "").lower(), "cfd.model"), ": ", count(fmt, m.get("cells"), "cfd.cells"), " cells, ", count(fmt, c.get("iterations"), "cfd.its"), " iterations, ", T(fmt, c.get("words"), "cfd.words"), ".")
+    if k.get("source") == "solid":
+        _port_flow(ctx, fmt, sec, v)
+        return
+    if k.get("source") == "design":
+        _body_flow(ctx, fmt, sec, v)
+        return
+    _kv(ctx, sec, v, [("Thrust", "exit.thrust_N", "thrust"), ("Vacuum thrust", "exit.thrust_vac_N", "thrust"), ("Specific impulse", "exit.isp_s", "isp"), ("Mass flow", "exit.mdot_kg_s", "mass_flow"), ("Exit Mach number", "exit.mach", "mach"), ("Exit pressure", "exit.pressure_Pa", "pressure"),
+                      ("Chamber pressure", "gas.p0_Pa", "pressure"), ("Ambient pressure", "case.ambient_p_Pa", "pressure"), ("Thrust, one-dimensional", "one_dimensional.thrust_N", "thrust"), ("Exit Mach number, one-dimensional", "one_dimensional.mach", "mach")], "cfd")
+    rows = [[T(fmt, r.get("part"), f"cfd.f{i}.n"), fmt.q(r.get("axial_N"), "thrust", f"cfd.f{i}.x")] for i, r in enumerate((v.get("forces") or {}).get("rows") or [])]
+    if rows:
+        sec.table(["Axial force on", "Force"], rows, [0.7, 0.3])
+    rows = [[T(fmt, r.get("label"), f"cfd.s{i}.l"), fmt.q(r.get("mach"), "mach", f"cfd.s{i}.m"), fmt.q(r.get("pressure_Pa"), "pressure", f"cfd.s{i}.p"), "Likely" if r.get("separates") else "No"] for i, r in enumerate(v.get("screening") or [])]
+    if rows:
+        sec.table(["Separation screening", "Mach number", "Wall pressure", "Separation"], rows, [0.46, 0.18, 0.2, 0.16])
+    ln = v.get("lines") or {}
+    names = (("wall", "Wall"), ("axis", "Axis"))
+    _curve(ctx, sec, "cfd.mach", "Mach number along the nozzle and the plume", ("length", "Along the axis"), ("mach", "Mach number"), [{"name": n, "x": (ln.get(q) or {}).get("x_m") or [], "y": (ln.get(q) or {}).get("mach") or [], "style": "solid" if q == "axis" else "dashed"} for q, n in names if ln.get(q)])
+
+
+def _port_flow(ctx: Ctx, fmt: Any, sec: Section, v: dict) -> None:
+    """T29 (CFD-03, SOL-09): the gas in the motor's port at one instant of the burn."""
+    p = v.get("port") or {}
+    _kv(ctx, sec, v, [("Time after ignition", "port.t_s", "time"), ("Pressure at the head end", "port.head_pressure_Pa", "pressure"), ("Total pressure ahead of the nozzle", "port.nozzle_total_pressure_Pa", "pressure"),
+                      ("Chamber pressure of the motor", "port.motor_pressure_Pa", "pressure"), ("Mass flow", "port.mdot_kg_s", "mass_flow"), ("Mass flow of the motor", "port.motor_mdot_kg_s", "mass_flow")], "cfd")
+    rows = [[count(fmt, r.get("segment"), f"cfd.c{i}.n"), fmt.q(r.get("mach"), "mach", f"cfd.c{i}.m"), fmt.q(r.get("mach_1d"), "mach", f"cfd.c{i}.o"), fmt.q(r.get("pressure_Pa"), "pressure", f"cfd.c{i}.p")] for i, r in enumerate(p.get("core") or [])]
+    if rows:
+        sec.table(["Aft end of segment", "Mach number", "One-dimensional", "Pressure"], rows, [0.3, 0.22, 0.24, 0.24])
+    for i, t in enumerate(p.get("notes") or []):
+        sec.para(T(fmt, t, f"cfd.note{i}"), style="muted")
+    ln, names = v.get("lines") or {}, (("wall", "Wall"), ("axis", "Axis"))
+    _curve(ctx, sec, "cfd.pressure", "Pressure along the port and the nozzle", ("length", "Along the axis"), ("pressure", "Pressure"), [{"name": n, "x": (ln.get(q) or {}).get("x_m") or [], "y": (ln.get(q) or {}).get("p_Pa") or [], "style": "solid" if q == "axis" else "dashed"} for q, n in names if ln.get(q)])
+
+
+def _body_flow(ctx: Ctx, fmt: Any, sec: Section, v: dict) -> None:
+    """T29 (CFD-04, AER-04): the pressure drag of the rocket's body at every Mach number of the run."""
+    b = v.get("body") or {}
+    _kv(ctx, sec, v, [("Length of the body", "body.length_m", "length"), ("Largest diameter", "body.diameter_m", "length"), ("Altitude of the air", "body.altitude_m", "altitude")], "cfd")
+    rows = [[fmt.q(r.get("mach"), "mach", f"cfd.w{i}.m"), fmt.n(r.get("cd"), f"cfd.w{i}.c", 4), fmt.n(r.get("build_up_body_pressure"), f"cfd.w{i}.b", 4), fmt.n(r.get("total"), f"cfd.w{i}.t", 4), T(fmt, str(r.get("words") or ""), f"cfd.w{i}.s")] for i, r in enumerate(v.get("sweep") or [])]
+    if rows:
+        sec.para("Pressure drag of the bodies on the rocket's axis, at zero angle of attack. The whole rocket is the drag build-up with this part in it; friction, base, fins and add-ons stay the build-up's.")
+        sec.table(["Mach number", "Body, this flow", "Body, build-up", "Whole rocket", "State"], rows, [0.16, 0.18, 0.18, 0.18, 0.3])
+    if b.get("left_out"):
+        sec.para("Not in this flow: ", T(fmt, ", ".join(b["left_out"]), "cfd.left"), ".", style="muted")
+    rows_ = v.get("sweep") or []
+    if len(rows_) > 1:
+        _curve(ctx, sec, "cfd.drag", "Drag coefficient of the rocket against Mach number", ("mach", "Mach number"), ("ratio", "Drag coefficient"), [{"name": "With the body's pressure drag from the flow", "x": [r.get("mach") for r in rows_], "y": [r.get("total") for r in rows_], "style": "solid"},
+                                                                                                                                       {"name": "Drag build-up", "x": [r.get("mach") for r in rows_], "y": [r.get("build_up_total") for r in rows_], "style": "dashed"}])
 
 
 KPI_KINDS = (("_Ns", "impulse"), ("_Pa", "pressure"), ("_kg", "mass"), ("_N", "thrust"), ("_m_s", "speed"), ("_s", "time"))
@@ -387,13 +511,113 @@ def t_structures(ctx: Ctx, doc: Document, sec: Section) -> None:
         sec.table(["What", "Part", "Material", "Margin", "Verdict"], rows, [0.12, 0.26, 0.3, 0.12, 0.2])
 
 
+def t_opt(ctx: Ctx, doc: Document, sec: Section) -> None:
+    """T30 (OPT-01, OPT-03, OPT-05): what the optimiser found, before and after, and which inputs count most."""
+    from ..api import t30
+    v = values(ctx, "opt")
+    now = ctx.get("opt:standing", lambda: t30.standings(ctx.sc, v)) or {}
+    _badge(ctx, sec, {"badge": "ESTIMATE", "source": "the app's own flight in three degrees of freedom"}, "opt")
+    if v.get("rocket"):
+        _best_rocket(ctx, doc.fmt, sec, v["rocket"], now.get("rocket"))
+    if v.get("engine"):
+        _best_engine(ctx, doc.fmt, sec, v["engine"], now.get("engine"))
+    if v.get("sensitivity"):
+        _what_counts(ctx, doc.fmt, sec, v["sensitivity"], now.get("sensitivity"))
+
+
+STANDING = {"applied": "These numbers have been put into the project.", "outdated": "The project has changed since: these numbers belong to an earlier design."}
+
+
+def _opt_name(key: Any) -> tuple[str, str]:
+    from ..opt import chain
+    label, kind, _ = chain.OUTPUTS.get(str(key), (str(key), "ratio", ""))
+    return label, {"apogee_m": "apogee", "max_mach": "mach"}.get(str(key), kind)      # they read as on the Flight page
+
+
+def _opt_input(fmt: Any, x: Any, kind: Any, key: str) -> Any:
+    """An input's number; angles that the project keeps in degrees read in degrees."""
+    return fmt.q(deg(x), "angle", key, DEG) if kind == "angle_deg" and x is not None else fmt.q(x, kind or "ratio", key, DEG if kind == "angle" else None)
+
+
+def _best_rocket(ctx: Ctx, fmt: Any, sec: Section, r: dict, standing: str | None) -> None:
+    g, b = r.get("goal") or {}, r.get("best") or {}
+    name, kind = _opt_name(g.get("key"))
+    sec.para("The best rocket", style="group")
+    aim = {"max": f"Goal: the largest {name.lower()}.", "min": f"Goal: the smallest {name.lower()}."}.get(str(g.get("kind")))
+    sec.para(*([aim] if aim else [f"Goal: {name.lower()} of ", fmt.q(g.get("target"), kind, "opt.r.target"), "."]), " ", count(fmt, r.get("flights"), "opt.r.n"), " rockets flown, ",
+             "with exact gradients. " if r.get("method") == "gradient" else "without gradients. ", T(fmt, str(r.get("message") or "").capitalize(), "opt.r.msg"), ".")
+    if standing in STANDING:
+        sec.para(STANDING[standing], style="muted")
+    if not b:
+        return
+    rows = [[T(fmt, " ".join(x for x in (q.get("part"), str(q.get("label")).lower()) if x), f"opt.r.v{i}.n"), _opt_input(fmt, q.get("before"), q.get("kind"), f"opt.r.v{i}.a"), _opt_input(fmt, q.get("after"), q.get("kind"), f"opt.r.v{i}.b"),
+             "End of its range" if q.get("at_end") else ""] for i, q in enumerate(b.get("variables") or [])]
+    if rows:
+        sec.table(["Changed", "Before", "Best", ""], rows, [0.4, 0.2, 0.2, 0.2])
+    chk = r.get("check") or {}
+    six = [(chk.get(w) or {}) if isinstance(chk.get(w), dict) and "error" not in chk[w] else {} for w in ("before", "after")]
+    rows = []
+    for k in b.get("values") or {}:
+        if b["values"][k] is None:
+            continue
+        lab, kd = _opt_name(k)
+        rows.append([lab, fmt.q((r.get("before") or {}).get(k), kd, f"opt.r.{k}.a"), fmt.q(b["values"][k], kd, f"opt.r.{k}.b"), fmt.q(six[0].get(k), kd, f"opt.r.{k}.c") if six[0].get(k) is not None else "—",
+                     fmt.q(six[1].get(k), kd, f"opt.r.{k}.d") if six[1].get(k) is not None else "—"])
+    sec.table(["Result", "Before", "Best", "Before, 6-DOF", "Best, 6-DOF"], rows, [0.28, 0.18, 0.18, 0.18, 0.18])
+    rows = []
+    for i, c in enumerate(r.get("constraints") or []):
+        lab, kd = _opt_name(c.get("key"))
+        x, lo, hi = b["values"].get(c.get("key")), c.get("min"), c.get("max")
+        held = any(q.get("key") == c.get("key") for q in b.get("limits") or [])
+        rows.append([lab, fmt.q(lo, kd, f"opt.r.c{i}.lo") if lo is not None else "—", fmt.q(hi, kd, f"opt.r.c{i}.hi") if hi is not None else "—", fmt.q(x, kd, f"opt.r.c{i}.x"), "Reached: it holds the goal back" if held else "Kept" if b.get("kept") else "See above"])
+    if rows:
+        sec.table(["Limit", "Least", "Most", "Best rocket", ""], rows, [0.26, 0.16, 0.16, 0.18, 0.24])
+    ok = [(q["n"], q["goal"], q.get("kept")) for q in r.get("rows") or [] if q.get("goal") is not None]
+    _curve(ctx, sec, "opt.r.goal", f"{name} of each rocket flown", ("ratio", "Rocket"), (kind, name), [{"name": "Rockets flown", "x": [a for a, _, _ in ok], "y": [y for _, y, _ in ok]}])
+
+
+def _best_engine(ctx: Ctx, fmt: Any, sec: Section, r: dict, standing: str | None) -> None:
+    from ..opt import engine_opt
+    lab = str(engine_opt.GOALS.get(str(r.get("goal")), ("",))[0])
+    sec.para("The best engine", style="group")
+    sec.para(T(fmt, r.get("pair") or str(r.get("engine")).capitalize(), "opt.e.pair"), f": largest {lab[:1].lower()}{lab[1:]}, ", count(fmt, r.get("points"), "opt.e.n"), " engines worked out.",
+             " Same thrust and same propellant burned, flown in the place of the rocket's motor." if r.get("goal") == "apogee_m" else "")
+    if standing in STANDING:
+        sec.para(STANDING[standing], style="muted")
+    a, b = r.get("before") or {}, r.get("after") or {}
+    f = r.get("flight") or {}
+    rows = [[n, fmt.q(a.get(k), kd, f"opt.e.{k}.a") if kd else fmt.n(a.get(k), f"opt.e.{k}.a", 4), fmt.q(b.get(k), kd, f"opt.e.{k}.b") if kd else fmt.n(b.get(k), f"opt.e.{k}.b", 4)]
+            for n, k, kd in (("Mixture ratio", "of", "of"), ("Expansion ratio", "eps", None), ("Chamber pressure", "pc_Pa", "pressure"), ("Isp at the outside pressure", "isp_s", "isp"), ("Vacuum Isp", "isp_vac_s", "isp"), ("Thrust", "thrust_N", "thrust"),
+                             ("Burn time", "burn_time_s", "time"), ("Total impulse", "total_impulse_Ns", "impulse"), ("Dry mass", "dry_mass_kg", "mass"), ("Throat diameter", "throat_diameter_m", "length"), ("Exit diameter", "exit_diameter_m", "length")) if a.get(k) is not None and b.get(k) is not None]
+    x, y = (f.get("before") or {}).get("apogee_m"), (f.get("after") or {}).get("apogee_m")
+    if x is not None and y is not None:
+        rows.append(["Apogee of the rocket", fmt.q(x, "apogee", "opt.e.apo.a"), fmt.q(y, "apogee", "opt.e.apo.b")])
+    if rows:
+        sec.table(["Engine", "Before", "Best"], rows, [0.5, 0.25, 0.25])
+    ends = [{"of": "mixture ratio", "eps": "expansion ratio", "pc_Pa": "chamber pressure"}.get(k, k) for k in (r.get("best") or {}).get("at_end") or []]
+    if ends:
+        sec.para("At the end of its range: " + ", ".join(ends) + ". A wider range may give a better engine.", style="muted")
+
+
+def _what_counts(ctx: Ctx, fmt: Any, sec: Section, r: dict, standing: str | None) -> None:
+    sec.para("What counts most", style="group")
+    sec.para("The effect of one small step of each input at this design, from exact slopes: ", count(fmt, len(r.get("rows") or []), "opt.s.n"), " inputs worked out. The ten that move the apogee most:")
+    if standing in STANDING:
+        sec.para(STANDING[standing], style="muted")
+    todo = sorted((q for q in r.get("rows") or [] if not str(q.get("id")).startswith("spread:rail_")), key=lambda q: -abs((q.get("effect") or {}).get("apogee_m") or 0.0))[:10]
+    rows = [[T(fmt, " ".join(x for x in (q.get("part"), str(q.get("label")).lower()) if x), f"opt.s{i}.n"), _opt_input(fmt, q.get("value"), q.get("kind"), f"opt.s{i}.v"), T(fmt, q.get("step_words"), f"opt.s{i}.w"),
+             fmt.q(q["effect"].get("apogee_m"), "altitude", f"opt.s{i}.a"), fmt.q(q["effect"].get("max_mach"), "mach", f"opt.s{i}.m"), fmt.q(q["effect"].get("stability_cal"), "stability", f"opt.s{i}.s")] for i, q in enumerate(todo)]
+    if rows:
+        sec.table(["Input", "Value", "Step", "Apogee", "Max Mach", "Stability"], rows, [0.32, 0.16, 0.13, 0.14, 0.12, 0.13])
+
+
 TITLES = {"summary": "Summary", "contents": "Contents", "checks": "Safety checks", "thermo": "Thermochemistry", "solid": "Solid motor", "hybrid": "Hybrid motor", "liquid": "Liquid engine",
           "nozzle": "Nozzle", "test_data": "Motor test data", "motor_library": "Motors and configurations", "design": "Rocket design", "aero": "Aerodynamics and stability",
           "environment": "Launch site, rail, atmosphere and wind", "recovery": "Recovery", "flight": "Flight", "mc": "Dispersion (Monte Carlo)", "structures": "Structures and loads",
-          "opt": "Optimisation", "cfd": "Flowfield"}
+          "opt": "Optimisation", "cfd": "Flow field"}
 TOPICS: dict[str, Callable[[Ctx, Document, Section], None]] = {
-    "summary": t_summary, "checks": t_checks, "thermo": t_thermo, "solid": t_solid, "hybrid": t_hybrid, "nozzle": t_nozzle, "test_data": t_test_data, "motor_library": t_motor_library,
-    "design": t_design, "aero": t_aero, "environment": t_environment, "recovery": t_recovery, "flight": t_flight, "mc": t_mc, "structures": t_structures}
+    "summary": t_summary, "checks": t_checks, "thermo": t_thermo, "solid": t_solid, "hybrid": t_hybrid, "liquid": t_liquid, "nozzle": t_nozzle, "test_data": t_test_data, "motor_library": t_motor_library,
+    "design": t_design, "aero": t_aero, "environment": t_environment, "recovery": t_recovery, "flight": t_flight, "mc": t_mc, "structures": t_structures, "opt": t_opt, "cfd": t_cfd}
 
 
 def topic(ctx: Ctx, doc: Document, tid: str, title: str | None = None) -> Section:

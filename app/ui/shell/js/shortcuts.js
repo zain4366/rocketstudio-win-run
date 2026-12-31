@@ -5,6 +5,7 @@ import { h } from "./dom.js";
 import { modal } from "./components/modal.js";
 import { prefs } from "./prefs.js";
 import { openPalette } from "./search.js";
+import { spaceKey } from "./replay/player.js";
 
 export const bindings = [];
 const norm = (s) => s.toLowerCase().replace(/\s+/g, "");
@@ -42,6 +43,7 @@ export function install() {
   register([
     { id: "palette", keys: "Ctrl+K", label: "Search everything (command palette)", run: () => openPalette(), global: true },
     { id: "shortcuts", keys: "?", alt: ["Shift+?"], label: "Keyboard shortcuts", run: () => cheatSheet() },
+    { id: "play", keys: "Space", label: "Play or pause (launch replay, burnback, flow)", run: () => spaceKey(), passive: true },
     { id: "menu", keys: "Shift+F10", label: "Menu of the focused element (as a right-click)", fixed: true },
     { id: "part_delete", keys: "Delete", label: "Delete the selected part (Rocket Designer)", fixed: true },
     { id: "part_duplicate", keys: "Ctrl+D", label: "Duplicate the selected part (Rocket Designer)", fixed: true },

@@ -50,6 +50,13 @@ Routes (T2, T6)
      /v1/testdata/erosion, /v1/testdata/apply-erosion
   -- T19: hybrid motor engine (t19.py): GET /v1/hybrid/defaults, laws, review; POST /v1/hybrid/law_curve, law_check, injector, n2o,
      inputs (solving: POST /v1/project/solve {module: "hybrid"})
+  -- T26: liquid engine (t26.py): GET /v1/liquid/options, defaults, view; POST /v1/liquid/inputs, evaluate, contour, heat, cycles, stability
+     (solving: POST /v1/project/solve {module: "liquid"})
+  -- T27: Liquid Engine page and the nozzle as a solid (t27.py): GET /v1/liquid/page; POST /v1/liquid/point, targets, compare, dead-time, /v1/nozzle/scene
+  -- T28: Flowfield Studio (t28.py): GET /v1/cfd/page, field; POST /v1/cfd/create, estimate, case, finish, probe, line, streamlines, vtk, picture, rate
+  -- T29: port flow, flow round the body, Mach sweeps (t29.py): POST /v1/cfd/next, send, table
+     (without a graphics card: POST /v1/project/solve {module: "cfd"})
+  -- T31: Explorer, launch replay, video, frames of a sudden start (t31.py, t31_video.py, t31_frames.py): /v1/explorer/*, /v1/flight/replay[/attitude], /v1/video/*, /v1/cfd/frames[/*]
   -- T10: Motor Library and Online data (t10.py): /v1/motors/*, /v1/online/*, job kinds motors.import,
      motors.reindex; thrustcurve.download only from POST /v1/online/download (the Download button)
   -- T9: Solid Motor and Nozzle pages (t9.py): /v1/solid/*, /v1/nozzle/*, job kinds solid.simulate, solid.size
@@ -89,9 +96,9 @@ log = logging.getLogger("rocketstudio.api.server")
 
 MAX_BODY = 1 << 20
 # T17 (UX-DF1, EXP-04; ADR-017 decision 9): the routes that carry a whole saved project (the design diff of a file the user
-# picked, its PDF report) take a project file's size, whatever its stored Monte Carlo runs; every other route keeps 1 MiB
+# picked, its PDF report; T30: the project that "Open project" reads) take a project file's size, whatever its stored Monte Carlo runs; every other route keeps 1 MiB
 PROJECT_BODY = 64 << 20
-PROJECT_BODY_ROUTES = ("/v1/diff", "/v1/reports/preview", "/v1/reports/export", "/v1/testdata/sniff", "/v1/testdata/import")
+PROJECT_BODY_ROUTES = ("/v1/project/open", "/v1/diff", "/v1/reports/preview", "/v1/reports/export", "/v1/testdata/sniff", "/v1/testdata/import")
 DISCARD_LIMIT = 16 << 20
 COOKIE = "rs_token"
 # T7 (ADR-008 addendum): the field-plot library (Plotly) creates one empty <style> element, which
@@ -117,7 +124,7 @@ def csp_for(port: int, path: str) -> str:
 
 
 TYPES = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8",
-         ".mjs": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
+         ".mjs": "text/javascript; charset=utf-8", ".wgsl": "text/plain; charset=utf-8", ".css": "text/css; charset=utf-8",
          ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon",
          ".woff2": "font/woff2", ".json": "application/json; charset=utf-8"}
 
@@ -231,6 +238,11 @@ class Sidecar:
         self.job_kinds.update(t24.job_kinds(self))                                   # T24: design.vehicle
         from . import t23a
         self.job_kinds.update(t23a.job_kinds(self))                                  # T23a: flier.finder, flier.calibrate, flier.field_day
+        from . import t30
+        self.opt_worker = self.opt_live = self.opt_applied = None                    # T30: the optimiser's own engine process (t30.OptWorker)
+        self.job_kinds.update(t30.job_kinds(self))                                   # T30: opt.run
+        from . import t31
+        self.job_kinds.update(t31.job_kinds(self))                                   # T31: explorer.rerun
         from ..core.autosave import Autosave
         self.autosave = Autosave(self.session, self.user_dir)                        # T25 (SH-08): serve() starts it
         self.agent = None                                                            # T25 (API-04): the agent server while it is switched on (api/t25.py)
@@ -258,6 +270,8 @@ class Sidecar:
         self.sweep_pool.stop()
         from . import t16
         t16.stop(self)
+        from . import t30
+        t30.stop(self)
         if self.agent is not None:                                                   # T25
             self.agent.stop()
         self.autosave.close()
@@ -571,10 +585,21 @@ class Handler(BaseHTTPRequestHandler):
             if name == "solve":
                 jid = sc.submit_job("project.solve", {k: body[k] for k in ("module", "use_cache", "force") if k in body})
                 return self._json(202, {"job_id": jid, "kind": "project.solve"})
+        if path.startswith("/v1/cfd/"):
+            from . import t28                    # T28: Flowfield Studio
+            if t28.handle(self, method, path, {k: v[0] for k, v in q.items()}):
+                return None
+            from . import t29                    # T29: sweeps and the drag table
+            if t29.handle(self, method, path):
+                return None
         if path.startswith("/v1/propellants/"):
             from . import t7
             t7.handle(self, method, path)
             return None
+        if path.startswith(("/v1/liquid/", "/v1/nozzle/")):
+            from . import t27                    # T27: the liquid engine's page, the nozzle as a solid
+            if t27.handle(self, method, path):
+                return None
         if path.startswith(("/v1/solid/", "/v1/nozzle/")):
             from . import t9
             t9.handle(self, method, path)
@@ -591,6 +616,10 @@ class Handler(BaseHTTPRequestHandler):
         if path.startswith("/v1/hybrid/"):
             from . import t19                    # T19: hybrid motor engine
             t19.handle(self, method, path)
+            return None
+        if path.startswith("/v1/liquid/"):
+            from . import t26                    # T26: liquid engine
+            t26.handle(self, method, path, q)
             return None
         if path.startswith(("/v1/motors/", "/v1/online/")):
             from . import t10
@@ -623,6 +652,11 @@ class Handler(BaseHTTPRequestHandler):
             from . import t23                    # T23: downloads into the environment, sites, map file, table, comparison, logs, sensors
             if t23.handle(self, method, path):
                 return None
+        from . import t31                        # T31: the Explorer, the replay, videos, the frames of a sudden start
+        if path.startswith(t31.PREFIXES):
+            if t31.handle(self, method, path, q):
+                return None
+            return self._err(404, "NOT_FOUND", f"no route {path}")
         if path.startswith("/v1/flight/") and path not in ENGINE_ROUTES:
             from . import t15
             t15.handle(self, method, path)
@@ -630,6 +664,10 @@ class Handler(BaseHTTPRequestHandler):
         if path.startswith("/v1/mc/"):
             from . import t16
             t16.handle(self, method, path, q)
+            return None
+        if path.startswith("/v1/opt/"):
+            from . import t30                    # T30: the design optimiser, the engine optimiser, the local sensitivity table
+            t30.handle(self, method, path, q)
             return None
         if path.startswith(("/v1/examples", "/v1/recent", "/v1/walkthrough/")) or path in ("/v1/help/validation", "/v1/help/tutorials",
                                                                                          "/v1/help/licences"):

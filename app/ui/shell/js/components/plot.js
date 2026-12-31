@@ -6,7 +6,7 @@
 // values. Plots with the same syncKey share hover and zoom (UX-X2). Keyboard: arrows move the
 // cursor, +/- zoom, 0 resets, Enter pins. Baseline = grey dashed, current = accent solid (UI-04,
 // UX-T4); other series use the colour-blind-safe palette with line styles (UX-A3).
-import { h, icon, uid, cssVar, announce } from "../dom.js";
+import { h, icon, uid, cssVar, announce, debounce } from "../dom.js";
 import { menu } from "./overlay.js";
 import { modal } from "./modal.js";
 import { dataTable } from "./table.js";
@@ -42,7 +42,7 @@ const DASHES = [[], [7, 4], [2, 3], [10, 3, 2, 3], [4, 4], [1, 3], [12, 4]];
 const groups = new Map();      // syncKey -> Set of plot handles (linked zoom)
 const EXPORT_DPI = 300;
 
-function niceTicks(min, max, n = 6) {
+export function niceTicks(min, max, n = 6) {
   if (!(max > min)) return [min];
   const span = max - min;
   const step0 = span / n;
@@ -89,6 +89,7 @@ function seriesStyle(s, k) {
  * opts: {title, x: {label, unit, values}, y: {label, unit, log?}, series: [{label, values, role?, fill?}],
  *        height, syncKey, events: [{x, label, tone?, row?}], targets: [{y, label}], onHover(idx), id, filename}
  * T21a (UX-SM9): y.include (values that the linear y axis always holds, such as limits drawn as targets).
+ * T30: x.int (counts: the marks of the x axis are whole numbers).
  * T22 (UX-SR1, UX-SR2): y.size (a fixed width of the y axis in px, so two plots one above the other share their x axis),
  * band: {series: [i, j], above, below} (shades the area between two series, by their index in `series`: the CSS variable `above` where
  * i lies above j, `below` where it lies under it) and onView({host, left, width, min, max}) (the plotting area inside host and the x range, in CSS px).
@@ -104,7 +105,7 @@ export function plot(opts) {
     h("figcaption.plot-head", h("span.plot-title", opts.title), h("span.plot-tools", resetBtn, menuBtn)), host, readout);
   const state = { log: !!(opts.y && opts.y.log), u: null, labels: null, pins: [], xmin: null, xmax: null, destroyed: false };
   const handle = { el, state, opts };
-  const xs = opts.x.values;
+  let xs = opts.x.values;
   state.xmin = xs[0];
   state.xmax = xs[xs.length - 1];
 
@@ -151,7 +152,7 @@ export function plot(opts) {
       width: W, height: H, series, legend: { live: true },
       scales: { x: { time: false }, y: state.log ? { distr: 3 } : include.length ? { auto: true, range: (u, lo, hi) => uPlot.rangeNum(Math.min(lo ?? include[0], ...include), Math.max(hi ?? include[0], ...include), 0.1, true) } : { auto: true } },
       axes: [
-        { stroke: axisColor, grid, ticks, font, labelFont: font, label: series[0].label, labelSize: 18, values: tickText },
+        { stroke: axisColor, grid, ticks, font, labelFont: font, label: series[0].label, labelSize: 18, values: tickText, ...(opts.x.int ? { incrs: [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000] } : {}) },
         { stroke: axisColor, grid, ticks, font, labelFont: font, label: yLabel, labelSize: 18, values: tickText,
           // wide enough for the longest tick label, so the axis title never overlaps the numbers: 15 px of tick and gap, 4 px before the title
           size: (u, vals) => (opts.y && opts.y.size) || Math.ceil(19 + 6.9 * zoomNow() * Math.max(3, ...(vals || []).map((v) => String(v).length))) },
@@ -459,6 +460,16 @@ export function plot(opts) {
     formatValues();
   }).catch((e) => { host.replaceChildren(h("p.muted", `Plot unavailable: ${e.message}`)); });
   el.handle = handle;
+  /** T28: other values in the same plot, for a run that goes on: the x values and one array per series. */
+  const formatLater = debounce(() => { if (!state.destroyed) formatValues(); }, 700);
+  el.setValues = (x, values) => {
+    xs = opts.x.values = x;
+    opts.series.forEach((s, k) => { s.values = values[k]; });
+    state.xmin = x[0]; state.xmax = x[x.length - 1];
+    fmtCache.length = 0;
+    if (state.u) state.u.setData([xs, ...values], !state.zoom || state.zoom.min <= x[0]);
+    formatLater();
+  };
   el.destroy = () => {
     if (state.destroyed) return;
     state.destroyed = true;
