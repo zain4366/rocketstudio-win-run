@@ -146,7 +146,7 @@ class Agent:
         from .ui_routes import make_solve_job
         reg = Registry.default()
         if module == "all":
-            todo = [m for m in reg.topo_order(desk.session.document_copy()) if m in reg and reg.get(m).solver is not None]
+            todo = [m for m in reg.topo_order(desk.session.document_copy()) if m in reg and reg.get(m).solver is not None and not reg.get(m).manual]
         else:
             desk.session.check_solvable(module)
             todo = [module]

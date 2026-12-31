@@ -4,7 +4,8 @@
 //   Components      (UX-AE1) CN_alpha, CP and CD of every component at the chosen Mach, alpha and roll rate
 //                   (sliders), with the rocket's totals, margins, dynamic stability and the warnings
 //   Sweep           (UX-AE2) any coefficient against Mach, alpha or roll rate, exported as CSV; the source the
-//                   flight uses for each curve (built-in estimate or an imported table, AER-04, T22; CFD T29)
+//                   flight uses for each curve (built-in estimate, an imported table (AER-04, T22), or the body's pressure
+//                   drag from Flowfield Studio (T29))
 //   Drag breakdown  (UX-AE3) friction, pressure and base drag stacked against Mach, power off or on, with
 //                   the subsonic / transonic (ESTIMATE) / supersonic regions marked
 //   High angle      (AER-09, T22) CP and CN against the angle of attack (aero_extensions.js)
@@ -77,10 +78,20 @@ export function aeroPage(id, p) {
           try { S.state = await api.post("/v1/aero/source", { ...st.flight_source, [curve]: s.id }); renderSources(S.state); await refresh(); setLastAction(`Flight uses ${s.label} for ${name}`); }
           catch (e) { toastError("The source was not changed", e.info || { message: e.message }); renderSources(st); }
         });
-        return h("div.radio-row", r, h("label", { for: rid }, s.available && !has ? `${s.label} (no such column)` : s.label));
-      }));
-    }));
+        const why = !has && s.why && s.why[curve];                             // T29: why the flow field cannot give this curve yet, or ever
+        if (why) r.setAttribute("aria-describedby", `${rid}-why`);
+        return [h("div.radio-row", r, h("label", { for: rid }, s.available && !has && !why ? `${s.label} (no such column)` : s.label)), why ? h("p.muted.small.aero-why", { id: `${rid}-why` }, `Not available: ${why}.`) : null];
+      }).flat().filter(Boolean));
+    }), ...flowNote(st));
     if (focused) document.getElementById(focused)?.focus();
+  }
+
+  /** T29 (AER-04): what the drag table from Flowfield Studio holds, and a warning when the rocket's outside is another one now. */
+  function flowNote(st) {
+    const f = st.cfd;
+    if (!f) return [];
+    return [h("p.muted.small", { id: "aero-cfd-note" }, `From Flowfield Studio: the body's pressure drag at ${f.rows} Mach numbers (${digits(f.mach[0], 3)} to ${digits(f.mach[f.rows - 1], 3)}) in place of the build-up's own; friction, fins, base and lugs stay the build-up's. Outside that range the end values are held. `, h("a", { href: "#/flowfield" }, "Open Flowfield Studio")),
+      f.other_shape ? banner("warning", "The rocket's outside changed since this drag table was worked out. Run the sweep again in Flowfield Studio and send it here.") : null].filter(Boolean);
   }
 
   // ------------------------------------------------------------------ sheets
@@ -217,7 +228,7 @@ export function aeroPage(id, p) {
     if (S.configuration) cfgSel.value = S.configuration;
     renderSources(st);
     renderSweepControls();
-    drawSweep();
+    if (S.sweep.rows) await runSweep(); else drawSweep();                      // the project moved on: the curves follow it
     await analyze();
   }
 
