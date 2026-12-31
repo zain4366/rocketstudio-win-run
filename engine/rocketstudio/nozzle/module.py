@@ -1,11 +1,13 @@
 """Nozzle designer as a project module (NOZ-01 to NOZ-04; UX-N1, N2).
 
 Inputs (SI, project file modules.nozzle.inputs)
-  engine     {"source": "solid" | null}. With "solid" the throat, exit and half angle are the
+  engine     {"source": "solid" | "liquid" | null}. With "solid" the throat, exit and half angle are the
              solid motor's own inputs (modules.solid.inputs.nozzle): one place in the project, so
-             a change on either page marks the other stale. With null the geometry and the gas are
+             a change on either page marks the other stale. With "liquid" (T26) they are the liquid
+             engine's result, as are the gas and the thrust. With null the geometry and the gas are
              entered here.
-  contour    type "conical" | "bell", bell_fraction, optional theta_n_rad / theta_e_rad (entered
+  contour    type "conical" | "bell" | "tic" | "moc" (T27: truncated ideal contour with tic_fraction or
+             tic_design_mach; minimum-length nozzle; both use the gas of the engine), bell_fraction, optional theta_n_rad / theta_e_rad (entered
              angles replace the table), upstream and downstream throat radius ratios, convergent
              half angle, optional inlet diameter, number of points on the divergent wall
   geometry   standalone only: throat_diameter_m, exit_diameter_m, half_angle_rad
@@ -27,7 +29,7 @@ from __future__ import annotations
 import math
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, model_serializer, model_validator
 
 from ..core import credibility as cr
 from ..core.modules import SolverOutput
@@ -49,13 +51,20 @@ class _M(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
 
+# T27: contours by the method of characteristics. Its record is added only to a result that uses it, so the results of cones and bells stay as they were.
+MOC_METHOD = ("nozzle.moc", "Nozzle contour by the method of characteristics: truncated ideal contour and minimum-length nozzle",
+              "NACA Report 1135 (1953); J. L. Tuttle and D. H. Blount, NASA RP-1104 (1983); M. J. Zucrow and J. D. Hoffman, Gas Dynamics")
+
+
 class EngineRef(_M):
-    source: Literal["solid"] | None = "solid"
+    source: Literal["solid", "liquid"] | None = "solid"
 
 
 class ContourIn(_M):
-    type: Literal["conical", "bell"] = "conical"
+    type: Literal["conical", "bell", "tic", "moc"] = "conical"
     bell_fraction: float = Field(0.8, ge=0.5, le=1.2)
+    tic_fraction: float | None = Field(None, ge=contour_mod.TIC_FRACTION_MIN, le=contour_mod.TIC_FRACTION_MAX)      # nothing entered: 100 % of the 15 degree cone
+    tic_design_mach: float | None = Field(None, gt=1.0, le=12.0)                                                      # entered: the length follows from it
     theta_n_rad: float | None = Field(None, gt=0, lt=math.radians(60.0))
     theta_e_rad: float | None = Field(None, gt=0, lt=math.radians(45.0))
     upstream_radius_ratio: float = Field(contour_mod.UPSTREAM_RATIO, ge=0.1, le=10)
@@ -69,6 +78,15 @@ class ContourIn(_M):
         if (self.theta_n_rad is None) != (self.theta_e_rad is None):
             raise ValueError("enter both bell angles (inflection and exit) or neither")
         return self
+
+    @model_serializer(mode="wrap")
+    def _without_unused(self, handler):
+        """T27's two fields are written only when something is entered: older projects keep their input hashes."""
+        d = handler(self)
+        for k in ("tic_fraction", "tic_design_mach"):
+            if d.get(k) is None:
+                d.pop(k, None)
+        return d
 
 
 class GeometryIn(_M):
@@ -118,8 +136,10 @@ def default_inputs(source: str | None = "solid") -> dict[str, Any]:
     return d
 
 
-def geometry_dict(contour_in: dict, throat: float, exit_: float, half_angle: float, inlet: float | None) -> dict[str, Any]:
+def geometry_dict(contour_in: dict, throat: float, exit_: float, half_angle: float, inlet: float | None, gamma: float | None = None) -> dict[str, Any]:
     g = {k: v for k, v in contour_in.items() if v is not None}
+    if gamma is not None and g.get("type") in contour_mod.BY_CHARACTERISTICS:
+        g["gamma"] = gamma
     g.update(throat_diameter_m=throat, exit_diameter_m=exit_, half_angle_rad=half_angle)
     if g.get("inlet_diameter_m") is None and inlet:
         g["inlet_diameter_m"] = inlet
@@ -142,10 +162,10 @@ def _expansion(pe: float, pa: float) -> str:
     return "adapted" if abs(x - 1.0) <= ADAPTED_BAND else "over-expanded" if x < 1.0 else "under-expanded"
 
 
-def _records(sources: dict[str, str]) -> list[cr.CredibilityRecord]:
+def _records(sources: dict[str, str], moc: bool = False) -> list[cr.CredibilityRecord]:
     methods = cr.load_methods()
     out = []
-    for mid, (title, ref) in METHODS.items():
+    for mid, (title, ref) in [*METHODS.items(), *([(MOC_METHOD[0], MOC_METHOD[1:])] if moc else [])]:
         m = methods.get(mid) or cr.MethodRecord(method_id=mid, title=title, module=MODULE_ID, kind="estimate", reference=ref)
         out.append(cr.evaluate(m, {}, sources))
     return out
@@ -158,7 +178,7 @@ def solve(inputs: NozzleInputs, upstream: dict, settings: dict, ctx: Any) -> Sol
     if inputs.engine.source == "solid":
         sv = upstream["solid"]
         nz, nom, th = sv["nozzle"], sv["nominal"], sv["thermo"]
-        geo_in = geometry_dict(cin, nz["throat_diameter_m"], nz["exit_diameter_m"], nz["half_angle_rad"], nz.get("inlet_diameter_m"))
+        geo_in = geometry_dict(cin, nz["throat_diameter_m"], nz["exit_diameter_m"], nz["half_angle_rad"], nz.get("inlet_diameter_m"), float(th["gamma"]))
         gamma, pc, pc_max = float(th["gamma"]), float(nom["pc_average_Pa"]), float(nom["pc_max_Pa"])
         pe = float(nom["pe_over_pc"]) * pc
         sep = nom["separation"]
@@ -171,9 +191,19 @@ def solve(inputs: NozzleInputs, upstream: dict, settings: dict, ctx: Any) -> Sol
                    "operating point": "solid motor result: burn-average chamber pressure, vacuum thrust and mass flow"}
         cstar = float(nom["cstar_effective_m_s"])
         cf_vac = float(nom["cf_vac_delivered"])
+    elif inputs.engine.source == "liquid":
+        lv = upstream["liquid"]
+        perf, ch = lv["performance"], lv["chamber"]
+        geo_in = geometry_dict(cin, ch["throat_diameter_m"], ch["exit_diameter_m"], math.radians(15.0), ch["chamber_diameter_m"], float(perf["gamma"]))
+        gamma, pc, pe, cstar, cf_vac = (float(perf[k]) for k in ("gamma", "pc_Pa", "pe_Pa", "cstar_m_s", "cf_vac"))
+        pc_max, pe_min, sep = pc, None, None
+        thrust_vac, mdot = float(perf["thrust_vac_N"]), float(perf["mdot_kg_s"])
+        ratio, pa_motor = separation.SUMMERFIELD_RATIO, float(lv["operating"]["ambient_p_Pa"])
+        thermo_source = str(lv.get("source", ""))
+        sources = {"geometry": "liquid engine result: throat, exit and chamber diameter", "gas": f"liquid engine result: {thermo_source[:200]}", "operating point": "liquid engine result: design point"}
     else:
         g, gas = inputs.geometry, inputs.gas
-        geo_in = geometry_dict(cin, g.throat_diameter_m, g.exit_diameter_m, g.half_angle_rad, None)
+        geo_in = geometry_dict(cin, g.throat_diameter_m, g.exit_diameter_m, g.half_angle_rad, None, gas.gamma)
         gamma, pc, pc_max, cstar = gas.gamma, gas.pc_Pa, gas.pc_Pa, gas.cstar_m_s
         pe_min, ratio, pa_motor, sep = None, separation.SUMMERFIELD_RATIO, gas.ambient_p_Pa, None
         thermo_source = "gamma, chamber pressure and c* entered on the Nozzle page (constant-gamma ideal nozzle)"
@@ -201,7 +231,7 @@ def solve(inputs: NozzleInputs, upstream: dict, settings: dict, ctx: Any) -> Sol
         pe_min = pe
         if c.divergence["factor"] is None:
             warnings.append("no correction factor is tabulated for this bell, so the thrust is not reduced for divergence")
-    elif c.type == "bell":
+    elif inputs.engine.source == "solid" and c.type == "bell":
         lam = c.divergence["factor"]
         cone = 0.5 * (1.0 + math.cos(float(sv["nozzle"]["half_angle_rad"])))
         warnings.append("The motor's thrust uses the conical divergence factor "
@@ -209,10 +239,19 @@ def solve(inputs: NozzleInputs, upstream: dict, settings: dict, ctx: Any) -> Sol
                         + (f"this bell contour's tabulated factor is {lam:.4f}." if lam is not None else
                            "no factor is tabulated for this bell contour.")
                         + " The motor result is not changed by the contour chosen here.")
+    elif c.type in contour_mod.BY_CHARACTERISTICS:
+        lam = c.divergence["factor"]
+        if inputs.engine.source == "solid":
+            own = 0.5 * (1.0 + math.cos(float(sv["nozzle"]["half_angle_rad"])))
+            text = f"The motor's thrust uses the conical divergence factor {own:.4f}"
+        else:
+            own = perf.get("divergence_factor")
+            text = "The engine's thrust uses its own nozzle" + (f" with the divergence factor {float(own):.4f}" if own is not None else "")
+        warnings.append(f"{text}; this contour's factor, from the pressure on its wall, is {lam:.4f}. The engine's result is not changed by the contour chosen here.")
     out["operating"] = {"gamma": gamma, "pc_Pa": pc, "pc_max_Pa": pc_max, "pe_Pa": pe, "pe_min_Pa": pe_min, "exit_mach": me,
                         "thrust_vac_N": thrust_vac, "mdot_kg_s": mdot, "cf_vac": cf_vac, "cstar_m_s": cstar,
                         "isp_vac_s": thrust_vac / (mdot * flow.G0), "throat_area_m2": at, "exit_area_m2": ae, "ambient_p_Pa": pa_motor,
-                        "basis": "burn averages of the solid motor" if inputs.engine.source else "entered gas, ideal nozzle",
+                        "basis": {"solid": "burn averages of the solid motor", "liquid": "design point of the liquid engine"}.get(inputs.engine.source, "entered gas, ideal nozzle"),
                         "exit_mach_basis": "quasi-1D, constant gamma, at the geometric area ratio"}
     if progress:
         progress(0.6, "separation screening")
@@ -233,7 +272,7 @@ def solve(inputs: NozzleInputs, upstream: dict, settings: dict, ctx: Any) -> Sol
             warnings.append(f"Flow separation likely at the motor's ambient pressure (Summerfield screening): exit pressure falls to "
                             f"{sep.get('pe_over_pa_min'):.2f} of ambient, below {ratio:g}.")
     out["screening"] = {"ratio": ratio, "rows": rows, "motor": motor_row, "exit_pressure_used": "lowest steady exit pressure of the burn"
-                        if sep is not None else "exit pressure at the entered chamber pressure",
+                        if sep is not None else "exit pressure of the liquid engine's design point" if inputs.engine.source else "exit pressure at the entered chamber pressure",
                         "labels": {"summerfield": {"badge": cr.ESTIMATE, "label": separation.LABEL, "source": separation.SUMMERFIELD_SOURCE},
                                    "schmucker": {"badge": cr.ESTIMATE, "label": separation.LABEL, "source": separation.SCHMUCKER_SOURCE}}}
     n = inputs.curve.points
@@ -243,8 +282,8 @@ def solve(inputs: NozzleInputs, upstream: dict, settings: dict, ctx: Any) -> Sol
     curve["schmucker"] = [bool(separation.schmucker_separates(pe_s, pa, me)) for pa in curve["pa_Pa"]]
     curve["note"] = "thrust = vacuum thrust - ambient pressure x exit area (nozzle flowing full); where a criterion is flagged the value is not reliable"
     out["altitude"] = curve
-    out.update(source="solid" if inputs.engine.source else "standalone", badge=cr.ESTIMATE, thermo_source=thermo_source)
-    return SolverOutput(values=out, warnings=warnings, credibility=_records(sources))
+    out.update(source=inputs.engine.source or "standalone", badge=cr.ESTIMATE, thermo_source=thermo_source)
+    return SolverOutput(values=out, warnings=warnings, credibility=_records(sources, c.type in contour_mod.BY_CHARACTERISTICS))
 
 
 def engines() -> dict[str, str]:

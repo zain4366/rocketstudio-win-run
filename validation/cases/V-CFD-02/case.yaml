@@ -1,0 +1,21 @@
+{
+ "id": "V-CFD-02",
+ "title": "Wedge of 15 degrees at Mach 2.5: oblique shock",
+ "kind": "cfd_wedge",
+ "reference_status": "available",
+ "reference": "Ames Research Staff, Equations, Tables, and Charts for Compressible Flow, NACA Report 1135 (1953), oblique shock equations (139) to (150)",
+ "tolerance": {
+  "beta_deg": 0.5,
+  "p_ratio": 0.01,
+  "source": "PLAN 8.10, tolerances of T4, frozen at G1"
+ },
+ "data": {
+  "mach": 2.5,
+  "angle_deg": 15.0,
+  "gamma": 1.4,
+  "cells": [
+   96,
+   48
+  ]
+ }
+}

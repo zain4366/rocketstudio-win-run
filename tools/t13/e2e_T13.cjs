@@ -185,8 +185,7 @@ async function run(page) {
   await waitFor(() => document.querySelectorAll(".nw-card").length === 6, null, 8000);
   const wz = await ev(() => [...document.querySelectorAll(".nw-card")].map((c) => ({ id: c.id, disabled: c.getAttribute("aria-disabled") === "true", text: c.textContent })));
   cov("UX-NW1", "the wizard has the six UI_SPEC choices", wz.length === 6 && ["simple", "solid", "hybrid", "liquid", "ork", "example"].every((k) => wz.some((c) => c.id === `nw-${k}`)), wz.map((c) => c.id));
-  cov("UX-NW1", "unavailable modules are disabled with the reason (liquid T26-T27; hybrid available from T20)",
-    wz.filter((c) => c.disabled).map((c) => c.id).sort().join() === "nw-liquid" && wz.filter((c) => c.disabled).every((c) => /Not available yet: arrives in/.test(c.text)));
+  cov("UX-NW1", "every module of the wizard is there: none is disabled (hybrid from T20, liquid from T27)", wz.every((c) => !c.disabled && !/Not available yet/.test(c.text)), wz.filter((c) => c.disabled));
   await shot("wizard", "dark");
   await page.click("#nw-simple");
   await page.click(".modal .btn.danger, .modal .btn.primary").catch(() => {});      // discard the unsaved keyboard rocket if asked

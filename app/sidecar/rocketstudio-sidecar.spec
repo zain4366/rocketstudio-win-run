@@ -73,6 +73,8 @@ datas += [(str(ROOT / "shared" / "constants.json"), "shared"),
           (str(ROOT / "data" / "recovery"), "data/recovery"),
           # T22 (ADR-022): stiffness, strength and service temperature of the materials, each value with its source
           (str(ROOT / "data" / "structures"), "data/structures"),
+          # T26 (ADR-029): propellant, wall material, drive-gas and element data of the liquid engine, each value with its source
+          (str(ROOT / "data" / "liquid"), "data/liquid"),
           # T23 (FLT-20): the World Magnetic Model 2025 coefficients (NOAA NCEI and BGS, public domain; docs/licences.md)
           (str(ROOT / "data" / "flight"), "data/flight"),
           # T17: the dated certification rules (CERT-01, PLAN C9) and the offline help (methods, glossary, references, About)
