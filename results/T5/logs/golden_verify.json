@@ -1,6 +1,6 @@
 {
  "tool": "rocketstudio golden run",
- "date": "2026-12-24T22:23:02.496Z",
+ "date": "2026-12-31T23:17:38.330Z",
  "engines": {
   "rocketstudio": "0.0.0",
   "python": "3.12.10",
@@ -47,6 +47,249 @@
    "runner": false,
    "ran": false,
    "error": null
+  },
+  {
+   "id": "V-CFD-01",
+   "kind": "cfd_sod",
+   "title": "Shock tube of Sod against the exact solution",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 1.3029864000000089,
+   "reference": {
+    "status": "pass",
+    "worst_ratio": 0.4758907047226606,
+    "summary": "3 values, worst density at 0.48 of its tolerance"
+   },
+   "n_points": 1,
+   "engines": {},
+   "golden": {
+    "status": "pass",
+    "points": 1,
+    "values": 3,
+    "max_rel": 0.0,
+    "worst": "end:shock_x",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-30T17:03:57.042Z"
+   }
+  },
+  {
+   "id": "V-CFD-02",
+   "kind": "cfd_wedge",
+   "title": "Wedge of 15 degrees at Mach 2.5: oblique shock",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 7.896612600000026,
+   "reference": {
+    "status": "pass",
+    "worst_ratio": 0.0829256015819766,
+    "summary": "2 values, worst shock angle at 0.08 of its tolerance"
+   },
+   "n_points": 1,
+   "engines": {},
+   "golden": {
+    "status": "pass",
+    "points": 1,
+    "values": 2,
+    "max_rel": 3.842187636918571e-16,
+    "worst": "shock:beta_deg",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-30T17:03:57.042Z"
+   }
+  },
+  {
+   "id": "V-CFD-03",
+   "kind": "cfd_couette",
+   "title": "Compressible Couette flow",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 14.542164100000264,
+   "reference": {
+    "status": "pass",
+    "worst_ratio": 0.01337102640227572,
+    "summary": "4 values, worst temperature, exponent 0 at 0.01 of its tolerance"
+   },
+   "n_points": 2,
+   "engines": {},
+   "golden": {
+    "status": "pass",
+    "points": 2,
+    "values": 4,
+    "max_rel": 9.117246960736392e-16,
+    "worst": "exponent 0.7:temperature_mid",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-30T17:03:57.008Z"
+   }
+  },
+  {
+   "id": "V-CFD-04",
+   "kind": "cfd_normal_shock",
+   "title": "Normal shock in a nozzle",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 27.64764600000035,
+   "reference": {
+    "status": "pass",
+    "worst_ratio": 0.11418192189367402,
+    "summary": "1 values, worst position of the shock at 0.11 of its tolerance"
+   },
+   "n_points": 1,
+   "engines": {},
+   "golden": {
+    "status": "pass",
+    "points": 1,
+    "values": 3,
+    "max_rel": 3.442094956894111e-15,
+    "worst": "shock:cd",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-30T17:03:56.955Z"
+   }
+  },
+  {
+   "id": "V-CFD-05",
+   "kind": "cfd_quasi_1d",
+   "title": "Exit of a nozzle against one-dimensional isentropic flow",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 12.102151699999922,
+   "reference": {
+    "status": "pass",
+    "worst_ratio": 0.26504324166188864,
+    "summary": "3 values, worst exit Mach number at 0.27 of its tolerance"
+   },
+   "n_points": 1,
+   "engines": {},
+   "golden": {
+    "status": "pass",
+    "points": 1,
+    "values": 2,
+    "max_rel": 1.688278950506614e-15,
+    "worst": "exit:exit_mach",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-30T17:03:57.042Z"
+   }
+  },
+  {
+   "id": "V-CFD-06",
+   "kind": "cfd_corner",
+   "title": "Expansion round a corner (Prandtl-Meyer)",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 19.219734699999663,
+   "reference": {
+    "status": "pass",
+    "worst_ratio": 0.6194861480072958,
+    "summary": "3 values, worst fan at 0.62 of its tolerance"
+   },
+   "n_points": 1,
+   "engines": {},
+   "golden": {
+    "status": "pass",
+    "points": 1,
+    "values": 2,
+    "max_rel": 1.8646486349361088e-16,
+    "worst": "fan:wall_mach",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-31T09:29:35.946Z"
+   }
+  },
+  {
+   "id": "V-CFD-07",
+   "kind": "cfd_cone",
+   "title": "Cone in a supersonic stream (Taylor and Maccoll)",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 13.391047600000093,
+   "reference": {
+    "status": "pass",
+    "worst_ratio": 0.044522113954914566,
+    "summary": "2 values, worst pressure on the cone at 0.04 of its tolerance"
+   },
+   "n_points": 1,
+   "engines": {},
+   "golden": {
+    "status": "pass",
+    "points": 1,
+    "values": 2,
+    "max_rel": 3.1391340626380903e-15,
+    "worst": "cone:shock_angle_deg",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-31T09:29:35.861Z"
+   }
+  },
+  {
+   "id": "V-CFD-08",
+   "kind": "cfd_culick",
+   "title": "Gas from the wall of a long round port (Culick)",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 21.741924800000106,
+   "reference": {
+    "status": "pass",
+    "worst_ratio": 0.4001614538776307,
+    "summary": "3 values, worst pressure drop at 0.40 of its tolerance"
+   },
+   "n_points": 1,
+   "engines": {},
+   "golden": {
+    "status": "pass",
+    "points": 1,
+    "values": 1,
+    "max_rel": 1.5059974065308707e-16,
+    "worst": "port:centre_mach",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-31T09:29:35.905Z"
+   }
+  },
+  {
+   "id": "V-CFD-09",
+   "kind": "cfd_ogive",
+   "title": "Drag of an ogive nose on a cylinder (McCoy)",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 12.035454299999856,
+   "reference": {
+    "status": "pass",
+    "worst_ratio": 0.1384693688746319,
+    "summary": "1 values, worst drag of the nose at 0.14 of its tolerance"
+   },
+   "n_points": 1,
+   "engines": {},
+   "golden": {
+    "status": "pass",
+    "points": 1,
+    "values": 1,
+    "max_rel": 7.715402014384488e-15,
+    "worst": "ogive:cd",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-31T09:29:35.859Z"
+   }
   },
   {
    "id": "V-FLT-01",
@@ -159,7 +402,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 4.721948900000029,
+   "seconds": 3.5677042000002075,
    "reference": {
     "status": "pass",
     "compared": 9,
@@ -187,7 +430,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 21.022717400000033,
+   "seconds": 15.641075499999715,
    "reference": {
     "status": "pass",
     "compared": 12,
@@ -215,7 +458,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.11628189999998995,
+   "seconds": 0.10051009999961025,
    "reference": {
     "status": "pass",
     "compared": 36,
@@ -243,7 +486,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.00043999999996913175,
+   "seconds": 0.000340799999776209,
    "reference": {
     "status": "pass",
     "compared": 50,
@@ -279,7 +522,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.00010220000001481822,
+   "seconds": 0.00010269999984302558,
    "reference": {
     "status": "pass",
     "compared": 42,
@@ -307,7 +550,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 37.17267910000004,
+   "seconds": 30.092641400000048,
    "reference": {
     "status": "pass",
     "compared": 20,
@@ -329,6 +572,202 @@
    }
   },
   {
+   "id": "V-LIQ-01",
+   "kind": "liquid_ascent_engine",
+   "title": "Apollo lunar module ascent engine: performance, flows, throat, tanks and helium",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 0.006269200000133424,
+   "reference": {
+    "status": "pass",
+    "compared": 8,
+    "worst_ratio": 0.7766476375343853,
+    "summary": "8 values, worst mdot_fuel_kg_s 2.3299% of 3.000% allowed"
+   },
+   "n_points": 1,
+   "engines": {},
+   "golden": {
+    "status": "pass",
+    "points": 1,
+    "values": 10,
+    "max_rel": 4.4146697068632016e-13,
+    "worst": "V-LIQ-01:throat_area_m2",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-30T10:12:29.503Z"
+   }
+  },
+  {
+   "id": "V-LIQ-02",
+   "kind": "liquid_constant_gamma_engine",
+   "title": "Huzel and Huang, NASA SP-125: sample calculations (1-2) and (1-3)",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 7.279999999809661e-05,
+   "reference": {
+    "status": "pass",
+    "compared": 18,
+    "worst_ratio": 0.7231167281172679,
+    "summary": "18 values, worst mach_exit 0.7231% of 1.000% allowed"
+   },
+   "n_points": 1,
+   "engines": {},
+   "golden": {
+    "status": "pass",
+    "points": 1,
+    "values": 18,
+    "max_rel": 0.0,
+    "worst": "V-LIQ-02:cstar_ideal_m_s",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-30T10:12:29.503Z"
+   }
+  },
+  {
+   "id": "V-LIQ-03",
+   "kind": "liquid_tube_jacket",
+   "title": "RL10A-3-3A cooling jacket at test point 1",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 1.404255700000249,
+   "reference": {
+    "status": "pass",
+    "compared": 3,
+    "worst_ratio": 0.7731142989423042,
+    "summary": "3 values, worst coolant_rise_K 11.5967% of 15.000% allowed"
+   },
+   "n_points": 1,
+   "engines": {},
+   "golden": {
+    "status": "pass",
+    "points": 1,
+    "values": 9,
+    "max_rel": 1.379236573973101e-11,
+    "worst": "V-LIQ-03:pressure_drop_Pa",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-30T10:12:29.503Z"
+   }
+  },
+  {
+   "id": "V-LIQ-04",
+   "kind": "liquid_channel_station",
+   "title": "NASA Lewis hydrogen-cooled channel-wall cylinder at its throat",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 0.19767110000020693,
+   "reference": {
+    "status": "pass",
+    "compared": 2,
+    "worst_ratio": 0.5157118453429771,
+    "summary": "2 values, worst flux_W_m2 10.3142% of 20.000% allowed"
+   },
+   "n_points": 1,
+   "engines": {},
+   "golden": {
+    "status": "pass",
+    "points": 1,
+    "values": 4,
+    "max_rel": 8.729002558910533e-15,
+    "worst": "V-LIQ-04:wall_cold_K",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-30T10:12:29.503Z"
+   }
+  },
+  {
+   "id": "V-LIQ-05",
+   "kind": "liquid_cycle_tables",
+   "title": "Published power balances of expander cycles: RL10A-3-3A cycle table, MIT 16.512 example",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 0.05061520000026576,
+   "reference": {
+    "status": "pass",
+    "compared": 10,
+    "worst_ratio": 0.9530880337327119,
+    "summary": "10 values, worst RL10 fuel_pump_2_W 4.7654% of 5.000% allowed"
+   },
+   "n_points": 2,
+   "engines": {},
+   "golden": {
+    "status": "pass",
+    "points": 2,
+    "values": 10,
+    "max_rel": 4.3337548638732396e-10,
+    "worst": "RL10A-3-3A:fuel_pump_2_W",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-30T10:12:29.503Z"
+   }
+  },
+  {
+   "id": "V-LIQ-06",
+   "kind": "liquid_cycle_engines",
+   "title": "Published engines: RL10A-3-3A on the stand (expander), J-2 and F-1 (gas generator)",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 0.28820919999998296,
+   "reference": {
+    "status": "pass",
+    "compared": 21,
+    "worst_ratio": 0.7772094637498217,
+    "summary": "21 values, worst J-2 oxidizer_pump_W 3.8860% of 5.000% allowed"
+   },
+   "n_points": 7,
+   "engines": {},
+   "golden": {
+    "status": "pass",
+    "points": 7,
+    "values": 26,
+    "max_rel": 4.314904131910642e-11,
+    "worst": "RL10 TP5:turbine_inlet_Pa",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-30T10:12:29.503Z"
+   }
+  },
+  {
+   "id": "V-LIQ-07",
+   "kind": "liquid_stability_closed_forms",
+   "title": "Acoustic modes and the chugging limit against closed forms",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 0.014781200000015815,
+   "reference": {
+    "status": "pass",
+    "compared": 12,
+    "worst_ratio": 3.120836922221315e-10,
+    "summary": "12 values, worst chug 1.5 0.0000% of 0.100% allowed"
+   },
+   "n_points": 8,
+   "engines": {},
+   "golden": {
+    "status": "pass",
+    "points": 8,
+    "values": 12,
+    "max_rel": 0.0,
+    "worst": "chug 6:dead_over_residence",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-30T10:12:29.503Z"
+   }
+  },
+  {
    "id": "V-MC-01",
    "kind": "sobol_analytic",
    "title": "Variance-based sensitivity (MC-04): Sobol first-order and total indices of the Ishigami function vs their analytic values",
@@ -337,13 +776,97 @@
    "error": null
   },
   {
+   "id": "V-MOC-01",
+   "kind": "moc_minimum_length",
+   "title": "Prandtl-Meyer function and minimum-length nozzles against isentropic flow",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 1.2493962999997166,
+   "reference": {
+    "status": "pass",
+    "compared": 54,
+    "worst_ratio": 0.8763268633680872,
+    "summary": "54 values, worst Prandtl-Meyer angle at M 4 0.482% of 0.55% allowed"
+   },
+   "n_points": 30,
+   "engines": {},
+   "golden": {
+    "status": "pass",
+    "points": 30,
+    "values": 102,
+    "max_rel": 3.080231878819826e-14,
+    "worst": "round gamma 1.25 M 3.6:cf_vac",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-30T13:16:12.097Z"
+   }
+  },
+  {
+   "id": "V-MOC-02",
+   "kind": "moc_truncated_ideal",
+   "title": "Truncated ideal contour against DLR's cold-flow nozzle (Stark 2010)",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 0.06386960000008912,
+   "reference": {
+    "status": "pass",
+    "compared": 3,
+    "worst_ratio": 0.6771773566034089,
+    "summary": "3 values, worst wall Mach number at the exit 1.354% of 2.00% allowed; not judged: opening_angle_deg 17.3 published, 20.1 here"
+   },
+   "n_points": 1,
+   "engines": {},
+   "golden": {
+    "status": "pass",
+    "points": 1,
+    "values": 5,
+    "max_rel": 3.703298191591388e-15,
+    "worst": "exit:opening_angle_deg",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-30T13:16:12.097Z"
+   }
+  },
+  {
+   "id": "V-MOC-03",
+   "kind": "moc_truncated_ideal",
+   "title": "Truncated ideal contour against Institut Pprime's cold-flow nozzle (Bakulu 2020)",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 0.0747215999999753,
+   "reference": {
+    "status": "pass",
+    "compared": 1,
+    "worst_ratio": 0.4418121423872212,
+    "summary": "1 values, worst exit radius 0.884% of 2.00% allowed"
+   },
+   "n_points": 1,
+   "engines": {},
+   "golden": {
+    "status": "pass",
+    "points": 1,
+    "values": 5,
+    "max_rel": 1.8416204201011488e-14,
+    "worst": "exit:exit_angle_deg",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-30T13:16:12.097Z"
+   }
+  },
+  {
    "id": "V-NOZ-01",
    "kind": "nozzle_isentropic",
    "title": "Nozzle: quasi-1D isentropic area ratio and pressure ratio against the printed tables of NACA Report 1135",
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.0001155999999582491,
+   "seconds": 9.76999999693362e-05,
    "reference": {
     "status": "pass",
     "compared": 10,
@@ -371,7 +894,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.002056900000013684,
+   "seconds": 0.0014123999999355874,
    "reference": {
     "status": "pass",
     "compared": 20,
@@ -399,7 +922,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.0002390999999875021,
+   "seconds": 0.00015530000018770806,
    "reference": {
     "status": "pass",
     "compared": 13,
@@ -418,6 +941,62 @@
     "n_failures": 0,
     "new_points": [],
     "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-11-13T18:31:39.709Z"
+   }
+  },
+  {
+   "id": "V-OPT-01",
+   "kind": "opt_problems",
+   "title": "Constrained test problems with known optima (Hock and Schittkowski 35, 43, 71)",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 0.3175643999998101,
+   "reference": {
+    "status": "pass",
+    "compared": 6,
+    "worst_ratio": 0.002293997397595504,
+    "summary": "6 optima, worst HS35 gradient 2.3e-08 of 1e-05 allowed"
+   },
+   "n_points": 6,
+   "engines": {},
+   "golden": {
+    "status": "pass",
+    "points": 6,
+    "values": 6,
+    "max_rel": 1.3924160984224492e-06,
+    "worst": "HS35 derivative_free:optimum",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-31T12:25:25.798Z"
+   }
+  },
+  {
+   "id": "V-OPT-02",
+   "kind": "opt_best_of",
+   "title": "Best mixture ratio of liquid oxygen with hydrogen, methane and RP-1 (Huzel and Huang)",
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 0.16087700000025507,
+   "reference": {
+    "status": "pass",
+    "compared": 12,
+    "worst_ratio": 0.70977242193269,
+    "summary": "12 values, worst H2(L) vacuum of 2.129% of 3.0% allowed"
+   },
+   "n_points": 6,
+   "engines": {},
+   "golden": {
+    "status": "pass",
+    "points": 6,
+    "values": 12,
+    "max_rel": 3.743393768548428e-12,
+    "worst": "H2(L) 1 atm:of",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-31T12:24:29.833Z"
    }
   },
   {
@@ -451,7 +1030,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.9012422999999785,
+   "seconds": 1.0723657999997158,
    "reference": {
     "status": "pass",
     "compared": 3,
@@ -479,7 +1058,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.029748299999994288,
+   "seconds": 0.026125800000045274,
    "reference": {
     "status": "pass",
     "compared": 10,
@@ -507,7 +1086,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.6077050000000099,
+   "seconds": 0.45067740000013146,
    "reference": {
     "status": "pass",
     "compared": 8,
@@ -535,7 +1114,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.29091390000002093,
+   "seconds": 0.22545050000007905,
    "reference": {
     "status": "pass",
     "compared": 3,
@@ -563,7 +1142,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 2.631801899999971,
+   "seconds": 1.8873201000001245,
    "reference": {
     "status": "pass",
     "compared": 31,
@@ -591,7 +1170,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.024876300000016727,
+   "seconds": 0.02005619999999908,
    "reference": {
     "status": "pass",
     "compared": 8,
@@ -627,7 +1206,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.09659399999998186,
+   "seconds": 0.1292054000000462,
    "reference": {
     "status": "pass",
     "summary": "136 values, 0 over tolerance; worst col8:p_Pa rel 1.7e-05 vs 0.0005",
@@ -696,7 +1275,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.009501600000021426,
+   "seconds": 0.008295300000099814,
    "reference": {
     "status": "pass",
     "summary": "136 values, 0 over tolerance; worst col5:p_Pa rel 8.84e-06 vs 0.0005",
@@ -765,7 +1344,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.01812229999995907,
+   "seconds": 0.01711699999987104,
    "reference": {
     "status": "pass",
     "summary": "155 values, 0 over tolerance; worst col5:p_Pa rel 1.5e-05 vs 0.0005",
@@ -834,7 +1413,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.012448600000027454,
+   "seconds": 0.012316199999986566,
    "reference": {
     "status": "pass",
     "summary": "116 values, 0 over tolerance; worst col5:eps rel 1.96e-06 vs 0.0005",
@@ -903,7 +1482,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.01124040000001969,
+   "seconds": 0.008854300000166404,
    "reference": {
     "status": "pass",
     "summary": "101 values, 0 over tolerance; worst col0:X[H2S] rel 5.11e-06 vs 0.001",
@@ -972,7 +1551,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.004018499999972391,
+   "seconds": 0.002983999999742082,
    "reference": {
     "status": "pass",
     "summary": "100 values, 0 over tolerance; worst col0:cp_J_kgK rel 2.99e-07 vs 0.0005",
@@ -1041,7 +1620,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.08277780000003077,
+   "seconds": 0.06351429999995162,
    "reference": {
     "status": "pass",
     "summary": "90 values, 0 over tolerance; worst of=2.0|pc=2e+06|frozen_chamber:Tc_K rel 0.000881 vs 0.005",
@@ -1111,7 +1690,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.03880320000001802,
+   "seconds": 0.03267570000025444,
    "reference": {
     "status": "pass",
     "summary": "90 values, 0 over tolerance; worst of=6.0|pc=7e+06|shifting:Tc_K rel 0.00135 vs 0.005",
@@ -1181,7 +1760,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.07754219999998213,
+   "seconds": 0.06253330000026835,
    "reference": {
     "status": "pass",
     "summary": "90 values, 0 over tolerance; worst of=2.8|pc=2e+06|shifting:Tc_K rel 0.0012 vs 0.005",
@@ -1251,7 +1830,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.10789470000003121,
+   "seconds": 0.08986430000004475,
    "reference": {
     "status": "pass",
     "summary": "90 values, 0 over tolerance; worst of=5.0|pc=1e+06|shifting:Tc_K rel 0.0005 vs 0.005",
@@ -1321,7 +1900,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.1069112000000132,
+   "seconds": 0.08821400000033464,
    "reference": {
     "status": "pass",
     "summary": "90 values, 0 over tolerance; worst of=6.0|pc=1e+06|shifting:Tc_K rel 0.000612 vs 0.005",
@@ -1391,7 +1970,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.11231449999996812,
+   "seconds": 0.08919960000002902,
    "reference": {
     "status": "pass",
     "summary": "45 values, 0 over tolerance; worst of=2.3333333333333335|pc=1e+06|shifting:M_kg_mol rel 0.0017 vs 0.005",
@@ -1461,7 +2040,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.017305000000021664,
+   "seconds": 0.014035100000000966,
    "reference": {
     "status": "pass",
     "summary": "18 values, 0 over tolerance; worst of=2.0:Isp_amb_s rel 0.0138 vs 0.015",
@@ -1530,7 +2109,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.002847999999971762,
+   "seconds": 0.002206900000146561,
    "reference": {
     "status": "pass",
     "summary": "5 values, 0 over tolerance; worst of=4.02:Tc_K rel 0.0143 vs 0.015",
@@ -1599,7 +2178,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.03306479999997691,
+   "seconds": 0.024536699999771372,
    "reference": {
     "status": "pass",
     "summary": "6 values, 0 over tolerance; worst shifting:Tc_K rel 3.92e-09 vs 0.0001",
@@ -1671,8 +2250,8 @@
   }
  ],
  "summary": {
-  "cases": 55,
-  "ran": 30,
+  "cases": 76,
+  "ran": 51,
   "no_runner": [
    "V-AERO-01",
    "V-AERO-02",
@@ -1709,14 +2288,14 @@
  "pass": true,
  "via_cli": true,
  "ci": {
-  "run_id": "51677352411",
+  "run_id": "53049855234",
   "run_attempt": "1",
   "job": "measure",
-  "commit": "22800f10d62052c9e664f818a097901cef404ba6",
+  "commit": "d4f7b642e644cdda906afa637ee7df898b0e4857",
   "image": "win25-vs2026",
   "image_version": "20261213.340.1",
   "os": "Windows-2025Server-10.0.26100-SP0",
-  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "processor": "Intel64 Family 6 Model 207 Stepping 2, GenuineIntel",
   "cpus": 4,
   "maths_code_path": "Haswell"
  }

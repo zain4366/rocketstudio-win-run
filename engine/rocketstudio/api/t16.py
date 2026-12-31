@@ -195,6 +195,31 @@ def _upstream_solved(proj, reg) -> bool:
     return all(m in proj.modules and state.status(proj, m, reg) == "solved" for m in UP)
 
 
+def attach_pool(sc: Any, ctx: Any, inp: Any) -> _Live:
+    """Gives a Monte Carlo solve (rocketstudio.mc.module.solve) this process's warm worker pool and a live view of its runs. T31: a stored Monte Carlo that is run again uses it too."""
+    mp = pool_of(sc)
+    n_workers = mp.size(inp.workers)
+    pool = mp.get(n_workers)
+    live = _Live(ctx.job_id, int(inp.runs), n_workers)
+    sc.mc_live = live                       # replaces the "preparing" buffer the run route made for this job
+    cancel = threading.Event()
+    ctx.on_cancel(cancel.set)
+    folder = mp._folder()
+
+    def run(case, todo, on_result, cancel_ev):
+        mp.state = "running"
+        try:
+            return pool.run(case, folder, todo, on_result, cancel_ev)
+        finally:
+            mp.state = "warm"
+            mp.idle()
+    ctx.mc_runner = run
+    ctx.mc_cancel = cancel
+    ctx.mc_workers = n_workers
+    ctx.mc_on_result = live.add
+    return live
+
+
 def run_job(sc: Any, ctx: Any, resume: bool = False) -> dict:
     """MC-02: the Monte Carlo of the open project: the flight (and what it reads) solved first in the flight engine if needed,
     then the runs on the warm pool, the result merged into the session (also after a cancel: the finished runs are kept)."""
@@ -224,33 +249,16 @@ def run_job(sc: Any, ctx: Any, resume: bool = False) -> dict:
             raise EngineError("UPSTREAM_NOT_SOLVED", f"{', '.join(bad)} could not be solved", fix="open the Flight page and run the flight",
                               field=bad[0] if bad else "flight")
     inp = M.McInputs.model_validate(proj.modules["mc"].inputs or {})
-    mp = pool_of(sc)
-    n_workers = mp.size(inp.workers)
-    pool = mp.get(n_workers)
     prev_v = proj.results["mc"].values if "mc" in proj.results and proj.results["mc"].status == "solved" else None
-    live = _Live(ctx.job_id, int(inp.runs), n_workers)
-    sc.mc_live = live                       # replaces the "preparing" buffer the run route made for this job
-    cancel = threading.Event()
-    ctx.on_cancel(cancel.set)
-    folder = mp._folder()
-
-    def run(case, todo, on_result, cancel_ev):
-        mp.state = "running"
-        try:
-            return pool.run(case, folder, todo, on_result, cancel_ev)
-        finally:
-            mp.state = "warm"
-            mp.idle()
-    ctx.mc_runner = run
-    ctx.mc_cancel = cancel
-    ctx.mc_workers = n_workers
+    live = attach_pool(sc, ctx, inp)
     ctx.mc_previous = M.records_from_values(prev_v) if prev_v else {}
     ctx.mc_previous_key = (prev_v or {}).get("case_key")
     ctx.mc_previous_values = prev_v                                 # T21: the sensitivity's runs are reused by their own key
     live.reused = len([i for i in ctx.mc_previous if i < inp.runs]) if ctx.mc_previous else 0
-    ctx.mc_on_result = live.add
+    from .t31 import history
     try:
-        outs = pipeline.solve(proj, "mc", registry=reg, store=None, use_cache=False, force=True, upstream=False, ctx=ctx)
+        with history(sc) as store:                                  # T31 (EXP-01): every Monte Carlo is in the history of runs
+            outs = pipeline.solve(proj, "mc", registry=reg, store=store, use_cache=False, force=True, upstream=False, ctx=ctx)
     finally:
         live.state = "finished"
     sc.session.merge_solved(project_file.dumps(proj), ["mc"])

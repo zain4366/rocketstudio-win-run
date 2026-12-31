@@ -20,6 +20,7 @@ import { dataTable } from "../components/table.js";
 import { banner, toast, toastError } from "../components/toast.js";
 import { num } from "../format.js";
 import { api } from "../api.js";
+import { localBlock } from "./optimize_sens.js";
 
 const OUT = {
   apogee_agl_m: ["Apogee (AGL)", "apogee"], landing_distance_m: ["Landing distance", "altitude"], max_speed_m_s: ["Max speed", "speed"],
@@ -45,7 +46,8 @@ const CRED_SPLIT = { badge: "ESTIMATE", method_id: "mc.split", reference: "least
 export function advanced(ctx) {
   // ctx: { S, raw(), putInputs(patch, what), run(resume), frame }
   const A = { info: null, corr: null, out: "apogee_agl_m", pick: null, plots: [] };
-  const H = { sampling: h("div", { id: "mc-sampling" }), motor: h("div", { id: "mc-motor" }), sens: h("div.sheet-stack", { id: "mc-sens" }) };
+  const H = { sampling: h("div", { id: "mc-sampling" }), motor: h("div", { id: "mc-motor" }), sens: h("div.sheet-stack", { id: "mc-sens" }), local: h("div", { id: "mc-local-host" }) };
+  const LOCAL = localBlock(H.local);                                  // T30 (OPT-05): the exact local derivatives beside the global indices
   const cards = [card({ title: "Sampling, correlation, auto-stop (MC-07, MC-09)", id: "mc-sampling-card", collapsible: true, body: [H.sampling] }),
     card({ title: "Motor uncertainty (MC-06)", id: "mc-motor-card", collapsible: true, body: [H.motor] })];
 
@@ -253,6 +255,7 @@ export function advanced(ctx) {
   }
 
   function renderSens() {
+    LOCAL.show(A.out);
     const st = ctx.S.st, r = st && st.result, raw = ctx.raw(), info = A.info || {};
     const sinfo = info.sensitivity || {};
     const nb = (raw.sensitivity && raw.sensitivity.base_runs) || sinfo.base_runs || 128;
@@ -270,13 +273,13 @@ export function advanced(ctx) {
       h("div.btn-row", runBtn), h("p.small.muted", "Correlated inputs form one group. Indices with 95 % bootstrap intervals; Saltelli 2010 (first order) and Jansen 1999 (total)."));
     const sens = r && r.sensitivity;
     if (!sens || !sens.outputs || !Object.keys(sens.outputs).length) {
-      put(H.sens, setup, emptyState({ iconName: "bar-chart-3", text: "Run the sensitivity to see which inputs drive apogee and the landing spread (tornado chart, ranked table, scatter)." }));
+      put(H.sens, setup, emptyState({ iconName: "bar-chart-3", text: "Run the sensitivity to see which inputs drive apogee and the landing spread (tornado chart, ranked table, scatter)." }), H.local);
       return;
     }
     const outs = Object.keys(sens.outputs).filter((o) => OUT[o] && (sens.outputs[o].rows || []).length);
     if (!outs.includes(A.out)) A.out = outs[0];
     const sel = segmented({ label: "Output", small: true, value: A.out, options: outs.map((o) => [o, OUT[o][0]]), onChange: (v) => { A.out = v; A.pick = null; renderSens(); } });
-    sel.id = "mc-sens-output";
+    sel.id = "mc-sens-output"; sel.classList.add("wrap");
     const block = sens.outputs[A.out];
     const top = block.rows[0];
     const lab = info.labels || {};
@@ -292,8 +295,8 @@ export function advanced(ctx) {
     if (block.interactions_max !== undefined) k2.append(h("div.kpi-extra.small", { id: "mc-sens-interactions" }, block.interactions_max < 0.01 ? "Interactions: below 1 % of the variance"
       : `Interactions: at most ${sig(100 * block.interactions_max, 2)} % of the variance`));
     const rows = block.rows.map((x, i) => ({ rank: i + 1, input: x.input.split("+").map((y) => lab[y] || y).join(" + "), ST: x.ST, st_lo: x.ST_ci[0], st_hi: x.ST_ci[1], S: x.S, s_lo: x.S_ci[0], s_hi: x.S_ci[1] }));
-    const table = dataTable({ id: "mc-sens-table", label: `Inputs ranked by total index (${OUT[A.out][0]})`, height: 260, filename: `sensitivity_${A.out}.csv`,
-      columns: [{ key: "rank", label: "Rank", numeric: true, int: true }, { key: "input", label: "Input", width: 220 }, { key: "ST", label: "Total S_T", numeric: true, sig: 3 },
+    const table = dataTable({ id: "mc-sens-table", label: `Inputs ranked by total index (${OUT[A.out][0]})`, height: 420, fit: true, filename: `sensitivity_${A.out}.csv`,
+      columns: [{ key: "rank", label: "Rank", numeric: true, int: true, width: 70 }, { key: "input", label: "Input", width: 220 }, { key: "ST", label: "Total S_T", numeric: true, sig: 3 },
         { key: "st_lo", label: "S_T 95 % low", numeric: true, sig: 3 }, { key: "st_hi", label: "S_T 95 % high", numeric: true, sig: 3 }, { key: "S", label: "First order S", numeric: true, sig: 3 },
         { key: "s_lo", label: "S 95 % low", numeric: true, sig: 3 }, { key: "s_hi", label: "S 95 % high", numeric: true, sig: 3 }], rows });
     const stale = st.status === "stale" ? banner("warning", "Stale: the inputs changed since this sensitivity. Run it again for current indices.") : null;
@@ -301,14 +304,14 @@ export function advanced(ctx) {
       A.pick ? scatter(sens, A.out, A.pick) : h("p.small.muted", { id: "mc-scatter-hint" }, "Click a bar (or focus it and press Enter) for the scatter of that input against the output."),
       h("figure.sheet-figure.sheet-figure-auto", h("figcaption.figure-cap", h("span", "Ranked table (UX-MC4)")), h("div.figure-fill", table)),
       h("p.small.muted", `N ${sens.N} base rows, ${sens.runs_done} of ${sens.runs_total} flights${sens.dropped ? `, ${sens.dropped} base rows dropped (a failed run)` : ""}; ${sens.bootstrap} bootstrap resamples, ${Math.round(100 * sens.level)} % intervals.`),
-      setup);
+      setup, H.local);
   }
 
   return {
     cards, sensHost: H.sens, loadInfo,
     async render() { if (!A.info) await loadInfo(); renderSampling(); renderMotor(); },
     async reload() { await loadInfo(); renderSampling(); renderMotor(); },
-    renderSens, splitBlock, stopEvents,
+    renderSens, splitBlock, stopEvents, loadLocal: () => LOCAL.load(),
     state: A,
   };
 }

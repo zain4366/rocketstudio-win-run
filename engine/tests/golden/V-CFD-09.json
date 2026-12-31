@@ -1,0 +1,14 @@
+{
+ "case": "V-CFD-09",
+ "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-31T09:29:35.859Z",
+ "tolerance_rel": 1e-09,
+ "engines": {},
+ "points": [
+  {
+   "key": "ogive",
+   "values": {
+    "cd": 0.09892917154631084
+   }
+  }
+ ]
+}
