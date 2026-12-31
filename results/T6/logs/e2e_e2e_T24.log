@@ -1,0 +1,22 @@
+launch_T6 e2e: app pid 1324, CDP port 9333
+10:49:50 -- view3d
+10:50:10 -- looks
+10:50:43 -- cluster
+10:51:01 -- aids
+10:51:34 -- budgets
+10:51:51 -- parts
+10:52:24 -- files
+10:52:58 -- units
+10:53:20 -- stays
+10:53:43 -- frames
+10:53:58 200 parts: 221 drawn, 0.40 ms of work, 26 draw calls, 117816 triangles, 18 fps on ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11)
+10:53:58 -- fill
+10:54:03 -- switch
+10:54:18 -- contrast
+10:54:27 contrast dark: 779 texts, worst text 4.82 (designer/3D view: span.rd-motor-tag "C 6"), worst line 3.41
+10:54:35 contrast light: 779 texts, worst text 5.17 (designer/3D view: button.seg "Full"), worst line 3.33
+10:54:44 contrast hc-dark: 779 texts, worst text 7.54 (designer/3D view: span.rd-motor-tag "C 6"), worst line 19.80
+10:54:53 contrast hc-light: 779 texts, worst text 6.63 (designer/3D view: span "Verified"), worst line 21.00
+10:54:54 -- keyboard
+10:55:20 e2e_T24: 37 assertions, 0 failed; features failed: none; 0 console errors
+launch_T6 e2e: node exit 0, 15 app processes seen
