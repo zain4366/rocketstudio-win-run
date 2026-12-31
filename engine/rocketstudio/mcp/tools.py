@@ -51,7 +51,7 @@ TOOLS: dict[str, dict] = {
             "inputSchema": _schema({"project": PROJECT})},
     "get_results": {"title": "Read results", "annotations": READ, "description": "The solved values of a module, or of one part of it by its path (for example module flight, path summary). Long lists are left out: get_curves gives them.",
                     "inputSchema": _schema({"project": PROJECT, "module": STR, "path": STR}, ("module",))},
-    "get_curves": {"title": "Read curves", "annotations": READ, "description": "Curves of a module: flight, solid, hybrid, nozzle, aero, environment, recovery or structures. At most 500 points of each column, evenly picked.",
+    "get_curves": {"title": "Read curves", "annotations": READ, "description": "Curves of a module: flight, solid, hybrid, liquid, nozzle, aero, environment, recovery or structures. At most 500 points of each column, evenly picked.",
                    "inputSchema": _schema({"project": PROJECT, "module": STR, "which": {"type": "string", "description": "a set of curves, when the module has several"}, "columns": {"type": "array", "items": STR},
                                            "points": {"type": "integer", "minimum": 2, "maximum": 500}}, ("module",))},
     "study": {"title": "Parameter study", "annotations": READ, "description": "Solve many cases of the project without changing it. Each case is an object: input path to value, for example {\"environment.rail.length_m\": 2.5}. A unit can stand behind the path: \"... [ft]\".",

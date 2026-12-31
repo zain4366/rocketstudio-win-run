@@ -1,0 +1,18 @@
+{
+ "case": "V-MOC-02",
+ "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-30T13:16:12.097Z",
+ "tolerance_rel": 1e-09,
+ "engines": {},
+ "points": [
+  {
+   "key": "exit",
+   "values": {
+    "exit_radius_m": 0.045749090544066985,
+    "exit_angle_deg": 5.871662838172134,
+    "exit_wall_mach": 4.4595916073811015,
+    "opening_angle_deg": 20.14609231960073,
+    "steepest_angle_deg": 23.62615269020519
+   }
+  }
+ ]
+}

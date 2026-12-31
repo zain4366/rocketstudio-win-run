@@ -1,0 +1,14 @@
+{
+ "case": "V-CFD-08",
+ "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-31T09:29:35.905Z",
+ "tolerance_rel": 1e-09,
+ "engines": {},
+ "points": [
+  {
+   "key": "port",
+   "values": {
+    "centre_mach": 0.09215014413459405
+   }
+  }
+ ]
+}

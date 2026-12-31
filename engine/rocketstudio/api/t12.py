@@ -14,7 +14,8 @@ Routes (all SI; angles in degrees where named _deg; errors {code, message, why, 
   POST /v1/aero/sweep      {variable: mach|alpha|roll_rate, start, stop, points (<= 401), configuration?, mach,
                            alpha_deg, roll_rate}: every coefficient against the variable, and its CSV (AE2)
   POST /v1/aero/source     {cd, cna}: the source each curve used by the flight comes from (AE2 radio); "builtin",
-                           or "imported" when the project's table holds the curve (AER-04, T22; api/t22.py); stored in
+                           "imported" when the project's table holds the curve (AER-04, T22; api/t22.py), or "cfd" for the
+                           drag when a sweep of Flowfield Studio was sent here (AER-04, T29; api/t29.py); stored in
                            modules.aero.inputs.flight_source (one undo step)
 """
 
@@ -25,7 +26,7 @@ from typing import Any
 
 from .ui_routes import RouteError
 
-SOURCES = ("builtin", "imported")           # T29 adds "cfd" (AER-04)
+SOURCES = ("builtin", "imported", "cfd")
 SWEEP_POINTS_MAX = 401
 VARIABLES = {"mach": (0.01, 5.0), "alpha": (-30.0, 30.0), "roll_rate": (-2000.0, 2000.0)}
 
@@ -92,7 +93,7 @@ def state(sc: Any) -> dict:
     aero = sc.session.module("aero")
     src = ((aero.get("inputs") or {}).get("flight_source") or {}) if isinstance(aero.get("inputs"), dict) else {}
     from ..aero.imported import has_curve
-    table = _imported(sc)
+    table, flow = _imported(sc), _flow_table(sc)
     has = {k: has_curve(table, k) for k in ("cd", "cna")}
     cfgs = [{"id": c.get("id"), "name": c.get("name") or c.get("id"), "default": bool(c.get("default")),
              "stages_active": c.get("stages_active")} for c in d.get("configurations") or []]
@@ -101,8 +102,32 @@ def state(sc: Any) -> dict:
             "sources": [{"id": "builtin", "label": "Built-in estimate (extended Barrowman, Niskanen drag build-up)", "available": True},
                         {"id": "imported", "label": f"Imported table: {table['name']}" if table else "Imported table (RASAero, CSV): none yet",
                          "available": any(has.values()), "curves": has},
-                        {"id": "cfd", "label": "CFD (Flowfield Studio): T29", "available": False}],
-            "imported": _clean(_imported_view(table, d)) if table else None, "status": aero.get("status")}
+                        {"id": "cfd", "label": f"CFD, {flow['name']}" if flow else "CFD (Flowfield Studio): none yet", "available": bool(flow), "curves": {"cd": bool(flow), "cna": False},
+                         "why": {"cd": "" if flow else NO_FLOW_TABLE, "cna": NO_NORMAL_FORCE}}],
+            "imported": _clean(_imported_view(table, d)) if table else None, "cfd": _clean(_flow_view(flow, d)) if flow else None, "status": aero.get("status")}
+
+
+NO_FLOW_TABLE = "run a sweep round the outside of the rocket in Flowfield Studio and send it to Aerodynamics"
+NO_NORMAL_FORCE = "the flow has no angle of attack, so it has no normal force"
+
+
+def _flow_table(sc: Any) -> dict | None:
+    """AER-04 (T29): the drag table sent from Flowfield Studio, None without one."""
+    inputs = sc.session.inputs_of("aero")
+    t = inputs.get("cfd") if isinstance(inputs, dict) else None
+    return t if isinstance(t, dict) and t.get("mach") else None
+
+
+def _flow_view(table: dict, design: dict) -> dict:
+    """The drag table as the page draws it: the whole coefficient at the table's own Mach numbers, and whether the rocket still has the outside the table belongs to."""
+    from ..aero import drag as dg
+    from ..aero import flowfield as ff
+    from ..aero import geometry as geo
+    from ..aero import module as am
+    m = geo.build(design, am.configuration(design, None)[0])
+    c = ff.flight_curve(m, table, table["mach"], dg.isa(table.get("altitude_m") or 0.0))
+    return {"name": table["name"], "rows": len(table["mach"]), "mach": c["mach"], "cd": c["power_off"], "cd_body_pressure": c["body_pressure"], "altitude_m": table.get("altitude_m") or 0.0, "cells": table.get("cells"),
+            "left_out_points": table.get("left_out_points") or [], "other_shape": ff.changed(m, table)}
 
 
 def _imported(sc: Any) -> dict | None:
@@ -153,12 +178,27 @@ def sweep(sc: Any, body: dict) -> dict:
     r = am.sweep(d, var, vals, body.get("configuration"), _num(body, "mach", 0.3, 0.01, 5.0),
                  _num(body, "alpha_deg", 0.0, -30.0, 30.0), _num(body, "roll_rate", 0.0, -2000.0, 2000.0),
                  _num(body, "altitude_m", 0.0, -500.0, 20000.0), _motors(body))
-    table = _imported(sc)
+    table, flow = _imported(sc), _flow_table(sc)
     if table and var == "mach":                                  # UX-AE2 (T22): the imported curves at the sweep's Mach numbers
         t = _imported_view(table, d)
         r["overlays"] = [{"id": "imported", "label": f"Imported table: {t['name']}",
                           **{k: _at(vals, t["mach"], t[k]) for k in ("cd", "cd_power_on", "cna", "cp_x_m") if t.get(k)}}]
+    if flow and var == "mach":                                   # UX-AE2 (T29): the drag with the flow field's table, where the table reaches
+        r["overlays"] = [*(r.get("overlays") or []), _flow_overlay(flow, d, vals, body)]
     return _clean(r)
+
+
+def _flow_overlay(table: dict, design: dict, machs: list, body: dict) -> dict:
+    from ..aero import drag as dg
+    from ..aero import flowfield as ff
+    from ..aero import geometry as geo
+    from ..aero import module as am
+    from ..aero import stability as st
+    m = geo.build(design, am.configuration(design, body.get("configuration"))[0])
+    c = ff.flight_curve(m, table, machs, dg.isa(_num(body, "altitude_m", 0.0, -500.0, 20000.0)), st.motor_base_areas(design, m, _motors(body)))
+    lo, hi = table["mach"][0], table["mach"][-1]
+    at = {round(x, 6): k for k, x in enumerate(c["mach"])}
+    return {"id": "cfd", "label": f"CFD, {table['name']}", **{name: [c[key][at[round(float(x), 6)]] if lo <= x <= hi else None for x in machs] for name, key in (("cd", "power_off"), ("cd_power_on", "power_on"))}}
 
 
 def _at(x: list, xs: list, ys: list) -> list:
@@ -174,8 +214,11 @@ def source(sc: Any, body: dict) -> dict:
     for k in ("cd", "cna"):
         v = body.get(k, "builtin")
         if v not in SOURCES:
-            raise RouteError("SOURCE_UNAVAILABLE", f"{k}: source {v!r} is not available", "the built-in estimate and an imported table "
-                             "exist; CFD arrives with T29", "choose one of the two", k, status=422)
+            raise RouteError("SOURCE_UNAVAILABLE", f"{k}: source {str(v)[:40]!r} is not available", "a curve comes from the built-in estimate, an imported table or CFD", "choose one of these", k, status=422)
+        if v == "cfd" and k == "cna":
+            raise RouteError("SOURCE_UNAVAILABLE", "cna: CFD gives no normal force", NO_NORMAL_FORCE, "choose the built-in estimate or an imported table", k, status=422)
+        if v == "cfd" and _flow_table(sc) is None:
+            raise RouteError("SOURCE_UNAVAILABLE", "cd: the project has no drag table from a flow field", "the flight needs the whole curve", NO_FLOW_TABLE, k, status=422)
         if v == "imported" and not has_curve(_imported(sc), k):
             what = "drag (Cd)" if k == "cd" else "normal force (CN_alpha)"
             raise RouteError("SOURCE_UNAVAILABLE", f"{k}: the project has no imported {what} curve", "the flight needs the whole curve",

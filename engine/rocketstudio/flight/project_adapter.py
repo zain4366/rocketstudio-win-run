@@ -285,7 +285,7 @@ def _drag_source(aero_values: dict, inputs: Any) -> tuple[list, list, str]:
     imp = (aero_values.get("flight_curves") or {}).get("cd")          # AER-04 (T22): the source chosen on the Aerodynamics page
     if imp:
         off, on = ([(float(m), float(c)) for m, c in zip(imp["mach"], imp[k])] for k in ("power_off", "power_on"))
-        return off, on, f"imported table {imp['name']} (Aerodynamics)"
+        return off, on, f"drag build-up with the body's pressure drag from the {imp['name']} (Aerodynamics)" if imp.get("source") == "cfd" else f"imported table {imp['name']} (Aerodynamics)"
     dr = aero_values["drag"]
     off = list(zip((float(x) for x in dr["power_off"]["mach"]), (float(x) for x in dr["power_off"]["cd"])))
     on = list(zip((float(x) for x in dr["power_on"]["mach"]), (float(x) for x in dr["power_on"]["cd"])))
