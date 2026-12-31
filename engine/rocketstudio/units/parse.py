@@ -200,7 +200,7 @@ def parse_exact(text: str, quantity: str, default_unit: str | None = None, field
             if unit_txt:
                 fac, dim, off, _single = parse_unit(unit_txt)
                 shown = unit_txt
-            elif default_unit:
+            elif default_unit and default_unit != "1":               # "1" is the table's name for "no unit", which nobody types (T28)
                 fac, dim, off, _single = parse_unit(default_unit)
                 shown = default_unit
             elif q.dim == table.NONE:

@@ -1,0 +1,17 @@
+{
+ "case": "V-LIQ-04",
+ "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-30T10:12:29.503Z",
+ "tolerance_rel": 1e-09,
+ "engines": {},
+ "points": [
+  {
+   "key": "V-LIQ-04",
+   "values": {
+    "wall_K": 818.6062315569658,
+    "flux_W_m2": 48430312.07029615,
+    "wall_cold_K": 703.2979078119878,
+    "h_coolant_W_m2K": 53891.3543202134
+   }
+  }
+ ]
+}

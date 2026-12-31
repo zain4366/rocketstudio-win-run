@@ -1,0 +1,19 @@
+{
+ "id": "V-CFD-04",
+ "title": "Normal shock in a nozzle",
+ "kind": "cfd_normal_shock",
+ "reference_status": "available",
+ "reference": "Ames Research Staff, NACA Report 1135 (1953): isentropic flow and normal shock relations",
+ "tolerance": {
+  "cells": 2.0,
+  "length": 0.01,
+  "source": "PLAN 8.10, tolerances of T4, frozen at G1"
+ },
+ "data": {
+  "gamma": 1.4,
+  "inlet_area": 2.0,
+  "exit_area": 3.0,
+  "cells": 300,
+  "shock_at": 0.6
+ }
+}
