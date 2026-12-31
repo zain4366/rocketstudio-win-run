@@ -1,0 +1,1328 @@
+{
+ "source": "github-windows-webview2",
+ "code_hash": "498dd2608ce95facdb280451d5fd45454dfc53e3463b003cd9f8b349b30cfc3a",
+ "date": "2026-12-31T23:12:10.070Z",
+ "ids": {
+  "UX-HB1": [
+   {
+    "name": "both tabs open under 150 ms, the first time and later",
+    "ok": true,
+    "detail": {
+     "bench/Test": {
+      "first_ms": 30.899999999965075,
+      "later_ms": [
+       29.79999999998836,
+       33.29999999998836,
+       29.5,
+       32.90000000002328,
+       35.40000000002328,
+       28.29999999998836
+      ]
+     },
+     "bench/Format": {
+      "first_ms": 15.400000000023283,
+      "later_ms": [
+       13.799999999988358,
+       31.29999999998836,
+       14.599999999976717,
+       14.400000000023283,
+       14.400000000023283,
+       15.399999999965075
+      ]
+     }
+    }
+   },
+   {
+    "name": "without a flight the page says what is missing and leads to the Flight page",
+    "ok": true,
+    "detail": "There is no flight yet: the bench sends the sensor readings of a simulated flight. To go on: fly the rocket on the Flight page first. Open the Flight page"
+   },
+   {
+    "name": "a 3-DOF flight is not enough, and the page says why",
+    "ok": true,
+    "detail": "The bench needs a flight in six degrees of freedom: the 3-DOF point has no attitude, so nothing turns the sensors. To go on: choose the 6-DOF engine on the Flight page and fly again. Open the Flight page"
+   },
+   {
+    "name": "Simple mode does not show the page, Full mode does",
+    "ok": true,
+    "detail": {
+     "full": 1,
+     "simple": 0
+    }
+   },
+   {
+    "name": "three computers of software can answer, each said in words",
+    "ok": true,
+    "detail": [
+     "Finds launch, apogee and the parachute heights from the readings it is sent, as a real one does, and prints them.",
+     "Answers every rule below at the planned moment, in the way the rule asks for. Shows what a test looks like when all goes well.",
+     "Sends every line straight back, as a wire from TX to RX does. Tests the way there and back; no event comes."
+    ]
+   },
+   {
+    "name": "a computer without a port is told so",
+    "ok": true,
+    "detail": "No serial port found. Plug the board in, then look again. Some boards need a driver of their maker first."
+   },
+   {
+    "name": "the ports are listed with their names, the last one first chosen",
+    "ok": true,
+    "detail": [
+     [
+      "COM3",
+      "COM3: Arduino Uno"
+     ],
+     [
+      "COM12",
+      "COM12: USB Serial Device"
+     ],
+     [
+      "",
+      "Type its name…"
+     ]
+    ]
+   },
+   {
+    "name": "the page says how many ports it found",
+    "ok": true
+   },
+   {
+    "name": "a test with a real port waits for the word that nothing can fire, for this port and this test",
+    "ok": true,
+    "detail": {
+     "bare": true,
+     "why": "Tick first that nothing is connected that can fire.",
+     "with_": false,
+     "other": true,
+     "r": {
+      "code": "NOT_CONFIRMED",
+      "message": "say first that nothing is connected that can fire",
+      "why": "the flight computer switches its outputs in this test as it does in flight",
+      "fix": "disconnect igniters, e-matches and charges, then tick the box",
+      "field": "word"
+     }
+    }
+   },
+   {
+    "name": "baud rate, parity, stop bits, restart, own USB port and the pause are set",
+    "ok": true,
+    "detail": {
+     "baud": 230400,
+     "parity": "even",
+     "stop_bits": 2,
+     "own_usb": true,
+     "reset": false,
+     "settle": 3.5
+    }
+   },
+   {
+    "name": "an address in the place of a port is refused in words",
+    "ok": true,
+    "detail": "The test did not start | that is not the name of a serial port | Why: a port is called COM5 on Windows, or /dev/ttyUSB0, /dev/ttyACM0 on Linux | Fix: choose one from the list, or type its name"
+   },
+   {
+    "name": "the page goes from the port back to the loop-back",
+    "ok": true
+   },
+   {
+    "name": "the time on the pad is set",
+    "ok": true,
+    "detail": {
+     "pad": 12,
+     "note": "Runs in real time: about 105 seconds."
+    }
+   },
+   {
+    "name": "a text to wait for and a line to send first are set",
+    "ok": true,
+    "detail": {
+     "connection": "loop",
+     "player": "practice",
+     "format": "text",
+     "text": {
+      "columns": [
+       {
+        "key": "clock",
+        "unit": "ms",
+        "digits": 0
+       },
+       {
+        "key": "accel_x",
+        "unit": "m/s2",
+        "digits": 2
+       },
+       {
+        "key": "accel_y",
+        "unit": "m/s2",
+        "digits": 2
+       },
+       {
+        "key": "accel_z",
+        "unit": "m/s2",
+        "digits": 2
+       },
+       {
+        "key": "gyro_x",
+        "unit": "rad/s",
+        "digits": 4
+       },
+       {
+        "key": "gyro_y",
+        "unit": "rad/s",
+        "digits": 4
+       },
+       {
+        "key": "gyro_z",
+        "unit": "rad/s",
+        "digits": 4
+       },
+       {
+        "key": "pressure",
+        "unit": "Pa",
+        "digits": 1
+       },
+       {
+        "key": "latitude",
+        "unit": "deg",
+        "digits": 6
+       },
+       {
+        "key": "longitude",
+        "unit": "deg",
+        "digits": 6
+       },
+       {
+        "key": "gnss_altitude",
+        "unit": "m",
+        "digits": 1
+       },
+       {
+        "key": "fresh",
+        "unit": "1",
+        "digits": 0
+       }
+      ],
+      "separator": "comma",
+      "prefix": "$SIM",
+      "end": "lf",
+      "check": "xor",
+      "missing": "hold",
+      "header": false,
+      "nose_axis": "+z"
+     },
+     "mavlink": {
+      "system": 255,
+      "component": 190
+     },
+     "serial": {
+      "baud": 230400,
+      "parity": "even",
+      "stop_bits": 2,
+      "own_usb": true,
+      "reset": false
+     },
+     "pad_s": 1,
+     "settle_s": 3.5,
+     "send_first": "SIM ON",
+     "wait_for": "READY",
+     "wait_s": 7,
+     "stop": "after_last",
+     "stop_after_s": 5,
+     "rules": [
+      {
+       "id": "apogee",
+       "on": true,
+       "event": "apogee",
+       "way": "text",
+       "text": "EVENT APOGEE",
+       "pin": "cts",
+       "edge": "on",
+       "channel": 1,
+       "above": 0.5,
+       "early_s": 1,
+       "late_s": 1
+      },
+      {
+       "id": "drogue",
+       "on": true,
+       "event": "drogue",
+       "way": "text",
+       "text": "EVENT DROGUE",
+       "pin": "cts",
+       "edge": "on",
+       "channel": 1,
+       "above": 0.5,
+       "early_s": 1,
+       "late_s": 1
+      },
+      {
+       "id": "main",
+       "on": true,
+       "event": "main",
+       "way": "text",
+       "text": "EVENT MAIN",
+       "pin": "cts",
+       "edge": "on",
+       "channel": 1,
+       "above": 0.5,
+       "early_s": 1,
+       "late_s": 1
+      }
+     ]
+    }
+   },
+   {
+    "name": "the stream stops after the last event or at the landing",
+    "ok": true,
+    "detail": {
+     "one": 91.76,
+     "two": 119.87285116866995
+    }
+   },
+   {
+    "name": "the sensors of the stream open from the page",
+    "ok": true,
+    "detail": "Sensors of the stream\n\nHow often each sensor is read, and how good it is. The test flies the solved flight again with them; the flight itself stays as it is. The Flight page exports with the same sens"
+   },
+   {
+    "name": "the page starts with a rule for apogee and one for each parachute",
+    "ok": true,
+    "detail": [
+     "apogee",
+     "drogue",
+     "main"
+    ]
+   },
+   {
+    "name": "an event comes back as a text, on a pin or as a MAVLink output",
+    "ok": true,
+    "detail": {
+     "r": [
+      {
+       "id": "apogee",
+       "on": true,
+       "event": "apogee",
+       "way": "pin",
+       "text": "EVENT APOGEE",
+       "pin": "dsr",
+       "edge": "off",
+       "channel": 1,
+       "above": 0.5,
+       "early_s": 1,
+       "late_s": 1
+      },
+      {
+       "id": "drogue",
+       "on": true,
+       "event": "drogue",
+       "way": "actuator",
+       "text": "EVENT DROGUE",
+       "pin": "cts",
+       "edge": "on",
+       "channel": 3,
+       "above": 0.5,
+       "early_s": 1,
+       "late_s": 1
+      }
+     ],
+     "ways": [
+      [
+       "text",
+       "A line of text"
+      ],
+      [
+       "pin",
+       "An input pin of the port"
+      ]
+     ],
+     "wm": [
+      [
+       "text",
+       "A line of text"
+      ],
+      [
+       "pin",
+       "An input pin of the port"
+      ],
+      [
+       "actuator",
+       "A MAVLink output"
+      ]
+     ]
+    }
+   },
+   {
+    "name": "each rule has its own allowed time",
+    "ok": true,
+    "detail": {
+     "id": "apogee",
+     "on": true,
+     "event": "apogee",
+     "way": "pin",
+     "text": "EVENT APOGEE",
+     "pin": "dsr",
+     "edge": "off",
+     "channel": 1,
+     "above": 0.5,
+     "early_s": 0.2,
+     "late_s": 0.4
+    }
+   },
+   {
+    "name": "a rule is added, and may say that something must not come",
+    "ok": true,
+    "detail": {
+     "id": "rule4",
+     "on": true,
+     "event": "none",
+     "way": "text",
+     "text": "ERROR",
+     "pin": "cts",
+     "edge": "on",
+     "channel": 1,
+     "above": 0.5,
+     "early_s": 1,
+     "late_s": 1
+    }
+   },
+   {
+    "name": "a rule without a text is refused beside its field",
+    "ok": true,
+    "detail": {
+     "bad": true,
+     "text": "Write the text that the computer's line contains"
+    }
+   },
+   {
+    "name": "a rule goes, another is switched off",
+    "ok": true
+   },
+   {
+    "name": "the first rules come back",
+    "ok": true
+   },
+   {
+    "name": "the page carries how far it can be trusted",
+    "ok": true,
+    "detail": {
+     "b": "Solved Estimate",
+     "dlg": "Estimate\n\nScreening correlation, interpolation, or a method without a passing validation case.\n\nMethod\nSimulated sensors sent to a flight computer (flight.bench"
+    }
+   },
+   {
+    "name": "nothing is cut off or wider than its box in three window sizes",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "the page itself does not scroll beside its two columns",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "every new page is walked with Tab",
+    "ok": true
+   },
+   {
+    "name": "no page shows a bare 'null', 'undefined' or 'NaN'",
+    "ok": true,
+    "detail": []
+   }
+  ],
+  "UX-HB2": [
+   {
+    "name": "the format can be set before anything has flown",
+    "ok": true
+   },
+   {
+    "name": "every column stands in the order of the line",
+    "ok": true,
+    "detail": [
+     "clock",
+     "accel_x",
+     "accel_y",
+     "accel_z",
+     "gyro_x",
+     "gyro_y",
+     "gyro_z",
+     "pressure",
+     "latitude",
+     "longitude",
+     "gnss_altitude",
+     "fresh"
+    ]
+   },
+   {
+    "name": "unit and digits of a column change the lines",
+    "ok": true,
+    "detail": {
+     "c0": {
+      "key": "clock",
+      "unit": "us",
+      "digits": 0
+     },
+     "c7": {
+      "key": "pressure",
+      "unit": "Pa",
+      "digits": 3
+     },
+     "l2": [
+      "$SIM",
+      "10000",
+      "-1.23",
+      "0.57",
+      "98.77",
+      "-0.0123",
+      "0.0234",
+      "-1.2346",
+      "88765.430",
+      "39.500000",
+      "-8.300000",
+      "1634.5",
+      "3*63"
+     ]
+    }
+   },
+   {
+    "name": "twelve digits are refused beside the column",
+    "ok": true,
+    "detail": "Air pressure: it can be 9 at most"
+   },
+   {
+    "name": "a column moves, goes and comes",
+    "ok": true,
+    "detail": {
+     "moved": [
+      "accel_x",
+      "clock",
+      "accel_y",
+      "accel_z",
+      "gyro_x",
+      "gyro_y",
+      "gyro_z",
+      "pressure",
+      "latitude",
+      "longitude",
+      "gnss_altitude",
+      "fresh"
+     ],
+     "more": [
+      "accel_x",
+      "clock",
+      "accel_y",
+      "accel_z",
+      "gyro_y",
+      "gyro_z",
+      "pressure",
+      "latitude",
+      "longitude",
+      "gnss_altitude",
+      "fresh",
+      "pressure_altitude"
+     ]
+    }
+   },
+   {
+    "name": "separator, first word and check value are in the lines",
+    "ok": true,
+    "detail": [
+     "#accel_x_m_s2;clock_us;accel_y_m_s2;accel_z_m_s2;gyro_y_rad_s;gyro_z_rad_s;pressure_Pa;latitude_deg;longitude_deg;gnss_altitude_m;fresh;pressure_altitude_m",
+     "$HIL;-1.23;0;0.57;98.77;0.0234;-1.2346;88765.4;39.500000;-8.300000;1634.5;15;1102.25*6D6A",
+     "$HIL;-1.23;10000;0.57;98.77;0.0234;-1.2346;88765.4;39.500000;-8.300000;1634.5;3;1102.25*B96F",
+     "$HIL;-1.23;20000;0.57;98.77;0.0234;-1.2346;88765.4;39.500000;-8.300000;1634.5;7;1102.25*1625"
+    ]
+   },
+   {
+    "name": "example lines with the names of the columns above",
+    "ok": true,
+    "detail": [
+     "#accel_x_m_s2;clock_us;accel_y_m_s2;accel_z_m_s2;gyro_y_rad_s;gyro_z_rad_s;pressure_Pa;latitude_deg;longitude_deg;gnss_altitude_m;fresh;pressure_altitude_m",
+     "$HIL;-1.23;0;0.57;98.77;0.0234;-1.2346;88765.4;39.500000;-8.300000;1634.5;15;1102.25*6D6A",
+     "$HIL;-1.23;10000;0.57;98.77;0.0234;-1.2346;88765.4;39.500000;-8.300000;1634.5;3;1102.25*B96F",
+     "$HIL;-1.23;20000;0.57;98.77;0.0234;-1.2346;88765.4;39.500000;-8.300000;1634.5;7;1102.25*1625"
+    ]
+   },
+   {
+    "name": "the format is written out beside the lines, as it is set",
+    "ok": true,
+    "detail": "Every line starts with $HIL. Between the columns stands a semicolon; the decimal mark is a point; the line ends with CR LF (bytes 13 and 10).\nAfter the last column a * and four hexadecimal digits: CRC-16/CCITT-FALSE (polynomial 1021, start FFFF) of every byte between the $ and the *, without both.\nA sensor with nothing new repeats its last reading; the column “Which sensors are new” tells them apart.\nThe board's axis +z points to the nose; the three axes are right-handed. Rates turn by the right-hand rule.\nOne line is sent for each moment at which at least one sensor is read, at the time of the reading."
+   },
+   {
+    "name": "a receiver for this format is shown and saved",
+    "ok": true,
+    "detail": {
+     "file": "bench_receiver.ino",
+     "n": 3735
+    }
+   },
+   {
+    "name": "how full the line gets is shown",
+    "ok": true,
+    "detail": {
+     "state": "nearly",
+     "percent": 82.38715277777777,
+     "text": "82 % of what 115,200 baud can carry: 100 lines and 9,491 bytes in a second. Little is left: a longer line of the flight could arrive late."
+    }
+   },
+   {
+    "name": "a stream that the line cannot carry does not start, and the page says why",
+    "ok": true,
+    "detail": {
+     "over": {
+      "state": "full",
+      "percent": 988.6458333333334,
+      "text": "989 % of what 9,600 baud can carry: 100 lines and 9,491 bytes in a second. Too much: choose a higher baud rate, fewer columns or slower sensors."
+     },
+     "note": "The stream is more than the line can carry: see the Format tab."
+    }
+   },
+   {
+    "name": "MAVLink instead of text lines",
+    "ok": true,
+    "detail": "HEARTBEAT: FD 09 00 00 00 FF BE 00 00 00 00 00 00 00 06 08 00 04 03 3D 48\nHIL_SENSOR: FD 3E 00 00 01 FF BE 6B 00 00 00 0"
+   },
+   {
+    "name": "the sender's numbers are set",
+    "ok": true
+   },
+   {
+    "name": "the app's own format comes back with one press",
+    "ok": true
+   }
+  ],
+  "FLT-25": [
+   {
+    "name": "three computers of software can answer, each said in words",
+    "ok": true,
+    "detail": [
+     "Finds launch, apogee and the parachute heights from the readings it is sent, as a real one does, and prints them.",
+     "Answers every rule below at the planned moment, in the way the rule asks for. Shows what a test looks like when all goes well.",
+     "Sends every line straight back, as a wire from TX to RX does. Tests the way there and back; no event comes."
+    ]
+   },
+   {
+    "name": "a test with a real port waits for the word that nothing can fire, for this port and this test",
+    "ok": true,
+    "detail": {
+     "bare": true,
+     "why": "Tick first that nothing is connected that can fire.",
+     "with_": false,
+     "other": true,
+     "r": {
+      "code": "NOT_CONFIRMED",
+      "message": "say first that nothing is connected that can fire",
+      "why": "the flight computer switches its outputs in this test as it does in flight",
+      "fix": "disconnect igniters, e-matches and charges, then tick the box",
+      "field": "word"
+     }
+    }
+   },
+   {
+    "name": "an address in the place of a port is refused in words",
+    "ok": true,
+    "detail": "The test did not start | that is not the name of a serial port | Why: a port is called COM5 on Windows, or /dev/ttyUSB0, /dev/ttyACM0 on Linux | Fix: choose one from the list, or type its name"
+   },
+   {
+    "name": "every column stands in the order of the line",
+    "ok": true,
+    "detail": [
+     "clock",
+     "accel_x",
+     "accel_y",
+     "accel_z",
+     "gyro_x",
+     "gyro_y",
+     "gyro_z",
+     "pressure",
+     "latitude",
+     "longitude",
+     "gnss_altitude",
+     "fresh"
+    ]
+   },
+   {
+    "name": "how full the line gets is shown",
+    "ok": true,
+    "detail": {
+     "state": "nearly",
+     "percent": 82.38715277777777,
+     "text": "82 % of what 115,200 baud can carry: 100 lines and 9,491 bytes in a second. Little is left: a longer line of the flight could arrive late."
+    }
+   },
+   {
+    "name": "a stream that the line cannot carry does not start, and the page says why",
+    "ok": true,
+    "detail": {
+     "over": {
+      "state": "full",
+      "percent": 988.6458333333334,
+      "text": "989 % of what 9,600 baud can carry: 100 lines and 9,491 bytes in a second. Too much: choose a higher baud rate, fewer columns or slower sensors."
+     },
+     "note": "The stream is more than the line can carry: see the Format tab."
+    }
+   },
+   {
+    "name": "MAVLink instead of text lines",
+    "ok": true,
+    "detail": "HEARTBEAT: FD 09 00 00 00 FF BE 00 00 00 00 00 00 00 06 08 00 04 03 3D 48\nHIL_SENSOR: FD 3E 00 00 01 FF BE 6B 00 00 00 0"
+   },
+   {
+    "name": "the page starts with a rule for apogee and one for each parachute",
+    "ok": true,
+    "detail": [
+     "apogee",
+     "drogue",
+     "main"
+    ]
+   },
+   {
+    "name": "an event comes back as a text, on a pin or as a MAVLink output",
+    "ok": true,
+    "detail": {
+     "r": [
+      {
+       "id": "apogee",
+       "on": true,
+       "event": "apogee",
+       "way": "pin",
+       "text": "EVENT APOGEE",
+       "pin": "dsr",
+       "edge": "off",
+       "channel": 1,
+       "above": 0.5,
+       "early_s": 1,
+       "late_s": 1
+      },
+      {
+       "id": "drogue",
+       "on": true,
+       "event": "drogue",
+       "way": "actuator",
+       "text": "EVENT DROGUE",
+       "pin": "cts",
+       "edge": "on",
+       "channel": 3,
+       "above": 0.5,
+       "early_s": 1,
+       "late_s": 1
+      }
+     ],
+     "ways": [
+      [
+       "text",
+       "A line of text"
+      ],
+      [
+       "pin",
+       "An input pin of the port"
+      ]
+     ],
+     "wm": [
+      [
+       "text",
+       "A line of text"
+      ],
+      [
+       "pin",
+       "An input pin of the port"
+      ],
+      [
+       "actuator",
+       "A MAVLink output"
+      ]
+     ]
+    }
+   },
+   {
+    "name": "the timeline follows the flight",
+    "ok": true,
+    "detail": {
+     "p1": {
+      "landed": "0",
+      "planned": "6",
+      "now": "0.49",
+      "canvas": 1
+     },
+     "p2": {
+      "landed": "0",
+      "planned": "6",
+      "now": "4.05",
+      "canvas": 1
+     }
+    }
+   },
+   {
+    "name": "what came back lands on the timeline and in the table at its time",
+    "ok": true,
+    "detail": {
+     "e": [
+      {
+       "rule": "a",
+       "verdict": "on_time",
+       "off": 0.35371854716742845,
+       "landed": 16.74010530000004,
+       "text": "Apogee “EVENT APOGEE 17740” 16.39 s 16.740 s +0.354 s 1,612 m on time"
+      },
+      {
+       "rule": "b",
+       "verdict": "on_time",
+       "off": 0.3500000000000014,
+       "landed": 16.740000000000002,
+       "text": "Drogue open “EVENT DROGUE 17740”; the time in the line counts 16.39 s 16.740 s +0.350 s 1,612 m on time"
+      }
+     ],
+     "d": {
+      "landed": "2",
+      "planned": "6",
+      "now": "",
+      "canvas": 1
+     }
+    }
+   },
+   {
+    "name": "how many lines went out and how late they left",
+    "ok": true,
+    "detail": {
+     "lines": "1840",
+     "kept": "true",
+     "text": "Lines sent 1,840 Readings Accelerometer 1,840, Gyroscope 1,840, Barometer 920, GNSS 92 Came back 4 lines One line is due every 10 ms Half of them left within 0.00 ms 99.9 % left within 2.3 ms The latest one 3.0 ms"
+    }
+   },
+   {
+    "name": "planned, came back, difference, allowed time, height and verdict of each event",
+    "ok": true,
+    "detail": "Event Planned Came back Difference Allowed and found Height then Verdict Apogee “EVENT APOGEE 17740” 16.39 s 16.740 s +0.354 s 1,612 m on time Drogue open “EVENT DROGUE 17740”; the time in the line counts 16.39 s 16.740 s +0.350 s 1,612 m on time"
+   },
+   {
+    "name": "an event that did not come is said by name",
+    "ok": true,
+    "detail": {
+     "e": {
+      "a": {
+       "rule": "a",
+       "verdict": "late",
+       "off": 0.35391124716744216,
+       "landed": 16.740298000000053,
+       "text": "Apogee “EVENT APOGEE 17740” 16.39 s 16.740 s +0.354 s 1,612 m too late"
+      },
+      "b": {
+       "rule": "b",
+       "verdict": "missing",
+       "off": null,
+       "landed": null,
+       "text": "Drogue open a line of text 16.39 s — — — did not come"
+      },
+      "c": {
+       "rule": "c",
+       "verdict": "unexpected",
+       "off": null,
+       "landed": 0.11020050000001902,
+       "text": "Must not come “EVENT LAUNCH 1110” — 0.110 s — — 0.9420 m unwanted"
+      },
+      "d": {
+       "rule": "d",
+       "verdict": "as_wanted",
+       "off": null,
+       "landed": null,
+       "text": "Must not come a line of text — — — — — none, as wanted"
+      }
+     },
+     "said_": "Did not come: Drogue open. Outside the time allowed: Apogee. Came, though it must not: “EVENT LAUNCH 1110”. 1 of 4 as planned."
+    }
+   },
+   {
+    "name": "an event outside its time is said, and one that must not come",
+    "ok": true,
+    "detail": {
+     "a": {
+      "rule": "a",
+      "verdict": "late",
+      "off": 0.35391124716744216,
+      "landed": 16.740298000000053,
+      "text": "Apogee “EVENT APOGEE 17740” 16.39 s 16.740 s +0.354 s 1,612 m too late"
+     },
+     "c": {
+      "rule": "c",
+      "verdict": "unexpected",
+      "off": null,
+      "landed": 0.11020050000001902,
+      "text": "Must not come “EVENT LAUNCH 1110” — 0.110 s — — 0.9420 m unwanted"
+     }
+    }
+   },
+   {
+    "name": "a wire from TX to RX gives back every line, and the page says how fast",
+    "ok": true,
+    "detail": "1,839 of 1,839 lines came back from the wire, half of them within 0.04 ms. A wire reports no event."
+   }
+  ],
+  "UX-HB3": [
+   {
+    "name": "the other pages open while a test runs, and it goes on",
+    "ok": true,
+    "detail": [
+     19,
+     24,
+     21,
+     29,
+     18,
+     24,
+     19,
+     13,
+     36,
+     28,
+     18,
+     13
+    ]
+   },
+   {
+    "name": "the test shows where the flight is, how many lines went out and how to stop it",
+    "ok": true,
+    "detail": "8.2 % ETA 17 s Cancel In flight, 0.5 s · 150 of 1,840 lines sent · 2 lines back"
+   },
+   {
+    "name": "the timeline follows the flight",
+    "ok": true,
+    "detail": {
+     "p1": {
+      "landed": "0",
+      "planned": "6",
+      "now": "0.49",
+      "canvas": 1
+     },
+     "p2": {
+      "landed": "0",
+      "planned": "6",
+      "now": "4.05",
+      "canvas": 1
+     }
+    }
+   },
+   {
+    "name": "what came back lands on the timeline and in the table at its time",
+    "ok": true,
+    "detail": {
+     "e": [
+      {
+       "rule": "a",
+       "verdict": "on_time",
+       "off": 0.35371854716742845,
+       "landed": 16.74010530000004,
+       "text": "Apogee “EVENT APOGEE 17740” 16.39 s 16.740 s +0.354 s 1,612 m on time"
+      },
+      {
+       "rule": "b",
+       "verdict": "on_time",
+       "off": 0.3500000000000014,
+       "landed": 16.740000000000002,
+       "text": "Drogue open “EVENT DROGUE 17740”; the time in the line counts 16.39 s 16.740 s +0.350 s 1,612 m on time"
+      }
+     ],
+     "d": {
+      "landed": "2",
+      "planned": "6",
+      "now": "",
+      "canvas": 1
+     }
+    }
+   },
+   {
+    "name": "the lines of the flight computer are listed with their times",
+    "ok": true,
+    "detail": "−1.000 s\nPRACTICE COMPUTER READY\n0.110 s\nEVENT LAUNCH 1110\n16.740 s\nEVENT APOGEE 17740\n16.740 s\nEVENT DROGUE 17740"
+   },
+   {
+    "name": "how many lines went out and how late they left",
+    "ok": true,
+    "detail": {
+     "lines": "1840",
+     "kept": "true",
+     "text": "Lines sent 1,840 Readings Accelerometer 1,840, Gyroscope 1,840, Barometer 920, GNSS 92 Came back 4 lines One line is due every 10 ms Half of them left within 0.00 ms 99.9 % left within 2.3 ms The latest one 3.0 ms"
+    }
+   },
+   {
+    "name": "Cancel ends the test and leaves what there was",
+    "ok": true,
+    "detail": {
+     "took": 1106,
+     "b": "Cancelled at −0.0 s. What had come back until then is shown.",
+     "lines": 99
+    }
+   }
+  ],
+  "UX-HB4": [
+   {
+    "name": "planned, came back, difference, allowed time, height and verdict of each event",
+    "ok": true,
+    "detail": "Event Planned Came back Difference Allowed and found Height then Verdict Apogee “EVENT APOGEE 17740” 16.39 s 16.740 s +0.354 s 1,612 m on time Drogue open “EVENT DROGUE 17740”; the time in the line counts 16.39 s 16.740 s +0.350 s 1,612 m on time"
+   },
+   {
+    "name": "heights follow the user's units",
+    "ok": true,
+    "detail": "Event Planned Came back Difference Allowed and found Height then Verdict Apogee “EVENT APOGEE 17740” 16.39 s 16.740 s +0.354 s 5,287 ft on time Drogue open “EVENT DROGUE 17740”; the time in the line c"
+   },
+   {
+    "name": "the page says that the test changes nothing in the flight",
+    "ok": true
+   },
+   {
+    "name": "the events are saved as a table",
+    "ok": true,
+    "detail": [
+     "Event,Planned [s],Came back [s],Difference [s],Early allowed [s],Late allowed [s],Verdict,Height planned [m],Height when it came [m],Repeats,What came back",
+     "Apogee,16.38638675283261,16.74010530000004,0.35371854716742845,1.0,1.0,on time,1612.3485027851293,1611.6103687672403,0,EVENT APOGEE 17740",
+     "Drogue open,16.39,16.740000000000002,0.3500000000000014,1.0,1.0,on time,1612.3477618673162,1611.6107118797001,0,EVENT DROGUE 17740"
+    ]
+   },
+   {
+    "name": "the lines are saved as a text file",
+    "ok": true,
+    "detail": [
+     "# KNSB motor with dual deployment: what the loop-back sent back; seconds from ignition",
+     "-1.000\tPRACTICE COMPUTER READY",
+     "+0.110\tEVENT LAUNCH 1110",
+     "+16.740\tEVENT APOGEE 17740"
+    ]
+   },
+   {
+    "name": "a test is kept in the project under a name",
+    "ok": true,
+    "detail": [
+     "First board 12/31/26, 11:14 PM Practice computer 2 of 2 +0.354 s Show"
+    ]
+   },
+   {
+    "name": "one Undo takes it out again",
+    "ok": true,
+    "detail": 0
+   },
+   {
+    "name": "an event that did not come is said by name",
+    "ok": true,
+    "detail": {
+     "e": {
+      "a": {
+       "rule": "a",
+       "verdict": "late",
+       "off": 0.35391124716744216,
+       "landed": 16.740298000000053,
+       "text": "Apogee “EVENT APOGEE 17740” 16.39 s 16.740 s +0.354 s 1,612 m too late"
+      },
+      "b": {
+       "rule": "b",
+       "verdict": "missing",
+       "off": null,
+       "landed": null,
+       "text": "Drogue open a line of text 16.39 s — — — did not come"
+      },
+      "c": {
+       "rule": "c",
+       "verdict": "unexpected",
+       "off": null,
+       "landed": 0.11020050000001902,
+       "text": "Must not come “EVENT LAUNCH 1110” — 0.110 s — — 0.9420 m unwanted"
+      },
+      "d": {
+       "rule": "d",
+       "verdict": "as_wanted",
+       "off": null,
+       "landed": null,
+       "text": "Must not come a line of text — — — — — none, as wanted"
+      }
+     },
+     "said_": "Did not come: Drogue open. Outside the time allowed: Apogee. Came, though it must not: “EVENT LAUNCH 1110”. 1 of 4 as planned."
+    }
+   },
+   {
+    "name": "an event outside its time is said, and one that must not come",
+    "ok": true,
+    "detail": {
+     "a": {
+      "rule": "a",
+      "verdict": "late",
+      "off": 0.35391124716744216,
+      "landed": 16.740298000000053,
+      "text": "Apogee “EVENT APOGEE 17740” 16.39 s 16.740 s +0.354 s 1,612 m too late"
+     },
+     "c": {
+      "rule": "c",
+      "verdict": "unexpected",
+      "off": null,
+      "landed": 0.11020050000001902,
+      "text": "Must not come “EVENT LAUNCH 1110” — 0.110 s — — 0.9420 m unwanted"
+     }
+    }
+   },
+   {
+    "name": "a wire from TX to RX gives back every line, and the page says how fast",
+    "ok": true,
+    "detail": "1,839 of 1,839 lines came back from the wire, half of them within 0.04 ms. A wire reports no event."
+   },
+   {
+    "name": "a kept test is listed and shown again",
+    "ok": true,
+    "detail": {
+     "b": "This is the kept test “Bench test 1”. Close Did not come: Drogue open. Outside the time allowed: Drogue open. Came, though it must not: “EVENT LAUNCH 1110”. 2 of 5 as planned.",
+     "n": "Test When With As planned Largest difference Actions Bench test 1 12/31/26, 11:12 PM Practice computer 2 of 5 +0.354 s Show"
+    }
+   },
+   {
+    "name": "after a change of the flight a test is marked outdated",
+    "ok": true,
+    "detail": "This is the kept test “Bench test 1”. Close Outdated: the flight has changed since this test, so the planned times below are not those of the present flight. Did not come: Drogue open. Outside the time allowed: Drogue open. Came, though it must not: “EVENT LAUNCH 1110”. 2 of 5 as planned."
+   },
+   {
+    "name": "a kept test is removed",
+    "ok": true
+   }
+  ]
+ },
+ "features": {
+  "no_flight_said": true,
+  "needs_6dof_said": true,
+  "hidden_in_simple_mode": true,
+  "loopback_players": true,
+  "no_port_said": true,
+  "port_list": true,
+  "word_needed": true,
+  "port_settings": true,
+  "connection_choice": true,
+  "pad_time": true,
+  "wrong_entry_said": true,
+  "wait_and_send_first": true,
+  "stop_choice": true,
+  "sensors_open": true,
+  "columns_table": true,
+  "column_unit_and_digits": true,
+  "column_add_move_remove": true,
+  "separator_and_check": true,
+  "preview_lines": true,
+  "format_document": true,
+  "example_receiver": true,
+  "line_load": true,
+  "overfull_said": true,
+  "format_choice": true,
+  "rules_table": true,
+  "rule_ways": true,
+  "rule_tolerance": true,
+  "rest_usable_during_a_test": true,
+  "run_progress": true,
+  "timeline_bar": true,
+  "events_land": true,
+  "log_lines": true,
+  "counts_and_timing": true,
+  "verdict_table": true,
+  "units": true,
+  "badge": true,
+  "open_loop_said": true,
+  "csv": true,
+  "log_file": true,
+  "keep_test": true,
+  "undo": true,
+  "missing_said": true,
+  "late_said": true,
+  "wire_said": true,
+  "cancel": true,
+  "kept_table": true,
+  "outdated_said": true
+ },
+ "page_switch": {
+  "bench/Test": {
+   "first_ms": 30.899999999965075,
+   "later_ms": [
+    29.79999999998836,
+    33.29999999998836,
+    29.5,
+    32.90000000002328,
+    35.40000000002328,
+    28.29999999998836
+   ]
+  },
+  "bench/Format": {
+   "first_ms": 15.400000000023283,
+   "later_ms": [
+    13.799999999988358,
+    31.29999999998836,
+    14.599999999976717,
+    14.400000000023283,
+    14.400000000023283,
+    15.399999999965075
+   ]
+  }
+ },
+ "contrast": {
+  "dark": {
+   "samples": 285,
+   "lines": 23,
+   "worst_text": 5.214736118699698,
+   "worst_line": 3.412359123981078,
+   "worst_text_where": "bench/Test: button.seg \"Full\"",
+   "worst_line_where": "bench/Test: select#hb-rule-0-event.text-field \"Lift-off, 0.00 sRail exit, 0.1\"",
+   "tabs": [
+    "bench/Test",
+    "bench/Format"
+   ],
+   "fails": []
+  },
+  "light": {
+   "samples": 285,
+   "lines": 23,
+   "worst_text": 5.168555560022562,
+   "worst_line": 3.329562845734628,
+   "worst_text_where": "bench/Test: button.seg \"Full\"",
+   "worst_line_where": "bench/Format: select#hb-col-8-unit.text-field \"°10⁻⁷ °\"",
+   "tabs": [
+    "bench/Test",
+    "bench/Format"
+   ],
+   "fails": []
+  },
+  "hc-dark": {
+   "samples": 285,
+   "lines": 23,
+   "worst_text": 7.1342951740206235,
+   "worst_line": 19.79814571052481,
+   "worst_text_where": "bench/Test: span \"too late\"",
+   "worst_line_where": "bench/Test: select#hb-rule-0-event.text-field \"Lift-off, 0.00 sRail exit, 0.1\"",
+   "tabs": [
+    "bench/Test",
+    "bench/Format"
+   ],
+   "fails": []
+  },
+  "hc-light": {
+   "samples": 285,
+   "lines": 23,
+   "worst_text": 6.628103938980884,
+   "worst_line": 21,
+   "worst_text_where": "bench/Test: span \"Solved\"",
+   "worst_line_where": "bench/Test: select#hb-rule-0-event.text-field \"Lift-off, 0.00 sRail exit, 0.1\"",
+   "tabs": [
+    "bench/Test",
+    "bench/Format"
+   ],
+   "fails": []
+  }
+ },
+ "keyboard": {
+  "tabs": {
+   "bench/Test": {
+    "focusable": 44,
+    "reached": 44,
+    "missed": []
+   },
+   "bench/Format": {
+    "focusable": 77,
+    "reached": 77,
+    "missed": []
+   }
+  }
+ },
+ "screenshots": [
+  "T30a_no_flight.png",
+  "T30a_simple_mode.png",
+  "T30a_loop_back.png",
+  "T30a_no_port.png",
+  "T30a_port.png",
+  "T30a_port_settings.png",
+  "T30a_wrong_entry.png",
+  "T30a_sensors.png",
+  "T30a_format.png",
+  "T30a_format_changed.png",
+  "T30a_line_full.png",
+  "T30a_mavlink.png",
+  "T30a_rules.png",
+  "T30a_rule_ways.png",
+  "T30a_running.png",
+  "T30a_finished.png",
+  "T30a_pace.png",
+  "T30a_badge.png",
+  "T30a_kept.png",
+  "T30a_verdicts.png",
+  "T30a_wire.png",
+  "T30a_cancelled.png",
+  "T30a_kept_shown.png",
+  "T30a_outdated.png",
+  "T30a_light_bench_test.png",
+  "T30a_light_bench_format.png",
+  "T30a_hc-dark_bench_test.png",
+  "T30a_hc-dark_bench_format.png"
+ ],
+ "notes": [],
+ "inputs": {
+  "code_hash": "498dd2608ce95facdb280451d5fd45454dfc53e3463b003cd9f8b349b30cfc3a"
+ },
+ "while_running": {
+  "switch_ms": [
+   18.79999999998836,
+   23.70000000001164,
+   20.5,
+   29,
+   18.100000000034925,
+   24.400000000023283,
+   19.099999999976717,
+   13.299999999988358,
+   35.5,
+   28.100000000034925,
+   18.20000000001164,
+   13.400000000023283
+  ],
+  "running": true
+ },
+ "windows": {
+  "1280x720": {
+   "bench/Test": {
+    "sideways_px": 0,
+    "cut_off": [],
+    "longer": []
+   },
+   "bench/Format": {
+    "sideways_px": 0,
+    "cut_off": [],
+    "longer": []
+   }
+  },
+  "1536x864": {
+   "bench/Test": {
+    "sideways_px": 0,
+    "cut_off": [],
+    "longer": []
+   },
+   "bench/Format": {
+    "sideways_px": 0,
+    "cut_off": [],
+    "longer": []
+   }
+  },
+  "1920x1080": {
+   "bench/Test": {
+    "sideways_px": 0,
+    "cut_off": [],
+    "longer": []
+   },
+   "bench/Format": {
+    "sideways_px": 0,
+    "cut_off": [],
+    "longer": []
+   }
+  }
+ },
+ "stray_words": 0,
+ "strays": [],
+ "all_console_errors": [],
+ "console_errors": 0,
+ "external_requests": 0,
+ "external_urls": [],
+ "ci": {
+  "run_id": "53048841279",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "8511b92b4054d803d55cc3793261d25356e89496",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 26 Model 2 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
