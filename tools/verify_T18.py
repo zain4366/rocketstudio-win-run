@@ -149,7 +149,7 @@ OUT = ROOT / "results" / "T18"
 
 # ---- thresholds and fixed lists (T18 prompt, PLAN 8.6, 8.7, 8.11, 8.12, 8.14, 12; never loosened, PLAN 11.0 rule 4)
 EXAMPLES = ("knsb-dual-deploy", "l1-generic-h", "l2-generic-j", "l3-generic-m", "rocketpy-valetudo")
-LATER_EXAMPLE_TASKS = ("T20", "T23")  # T20: the SH-09 hybrid examples (verify_T20 S1); T23: the three-stage one (verify_T23 X2); their index entries carry "task"
+LATER_EXAMPLE_TASKS = ("T20", "T23", "T27")  # T20: the SH-09 hybrid examples (verify_T20 S1); T23: the three-stage one (verify_T23 X2); T27: the two engines (verify_T27 E1); their index entries carry "task"
 DIFFICULTIES = ("beginner", "intermediate", "advanced")
 VALIDATED_EXAMPLE = "rocketpy-valetudo"
 VALIDATED_CASE = "V-FLT-03"

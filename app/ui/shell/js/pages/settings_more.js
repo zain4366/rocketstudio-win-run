@@ -134,7 +134,7 @@ function gpu() {
   const used = h("p.small", { id: "set-gpu-used" }, `In use now: ${shell.gpu.label || "none"}`);
   settings.controls.add({ key: "gpu.preference", el: used, show: () => setTimeout(() => { used.textContent = `In use now: ${shell.gpu.label || "none"}`; }, 600) });
   return [card({ title: "Graphics card", collapsible: false, body: [auto("gpu", "gpu.preference", { id: "set-gpu", segmented: true }), used, table] }),
-    card({ title: "Flow fields", subtitle: "The flow field solver arrives in a later version; this is kept for it", collapsible: false, body: auto("gpu_memory", "gpu.memory_percent", { id: "set-gpu-memory" }) })];
+    card({ title: "Flow fields", collapsible: false, body: auto("gpu_memory", "gpu.memory_percent", { id: "set-gpu-memory" }) })];
 }
 
 // ------------------------------------------------------------------ Reports (SET-08)

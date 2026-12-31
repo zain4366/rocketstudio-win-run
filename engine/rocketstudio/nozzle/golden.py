@@ -1,4 +1,4 @@
-"""Golden-harness runners of the nozzle cases V-NOZ-01..03 (QA-01)."""
+"""Golden-harness runners of the nozzle cases V-NOZ-01..03 and, since T27, V-MOC-01..03 (QA-01)."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ import math
 from typing import Any
 
 from ..core.golden import Case
-from . import contour, flow
+from . import contour, flow, moc
 
 RT = 0.01
 
@@ -77,7 +77,54 @@ def run_altitude(case: Case, ctx: dict) -> dict:
                                                   "lambda_15deg": cone.divergence["factor"]}}], "reference": _ref(rows)}
 
 
+def run_minimum_length(case: Case, ctx: dict) -> dict:
+    d, tol = case.data["data"], case.data["tolerance"]
+    rel, exit_deg = float(tol["rel"]), float(tol["exit_angle_deg"])
+    rows, points = [], []
+    pm = d["prandtl_meyer"]
+    for m, want in pm["rows"]:
+        got = math.degrees(moc.prandtl_meyer(float(m), float(pm["gamma"])))
+        rows.append((f"Prandtl-Meyer angle at M {m:g}", abs(got - want), float(tol["angle_deg"])))
+        points.append({"key": f"angle M {m:g}", "values": {"angle_deg": got}})
+    for n in d["nozzles"]:
+        g, m = float(n["gamma"]), float(n["mach"])
+        for plane in (True, False):
+            w = moc.ideal(g, m, plane=plane)
+            name = f"{'plane' if plane else 'round'} gamma {g:g} M {m:g}"
+            area = w.lip if plane else w.lip ** 2
+            rows.append((f"{name} area ratio", abs(area / flow.area_ratio(m, g) - 1.0), rel))
+            rows.append((f"{name} exit angle (deg)", abs(math.degrees(float(w.turn[-1, 2]))), exit_deg))
+            points.append({"key": name, "values": {"area_ratio": area, "length": w.length, "throat_angle_deg": math.degrees(w.throat_angle), "cf_vac": w.thrust()}})
+    return {"points": points, "reference": _ref(rows)}
+
+
+def truncated_at(data: dict) -> dict[str, float]:
+    """A truncated ideal contour with the design Mach number, throat and length of a published nozzle: what its wall is at the exit."""
+    i = data["inputs"]
+    rt = float(i["throat_radius_m"])
+    w = moc.ideal(float(i["gamma"]), float(i["design_mach"]), arc_ratio=float(i["downstream_radius_ratio"]))
+    _, r, th, m = w.sample(float(i["length_m"]) / rt)[0]
+    return {"exit_radius_m": float(r) * rt, "exit_angle_deg": math.degrees(float(th)), "exit_wall_mach": float(m), "opening_angle_deg": math.degrees(w.throat_angle),
+            "steepest_angle_deg": math.degrees(w.steepest[1])}
+
+
+def run_truncated(case: Case, ctx: dict) -> dict:
+    d, tol = case.data["data"], case.data["tolerance"]
+    got, pub = truncated_at(d), d["published"]
+    rows = []
+    want_r = float(pub["exit_radius_m"]) if "exit_radius_m" in pub else float(d["inputs"]["throat_radius_m"]) * math.sqrt(float(pub["area_ratio"]))
+    rows.append(("exit radius", abs(got["exit_radius_m"] / want_r - 1.0), float(tol["exit_radius_rel"])))
+    if "exit_angle_deg" in pub:
+        rows.append(("exit angle (deg)", abs(got["exit_angle_deg"] - float(pub["exit_angle_deg"])), float(tol["exit_angle_deg"])))
+    if "exit_wall_mach" in pub:
+        rows.append(("wall Mach number at the exit", abs(got["exit_wall_mach"] / float(pub["exit_wall_mach"]) - 1.0), float(tol["exit_wall_mach_rel"])))
+    note = "".join(f"; not judged: {k} {v:g} published, {got[k]:.1f} here" for k, v in (d.get("not_judged") or {}).items())
+    return {"points": [{"key": "exit", "values": got}], "reference": _ref(rows, note)}
+
+
 def register_golden(register) -> None:
     register("nozzle_isentropic", run_isentropic)
     register("nozzle_rao_table", run_rao)
     register("nozzle_altitude", run_altitude)
+    register("moc_minimum_length", run_minimum_length)
+    register("moc_truncated_ideal", run_truncated)

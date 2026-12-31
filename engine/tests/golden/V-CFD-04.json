@@ -1,0 +1,16 @@
+{
+ "case": "V-CFD-04",
+ "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-30T17:03:56.955Z",
+ "tolerance_rel": 1e-09,
+ "engines": {},
+ "points": [
+  {
+   "key": "shock",
+   "values": {
+    "shock_x_m": 13.445464932302443,
+    "exit_mach": 0.2898720071332525,
+    "cd": 0.9998827514751395
+   }
+  }
+ ]
+}
