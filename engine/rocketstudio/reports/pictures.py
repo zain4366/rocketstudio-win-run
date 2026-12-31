@@ -7,6 +7,7 @@ in the light theme, as vectors, through svg() and drawing(). Everything is read 
     rocket(design, motors)     the side view (rocketstudio.design.scene, the same outlines as the Rocket Designer)
     solid(inputs)              case, grain segments with their cores, nozzle, of the project's solid motor
     hybrid(inputs)             tank, grain and nozzle of the project's hybrid motor
+    liquid(values)             injector, chamber, jacket and nozzle of the project's liquid engine, from its result
     catalogue(diameter, length)  the outline of a motor from a library, which gives no more than these two
 """
 
@@ -143,6 +144,37 @@ def hybrid(inputs: dict | None) -> dict | None:
         shapes.append(_shape("tank", [[x1 - Lt, -ro], [x1, -ro], [x1, ro], [x1 - Lt, ro]]))
         shapes.append(_shape("case", [[x1, 0.08 * ro], [-0.2 * ro, 0.08 * ro], [-0.2 * ro, -0.08 * ro], [x1, -0.08 * ro]]))
     return _finish("Motor section", shapes, "The tank is drawn as wide as the grain, with its volume." if V > 0 else "")
+
+
+def liquid(values: dict | None) -> dict | None:
+    """LIQ-04 (T26): the engine cut along its axis. The wall's contour is the engine's; the thickness of its wall is drawn, except a jacket's, which is to scale."""
+    c, ch, j = (values or {}).get("contour") or {}, (values or {}).get("chamber") or {}, ((values or {}).get("cooling") or {}).get("jacket") or {}
+    xs, rs = c.get("x_m") or [], c.get("r_m") or []
+    if len(xs) < 2 or len(xs) != len(rs):
+        return None
+    rc = _f(ch, "chamber_diameter_m") / 2 or max(rs)
+    x0, wall = xs[0], 0.06 * rc
+    g = j.get("geometry") or {}
+    lo, hi = sorted((_f(g, "x_from_m"), _f(g, "x_to_m")))
+    t, h = _f(g, "wall_m"), _f(g, "height_m")
+    shapes = []
+    for s in (1, -1):
+        inner = [[x - x0, s * r] for x, r in zip(xs, rs)]
+        if g:                                                           # liner and channels over the cooled length, the plain wall over the rest
+            k = next((i for i in range(1, len(xs)) if xs[i] >= hi), len(xs) - 1)
+            end = (hi, rs[k - 1] + (rs[k] - rs[k - 1]) * (hi - xs[k - 1]) / (xs[k] - xs[k - 1]))
+            cooled = [(x - x0, r) for x, r in [*((x, r) for x, r in zip(xs, rs) if lo - 1e-9 <= x < hi), end]]
+            if len(cooled) > 1:
+                shapes.append(_shape("tank", [[x, s * r] for x, r in cooled] + [[x, s * (r + t + h)] for x, r in reversed(cooled)]))
+            rest = [(x - x0, r) for x, r in [end, *((x, r) for x, r in zip(xs, rs) if x > hi)]]
+            if len(rest) > 1:
+                shapes.append(_shape("nozzle", [[x, s * r] for x, r in rest] + [[x, s * (r + wall)] for x, r in reversed(rest)]))
+        else:
+            shapes.append(_shape("nozzle", inner + [[x, s * (abs(y) + wall)] for x, y in reversed(inner)]))
+    top = rc + max(t + h, wall)
+    plate = max(_f((values or {}).get("dry_mass"), "injector_plate_m"), 0.02 * rc)
+    shapes.append(_shape("case", [[-2.0 * plate, -top], [0, -top], [0, top], [-2.0 * plate, top]]))
+    return _finish("Engine section", shapes, "Wall thickness outside the cooling jacket is drawn, not calculated." if g else "Wall thickness is drawn, not calculated.")
 
 
 def catalogue(diameter_m: Any, length_m: Any) -> dict | None:

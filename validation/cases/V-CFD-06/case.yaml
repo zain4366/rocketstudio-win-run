@@ -1,0 +1,24 @@
+{
+ "id": "V-CFD-06",
+ "title": "Expansion round a corner (Prandtl-Meyer)",
+ "kind": "cfd_corner",
+ "reference_status": "available",
+ "reference": "Ames Research Staff, NACA Report 1135 (1953): Prandtl-Meyer function",
+ "tolerance": {
+  "p_ratio": 0.01,
+  "mach": 0.01,
+  "fan": 0.02,
+  "source": "PLAN 8.19, frozen at T29"
+ },
+ "data": {
+  "gamma": 1.4,
+  "mach": 2.0,
+  "angle_deg": 10.0,
+  "length": 1.0,
+  "height": 0.8,
+  "cells": [
+   120,
+   72
+  ]
+ }
+}

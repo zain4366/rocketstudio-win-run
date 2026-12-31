@@ -12,7 +12,7 @@ const CHOICES = [
   { key: "simple", ic: "rocket", title: "Fly a commercial or generic motor (Simple)", text: "A starter rocket you can resize, a motor from the library, stability and apogee at once. Simple mode hides motor design and CFD." },
   { key: "solid", ic: "cylinder", title: "Design a solid motor", text: "Grains, ballistics, burnback and nozzle; then use your motor in a rocket." },
   { key: "hybrid", ic: "blend", title: "Design a hybrid", text: "Nitrous oxide feed, regression law and blowdown." },     // T20
-  { key: "liquid", ic: "droplet", title: "Design a liquid engine", text: "Chamber, injector, feed system and cooling screening.", disabled: "arrives in v1.0 (T26 and T27)" },
+  { key: "liquid", ic: "droplet", title: "Design a liquid engine", text: "Chamber, injector, feed system, cooling and pump cycles, from one target such as thrust." },     // T27
   { key: "ork", ic: "file", title: "Import an OpenRocket file", text: "Read an .ork file: parts, materials, overrides, motor configurations; motors found in your library are linked." },
   { key: "example", ic: "library", title: "Open example", text: "An L1-size sport rocket (55 mm, 38 mm mount) with the generic H motor: stability and apogee ready to explore." },
 ];
@@ -47,6 +47,12 @@ async function go(key) {
       location.hash = "#/hybrid";
       toast("info", "Next step: define the motor", { message: "Pick the feed, the regression law and the grain on the Define tab, then Simulate (or size it from targets)." });
       setLastAction("New project: design a hybrid motor");
+    } else if (key === "liquid") {                  // T27 (UX-L1)
+      if (!(await fresh("New liquid engine"))) return;
+      await setMode("full");
+      location.hash = "#/liquid";
+      toast("info", "Next step: start from an example engine", { message: "Pick one on the Define tab, or choose propellants, pressure and thrust yourself, then Solve." });
+      setLastAction("New project: design a liquid engine");
     } else if (key === "ork") {
       if (!(await fresh("Imported rocket"))) return;
       window.__rsNext = { page: "designer", step: "import" };

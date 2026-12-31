@@ -94,14 +94,14 @@ export const numEl = (value, kind) => num(value, kind);
 /** Message of a sidecar error with its fix. */
 export const errText = (e) => { const i = (e && e.info) || {}; return `${i.message || (e && e.message) || e}${i.why ? ` (${i.why})` : ""}${i.fix ? `. Fix: ${i.fix}` : ""}`; };
 
-/** An export button: POST `route` {kind}, toast with the saved path; disabled with a reason when `why` is set. */
-export function exportButton({ label, route, kind, id, why = null, onDone }) {
+/** An export button: POST `route` {kind} and what `more()` adds (T27), toast with the saved path; disabled with a reason when `why` is set. */
+export function exportButton({ label, route, kind, id, why = null, onDone, more }) {
   const b = h("button.btn.small.export-btn", { type: "button", id, dataset: { kind }, disabled: why ? true : null, "aria-disabled": why ? "true" : null }, icon("download"), label);
   if (why) b.title = why;
   b.addEventListener("click", async () => {
     b.disabled = true;
     try {
-      const r = await api.post(route, { kind });
+      const r = await api.post(route, { kind, ...(more ? more() : {}) });
       const { toast } = await import("../components/toast.js");
       toast("success", `${label} saved`, { message: r.path });
       if (onDone) onDone(r);

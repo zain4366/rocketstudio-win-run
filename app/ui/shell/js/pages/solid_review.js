@@ -191,7 +191,7 @@ export function reviewTab(ctx) {
       : h("p.small.muted", "No warnings from the solver."),
     h("button.btn.small", { type: "button", onclick: () => openDrawer("warnings", warningsPanel({ warnings: list.map((w) => ({ severity: "warning", what: w, why: "reported by the solid motor solver" })),
       methods: ["Quasi-steady 0-D chamber, burn rate a p^n by pressure range", "Ideal nozzle with the divergence factor and the entered efficiency"],
-      leftOut: ["flow inside the port (CFD, T29); the core Mach number is one-dimensional", "erosive burning correction (screening only)", "nozzle erosion"] })) }, icon("info"), "Warnings and basis"));
+      leftOut: ["the core Mach number is one-dimensional; the Port flow tab can work out the flow itself", "erosive burning correction (screening only)", "nozzle erosion"] })) }, icon("info"), "Warnings and basis"));
   }
 
   function renderTitle(v) {
