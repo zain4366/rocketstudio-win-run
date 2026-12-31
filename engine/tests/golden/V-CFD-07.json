@@ -1,0 +1,15 @@
+{
+ "case": "V-CFD-07",
+ "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-31T09:29:35.861Z",
+ "tolerance_rel": 1e-09,
+ "engines": {},
+ "points": [
+  {
+   "key": "cone",
+   "values": {
+    "surface_p_ratio": 1.564898380237342,
+    "shock_angle_deg": 33.95248760877874
+   }
+  }
+ ]
+}

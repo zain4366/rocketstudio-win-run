@@ -1,7 +1,7 @@
 {
  "source": "github-windows",
- "code_hash": "f4ef7f15013686c01c9961b4e99ad2906940f3ef5e0abe3ebbc73f6285851cf1",
- "date": "2026-12-24T23:33:20",
+ "code_hash": "1d1a6861be1f9a24d9993ec9329c7c3bbf63a492a1146713284364832ec23b8a",
+ "date": "2026-12-25T04:04:22",
  "airbrakes": {
   "case": "V-FLT-30",
   "apogee_agl_m": 3013.4282127548704,
@@ -1167,14 +1167,14 @@
   }
  },
  "ci": {
-  "run_id": "51686509405",
+  "run_id": "51721134318",
   "run_attempt": "1",
   "job": "measure",
-  "commit": "884ecdd9df7543964e9011a1e4cb2495c233016e",
+  "commit": "1794e1d097a6f49abc3966c1401af4e7e4af9e4e",
   "image": "win25-vs2026",
   "image_version": "20261213.340.1",
   "os": "Windows-2025Server-10.0.26100-SP0",
-  "processor": "Intel64 Family 6 Model 207 Stepping 2, GenuineIntel",
+  "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
   "cpus": 4,
   "maths_code_path": "Haswell"
  }

@@ -1,0 +1,60 @@
+{
+ "case": "V-LIQ-07",
+ "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-30T10:12:29.503Z",
+ "tolerance_rel": 1e-09,
+ "engines": {},
+ "points": [
+  {
+   "key": "modes 1",
+   "values": {
+    "1L": 1333.3333333333333,
+    "1T": 2344.2679995279464,
+    "1R": 4878.679565066018
+   }
+  },
+  {
+   "key": "modes 2",
+   "values": {
+    "1L": 2578.125,
+    "1T": 3705.021263621754,
+    "1R": 7710.556783868707
+   }
+  },
+  {
+   "key": "chug 1.1",
+   "values": {
+    "dead_over_residence": 5.917835662645302
+   }
+  },
+  {
+   "key": "chug 1.5",
+   "values": {
+    "dead_over_residence": 2.057651203961541
+   }
+  },
+  {
+   "key": "chug 2",
+   "values": {
+    "dead_over_residence": 1.209199576156152
+   }
+  },
+  {
+   "key": "chug 3",
+   "values": {
+    "dead_over_residence": 0.6755108588561416
+   }
+  },
+  {
+   "key": "chug 4",
+   "values": {
+    "dead_over_residence": 0.47081962893603235
+   }
+  },
+  {
+   "key": "chug 6",
+   "values": {
+    "dead_over_residence": 0.2938169311003328
+   }
+  }
+ ]
+}
