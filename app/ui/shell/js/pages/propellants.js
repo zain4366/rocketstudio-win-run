@@ -436,7 +436,7 @@ export function propellantsPage(id, p) {
     const own = ((S.view && S.view.warnings) || []).map((w) => ({ severity: "warning", what: w, why: "reported by the data source" }));
     const warn = [...own, ...stale];
     stateRow.append(pageWarnings(id, warn.length, () => openDrawer("warnings", warningsPanel({ warnings: warn,
-      methods: [S.view && S.view.source ? `Data source: ${S.view.source.label}` : "NASA CEA (Gordon & McBride, NASA RP-1311), else embedded tables, else a screening estimate (PRP-06)",
+      methods: [S.view && S.view.source ? `Data source: ${S.view.source.label}` : "NASA CEA (Gordon & McBride, NASA RP-1311), else embedded tables, else a screening estimate",
         "Solve states from the stale graph (input hashes)"],
       leftOut: ["combustion efficiency", "finite-rate chemistry", "nozzle contour (see the loss build-up for delivered performance)"] }))));
     frame.el.querySelector(".results").classList.toggle("stale", s === "stale" && S.tab === "Point");

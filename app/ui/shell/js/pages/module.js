@@ -138,7 +138,7 @@ export function modulePage(id, p) {
     if (s) stateRow.append(stateBadge(s));
     const warn = (st && (p.modules || []).flatMap((m) => ((st.modules[m] || {}).why || []).map((w) => ({ severity: "note", what: `${m}: ${w}`, why: "the stale graph compares the inputs a result used with the inputs now" })))) || [];
     stateRow.append(pageWarnings(id, warn.length, () => openDrawer("warnings", warningsPanel({ warnings: warn,
-      methods: ["Solve states from the T5 stale graph (input hashes)"], leftOut: [`${p.title} solver (built in ${p.task})`] }))));
+      methods: ["Solve states from the hashes of each page's inputs"], leftOut: [`${p.title} solver (built in ${p.task})`] }))));
     frame.el.querySelector(".results").classList.toggle("stale", s === "stale");
     kpis.forEach((k) => k.update({ stale: s === "stale" }));
     bannerHost.replaceChildren();

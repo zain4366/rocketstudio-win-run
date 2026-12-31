@@ -76,6 +76,13 @@ class EchoHandler:
             time.sleep(float(args.get("dt", 0.0)))
         return {"done": True}
 
+    def op_pipeline_rerun(self, args):
+        return pipeline_rerun(args, getattr(self, "_emit", None))
+
+    def op_replay_attitude(self, args):
+        from rocketstudio.flight import replay
+        return replay.attitude(args)
+
     def op_pipeline_solve(self, args):
         return pipeline_solve(args, getattr(self, "_emit", None))
 
@@ -134,6 +141,13 @@ class ThermoHandler:
         return {"summary": r.summary(), "warnings": list(r.warnings), "solve_time_s": r.solve_time_s,
                 "fresh": bool(args.get("fresh")), "cea_data_dir": self.thermo.cea_data_dir()}
 
+    def op_pipeline_rerun(self, args):
+        return pipeline_rerun(args, getattr(self, "_emit", None))
+
+    def op_replay_attitude(self, args):
+        from rocketstudio.flight import replay
+        return replay.attitude(args)
+
     def op_pipeline_solve(self, args):
         return pipeline_solve(args, getattr(self, "_emit", None))
 
@@ -163,6 +177,13 @@ class ThermoTablesHandler:
             com = dict(args["common"], options={})
             rows.extend(sweep.solve_chunk(com, [pt], self.SOURCES, args.get("custom")))
         return rows
+
+    def op_pipeline_rerun(self, args):
+        return pipeline_rerun(args, getattr(self, "_emit", None))
+
+    def op_replay_attitude(self, args):
+        from rocketstudio.flight import replay
+        return replay.attitude(args)
 
     def op_pipeline_solve(self, args):
         return pipeline_solve(dict(args, settings={"thermo_sources": list(self.SOURCES)}), getattr(self, "_emit", None))
@@ -202,6 +223,9 @@ def pipeline_solve(args: dict, emit, job_ctx=None) -> dict:
     ctx = job_ctx if job_ctx is not None else _WorkerJobContext(emit)
     st = args.get("store")
     store = RunStore() if st == "default" else (RunStore(st) if st else None)
+    if store is not None:
+        from rocketstudio.cfd_host.frames import FOLDER
+        ctx.frames_folder = store.path.parent / FOLDER                     # T31: where a sudden start keeps its pictures in time
     outs = []
     try:
         order = pipeline.plan(proj, module)
@@ -222,6 +246,14 @@ def pipeline_solve(args: dict, emit, job_ctx=None) -> dict:
             "states": state.statuses(proj)}
 
 
+def pipeline_rerun(args: dict, emit) -> dict:
+    """T31 (EXP-03): a stored case once more in this worker, compared with what is stored."""
+    from rocketstudio.core import pipeline
+    from rocketstudio.core.store import RunStore
+    with RunStore(str(args["store"])) as store:
+        return pipeline.rerun(store, int(args["run"]), ctx=_WorkerJobContext(emit))
+
+
 class FlightHandler:
     """RocketPy 6-DOF with SciPy and netCDF4 loaded (the T2 prompt's package list)."""
 
@@ -236,6 +268,13 @@ class FlightHandler:
 
     def op_calisto_example(self, args):
         return self.examples.calisto_example()
+
+    def op_pipeline_rerun(self, args):
+        return pipeline_rerun(args, getattr(self, "_emit", None))
+
+    def op_replay_attitude(self, args):
+        from rocketstudio.flight import replay
+        return replay.attitude(args)
 
     def op_pipeline_solve(self, args):
         """T15: the pipeline in the flight worker (RocketPy is warm here); FLT-01 runs."""

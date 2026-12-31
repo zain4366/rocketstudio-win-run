@@ -17,6 +17,9 @@ Reported without a threshold, with the reason (WCAG 2.2 exemptions, not a loosen
   border on every background          decorative separator between areas that already differ in
                                       fill; every interactive boundary uses border-strong (1.4.11)
 
+T32 (ADR-036) asks for more of the two high-contrast themes (text >= 7, lines >= 4.5) and also gates the colours of drawings and fluids (check()'s text_min, line_min and
+extra); the limits above stay what this script itself and verify_T6 to verify_T31 ask for.
+
 Usage: python tools/contrast_check.py [--json out.json] [--css path]
 Exit 0 and "contrast_check: PASS" only if every gated pair meets its threshold in every theme and
 accent; the lowest text pair and the lowest line pair are printed either way.
@@ -47,6 +50,7 @@ REPORTED = {"text-disabled": BACKGROUNDS_TEXT, "border": BACKGROUNDS_LINE}
 BLOCK = re.compile(r"(:root[^{]*)\{([^}]*)\}", re.S)
 SEL = re.compile(r'\[data-(theme|accent)="([a-z-]+)"\]')
 DECL = re.compile(r"--([a-z0-9-]+)\s*:\s*(#[0-9a-fA-F]{6})\s*;")
+MIX = re.compile(r"--([a-z0-9-]+)\s*:\s*(color-mix\(in srgb, var\(--([a-z0-9-]+)\) (\d+)%, var\(--([a-z0-9-]+)\)\)|var\(--([a-z0-9-]+)\))\s*;")
 
 
 def parse_tokens(text: str) -> dict:
@@ -85,14 +89,37 @@ def resolved(tokens: dict, theme: str, accent: str) -> dict:
     return base
 
 
-def check(tokens: dict) -> dict:
+def parse_shared(text: str) -> tuple[dict, dict]:
+    """The colours that every theme shares, in plain :root blocks: {token: '#rrggbb'} and {token: (a, share of a, b)} for those mixed from other tokens."""
+    text, plain, mixed = re.sub(r"/\*.*?\*/", "", text, flags=re.S), {}, {}
+    for sel, body in BLOCK.findall(text):
+        attrs = dict(SEL.findall(sel))
+        if not attrs:
+            plain.update({k: v.upper() for k, v in DECL.findall(body)})
+            mixed.update({k: (a, int(n) / 100, b) if a else (same, 1.0, same) for k, _, a, n, b, same in MIX.findall(body)})
+    return plain, mixed
+
+
+def mixed_colour(t: dict, mixed: dict, name: str) -> str | None:
+    """A token's colour with its mixture worked out, as the browser does it (in sRGB)."""
+    if name in t or name not in mixed:
+        return t.get(name)
+    a, k, b = mixed[name]
+    p, q = mixed_colour(t, mixed, a), mixed_colour(t, mixed, b)
+    return None if p is None or q is None else "#" + "".join(f"{round(int(p[i:i + 2], 16) * k + int(q[i:i + 2], 16) * (1 - k)):02X}" for i in (1, 3, 5))
+
+
+def check(tokens: dict, text_min: dict | None = None, line_min: dict | None = None, extra: tuple = (), css: str = "") -> dict:
     rows, missing = [], []
+    plain, mixed = parse_shared(css or CSS.read_text(encoding="utf-8")) if extra else ({}, {})
     for theme in THEMES:
         if (theme, None) not in tokens:
             missing.append(f"theme {theme}")
             continue
         for accent in ACCENTS:
-            t = resolved(tokens, theme, accent)
+            t = {**plain, **resolved(tokens, theme, accent)}
+            t.update({k: c for k in extra if (c := mixed_colour(t, mixed, k))})
+            text, line = (text_min or {}).get(theme, TEXT_MIN), (line_min or {}).get(theme, LINE_MIN)
             if accent != "blue" and (theme, accent) not in tokens:
                 missing.append(f"accent {accent} in {theme}")
 
@@ -107,12 +134,12 @@ def check(tokens: dict) -> dict:
 
             for fg in TEXT_TOKENS:
                 for bg in BACKGROUNDS_TEXT:
-                    add(fg, bg, "text", TEXT_MIN)
+                    add(fg, bg, "text", text)
             for bg in ("accent", "accent-hover"):
-                add("on-accent", bg, "text", TEXT_MIN)
-            for fg in LINE_TOKENS:
+                add("on-accent", bg, "text", text)
+            for fg in (*LINE_TOKENS, *extra):
                 for bg in BACKGROUNDS_LINE:
-                    add(fg, bg, "line", LINE_MIN)
+                    add(fg, bg, "line", line)
             for fg, bgs in REPORTED.items():
                 for bg in bgs:
                     add(fg, bg, "reported", None)

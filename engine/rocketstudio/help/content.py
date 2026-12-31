@@ -55,11 +55,14 @@ def calculations() -> list[dict]:
 
 def index() -> dict:
     """The help's table of contents and its search index (titles, glossary terms, methods text)."""
-    pages = [{"id": f"methods/{p['module']}", "title": p["title"], "module": p["module"]} for p in methods_pages()]
+    pages = [{"id": f"methods/{p['module']}", "title": p["title"], "module": p["module"], "covers": p.get("covers") or []} for p in methods_pages()]
     words = []
     for p in methods_pages():
         txt = " ".join(str(b.get("text") or b.get("where") or "") for b in p["blocks"])
         words.append({"id": f"methods/{p['module']}", "title": p["title"], "text": txt})
     for t in glossary():
         words.append({"id": f"glossary/{t['term']}", "title": t["term"], "text": f"{t.get('name', '')} {t.get('text', '')}"})
+    for g in _load("guide.json")["pages"]:                                         # T32: the guides, found by any word in them
+        title = next((p["title"] for p in _load("search.json")["pages"] if p["id"] == g["page"]), g["page"])
+        words.append({"id": f"guide/{g['page']}", "title": f"Guide: {title}", "text": " ".join([g["what"], *g["steps"], *g["tabs"], *g["tabs"].values(), g["read"], g["limits"]])})
     return {"methods": pages, "glossary_terms": len(glossary()), "references": len(bibliography()), "search": words}

@@ -32,7 +32,7 @@ export function drawingsTab(ctx) {
     }
     const files = figureFrame("Motor files", null, "hybrid-files");
     files.body.append(h("div.export-row", v.files.map((f) => exportButton({ label: f.label, route: "/v1/hybrid/export", kind: f.kind, id: `hybrid-export-${f.kind}`, why: block }))),
-      h("p.small.muted", "RASP .eng and RockSim .rse carry the thrust curve for flight simulators (the Flight page reads them); the .csv holds every channel in SI. Written by the SOL-10 writers; their comments name the motor hybrid. The result is ESTIMATE."),
+      h("p.small.muted", "RASP .eng and RockSim .rse carry the thrust curve for flight simulators (the Flight page reads them); the .csv holds every channel in SI. Written as the Solid Motor page writes them; their comments name the motor hybrid. The result is ESTIMATE."),
       block ? h("p.small.muted", icon("info"), ` ${block}.`) : "");            // not null: the browser's append writes it out as "null"
     items.push(files.el);
     sheet.replaceChildren(...items);

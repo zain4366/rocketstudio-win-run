@@ -51,7 +51,7 @@ export function certPage(id, p) {
   inputsHost.append(guideHost, card({ title: "Organisation and level (CE1)", collapsible: false, body: [pickHost] }),
     card({ title: "Class limits for this level (editable)", body: [limHost] }), card({ title: "Rules file", body: [srcHost] }));
   const kpis = h("div.kpi-row.sheet-kpis", { id: "cert-kpis" });
-  const checkFig = figure("Motor class against the level (CERT-01)");
+  const checkFig = figure("Motor class against the level");
   const listFig = figure("What this level usually needs (CE2)");
   sheets.Level.append(kpis, checkFig.el);
   sheets.Checklist.append(listFig.el);

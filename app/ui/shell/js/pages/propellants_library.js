@@ -2,7 +2,7 @@
 // record, an inspector with properties and source, and the custom propellant and ingredient
 // forms. Custom records go to a library file that can be exported, shared and imported.
 // Performance data only: the sidecar refuses any formulation or manufacturing field.
-import { h, icon } from "../dom.js";
+import { h, icon, plainWords } from "../dom.js";
 import { card } from "../components/card.js";
 import { numberInput, segmented } from "../components/inputs.js";
 import { inspector } from "../components/feedback.js";
@@ -28,15 +28,15 @@ export function libraryTab({ sheet, getLib, reload, use }) {
   function allRows(lib) {
     const rows = [];
     for (const l of lib.liquids) rows.push({ id: l.id, name: l.name, kind: `liquid ${l.role}`, oxidizer: l.role === "oxidizer" ? comps(l.components) : "—",
-      fuel: l.role === "fuel" ? comps(l.components) : "—", of: null, status: "available", origin: "bundled", source: l.source, rec: l, group: "liquid" });
+      fuel: l.role === "fuel" ? comps(l.components) : "—", of: null, status: "available", origin: "bundled", source: plainWords(l.source), rec: l, group: "liquid" });
     for (const [g, kind] of [["hybrid_pairs", "hybrid pair"], ["solids", "solid"]]) {
       for (const r of lib[g]) rows.push({ id: r.id, name: r.name, kind, oxidizer: comps(r.oxidizer), fuel: comps(r.fuel), of: r.of_default,
-        status: r.status === "unavailable" ? "unavailable" : "available", origin: "bundled", source: r.source, rec: { ...r, kind: g === "solids" ? "solid" : "hybrid", bundled: true }, group: g });
+        status: r.status === "unavailable" ? "unavailable" : "available", origin: "bundled", source: plainWords(r.source), rec: { ...r, kind: g === "solids" ? "solid" : "hybrid", bundled: true }, group: g });
     }
     for (const r of lib.custom.propellants) rows.push({ id: r.id, name: r.name, kind: `custom ${r.kind}`, oxidizer: comps(r.oxidizer), fuel: r.reference_performance && !r.cea ? "reference performance" : comps(r.fuel),
       of: r.of_default, status: "available", origin: "custom", source: r.source, rec: { ...r, bundled: false }, group: "custom" });
     for (const i of lib.ingredients) rows.push({ id: i.id, name: i.name, kind: "ingredient", oxidizer: "—", fuel: "—", of: null, status: i.status === "unresolved" ? "unresolved" : "available",
-      origin: (lib.custom.ingredients || []).some((c) => c.id === i.id) ? "custom" : "bundled", source: i.source, rec: i, group: "ingredient" });
+      origin: (lib.custom.ingredients || []).some((c) => c.id === i.id) ? "custom" : "bundled", source: plainWords(i.source), rec: i, group: "ingredient" });
     return rows;
   }
 
@@ -59,7 +59,7 @@ export function libraryTab({ sheet, getLib, reload, use }) {
       if (r.reference_performance) props.push(["Reference performance", `Tc ${r.reference_performance.Tc_K} K, M ${r.reference_performance.M_kg_mol} kg/mol, γ ${r.reference_performance.gamma} at ${r.reference_performance.pc_Pa} Pa`]);
     }
     if (row.status !== "available") props.push(["Status", `${row.status}${r.reason ? `: ${r.reason}` : ""}`]);
-    if (r.note) props.push(["Note", r.note]);
+    if (r.note) props.push(["Note", plainWords(r.note)]);
     props.push(["Source", row.source]);
     const actions = [];
     if (row.group === "solids" || row.group === "custom") actions.push(h("button.btn.small", { type: "button", id: "lib-use", onclick: () => use(r) }, icon("play"), "Use on the Point tab"));
@@ -74,7 +74,7 @@ export function libraryTab({ sheet, getLib, reload, use }) {
   function render() {
     const lib = getLib();
     if (!lib) return;
-    ruleHost.replaceChildren(banner("info", lib.rule));
+    ruleHost.replaceChildren(banner("info", plainWords(lib.rule)));
     if (lib.custom_problem) ruleHost.append(banner("error", `Your custom library file could not be read: ${lib.custom_problem.message}${lib.custom_problem.why ? ` (${lib.custom_problem.why})` : ""}`));
     S.rows = allRows(lib);
     if (S.selected) S.selected = S.rows.find((r) => r.id === S.selected.id && r.group === S.selected.group) || null;
@@ -190,7 +190,7 @@ export function libraryTab({ sheet, getLib, reload, use }) {
           catch (e) { toastError("Export failed", e); }
         } }, icon("download"), "Export library file"),
         h("button.btn", { type: "button", id: "lib-import", onclick: () => file.click() }, icon("folder-open"), "Import…"), file),
-      h("p.small.muted.mono", lib ? lib.custom_file : "")] });
+      h("p.small.muted.mono.path", lib ? lib.custom_file : "")] });
   }
 
   return { render, inputCards: () => [propellantForm(), ingredientForm(), shareCard()], state: S };

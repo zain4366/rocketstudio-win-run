@@ -61,8 +61,8 @@ export function hybridPage(id, p) {
     const own = S.warnings.map((w) => ({ severity: "warning", what: w, why: "reported by the hybrid motor solver" }));
     const warn = [...own, ...stale];
     stateRow.append(pageWarnings(id, warn.length, () => openDrawer("warnings", warningsPanel({ warnings: warn,
-      methods: ["Regression r = a Gox^n, one circular port (HYB-03)", "Quasi-steady chamber, thermochemistry from the NASA CEA O/F x Pc grid (HYB-04)",
-        "Self-pressurising N2O tank in equilibrium, vapour phase after liquid run-out (HYB-02)", "Dyer injector with SPI and HEM beside it (HYB-08)"],
+      methods: ["Regression r = a Gox^n, one circular port", "Quasi-steady chamber, thermochemistry from the NASA CEA O/F x Pc grid",
+        "Self-pressurising N2O tank in equilibrium, vapour phase after liquid run-out", "Dyer injector with SPI and HEM beside it"],
       leftOut: ((S.review && S.review.values && S.review.values.effects_left_out) || []) }))));
     frame.el.querySelector(".results").classList.toggle("stale", s === "stale" && S.tab !== "Define");
   }

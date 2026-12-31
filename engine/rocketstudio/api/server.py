@@ -240,6 +240,8 @@ class Sidecar:
         from . import t30
         self.opt_worker = self.opt_live = self.opt_applied = None                    # T30: the optimiser's own engine process (t30.OptWorker)
         self.job_kinds.update(t30.job_kinds(self))                                   # T30: opt.run
+        from . import t31
+        self.job_kinds.update(t31.job_kinds(self))                                   # T31: explorer.rerun
         from ..core.autosave import Autosave
         self.autosave = Autosave(self.session, self.user_dir)                        # T25 (SH-08): serve() starts it
         self.agent = None                                                            # T25 (API-04): the agent server while it is switched on (api/t25.py)
@@ -649,6 +651,11 @@ class Handler(BaseHTTPRequestHandler):
             from . import t23                    # T23: downloads into the environment, sites, map file, table, comparison, logs, sensors
             if t23.handle(self, method, path):
                 return None
+        from . import t31                        # T31: the Explorer, the replay, videos, the frames of a sudden start
+        if path.startswith(t31.PREFIXES):
+            if t31.handle(self, method, path, q):
+                return None
+            return self._err(404, "NOT_FOUND", f"no route {path}")
         if path.startswith("/v1/flight/") and path not in ENGINE_ROUTES:
             from . import t15
             t15.handle(self, method, path)
@@ -667,6 +674,10 @@ class Handler(BaseHTTPRequestHandler):
             if t18.handle(self, method, path, q):
                 return None
             return self._err(404, "NOT_FOUND", f"no route {path}")
+        from . import t32                        # T32: the guide of every page, the words behind F1, the tour and the evaluation
+        if path in t32.ROUTES:
+            t32.handle(self, method, path, q)
+            return None
         from . import t25                        # T25: Home, Settings, search, autosave, plugins, the agent server, packs, FMEA, IREC checks
         if path.startswith(t25.PREFIXES):
             t25.handle(self, method, path, q)

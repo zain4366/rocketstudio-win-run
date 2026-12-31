@@ -65,7 +65,7 @@ function interp(ts, ys, t) {
 }
 
 function axes(ctx, X0, Y0, W, H, xr, yr, xLabel, yLabel) {
-  const muted = cssVar("--text-muted"), grid = cssVar("--border");
+  const muted = cssVar("--text-muted"), grid = cssVar("--plot-grid");
   ctx.strokeStyle = grid; ctx.fillStyle = muted; ctx.lineWidth = 1;
   let sx = niceStep(xr[1] - xr[0]);
   const sy = niceStep(yr[1] - yr[0]), wide = ctx.measureText(fmt(xr[1], 4)).width + 10;
@@ -139,7 +139,7 @@ export function groundView({ id, result, small = false, height, overlay = null, 
     const s = (Math.min(w, hh) / 2 - 14) / ext;                                // m -> px
     const P = (x, y) => [cx + x * s, cy - y * s];
     toM = (px, py) => [(px - cx) / s, (cy - py) / s];
-    const muted = cssVar("--text-muted"), grid = cssVar("--border"), strong = cssVar("--border-strong");
+    const muted = cssVar("--text-muted"), grid = cssVar("--plot-grid"), strong = cssVar("--border-strong");
     ctx.strokeStyle = grid; ctx.lineWidth = 1;
     const step = g.ring_step_m;
     for (let x = -Math.floor(ext / step) * step; x <= ext; x += step) {

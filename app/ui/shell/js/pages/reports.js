@@ -166,7 +166,7 @@ export function reportsPage(id, p) {
     badgeHost.append(stateBadge(st));
     const warn = [...(s.stale || []).map((m) => ({ severity: "warning", what: `${m.title} is stale: ${(m.why || []).join("; ") || "its inputs changed"}` })),
       ...(s.unsolved || []).map((m) => ({ severity: "note", what: `${m.title} is not solved` }))];
-    badgeHost.append(pageWarnings(id, warn.length, () => openDrawer("warnings", warningsPanel({ warnings: warn, methods: ["Reports read the solved results (ADR-017)"] }))));
+    badgeHost.append(pageWarnings(id, warn.length, () => openDrawer("warnings", warningsPanel({ warnings: warn, methods: ["Reports read the solved results"] }))));
     put(statusHost, 
       (s.stale || []).length ? note("warning", `Stale: ${(s.stale || []).map((m) => m.title).join(", ")} changed since solved. The report says so on its first page; solve again first.`, "rp-stale") : null,
       h("div.rp-meta.small.muted", { id: "rp-meta" }, `${r.title}: ${r.pages} page${r.pages === 1 ? "" : "s"}, ${(r.doc.numbers || []).length} numbers, built in ${Math.round(r.build_ms)} ms. `,

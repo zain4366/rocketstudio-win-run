@@ -1,4 +1,4 @@
-"""The checks of tasks 1 to 30 that need Windows, on GitHub's own machines: every measurement that verify_T2 to verify_T30 read and that the laptop
+"""The checks of tasks 1 to 32 that need Windows, on GitHub's own machines: every measurement that verify_T2 to verify_T32 read and that the laptop
 did not make on this code, the installer build, the page runs in the installed app, the network captures, the first launch, the clean install and
 the unit suite. Called by tools/ci/public/win-check.yml in the public repository the owner made for these jobs (ADR-023).
 
@@ -43,7 +43,7 @@ STAGES = {"3": ("env", "analytic", "validation", "set", "timing", "report"), "5"
           "9": ("env", "engine"), "10": ("env", "engine"), "11": ("env", "engine", "compare"), "12": ("env", "engine", "compare"), "13": ("env", "engine"),
           "14": ("env", "engine"), "15": ("env", "engine"), "16": ("env", "engine"), "17": ("env", "fixtures", "engine"), "18": ("env", "engine", "upstream"),
           "19": ("env", "golden", "engine"), "20": ("env", "engine"), "21": ("env", "golden", "engine"), "22": ("env", "engine"), "23": ("env",), "24": ("env",), "25": ("env",),
-          "21a": ("env",), "23a": ("env",), "24a": ("env",), "26": ("env",), "27": ("env",), "28": ("env",), "28n": ("env",), "29": ("env",), "29p": ("env",), "30": ("env",)}
+          "21a": ("env",), "23a": ("env",), "24a": ("env",), "26": ("env",), "27": ("env",), "28": ("env",), "28n": ("env",), "29": ("env",), "29p": ("env",), "30": ("env",), "32": ("env",), "32g": ()}
 T2_FOLDER = Path(r"D:\rocket\install\T2")          # where run_T2.ps1's own stages install the app and look for it
 T24_PARTS = ("roundtrip", "fidelity", "hostile", "meshes", "scene3d", "fin_files", "templates", "aids", "clusters", "budgets", "bom", "stale", "api")
 NOTEBOOK = "engine/requirements-notebook.txt"          # T25 (API-02): pandas, for the tests and T25's measurement; never in the build's environment
@@ -66,7 +66,7 @@ def dawn(j: C.Job) -> dict:
 
 def label(j: C.Job) -> None:
     """This machine's own label for every task, and T21 at the laptop's sizes."""
-    j.env.update({f"ROCKET_T{n}_SOURCE": M.GITHUB["laptop"] for n in (*range(8, 31), "21A", "23A", "24A")}, ROCKET_T21_FULL="1",
+    j.env.update({f"ROCKET_T{n}_SOURCE": M.GITHUB["laptop"] for n in (*range(8, 33), "21A", "23A", "24A")}, ROCKET_T21_FULL="1",
                  PYTHONFAULTHANDLER="1")          # a crash of Python itself names its place in the step's log
 
 
@@ -177,6 +177,14 @@ def measure(j: C.Job, tasks: list[str]) -> None:
             j.python("T29_flow", ["tools/run_T29.py", "flow", *T29_FLOWS], 110, env=dawn(j) | {"ROCKET_T29_AT_ONCE": "2"})
         if t == "30":          # its times are printed, not judged, but for the sensitivity table's, which is measured alone at the end
             j.python("T30_engine", ["tools/run_T30.py", "engine"], 80, env={"ROCKET_BEFORE_ENGINE": str(ROOT / "before" / "T30.tar")})
+        if t == "32g":          # the stored results of the examples that have none yet (QA-01: once, on Windows, with the real engines), then all of them solved again
+            j.python("T32_seed", ["tools/t32/goldens.py", "seed"], 15)
+            new = ROOT / "results/T32/goldens"
+            new.mkdir(parents=True, exist_ok=True)
+            for f in (ROOT / "examples/goldens").glob("*.json"):
+                if f.stat().st_mtime >= START:
+                    shutil.copyfile(f, new / f.name)
+            j.python("T32_goldens", ["tools/t32/goldens.py", "compare"], 15, ("pip", "T32_seed"))
         if t == "29p":          # the motors' ports two at a time, then the time estimates with nothing beside them
             j.python("T29_ports", ["tools/run_T29.py", "flow", "ports"], 110, env=dawn(j) | {"ROCKET_T29_AT_ONCE": "2"})
             j.python("T29_time", ["tools/run_T29.py", "flow", "time_estimate"], 60, env=dawn(j) | {"ROCKET_T29_AT_ONCE": "1"})

@@ -10,6 +10,8 @@ import { picture, markLegend } from "../components/picture.js";
 import { contextMenu } from "../components/context_menu.js";
 import { toast, toastError } from "../components/toast.js";
 import { shell, setLastAction } from "../shell.js";
+import * as prefState from "../prefs.js";
+import { answered, offer } from "../guided.js";
 import { project, onProject, openDemo, openExample, openRecent, pageState, STATE_TEXT } from "../project.js";
 
 // The order is real: a motor feeds the rocket, the rocket feeds the flight, the flight feeds fly day, and a change upstream marks
@@ -122,8 +124,10 @@ export function homePage() {
       : [h("li.muted", "No recent projects yet. Projects you open from a file or save appear here.")]));
   }
 
+  const welcome = h("div", { id: "home-offer" });            // T32 (SH-11): the tour, offered until it is answered
   const el = h("div.home",
     hero,
+    welcome,
     h("section.project-strip", { "aria-label": "Project" },
       h("div.project-head",
         h("div.project-ident", name, meta),
@@ -183,6 +187,8 @@ export function homePage() {
   }
 
   function render() {
+    const ask = prefState.stored && !answered();
+    if (ask !== !!welcome.firstChild) welcome.replaceChildren(...(ask ? [offer()] : []));
     const st = project.status, mode = (st && st.mode) || "full", mods = (st && st.modules) || {};
     name.textContent = (st && st.name) || "Untitled";
     redraw(meta, st ? [st.path, st.dirty, mode, st.revision] : null, () => (st ? [["File", st.path || "not saved yet"], ["Changes", st.dirty ? "unsaved" : "saved"],

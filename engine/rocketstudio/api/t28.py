@@ -9,10 +9,10 @@ Routes
   POST /v1/cfd/finish        the finished field as one block of bytes: the engine judges it and stores the result
   GET  /v1/cfd/mesh          the corners of the cells of the last result, as one block of bytes
   GET  /v1/cfd/field?name=   one quantity in every cell, as one block of bytes
-  POST /v1/cfd/probe         {x_m, r_m}
-  POST /v1/cfd/line          {from: [x, r], to: [x, r], points?, save?}: every quantity along a line; with `save` as a CSV file
+  POST /v1/cfd/probe         {x_m, r_m, frame?}; frame: a picture of a sudden start (T31, api/t31_frames.py), else the end of the run
+  POST /v1/cfd/line          {from: [x, r], to: [x, r], points?, save?, frame?}: every quantity along a line; with `save` as a CSV file
   POST /v1/cfd/streamlines   {count?}
-  POST /v1/cfd/vtk           {}: a VTK file for ParaView, in the export folder
+  POST /v1/cfd/vtk           {frame?}: a VTK file for ParaView, in the export folder
   POST /v1/cfd/picture?name= the page's PNG, into the export folder
   POST /v1/cfd/rate          {adapter, cells, model, plume?, watch?, ms_per_iteration}: how fast this card is
 Solving without a graphics card: POST /v1/project/solve {module: "cfd"}, up to the coarse mesh."""
@@ -312,7 +312,7 @@ def case(sc: Any, body: dict) -> bytes:
     from ..cfd_host import case as C
     from ..cfd_host import module as cm
     from ..core.modules import ModuleError
-    from . import t29
+    from . import t29, t31_frames
     timing = bool(body.get("timing"))
     if not timing:
         refresh_gas(sc)
@@ -334,13 +334,18 @@ def case(sc: Any, body: dict) -> bytes:
     head = C.header(c)
     st = _state(sc)
     if not timing:
+        frames = t31_frames.begin(sc, c)                                     # T31: a sudden start's pictures in time; None for a steady flow
         with _lock:
             key = f"case-{st['next']}"
             st["next"] += 1
-            st["cases"][key] = {"case": c, "conditions": k, "document": sc.session.document(photos=False), "inputs": i, "opened": getattr(sc.session, "opened", 0), "points": []}
-            for old in list(st["cases"])[:-PENDING]:
-                del st["cases"][old]
+            st["cases"][key] = {"case": c, "conditions": k, "document": sc.session.document(photos=False), "inputs": i, "opened": getattr(sc.session, "opened", 0), "points": [], "frames": frames}
+            old = [st["cases"].pop(k) for k in list(st["cases"])[:-PENDING]]
+        for o in old:
+            if o["frames"]:
+                o["frames"].drop()
         head["id"] = key
+        if frames:
+            head["frames"] = frames.wanted
     head["spec"] = c.mesh.spec
     head["rules"] = {"cap": i.max_iterations, "orders": i.orders, "expected": e["time"]["each"]}
     if c.watch == "body":
@@ -393,12 +398,12 @@ def received(sc: Any, raw: bytes) -> tuple[dict, str, dict, Any, list, dict]:
 def finish(sc: Any, raw: bytes) -> dict:
     """The field of a case handed out before. The project is solved with the inputs the case was made from, so a change made meanwhile shows as outdated."""
     from ..core import pipeline
-    from ..core.store import RunStore
+    from .t31 import history
     from ..io import project_file
     from . import t29
     head, key, got, U, hist, solver = received(sc, raw)
     c, stopped = got["case"], bool(head.get("stopped"))
-    done = t29.finished(got, U, hist, stopped, solver) if got["inputs"].geometry_source == "design" else {"case": c, "conditions": got["conditions"], "U": U, "history": hist, "stopped": stopped, "solver": solver}
+    done = t29.finished(got, U, hist, stopped, solver) if got["inputs"].geometry_source == "design" else {"case": c, "conditions": got["conditions"], "U": U, "history": hist, "stopped": stopped, "solver": solver, "frames": got["frames"]}
 
     class Finished:
         """What the module's solver finds instead of a field it has to work out."""
@@ -410,13 +415,12 @@ def finish(sc: Any, raw: bytes) -> dict:
         def progress(self, fraction: float, message: str = "") -> None:
             return None
     proj = project_file.loads(got["document"])
-    store = RunStore()
-    try:
+    with history(sc) as store:
         out = pipeline.solve(proj, "cfd", store=store, use_cache=False, force=True, upstream=False, ctx=Finished())[-1]
-    finally:
-        store.close()
     if out.status == "failed":
         e = out.error or {}
+        if got["frames"]:
+            got["frames"].drop()
         raise RouteError(e.get("code") or "FAILED", e.get("message") or "the flow could not be used", e.get("why") or "", e.get("fix") or "", e.get("field") or "", status=409)
     sc.session.merge_solved(project_file.dumps(proj), ["cfd"])
     st = _state(sc)
@@ -469,20 +473,22 @@ def _place(x: Any, name: str) -> tuple[float, float]:
 
 
 def probe(sc: Any, body: dict) -> dict:
+    from .t31_frames import at
     x, r = _place([body.get("x_m"), body.get("r_m")], "x_m")
-    got = flow(sc)[0].probe(x, r)
+    got = at(sc, flow(sc)[0], body.get("frame")).probe(x, r)
     return {"inside": got is not None, **(got or {"x_m": x, "r_m": r})}
 
 
 def line(sc: Any, body: dict) -> dict:
     from ..cfd_host import post
+    from .t31_frames import at
     a, b = _place(body.get("from"), "from"), _place(body.get("to"), "to")
     if math.hypot(b[0] - a[0], b[1] - a[1]) <= 0:
         raise RouteError("BAD_VALUE", "the line has no length", field="to")
     n = body.get("points", 200)
     if isinstance(n, bool) or not isinstance(n, int) or not 2 <= n <= 5000:
         raise RouteError("BAD_VALUE", "points must be a whole number from 2 to 5000", field="points")
-    out = flow(sc)[0].line(a, b, n)
+    out = at(sc, flow(sc)[0], body.get("frame")).line(a, b, n)
     if not body.get("save"):
         return out
     names = list(post.FIELDS)
@@ -519,7 +525,12 @@ def _save(sc: Any, name: str, data: bytes) -> dict:
 
 def vtk(sc: Any, body: dict) -> dict:
     from ..cfd_host import vtk as V
+    from . import t31_frames
     f, v = flow(sc)
+    k = body.get("frame")
+    if k is not None:                                                            # T31: one picture of a sudden start
+        f, a = t31_frames.at(sc, f, k), t31_frames.shown(sc)
+        v = {**v, "convergence": {**v["convergence"], "iterations": a["iterations"][k], "words": f"{a['times_s'][k] * 1000:.4g} ms after the start"}}
     return {**_save(sc, _file(sc, "flow field", ".vtk"), V.dumps(f, V.title(v, str(sc.app_info.get("name") or "")))), "cells": v["mesh"]["cells"], "fields": len(V.CELL_FIELDS) + 1}
 
 

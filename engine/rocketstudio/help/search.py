@@ -1,7 +1,7 @@
 """One search index (A16, SH-07, UX-SE1; T25): the command palette (Ctrl+K) and the search box of Settings ask the same question here.
 
-Six kinds of thing: actions, pages (with their tabs), settings, the parts of the open rocket, glossary terms, and the features by their ID or
-name. An entry says where it leads ("go"); the page does the going. `find` ranks: the start of the title before the start of a word in it,
+Seven kinds of thing: actions, pages (with their tabs), settings, the parts of the open rocket, glossary terms, the features by their ID or
+name, and the guide of each page. An entry says where it leads ("go"); the page does the going. `find` ranks: the start of the title before the start of a word in it,
 before the words it is also known by, before letters somewhere inside; every word typed must be found.
 """
 
@@ -12,7 +12,7 @@ from typing import Any
 
 from . import content
 
-KINDS = ("action", "page", "setting", "component", "term", "feature")
+KINDS = ("action", "page", "setting", "component", "term", "feature", "guide")
 ORDER = {k: i for i, k in enumerate(KINDS)}
 
 
@@ -42,6 +42,8 @@ def index(session: Any = None) -> list[dict]:
             for t in content.glossary()]
     out += [{"kind": "feature", "id": f["id"], "title": f["title"], "hint": f["id"], "words": f"{f['id']} {titles.get(f['page'], '')} {f.get('words', '')}", "go": {"page": f["page"], **({"tab": f["tab"]} if f.get("tab") else {})}}
             for f in d["features"]]
+    out += [{"kind": "guide", "id": f"guide/{g['page']}", "title": f"Guide: {titles[g['page']]}", "hint": "Help", "words": f"{titles[g['page']]} guide help how to use {' '.join(g['tabs'])}", "go": {"guide": g["page"]}}
+            for g in content._load("guide.json")["pages"] if g["page"] in titles]                                        # T32 (HLP-01)
     return out
 
 

@@ -1,6 +1,6 @@
 // Motor Library, Browse tab: the list (UX-ML2) and the selected motor (UX-ML3). Every number is the
 // sidecar's (rocketstudio.motors); the sparkline only scales the points it is given to its box.
-import { h, icon } from "../dom.js";
+import { h, icon, plainWords } from "../dom.js";
 import { openDrawer, setLastAction } from "../shell.js";
 import { plot } from "../components/plot.js";
 import { dataTable } from "../components/table.js";
@@ -171,7 +171,7 @@ export function browseTab(ctx) {
       ["Data source", i.data_source || "—"], ["Source", i.source_text || "—"]];
     if (i.info_url) props.push(["ThrustCurve.org page", i.info_url]);
     if (i.downloaded_utc) props.push(["Downloaded", i.downloaded_utc]);
-    if (i.thermo_source) props.push(["Thermochemistry", i.thermo_source]);
+    if (i.thermo_source) props.push(["Thermochemistry", plainWords(i.thermo_source)]);
     if (i.badge) props.push(["Label", i.badge === "ESTIMATE" ? "ESTIMATE (predicted, not a certified motor)" : i.badge]);
     for (const l of i.labels || []) props.push(["Note", l]);
     if (r.file) props.push(["File", `${r.file.name} (${r.file.format}, ${r.file.size} bytes, SHA-256 ${String(r.file.sha256).slice(0, 12)}…)`]);
@@ -207,7 +207,7 @@ export function browseTab(ctx) {
       const d = r.catalogue.impulse_diff_rel;
       facts.push(["Catalogue total impulse", h("span", num(r.catalogue.total_impulse_Ns, "impulse"), d === null || d === undefined ? "" : ` (this file ${d >= 0 ? "+" : ""}${(100 * d).toFixed(1)} %)`)]);
     }
-    if (r.thermo_source) facts.push(["Thermochemistry", r.thermo_source]);
+    if (r.thermo_source) facts.push(["Thermochemistry", plainWords(r.thermo_source)]);
     const inTray = S.tray.includes(r.key);
     const actions = h("div.btn-row",
       h("button.btn.primary", { type: "button", id: "ml-use", onclick: (e) => useInFlight(r, e.currentTarget) }, icon("rocket"), "Use in flight"),

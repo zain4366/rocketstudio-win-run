@@ -17,3 +17,6 @@ export function verdictBadge(v) {
   const [t, i, tone] = VERDICT[v] || VERDICT.na;
   return h(`span.badge.${tone}`, { dataset: { verdict: v } }, icon(i), h("span", t));
 }
+
+/** How many safety checks are outside their limit: a page's header counts them with the calculation's own warnings (T32). */
+export const missedChecks = (checks) => (checks || []).filter((c) => c.enabled !== false && (c.verdict === "warn" || c.verdict === "fail")).length;

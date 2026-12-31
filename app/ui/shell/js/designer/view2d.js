@@ -163,7 +163,7 @@ export function createView({ onSelect, onHover, onFinDrag, unit }) {
 
   // ------------------------------------------------------------------ colours (tokens, re-read on theme change)
   function readColors() {
-    V.colors = { bg: cssVar("--surface-1"), grid: cssVar("--border"), ruler: cssVar("--surface-2"), rulerText: cssVar("--text-muted"),
+    V.colors = { bg: cssVar("--surface-1"), grid: cssVar("--plot-grid"), ruler: cssVar("--surface-2"), rulerText: cssVar("--text-muted"),
       text: cssVar("--text"), body: cssVar("--surface-3"), line: cssVar("--text-muted"), structure: cssVar("--dom-structure"),
       recovery: cssVar("--dom-recovery"), sel: cssVar("--drw-select") || cssVar("--accent"), accent: cssVar("--accent"), cg: cssVar("--dom-cg"),
       cp: cssVar("--dom-cp"), motor: cssVar("--drw-case") || cssVar("--warning"), axis: cssVar("--drw-axis") || cssVar("--border-strong"),

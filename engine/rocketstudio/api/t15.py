@@ -86,8 +86,7 @@ def _view(values: dict | None, status: str | None) -> dict:
                 pts.append(tuple(m[e]["impact_m"]))
     ext = max([math.hypot(x, y) for x, y in pts] + [1.0])
     out["ground"] = {"extent_m": ext, "ring_step_m": ring_step(ext), "north_up": True,
-                     "background": None, "background_note": "offline grid (no map tiles are downloaded; a user-supplied MBTiles or GeoTIFF "
-                                                             "background arrives with the map import, UX-MP1)"}
+                     "background": None, "background_note": "offline grid: no map is downloaded"}
     return out
 
 

@@ -202,8 +202,10 @@ def run_job(sc: Any, ctx: Any, what: str | None = None) -> dict:
             raise JobCancelled(ctx.job_id)
         return out["result"]
     ctx.opt_runner = run
+    from .t31 import history
     try:
-        outs = pipeline.solve(proj, "opt", registry=reg, store=None, use_cache=False, force=True, upstream=False, ctx=ctx)
+        with history(sc) as store:                                           # T31 (EXP-01): every study is in the history of runs
+            outs = pipeline.solve(proj, "opt", registry=reg, store=store, use_cache=False, force=True, upstream=False, ctx=ctx)
     finally:
         lv = getattr(sc, "opt_live", None)
         if lv is not None and lv.job_id == ctx.job_id:

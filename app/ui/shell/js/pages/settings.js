@@ -5,7 +5,7 @@
 import { h, icon, uid } from "../dom.js";
 import { api } from "../api.js";
 import { PAGES } from "../nav.js";
-import { prefs, adopt, onPrefs } from "../prefs.js";
+import { prefs, adopt, onPrefs, themeChoice, themeNow } from "../prefs.js";
 import { segmented } from "../components/inputs.js";
 import { card } from "../components/card.js";
 import { kpi } from "../components/kpi.js";
@@ -136,9 +136,18 @@ function preview() {
     kpi({ label: "Isp vacuum", value: 311.4, kind: "isp" }), h("div.prev-side", h("div.btn-row", h("span.btn.primary", "Solve"), h("span.btn", "Export")), h("div.btn-row", stateBadge("solved"), stateBadge("stale"), stateBadge("failed"))), plot);
 }
 
+/** The theme on the screen now, which a Windows contrast theme may have chosen (prefs.js, themeNow); picking one here keeps it. */
+function themeRow() {
+  const s = settings.rows.get("theme");
+  const el = segmented({ label: s.label, options: s.choices, value: themeNow(), onChange: (v) => settings.set(themeChoice(v), `Theme: ${words(s, v)}`).catch(() => {}) });
+  el.id = "set-theme";
+  settings.controls.add({ key: "theme", el, show: () => el.setValue(themeNow()) });
+  return row("theme", s.label, s.what, el, true);
+}
+
 const appearance = () => [
   card({ title: "Preview", collapsible: false, body: preview() }),
-  card({ title: "Colours", collapsible: false, body: [auto("theme", "theme", { id: "set-theme", segmented: true }), row("accent", "Accent colour", settings.rows.get("accent").what, accents())] }),
+  card({ title: "Colours", collapsible: false, body: [themeRow(), auto("contrast_follow", "contrast_follow", { id: "set-contrast" }), row("accent", "Accent colour", settings.rows.get("accent").what, accents())] }),
   card({ title: "Size and spacing", collapsible: false, body: [
     row("zoom", "Zoom", settings.rows.get("zoom").what, zoomControl()), auto("font_size", "font_size", { id: "set-font" }), auto("density", "density", { id: "set-density" }), auto("", "sidebar_collapsed"),
     auto("reduce_motion", "reduce_motion", { id: "set-motion" })] }),

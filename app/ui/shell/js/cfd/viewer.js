@@ -349,7 +349,7 @@ export function createViewer({ id, on }) {
     V.draws++;
     if (on.view) on.view();
   }
-  function redraw() { if (V.dirty) return; V.dirty = true; requestAnimationFrame(paint); }
+  function redraw() { if (V.dirty) return; V.dirty = true; requestAnimationFrame(() => { if (V.dirty) paint(); }); }          // a player paints at once (T31): then there is nothing left to do
 
   const place = (e) => { const b = over.getBoundingClientRect(), r = over.width / b.width; return toM((e.clientX - b.left) * r, (e.clientY - b.top) * r); };
   const toM = (px, py) => [V.view.x + (px - V.box[0] - V.box[2] / 2) / V.view.scale, V.view.r - (py - V.box[1] - V.box[3] / 2) / V.view.scale];
@@ -402,7 +402,7 @@ export function createViewer({ id, on }) {
   const ro = new ResizeObserver(() => redraw());
   ro.observe(el);
 
-  return { el, canvas: over, state: V, redraw, paint, zoom, fit, toPx, toM, get painter() { return painter; }, get broken() { return broken; },
+  return { el, canvas: over, state: V, redraw, paint, zoom, fit, span, toPx, toM, get painter() { return painter; }, get broken() { return broken; },
     /** Another mesh; the view starts again from everything, unless it is the same domain. */
     setMesh(m) {
       const a = V.mesh && extent(V.mesh), b = extent(m), like = a && a.every((v, k) => Math.abs(v - b[k]) <= 1e-4 * Math.abs(b[1] - b[0]));

@@ -39,7 +39,7 @@ export function resultsTab(ctx) {
   const kpiRow = h("div.kpi-row.sheet-kpis.kpis-3", { id: "td-kpis" }, Object.values(kpis));
   const classHost = h("div.sheet-cards", { id: "td-class" });
   const resFig = figureFrame("Residuals", null, "td-residuals");
-  const cfFig = figureFrame("Cold-flow discharge coefficient (TST-06)", null, "td-coldflow");
+  const cfFig = figureFrame("Cold-flow discharge coefficient", null, "td-coldflow");
   const chanFig = figureFrame("Other channels", null, "td-channels");
   sheet.append(bannerHost, chartFig.el, kpiRow, classHost, resFig.el, cfFig.el, chanFig.el);
 

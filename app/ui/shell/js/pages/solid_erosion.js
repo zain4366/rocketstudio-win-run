@@ -13,14 +13,14 @@ const MODELS = [["pressure", "Pressure-linked (openMotor)"], ["constant", "Const
 
 export function erosionBlock(nz, commit, rerender) {
   const te = nz.throat_erosion;
-  const box = h("input", { type: "checkbox", id: "in-solid-erosion-on", checked: !!te, "aria-label": "Throat erodes (SOL-12)" });
+  const box = h("input", { type: "checkbox", id: "in-solid-erosion-on", checked: !!te, "aria-label": "Throat erodes" });
   box.addEventListener("change", async () => {
     if (box.checked) nz.throat_erosion = { material: "graphite", model: "pressure", rate: 0, source: "" };
     else delete nz.throat_erosion;
     await commit(box.checked ? "Throat erosion on (enter its rate)" : "Throat erosion off");
     if (rerender) rerender();
   });
-  const out = [h("h4.sub", "Throat erosion (SOL-12)"), h("label.check", box, "The throat erodes during the burn")];
+  const out = [h("h4.sub", "Throat erosion"), h("label.check", box, "The throat erodes during the burn")];
   if (!te) {
     out.push(h("p.small.muted", "Off: the throat keeps its diameter (the motor is solved as before)."));
     return out;

@@ -58,6 +58,12 @@
     "kraft1988": {"source": "D. Kraft, A software package for sequential quadratic programming, DFVLR-FB 88-28, DLR Institute for Flight Mechanics, Cologne, 1988", "section": "The method SLSQP: sequential least squares with equality and inequality limits"},
     "griewank_walther2008": {"source": "A. Griewank and A. Walther, Evaluating Derivatives: Principles and Techniques of Algorithmic Differentiation, 2nd ed., SIAM, 2008", "section": "Forward mode: every operation carries its derivative along"},
     "squire_trapp1998": {"source": "W. Squire and G. Trapp, Using complex variables to estimate derivatives of real functions, SIAM Review 40 (1998) 110-112", "section": "The complex step: a derivative without a difference of two nearly equal numbers"},
+    "sutton9_ch16": {"source": "G. P. Sutton and O. Biblarz, Rocket Propulsion Elements, 9th ed., Wiley, 2017", "section": "Chapter 16, Hybrid propellants rocket propulsion: regression rate, oxidizer flux, mixture ratio shift"},
+    "zilliac2006": {"source": "G. Zilliac and M. A. Karabeyoglu, Hybrid Rocket Fuel Regression Rate Data and Modeling, AIAA 2006-4504, 2006", "section": "Table 2: measured regression laws and their flux ranges"},
+    "zilliac2005": {"source": "G. Zilliac and M. A. Karabeyoglu, Modeling of Propellant Tank Pressurization, AIAA 2005-3549, 2005", "section": "Equilibrium tank and test 1, the self-pressurised blowdown of nitrous oxide"},
+    "lemmon_span2006": {"source": "E. W. Lemmon and R. Span, Short Fundamental Equations of State for 20 Industrial Fluids, J. Chem. Eng. Data 51, 785-850, 2006", "section": "Nitrous oxide: saturation pressure, densities, enthalpy and entropy"},
+    "dyer2007": {"source": "J. Dyer et al., Modeling Feed System Flow Physics for Self-Pressurizing Propellants, AIAA 2007-5702, 2007", "section": "Non-homogeneous non-equilibrium injector model, in the form corrected by B. J. Solomon (2011)"},
+    "waxman2013": {"source": "B. S. Waxman, J. E. Zimmerman, B. J. Cantwell and G. G. Zilliac, Mass Flow Rate and Isolation Characteristics of Injectors for Use with Self-Pressurizing Oxidizers in Hybrid Rockets, AIAA 2013-3636, 2013", "section": "Figure 11: measured flow of injector 3, critical flow"},
     "app_methods": {"source": "This application's methods note (Help > Methods), with the validation cases listed on the Validation page", "section": "The page that produces the number: method, effects left out and validated range"}
   }
 }

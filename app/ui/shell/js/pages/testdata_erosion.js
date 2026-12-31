@@ -16,15 +16,15 @@ import { refresh } from "../project.js";
 import { clone, figureFrame } from "./sheet.js";
 
 const CRED = { badge: "ESTIMATE", method_id: "testdata.erosion.pressure", validation_case: "V-SOL-12",
-  reference: "openMotor's pressure-linked erosion inverted (V-SOL-12); recovered from synthetic static fires within its 95 % interval (verify_T21 F1)",
-  verification: ["verify_T21 F1"], input_sources: { record: "imported test data", "throat diameters": "user input" } };
+  reference: "openMotor's pressure-linked erosion inverted (V-SOL-12); recovered from synthetic static fires within its 95 % interval",
+  verification: ["the app's own check on synthetic static fires"], input_sources: { record: "imported test data", "throat diameters": "user input" } };
 
 export function erosionTab(ctx) {
   const { S, sheets } = ctx;
   const sheet = sheets.Erosion;
   const bannerHost = h("div.sheet-banner");
   const setupHost = h("div", { id: "td-ero-setup" });
-  const resFig = figureFrame("Throat erosion coefficient (TST-08)", null, "td-ero-result");
+  const resFig = figureFrame("Throat erosion coefficient", null, "td-ero-result");
   const useFig = figureFrame("Use the result", null, "td-ero-use");
   sheet.append(bannerHost, setupHost, resFig.el, useFig.el);
   const E = { z: null };
@@ -49,7 +49,7 @@ export function erosionTab(ctx) {
     });
     const off = h("button.btn.small.ghost", { type: "button", id: "td-ero-off", disabled: !S.view.erosion }, "No erosion fit");
     off.addEventListener("click", async () => { try { await api.post("/v1/testdata/erosion", { erosion: null }); await refresh(); } catch (e) { toastError("Could not remove the erosion fit", e); } });
-    setupHost.replaceChildren(card({ title: "Erosion fit set-up", id: "card-td-erosion", subtitle: "TST-08", body: [
+    setupHost.replaceChildren(card({ title: "Erosion fit set-up", id: "card-td-erosion", subtitle: "From two or more firings", body: [
       h("div.field", h("label.field-label", { for: "in-td-ero-record" }, "Hot-fire record (chamber pressure)"), sel),
       h("div.td-erosion-grid",
         n("Throat before the firing", "throat_pre_m", "length", { min: 1e-4, max: 1, tip: "Measured before the firing (pin gauges or a bore micrometer)" }),
@@ -73,7 +73,7 @@ export function erosionTab(ctx) {
       inputs: [{ symbol: "D_{before}", name: "throat before", value: er.throat_pre_m, kind: "length" }, { symbol: "D_{after}", name: "throat after", value: er.throat_post_m, kind: "length" },
         { symbol: "\\int P_c dt", name: `integral over ${er.window_s[0].toFixed(3)}-${er.window_s[1].toFixed(3)} s (Pa s)`, value: er.integral_Pa_s, kind: "ratio" }],
       steps: [{ symbol: "u(c_e)", name: "standard uncertainty (m/(s Pa))", value: rec.std_error, kind: "ratio" }],
-      result: { name: "c_e (m/(s Pa))", value: rec.value, kind: "ratio" }, note: `${er.calculation.substituted}. ${er.calculation.uncertainty}.`, references: ["V-SOL-12: openMotor motorlib/motor.py (erosion model)", "ADR-021 decision 10"] };
+      result: { name: "c_e (m/(s Pa))", value: rec.value, kind: "ratio" }, note: `${er.calculation.substituted}. ${er.calculation.uncertainty}.`, references: ["V-SOL-12: openMotor motorlib/motor.py (erosion model)", "least squares over the firings, with their scatter"] };
     const k = kpi({ label: "Erosion coefficient c_e (m/(s·Pa))", value: rec.value, kind: "ratio", id: "td-ero-kpi", calc, credibility: CRED, stale: S.view.status === "stale" });
     const k2 = kpi({ label: "Throat growth", value: er.growth_m, kind: "length", id: "td-ero-growth" });
     const rows = [{ q: "c_e", value: rec.value, se: rec.std_error, lo: rec.ci_low, hi: rec.ci_high, unit: rec.unit }];
@@ -81,7 +81,7 @@ export function erosionTab(ctx) {
       dataTable({ id: "td-ero-table", label: "Fitted erosion coefficient: value, standard error and interval", height: 110, filename: "erosion_coefficient.csv",
         columns: [{ key: "q", label: "Parameter", width: 120 }, { key: "value", label: "Value", numeric: true, sig: 5 }, { key: "se", label: "Standard error", numeric: true, sig: 3 },
           { key: "lo", label: `${Math.round(100 * rec.level)} % low`, numeric: true, sig: 5 }, { key: "hi", label: `${Math.round(100 * rec.level)} % high`, numeric: true, sig: 5 }, { key: "unit", label: "Unit", width: 90 }], rows }),
-      h("p.small.muted", { id: "td-ero-note" }, `Over ${er.samples} samples (${er.burn_s.toFixed(3)} s); mean recession ${er.mean_recession_m_s === null ? "—" : (er.mean_recession_m_s * 1e3).toPrecision(3)} mm/s. Stored as a TST-07 record for Monte Carlo (MC-06).`),
+      h("p.small.muted", { id: "td-ero-note" }, `Over ${er.samples} samples (${er.burn_s.toFixed(3)} s); mean recession ${er.mean_recession_m_s === null ? "—" : (er.mean_recession_m_s * 1e3).toPrecision(3)} mm/s. Stored as a calibration record for Monte Carlo.`),
       ...(er.notes || []).map((t) => banner("warning", t)));
     renderUse(er);
   }
@@ -98,7 +98,7 @@ export function erosionTab(ctx) {
         toast("success", "Applied to the motor", { message: "The solid motor's throat now erodes with the fitted coefficient. Undo takes it back." });
       } catch (e) { toastError("Could not apply the erosion", e); } finally { apply.disabled = !er || stale || !(er.value > 0); }
     });
-    useFig.body.replaceChildren(h("div.btn-row", apply), h("p.small.muted", "Writes the coefficient into the Solid Motor's nozzle (pressure-linked throat erosion, SOL-12) with its source; one undo step."));
+    useFig.body.replaceChildren(h("div.btn-row", apply), h("p.small.muted", "Writes the coefficient into the Solid Motor's nozzle (pressure-linked throat erosion) with its source; one undo step."));
   }
 
   return {

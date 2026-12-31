@@ -42,7 +42,7 @@ const DASHES = [[], [7, 4], [2, 3], [10, 3, 2, 3], [4, 4], [1, 3], [12, 4]];
 const groups = new Map();      // syncKey -> Set of plot handles (linked zoom)
 const EXPORT_DPI = 300;
 
-function niceTicks(min, max, n = 6) {
+export function niceTicks(min, max, n = 6) {
   if (!(max > min)) return [min];
   const span = max - min;
   const step0 = span / n;
@@ -137,7 +137,7 @@ export function plot(opts) {
     const axisColor = cssVar("--text-muted");
     // SET-02 (T25): the plot style of Settings, Appearance
     const look = prefs.plot_style || {}, thick = { thin: 0.6, normal: 1, thick: 1.6 }[look.lines] || 1;
-    const ticks = { stroke: cssVar("--border"), width: 1 }, grid = { ...ticks, show: look.grid !== false };
+    const ticks = { stroke: cssVar("--border"), width: 1 }, grid = { stroke: cssVar("--plot-grid"), width: 1, show: look.grid !== false };
     const include = (opts.y && opts.y.include) || [];
     const yLabel = opts.y ? `${opts.y.label}${opts.y.unit ? ` (${opts.y.unit})` : ""}` : "";
     const series = [{ label: `${opts.x.label}${opts.x.unit ? ` (${opts.x.unit})` : ""}`, value: (u, v, si, i) => fmtVal(0, i, v) }];

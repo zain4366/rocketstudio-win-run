@@ -8,7 +8,7 @@
 //   Charge & vents      UX-SR5 (T24a: STR-14): charges.js, the ejection-charge, shear-pin and vent-hole calculator
 // Every number is the recovery module's solved result (POST /v1/recovery/solve, the T5 pipeline) or the sizing route; the
 // verdicts come from the sidecar with the project's limits. The page computes and compares nothing itself.
-import { h, icon, debounce } from "../dom.js";
+import { h, icon, debounce, plainWords } from "../dom.js";
 import { pageFrame, setLastAction, renderTopbar, shell, pageWarnings } from "../shell.js";
 import { card } from "../components/card.js";
 import { numberInput, segmented } from "../components/inputs.js";
@@ -20,8 +20,9 @@ import { dataTable, editableTable } from "../components/table.js";
 import { banner, toast, toastError } from "../components/toast.js";
 import { api } from "../api.js";
 import * as jobs from "../jobs.js";
+import { inYourUnits } from "../format.js";
 import { refresh, onProject } from "../project.js";
-import { sig, withU, errText, figure, verdictBadge } from "./structures_common.js";
+import { sig, withU, errText, figure, missedChecks, verdictBadge } from "./structures_common.js";
 import { loadsSheets, STR_TABS } from "./structures_loads.js";
 import { chargesTab, CHARGE_TAB } from "./charges.js";
 
@@ -77,9 +78,9 @@ export function structuresPage(id, p) {
   const recInputs = h("div.inputs-stack", { id: "sr-inputs" });
   inputsHost.append(recInputs, str.cards, chg.cards);
   recInputs.append(
-    card({ title: "Launch site and wind (STR-12)", id: "sr-env-card", collapsible: false, body: [envHost] }),
-    card({ title: "Deployment events (STR-04)", id: "sr-dev-card", collapsible: false, body: [devHost] }),
-    card({ title: "Bays: charges and shear pins (STR-05, STR-09)", id: "sr-bay-card", collapsible: true, body: [bayHost] }));
+    card({ title: "Launch site and wind", id: "sr-env-card", collapsible: false, body: [envHost] }),
+    card({ title: "Deployment events", id: "sr-dev-card", collapsible: false, body: [devHost] }),
+    card({ title: "Bays: charges and shear pins", id: "sr-bay-card", collapsible: true, body: [bayHost] }));
 
   async function post(path, body, what) {
     try {
@@ -182,9 +183,9 @@ export function structuresPage(id, p) {
   }
 
   // ------------------------------------------------------------------ Recovery sheet
-  const rec = { kpis: h("div.kpi-row", { id: "sr-kpis" }), timeline: figure("Event timeline (UX-SR3)"), rates: figure("Descent rates and landing (STR-06, STR-13)"),
-    sizing: figure("Parachute sizing for a target descent rate (STR-04)"), charges: figure("Ejection charges and shear pins: estimate — ground-test it (STR-05, STR-09)"),
-    opening: figure("Opening shock, Knacke method (STR-11)"), drift: figure("Drift layer by layer (STR-12)"), warn: figure("Warnings and basis") };
+  const rec = { kpis: h("div.kpi-row", { id: "sr-kpis" }), timeline: figure("Event timeline"), rates: figure("Descent rates and landing"),
+    sizing: figure("Parachute sizing for a target descent rate"), charges: figure("Ejection charges and shear pins: estimate — ground-test it"),
+    opening: figure("Opening shock, Knacke method"), drift: figure("Drift layer by layer"), warn: figure("Warnings and basis") };
   const safety = { head: h("div", { id: "sr-safety-head" }), list: h("div.sr-checks", { id: "sr-checks" }) };
   sheets["Safety checks"].append(safety.head, safety.list);
 
@@ -326,8 +327,8 @@ export function structuresPage(id, p) {
       h("div.btn-row", h("button.btn", { type: "button", id: "sr-edit-limits", onclick: () => openLimits() }, icon("settings"), "Edit limits in Settings")));
     safety.list.replaceChildren(...st.checks.map((c) => h(`article.sr-check.${c.verdict}`, { dataset: { check: c.id, verdict: c.verdict } },
       h("header.sr-check-head", h("h4", c.title), verdictBadge(c.verdict)),
-      h("dl.inspector-dl", h("dt", "Value"), h("dd.mono", { dataset: { role: "value" } }, valueText(c)), h("dt", "Limit"), h("dd.mono", { dataset: { role: "limit" } }, limitText(c))),
-      h("p.small", c.why),
+      h("dl.inspector-dl", h("dt", "Value"), h("dd.mono", { dataset: { role: "value" } }, inYourUnits(valueText(c))), h("dt", "Limit"), h("dd.mono", { dataset: { role: "limit" } }, inYourUnits(limitText(c)))),
+      h("p.small", inYourUnits(plainWords(c.why))),
       h("footer.sr-check-foot", h("span.muted.small", c.guidance), h("button.link-btn", { type: "button", onclick: () => openLimits(c.id) }, "Edit limit")))));
   }
 
@@ -341,7 +342,7 @@ export function structuresPage(id, p) {
     const st = onStr() ? str.state.st : S.st;              // the badges are the open tab's module's (T22)
     const r = st && st.result;
     badgeHost.replaceChildren(stateBadge(st ? (st.status === "absent" ? "unsolved" : st.status) : "unsolved"),
-      ...(r ? [verifyBadge(r.badge), pageWarnings(id, (r.warnings || []).length, () => { if (!onStr()) frame.setTab(2); else if (S.tab !== "Loads") frame.setTab(0); })] : (pageWarnings(id, 0), [])));
+      ...(r ? [verifyBadge(r.badge), pageWarnings(id, (r.warnings || []).length + (onStr() ? 0 : missedChecks(S.st.checks)), () => { if (!onStr()) frame.setTab((r.warnings || []).length ? 2 : p.tabs.indexOf("Safety checks")); else if (S.tab !== "Loads") frame.setTab(0); })] : (pageWarnings(id, 0), [])));
   }
 
   function render() {

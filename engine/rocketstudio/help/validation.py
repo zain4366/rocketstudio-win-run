@@ -1,6 +1,7 @@
 """Validation page (HLP-03; T18): every reference case of validation/cases with its source, the quantity compared, the reference,
 our value, our error and its tolerance, read from the results the verify scripts already use (no second copy of a number), plus
-the CERT-05 .ork table (T11 mass and CG, T12 CP and margin vs OpenRocket 24.12) and the known failure FR-T15-01.
+the CERT-05 .ork table (T11 mass and CG, T12 CP and margin vs OpenRocket 24.12) and the open failures the owner accepted: FR-T15-01,
+FR-T19-02 and FR-T20-01 (T32; FR-T17-01 is a timed run by a person, not a number to compare).
 
 The result files are read where they are: the repository's results/ in development, the copies the sidecar spec ships (the same
 files, byte for byte, under the bundle's results/) in the installed app. RESULT_FILES is the one list of them (the spec reads it).
@@ -17,17 +18,21 @@ from pathlib import Path
 from typing import Any
 
 from ..core.appinfo import _bundle
+from .words import plain
 
 RESULT_FILES = ("results/T5/logs/golden_verify.json", "results/T3/metrics.json", "results/T12/engine.json", "results/T14/engine.json",
                 "results/T11/cert05.json", "results/T12/cert05.json", "results/T15/engine.json", "results/T22/engine.json",
-                "results/T23/engine.json")
+                "results/T23/engine.json", "results/T19/engine.json", "results/T20/engine.json", "results/T21/engine.json")
 CERT05_TOL = {"mass": 0.01, "cg": 0.005, "cp": 0.01, "margin": 0.1}     # PLAN 8.6 CERT-05 (mass 1 %, CG and CP of length, cal)
 FIN_LIFT_REFERENCE = {"wind_tunnel": "NACA wind tunnel", "shock_expansion": "exact flat plate", "exact_linear": "linear theory, closed form",
                       "swept_linear": "linear theory, solved numerically"}
 FR_T15_01_TOL = 0.05                                                     # T15 prompt: ballistic impact vs our 3-DOF <= 5 %
 QUANTITY = {"apogee_agl_m": "apogee", "max_speed_m_s": "maximum speed", "apogee_time_s": "apogee time", "burnout_altitude_m": "burnout altitude",
             "burnout_speed_m_s": "burnout speed", "apogee_m": "apogee", "apogee_t_s": "apogee time", "diameter_m": "parachute diameter",
-            "force_lb": "opening force", "mass_g": "charge mass"}
+            "force_lb": "opening force", "mass_g": "charge mass", "max_vz_m_s": "highest vertical speed"}
+BLOW_P_TOL, BLOW_TB_TOL, BLOW_P_FLOOR = 0.10, 0.10, 0.25                  # V-HYB-05 (verify_T19 B1)
+# "8 values, worst mdot_fuel_kg_s 2.3299% of 3.000% allowed": what a check that stores no pair of values says of its worst one (T32)
+SUMMARY = re.compile(r"^(\d+) (values|optima), worst (.+?)(?: (?:of )?([-\d.e+]+)\s?(%?) of ([-\d.e+]+)\s?%? allowed| at [\d.]+ of its tolerance)(?:;|$)")
 
 
 def _root() -> Path:
@@ -84,11 +89,13 @@ def _case_meta(cid: str) -> dict:
         for ln in (d / "source.md").read_text(encoding="utf-8").splitlines():
             s = ln.strip().lstrip("-*# ").strip()
             if s and not s.lower().startswith(cid.lower()):
-                src = re.sub(r"\*\*|`|\*", "", s)
+                src += " " + re.sub(r"\*\*|`|\*", "", s)
+            elif src:                                                    # the whole first paragraph, not its first line
                 break
     except OSError:
         pass
-    meta["source"] = (src or str(c.get("source") or "")).strip()[:400]
+    src = re.sub(r"^(?:Citation|Source|Sources):\s*", "", " ".join((src or str(c.get("source") or "")).split()))
+    meta["source"], meta["title"] = _short(plain(src), 420), plain(meta["title"])
     return meta
 
 
@@ -103,9 +110,11 @@ def _row(key: str, case: str, meta: dict, quantity: str, reference: str, ours: s
         status = "reported" if tolerance is None or error is None else ("pass" if error <= tolerance else "fail")
     et = (f"{error:.3g} cal" if unit == "cal" else pct(error)) if error is not None else "—"
     tt = (f"{tolerance:g} cal" if unit == "cal" else pct(tolerance)) if tolerance is not None else "reported only"
-    r = {"key": key, "case": case, "title": meta.get("title", case), "source": meta.get("source") or "", "quantity": quantity,
+    if extra.get("note"):
+        extra["note"] = plain(extra["note"])
+    r = {"key": key, "case": case, "title": meta.get("title", case), "source": meta.get("source") or "", "quantity": plain(quantity),
          "reference": reference, "ours": ours, "error": error, "tolerance": tolerance, "status": status, "unit": unit,
-         "error_text": et, "tolerance_text": tt}
+         "error_text": et, "tolerance_text": tt, "label": meta.get("label") or case}
     r.update(extra)
     return r
 
@@ -131,8 +140,16 @@ def rows() -> list[dict]:
                  status="pass" if ref.get("status") == "pass" else "fail", error_ratio=ratio, summary=ref.get("summary") or "")
         r["error_text"] = (r["error_text"] + " · " if w else "") + (f"{100 * ratio:.0f} % of tolerance" if ratio is not None else "")
         if not w:
-            tol = m.get("tolerance") or {}
-            r["tolerance_text"] = ", ".join(f"{k} {pct(v)}" for k, v in tol.items() if isinstance(v, (int, float))) or "the case's"
+            hit = SUMMARY.match(str(ref.get("summary") or ""))
+            if hit:
+                n, what, where, err, percent, allowed = hit.groups()
+                sign = " %" if percent else ""
+                r.update(quantity=f"worst of {n} {what}: {where.replace('_', ' ')}", reference="published or exact values of the source above",
+                         ours="inside the tolerance" if r["status"] == "pass" else "outside the tolerance",
+                         tolerance_text=f"{_g(allowed)}{sign}" if allowed else "set for each value in its case file")
+                r["error_text"] = (f"{_g(err, 3)}{sign} · " if err else "") + r["error_text"]
+            else:                                                        # V-SOL-12 gives its three numbers in a sentence
+                r.update(quantity=f"{ref.get('compared', 3)} values", reference="closed form", tolerance_text="in brackets beside each value")
         out.append(r)
         covered.add(c["id"])
 
@@ -151,11 +168,16 @@ def rows() -> list[dict]:
                         f"{_g(r.get('published'), 6)}", f"{_g(r.get('ours'), 6)}", _abs(r.get("rel_vs_published")),
                         _num(th.get("wrapper_rel"))))
         covered.add(r["id"])
+    path_speed = {r["id"]: _num(r.get("ours")) for r in t3.get("wrapper") or [] if r.get("quantity") == "max_speed_m_s"}
     for r in t3.get("measured") or []:
         m = metas.get(r["id"], {})
         tol = _num(th.get("bella_lui_measured_rel")) if r["id"] == "V-FLT-01" else None
         out.append(_row(f"{r['id']}|measured|{r['quantity']}", r["id"], m, f"{QUANTITY.get(r['quantity'], r['quantity'])} vs the measured flight",
                         f"{_g(r.get('measured'), 6)} (measured)", f"{_g(r.get('ours'), 6)}", _abs(r.get("rel_err")), tol))
+        v, ref = path_speed.get(r["id"]), _num(r.get("measured"))
+        if r["quantity"] == "max_vz_m_s" and r.get("ours") is None and v and ref:
+            out[-1].update(ours=f"{_g(v, 6)} (along the path)", error_text=pct(abs(v / ref - 1.0)), tolerance_text="reported only",
+                           note="the result keeps the highest speed along the path; at the end of the burn it is within a few percent of the vertical part")
         covered.add(r["id"])
     for r in t3.get("set") or []:
         m = metas.get(r["id"], {})
@@ -207,11 +229,11 @@ def rows() -> list[dict]:
     def explained(row: dict, file: str, qty: str) -> dict:
         e = expl.get((file, qty))
         if row["status"] == "fail" and e:
-            row.update(status="explained", note=f"{e.get('cause')}: {e.get('why')}", explained_by=e.get("status"))
+            row.update(status="explained", note=plain(f"{e.get('cause')}: {e.get('why')}"), explained_by=e.get("status"))
         return row
 
     c11 = _load("results/T11/cert05.json")
-    cm = {"title": "CERT-05: OpenRocket 24.12 example .ork files", "source": "OpenRocket 24.12 (installed on the laptop), its own computed values"}
+    cm = {"title": "OpenRocket 24.12 example .ork files", "label": "OpenRocket", "source": "OpenRocket 24.12 (installed on the laptop), its own computed values"}
     for r in c11.get("rows") or []:
         for part in ("structure", "launch"):
             d = r.get(part) or {}
@@ -230,14 +252,15 @@ def rows() -> list[dict]:
                         f"{_g(r.get('or_margin_cal'), 4)} cal (OpenRocket)", f"{_g(r.get('ours_margin_cal'), 4)} cal",
                         _abs(r.get("margin_diff_cal")), CERT05_TOL["margin"], unit="cal"), r.get("file"), "margin"))
 
-    # FR-T15-01: the known failure, shown as such (owner's decision 2026-11-18; G2 decides whether v0.1.0 ships with it)
+    # FR-T15-01: the known failure, shown as such (owner's decision 2026-11-18)
     t15 = _load("results/T15/engine.json")
-    fm = {"title": "FR-T15-01: ballistic impact point, RocketPy 6-DOF vs our 3-DOF", "source": "T15 check B1; failure report FR-T15-01"}
+    fm = {"title": "Ballistic impact point, RocketPy 6-DOF vs our 3-DOF",
+          "source": "The app's two flight models on the same rocket without a parachute; known difference FR-T15-01 in the release notes"}
     for r in ((t15.get("ballistic") or {}).get("rows") or []):
         out.append(_row(f"FR-T15-01|{r.get('case')}", "FR-T15-01", fm, f"impact point distance, {r.get('case')} (no parachute)",
                         f"{_g(r.get('distance_6dof_m'), 4)} m from the pad (6-DOF)", f"{_g(r.get('point_error_m'), 4)} m apart",
                         _abs(r.get("rel")), FR_T15_01_TOL, status="known failure",
-                        note="RocketPy 1.13.0 uses a burn-phase moment reference; see FR-T15-01 (open)"))
+                        note="FR-T15-01: RocketPy 1.13.0 uses a burn-phase moment reference; the apogee, the speeds and the published flights are not affected"))
 
     # T22: the published RASAero II case and its wind-tunnel drag beside ours; reported, no threshold is set
     t22 = _load("results/T22/engine.json")
@@ -298,11 +321,71 @@ def rows() -> list[dict]:
                         _g(ref, 7), _g(ours, 7), abs(ours / ref - 1.0), _num(ab.get("tolerance_rel"))))
         covered.add("V-FLT-30")
 
+    out += _hybrid_blowdown(metas, covered) + _sobol(metas, covered) + _static_fire(metas, covered)
     for cid in case_ids():
         if cid not in covered:
             m = metas[cid]
             out.append(_row(cid, cid, m, "—", m.get("source") or "—", "—", None, None, status="not measured",
                             note="no result file holds this case yet"))
+    return out
+
+
+def _hybrid_blowdown(metas: dict, covered: set) -> list[dict]:
+    """V-HYB-05: the tank pressure of a measured nitrous oxide blowdown (FR-T19-02: too high early in the run) and its burn time."""
+    p, m = _load("results/T19/engine.json").get("blowdown") or {}, metas.get("V-HYB-05", {})
+    p0, tb = _num(p.get("p0_measured_Pa")), p.get("burn_time") or {}
+    pts = [q for q in p.get("points") or [] if p0 and (_num(q.get("p_meas_Pa")) or 0.0) >= BLOW_P_FLOOR * p0 and _num(q.get("p_model_Pa")) is not None]
+    out = []
+    if pts:
+        worst = max(pts, key=lambda q: abs(q["p_model_Pa"] / q["p_meas_Pa"] - 1.0))
+        err = abs(worst["p_model_Pa"] / worst["p_meas_Pa"] - 1.0)
+        out.append(_row("V-HYB-05|tank_pressure", "V-HYB-05", m, f"tank pressure, worst of {len(pts)} points (at {worst['t_s']:g} s)", f"{worst['p_meas_Pa'] / 1e6:.3f} MPa (measured)",
+                        f"{worst['p_model_Pa'] / 1e6:.3f} MPa", err, BLOW_P_TOL, status=None if err <= BLOW_P_TOL else "known failure",
+                        note="FR-T19-02: 10 to 17 % high in the second second and 15 to 35 % high once the liquid has run out, within 10 % elsewhere; the model keeps liquid and vapour in balance, a real tank lags behind it"))
+        covered.add("V-HYB-05")
+    a, b = _num(tb.get("model_s")), _num(tb.get("measured_s"))
+    if a is not None and b:
+        out.append(_row("V-HYB-05|burn_time", "V-HYB-05", m, "time until the liquid runs out", f"{b:.3f} s (measured)", f"{a:.3f} s", abs(a / b - 1.0), BLOW_TB_TOL))
+        covered.add("V-HYB-05")
+    return out
+
+
+def _sobol(metas: dict, covered: set) -> list[dict]:
+    """V-MC-01: the six sensitivity indices of the Ishigami function; ours is the seed that is furthest off."""
+    p, m, out = _load("results/T21/engine.json").get("sobol_ishigami") or {}, metas.get("V-MC-01", {}), []
+    tol = _num((m.get("tolerance") or {}).get("index_abs"))
+    for kind, name in (("S", "first-order"), ("ST", "total")):
+        for i, ref in enumerate((p.get("analytic") or {}).get(kind) or []):
+            got = [_num(r[kind][i]) for r in p.get("rows") or [] if len(r.get(kind) or []) > i]
+            if not got:
+                continue
+            ours = max(got, key=lambda v: abs(v - ref))
+            row = _row(f"V-MC-01|{kind}{i + 1}", "V-MC-01", m, f"{name} index of x{i + 1}, worst of {len(got)} seeds", f"{ref:.4f} (exact)", f"{ours:.4f}", abs(ours - ref), tol,
+                       unit="abs", note="the difference itself, because an index can be 0")
+            row.update(error_text=f"{abs(ours - ref):.4f}", tolerance_text=f"{tol:g}" if tol is not None else "reported only")
+            out.append(row)
+            covered.add("V-MC-01")
+    return out
+
+
+def _static_fire(metas: dict, covered: set) -> list[dict]:
+    """V-TST-01 (FR-T20-01): a published test-stand trace reduced by the app, beside totals that belong to another record of the motor."""
+    p, m, out = _load("results/T20/engine.json").get("reduction_published") or {}, metas.get("V-TST-01", {}), []
+    try:
+        pub = json.loads((_root() / "validation" / "cases" / "V-TST-01" / "case.yaml").read_text(encoding="utf-8")).get("published_totals") or {}
+    except (OSError, ValueError):
+        pub = {}
+    tol = m.get("tolerance") or {}
+    for key, what, unit, tk in (("total_impulse_Ns", "total impulse", "N s", "total_impulse_rel"), ("average_thrust_N", "average thrust", "N", "average_thrust_rel"),
+                                ("burn_time_s", "burn time", "s", "burn_time_rel"), ("isp_s", "specific impulse", "s", "isp_rel")):
+        a, b = _num(p.get(key)), _num(pub.get(key))
+        if a is None or not b:
+            continue
+        err, t = abs(a / b - 1.0), _num(tol.get(tk))
+        out.append(_row(f"V-TST-01|{key}", "V-TST-01", m, f"{what} of a measured hybrid firing", f"{_g(b, 5)} {unit} (certified)", f"{_g(a, 5)} {unit}", err, t,
+                        status=None if t is not None and err <= t else "known failure",
+                        note="FR-T20-01: the certified totals are not those of this very recording, so the pair cannot judge the reduction; made-up recordings with known totals do"))
+        covered.add("V-TST-01")
     return out
 
 
@@ -315,6 +398,7 @@ def page() -> dict:
     counts: dict[str, int] = {}
     for r in rs:
         counts[r["status"]] = counts.get(r["status"], 0) + 1
-    return {"rows": rs, "cases": case_ids(), "counts": counts, "result_files": files,
-            "note": "Every number is read from the result files the verify scripts use (no second copy). FR-T15-01 is open: "
-                    "the ballistic impact check fails as written; see the failure report."}
+    known = sorted({k for r in rs if r["status"] == "known failure" for k in re.findall(r"FR-T\d+-\d+", f"{r['case']} {r.get('note') or ''}")})
+    return {"rows": rs, "cases": case_ids(), "counts": counts, "result_files": files, "known_failures": known,
+            "note": "Every number is read from the results of the app's own checks."
+                    + (f" Known failures, still open: {', '.join(known)}. They are listed in the release notes." if known else "")}

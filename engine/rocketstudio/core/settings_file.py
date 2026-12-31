@@ -133,6 +133,7 @@ A, U, S, L, G, R = "Appearance", "Units", "Solvers", "Launch site defaults", "GP
 SETTINGS: tuple[Setting, ...] = (
     _pick("theme", A, "Theme", {"dark": "Dark", "light": "Light", "hc-dark": "High contrast dark", "hc-light": "High contrast light"}, "dark",
           "The colours of the whole window.", "color colour night day"),
+    Setting("contrast_follow", A, "Follow a Windows contrast theme", True, _bool, "While Windows uses a contrast theme, the app shows its high-contrast theme in the colours you chose in Windows.", words="high contrast accessibility"),
     _pick("accent", A, "Accent colour", {"blue": "Blue", "teal": "Teal", "violet": "Violet", "orange": "Orange", "green": "Green"}, "blue",
           "The colour of buttons, links and the selected row. Status colours never change.", "color"),
     _range("zoom", A, "Zoom", 1.0, 0.9, 1.5, "The size of everything, beside Windows' own scaling (Ctrl and + or -).", words="scale bigger smaller"),

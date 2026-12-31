@@ -246,7 +246,7 @@ export function sweepsTab({ sheet, getInputs, getLib, onChange }) {
         const Plotly = await loadPlotly();
         if (seq !== S.seq) return;
         const stops = COLORMAPS.viridis.stops;
-        const text = cssVar("--text"), grid = cssVar("--border");
+        const text = cssVar("--text"), grid = cssVar("--plot-grid");
         const font = { family: cssVar("--font-ui") || "Inter, sans-serif", size: 12, color: text };
         await Plotly.newPlot(host, [
           { type: "heatmap", x: r.of, y: pcU.values, z: Y.rows, text: texts, hovertemplate: `O/F %{x}<br>pc %{y} ${pcU.unit}<br>%{text}<extra></extra>`,

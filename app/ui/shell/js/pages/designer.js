@@ -1,7 +1,7 @@
 // Rocket Designer page (T13, T24; UI_SPEC 5.9; UX-RD1, RD2, RD3, RD4, RD6, RD7, RD8; DES-07, DES-08, DES-09, DES-10, DES-11, DES-13..16, STR-07;
 // QA-04; CERT-07 Simple-mode path). The T6 layout: input column on the left (input level: full layout or quick mode, the Add palette,
 // the component tree), the 2-D or 3-D view in the middle with the stability bar under it, the component editor on the right,
-// and the bottom strip that is always visible. Sub-tabs: Side view · 3D view · Design aids · Budgets · Parts & build · Export · Photo studio (backlog).
+// and the bottom strip that is always visible. Sub-tabs: Side view · 3D view · Design aids · Budgets · Parts & build · Export.
 //
 // The page computes nothing: every edit goes to the sidecar as a command (/v1/design/edit), which stores it (undo,
 // 100 steps; a drag is one step) and answers with the changed scene items and the live numbers. Live numbers are
@@ -147,7 +147,6 @@ export function designerPage(id, p) {
     applied: async (st, said) => { await refresh(); applyState(st); await load(); setLastAction(said); toast("success", said, { message: "Undo brings the old rocket back." }); } };
   const pages = { "Design aids": aidsPage(ctx), Budgets: budgetsPage(ctx), "Parts & build": partsPage(ctx), Export: exportsPage(ctx) };
   for (const [t, q] of Object.entries(pages)) sheets[t].append(q.el);
-  sheets["Photo studio"].append(emptyState({ iconName: "image", text: "Photo studio (UX-RD5) is in the backlog: visual polish with no engineering value for v1 (PLAN 15)." }));
   const badgeHost = h("div.state-badges", { id: "rd-badges" });
   frame.badgeRow.prepend(badgeHost);
 
@@ -259,7 +258,6 @@ export function designerPage(id, p) {
   /** Puts the shared pieces (banner, empty state, view with editor, strip) where the open tab needs them. */
   function arrange() {
     const t = S.tab, sheet = sheets[t], views = t === "Side view" || t === "3D view", page = pages[t];
-    if (t === "Photo studio") return;
     if (page) {
       sheet.prepend(bannerHost, emptyHost);
       sheet.append(stripEl);
@@ -488,6 +486,7 @@ export function designerPage(id, p) {
 
   function renderPalette(buttons) {
     S.palette = buttons;
+    why.textContent = "";                                              // a reason is about the buttons it was given for (T32)
     const focusKey = document.activeElement && document.activeElement.dataset && document.activeElement.dataset.key;
     const groups = [...new Set(buttons.map((b) => b.group))];
     palHost.replaceChildren(...groups.map((g) => h("div.rd-pgroup", h("span.rd-pgroup-label", g),

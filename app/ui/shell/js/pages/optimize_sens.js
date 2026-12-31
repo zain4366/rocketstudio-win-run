@@ -49,8 +49,8 @@ export function rankTable(id, st, rows, key, top) {
 export function sensTab({ S, left, sheet, run, undo, running, runBar }) {
   const V = { out: "apogee_m", filter: "", all: false };
   const H = { about: h("div", { id: "op-sens-about" }), look: h("div", { id: "op-sens-look" }) };
-  left.append(card({ title: "Local sensitivity (OPT-05)", id: "op-sens-card", collapsible: false, body: [H.about] }), card({ title: "What to look at", id: "op-sens-look-card", collapsible: false, body: [H.look] }));
-  const table = figureFrame("Inputs ranked by what a small step of each does"), beside = figureFrame("Beside the Monte Carlo (MC-04)");
+  left.append(card({ title: "Local sensitivity", id: "op-sens-card", collapsible: false, body: [H.about] }), card({ title: "What to look at", id: "op-sens-look-card", collapsible: false, body: [H.look] }));
+  const table = figureFrame("Inputs ranked by what a small step of each does"), beside = figureFrame("Beside the Monte Carlo");
   const R = { empty: h("div", { id: "op-sens-empty" }), state: h("div.op-state", { id: "op-sens-state", "aria-live": "polite" }), kpis: h("div.kpi-row", { id: "op-sens-kpis" }), basis: h("div", { id: "op-sens-basis" }) };
   sheet.append(R.empty, R.state, R.kpis, table.el, beside.el, R.basis);
   let bar = null;
@@ -123,7 +123,7 @@ export function sensTab({ S, left, sheet, run, undo, running, runBar }) {
 export function localBlock(host) {
   const back = Object.fromEntries(Object.entries(MC).map(([a, b]) => [b, a]));
   let st = null, busy = null, out = "apogee_m", seq = 0;
-  const fig = figureFrame("Local sensitivity of this flight (OPT-05)", null, "mc-local");
+  const fig = figureFrame("Local sensitivity of this flight", null, "mc-local");
   host.replaceChildren(fig.el);
   function draw() {
     const v = st.sensitivity, r = v.result, key = back[out] || (Object.values(MC).includes(out) ? out : "apogee_m");

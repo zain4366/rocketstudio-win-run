@@ -17,7 +17,7 @@ import { clone, figureFrame, titleBlock, rateInUnit, errText } from "./sheet.js"
 const MODES = [["simulate", "Simulate a motor"], ["sizing", "Size from targets"]];
 const FEEDS = [["n2o_blowdown", "N2O blowdown"], ["n2o_pressurant", "N2O + pressurant"], ["gox_regulated", "Regulated GOX"], ["constant", "Constant flow"]];
 const FEED_TEXT = {
-  n2o_blowdown: "Self-pressurising nitrous oxide: the tank's own vapour pressure drives the liquid through the injector; after the liquid runs out the vapour flows (HYB-02).",
+  n2o_blowdown: "Self-pressurising nitrous oxide: the tank's own vapour pressure drives the liquid through the injector; after the liquid runs out the vapour flows.",
   n2o_pressurant: "Liquid N2O topped by helium (regulated or blowdown): the burn ends at liquid run-out.",
   gox_regulated: "Gaseous oxygen from a bottle through a regulator: a compressible orifice feeds the chamber.",
   constant: "A fixed oxidizer flow for a set time: the closed-form check case (V-HYB-01).",
@@ -72,7 +72,7 @@ export function defineTab(ctx) {
       renderTopbar();
     } });
     return card({ title: "Motor", id: "card-hybrid-mode", body: [h("div.field", h("span.field-label", "Mode"), seg),
-      h("p.small.muted", S.inp.mode === "sizing" ? "Size proposes the grain, throat, expansion ratio, tank and injector that meet the targets (HYB-01), then simulates them; the Review tab can take the proposal over (Apply proposal)."
+      h("p.small.muted", S.inp.mode === "sizing" ? "Size proposes the grain, throat, expansion ratio, tank and injector that meet the targets, then simulates them; the Review tab can take the proposal over (Apply proposal)."
         : "Simulate runs the burn of the motor below.")] });
   }
 
@@ -90,7 +90,7 @@ export function defineTab(ctx) {
       withGrid.has(pr.pair) ? h("p.small.muted", { id: "hybrid-grid-range" }, `NASA CEA data for O/F ${ofRange()[0]} to ${ofRange()[1]}. Outside it the nearest value is used, with a warning.`) : banner("warning", `No thermochemistry grid is shipped for ${pr.pair}: the motor cannot be simulated with it.`),
       num("Fuel density", pr, "fuel_density_kg_m3", "density", { id: "in-hybrid-fuel_density", min: 300, max: 3000, path: "propellant.fuel_density_kg_m3" }),
       num("Combustion (c*) efficiency", pr, "combustion_efficiency", "ratio", { id: "in-hybrid-eta_c", min: 0.5, max: 1.05, path: "propellant.combustion_efficiency",
-        tip: "Multiplies the grid's c*; Test Data calibrates it (TST-04)" }),
+        tip: "Multiplies the grid's c*; Test Data calibrates it" }),
     ] });
   }
 
@@ -107,7 +107,7 @@ export function defineTab(ctx) {
       const feedOx = (S.inp.feed || {}).oxidizer || (S.inp.propellant.pair || "").split("/")[0];
       if (feedOx && l.oxidizer !== feedOx) body.push(banner("warning", `This law was measured with ${l.oxidizer}; the motor burns ${feedOx}. The regression result is an ESTIMATE.`));
     }
-    return card({ title: "Regression law", id: "card-hybrid-law", subtitle: "HYB-03", body });
+    return card({ title: "Regression law", id: "card-hybrid-law", subtitle: "How fast the grain burns away", body });
   }
 
   function feedCard() {
@@ -147,14 +147,14 @@ export function defineTab(ctx) {
     }
     if (f.injector) {
       const j = f.injector;
-      rows.push(h("h4.sub", "Injector"), num("Discharge coefficient", j, "cd", "ratio", { id: "in-hybrid-inj-cd", min: 0.1, max: 1, path: p("injector", "cd"), tip: "SPI discharge coefficient; a cold-flow test gives it (Test Data, TST-06)" }));
+      rows.push(h("h4.sub", "Injector"), num("Discharge coefficient", j, "cd", "ratio", { id: "in-hybrid-inj-cd", min: 0.1, max: 1, path: p("injector", "cd"), tip: "SPI discharge coefficient; a cold-flow test gives it (Test Data)" }));
       if (j.holes !== undefined && j.holes !== null) rows.push(num("Holes", j, "holes", "ratio", { ...COUNT, id: "in-hybrid-inj-holes", min: 1, max: 200, path: p("injector", "holes") }),
         num("Hole diameter", j, "hole_diameter_m", "length", { id: "in-hybrid-inj-d", min: 1e-4, max: 0.05, path: p("injector", "hole_diameter_m") }));
       else rows.push(num("Flow area", j, "area_m2", "area", { id: "in-hybrid-inj-area", min: 1e-8, max: 0.01, path: p("injector", "area_m2") }));
       if (f.kind.startsWith("n2o")) rows.push(h("div.field", h("span.field-label", "Model"), segmented({ label: "Injector model", options: [["dyer", "Dyer"], ["hem", "HEM"], ["spi", "SPI"]], value: j.model || "dyer", small: true,
-        onChange: async (v) => { j.model = v; await commit(`Injector model ${v.toUpperCase()}`); } })), h("p.small.muted", "Dyer (non-homogeneous non-equilibrium) flows the motor; SPI and HEM are always shown beside it on the Review tab (HYB-08)."));
+        onChange: async (v) => { j.model = v; await commit(`Injector model ${v.toUpperCase()}`); } })), h("p.small.muted", "Dyer (non-homogeneous non-equilibrium) flows the motor; SPI and HEM are always shown beside it on the Review tab."));
     }
-    return card({ title: "Feed", id: "card-hybrid-feed", subtitle: "HYB-02", body: rows });
+    return card({ title: "Feed", id: "card-hybrid-feed", subtitle: "Tank, valve and lines", body: rows });
   }
 
   function grainCard() {
@@ -174,14 +174,14 @@ export function defineTab(ctx) {
     return card({ title: "Nozzle", id: "card-hybrid-nozzle", body: [
       num("Throat diameter", n, "throat_diameter_m", "length", { id: "in-hybrid-throat", min: 1e-4, max: 2, after, path: "nozzle.throat_diameter_m" }),
       num("Exit diameter", n, "exit_diameter_m", "length", { id: "in-hybrid-exit", min: 1e-4, max: 5, after, path: "nozzle.exit_diameter_m" }),
-      num("Nozzle (Cf) efficiency", n, "efficiency", "ratio", { id: "in-hybrid-eta_f", min: 0.5, max: 1, path: "nozzle.efficiency", tip: "Multiplies the thrust coefficient; Test Data calibrates it (TST-04)" })] });
+      num("Nozzle (Cf) efficiency", n, "efficiency", "ratio", { id: "in-hybrid-eta_f", min: 0.5, max: 1, path: "nozzle.efficiency", tip: "Multiplies the thrust coefficient; Test Data calibrates it" })] });
   }
 
   function sizingCard() {
     S.inp.sizing = S.inp.sizing || clone((S.defs.sizing[S.inp.feed.kind] || S.defs.sizing.n2o_blowdown).sizing);
     const z = S.inp.sizing;
     const f = (label, key, q, extra = {}) => num(label, z, key, q, { id: `in-hybrid-sizing-${key}`, path: `sizing.${key}`, ...extra });
-    return card({ title: "Targets", id: "card-hybrid-sizing", subtitle: "HYB-01", body: [
+    return card({ title: "Targets", id: "card-hybrid-sizing", subtitle: "A motor from its targets", body: [
       f("Average thrust", "average_thrust_N", "thrust", { min: 1, max: 1e6 }), f("Burn time", "burn_time_s", "time", { min: 0.2, max: 200 }),
       f("Chamber pressure at ignition", "pc_ignition_Pa", "pressure", { min: 2e5, max: 2e7 }),
       f("Average O/F (optional)", "of_average", "ratio", { min: ofRange()[0], max: ofRange()[1], tip: "Empty: the pair's library default" }),
@@ -193,7 +193,7 @@ export function defineTab(ctx) {
     const hz = S.inp.hazard_limits;
     return card({ title: "Conditions and guidance limits", id: "card-hybrid-conditions", collapsed: true, body: [
       num("Ambient pressure", S.inp, "ambient_p_Pa", "pressure", { id: "in-hybrid-ambient", min: 0, max: 2e5 }),
-      h("p.small.muted", "HYB-09 flags use these limits (empty: the app's defaults). They are guidance — not a safety analysis."),
+      h("p.small.muted", "The nitrous oxide hazard flags use these limits (empty: the app's defaults). They are guidance — not a safety analysis."),
       num("Near-critical tank temperature", hz, "near_critical_K", "temperature", { id: "in-hybrid-hz-crit", min: 251, max: 309.5, path: "hazard_limits.near_critical_K" }),
       num("Tank MEOP", hz, "meop_Pa", "pressure", { id: "in-hybrid-hz-meop", min: 1e5, max: 4e7, path: "hazard_limits.meop_Pa" }),
       num("Least injector pressure drop (fraction of Pc)", hz, "min_injector_dp_fraction", "ratio", { id: "in-hybrid-hz-dp", min: 0, max: 2, path: "hazard_limits.min_injector_dp_fraction" })] });

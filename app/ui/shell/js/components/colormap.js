@@ -31,11 +31,25 @@ export function cssColor(name, t, reverse = false) {
   return `rgb(${r}, ${g}, ${b})`;
 }
 
-export function gradientCanvas(name, reverse = false, w = 240, hgt = 14) {
+const light = ([r, g, b]) => { const f = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+
+/** A computed CSS colour, "rgb(1, 2, 3)" or "color(srgb 0.1 0.2 0.3)" (what color-mix gives), as [r, g, b] from 0 to 255. */
+export function rgbOf(css) { const v = (String(css).match(/[\d.]+(?:e-?\d+)?/g) || []).slice(0, 3).map(Number); return v.length < 3 ? [0, 0, 0] : String(css).startsWith("color(") ? v.map((x) => x * 255) : v; }
+
+/** T32 (UX-A1): the longest part [from, to] of a map in which thin lines still stand out from their ground ([r, g, b]) by `need`:1. A map runs from near black to near white, so on every ground one end of
+ *  it cannot be seen as a line. Lines and their legend both use this part. */
+export function lineRange(name, ground, need = 3) {
+  const g = light(ground), N = 200, ok = Array.from({ length: N + 1 }, (_, i) => { const c = light(sample(name, i / N)); return (Math.max(c, g) + 0.05) / (Math.min(c, g) + 0.05) >= need; });
+  let best = [0, N], from = -1, size = 0;
+  for (let i = 0; i <= N + 1; i++) { if (ok[i] && from < 0) from = i; if (!ok[i] && from >= 0) { if (i - from > size) { size = i - from; best = [from, i - 1]; } from = -1; } }
+  return [best[0] / N, best[1] / N];
+}
+
+export function gradientCanvas(name, reverse = false, w = 240, hgt = 14, [from, to] = [0, 1]) {
   const c = h("canvas.cmap-bar", { width: String(w), height: String(hgt), role: "img", "aria-label": `${(COLORMAPS[name] || {}).label} colour scale${reverse ? ", reversed" : ""}` });
   const g = c.getContext("2d");
   for (let x = 0; x < w; x++) {
-    const [r, gg, b] = sample(name, x / (w - 1), reverse);
+    const [r, gg, b] = sample(name, from + (to - from) * x / (w - 1), reverse);
     g.fillStyle = `rgb(${r},${gg},${b})`;
     g.fillRect(x, 0, 1, hgt);
   }

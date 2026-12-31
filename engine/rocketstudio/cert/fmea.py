@@ -47,10 +47,12 @@ def _text(w: Any) -> str:
 def findings(ctx: Any) -> list[dict]:
     """Every failing check and every warning of the project, once each: the safety checks, the flight's and the design's live warnings, every
     module's own, the hybrid's hazard flags and the parts that fail under load."""
+    from ..help.words import plain
     from ..reports.full import title_of, values
     out: dict[str, dict] = {}
 
     def add(fid: str, module: str, where: str, verdict: str, text: str, check: str = "") -> None:
+        text = plain(text) if text else text
         if text and fid not in out:
             out[fid] = {"id": fid, "module": module, "where": where, "verdict": verdict, "text": text, "check": check}
 

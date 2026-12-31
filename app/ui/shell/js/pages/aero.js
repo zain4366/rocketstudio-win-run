@@ -63,7 +63,7 @@ export function aeroPage(id, p) {
     card({ title: "Flight condition", id: "aero-condition", collapsible: false, body: [machS, alphaS, rollS, windS, altIn] }),
     card({ title: "Configuration", id: "aero-configuration", collapsible: false, body: [field("Flight configuration", cfgSel, "aero-config"),
       h("p.muted.small", "Stages that fly in the configuration; margins use its motors when the project gives their masses.")] }),
-    card({ title: "Source used by flight (UX-AE2)", id: "aero-source-card", collapsible: false, body: [srcHost, imp.el] }));
+    card({ title: "Source used by flight", id: "aero-source-card", collapsible: false, body: [srcHost, imp.el] }));
 
   function renderSources(st) {
     imp.render(st);
@@ -97,11 +97,11 @@ export function aeroPage(id, p) {
   // ------------------------------------------------------------------ sheets
   const empty = (sheet, st) => sheet.replaceChildren(emptyState({ iconName: "rocket", text: `${st.why || "The project has no rocket yet"}. ${st.fix || ""}`,
     action: "Open the Rocket Designer", onAction: () => { location.hash = "#/designer"; } }));
-  const comp = { kpis: h("div.kpi-row", { id: "aero-kpis" }), table: figure("Components (UX-AE1)"), dyn: figure("Stability"), warn: figure("Warnings and basis") };
+  const comp = { kpis: h("div.kpi-row", { id: "aero-kpis" }), table: figure("Components"), dyn: figure("Stability"), warn: figure("Warnings and basis") };
   sheets.Components.append(comp.kpis, comp.table.el, comp.dyn.el, comp.warn.el);
-  const sw = { controls: h("div.aero-sweep-controls", { id: "aero-sweep-controls" }), fig: figure("Sweep (UX-AE2)"), host: h("div") };
+  const sw = { controls: h("div.aero-sweep-controls", { id: "aero-sweep-controls" }), fig: figure("Sweep"), host: h("div") };
   sheets.Sweep.append(sw.controls, sw.fig.el);
-  const dr = { fig: figure("Drag breakdown against Mach (UX-AE3)") };
+  const dr = { fig: figure("Drag breakdown against Mach") };
   sheets["Drag breakdown"].append(dr.fig.el);
 
   function renderBadges() {
@@ -136,7 +136,7 @@ export function aeroPage(id, p) {
     if (r.wind) lines.push([`Margin at the wind angle (${r.wind.alpha_deg.toFixed(1)} deg)`, r.wind.margin_cal, "cal"]);
     comp.dyn.body.replaceChildren(h("dl.inspector-dl", { id: "aero-stability" }, ...lines.flatMap(([k, v, u]) =>
       [h("dt", k), h("dd.mono", v === null || v === undefined ? "—" : `${digits(v)}${u ? ` ${u}` : ""}`)])),
-    r.mass.with_motors ? "" : h("p.muted.small", "No motor masses in the project for this configuration: margins are for the rocket without its motor (motors are linked to mounts in T13)."));
+    r.mass.with_motors ? "" : h("p.muted.small", "No motor masses in the project for this configuration: margins are for the rocket without its motor. Choose a motor in Motor Library > Configurations."));
     const ws = (r.warnings || []).map((w) => ({ severity: w.code && w.code.startsWith("ESTIMATE") ? "note" : "warning", what: w.message, why: w.code }));
     comp.warn.body.replaceChildren(warningsPanel({ warnings: ws, methods: r.method.references, leftOut: r.method.effects_left_out }));
   }

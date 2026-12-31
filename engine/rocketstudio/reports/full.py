@@ -13,6 +13,7 @@ import math
 import re
 from typing import Any, Callable
 
+from ..help.words import plain
 from . import pictures, plots
 from .doc import Document, Num, Section
 from .kinds import (DEG, SECTIONS, Ctx, T, _check_rows, _details, _flight_kpis, _provenance, _stale_section, build_flight, build_review, build_solid, count,
@@ -227,7 +228,7 @@ def t_liquid(ctx: Ctx, doc: Document, sec: Section) -> None:
     dm = v.get("dry_mass") or {}
     if dm:
         sec.table([f"Dry mass ({dm.get('label')})", "Mass"], [*([T(fmt, x.get("title"), f"liq.dm.{i}.t"), fmt.q(x.get("mass_kg"), "mass", f"liq.dm.{i}.m")] for i, x in enumerate(dm.get("parts") or [])), ["Engine", fmt.q(dm.get("total_kg"), "mass", "liq.dm.total")]], [0.7, 0.3])
-    sec.para("Left out: " + "; ".join(v.get("effects_left_out") or []) + ".", style="muted")
+    sec.para("Left out: " + "; ".join(map(plain, v.get("effects_left_out") or [])) + ".", style="muted")
 
 
 def t_nozzle(ctx: Ctx, doc: Document, sec: Section) -> None:
@@ -724,9 +725,9 @@ def assumptions_section(ctx: Ctx, doc: Document, mods: list[str]) -> Section:
         v = values(ctx, m)
         meth = v.get("method") if isinstance(v.get("method"), dict) else {}
         left = list(meth.get("effects_left_out") or []) + list(v.get("effects_left_out") or []) + list(_get(v, "delivered.left_out") or [])
-        rows += [[title_of(ctx, m), T(fmt, x, f"as.{m}.{i}")] for i, x in enumerate(left)]
+        rows += [[title_of(ctx, m), T(fmt, plain(x), f"as.{m}.{i}")] for i, x in enumerate(left)]
         cred = ctx.get("cred:" + m, lambda m=m: (ctx.sc.session.module(m).get("result") or {}).get("credibility")) or []
-        refs += [[title_of(ctx, m), str(c.get("badge") or "—"), T(fmt, c.get("reference"), f"ref.{m}.{i}")] for i, c in enumerate(cred) if c.get("reference")]
+        refs += [[title_of(ctx, m), str(c.get("badge") or "—"), T(fmt, plain(c.get("reference")), f"ref.{m}.{i}")] for i, c in enumerate(cred) if c.get("reference")]
     if rows:
         sec.table(["Module", "Left out"], rows, [0.24, 0.76])
     else:

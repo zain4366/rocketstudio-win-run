@@ -88,7 +88,7 @@ export function loadsSheets({ sheets, onState }) {
   const S = { st: null, job: null, pick: null, inst: null, mat: null, seq: 0 };
   const els = { settings: h("div", { id: "st-settings" }), materials: h("div", { id: "st-materials" }) };
   const cards = h("div.inputs-stack", { id: "st-inputs", hidden: true },
-    card({ title: "Loads and margins (STR-01, STR-02, STR-10)", id: "st-set-card", collapsible: false, body: [els.settings] }),
+    card({ title: "Loads and margins", id: "st-set-card", collapsible: false, body: [els.settings] }),
     card({ title: "Material values", id: "st-mat-card", collapsible: true, body: [els.materials] }));
 
   async function store(patch, what) {
@@ -142,8 +142,8 @@ export function loadsSheets({ sheets, onState }) {
   }
 
   // ------------------------------------------------------------------ Loads (UX-SR1)
-  const L = { kpis: h("div.kpi-row", { id: "st-kpis" }), fig: figure("Loads along the body (UX-SR1)"), stress: figure("Stress and margins (STR-01)"),
-    joints: figure("Joints and couplers (STR-10)"), buck: figure("Buckling under thrust, drag and bending (STR-10)"), warn: figure("Warnings and basis") };
+  const L = { kpis: h("div.kpi-row", { id: "st-kpis" }), fig: figure("Loads along the body"), stress: figure("Stress and margins"),
+    joints: figure("Joints and couplers"), buck: figure("Buckling under thrust, drag and bending"), warn: figure("Warnings and basis") };
 
   function blocked(sheet) {
     const st = S.st;
@@ -281,7 +281,7 @@ export function loadsSheets({ sheets, onState }) {
     if (blocked(sheets["Fin flutter"])) return;
     const r = S.st.result, F = r.flutter;
     const figs = F.fins.map((f, k) => {
-      const fig = figure(`${f.name}: flutter speed and flight speed (UX-SR2)`);
+      const fig = figure(`${f.name}: flutter speed and flight speed`);
       fig.el.dataset.fin = f.id;
       if (f.min_margin === null || f.min_margin === undefined) { fig.body.replaceChildren(banner("warning", `No flutter speed: ${f.message}`), h("p.muted.small", "Enter the material's shear modulus in Material values, on the left.")); return fig.el; }
       const limit = f.points.map((p) => p.airspeed_m_s * (1 + F.warn));
@@ -314,7 +314,7 @@ export function loadsSheets({ sheets, onState }) {
     const r = S.st.result, H = r.heating;
     const cred = { badge: r.badge, method_id: "structures.heating", method_title: "Aerodynamic heating screening", reference: r.method.references[2], validation_case: null };
     const ctx = { t_s: H.max_at_t_s, mach: H.max_at_mach };
-    const top = figure("Air temperatures at the surface along the ascent (AER-12)"), tab = figure("Against the materials (AER-12)");
+    const top = figure("Air temperatures at the surface along the ascent"), tab = figure("Against the materials");
     closePlots(sheets.Heating);
     top.body.replaceChildren(plot({ id: "st-heating", title: "Temperature against time", x: { label: "Time", unit: "s", values: H.points.map((p) => p.t_s) }, y: { label: "Temperature", unit: "K" },
       series: [{ label: "Nose tip (total temperature)", values: H.points.map((p) => p.total_K), role: "current" }, { label: "Behind the leading edge (recovery temperature)", values: H.points.map((p) => p.recovery_K) },

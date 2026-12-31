@@ -543,7 +543,7 @@ def stage_report() -> int:
     lines += ["", "Known failures carried: FR-T15-01 (verify_T15 B1 fails as written, owner's decision 2026-11-18) and FR-T17-01",
               "(verify_T17 S2, the owner's timed Simple-mode test not recorded, owner's decision 2026-11-27). run_T18's verify stage",
               "accepts exactly those two (logs/known_failures.json) and nothing else; no check is changed or skipped. G2 decides",
-              "whether v0.1.0 ships with them (listed in the release notes; FR-T15-01 also on the validation page) or waits."]
+              "whether this version ships with them (listed in the release notes; FR-T15-01 also on the validation page) or waits."]
     (OUT / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     offline_note(cap, tour)
     say(f"metrics.json and summary.md written ({sum(1 for r in rows if r['pass'])} of {len(rows)} checks pass)")
@@ -556,8 +556,9 @@ def offline_note(cap: dict, tour: dict) -> None:
     if not cap or not tour or SOURCE not in ("laptop", GITHUB["laptop"]):
         return
     wv = tour.get("webview2_version") or "unknown"
+    version = json.loads((ROOT / "shared" / "constants.json").read_text(encoding="utf-8"))["APP_VERSION"]
     ok = cap.get("etw_ok") is True and cap.get("app_events_not_excepted") == 0 and cap.get("app_dns_not_excepted") == 0
-    line = (f"- v0.1.0 (T18, {str(cap.get('date') or now())[:10]}): WebView2 runtime {wv}; tour of every page with an example solved and a PDF "
+    line = (f"- v{version} (T18, {str(cap.get('date') or now())[:10]}): WebView2 runtime {wv}; tour of every page with an example solved and a PDF "
             f"exported; {cap.get('app_events_not_excepted')} app network events and {cap.get('app_dns_not_excepted')} DNS queries outside EX-01/EX-02, "
             f"{cap.get('app_events_loopback')} loopback events; {'PASS' if ok else 'FAIL'} (results/T18/logs/offline/offline_check_app.json"
             f"{', GitHub Windows machine' if SOURCE != 'laptop' else ''}).")
@@ -566,7 +567,7 @@ def offline_note(cap: dict, tour: dict) -> None:
     head = "## Release checks"
     if head not in t:
         t = t.rstrip("\n") + f"\n\n{head}\n\nEach release's capture of the shipped app touring itself with Wi-Fi on (tools/offline_check.ps1), newest first.\n\n"
-    lines = [ln for ln in t.split("\n") if not ln.startswith("- v0.1.0 (T18,")]
+    lines = [ln for ln in t.split("\n") if not ln.startswith(f"- v{version} (T18,")]
     d = next(k for k, ln in enumerate(lines) if ln.startswith("Each release's capture"))
     if d + 1 >= len(lines) or lines[d + 1] != "":
         lines.insert(d + 1, "")

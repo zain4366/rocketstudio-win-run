@@ -31,7 +31,7 @@ export function track3dView({ id, data, height = 460, view = null }) {
     const line = (pts, col, lw, dash = []) => { ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.setLineDash(dash); ctx.beginPath(); pts.forEach((p, i) => { const [a, b] = P(p); if (i) ctx.lineTo(a, b); else ctx.moveTo(a, b); }); ctx.stroke(); ctx.setLineDash([]); };
     // ground: grid lines every ring step, North arrow
     const step = data.ring_step_m, n = Math.max(1, Math.min(20, Math.floor(g / step)));
-    const grid = cssVar("--border"), muted = cssVar("--text-muted"), text = cssVar("--text");
+    const grid = cssVar("--plot-grid"), muted = cssVar("--text-muted"), text = cssVar("--text");
     for (let i = -n; i <= n; i++) { line([[i * step, -n * step, 0], [i * step, n * step, 0]], grid, 1); line([[-n * step, i * step, 0], [n * step, i * step, 0]], grid, 1); }
     line([[0, 0, 0], [0, n * step, 0]], cssVar("--border-strong"), 1.5);
     ctx.fillStyle = muted; ctx.textAlign = "center";

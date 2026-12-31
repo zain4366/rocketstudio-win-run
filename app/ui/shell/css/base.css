@@ -33,6 +33,7 @@ table { border-collapse: collapse; }
 
 /* numbers: monospace, tabular, units always shown (UX-NF1) */
 .num, .mono, .num-field, .num-cell, kbd { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1, "zero" 0; }
+.path { overflow-wrap: anywhere; }
 .right { text-align: right; }
 .muted { color: var(--text-muted); }
 .small { font-size: var(--fs-label); }

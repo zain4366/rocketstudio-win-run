@@ -69,7 +69,7 @@ def test_help_validation_tutorials_licences(tmp_path):
         st, v = req(port, "GET", "/v1/help/validation")
         assert st == 200 and len(v["rows"]) > 100 and "FR-T15-01" in {r["case"] for r in v["rows"]}
         st, t = req(port, "GET", "/v1/help/tutorials")
-        assert st == 200 and len([x for x in t["tutorials"] if not x["example"].startswith("liquid-")]) == 5     # T27: + its two
+        assert st == 200 and len([x for x in t["tutorials"] if not x["example"].startswith("liquid-")]) == 8     # T27: + its two; T32: + two hybrids and the three stages
         st, a = req(port, "GET", "/v1/help/licences")
         assert st == 200 and a["entries"][0]["name"] == "x" and "text" not in a["entries"][0] and a["network_exceptions"]
         st, e = req(port, "GET", "/v1/help/licences?name=x")

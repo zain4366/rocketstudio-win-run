@@ -6,6 +6,7 @@ import { refresh } from "../project.js";
 import * as jobs from "../jobs.js";
 import { FlowSolver, iterate, pack, timing, unpack } from "./solver.js";
 import { Monitor } from "./monitor.js";
+import { Recorder } from "./frames.js";
 
 const LIVE_MS = 500, BLOCK_MS = 40, BLOCK_HIDDEN_MS = 150;
 const KERNELS = new URL("./kernels.wgsl", import.meta.url);
@@ -23,6 +24,7 @@ async function bytes(method, path, body) {
   return json ? r.json() : r.arrayBuffer();
 }
 export const getBlock = async (path) => unpack(await bytes("GET", path));
+export const getBytes = (path) => bytes("GET", path);
 export const postBytes = (path, data) => bytes("POST", path, data);
 
 // ----------------------------------------------------------------------------- the graphics card
@@ -80,7 +82,7 @@ export async function measure(left = () => false) {
 
 /** The run the page shows: the job in the top bar, its samples, and what it last drew; `watched` while a page shows it, so that the field is read back only then (two pages do: Flowfield Studio and the Port flow tab; each says so for itself with watch()). points: the finished Mach numbers of a
  *  sweep, {mach, verdict, iterations, cd}. subs: called with (what, run) for "start", "sample", "live", "point", "end". */
-export const run = { job: null, head: null, geometry: null, history: [], points: [], monitor: null, live: null, watched: false, result: null };
+export const run = { job: null, head: null, geometry: null, history: [], points: [], monitor: null, live: null, watched: false, result: null, kept: false, frames: 0, frames_lost: "" };
 const subs = new Set();
 export const onRun = (fn) => { subs.add(fn); return () => subs.delete(fn); };
 const tell = (what) => { for (const fn of [...subs]) fn(what, run); };
@@ -117,7 +119,7 @@ const SOURCE = { nozzle: ["Solving the nozzle", "The nozzle could not be solved"
 export function start({ solve = null } = {}) {
   if (running()) return run.job;
   const job = new RunJob();
-  Object.assign(run, { job, head: null, geometry: null, history: [], points: [], monitor: null, live: null, result: null });
+  Object.assign(run, { job, head: null, geometry: null, history: [], points: [], monitor: null, live: null, result: null, kept: false, frames: 0, frames_lost: "" });
   tell("start");
   go(job, solve).then((page) => { run.result = page; job.result = page; job.end("done"); }).catch((e) => {
     if (e === CANCELLED) job.end("cancelled"); else job.end("failed", (e && e.info) || { message: String((e && e.message) || e) });
@@ -159,13 +161,16 @@ async function go(job, solve) {
       if (got.verdict === "diverged" && points === 1) throw fail("DIVERGED", "The flow field diverged", `a number stopped being finite after ${solver.iterations} iterations`, "Choose a finer mesh, or the inviscid model");
       const block = pack({ id: head.id, adapter: c.info.name, seconds: got.seconds, ms_per_iteration: got.ms_per_iteration, bytes: solver.bytes, stopped: job.keep }, { U, history: new Float32Array(run.history.flat()) });
       if (points > 1) { run.points.push({ mach: head.machs[at], verdict: got.verdict, iterations: solver.iterations, cd: dragOf(run.head, got.last.thrust) }); tell("point"); }
-      if (last) return await postBytes("/v1/cfd/finish", block);
+      if (last) { const page = await postBytes("/v1/cfd/finish", block); run.kept = true; return page; }
       const next = unpack(await bytes("POST", "/v1/cfd/next", block));
       run.head = { ...run.head, ...next.head };
       solver.restart(run.head, next.arrays.U);
       run.history = [];
     }
-  } finally { solver.destroy(); }
+  } finally {
+    if (head.frames && !run.kept) await api.post("/v1/cfd/frames/drop", { id: head.id }).catch(() => {});       // cancelled or failed: its pictures in time go too
+    solver.destroy();
+  }
 }
 
 /** Iterates one case to its verdict and tells the page about it; at, points: which Mach number of how many. */
@@ -173,7 +178,8 @@ async function march(job, c, solver, at, points) {
   const head = run.head, steady = head.t_end == null, { cap, orders } = head.rules, expected = Math.max(1, Math.min(head.expected || head.rules.expected, cap)), n = (x) => x.toLocaleString("en-US");
   const monitor = run.monitor = steady ? new Monitor({ max_iterations: cap, orders }) : null;
   let shown = 0;
-  const got = await iterate(solver, { monitor, cap: steady ? cap : Infinity, stop: () => job.stopped || !!c.lost, blockMs: () => (document.hidden ? BLOCK_HIDDEN_MS : BLOCK_MS),
+  const keep = !steady && head.frames ? new Recorder(head.frames, (U, time, iteration) => postBytes(`/v1/cfd/frames/keep?id=${encodeURIComponent(head.id)}&time=${time}&iteration=${iteration}`, U.buffer)) : null;
+  const got = await iterate(solver, { monitor, keep, cap: steady ? cap : Infinity, stop: () => job.stopped || !!c.lost, blockMs: () => (document.hidden ? BLOCK_HIDDEN_MS : BLOCK_MS),
     on: async (s, sv) => {
       run.history.push(sampleRow(s));
       const f = (at + Math.min(0.99, steady ? Math.max(s.iteration / cap, Math.min(0.95, s.iteration / expected)) : s.time / head.t_end)) / points;
@@ -185,6 +191,7 @@ async function march(job, c, solver, at, points) {
       }
       tell("sample");
     } });
+  if (keep) { await keep.end(); run.frames = keep.count; run.frames_lost = keep.failed; }
   if (c.lost) throw fail("CARD_LOST", "The graphics card stopped answering", c.lost.message || "Windows restarts a card that is busy for too long, or its driver was updated", "Start the run again; if it happens again, choose a smaller mesh");
   return got;
 }

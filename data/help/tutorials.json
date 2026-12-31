@@ -1,17 +1,18 @@
 {
- "description": "Tutorials (HLP-03; T18): one per v0.1 example project (SH-09, examples/index.json). Each step names the page (nav.js id), what to do and, where it helps, the keys (every step can be done with the keyboard: Tab, Enter, Alt+number for the sidebar pages in order, Ctrl+Enter for the page's primary button). verify_T18 E5 checks every page and named control exists.",
+ "description": "Tutorials (HLP-03; T18): one per v0.1 example project (SH-09, examples/index.json). Each step names the page (nav.js id), what to do and, where it helps, the keys (every step can be done with the keyboard: Tab, Enter, Alt+number for the sidebar pages in order, Ctrl+Enter for the page's primary button). verify_T18 E5 checks every page and named control exists. numbers: what the text promises and where the solved example holds it (T32; verify_T32 V1 compares them, rounded to the digits shown; scale: from SI to the unit in the text).",
  "tutorials": [
   {
    "id": "tut-l1", "example": "l1-generic-h", "title": "L1 certification flight on an H motor",
    "summary": "Open a finished L1 rocket, check that it is stable and leaves the rail fast enough, fly it and print the flight card.",
    "steps": [
     {"page": "home", "text": "On Home, under Examples, open \"L1 certification rocket (H motor)\". It opens as a new, unsaved project with inputs only.", "controls": ["home-examples"], "keys": "Tab to the card, Enter"},
-    {"page": "designer", "text": "The Rocket Designer shows the rocket to scale with its CG and CP. The stability margin should be between 1 and 3 calibers; the bar under the side view says where it sits against your Settings > Safety checks limits.", "keys": "Alt+number of Rocket Designer"},
-    {"page": "flight", "text": "On Flight, check the launch site, the 1.83 m rail and the wind layers, then press Run flight. Read the apogee, the rail-exit speed (at least 15 m/s is the usual guideline) and the landing distance.", "controls": ["fl-rail-card", "fl-wind-card"], "keys": "Ctrl+Enter"},
-    {"page": "structures", "text": "On Structures & Recovery, Recovery tab: the single parachute opens at apogee; the descent rate should be 4.5 to 6 m/s for a rocket this size.", "controls": ["sr-dev-card"]},
+    {"page": "designer", "text": "The Rocket Designer shows the rocket to scale with its CG and CP. The stability margin is 3.06 calibers: more than the usual one to two, so shorter fins would do as well. The bar under the side view says where it sits against your limits in Settings > Safety checks.", "keys": "Alt+number of Rocket Designer"},
+    {"page": "flight", "text": "On Flight, check the launch site, the 1.83 m rail and the wind layers, then press Run flight. The apogee is about 754 m. The rocket leaves the rail with 22 m/s, more than the 15 m/s that are the usual guideline.", "controls": ["fl-rail-card", "fl-wind-card"], "keys": "Ctrl+Enter"},
+    {"page": "structures", "text": "On Structures & Recovery, Recovery tab: the single parachute opens at apogee. The rocket comes down with about 5.2 m/s; 4.5 to 6 m/s is usual for a rocket this size.", "controls": ["sr-dev-card"]},
     {"page": "certification", "text": "On Certification & Competition, choose your organisation and L1: the H motor is inside the L1 classes. Guidance only: check your organisation's current rules.", "controls": ["cert-org"]},
     {"page": "flight-card", "text": "On Flight Card, fill in your name and the site, then export the card as a PDF for the RSO.", "controls": ["fc-export"]}
-   ]
+   ],
+   "numbers": [{"path": "aero.margin_cal.launch", "says": 3.06, "digits": 2}, {"path": "flight.summary.apogee_agl_m", "says": 754, "digits": 0}, {"path": "flight.summary.rail_exit_speed_m_s", "says": 22, "digits": 0}, {"path": "flight.summary.main_descent_m_s", "says": 5.2, "digits": 1}]
   },
   {
    "id": "tut-l2", "example": "l2-generic-j", "title": "L2 rocket on a J motor with dual deployment",
@@ -19,44 +20,48 @@
    "steps": [
     {"page": "home", "text": "On Home, open the example \"L2 certification rocket (J motor, dual deployment)\".", "controls": ["home-examples"], "keys": "Tab, Enter"},
     {"page": "structures", "text": "On Structures & Recovery, Recovery tab: the drogue is set to open at apogee and the main at 200 m above the ground. Change the main altitude to 300 m and watch Flight turn Stale; undo with Ctrl+Z.", "controls": ["sr-dev-card"], "keys": "Ctrl+Z"},
-    {"page": "flight", "text": "On Flight, press Run flight. On the Trajectory tab the descent has two slopes: fast under the drogue, slow under the main.", "keys": "Ctrl+Enter, then Ctrl+Tab for the tabs"},
+    {"page": "flight", "text": "On Flight, press Run flight: about 1,733 m. On the Trajectory tab the descent has two slopes: about 20 m/s under the drogue, 5.8 m/s under the main.", "keys": "Ctrl+Enter, then Ctrl+Tab for the tabs"},
     {"page": "monte-carlo", "text": "On Monte Carlo, run 100 flights to see the landing ellipse in the wind.", "controls": ["mc-run"], "keys": "Ctrl+Enter"},
     {"page": "reports", "text": "On Reports, pick the flight report and export it as a PDF.", "controls": ["rp-export"], "keys": "Ctrl+Enter"}
-   ]
+   ],
+   "numbers": [{"path": "flight.summary.apogee_agl_m", "says": 1733, "digits": 0}, {"path": "flight.summary.main_deploy_speed_m_s", "says": 20, "digits": 0}, {"path": "flight.summary.main_descent_m_s", "says": 5.8, "digits": 1}]
   },
   {
    "id": "tut-l3", "example": "l3-generic-m", "title": "L3 rocket on an M motor",
    "summary": "A 152 mm fibreglass rocket close to Mach 1: check Max-Q, the fin flutter margin and the landing spread before the L3 paperwork.",
    "steps": [
     {"page": "home", "text": "On Home, open \"L3 certification rocket (M motor, dual deployment)\".", "controls": ["home-examples"], "keys": "Tab, Enter"},
-    {"page": "flight", "text": "On Flight, press Run flight. The maximum Mach is close to 1: the flight warnings say when a method changes near Mach 0.8.", "keys": "Ctrl+Enter"},
+    {"page": "flight", "text": "On Flight, press Run flight: about 2,737 m. The highest Mach number is 0.99: the flight warnings say when a method changes near Mach 0.8.", "keys": "Ctrl+Enter"},
     {"page": "structures", "text": "On Structures & Recovery, solve and read the Loads and Fin flutter tabs: the flutter margin uses the Max-Q of this flight.", "keys": "Ctrl+Enter, Ctrl+Tab"},
     {"page": "aero", "text": "On Aerodynamics, the Drag breakdown tab shows where the drag comes from at Mach 0.3 and at the maximum Mach.", "keys": "Ctrl+Enter"},
     {"page": "certification", "text": "On Certification & Competition, choose L3: the checklist lists what an L3 usually needs (for example a technical advisor's sign-off); tick what the app cannot check.", "controls": ["cert-org"]},
     {"page": "reports", "text": "On Reports, export the design review as a PDF for your technical advisors.", "controls": ["rp-export"]}
-   ]
+   ],
+   "numbers": [{"path": "flight.summary.apogee_agl_m", "says": 2737, "digits": 0}, {"path": "flight.summary.max_mach", "says": 0.99, "digits": 2}]
   },
   {
    "id": "tut-knsb", "example": "knsb-dual-deploy", "title": "Your own KNSB motor in a dual-deployment rocket",
    "summary": "The motor, the rocket and the flight all come from this project: solve the motor, see it in the rocket, fly, export.",
    "steps": [
     {"page": "home", "text": "On Home, open \"KNSB motor with dual deployment\". The app opens it on the Solid Motor page.", "controls": ["home-examples"], "keys": "Tab, Enter"},
-    {"page": "solid", "text": "On Solid Motor, the four BATES grains, the nozzle and the KNSB burn-rate law are set. Press Solve: read the total impulse, the motor class, the peak pressure and the Kn curve.", "keys": "Ctrl+Enter"},
+    {"page": "solid", "text": "On Solid Motor, the four BATES grains, the nozzle and the KNSB burn-rate law are set. Press Solve: the total impulse is about 1,012 N·s, a J motor, with a peak pressure of 4.2 MPa where Kn is highest, at 299.", "keys": "Ctrl+Enter"},
     {"page": "designer", "text": "On Rocket Designer, the motor mount now holds this project's motor (\"project:solid\"): the CG and the stability margin include its mass.", "keys": "Alt+number of Rocket Designer"},
-    {"page": "flight", "text": "On Flight, press Run flight. Change a grain length on Solid Motor and come back: Flight is Stale until you run it again.", "keys": "Ctrl+Enter"},
+    {"page": "flight", "text": "On Flight, press Run flight: about 1,612 m. Change a grain length on Solid Motor and come back: Flight is Stale until you run it again.", "keys": "Ctrl+Enter"},
     {"page": "reports", "text": "On Reports, export the solid motor report or the flight report as a PDF.", "controls": ["rp-export"], "keys": "Ctrl+Enter"}
-   ]
+   ],
+   "numbers": [{"path": "solid.nominal.total_impulse_Ns", "says": 1012, "digits": 0}, {"path": "solid.nominal.peak_pressure_instant.pc_Pa", "says": 4.2, "digits": 1, "scale": 1e-06}, {"path": "solid.nominal.kn_max", "says": 299, "digits": 0}, {"path": "flight.summary.apogee_agl_m", "says": 1612, "digits": 0}]
   },
   {
    "id": "tut-valetudo", "example": "rocketpy-valetudo", "title": "A RocketPy validated flight: Valetudo",
    "summary": "Projeto Jupiter's Valetudo (LASC 2019), one of RocketPy's published validation flights, rebuilt in this app's model. Its thrust curve, drag tables and geometry come from RocketPy's repository (MIT licence); see Help > About.",
    "steps": [
     {"page": "home", "text": "On Home, open \"A RocketPy validated flight: Valetudo (2019)\".", "controls": ["home-examples"], "keys": "Tab, Enter"},
-    {"page": "flight", "text": "On Flight, press Run flight. The apogee should be about 815 m above the ground.", "keys": "Ctrl+Enter"},
+    {"page": "flight", "text": "On Flight, press Run flight. The apogee is about 815 m above the ground, reached after 14.0 s.", "keys": "Ctrl+Enter"},
     {"page": "help", "text": "On Help > Validation, find V-FLT-03: RocketPy's published apogee is 815.26 m and the measured flight reached about 860 m (rounded; the flight recordings were lost). Our pipeline must stay within 0.5 % of the published numbers.", "controls": ["val-search"]},
     {"page": "designer", "text": "On Rocket Designer, the rebuilt rocket carries its measured mass and inertia in one mass component, the way a team enters measured mass properties; the other parts weigh nothing on purpose.", "keys": "Alt+number of Rocket Designer"},
     {"page": "help", "text": "On Help > About, the licences list shows where every piece of this example's data comes from.", "controls": ["help-licences"]}
-   ]
+   ],
+   "numbers": [{"path": "flight.summary.apogee_agl_m", "says": 815, "digits": 0}, {"path": "flight.summary.apogee_t_s", "says": 14.0, "digits": 1}]
   },
   {
    "id": "tut-liquid-lox-rp1", "example": "liquid-lox-rp1-pressure-fed", "title": "Oxygen and kerosene engine: from thrust to a nozzle file",
@@ -65,11 +70,12 @@
     {"page": "home", "text": "On Home, open \"Oxygen and kerosene engine, pressure-fed (5 kN)\".", "controls": ["home-examples"], "keys": "Tab, Enter"},
     {"page": "liquid", "text": "On Liquid Engine, press Solve. The row of numbers shows about 5,000 N in vacuum, an Isp near 269 s in vacuum and near 240 s at sea level, and 1.9 kg of propellant every second.", "controls": ["liquid-kpis"], "keys": "Ctrl+Enter"},
     {"page": "liquid", "text": "Point at the engine drawing to read a dimension. The solve summary beside it says whether chamber, injector and feed system agree, and lists the warnings.", "controls": ["liquid-dimensions", "liquid-summary"]},
-    {"page": "liquid", "text": "Open the Feed tab. Each bar is a pressure lost between tank and chamber; the injector takes the most, on purpose, because it keeps the chamber from chugging. Both tanks need about 2.9 MPa.", "controls": ["liquid-budget-table"]},
+    {"page": "liquid", "text": "Open the Feed tab. Each bar is a pressure lost between tank and chamber; the injector takes the most, on purpose, because it keeps the chamber from chugging. Both tanks need about 2.9 MPa for 2.4 MPa in the chamber.", "controls": ["liquid-budget-table"]},
     {"page": "liquid", "text": "Back on Define, change the sizing target from thrust to throat diameter. The app fills in the throat of this engine, so nothing jumps; type a larger one and solve again.", "controls": ["card-liquid-target"]},
     {"page": "nozzle", "text": "On Nozzle, press Solve. The nozzle takes its throat, exit and gas from the engine. Choose a parabolic bell and solve again to compare the lengths.", "keys": "Ctrl+Enter"},
     {"page": "nozzle", "text": "Open the 3-D tab, cut the nozzle lengthwise, and save it as STEP for CAD or as STL for printing. For a wall, enter its thickness first: the app does not choose one for you.", "controls": ["noz-solid", "noz-export-step"]}
-   ]
+   ],
+   "numbers": [{"path": "liquid.engine.thrust_vac_N", "says": 5000, "digits": 0}, {"path": "liquid.engine.isp_vac_s", "says": 269, "digits": 0}, {"path": "liquid.engine.isp_s", "says": 240, "digits": 0}, {"path": "liquid.engine.mdot_kg_s", "says": 1.9, "digits": 1}, {"path": "liquid.tanks.oxidizer.pressure_Pa", "says": 2.9, "digits": 1, "scale": 1e-06}, {"path": "liquid.operating.pc_Pa", "says": 2.4, "digits": 1, "scale": 1e-06}]
   },
   {
    "id": "tut-liquid-lm", "example": "liquid-lm-ascent-class", "title": "A lunar module class engine against NASA's numbers",
@@ -82,7 +88,47 @@
     {"page": "liquid", "text": "Open the Stability tab and try a combustion dead time. The app says whether the feed system would chug; it is a screening estimate and stores nothing until you keep it.", "controls": ["liquid-try-dead-time"]},
     {"page": "nozzle", "text": "On Nozzle, choose a truncated ideal contour and solve. The page shows the ideal nozzle it is cut from, and says how it differs from the bell the engine was solved with.", "controls": ["card-noz-contour"], "keys": "Ctrl+Enter"},
     {"page": "help", "text": "On Help > Validation, find V-LIQ-01: the comparison with NASA's documents, with every source and tolerance.", "controls": ["val-search"]}
-   ]
+   ],
+   "numbers": [{"path": "liquid.engine.isp_vac_s", "says": 306, "digits": 0}, {"path": "liquid.engine.mdot_oxidizer_kg_s", "says": 3.19, "digits": 2}, {"path": "liquid.engine.mdot_fuel_kg_s", "says": 2.0, "digits": 2}]
+  },
+  {
+   "id": "tut-hybrid-blowdown", "example": "hybrid-n2o-htpb-blowdown", "title": "Nitrous oxide hybrid: a tank that empties itself",
+   "summary": "Follow a hybrid motor through its burn: the tank cools and loses pressure, the liquid runs out, and the mixture gets richer in oxidizer first and leaner at the end.",
+   "steps": [
+    {"page": "home", "text": "On Home, open \"N2O blowdown hybrid (HTPB grain)\". The app opens it on the Hybrid Motor page.", "controls": ["home-examples"], "keys": "Tab, Enter"},
+    {"page": "hybrid", "text": "On Hybrid Motor, press Solve; it takes a few seconds. Review shows a total impulse of about 9,591 N·s, an M motor, and an average thrust of 940 N over 10.2 s.", "keys": "Ctrl+Enter"},
+    {"page": "hybrid", "text": "Look at the pressure plot. The chamber starts at 2.5 MPa and falls with the tank. After 8.3 s the liquid has run out: from there on only vapour feeds the motor and the thrust drops quickly.", "controls": ["hybrid-plot-pressure"]},
+    {"page": "hybrid", "text": "Now the mixture ratio: it starts at 4.3, climbs to 5.0 as the port opens and ends at 3.0. The best ratio of this pair is higher, which costs some specific impulse.", "controls": ["hybrid-plot-of"]},
+    {"page": "hybrid", "text": "On the Tank tab, press Play and watch the level fall and the temperature with it.", "controls": ["hybrid-tank-play"]},
+    {"page": "hybrid", "text": "Read the warnings on Review. The regression law was measured with gaseous oxygen up to a flux of 302 kg/(m² s), and this motor starts at more than twice that. The result is an estimate; a wider port would bring the flux down.", "controls": ["hybrid-hazards"]}
+   ],
+   "numbers": [{"path": "hybrid.nominal.total_impulse_Ns", "says": 9591, "digits": 0}, {"path": "hybrid.nominal.average_thrust_N", "says": 940, "digits": 0}, {"path": "hybrid.nominal.burn_time_s", "says": 10.2, "digits": 1}, {"path": "hybrid.nominal.pc_max_Pa", "says": 2.5, "digits": 1, "scale": 1e-06}, {"path": "hybrid.nominal.liquid_runout_s", "says": 8.3, "digits": 1}, {"path": "hybrid.of_shift.start", "says": 4.3, "digits": 1}, {"path": "hybrid.of_shift.max", "says": 5.0, "digits": 1}, {"path": "hybrid.of_shift.end", "says": 3.0, "digits": 1}, {"path": "hybrid.regression.law.gox_max_kg_m2s", "says": 302, "digits": 0}]
+  },
+  {
+   "id": "tut-hybrid-gox", "example": "hybrid-gox-htpb-regulated", "title": "Oxygen hybrid with a regulator: the classic laboratory motor",
+   "summary": "Gaseous oxygen at a constant pressure makes the simplest hybrid. See why its mixture ratio still shifts, and what the regulator does when the bottle runs low.",
+   "steps": [
+    {"page": "home", "text": "On Home, open \"Regulated GOX hybrid (HTPB grain)\".", "controls": ["home-examples"], "keys": "Tab, Enter"},
+    {"page": "hybrid", "text": "On Define, look at the feed: a 20 L bottle at 15 MPa and a regulator set to 6 MPa. Press Solve.", "controls": ["card-hybrid-propellant"], "keys": "Ctrl+Enter"},
+    {"page": "hybrid", "text": "Review shows about 8,853 N·s and a specific impulse of 206 s at the ground. The thrust peaks at 1,742 N after three seconds and then falls: the bottle has dropped below the regulator's setting.", "controls": ["hybrid-plot-thrust"]},
+    {"page": "hybrid", "text": "The mixture ratio climbs from 4.5 to 5.5 while the regulator holds, because the port opens and its oxidizer flux falls. It ends at 2.8 as the flow fades.", "controls": ["hybrid-plot-of"]},
+    {"page": "hybrid", "text": "Enter a bottle of 40 L on Define and solve again: the regulator holds longer and the thrust stays up. Undo with Ctrl+Z.", "keys": "Ctrl+Z"},
+    {"page": "hybrid", "text": "On Drawings, save the thrust curve as a .eng file. Any flight program can read it, this one too: import it on the Motor Library page."}
+   ],
+   "numbers": [{"path": "hybrid.tank.bottle_pressure_Pa", "says": 15, "digits": 0, "scale": 1e-06}, {"path": "hybrid.tank.regulated_pressure_Pa", "says": 6, "digits": 0, "scale": 1e-06}, {"path": "hybrid.nominal.total_impulse_Ns", "says": 8853, "digits": 0}, {"path": "hybrid.nominal.isp_s", "says": 206, "digits": 0}, {"path": "hybrid.nominal.peak_thrust_N", "says": 1742, "digits": 0}, {"path": "hybrid.of_shift.start", "says": 4.5, "digits": 1}, {"path": "hybrid.of_shift.max", "says": 5.5, "digits": 1}, {"path": "hybrid.of_shift.end", "says": 2.8, "digits": 1}]
+  },
+  {
+   "id": "tut-three-stage", "example": "three-stage-model", "title": "Three stages: when one motor lights the next",
+   "summary": "A small cardboard rocket with three motors. See the stages burn, drop away and tumble down, and try what a late ignition costs.",
+   "steps": [
+    {"page": "home", "text": "On Home, open \"Three-stage model rocket\".", "controls": ["home-examples"], "keys": "Tab, Enter"},
+    {"page": "designer", "text": "On Rocket Designer, the parts are listed by stage. The stability margin is 1.45 calibers with all three stages; each stage needs fins of its own, because it flies alone later."},
+    {"page": "motor-library", "text": "On Motor Library, Configurations tab: every stage has its motor, its ignition and its delay. The two lower motors have no delay, so that they light the next stage at once.", "keys": "Ctrl+Tab"},
+    {"page": "flight", "text": "On Flight, press Run flight. The apogee is about 471 m, reached after 7.4 s; the last motor stops at 3.2 s. The event bar shows every burnout, separation and ignition.", "keys": "Ctrl+Enter"},
+    {"page": "flight", "text": "On the Trajectory tab, the dropped stages come down on paths of their own. They tumble, which is an estimate. The last stage lands on its parachute with 2.4 m/s."},
+    {"page": "motor-library", "text": "Give the third stage an ignition delay of one second and fly again. The rocket coasts and loses speed before the last motor lights: compare the apogee, then undo.", "keys": "Ctrl+Z"}
+   ],
+   "numbers": [{"path": "aero.margin_cal.launch", "says": 1.45, "digits": 2}, {"path": "flight.summary.apogee_agl_m", "says": 471, "digits": 0}, {"path": "flight.summary.apogee_t_s", "says": 7.4, "digits": 1}, {"path": "flight.summary.burnout_t_s", "says": 3.2, "digits": 1}, {"path": "flight.summary.main_descent_m_s", "says": 2.4, "digits": 1}]
   }
  ]
 }

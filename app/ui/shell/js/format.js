@@ -97,11 +97,34 @@ export function setNum(el, value, kind, opts = {}) {
   });
 }
 
+// T32: a sentence of the engine with SI numbers in it ("31.2 m/s is above 27 m/s", "15 to 35 m/s"), in the user's units. In SI it stays as the engine wrote it.
+const NUMBER = "-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?";
+const SI_NUMBERS = new RegExp(`(?<![\\w.])(${NUMBER}(?:(?: to | · )${NUMBER})*) (m/s|Pa|J|m)(?![\\w/²³])`, "g");
+const SI_KIND = { "m/s": "speed", Pa: "pressure", J: "energy", m: "altitude" };
+async function setWords(el) {
+  const text = el.dataset.siWords, gen = (el._gen = (el._gen || 0) + 1);
+  if (prefs.unit_system === "SI") { el.textContent = text; return; }
+  const found = [...text.matchAll(SI_NUMBERS)];
+  const now = await Promise.all(found.map(async ([, list, unit]) => {
+    const parts = list.split(/( to | · )/), done = await Promise.all(parts.filter((_, i) => i % 2 === 0).map((v) => fmt(Number(v), SI_KIND[unit]).then((r) => r.text)));
+    const last = done.length - 1, end = done[last].replace(/^[^ ]+/, "");
+    return parts.map((x, i) => (i % 2 ? x : i / 2 < last && done[i / 2].endsWith(end) ? done[i / 2].slice(0, done[i / 2].length - end.length) : done[i / 2])).join("");
+  })).catch(() => null);
+  if (el._gen !== gen) return;
+  let i = 0;
+  el.textContent = now ? text.replace(SI_NUMBERS, () => now[i++]) : text;
+}
+export function inYourUnits(text) {
+  const el = h("span.si-words", { dataset: { siWords: String(text) } }, String(text));
+  setWords(el);
+  return el;
+}
+
 /** UX-X5: re-format every number on screen after a unit change. */
 export function refreshAll(root = document) {
   cache.clear();
   const els = root.querySelectorAll(".num");
-  return Promise.all([...els].map((el) => el._num && setNum(el, el._num.value, el._num.kind, el._num.opts)));
+  return Promise.all([...[...els].map((el) => el._num && setNum(el, el._num.value, el._num.kind, el._num.opts)), ...[...root.querySelectorAll(".si-words")].map(setWords)]);
 }
 
 onPrefs((p, changed) => {

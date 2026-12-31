@@ -74,7 +74,7 @@ export function testDataPage(id, p) {
     const m = clone(r.motor || {});
     m.injector = m.injector || {};
     const save = (what) => changeRecord({ motor: m }, what);
-    return card({ title: "Motor data for the reduction", id: "card-td-motor", subtitle: "TST-03", body: [
+    return card({ title: "Motor data for the reduction", id: "card-td-motor", subtitle: "What was fired", body: [
       h("p.small.muted", "What the record alone cannot tell: the reduction uses these for Isp, c*, Cf, Cd and O/F (empty: not reduced)."),
       num("Throat diameter", m, "throat_diameter_m", "length", save, { id: "in-td-throat", min: 1e-4, max: 2 }),
       num("Propellant burned", m, "propellant_mass_kg", "mass", save, { id: "in-td-mp", min: 1e-4, max: 1e5, tip: "Weighed before and after (solid: the grain)" }),
@@ -91,7 +91,7 @@ export function testDataPage(id, p) {
     st.burn = st.burn || {};
     st.tare = st.tare || {};
     const save = (what) => changeRecord({ settings: st }, what);
-    return card({ title: "Processing", id: "card-td-processing", subtitle: "TST-02", body: [
+    return card({ title: "Processing", id: "card-td-processing", subtitle: "Zero, scale, filter and burn times", body: [
       h("div.field", h("span.field-label", "Tare"), segmented({ label: "Tare mode", options: [["auto", "Auto"], ["constant", "Before"], ["linear", "Before and after"], ["none", "None"]],
         value: st.tare.mode || "auto", small: true, onChange: (v) => { st.tare.mode = v; save(`Tare: ${v}`); } })),
       h("div.field", h("span.field-label", "Filter"), segmented({ label: "Filter mode", options: [["auto", "Auto (zero phase)"], ["butterworth", "Cutoff"], ["none", "None"]],
@@ -115,8 +115,8 @@ export function testDataPage(id, p) {
     const stale = (st && ((st.modules.test_data || {}).why || []).map((w) => ({ severity: "note", what: `test data: ${w}`, why: "the stale graph compares the inputs a result used with the inputs now" }))) || [];
     const warn = [...own, ...stale];
     stateRow.append(pageWarnings(id, warn.length, () => openDrawer("warnings", warningsPanel({ warnings: warn,
-      methods: ["Tare, Hampel despiking, zero-phase Butterworth filter, threshold burn detection (TST-02)", "Trapezoid integrals over the burn (TST-03)",
-        "Weighted least squares with Student t intervals (TST-04, TST-07)"],
+      methods: ["Tare, Hampel despiking, zero-phase Butterworth filter, threshold burn detection", "Trapezoid integrals over the burn",
+        "Weighted least squares with Student t intervals"],
       leftOut: ["thermal drift of the load cell during the burn beyond a linear tare", "flow-meter dynamics", "tail-off and ignition in the calibration window (left out on purpose)"] }))));
     frame.el.querySelector(".results").classList.toggle("stale", s === "stale" && S.tab !== "Import");
   }

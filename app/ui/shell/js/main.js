@@ -14,6 +14,7 @@ import { diagnosticsPage } from "./pages/misc.js";
 import { installContextMenus } from "./components/context_menu.js";
 import * as recovery from "./recovery.js";
 import * as agent from "./agent.js";
+import { fieldOf, loadFields } from "./fieldhelp.js";
 
 // QA-03: every uncaught error goes to the local crash log (never off the machine)
 window.addEventListener("error", (e) => reportCrash(e.error || e.message, "window error"));
@@ -79,6 +80,7 @@ async function start() {
   pollEngines();
   recovery.start();                      // T25 (SH-08): the copy of an earlier run, if one is left
   agent.start();                         // T25 (API-04): the question of an AI agent
+  prefs.load().then(() => { if (prefs.prefs.tour && prefs.prefs.tour.open) import("./evaluate.js").then((m) => m.resumeEvaluate()); }).catch(() => {});       // T32 (SH-11): the evaluation goes on after a restart
   setTimeout(detectGpu, 400);           // WebGPU adapter query after first paint (never blocks start-up)
   // The Solid Motor, Nozzle and Aerodynamics page code is fetched once the shell is idle, so their first
   // visit (often during a running job) only builds the page (UX-PF1 page switch < 150 ms; T12 laptop round 1:
@@ -87,7 +89,7 @@ async function start() {
   // T14: Structures & Recovery too (verify_T14 P1). T27: Liquid Engine, which brings its drawings and tabs; the Nozzle page brings its 3-D view.
   // T28: Flowfield Studio, which brings the solver and the viewer
   setTimeout(() => { for (const m of ["./pages/solid.js", "./pages/liquid.js", "./pages/nozzle.js", "./pages/aero.js", "./pages/designer.js", "./pages/wizard.js", "./pages/structures.js", "./pages/flight.js", "./pages/mc.js", "./pages/optimize.js", "./pages/flowfield.js",
-    "./pages/reports.js", "./pages/report_view.js", "./pages/simple.js", "./pages/flyday.js", "./pages/gonogo.js", "./pages/logbook.js", "./pages/motor_library.js", "./pages/explorer.js", "./pages/help.js", "./pages/settings.js", "./pages/settings_more.js", "./pages/packs.js", "./katex.js", "./walkthrough.js"]) import(m).catch(() => {});
+    "./pages/reports.js", "./pages/report_view.js", "./pages/simple.js", "./pages/flyday.js", "./pages/gonogo.js", "./pages/logbook.js", "./pages/motor_library.js", "./pages/explorer.js", "./pages/help.js", "./pages/settings.js", "./pages/settings_more.js", "./pages/packs.js", "./katex.js", "./walkthrough.js", "./guided.js", "./evaluate.js"]) import(m).catch(() => {});
     // T18: KaTeX and its fonts too, so the first equation drawn (a methods page, Show calculation) does not load them on a click
     setTimeout(() => { import("./katex.js").then((k) => k.warm()).catch(() => {}); }, 1500); }, 2500);
   api.get("/v1/status").then((s) => {
@@ -99,7 +101,7 @@ async function start() {
 }
 
 // Test hooks for the e2e run (tools/t6/e2e_T6.cjs); same origin only, nothing secret.
-window.__rs = { shell, prefs, project, jobs, route };
+window.__rs = { shell, prefs, project, jobs, route, fieldOf, loadFields };
 
 start().catch((e) => {
   reportCrash(e, "start-up");

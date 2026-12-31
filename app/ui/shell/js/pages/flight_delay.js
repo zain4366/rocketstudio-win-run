@@ -10,7 +10,7 @@ import { refresh } from "../project.js";
 import { setLastAction } from "../shell.js";
 
 export function delayCard() {
-  const { el, body } = figureFrame("Ejection delay (MOT-06)", null, "fl-delay-card");
+  const { el, body } = figureFrame("Ejection delay", null, "fl-delay-card");
   body.id = "fl-delay";
   const S = { d: null };
   const set = (d) => (typeof d.current === "number" ? h("span", "The motor is set to ", num(d.current, "time"), ".") : d.current === "plugged" ? "The motor is set to plugged." : "No delay is set for the motor.");

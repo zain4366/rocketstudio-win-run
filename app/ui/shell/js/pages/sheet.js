@@ -1,6 +1,6 @@
 // Helpers shared by the Solid Motor and Nozzle result sheets (T9): figure frames, title blocks,
 // arrays in display units, the "not checked at source" badge and the data-source row.
-import { h, icon } from "../dom.js";
+import { h, icon, plainWords } from "../dom.js";
 import { format, num } from "../format.js";
 import { api } from "../api.js";
 import { prefs } from "../prefs.js";
@@ -40,6 +40,7 @@ export function valueText(value, kind, opts = {}) {
 const TAGS = { cea: "NASA data", table: "Embedded table", screening: "Screening correlation", entered: "Entered values" };
 export function sourceRow(label, text, badge, cred, kind = null) {
   if (!text) return h("div.source-row");
+  text = plainWords(text);
   return h("div.source-row", { dataset: { sourceKind: kind || "motor" } },
     h("span.muted", label), kind ? sourceTag(TAGS[kind] || kind) : null,
     badge ? verifyBadge(badge, cred ? (a) => openCredibility(a, cred) : null) : null,

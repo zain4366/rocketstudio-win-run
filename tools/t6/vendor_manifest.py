@@ -37,7 +37,7 @@ PACKAGES = [
     {"name": "Lucide icons", "version": "1.69.0", "repo": "github.com/lucide-icons/lucide", "tag": "1.69.0",
      "commit": "91a1359b5ea235f620ba3a9682015ab8d6ada3af", "licence": "ISC (+ MIT for Feather-derived icons)",
      "dir": "vendor/lucide", "licence_file": "vendor/lucide/LICENSE",
-     "use": "icons (UI_SPEC 2.3, A9); icons.js generated from 87 SVGs by tools/t6/make_icons.py; shipped",
+     "use": "icons (UI_SPEC 2.3, A9); icons.js generated from 92 SVGs by tools/t6/make_icons.py; shipped",
      "files": ["icons.js"]},
     # T17 (HLP-01, UX-HE1): equations in Help and Show calculation, rendered offline. Files from the v0.19.1 release asset
     # katex.tar.gz (github.com/KaTeX/KaTeX/releases/download/v0.19.1/katex.tar.gz, SHA-256 751e29ff...7bf7affe... see
@@ -52,6 +52,12 @@ PACKAGES = [
          ("KaTeX_SansSerif", ("Bold", "Italic", "Regular")), ("KaTeX_Script", ("Regular",)), ("KaTeX_Size1", ("Regular",)),
          ("KaTeX_Size2", ("Regular",)), ("KaTeX_Size3", ("Regular",)), ("KaTeX_Size4", ("Regular",)),
          ("KaTeX_Typewriter", ("Regular",))) for s in ss]},
+    # T31 (RPT-03, UX-F5, UX-CF5): writes the frames that WebCodecs encodes into .mp4 and .webm files, in the app window, without ffmpeg. The file is the npm package's own dist/bundles/mediabunny.min.mjs,
+    # unchanged; its registry record names the commit of tag v1.66.8 (git ls-remote gives the same one). MPL-2.0: the source is the tag's tree; the notice is in docs/licences.md and NOTICE.md.
+    {"name": "mediabunny", "version": "1.66.8", "repo": "github.com/Vanilagy/mediabunny", "tag": "v1.66.8",
+     "commit": "4a470008c6ec73c0ae614d7446e84374f78770ac", "licence": "MPL-2.0", "dir": "vendor/mediabunny",
+     "licence_file": "vendor/mediabunny/LICENSE", "use": "MP4 and WebM files of the video export (RPT-03; T31); loaded when a video is made; shipped",
+     "files": ["mediabunny.min.mjs"]},
 ]
 
 

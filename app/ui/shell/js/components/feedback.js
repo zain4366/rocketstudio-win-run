@@ -1,6 +1,6 @@
 // UX-C12 progress, UX-C13 empty states, UX-C16 warnings panel ("Warnings and basis", SH-05),
 // UX-C14 inspector drawer content.
-import { h, icon, sentences } from "../dom.js";
+import { h, icon, plainWords, sentences } from "../dom.js";
 
 function fmtTime(s) {
   if (s === null || s === undefined || !Number.isFinite(s)) return "—";
@@ -74,23 +74,23 @@ export function warningsPanel({ warnings = [], methods = [], leftOut = [], onJum
     return h("section.warn-group", { "aria-label": title },
       h(`h4.warn-head.${tone}`, icon(ic), `${title} (${items.length})`),
       h("ul.warn-list", items.map((w) => h("li.warn-item",
-        h("div.warn-what", w.what),
+        h("div.warn-what", typeof w.what === "string" ? plainWords(w.what) : w.what),
         w.why ? h("div.warn-why", h("span.muted", "Why: "), w.why) : null,
-        w.limit ? h("div.warn-limit", h("span.muted", "Method limit: "), w.limit) : null,
+        w.limit ? h("div.warn-limit", h("span.muted", "Method limit: "), plainWords(w.limit)) : null,
         w.where ? h("button.link-btn", { type: "button", onclick: () => onJump && onJump(w.where) },
           icon("arrow-right"), `Go to ${w.whereLabel || w.where}`) : null))));
   }).filter(Boolean);
   return h("div.warnings-panel",
     groups.length ? groups : h("p.muted", "No warnings."),
     h("section.basis", h("h4", "Methods used"),
-      methods.length ? h("ul", methods.map((m) => h("li", m))) : h("p.muted", "—")),
+      methods.length ? h("ul", methods.map((m) => h("li", plainWords(m)))) : h("p.muted", "—")),
     h("section.basis", h("h4", "Effects left out"),
-      leftOut.length ? h("ul", leftOut.map((m) => h("li", m))) : h("p.muted", "—")));
+      leftOut.length ? h("ul", leftOut.map((m) => h("li", plainWords(m)))) : h("p.muted", "—")));
 }
 
 /** UX-C14 inspector: properties of the selected thing as a definition list. */
 export function inspector({ title, props = [] }) {
   return h("div.inspector", h("h4.inspector-title", title || "Nothing selected"),
-    props.length ? h("dl.inspector-dl", props.flatMap(([k, v]) => [h("dt", k), h("dd", v)]))
+    props.length ? h("dl.inspector-dl", props.flatMap(([k, v]) => [h("dt", k), h("dd", typeof v === "string" ? plainWords(v) : v)]))
       : h("p.muted", "Select a component, run or plot point to see its properties."));
 }

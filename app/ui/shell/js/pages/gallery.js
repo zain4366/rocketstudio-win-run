@@ -21,7 +21,7 @@ import { cheatSheet } from "../shortcuts.js";
 import { openPalette } from "../search.js";
 import * as jobs from "../jobs.js";
 import { project, onProject, openDemo, setInput, pageState, STATE_TEXT } from "../project.js";
-import { prefs, set as setPrefs, THEMES } from "../prefs.js";
+import { set as setPrefs, themeChoice, themeNow, THEMES } from "../prefs.js";
 
 function section(id, title, ...content) {
   return h("section.gallery-section", { dataset: { galleryId: id }, "aria-labelledby": `g-${id}` },
@@ -55,7 +55,7 @@ export function galleryPage() {
   const cleanup = [];
 
   // ---- header: theme, accent, density (screenshots switch theme from here as well)
-  const themeSel = segmented({ label: "Gallery theme", options: THEMES, value: prefs.theme, onChange: (v) => setPrefs({ theme: v }) });
+  const themeSel = segmented({ label: "Gallery theme", options: THEMES, value: themeNow(), onChange: (v) => setPrefs(themeChoice(v)) });
   el.append(h("header", h("h1.page-title", "UI gallery"),
     h("p.muted", "Every shared component in the current theme. Hidden page: open it from Diagnostics or the command palette (Ctrl+K). Data here is illustrative."),
     h("div.gallery-row", themeSel,

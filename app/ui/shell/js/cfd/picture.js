@@ -34,9 +34,9 @@ export function drawBar(ctx, bar, [L, T, W], ink, k = 1) {
   return out;
 }
 
-/** What stands above and below a picture. v: the engine's result (GET /v1/cfd/page results). */
-export function captions(v, field, { ambient, chamber }) {
-  const c = v.convergence, sudden = v.case.start === "sudden", n = (x) => x.toLocaleString("en-US");
+/** What stands above and below a picture. v: the engine's result (GET /v1/cfd/page results); at: {iteration, time_s} of a frame of a sudden start, null for the end of the run. */
+export function captions(v, field, { ambient, chamber, at = null }) {
+  const c = at ? { iterations: at.iteration, time_reached_s: at.time_s } : v.convergence, sudden = v.case.start === "sudden", n = (x) => x.toLocaleString("en-US");
   const iterations = sudden ? `${n(c.iterations)} iterations, ${(c.time_reached_s * 1000).toPrecision(4)} ms after the start` : `${n(c.iterations)} iterations, ${c.words}`;
   const own = { solid: () => ({ name: caseName(v), text: `Chamber ${chamber}, isentropic exponent ${v.gas.gamma.toPrecision(4)}${v.port.estimate ? ", port replaced by a round one of the same area" : ""}` }),
     design: () => ({ name: caseName(v), text: `Air at ${ambient}, isentropic exponent ${v.gas.gamma.toPrecision(4)}, angle of attack 0°${v.body.left_out.length ? `, without ${v.body.left_out.join(", ").toLowerCase()}` : ""}` }) }[v.case.source];

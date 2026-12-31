@@ -14,6 +14,7 @@ from __future__ import annotations
 import datetime as _dt
 from typing import Any, Callable
 
+from ..help.words import plain, plain_values
 from .doc import Document, Formatter, Num, Section
 
 KINDS = {
@@ -334,7 +335,7 @@ def build_flight(ctx: Ctx, doc: Document, sel: set[str], opts: dict) -> None:
 
 
 def _warnings(fmt: Formatter, sec: Section, warnings: list, method: dict, key: str) -> None:
-    ws = [w for w in warnings if w]
+    ws, method = [plain(w) for w in warnings if w], plain_values(method)
     if ws:
         sec.table(["Warning"], [[T(fmt, w, f"{key}.warn{i}")] for i, w in enumerate(ws)], [1.0])
     else:

@@ -31,7 +31,7 @@ export const PAGES = {
   "motor-library": { title: "Motor Library", icon: "library", kind: "motor_library", modules: ["motor_library"], task: "T10",
     tabs: ["Browse", "Finder", "Compare", "Configurations"], primary: "Solve configurations" },
   designer: { title: "Rocket Designer", icon: "rocket", kind: "designer", modules: ["design"], task: "T13",
-    tabs: ["Side view", "3D view", "Design aids", "Budgets", "Parts & build", "Export", "Photo studio"], primary: null },
+    tabs: ["Side view", "3D view", "Design aids", "Budgets", "Parts & build", "Export"], primary: null },
   aero: { title: "Aerodynamics", icon: "wind", kind: "aero", modules: ["aero"], task: "T12",
     tabs: ["Components", "Sweep", "Drag breakdown", "High angle", "Roll and wind"], primary: "Solve" },
   structures: { title: "Structures & Recovery", icon: "umbrella", kind: "structures", modules: ["recovery", "structures"], task: "T14",
@@ -53,13 +53,13 @@ export const PAGES = {
   flowfield: { title: "Flowfield Studio", icon: "waves-horizontal", kind: "flowfield", modules: ["cfd"], task: "T28", engine: "gpu",
     tabs: ["Field", "Residuals", "Drag table", "Export"], primary: "Start CFD", simple: false },
   reports: { title: "Reports", icon: "file-text", kind: "reports", task: "T17", tabs: ["Builder", "Preview"], primary: "Export PDF" },
-  // T17 builds the Design diff tab (UX-DF1); the runs table and correlogram arrive with T31
+  // T17: the Design diff tab (UX-DF1); T31: the runs table (UX-EX1) and the correlogram (UX-EX2)
   explorer: { title: "Explorer & Provenance", icon: "archive", kind: "explorer", task: "T31", tabs: ["Runs", "Correlogram", "Design diff"],
     primary: null, simple: false },
   // T25: the tabs of Settings are the sections of its list (UX-SE1), those of Certification that T25 adds stand behind T17's
   settings: { title: "Settings", icon: "settings", kind: "settings", tabs: ["Appearance", "Units", "Solvers", "Launch site defaults", "Libraries & data folder", "Online data", "GPU", "Reports",
     "Safety checks", "Plugins", "AI agents", "Shortcuts", "Advanced"] },
-  help: { title: "Help", icon: "circle-question-mark", kind: "help", task: "T17", tabs: ["Docs", "Glossary", "Validation", "About", "Tutorials"], primary: null },
+  help: { title: "Help", icon: "circle-question-mark", kind: "help", task: "T17", tabs: ["Docs", "Glossary", "Validation", "About", "Tutorials", "Guide"], primary: null },
   // hidden pages: reachable by address or shortcut, not listed in the sidebar
   gallery: { title: "UI gallery", icon: "layers", kind: "gallery", hidden: true },
   diagnostics: { title: "Diagnostics", icon: "bug", kind: "diagnostics", hidden: true },

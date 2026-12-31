@@ -6,10 +6,10 @@ import { api } from "./api.js";
 import { modal } from "./components/modal.js";
 import { toast, toastError } from "./components/toast.js";
 import { PAGES } from "./nav.js";
-import { prefs, set as setPrefs, zoomStep } from "./prefs.js";
+import { prefs, set as setPrefs, themeChoice, themeNow, zoomStep } from "./prefs.js";
 import { project } from "./project.js";
 import * as jobs from "./jobs.js";
-import { shell, route, runPrimary, doSave, doUndo, doRedo, toggleSidebar, setLastAction, followJob } from "./shell.js";
+import { shell, route, runPrimary, doSave, doUndo, doRedo, toggleSidebar, setLastAction, followJob, openGuide } from "./shell.js";
 import { cheatSheet, keysOf, bindings } from "./shortcuts.js";
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -52,7 +52,7 @@ export const ACTIONS = {
   report_full: () => reportAs("full_review", "pdf"),
   report_html: () => reportAs(null, "html"),
   toggle_units: () => { const v = prefs.unit_system === "Imperial" ? "SI" : "Imperial"; setPrefs({ unit_system: v }); setLastAction(`Units: ${v}`); },
-  toggle_theme: () => { const v = { dark: "light", light: "dark", "hc-dark": "hc-light", "hc-light": "hc-dark" }[prefs.theme] || "dark"; setPrefs({ theme: v }); setLastAction(`Theme: ${v}`); },
+  toggle_theme: () => { const v = { dark: "light", light: "dark", "hc-dark": "hc-light", "hc-light": "hc-dark" }[themeNow()] || "dark"; setPrefs(themeChoice(v)); setLastAction(`Theme: ${v}`); },
   zoom_in: () => setLastAction(`Zoom ${Math.round(100 * zoomStep(1))} %`),
   zoom_out: () => setLastAction(`Zoom ${Math.round(100 * zoomStep(-1))} %`),
   toggle_sidebar: () => toggleSidebar(),
@@ -60,6 +60,10 @@ export const ACTIONS = {
   settings_export: async () => { const pg = await openPage("settings"); if (pg) pg.exportFile(); },
   settings_import: async () => { const pg = await openPage("settings"); if (pg) pg.importFile(); },
   diagnostics: async () => { const pg = await openPage("diagnostics"); if (pg) pg.copy(); },
+  // T32 (SH-11, HLP-01)
+  guide: () => openGuide(),
+  tour: () => import("./guided.js").then((m) => m.startTour()),
+  evaluate: () => import("./evaluate.js").then((m) => m.openEvaluate()),
 };
 
 /** Go to what an entry of the index stands for. */
@@ -67,6 +71,7 @@ export async function go(entry) {
   const g = entry.go || {};
   try {
     if (g.action) return void await ACTIONS[g.action]();
+    if (g.guide) return void openGuide(g.guide);
     const pg = await openPage(g.page, g.tab);
     if (g.setting && pg) pg.show(g.tab, g.setting);
     if (g.component && pg && await until(() => pg.state.compById.has(g.component))) pg.open(g.component);
@@ -75,8 +80,8 @@ export async function go(entry) {
   return undefined;
 }
 
-const KIND_ICON = { action: "play", setting: "settings", component: "rocket", term: "info", feature: "list" };
-export const KIND_NAME = { action: "Action", page: "Page", setting: "Setting", component: "Part", term: "Glossary", feature: "Feature" };
+const KIND_ICON = { action: "play", setting: "settings", component: "rocket", term: "info", feature: "list", guide: "circle-question-mark" };
+export const KIND_NAME = { action: "Action", page: "Page", setting: "Setting", component: "Part", term: "Glossary", feature: "Feature", guide: "Guide" };
 
 function hintOf(e) {
   if (e.kind !== "action") return h("span.palette-hint", e.kind === "page" || e.kind === "setting" ? e.hint : `${KIND_NAME[e.kind]} · ${e.hint}`);

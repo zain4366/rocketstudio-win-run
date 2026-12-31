@@ -11,7 +11,7 @@
 //                   bar (a button: click, Enter or Space) opens the scatter of that input against the output (MC-04)
 // Every number comes from the sidecar (GET /v1/mc/state's result, GET /v1/mc/advanced, POST /v1/mc/correlation/check); the page
 // computes nothing but where to draw it.
-import { h, icon, cssVar } from "../dom.js";
+import { h, icon, cssVar, plainWords } from "../dom.js";
 import { card } from "../components/card.js";
 import { segmented } from "../components/inputs.js";
 import { emptyState } from "../components/feedback.js";
@@ -38,18 +38,18 @@ const errText = (e) => { const i = (e && e.info) || {}; return `${i.code ? `${i.
 // ESTIMATE (PLAN 8.13): V-MC-01 checks the estimators at 65,536 base samples on an analytic function; a project uses far fewer, on flights
 // that are estimates themselves. The bootstrap interval beside each index says how far it can be trusted.
 const CRED_SOBOL = { badge: "ESTIMATE", method_id: "mc.sobol", validation_case: "V-MC-01",
-  reference: "Saltelli et al. 2010 (first order), Jansen 1999 (total), outputs centred on their mean, percentile bootstrap; the estimators are checked on the Ishigami function with 65,536 base samples (V-MC-01, verify_T21 E1)",
-  verification: ["verify_T21 E1"], input_sources: { runs: "the Monte Carlo's own flights" } };
-const CRED_SPLIT = { badge: "ESTIMATE", method_id: "mc.split", reference: "least squares on every draw, share = Cov(ŷ_source, y) / Var(y) (ADR-021 decision 7; verify_T21 M6)",
-  verification: ["verify_T21 M6"], input_sources: { runs: "the Monte Carlo's own runs" } };
+  reference: "Saltelli et al. 2010 (first order), Jansen 1999 (total), outputs centred on their mean, percentile bootstrap; the estimators are checked on the Ishigami function with 65,536 base samples (validation case V-MC-01)",
+  verification: ["the app's own check on the Ishigami function"], input_sources: { runs: "the Monte Carlo's own flights" } };
+const CRED_SPLIT = { badge: "ESTIMATE", method_id: "mc.split", reference: "least squares on every draw, share = Cov(ŷ_source, y) / Var(y)",
+  verification: ["the app's own check on a case with known shares"], input_sources: { runs: "the Monte Carlo's own runs" } };
 
 export function advanced(ctx) {
   // ctx: { S, raw(), putInputs(patch, what), run(resume), frame }
   const A = { info: null, corr: null, out: "apogee_agl_m", pick: null, plots: [] };
   const H = { sampling: h("div", { id: "mc-sampling" }), motor: h("div", { id: "mc-motor" }), sens: h("div.sheet-stack", { id: "mc-sens" }), local: h("div", { id: "mc-local-host" }) };
   const LOCAL = localBlock(H.local);                                  // T30 (OPT-05): the exact local derivatives beside the global indices
-  const cards = [card({ title: "Sampling, correlation, auto-stop (MC-07, MC-09)", id: "mc-sampling-card", collapsible: true, body: [H.sampling] }),
-    card({ title: "Motor uncertainty (MC-06)", id: "mc-motor-card", collapsible: true, body: [H.motor] })];
+  const cards = [card({ title: "Sampling, correlation, auto-stop", id: "mc-sampling-card", collapsible: true, body: [H.sampling] }),
+    card({ title: "Motor uncertainty", id: "mc-motor-card", collapsible: true, body: [H.motor] })];
 
   async function loadInfo() {
     try { A.info = await api.get("/v1/mc/advanced"); } catch (e) { A.info = { error: errText(e) }; }
@@ -80,12 +80,12 @@ export function advanced(ctx) {
       ? `Stopped after ${r.autostop.k} runs (run ${r.autostop.runs} of the cap ${r.autostop.cap}).` : `Did not settle within the cap of ${r.autostop.cap} runs.`) : null;
     const c = raw.correlation;
     put(H.sampling,
-      h("div.field", h("span.field-label", "Sampling (MC-07)"), samp),
+      h("div.field", h("span.field-label", "Sampling"), samp),
       h("p.small.muted", "Latin hypercube: one sample in each of N equal-probability strata of every input (built for N; an auto-stop before N leaves it unstratified)."),
-      h("div.field", h("label.check", asBox, "Auto-stop (MC-09)"), as ? h("div.field", h("label.field-label", { for: "mc-autostop-band" }, "Band (editable, SET-09)"), bandField(as.band || 0.005)) : null),
-      h("p.small.muted", (info.auto_stop || {}).rule ? `Stops when ${info.auto_stop.rule}; N stays the cap.` : "Stops when apogee and landing distance have settled; N stays the cap."),
+      h("div.field", h("label.check", asBox, "Auto-stop"), as ? h("div.field", h("label.field-label", { for: "mc-autostop-band" }, "Band"), bandField(as.band || 0.005)) : null),
+      h("p.small.muted", (info.auto_stop || {}).rule ? `Stops when ${plainWords(info.auto_stop.rule)}; N stays the cap.` : "Stops when apogee and landing distance have settled; N stays the cap."),
       stopLine,
-      h("div.field", h("span.field-label", "Correlated inputs (MC-07)"),
+      h("div.field", h("span.field-label", "Correlated inputs"),
         h("p.small.mono", { id: "mc-corr-summary" }, c && c.ids && c.ids.length ? `${c.ids.length} inputs correlated (rank correlation)` : "none: inputs drawn independently")),
       h("div.btn-row", h("button.btn.small", { type: "button", id: "mc-corr-edit", onclick: () => openCorr() }, icon("grid-3x3"), "Edit correlation matrix"),
         c && c.ids && c.ids.length ? h("button.btn.small.ghost", { type: "button", id: "mc-corr-clear", onclick: () => ctx.putInputs({ correlation: null }, "Correlation cleared") }, "Clear") : null),
@@ -153,7 +153,7 @@ export function advanced(ctx) {
       const sd = h("input.num-field", { id: `mc-motor-${r.id}-sd`, type: "text", inputmode: "decimal", value: sig(r.sd, 4), disabled: !on, "aria-label": `${r.label}: standard deviation (${r.unit})` });
       sd.addEventListener("change", () => { const v = parseFloat(sd.value); if (!Number.isFinite(v) || v < 0) { toast("error", `${r.label}: enter 0 or more`); return; } setRow(r.id, { sd: v }, `${r.label}: σ ${v} ${r.unit}`); });
       return h("div.mc-prow", { dataset: { param: r.id, on: on && r.on ? "1" : "0", from: r.from } },
-        h("div.mc-prow-head", cb, h("label.mc-plabel", { for: `mc-motor-${r.id}-on`, title: r.help }, r.label), h("span.small.muted", r.from === "test_data" ? "Test Data" : "SOL-11")),
+        h("div.mc-prow-head", cb, h("label.mc-plabel", { for: `mc-motor-${r.id}-on`, title: r.help }, r.label), h("span.small.muted", r.from === "test_data" ? "Test Data" : "Solid Motor")),
         h("div.mc-prow-body", h("div.mc-spread", h("span.mono.small.muted", "σ"), sd, h("span.mono.small.muted", unitText(r.unit)))),
         h("div.mc-nominal.small.muted", r.why_off || (r.id === "motor_rate" ? "a relative change of the motor's burn rate; σ from the calibrated a and n and their correlation" : `nominal ${sig(r.nominal, 5)}${unitText(r.unit) ? ` ${unitText(r.unit)}` : ""}${r.record ? ` · fitted ${sig(r.record.value, 5)}, ${Math.round(100 * (r.record.level || 0.95))} % [${sig(r.record.ci_low, 4)}, ${sig(r.record.ci_high, 4)}]` : ""}${r.sd_rule ? ` · default σ ${r.sd_rule}` : ""}`)));
     });
@@ -183,7 +183,7 @@ export function advanced(ctx) {
     };
     const calc = ap ? { title: "Apogee spread from the motor", formula: "\\sigma_{motor} = \\sigma_{apogee}\\,\\sqrt{\\mathrm{Cov}(\\hat y_{motor}, y) / \\mathrm{Var}(y)}",
       inputs: [{ symbol: "\\sigma_{apogee}", name: "apogee σ over the runs", value: ap.sd, kind: "apogee" }, { symbol: "s_{motor}", name: "motor share of the variance", value: ap.shares.motor, kind: "ratio" }],
-      result: { name: "σ from the motor", value: ap.sd_from.motor, kind: "apogee" }, note: ap.method, references: ["ADR-021 decision 7"] } : null;
+      result: { name: "σ from the motor", value: ap.sd_from.motor, kind: "apogee" }, note: ap.method, references: ["covariance shares of the runs, normal to the output's mean"] } : null;
     const box = h("div.mc-split", { id: "mc-split" },
       ap ? kpi({ label: "Apogee σ from the motor", value: ap.sd_from.motor, kind: "apogee", id: "mc-kpi-motor-share", calc, credibility: CRED_SPLIT }) : null,
       line("apogee_agl_m"), line("landing_distance_m"),
@@ -302,7 +302,7 @@ export function advanced(ctx) {
     const stale = st.status === "stale" ? banner("warning", "Stale: the inputs changed since this sensitivity. Run it again for current indices.") : null;
     put(H.sens, stale, h("div.kpi-row", k1, k2), h("div.field", h("span.field-label", "Output"), sel), tornado(block, A.out),
       A.pick ? scatter(sens, A.out, A.pick) : h("p.small.muted", { id: "mc-scatter-hint" }, "Click a bar (or focus it and press Enter) for the scatter of that input against the output."),
-      h("figure.sheet-figure.sheet-figure-auto", h("figcaption.figure-cap", h("span", "Ranked table (UX-MC4)")), h("div.figure-fill", table)),
+      h("figure.sheet-figure.sheet-figure-auto", h("figcaption.figure-cap", h("span", "Ranked table")), h("div.figure-fill", table)),
       h("p.small.muted", `N ${sens.N} base rows, ${sens.runs_done} of ${sens.runs_total} flights${sens.dropped ? `, ${sens.dropped} base rows dropped (a failed run)` : ""}; ${sens.bootstrap} bootstrap resamples, ${Math.round(100 * sens.level)} % intervals.`),
       setup, H.local);
   }

@@ -1,0 +1,605 @@
+{
+ "schema_version": 1,
+ "note": "The user guide: one entry per page of the sidebar. what: what the page is for; steps: how to use it; tabs: what each tab shows, named as in nav.js; read: what to look at first; limits: what it cannot do; methods and tutorials: where to read on.",
+ "pages": [
+  {
+   "page": "home",
+   "what": "Home is where a project starts: open an example, a project you had before or a file, and see at a glance how far the open project is.",
+   "steps": [
+    "Press Open the demo project, or choose one of the ten examples. An example opens as a copy, so you can change anything in it.",
+    "Pick how much the app shows with the switch between Simple and Full. Simple keeps the pages a kit flyer needs; Full shows every page.",
+    "Follow the workflow from propulsion to vehicle, flight and fly day. The dot beside each page says whether its result is current, out of date or missing.",
+    "Save with Ctrl+S. Everything is in one project file that you can copy, send or keep in Git."
+   ],
+   "tabs": {},
+   "read": "The numbers in the middle belong to the open project: motor class, specific impulse, apogee, stability margin and landing distance. A number that says stale was worked out before the last change; press Solve to bring it up to date.",
+   "limits": "Home works out nothing itself. If the app was closed without saving, it offers the last autosaved state here when it starts again.",
+   "methods": [
+    "designer",
+    "flight"
+   ],
+   "tutorials": [
+    "tut-l1",
+    "tut-l2"
+   ]
+  },
+  {
+   "page": "propellants",
+   "what": "Works out what a propellant can give: flame temperature, characteristic velocity and specific impulse from the chemical equilibrium of the gas.",
+   "steps": [
+    "Choose the type: liquid, hybrid, solid, or one of your own from the library.",
+    "Pick oxidizer and fuel, or the solid propellant, and enter the mixture ratio and the chamber pressure.",
+    "Say where the nozzle ends, with an area ratio or an exit pressure, and whether the gas keeps reacting on its way (shifting) or not (frozen).",
+    "Press Solve. The other propulsion pages can take this operating point over."
+   ],
+   "tabs": {
+    "Point": "One operating point in full: the ideal numbers, the gas in the chamber, throat and exit, its species, and the losses from ideal to delivered performance.",
+    "Sweeps": "Performance against mixture ratio, against chamber pressure, or as a map of both, with the best mixture ratio marked.",
+    "Library": "All 32 propellants with their data and sources, and a form for a propellant or an ingredient of your own. A source is always asked for."
+   },
+   "read": "Look first at the characteristic velocity and the vacuum specific impulse. These are ideal values; the loss build-up shows what is left after nozzle divergence, friction and imperfect combustion.",
+   "limits": "Chemical equilibrium assumes that the gas is fully mixed and burnt. Real motors give less, and the difference is largest at low pressure and in small motors. The page gives performance only: no recipes and no mixing instructions.",
+   "methods": [
+    "propellants"
+   ],
+   "tutorials": [
+    "tut-knsb",
+    "tut-liquid-lox-rp1"
+   ]
+  },
+  {
+   "page": "liquid",
+   "what": "Sizes a liquid rocket engine as a whole: chamber, injector, feed system, cooling and nozzle are worked out together, so a change in one shows in all.",
+   "steps": [
+    "Start from an example engine or take over the operating point of the Propellants page.",
+    "Choose what the engine is sized from: thrust, mass flow, throat diameter, the injector's holes or the tank pressure.",
+    "Set the injector element and how the propellants are fed, by tank pressure or by pumps.",
+    "Press Solve and read the checks. Then open the Nozzle page for the contour, or fly the engine on the Flight page."
+   ],
+   "tabs": {
+    "Define": "All inputs of the engine, its main results and a drawing cut along the axis, to scale.",
+    "Injector": "The element with its holes, velocities and momentum ratio, the injector face seen from the chamber, and the checks on both.",
+    "Feed": "The pressure budget from tank to chamber through valves, lines and injector, the tank sizes and the pressurant that fills them.",
+    "Thermal": "Heat flux along the wall, the wall and coolant temperatures of a cooling jacket, film cooling and ablative liners.",
+    "Cycle": "Pump cycles: gas generator, expander, staged combustion and electric pumps, with their power balance and what the cycle costs in specific impulse.",
+    "Stability": "The chamber's acoustic frequencies, the low-frequency chugging margin of the injector, and an estimate of the dry mass."
+   },
+   "read": "Begin with thrust, specific impulse and the injector's pressure drop as a share of chamber pressure. A red check names the value, its limit and the input that moves it.",
+   "limits": "The engine is worked out at one steady point. Start and shut-down are not modelled, heat transfer uses correlations that can be off by a quarter, and the acoustic modes tell where trouble could ring, not whether it will.",
+   "methods": [
+    "liquid",
+    "nozzle",
+    "propellants"
+   ],
+   "tutorials": [
+    "tut-liquid-lox-rp1",
+    "tut-liquid-lm"
+   ]
+  },
+  {
+   "page": "solid",
+   "what": "Designs a solid motor from its grain: how the propellant burns back, the pressure and thrust that follow, and the checks a careful builder makes.",
+   "steps": [
+    "Choose a propellant with its burn-rate record, or add one of your own.",
+    "Describe the grain segment by segment: shape, diameters, length and which faces are inhibited. Or choose Size from targets and let the page find a grain.",
+    "Enter the throat and the exit of the nozzle and the grain temperature.",
+    "Press Solve, then work through Review before you believe the motor."
+   ],
+   "tabs": {
+    "Define": "Propellant, segments, nozzle and conditions, with the motor drawn to scale beside them.",
+    "Review": "The delivered numbers, thrust and pressure against time, hot and cold grain, the case strength and every screening check on one page.",
+    "Burnback": "The burning front moving through the grain, with burning area and Kn against the web burnt. Play it, step it or record it as a video.",
+    "Port flow": "Mach number and mass flux at the end of every segment, the alert for erosive burning, and the flow inside the port worked out in two dimensions.",
+    "Drawings": "The motor and its grain as drawings, and the thrust curve as .eng, .rse and .csv files."
+   },
+   "read": "Peak chamber pressure and the Kn that causes it come first, then the core Mach number, then the total impulse and the class. The curve should be free of steps you cannot explain by the grain.",
+   "limits": "The burn rate rules everything: an error of 10 % in it changes the pressure by far more. Ignition is a short fixed rise, not a model of the igniter. Calibrate with a static fire on the Test Data page before you rely on a number.",
+   "methods": [
+    "solid",
+    "propellants"
+   ],
+   "tutorials": [
+    "tut-knsb"
+   ]
+  },
+  {
+   "page": "hybrid",
+   "what": "Simulates a hybrid motor through its burn: the tank empties, the port opens, and pressure, mixture ratio and thrust follow from both.",
+   "steps": [
+    "Choose the oxidizer and fuel pair and the regression law that belongs to it. The law names its source and the flux it was measured at.",
+    "Choose the feed: nitrous oxide under its own pressure, with a pressurant, regulated oxygen, or a constant flow.",
+    "Enter the fuel grain, the injector and the nozzle, or choose Size from targets.",
+    "Press Solve and look at the mixture ratio through the burn, not only at its average."
+   ],
+   "tabs": {
+    "Define": "The motor's inputs, the regression law over the flux range it was tested in, the feed system as a sketch and the motor to scale.",
+    "Review": "Impulse, thrust, pressure and mixture ratio against time, the injector's two-phase flow, the hazard notes of nitrous oxide and all warnings.",
+    "Tank": "The oxidizer tank through the burn: liquid level, pressure, temperature and flow. Move the time or play it.",
+    "Drawings": "The motor and grain as DXF drawings, and the thrust curve as .eng, .rse and .csv files."
+   },
+   "read": "The mixture ratio usually drifts as the port opens; see where the burn starts and ends against the best mixture ratio. Then check that the flux stayed inside the range of the regression law.",
+   "limits": "Regression laws scatter from motor to motor by 10 to 20 %. A flux outside the tested range is flagged. The tank is taken as well mixed, so the first instant of a real blowdown looks rougher than here.",
+   "methods": [
+    "hybrid",
+    "propellants"
+   ],
+   "tutorials": [
+    "tut-hybrid-blowdown",
+    "tut-hybrid-gox"
+   ]
+  },
+  {
+   "page": "nozzle",
+   "what": "Turns a throat and an expansion ratio into a nozzle wall, shows how it performs from the ground up, and writes it as drawing and solid.",
+   "steps": [
+    "Choose where the gas comes from: the solid motor, the liquid engine, or values you enter.",
+    "Enter throat, exit and the lengths, or take them over from the motor.",
+    "Pick a contour: cone, Rao bell, truncated ideal or minimum length.",
+    "Solve, read the separation screening, then write the file you need on the Export tab."
+   ],
+   "tabs": {
+    "Contour": "The wall to scale with its angle and Mach number along the axis, thrust and specific impulse against altitude, and where the flow would separate.",
+    "3-D": "The nozzle as a solid you can turn: the gas space as one body, or a wall of one thickness. Save it as STEP or STL.",
+    "Export": "The contour as DXF, CSV, STEP and STL files with their units and axis stated in the file."
+   },
+   "read": "Compare the thrust coefficients of two contours at your altitude, not in vacuum. The separation screening says from which altitude on the nozzle runs full.",
+   "limits": "The flow is one-dimensional for the performance; the ideal contours come from the method of characteristics without friction. A 3-D wall is a shape, not a strength or heat calculation.",
+   "methods": [
+    "nozzle"
+   ],
+   "tutorials": [
+    "tut-liquid-lox-rp1",
+    "tut-knsb"
+   ]
+  },
+  {
+   "page": "test-data",
+   "what": "Reads a static fire or a cold flow test, reduces it to the numbers that matter and corrects the motor model with them.",
+   "steps": [
+    "Import the logger's CSV file. The page finds the columns and their units; correct them if it guessed wrong.",
+    "Set the tare and the begin and end of the burn on Results by moving the handles on the plot.",
+    "Read the measured c*, thrust coefficient and specific impulse beside the model's.",
+    "Fit the model on Calibration, look at the uncertainty, and only then press the button that uses the result."
+   ],
+   "tabs": {
+    "Import": "File, columns, units, sample rate and what the test was. The file stays on this computer.",
+    "Results": "Raw and filtered curves with the burn handles, and the reduced numbers with their residuals.",
+    "Calibration": "The model before and after fitting its efficiencies and burn-rate law, with 95 % intervals, and the measured curve as a motor file.",
+    "Erosion": "The throat's erosion coefficient from its diameters before and after the burn, with its uncertainty."
+   },
+   "read": "Total impulse is the most reliable number of a static fire, the peak the least. If the residuals show a pattern and not just noise, the model misses something and a fit only hides it.",
+   "limits": "One test calibrates one motor at one temperature. The interval of a fit covers the noise of the record, not a load cell that was off or a different batch of propellant.",
+   "methods": [
+    "test-data",
+    "solid"
+   ],
+   "tutorials": [
+    "tut-knsb"
+   ]
+  },
+  {
+   "page": "motor-library",
+   "what": "Holds every motor you can fly: the ones you solved, the files you imported and the ones you downloaded, and puts them into the rocket.",
+   "steps": [
+    "Search by name, class, maker, propellant or burn time, and click a motor to see its curve.",
+    "Import .eng or .rse files, or download from ThrustCurve.org after switching Online data on in Settings.",
+    "Press Use in flight, or let the Finder fly every motor that fits and rank them.",
+    "Set clusters, stages and ejection delays on Configurations."
+   ],
+   "tabs": {
+    "Browse": "The list with its filters, the thrust curve and data of the chosen motor, and where the file and its licence come from.",
+    "Finder": "Flies every motor that fits the mount and ranks them by apogee, with the safety checks each one passes or misses.",
+    "Compare": "Thrust curves of several motors on one plot with their numbers side by side.",
+    "Configurations": "Which motor sits in which mount, how many, what lights it and after which delay the ejection charge fires."
+   },
+   "read": "Total impulse gives the class, average thrust against lift-off mass gives the speed at the end of the rail. The ratio should be at least five to one.",
+   "limits": "A manufacturer's curve is the average of a few tests; a single motor may differ by several percent. The Finder's flights are quick estimates: fly the motor you choose on the Flight page.",
+   "methods": [
+    "motor-library"
+   ],
+   "tutorials": [
+    "tut-l1",
+    "tut-l2"
+   ]
+  },
+  {
+   "page": "designer",
+   "what": "Builds the rocket from its parts and shows mass, balance point, centre of pressure and stability while you change it.",
+   "steps": [
+    "Add components, or import a .ork, .rkt or .CDX1 file.",
+    "Click a part, on the drawing or in the list, and change its numbers. Every edit can be undone.",
+    "Choose a motor in the Motor Library, then watch the stability margin above the drawing.",
+    "When the rocket is built, enter its measured mass and balance point as overrides."
+   ],
+   "tabs": {
+    "Side view": "The rocket to scale from the side or from behind, with the balance point and the centre of pressure marked.",
+    "3D view": "The rocket as a solid you can turn, cut open, pull apart and look through.",
+    "Design aids": "Sizes the fins for a margin you want, lays a rocket out round a payload, and finds a motor for an apogee.",
+    "Budgets": "Mass by subsystem with its growth allowance, impulse of each burn, and the margins against your targets as the design moves on.",
+    "Parts & build": "The parts list with suppliers and costs, the build checklist and the log of what you did and decided.",
+    "Export": "Fin templates and drawings to print, 3-D files, and the design for other rocket programs."
+   },
+   "read": "The margin is the distance from the balance point to the centre of pressure in body diameters. One to two is the usual range for a sport rocket; far more makes it turn into the wind.",
+   "limits": "Masses of parts come from volume and density, so glue, paint and hardware are missing until you add them. The live margin is for launch, at small angles and low speed; the flight shows how it changes.",
+   "methods": [
+    "designer",
+    "aero"
+   ],
+   "tutorials": [
+    "tut-l1",
+    "tut-l2",
+    "tut-l3",
+    "tut-three-stage"
+   ]
+  },
+  {
+   "page": "aero",
+   "what": "Shows the forces of the air on the rocket: lift, centre of pressure and drag, part by part and over speed and angle.",
+   "steps": [
+    "Set the flight condition with the sliders: Mach number, angle of attack, roll rate and crosswind.",
+    "Read which part contributes how much to lift and drag.",
+    "Run a sweep to see a coefficient over a range, and copy or export the table.",
+    "Import a table from a wind tunnel, a flow calculation or another program if you have one, and choose whether the flight uses it."
+   ],
+   "tabs": {
+    "Components": "Normal force, centre of pressure and drag of every part at the chosen condition, with the stability margin.",
+    "Sweep": "Any coefficient over Mach number, angle of attack or roll rate, for the whole rocket and for its parts.",
+    "Drag breakdown": "Friction, pressure, base and add-on drag against Mach number, with the motor burning or coasting.",
+    "High angle": "Lift and centre of pressure at large angles of attack, where the body itself starts to lift.",
+    "Roll and wind": "Roll rate from crooked fins, the danger of roll and pitch falling into step, and how far the rocket turns into the wind."
+   },
+   "read": "The drag coefficient at Mach 0.3 is the number to compare with other programs. A jump between Mach 0.8 and 1.2 is real; its exact height is uncertain.",
+   "limits": "The built-in method is meant for slender rockets at small angles. Between Mach 0.8 and 1.2 and above it the values are estimates. A measured flight corrects them best: see the drag correction in the Flight Logbook.",
+   "methods": [
+    "aero"
+   ],
+   "tutorials": [
+    "tut-valetudo",
+    "tut-l2"
+   ]
+  },
+  {
+   "page": "structures",
+   "what": "Checks that the rocket holds together and comes down softly: loads in flight, flutter, heating, parachutes, ejection charges and safety checks.",
+   "steps": [
+    "Fly the rocket once on the Flight page, or press Solve loads: the loads come from that flight.",
+    "Set when each parachute opens and which pins hold its bay shut.",
+    "Read the descent rates, the drift and the size of the ejection charges.",
+    "Work through the safety checks before you print the flight card."
+   ],
+   "tabs": {
+    "Loads": "Bending, shear and axial force along the rocket at the worst instant, with the margin of every joint and tube.",
+    "Fin flutter": "The speed at which the fins would start to flutter against the speed the rocket reaches.",
+    "Recovery": "Deployment events, descent rates, drift layer by layer in the wind, opening shock and the energy of every part at landing.",
+    "Safety checks": "Each check with its value, its limit and where the limit comes from. Limits can be changed in Settings.",
+    "Heating": "Skin temperature of nose and fins during a fast flight against what the material stands.",
+    "Charge & vents": "Black powder for each bay, how many shear pins it opens, and the holes of the altimeter bay."
+   },
+   "read": "A margin above zero means that the part holds with the safety factor already in. Start with the safety checks: they are the summary of the other tabs.",
+   "limits": "Every value is guidance and an ejection charge is a first estimate: test it on the ground. Flutter uses a method for plain fins of one material; composite lay-ups need their real shear modulus.",
+   "methods": [
+    "structures"
+   ],
+   "tutorials": [
+    "tut-l2",
+    "tut-l3"
+   ]
+  },
+  {
+   "page": "flight",
+   "what": "Flies the rocket from the rail to the ground in its wind and air, and shows every number, curve and event of the flight.",
+   "steps": [
+    "Choose the motor and enter the launch site, the rail and the wind. A site you store can be used again.",
+    "Press Run flight. The numbers above the tabs are the ones that decide.",
+    "Open Trajectory and Replay to see the flight, and Plots to look into it.",
+    "Change one thing and fly again, or put many combinations into the Simulations table."
+   ],
+   "tabs": {
+    "Summary": "The key numbers, the sequence of events, the fitting ejection delay, the altitude ceiling and all warnings.",
+    "Trajectory": "The path to scale from the side and in 3-D, the ground track with range rings, and the flights where a parachute fails.",
+    "Plots": "Any of the recorded values against any other, up to four curves at a time, with ready-made sets and expressions of your own.",
+    "Replay": "The launch as moving pictures with the motor cut open beside it, from four cameras, at any speed, and as a video file.",
+    "Simulations": "One row for each combination of motor, wind and site, flown one after the other; the project itself stays as it is.",
+    "Compare": "This flight beside other simulations and beside the logs of real flights, with the differences in numbers."
+   },
+   "read": "Rail-exit speed comes first: too slow, and the fins do not steer yet. Then the smallest stability margin during the ascent, the apogee and the speed at which the main parachute opens.",
+   "limits": "The flight is as good as the mass, the drag and the motor curve that go in. Expect an apogee within 5 to 10 % when mass and balance point are measured, and more without. Wind changes with height and hour; use a forecast on the day.",
+   "methods": [
+    "flight",
+    "aero"
+   ],
+   "tutorials": [
+    "tut-l1",
+    "tut-l2",
+    "tut-valetudo",
+    "tut-three-stage"
+   ]
+  },
+  {
+   "page": "monte-carlo",
+   "what": "Flies the rocket hundreds of times with slightly different wind, thrust, mass and rail angle, and shows how far the results spread.",
+   "steps": [
+    "Tick what is uncertain and enter how far it spreads. The defaults suit a careful sport flight.",
+    "Choose the number of flights: 100 for a first look, 500 for a decision.",
+    "Draw the launch field on the map, so that the landing ellipse can be compared with it.",
+    "Press Run Monte Carlo, and go on working while it flies."
+   ],
+   "tabs": {
+    "Landing": "Every landing point on the map with ellipses that hold 39, 86, 95 and 99 % of them, the field, and the share above the altitude ceiling.",
+    "Distributions": "Histograms of apogee, speed, landing distance and the other results, with their mean, spread and extremes.",
+    "Convergence": "How the mean and the spread settle as flights are added; when the curves are flat, more flights change little.",
+    "Runs": "Every single flight with its inputs and results, to sort, open and export.",
+    "Sensitivity": "Which input causes most of the scatter, as a ranked list with first-order and total shares."
+   },
+   "read": "Look at the spread of the apogee and at the size of the landing ellipse, not only at the mean. The sensitivity says what to measure better before the next flight.",
+   "limits": "The result covers only the uncertainties you ticked. A wrong drag curve or a weak parachute knot is not in it. The same seed gives the same flights again.",
+   "methods": [
+    "monte-carlo"
+   ],
+   "tutorials": [
+    "tut-l2",
+    "tut-l3"
+   ]
+  },
+  {
+   "page": "optimize",
+   "what": "Changes the rocket or its engine within limits you set until a goal is as good as it can be, and shows what it cost.",
+   "steps": [
+    "Tick what may change and give each its smallest and largest value.",
+    "Choose the goal: highest, lowest or as near as possible to a value.",
+    "Tick what must hold, for example a stability margin and a rail-exit speed.",
+    "Press Optimise the rocket, compare before and after, and press Apply to design only when you like it."
+   ],
+   "tabs": {
+    "Rocket": "Fins, lengths, ballast, nozzle or the choice of motor against a flight goal with limits, with the search drawn as it goes.",
+    "Engine": "Mixture ratio, expansion ratio and chamber pressure of the liquid or hybrid engine for the best specific impulse or apogee.",
+    "Sensitivity": "How much one small step of each input moves apogee, speed, stability and landing distance, ranked."
+   },
+   "read": "Read what holds the result back: a limit or the end of a range. When a value sits at the end of its range, a wider range may give more; ask first whether it can be built.",
+   "limits": "The search finds the best rocket near the present one, not the best of all. It uses the quick flight model and then flies the winner in full. It knows nothing about cost, looks or how hard a part is to make.",
+   "methods": [
+    "optimize"
+   ],
+   "tutorials": [
+    "tut-l1",
+    "tut-l2"
+   ]
+  },
+  {
+   "page": "simple",
+   "what": "Leads through a whole flight in five steps with only the numbers that matter: rocket, stability, motor, parachute and flight card.",
+   "steps": [
+    "Enter the dimensions of your kit, or open its .ork file.",
+    "Check the stability margin and follow the hint when it is too small or too large.",
+    "Pick a motor from the list of those that fit.",
+    "Check the parachute's descent rate and print the flight card."
+   ],
+   "tabs": {},
+   "read": "Each step shows one main number with a plain verdict. The numbers come from the same calculations as the full pages, so nothing changes when you switch to Full later.",
+   "limits": "The wizard covers rockets with one stage, one motor and a parachute at apogee. For dual deployment, stages, clusters or your own motor use the full pages. Weigh the finished rocket: the kit's mass on the package is without glue and paint.",
+   "methods": [
+    "designer",
+    "structures"
+   ],
+   "tutorials": [
+    "tut-l1"
+   ]
+  },
+  {
+   "page": "certification",
+   "what": "Collects what a certification flight or a competition asks for and holds your project against it.",
+   "steps": [
+    "Choose the organisation and the level on the Level tab.",
+    "Tick off the checklist as the work is done.",
+    "For a competition, open its tab and read the checks that are open: each names the page that makes the missing number.",
+    "Put the pack together and export it as one PDF or HTML file."
+   ],
+   "tabs": {
+    "Level": "The level you fly for, the motor classes it allows and the numbers of this flight against them.",
+    "Checklist": "What the level usually asks for, to tick off, with a note for each item.",
+    "Documents": "Every document the project can make for this flight, with a link to the page that makes it.",
+    "IREC checks": "The flight, the design and the recovery against the thresholds of the competition's design and test guide.",
+    "Rocketry Challenge": "Score, mass, size, eggs and motor limits of the American Rocketry Challenge, and how the score spreads.",
+    "FMEA": "The table of what can fail, how bad it is, how likely it is and how you would notice, sorted by risk.",
+    "Document packs": "Level 1, 2 and 3 packs and the competition report, each with the sections you choose."
+   },
+   "read": "An open check is not a passed one: a number is missing. A check that failed shows the value, the limit and where the limit is written.",
+   "limits": "Rules change every season and clubs add their own. The limits here can be edited and carry their date. Your certifying member or the range safety officer decides, not this page.",
+   "methods": [
+    "certification"
+   ],
+   "tutorials": [
+    "tut-l1",
+    "tut-l2",
+    "tut-l3"
+   ]
+  },
+  {
+   "page": "flight-card",
+   "what": "Makes the card that goes to the launch desk, filled in from the project so that no number is copied by hand.",
+   "steps": [
+    "Solve the flight, so that the card carries current numbers.",
+    "Enter the flyer, the member number, the date and the site.",
+    "Correct a field by hand if your club wants other words; it is marked as changed.",
+    "Look at the preview, then print it or save it as a PDF."
+   ],
+   "tabs": {
+    "Card": "The card as it will print, with rocket, motor, mass, balance point, expected apogee and recovery.",
+    "Print preview": "The page on paper in its true size, A4 or Letter, before you send it to the printer."
+   },
+   "read": "Check mass and stability margin against the rocket in your hands. A warning on the card means that a number under it is stale or that a safety check failed.",
+   "limits": "Clubs use their own cards and some accept only those. The card repeats what the project says: when the weather, the motor or the ballast changes at the field, solve again and print again.",
+   "methods": [
+    "flight"
+   ],
+   "tutorials": [
+    "tut-l1"
+   ]
+  },
+  {
+   "page": "go-no-go",
+   "what": "Gives one answer at the field: can this rocket fly now, in this wind, on this field, under this ceiling?",
+   "steps": [
+    "Choose the weather: the project's wind table, or a forecast you downloaded on the Flight page.",
+    "Tick that you measured the wind at the pad and enter it with its direction.",
+    "Check the limits; they start from the high power safety code.",
+    "Press Check now and read the reasons under the answer."
+   ],
+   "tabs": {},
+   "read": "The answer is go, caution or no-go, with the check that caused it on top. The map shows the field, the expected landing point and the landing ellipse in this wind.",
+   "limits": "It is guidance only. The range safety officer has the last word, and a no-go of the weather cannot be tuned away. A forecast ages: the page warns when it is old or made for another hour. Gusts, cloud and people on the field are for your own eyes.",
+   "methods": [
+    "go-no-go",
+    "monte-carlo"
+   ],
+   "tutorials": [
+    "tut-l2"
+   ]
+  },
+  {
+   "page": "logbook",
+   "what": "Keeps every real flight with what was predicted for it, and learns the rocket's true drag from the difference.",
+   "steps": [
+    "Before the launch, fly the rocket here with the weather of the day and add the flight.",
+    "Afterwards link the altimeter's log, or enter the measured apogee.",
+    "Line the log up with the prediction and compare the curves.",
+    "When several flights agree, work out the drag correction and apply it."
+   ],
+   "tabs": {
+    "Flights": "The list of flights with date, motor, predicted and measured apogee, and your notes.",
+    "Predicted and measured": "Altitude and speed of one flight against its prediction, with the difference over time.",
+    "Drag correction": "The one factor on the drag curve that makes the simulated flight reach the measured apogee."
+   },
+   "read": "Judge by several flights. One flight that is 3 % off says little, because single motors scatter as much. A correction factor near one means that the model was right.",
+   "limits": "The factor takes up every error at once: mass, motor and wind as well as drag. Weigh the rocket and use the wind of the day first. Factors below 0.5 or above 2 are refused, since something else must be wrong then.",
+   "methods": [
+    "logbook"
+   ],
+   "tutorials": [
+    "tut-valetudo"
+   ]
+  },
+  {
+   "page": "flowfield",
+   "what": "Works out the flow of gas in space: through the nozzle and into the plume, in the port of the grain, or round the rocket.",
+   "steps": [
+    "Choose the case. It takes its shape and gas from the project.",
+    "Start with the draft mesh: it takes seconds to a few minutes and shows whether the case is right.",
+    "Press Start and watch the residual fall. The picture grows while it runs.",
+    "Go to a finer mesh only when the draft looks right, and compare the two."
+   ],
+   "tabs": {
+    "Field": "Mach number, pressure, temperature, density and velocity as a picture to zoom, probe and cut along a line.",
+    "Residuals": "How the solution settles: residual, thrust and mass balance over the steps, and the verdict whether it has converged.",
+    "Drag table": "The pressure drag of the body over a range of Mach numbers, as a table for the Aerodynamics page.",
+    "Export": "Pictures with their header and colour bar, a video, VTK files for ParaView and tables."
+   },
+   "read": "Read the badge first. Only a converged flow is worth numbers. Then compare the thrust with that of the Nozzle page: a few percent apart is normal.",
+   "limits": "The flow is symmetrical round the axis, and the gas has one fixed composition. There is no turbulence model, so separation, wall friction at high Reynolds numbers and base drag are not to be trusted. A graphics card makes it many times faster.",
+   "methods": [
+    "flowfield"
+   ],
+   "tutorials": [
+    "tut-liquid-lox-rp1"
+   ]
+  },
+  {
+   "page": "reports",
+   "what": "Puts results on paper: one module, or the whole design review, as a PDF or as one HTML file.",
+   "steps": [
+    "Choose the report: a single page of the app or the combined design review.",
+    "Tick the sections and drag them into the order you want.",
+    "Fill in author, organisation and date for the cover.",
+    "Look at the preview, then export."
+   ],
+   "tabs": {
+    "Builder": "Sections, cover and page size on the left, and the report's text and figures on the right.",
+    "Preview": "The finished pages exactly as the PDF will show them."
+   },
+   "read": "The first page says whether anything in the report is out of date. The last page lists the versions of every calculation, so that a reader can repeat it.",
+   "limits": "A report shows what was solved, warnings included; it does not solve anything itself. Pictures from the 3-D views are not part of it. The HTML file needs neither the app nor a network to open.",
+   "methods": [
+    "structures"
+   ],
+   "tutorials": [
+    "tut-l2"
+   ]
+  },
+  {
+   "page": "explorer",
+   "what": "Keeps every run you ever made, finds it again, and shows which inputs go with which results.",
+   "steps": [
+    "Search by name, page, project or tag, and click a run to see its inputs and results.",
+    "Restore a design from a run when an older version was better, or run the case again with today's engines.",
+    "Open Correlogram to see many runs in one picture.",
+    "Compare two saved versions of the project on Design diff."
+   ],
+   "tabs": {
+    "Runs": "The table of all runs with filters, tags and notes. A row opens the run with everything that went in and came out.",
+    "Correlogram": "Every chosen number against every other, one point per run. Mark points in one panel and see them in all.",
+    "Design diff": "Two versions of a design side by side: changed inputs, changed results, overlaid plots and drawings."
+   },
+   "read": "In the correlogram, a narrow band of points shows two numbers that go together. That is a hint, not a proof: ask which input you changed in those runs.",
+   "limits": "The history is on this computer only and is not part of the project file. Runs made before version 0.5.0 keep their inputs, but not always the whole design.",
+   "methods": [
+    "explorer"
+   ],
+   "tutorials": [
+    "tut-l1"
+   ]
+  },
+  {
+   "page": "settings",
+   "what": "Sets how the app looks, counts and checks. Everything can be exported as one file and put back to its defaults.",
+   "steps": [
+    "Search for a setting by its name, or choose its section on the left.",
+    "Change it: most settings work at once and need no restart.",
+    "Use Reset section to put one section back, without touching the others.",
+    "Export the settings to take them to another computer."
+   ],
+   "tabs": {
+    "Appearance": "Theme, accent colour, zoom, text size, spacing, and how plots draw their lines and grid.",
+    "Units": "SI, Imperial or your own mix for each quantity, decimal places and scientific notation.",
+    "Solvers": "The defaults for new projects: combustion model, flight engine, tolerances, number of Monte Carlo flights and flow field mesh.",
+    "Launch site defaults": "The site, rail and atmosphere that every new project starts with.",
+    "Libraries & data folder": "Where the app keeps your motors, propellants and history, and how to move them.",
+    "Online data": "The switch for downloads. Off means that the app never connects to anything; on shows the Download buttons.",
+    "GPU": "Which graphics card draws and calculates, and how much of its memory a flow field may use.",
+    "Reports": "Your name, organisation, logo and page size for new reports.",
+    "Safety checks": "Every check with its limit, its source and a switch. A changed limit is marked wherever it is used.",
+    "Plugins": "Small Python programs that act in the flight, such as air brakes. Off until you turn them on and trust each file.",
+    "AI agents": "A local server through which an AI program on this computer can work with copies of your projects.",
+    "Shortcuts": "Every keyboard shortcut, and how to change it.",
+    "Advanced": "Autosave, diagnostics and the reset of all settings."
+   },
+   "read": "A dot beside a setting means that it differs from its default. Settings that change results are stored in each project, so a project gives the same numbers on every computer.",
+   "limits": "Changing a safety limit does not make a flight safer. Settings for new projects do not touch the projects you already have.",
+   "methods": [],
+   "tutorials": []
+  },
+  {
+   "page": "help",
+   "what": "Explains the app and its numbers without a network: guides, methods, words, tutorials and the proof that the results are right.",
+   "steps": [
+    "Press Guide at the top of any page to read about that page.",
+    "Press F1 with the cursor in a field to read what the field means.",
+    "Search for a word, a page or an equation in the box on the left.",
+    "New here? Start the tour, or follow Evaluate in 15 minutes with an example project."
+   ],
+   "tabs": {
+    "Guide": "One guide for every page: what it is for, how to use it, what each tab shows and what it cannot do.",
+    "Docs": "Methods and assumptions: every equation and correlation with its symbols, its range of validity and its source.",
+    "Glossary": "The words of rocketry used in the app, each explained in a sentence or two.",
+    "Validation": "Every reference case the app is tested against, with the published value, our value and the error.",
+    "About": "The version, the licences of everything inside the app, and the list of its network connections.",
+    "Tutorials": "One walk-through for each example project, with the numbers you should get."
+   },
+   "read": "A result with a question about it is best followed through Show calculation on its own page: that leads to the equation here and from there to its source.",
+   "limits": "The help describes this version of the app. It cannot replace the rules of your club, your country's law or the advice of an experienced flyer. Cases that miss their limit are listed on the validation page as well.",
+   "methods": [],
+   "tutorials": [
+    "tut-l1"
+   ]
+  }
+ ]
+}

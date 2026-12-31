@@ -2,9 +2,34 @@
 
 All notable changes to the app are recorded here, newest first. Format: one section per release slice or task merge; task IDs in brackets.
 
-## Next version
+## v1.0.0 (Gate G4)
+
+The first full release: solid motors, hybrid motors and liquid engines, the rocket round them, its flight, the gas flow, optimisation, certification papers, replay and video in one app that works without a network. What is below was added after v0.5.0.
+
+### Known issues
+Four checks of the plan do not pass, and the owner accepted each of them. The three that compare numbers stand on the app's validation page (Help > Validation) too.
+- **FR-T15-01:** without a parachute, the impact point of the six-degree-of-freedom flight lies 10.5 % (Calisto) and 5.5 % (Bella Lui) from that of our quick flight model, against a limit of 5 %. The cause is a reference point in RocketPy 1.13.0 while the motor burns, reported to its authors (issue #1186). Apogee, speeds and the comparisons with published flights are not affected.
+- **FR-T17-01:** nobody has yet timed a first-time flyer in Simple mode from the first start to a saved flight card (the plan wants 10 minutes or less). The steps themselves are tested end to end.
+- **FR-T19-02:** the tank pressure of an emptying nitrous-oxide tank differs from Zilliac and Karabeyoglu's published test 1 by more than 10 % in the early dip and once only vapour is left. The app calls these numbers an estimate.
+- **FR-T20-01:** the evaluation of a real static fire is not compared with published totals, because no source with a trace and its own totals was found that may be used. It is checked on synthetic and measured curves instead.
+- Two steps by hand are still open: a printed fin template has not been measured with a ruler, and the installer has not been run in a second Windows account.
 
 ### Added
+- [T32] A tour for the first start (SH-11): eight short steps beside the things they speak of. It is offered on Home and never in the way; Help and the search (Ctrl+K) start it again.
+- [T32] "Evaluate in 15 minutes" (SH-11): ten steps with real work, from opening an example to a report and the validation page. Each one ticks itself off when it is done.
+- [T32] Help for every page and tab (HLP-01, UX-HE1): what it is for, how to use it, how to read it and what it does not do. F1 explains the field you are in, on every page. Methods pages for hybrid motors and test data; 111 words in the glossary; "Guide to this page" in the Help menu.
+- [T32] Three more tutorials, so that each of the ten examples has one (HLP-03, SH-09). The numbers a tutorial names are solved again by a check.
+- [T32] The validation page shows a compared value and an error for all 76 reference cases, with the whole source (UX-V1).
+- [T32] The two high-contrast themes are finished on every page (UI-01, UX-T3): words at 7:1 or more, lines at 4.5:1, a wider focus ring, softer grids, a selection you can see without its colour. With a Windows contrast theme switched on, the app starts in the one that fits.
+- [T32] A comparison with OpenRocket 24.12, job by job (`docs/competitive_v1.0.md`).
+- [T32] `tools/run_T32.py`, `tools/run_T32.ps1`, `tools/verify_T32.py`, `tools/contrast_check.py`, `tools/t32/`, routes `/v1/help/guide`, `/v1/help/fields` and `/v1/help/evaluate`.
+- [T31] Explorer (EXP-01 to EXP-03, UX-EX1, UX-EX2): every solve, flight, Monte Carlo, optimisation and flow run is kept on this computer with the whole design it was made from. Filter, search, sort and tag the runs, save them as CSV, or delete the ones you pick. "Restore this design" puts a stored design back into the project, one undo step, with its results; "Run again" solves it with today's engines and says whether every number is the same.
+- [T31] Correlogram: any numbers of the design and the results of your runs against each other, with a brush across all panels; click a point to see that run and restore it.
+- [T31] Launch replay (FLT-12, UX-F5): the whole flight to scale from the project's own numbers, with the rocket's attitude, its stages, parachutes and the burning grain in the cut-open motor. Four cameras, a player from 0.25x to 8x and a plot that shares the time.
+- [T31] Video (RPT-03): the launch, the burn and a sudden start of the flow as MP4, WebM or numbered PNG pictures, wide (16:9) or tall (9:16), with a fixed or a moving camera. Everything is made on this computer.
+- [T31] Flowfield Studio, sudden start (CFD-09, UX-CF5): up to 240 moments of the run are kept and play back with the frame number and the physical time; the probe, the line, the VTK file and the picture work at every one of them.
+- [T31] Help pages, glossary and search for the Explorer, the replay and the frames.
+- [T31] `tools/run_T31.py`, `tools/run_T31.ps1`, `tools/verify_T31.py`, `tools/t31/`, routes under `/v1/explorer`, `/v1/flight/replay`, `/v1/video` and `/v1/cfd/frames`; Mediabunny 1.66.8 (MPL-2.0) writes the video files.
 - [T30] Optimize page (OPT-01, OPT-02, UX-OP1 to UX-OP3): choose which numbers of the rocket may change and how far, one goal (largest, smallest or a target, for example 3,000 m) and the limits to keep; the app flies one rocket after the other and shows the best so far. Before and after stand side by side as numbers and as a picture, flown again in six degrees of freedom; "Apply to design" is one undo step. Ballast, fins, tubes, a solid motor's throat and exit and the parachute's opening height can all change, and several motors are tried one by one.
 - [T30] Best engine (OPT-03): the mixture ratio, expansion ratio and chamber pressure of a hybrid motor or a liquid engine for the largest specific impulse, or for the highest apogee of your rocket with the engine in it.
 - [T30] What counts most (OPT-05): the exact effect of every input on apogee, Mach number, rail-exit speed, stability, landing distance and total impulse, ranked, on the Optimize page and beside the Monte Carlo's sensitivity. The optimiser can use the same slopes ("with gradients").
@@ -31,6 +56,12 @@ All notable changes to the app are recorded here, newest first. Format: one sect
 - [T26] `tools/run_T26.py`, `tools/run_T26.ps1`, `tools/verify_T26.py`, `tools/t26/`, routes under `/v1/liquid`, validation cases V-LIQ-01 to V-LIQ-07 (Apollo lunar module ascent engine, NASA SP-125, RL10A-3-3A, a NASA Lewis cooled chamber, J-2 and F-1).
 
 ### Fixed
+- [T32] Numbers of the plan ("MC-02", "ADR-019") are gone from the app's words, reports and help.
+- [T32] Rocket Designer: the line "start a rocket first" stayed under "Add component" after a rocket was there.
+- [T32] Safety checks were shown in SI units with US units switched on, and the header of the page did not count the checks outside their limit.
+- [T32] Motor Library at the largest text size: the table fits its box.
+- [T32] The offline note in the help named one fixed version; it names the app's own.
+- [T32] The empty tab "Photo studio" is gone from the Rocket Designer.
 - [T30] Open project: a project file with many results (over 1 MB, such as a flight, a Monte Carlo and a study together) was refused with "request body over 1048576 bytes". Files up to 64 MB open now.
 - [T30] Monte Carlo > Sensitivity: the ranked table, the row of outputs and the lines with the nominal values fit their boxes in small windows; the last output was cut off.
 - [T30] Hybrid motor: a regulated oxygen feed without a pressurant bottle stopped the calculation with an error.

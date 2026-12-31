@@ -28,7 +28,7 @@ export function finEditor(comp, onCommand) {
     h("button.btn", { type: "button", id: "rd-fin-image", onclick: () => imgIn.click() }, icon("image"), "Trace over an image…"),
     h("button.btn", { type: "button", id: "rd-fin-add", onclick: () => insert(F.sel < 0 ? F.pts.length - 2 : F.sel) }, icon("plus"), "Add point"),
     h("button.btn", { type: "button", id: "rd-fin-del", onclick: () => remove(F.sel) }, icon("trash"), "Remove point"));
-  const el = h("div.rd-fin", { id: "rd-fin" }, h("div.field-label", "Fin outline (UX-RD8)"), wrap, tools, scaleTo, table, fileIn, imgIn);
+  const el = h("div.rd-fin", { id: "rd-fin" }, h("div.field-label", "Fin outline"), wrap, tools, scaleTo, table, fileIn, imgIn);
 
   function commit(pts, coalesce = null) {
     F.pts = pts.map((p) => [+p[0], +p[1]]);
@@ -105,7 +105,7 @@ export function finEditor(comp, onCommand) {
       ctx.drawImage(F.img.bmp, x0, y0, F.img.w_m * F.scale, F.img.h_m * F.scale);
       ctx.globalAlpha = 1;
     }
-    ctx.strokeStyle = cssVar("--border");
+    ctx.strokeStyle = cssVar("--plot-grid");
     ctx.lineWidth = 1;
     ctx.beginPath();
     const g = F.grid * F.scale;

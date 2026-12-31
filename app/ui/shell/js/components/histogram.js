@@ -28,11 +28,14 @@ export function histogramView({ id, title, unit, hist, height = 210 }) {
     [lo, (lo + hi) / 2, hi].forEach((x) => { const s = sig(x, 4), half = ctx.measureText(s).width / 2; ctx.fillText(s, Math.min(px(x), w - half - 2), T + H + 14); });   // the last one stays inside
     ctx.fillText(`${title} (${unit})`, L + W / 2, T + H + 28);
     ctx.textAlign = "right"; ctx.fillText(String(cmax), L - 4, T + 10); ctx.fillText("0", L - 4, T + H);
-    const mark = (x, col, dash, lab) => { if (!Number.isFinite(x)) return; ctx.strokeStyle = col; ctx.setLineDash(dash); ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.moveTo(px(x), T); ctx.lineTo(px(x), T + H); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle = col; ctx.textAlign = "left"; ctx.fillText(lab, px(x) + 3, T + 10); };
-    mark(hist.mean, cssVar("--danger"), [], "mean");
-    mark(hist.p5, cssVar("--text"), [4, 3], "p5");
-    mark(hist.p95, cssVar("--text"), [4, 3], "p95");
+    const mark = (x, col, dash, lab, row) => { if (!Number.isFinite(x)) return;
+      ctx.strokeStyle = cssVar("--surface-1"); ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(px(x), T); ctx.lineTo(px(x), T + H); ctx.stroke();      // a gap beside the line: it is seen on a bar too
+      ctx.strokeStyle = col; ctx.setLineDash(dash); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(px(x), T); ctx.lineTo(px(x), T + H); ctx.stroke(); ctx.setLineDash([]); ctx.textAlign = "left";
+      const wide = ctx.measureText(lab).width + 6, x0 = px(x) + 1 + wide > w ? px(x) - 1 - wide : px(x) + 1;            // the word on the ground of its own, so it can be read before a bar (T32)
+      ctx.fillStyle = cssVar("--surface-1"); ctx.fillRect(x0, row, wide, 14); ctx.fillStyle = cssVar("--text"); ctx.fillText(lab, x0 + 3, row + 11); };
+    mark(hist.p5, cssVar("--text"), [4, 3], "p5", T + 16);
+    mark(hist.p95, cssVar("--text"), [4, 3], "p95", T + 16);
+    mark(hist.mean, cssVar("--danger"), [], "mean", T);
     box.dataset.painted = String((+box.dataset.painted || 0) + 1);
   };
   const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(() => paint()) : null;

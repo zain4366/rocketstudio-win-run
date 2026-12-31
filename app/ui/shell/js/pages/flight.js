@@ -8,7 +8,7 @@
 //                rings, compass and scale bar (UX-MP1, A20: no map tiles), failure-mode impact points
 //   Plots        UX-F4 plot builder: X and up to 4 Y from a searchable, categorised list, presets, expressions with a live syntax
 //                and unit check; events and warnings marked on the plots (FLT-15)
-//   Replay       UX-F5: T31 (an empty state that says so)
+//   Replay       UX-F5: the launch replay with its player, cameras and video (T31: flight_replay.js)
 //   Simulations  UX-F6 (T23, flight_sims.js): a row per motor, wind and site combination
 //   Compare      UX-F7 (T23, flight_compare.js): flights and real logs over each other, their difference, the log wizard
 // T23 adds the event bar and the stages to Summary, the 3-D view, KML and sensor files to Trajectory (flight_3d.js) and the cards of
@@ -16,8 +16,9 @@
 // Every number comes from the sidecar (GET /v1/flight/state, POST /v1/flight/series and /expression): the flight module's
 // solved result, its warnings and verdicts evaluated against the project's limits. The page computes nothing; the drawings
 // only place the sidecar's numbers.
-import { digits, h, icon, debounce, cssVar } from "../dom.js";
+import { digits, h, icon, debounce, cssVar, plainWords } from "../dom.js";
 import { pageFrame, setLastAction, renderTopbar, shell, pageWarnings } from "../shell.js";
+import { missedChecks } from "./structures_common.js";
 import { card } from "../components/card.js";
 import { numberInput, segmented } from "../components/inputs.js";
 import { emptyState, warningsPanel } from "../components/feedback.js";
@@ -35,6 +36,7 @@ import { timelineBar, track3dView } from "./flight_3d.js";
 import { flightExtras, stagingTable } from "./flight_extras.js";
 import { simulationsTab } from "./flight_sims.js";
 import { compareTab } from "./flight_compare.js";
+import { replayTab } from "./flight_replay.js";
 import { pluginChooser, pluginResults } from "./flight_plugins.js";
 import { delayCard } from "./flight_delay.js";
 import { prefs } from "../prefs.js";
@@ -77,21 +79,19 @@ export function flightPage(id, p) {
   frame.badgeRow.prepend(badgeHost);
   const S = { st: null, x: null, view3d: "side", orbit: null, tab: "Summary", job: null, ms: null, plotSel: { x: "t", y: ["altitude", "vz"], exprs: [] }, plotData: null, bench: null };
 
-  sheets.Replay.append(emptyState({ iconName: "play", text: "Launch replay (UX-F5: the flight to scale, cameras, video export) arrives with Explorer and replay (T31).",
-    action: "Open Trajectory", onAction: () => frame.setTab(1) }));
 
   // ------------------------------------------------------------------ left column (UX-F1)
   const H = { motor: h("div", { id: "fl-motor" }), site: h("div", { id: "fl-site" }), rail: h("div", { id: "fl-rail" }), atm: h("div", { id: "fl-atm" }),
     wind: h("div", { id: "fl-wind" }), rec: h("div", { id: "fl-rec" }), adv: h("div", { id: "fl-adv" }), plug: h("div", { id: "fl-plug" }) };
   inputsHost.append(
-    card({ title: "Motor (FLT-04)", id: "fl-motor-card", collapsible: false, body: [H.motor] }),
-    card({ title: "Launch site (FLT-03, UX-MP1)", id: "fl-site-card", collapsible: false, body: [H.site] }),
+    card({ title: "Motor", id: "fl-motor-card", collapsible: false, body: [H.motor] }),
+    card({ title: "Launch site", id: "fl-site-card", collapsible: false, body: [H.site] }),
     card({ title: "Rail", id: "fl-rail-card", collapsible: false, body: [H.rail] }),
-    card({ title: "Atmosphere (FLT-02)", id: "fl-atm-card", collapsible: true, body: [H.atm] }),
+    card({ title: "Atmosphere", id: "fl-atm-card", collapsible: true, body: [H.atm] }),
     card({ title: "Wind layers", id: "fl-wind-card", collapsible: true, body: [H.wind] }),
-    card({ title: "Recovery events (FLT-06)", id: "fl-rec-card", collapsible: true, body: [H.rec] }),
+    card({ title: "Recovery events", id: "fl-rec-card", collapsible: true, body: [H.rec] }),
     card({ title: "Advanced", id: "fl-adv-card", collapsible: true, collapsed: true, body: [H.adv] }),
-    card({ title: "Python plugins (FLT-16)", id: "fl-plug-card", collapsible: true, collapsed: true, body: [H.plug] }));   // T25
+    card({ title: "Python plugins", id: "fl-plug-card", collapsible: true, collapsed: true, body: [H.plug] }));   // T25
   const plugins = pluginChooser(H.plug);
 
   async function post(path, body, what) {
@@ -112,6 +112,7 @@ export function flightPage(id, p) {
   const shared = { st: () => S.st, x: () => S.x, reload: () => load(), visible: () => S.tab === "Compare" && !frame.el.hidden, open: goTab, compare: (items) => { goTab("Compare"); return cmp.show(items); } };
   const sims = simulationsTab(sheets.Simulations, shared);
   const cmp = compareTab(sheets.Compare, shared);
+  const replay = replayTab({ sheet: sheets.Replay, go: goTab, run: () => solve() });       // T31
 
   function renderMotor() {
     const st = S.st, r = st.result;
@@ -140,7 +141,7 @@ export function flightPage(id, p) {
       h("div.field", h("label.field-label", { for: "fl-date" }, "Date and time (UTC)"), date),
       degField("Altitude ceiling AGL (m)", site.ceiling_agl_m, "fl-ceil-in", 1, 200000, put("ceiling_agl_m"), "site waiver (optional)"),
       h("div.field-label", "Ground view (offline grid)"), gv,
-      h("p.muted.small", "No map tiles are downloaded. A background map from your own MBTiles or GeoTIFF file arrives with the map import."));
+      h("p.muted.small", "No map is downloaded: the ground is a grid to scale."));
   }
 
   function renderRail() {
@@ -175,7 +176,7 @@ export function flightPage(id, p) {
     model.id = "fl-atm-model";
     H.atm.replaceChildren(h("div.field-label", "Model"), model, file, a.model === "custom"
       ? h("p.mono.small", { id: "fl-atm-src" }, `${(a.rows || []).length} rows from ${a.source || "a CSV"}: ${sig(a.rows[0].altitude_asl_m, 4)} to ${sig(a.rows[a.rows.length - 1].altitude_asl_m, 4)} m above sea level`)
-      : h("p.muted.small", "US Standard Atmosphere 1976 (PLAN 8.1)."),
+      : h("p.muted.small", "US Standard Atmosphere 1976."),
     h("div.btn-row", h("button.btn.small", { type: "button", id: "fl-atm-import", onclick: () => file.click() }, icon("file"), "Import CSV")),
     h("p.muted.small", "CSV columns (units in the header): altitude_asl_m or height_agl_m, pressure_Pa or pressure_hPa, temperature_K or temperature_C; optional wind_speed_m_s, wind_from_deg (they fill the wind table)."),
     status, X.host.online);
@@ -238,15 +239,15 @@ export function flightPage(id, p) {
       num("Noise seed", "fl-seed", (ri.sensors || {}).seed, 0, 2147483647, (v) => sub("sensors", { seed: Math.round(v) }, "Seed changed")),
       degField("Gravity (m/s², blank = latitude model)", st.environment.site.gravity_m_s2, "fl-grav", 9.7, 9.9,
         (v) => putEnv((raw) => ({ site: { ...(raw.site || {}), gravity_m_s2: v } }), "Earth model changed")),
-      h("div.field-label", "Failure modes (FLT-17)"), h("div.fl-checks", boxes),
+      h("div.field-label", "Failure modes"), h("div.fl-checks", boxes),
       num("Motor failure at (s; blank = half the burn)", "fl-tfail", (ri.failure || {}).motor_fail_t_s, 0.001, 600, (v) => sub("failure", { motor_fail_t_s: v }, "Motor-failure time changed")),
       num("Early deployment at (s; blank = burnout)", "fl-tearly", (ri.failure || {}).early_deploy_t_s, 0, 600, (v) => sub("failure", { early_deploy_t_s: v }, "Early-deployment time changed")),
       h("p.muted.small", "The sensors above trigger the parachutes. The sensors of the exported data file are set under Trajectory, Sensor data.")].filter(Boolean));
   }
 
   // ------------------------------------------------------------------ Summary sheet (UX-F2, F8; FLT-09, 15, 17, 18)
-  const sum = { kpis: h("div.kpi-row.fl-kpis", { id: "fl-kpis" }), ceiling: figure("Altitude ceiling (FLT-18)"), timeline: figure("Sequence of events (FLT-19)"), delay: delayCard(), events: figure("Events"),
-    failure: figure("Failure modes: impact points (FLT-17)"), plug: figure("Python plugins in this flight (FLT-16)"), warn: figure("Warnings and basis (UX-F8)") };
+  const sum = { kpis: h("div.kpi-row.fl-kpis", { id: "fl-kpis" }), ceiling: figure("Altitude ceiling"), timeline: figure("Sequence of events"), delay: delayCard(), events: figure("Events"),
+    failure: figure("Failure modes: impact points"), plug: figure("Python plugins in this flight"), warn: figure("Warnings and basis") };
 
   function verdictOf(cid) {
     const c = (S.st.cards || []).find((x) => x.id === cid);
@@ -304,8 +305,8 @@ export function flightPage(id, p) {
       columns: [{ key: "title", label: "Mode", width: 150 }, { key: "d6", label: "Impact distance", unit: "m", numeric: true, sig: 4 }, { key: "b6", label: "Bearing", unit: "deg", numeric: true, sig: 3 },
         { key: "v6", label: "Impact speed", unit: "m/s", numeric: true, sig: 3 }, { key: "d3", label: "3-DOF distance", unit: "m", numeric: true, sig: 4 },
         { key: "v3", label: "3-DOF speed", unit: "m/s", numeric: true, sig: 3 }, { key: "what", label: "What fails", width: 260 }], rows })
-      : h("p.muted", r.failure ? r.failure.note : "Failure modes are switched off (Advanced)."),
-    fm.length ? h("p.muted.small", `${r.failure.note}. Impact points are drawn on the ground track (Trajectory).`) : null].filter(Boolean));
+      : h("p.muted", r.failure ? plainWords(r.failure.note) : "Failure modes are switched off (Advanced)."),
+    fm.length ? h("p.muted.small", `${plainWords(r.failure.note)}. Impact points are drawn on the ground track (Trajectory).`) : null].filter(Boolean));
     const warns = (st.warnings || []).map((w) => ({ severity: "warning", what: `t = ${sig(w.t_s)} s: ${w.message}` }));
     sum.warn.body.replaceChildren(warningsPanel({ warnings: warns.concat((r.warnings || []).map((w) => ({ severity: "info", what: w }))),
       methods: [r.method.name, r.method.integrator, ...(r.method.inputs || [])], leftOut: r.method.effects_left_out }),
@@ -313,7 +314,7 @@ export function flightPage(id, p) {
   }
 
   // ------------------------------------------------------------------ Trajectory sheet (UX-F3, UX-MP1)
-  const traj = { side: figure("Altitude against range, to scale (UX-F3)"), ground: figure("Ground track: offline grid with range rings (UX-MP1)") };
+  const traj = { side: figure("Altitude against range, to scale"), ground: figure("Ground track: offline grid with range rings") };
   sheets.Trajectory.append(traj.side.el, traj.ground.el);
 
   traj.host = h("div", { id: "fl-traj-host" });
@@ -522,7 +523,7 @@ export function flightPage(id, p) {
     const st = S.st;
     const r = st && st.result;
     badgeHost.replaceChildren(stateBadge(st ? (st.status === "absent" ? "unsolved" : st.status) : "unsolved"),
-      ...(r ? [verifyBadge(r.badge), pageWarnings(id, (st.warnings || []).length + (r.warnings || []).length, () => frame.setTab(0))] : (pageWarnings(id, 0), [])));
+      ...(r ? [verifyBadge(r.badge), pageWarnings(id, (st.warnings || []).length + (r.warnings || []).length + missedChecks(st.cards), () => frame.setTab(0))] : (pageWarnings(id, 0), [])));
   }
 
   function render() {
@@ -535,6 +536,7 @@ export function flightPage(id, p) {
     if (S.st.has_design && S.x) X.render();
     renderResults();
     if (S.x) { sims.render(); cmp.render(); }
+    if (S.tab === "Replay") replay.load();
   }
 
   async function loadExtras() {
@@ -567,12 +569,13 @@ export function flightPage(id, p) {
     for (const [k, el] of Object.entries(sheets)) el.hidden = k !== t;
     if (t === "Plots" && S.st && S.st.result) drawPlot();
     if (t === "Compare" && S.x) cmp.draw();
+    if (t === "Replay") replay.load();
   }
 
   load();
   const reloadSoon = debounce(() => { if (!frame.el.hidden) load(); }, 200);
   onProject(() => reloadSoon());
-  const pg = { el: frame.el, frame, tab: "Summary", state: S, reload: load, solve, benchPlot, drawPlot, extras: X, sims, compare: cmp, plugins, goTab, onVisible: (on) => { if (on) load(); },
+  const pg = { el: frame.el, frame, tab: "Summary", state: S, reload: load, solve, benchPlot, drawPlot, extras: X, sims, compare: cmp, replay, plugins, goTab, onVisible: (on) => { if (on) load(); },
     // the top bar's primary action: run the flight (creates the missing inputs the first time; the site from SET-04)
     get primary() {
       const st = S.st;

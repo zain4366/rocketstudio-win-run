@@ -20,7 +20,7 @@ const COST = { liquid: { isp: "A second or two.", apogee: "Every engine is sized
 
 export function engineTab({ S, left, sheet, tryStore, store, run, apply, undo, running, runBar }) {
   const H = { goal: h("div", { id: "op-eng-goal" }), vars: h("div", { id: "op-eng-vars" }), go: h("div", { id: "op-eng-go" }) };
-  left.append(card({ title: "Engine and goal (OPT-03)", id: "op-eng-card", collapsible: false, body: [H.goal] }), card({ title: "What may change", id: "op-eng-vars-card", collapsible: false, body: [H.vars] }), card({ title: "Run", id: "op-eng-go-card", collapsible: false, body: [H.go] }));
+  left.append(card({ title: "Engine and goal", id: "op-eng-card", collapsible: false, body: [H.goal] }), card({ title: "What may change", id: "op-eng-vars-card", collapsible: false, body: [H.vars] }), card({ title: "Run", id: "op-eng-go-card", collapsible: false, body: [H.go] }));
   const curve = figureFrame("Specific impulse against the mixture ratio"), hist = figureFrame("Goal against the engines tried"), table = figureFrame("Before and after in numbers");
   const R = { empty: h("div", { id: "op-eng-empty" }), state: h("div.op-state", { id: "op-eng-state", "aria-live": "polite" }), kpis: h("div.kpi-row", { id: "op-eng-kpis" }), apply: h("div", { id: "op-eng-apply-row" }), pair: h("div.op-pair", curve.el, hist.el), basis: h("div", { id: "op-eng-basis" }) };
   sheet.append(R.empty, R.state, R.kpis, R.apply, R.pair, table.el, R.basis);

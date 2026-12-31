@@ -88,9 +88,27 @@ export function announce(text) {
   requestAnimationFrame(() => { live.textContent = text; });
 }
 
+const SYSTEM_COLOUR = /\b(Canvas|CanvasText|Highlight|HighlightText|LinkText|GrayText)\b/;
+/** A token's value for a drawing. While Windows uses a contrast theme some are names of Windows' colours (css/contrast.css); a canvas gets them as rgb. */
 export function cssVar(name, el = document.documentElement) {
-  return getComputedStyle(el).getPropertyValue(name).trim();
+  const v = getComputedStyle(el).getPropertyValue(name).trim();
+  if (!SYSTEM_COLOUR.test(v)) return v;
+  const probe = h("i", { style: `position:absolute;visibility:hidden;color:var(${name})` });
+  document.body.append(probe);
+  const rgb = getComputedStyle(probe).color;
+  probe.remove();
+  return rgb;
 }
+
+const PLAN_NO = "(?:UX-[A-Z]{1,2}\\d{1,2}|(?:SH|UI|PRP|LIQ|SOL|HYB|NOZ|TST|MOT|DES|AER|STR|FLT|MC|OPT|CFD|RPT|EXP|API|HLP|CERT|QA|SET|HOME)-\\d{2}|ADR-\\d{3}|PLAN v?\\d+(?:\\.\\d+)*|verify_T\\d+a?|T\\d{1,2}a?)(?: (?:item|check|decision|amendment) [A-Z]?\\d+| [A-Z]\\d{1,2})?";
+const PLAN_RULES = [[`\\s*\\((?:see )?${PLAN_NO}(?:(?:, |; | and |/)${PLAN_NO})*\\)`, ""], [`\\(${PLAN_NO}[:;,] `, "("], [`[,;] ${PLAN_NO}(?=[);,])`, ""], [` (?:in|from|by|with) ${PLAN_NO}(?=[\\s.,;)])`, ""], [`^${PLAN_NO}[:,] `, ""], ["\\bT\\d{1,2} (?=(?:sample|nodes|validation) )", ""],
+  ["\\bT\\d{1,2}'s (?=[A-Z])", "the "], [" computed by tools/\\S+\\.py(?: --\\w+)?", ""], ["\\(T\\d{1,2} prompt: ", "("], [", output results/T\\d+/[\\w./]+?\\.json", ""]]
+  .map(([a, b]) => [new RegExp(a, "g"), b]);
+const PLAN_STALE = [["Monte Carlo ellipses arrive in T16 (MC-03)", "the Monte Carlo page has the ellipses"], ["(nominal apogee now; Monte Carlo 3-sigma from T16)", "(this is the nominal apogee; Monte Carlo shows the spread)"],
+  [" Decision deferred to T7 (propellant library) with a primary source.", ""]];
+/** The engine's own notes as a user reads them (T32, ADR-036 decision 18): without the numbers of features, tasks and decisions that results name, also results stored by older versions. Same rules as
+ *  engine help/words.py. Not for words the user wrote. */
+export const plainWords = (text) => (text === null || text === undefined ? text : PLAN_RULES.reduce((s, [rx, b]) => s.replace(rx, b), PLAN_STALE.reduce((s, [a, b]) => s.replace(a, b), String(text))));
 
 /** The engine's reasons ("the project has no rocket yet", "import a file") joined with full stops, as sentences; `first`: the start of the text too. */
 export const sentences = (text, first = true) => String(text).trim().replace(/([^.]\. +)([a-z])/g, (m, a, b, i, all) => (/\b(e\.g|i\.e|cf|vs)\. +$/.test(all.slice(0, i + a.length)) ? m : a + b.toUpperCase()))

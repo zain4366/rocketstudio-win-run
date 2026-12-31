@@ -129,7 +129,7 @@ export function optimizePage(id, p) {
   const study = () => clone((S.st.inputs && S.st.inputs.rocket) || S.st.rocket.suggested);
   const known = (vid) => S.st.rocket.catalog.find((c) => c.id === vid);
   const H = { vars: h("div", { id: "op-vars" }), goal: h("div", { id: "op-goal" }), limits: h("div", { id: "op-limits" }), how: h("div", { id: "op-how" }) };
-  left.Rocket.append(card({ title: "What may change (OPT-01)", id: "op-vars-card", collapsible: false, body: [H.vars] }), card({ title: "Goal", id: "op-goal-card", collapsible: false, body: [H.goal] }),
+  left.Rocket.append(card({ title: "What may change", id: "op-vars-card", collapsible: false, body: [H.vars] }), card({ title: "Goal", id: "op-goal-card", collapsible: false, body: [H.goal] }),
     card({ title: "What must hold", id: "op-limits-card", collapsible: false, body: [H.limits] }), card({ title: "How to search", id: "op-how-card", collapsible: false, body: [H.how] }));
 
   /** A cell for a number in the table: no unit of its own. */
@@ -204,7 +204,7 @@ export function optimizePage(id, p) {
   }
 
   // ------------------------------------------------------------------ UX-OP2 and UX-OP3: the sheet of the Rocket tab
-  const hist = figureFrame("Goal against the rockets flown (UX-OP2)"), bestFig = figureFrame("Best rocket so far"), pic = figureFrame("Before and after, side view to scale (UX-OP3)"), table = figureFrame("Before and after in numbers (UX-OP3)");
+  const hist = figureFrame("Goal against the rockets flown"), bestFig = figureFrame("Best rocket so far"), pic = figureFrame("Before and after, side view to scale"), table = figureFrame("Before and after in numbers");
   const R = { state: h("div.op-state", { id: "op-state", "aria-live": "polite" }), kpis: h("div.kpi-row", { id: "op-kpis" }), apply: h("div", { id: "op-apply-row" }), motors: h("div", { id: "op-motors-tried" }), basis: h("div", { id: "op-basis" }),
     pair: h("div.op-pair", hist.el, bestFig.el), empty: h("div", { id: "op-empty" }) };
   const histPlot = historyPlot("op-history", { title: "Goal against the rockets flown", x: "Rocket", y: "Goal", kind: "altitude" });

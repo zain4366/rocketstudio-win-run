@@ -82,6 +82,7 @@ class ProjectSession:
         self._undo: list[str] = []
         self._redo: list[str] = []
         self._photos: dict[str, str] = {}                # T23a: the logbook's photos of the undo steps, by their hash
+        self._results_at: dict[str, dict] = {}           # T31: the results that belong to an undo step, for steps that brought results with them (put_design)
         self._coalesce: tuple[str, int] | None = None   # (key, revision) of the last coalescing edit (T13 drags)
 
     # ------------------------------------------------------------------ helpers
@@ -149,6 +150,7 @@ class ProjectSession:
         self._undo.clear()
         self._redo.clear()
         self._photos.clear()
+        self._results_at.clear()
         self._coalesce = None
         self.revision += 1
 
@@ -357,6 +359,28 @@ class ProjectSession:
             self._coalesce = (coalesce, self.revision) if coalesce else None
             return self.status()
 
+    def put_design(self, design: dict, results: dict | None = None, expect: int | None = None) -> bool:
+        """T31 (EXP-02): a design from the history (rocketstudio.core.snapshot) in the place of the open one, as ONE undo step. `results` ({module: ResultRecord}) come with it, and the undo of
+        this step brings the results of before back too. Everything that is no part of a design stays as it is. False (and no step) when the open project has this design already."""
+        from ..core import snapshot
+        from ..core.schema import ModuleData
+        reg = self._reg()
+        with self._lock:
+            p = self._ensure()
+            if expect is not None and self.revision != expect:
+                raise SessionError("CHANGED", "the project changed while the design was fetched", "", "restore it again", "design", status=409)
+            same = snapshot.text(snapshot.take(p, reg)) == snapshot.text(design)
+            if not same:
+                self._push_undo()
+                self._results_at[self._undo[-1]] = p.results
+                p.modules = {m: ModuleData(inputs=copy.deepcopy(design["modules"][m])) for m in sorted(design["modules"], key=reg.sort_key)}
+                for k in snapshot.SETTINGS:
+                    setattr(p.settings, k, copy.deepcopy(design["settings"][k]))
+            if results is not None:
+                p.results = {m: results[m] for m in sorted(results, key=reg.sort_key) if m in p.modules}
+            self._changed()
+            return not same
+
     def inputs_of(self, module: str):
         """A copy of one module's stored inputs (None when the project has none)."""
         with self._lock:
@@ -556,20 +580,30 @@ class ProjectSession:
         with self._lock:
             return self._ensure().model_copy(deep=True)
 
+    def _step(self, to: str, came_from: str) -> None:
+        """Goes to an undo step. T31: one that brought results with it (put_design) takes them back, and a redo brings them again."""
+        p = self._ensure()
+        now, then = p.results, self._results_at.get(to)
+        self._restore(to)
+        if then is not None:
+            self._results_at[came_from] = now
+            p.results = then
+        self._changed()
+        for k in set(self._results_at) - set(self._undo) - set(self._redo):
+            del self._results_at[k]
+
     def undo(self) -> dict:
         with self._lock:
             if self._undo:
                 self._redo.append(self._snapshot())
-                self._restore(self._undo.pop())
-                self._changed()
+                self._step(self._undo.pop(), self._redo[-1])
             return self.status()
 
     def redo(self) -> dict:
         with self._lock:
             if self._redo:
                 self._undo.append(self._snapshot())
-                self._restore(self._redo.pop())
-                self._changed()
+                self._step(self._redo.pop(), self._undo[-1])
             return self.status()
 
     # ------------------------------------------------------------------ solve

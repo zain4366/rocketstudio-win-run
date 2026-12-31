@@ -121,7 +121,7 @@ export function reviewTab(ctx) {
       const a = v.injector.at_ignition || {};
       injFig.body.replaceChildren(h("div.inj-table", { id: "hybrid-dyer-spi-hem" }, factList([["Dyer at ignition", a.dyer_kg_s, "mass_flow"], ["SPI at ignition", a.spi_kg_s, "mass_flow"],
         ["HEM at ignition", a.hem_kg_s, "mass_flow"], ["Dyer weight kappa", a.kappa, "ratio"], ["Pressure drop at ignition", a.dp_Pa, "pressure"], ["Discharge coefficient", v.injector.cd, "ratio"]])),
-      ip, h("p.small.muted", `${v.injector.method || ""}. The motor flows the ${String(v.injector.model).toUpperCase()} value; the others are shown for comparison (HYB-08). Dyer chokes below HEM's critical pressure (FR-T19-01 A).`));
+      ip, h("p.small.muted", `${v.injector.method || ""}. The motor flows the ${String(v.injector.model).toUpperCase()} value; the others are shown for comparison. Dyer chokes below HEM's critical pressure (FR-T19-01 A).`));
       injFig.el.hidden = false;
     } else if (v.injector) {
       injFig.el.hidden = false;
@@ -209,7 +209,7 @@ export function reviewTab(ctx) {
     const unchecked = (f) => (f.raised ? "" : f.id === "HYB09-TANK-MEOP" && noMeop ? "no tank MEOP entered on the Define tab"
       : f.id === "HYB09-FILL-ULLAGE" && n2oTank && f.liquid_fraction_at_storage === null ? "the maximum storage temperature is outside the N2O property table" : "");
     hazHost.replaceChildren(h("section.mini-card.hazard-card", { "aria-label": "N2O hazard flags" },
-      h("header.mini-head", h("h3", "N2O hazard flags (HYB-09)"), h("span.badge.warning", { id: "hybrid-hazard-label" }, hz.label || HAZARD_LABEL)),
+      h("header.mini-head", h("h3", "N2O hazard flags"), h("span.badge.warning", { id: "hybrid-hazard-label" }, hz.label || HAZARD_LABEL)),
       h("ul.flag-list", hz.flags.map((f) => h("li", { dataset: { flag: f.id, raised: String(f.raised), checked: String(!unchecked(f)) } }, icon(f.raised ? "triangle-exclamation-point" : unchecked(f) ? "circle-question-mark" : "check"),
         h("strong", ` ${f.id}: `), f.raised ? `${f.condition}; ${f.detail}` : unchecked(f) ? `not checked: ${unchecked(f)}` : `not raised (${f.condition})`))),
       h("p.small.muted", raised.length ? `${raised.length} flag(s) raised. These flags are ${HAZARD_LABEL}.` : `No flag raised. These flags are ${HAZARD_LABEL}.`)));

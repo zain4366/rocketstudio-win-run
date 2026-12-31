@@ -15,7 +15,7 @@
 //                  the auto-stop mark on the convergence plots
 // Every number comes from the sidecar (GET /v1/mc/state, /v1/mc/live, POST /v1/mc/runs): the Monte Carlo module's result and the
 // field check evaluated when read. The page computes nothing; the drawings only place the sidecar's numbers.
-import { h, icon, debounce } from "../dom.js";
+import { h, icon, debounce, plainWords } from "../dom.js";
 import { num } from "../format.js";
 import { pageFrame, setLastAction, renderTopbar, shell, pageWarnings } from "../shell.js";
 import { card } from "../components/card.js";
@@ -70,9 +70,9 @@ export function mcPage(id, p) {
   // ------------------------------------------------------------------ left column (UX-MC1)
   const H = { runs: h("div", { id: "mc-runs" }), table: h("div", { id: "mc-table" }), field: h("div", { id: "mc-field" }) };
   inputsHost.append(
-    card({ title: "Runs (MC-02)", id: "mc-runs-card", collapsible: false, body: [H.runs] }),
-    card({ title: "Stochastic inputs (MC-01)", id: "mc-table-card", collapsible: false, body: [H.table] }),
-    card({ title: "Launch field (MC-05)", id: "mc-field-card", collapsible: true, body: [H.field] }), ...ADV.cards);
+    card({ title: "Runs", id: "mc-runs-card", collapsible: false, body: [H.runs] }),
+    card({ title: "Stochastic inputs", id: "mc-table-card", collapsible: false, body: [H.table] }),
+    card({ title: "Launch field", id: "mc-field-card", collapsible: true, body: [H.field] }), ...ADV.cards);
 
   async function post(path, body, what) {
     try {
@@ -112,7 +112,7 @@ export function mcPage(id, p) {
       onChange: (v) => { if (v !== "custom") putInputs({ runs: st.presets[v] }, `Runs: ${st.presets[v]}`); } });
     seg.id = "mc-preset";
     const partial = st.result && !st.result.complete && st.status !== "stale";
-    put(H.runs, h("div.field-label", "Runs (PLAN 8.9: quick 100 · default 500 · full 1000)"), seg,
+    put(H.runs, h("div.field-label", "How many flights"), seg,
       numField("Runs", r.runs, "mc-n", 10, 10000, (v) => putInputs({ runs: v }, `Runs: ${v}`), { int: true }),
       numField("Seed (master)", r.seed, "mc-seed", 0, 2147483647, (v) => putInputs({ seed: v }, `Seed: ${v}`), { int: true, hint: "run i's seed = hash(seed, i): the same seed gives the same runs" }),
       numField("Cores (workers)", r.workers, "mc-workers", 1, 64, (v) => putInputs({ workers: v }, v ? `Workers: ${v}` : "Workers: physical cores"),
@@ -207,10 +207,10 @@ export function mcPage(id, p) {
   }
 
   // ------------------------------------------------------------------ Landing sheet (UX-MC3, UX-MC2)
-  const land = { kpis: h("div.kpi-row.mc-kpis", { id: "mc-kpis" }), split: h("div", { id: "mc-split-host" }), progress: h("div", { id: "mc-progress" }), map: figure("Landing points and dispersion ellipses on the offline grid (UX-MC3, UX-MP1)",
+  const land = { kpis: h("div.kpi-row.mc-kpis", { id: "mc-kpis" }), split: h("div", { id: "mc-split-host" }), progress: h("div", { id: "mc-progress" }), map: figure("Landing points and dispersion ellipses on the offline grid",
     Object.assign(segmented({ label: "Map extent", small: true, value: "all", options: [["all", "Everything"], ["landing", "Landing points"]],
       onChange: (v) => { S.fit = v; drawMap(); } }), { id: "mc-map-fit" })),
-    ellipses: figure("Ellipses (PLAN 8.9)"), ceiling: figure("Altitude ceiling (FLT-18)"), warn: figure("Warnings and basis") };
+    ellipses: figure("Ellipses"), ceiling: figure("Altitude ceiling"), warn: figure("Warnings and basis") };
 
   // "Landing points": the grid is sized to the runs' points and ellipses (still centred on the pad) so a
   // tight cluster is readable; "Everything" keeps the Flight page's extent (track, failure modes, field).
@@ -323,7 +323,7 @@ export function mcPage(id, p) {
   }
 
   // ------------------------------------------------------------------ Distributions (MC-03)
-  const dist = { hist: h("div.mc-hists", { id: "mc-hists" }), stats: figure("Statistics of every output (MC-03)") };
+  const dist = { hist: h("div.mc-hists", { id: "mc-hists" }), stats: figure("Statistics of every output") };
   function renderDistributions() {
     const r = S.st.result;
     if (!r) { put(sheets.Distributions, h("p.muted", "Run the Monte Carlo for the distributions.")); return; }
@@ -368,7 +368,7 @@ export function mcPage(id, p) {
         { label: "mean − SE (m)", values: band(c.distance_mean, c.distance_se, -1) }] }));
     const as = r.autostop;
     put(sheets.Convergence, conv.a, conv.d, h("p.muted.small", "When the mean's band and σ stop moving, more runs add little. Runs in index order (the same in any pool)."),
-      as ? h("p.mono.small", { id: "mc-conv-stop" }, as.stopped ? `Auto-stop (MC-09) at ${as.k} runs: ${as.rule}.` : `Auto-stop (MC-09) on: not settled within the cap of ${as.cap} runs.`) : null);
+      as ? h("p.mono.small", { id: "mc-conv-stop" }, as.stopped ? `Auto-stop at ${as.k} runs: ${plainWords(as.rule)}.` : `Auto-stop on: not settled within the cap of ${as.cap} runs.`) : null);
   }
 
   // ------------------------------------------------------------------ Runs

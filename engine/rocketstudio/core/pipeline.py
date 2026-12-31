@@ -20,7 +20,7 @@ from typing import Any
 
 from pydantic import BaseModel, ValidationError
 
-from . import state
+from . import snapshot, state
 from .appinfo import app_ref, base_engines, utc_now
 from .canonical import canonical_json, sha256_of
 from .credibility import CredibilityRecord
@@ -110,7 +110,7 @@ def _finite(x: Any) -> bool:
 
 
 def _solve_one(project: Any, mid: str, reg: Registry, store: Any, use_cache: bool,
-               settings: dict | None, ctx: Any) -> Outcome:
+               settings: dict | None, ctx: Any, only_stored: bool = False) -> Outcome | None:
     spec = reg.get(mid)
     if spec.solver is None:
         raise PipelineError("NO_SOLVER", f"module '{mid}' has no solver yet (built in {spec.task})", field=mid)
@@ -142,12 +142,16 @@ def _solve_one(project: Any, mid: str, reg: Registry, store: Any, use_cache: boo
     try:
         inputs: Any = spec.input_model.model_validate(raw) if spec.input_model else dict(raw)
     except ValidationError as exc:
+        if only_stored:
+            return None
         err = _validation_error(exc)
         return finish("failed", {}, [], [], err, base_engines(), "", False, None,
                       time.perf_counter() - t0, started, utc_now())
     try:
         engines = {**base_engines(), **(spec.engines() if spec.engines else {})}
     except Exception as exc:  # noqa: BLE001 - e.g. the engine package is not installed
+        if only_stored:
+            return None
         err = _error_from(exc, "ENGINE_UNAVAILABLE")
         if err.code == "SOLVER_EXCEPTION":
             err.code = "ENGINE_UNAVAILABLE"
@@ -164,6 +168,8 @@ def _solve_one(project: Any, mid: str, reg: Registry, store: Any, use_cache: boo
             return finish("solved", hit["result"], hit["warnings"] or [], cred, None, engines, key, True,
                           hit["id"], hit["duration_s"] or 0.0, hit["started_utc"] or started,
                           hit["finished_utc"] or utc_now())
+    if only_stored:
+        return None
 
     error = None
     values: dict = {}
@@ -196,8 +202,22 @@ def _solve_one(project: Any, mid: str, reg: Registry, store: Any, use_cache: boo
             values=None if error else spec.history(values) if spec.history is not None else values, warnings=None if error else warnings,
             credibility=None if error else [c.model_dump(mode="python") for c in cred],
             error=None if error is None else error.model_dump(), started_utc=started, finished_utc=finished,
-            duration_s=dur, project_name=project.project.name)
+            duration_s=dur, project_name=project.project.name, design=snapshot.take(project, reg), project_key=project.project.created_utc)
     return finish(status, values, warnings, cred, error, engines, key, False, run_id, dur, started, finished)
+
+
+def bring_back(project: Any, store: Any, registry: Registry | None = None, settings: dict | None = None) -> list[str]:
+    """T31 (EXP-02): every module that is not solved and whose inputs, upstream values, engines and settings match a stored run gets that run's result. Nothing is solved. Returns the modules filled."""
+    reg = _reg(registry)
+    out = []
+    for m in reg.topo_order(project):
+        if m not in reg or reg.get(m).solver is None or reg.get(m).history is not None or state.status(project, m, reg) == "solved":
+            continue
+        if any(state.status(project, d, reg) != "solved" for d in reg.deps_of(project, m) if d in project.modules and reg.get(d).solver is not None):
+            continue
+        if _solve_one(project, m, reg, store, True, settings, None, only_stored=True) is not None:
+            out.append(m)
+    return out
 
 
 def solve(project: Any, target: str, *, registry: Registry | None = None, store: Any = None,
@@ -246,6 +266,16 @@ def solve_all(project: Any, *, registry: Registry | None = None, store: Any = No
     return outcomes
 
 
+# T31: how long a solve took, on how many workers it ran and what the network guard counted, are no results: a run of the same case differs in them every time
+TIMES = ("run_s", "seconds", "solve_s", "wall_s", "elapsed_s", "runtime_s", "ms_per_iteration", "timing", "network")
+
+
+def untimed(v: Any) -> Any:
+    if isinstance(v, dict):
+        return {k: untimed(x) for k, x in v.items() if k not in TIMES}
+    return [untimed(x) for x in v] if isinstance(v, (list, tuple)) else v
+
+
 def rerun(store: Any, run_id: int, registry: Registry | None = None, ctx: Any = None) -> dict[str, Any]:
     """EXP-03: re-run a stored case from its stored inputs; compare with the stored values."""
     reg = _reg(registry)
@@ -264,6 +294,7 @@ def rerun(store: Any, run_id: int, registry: Registry | None = None, ctx: Any = 
     dur = time.perf_counter() - t0
     if spec.history is not None:
         out.values = spec.history(out.values)
+    kept = store.design_of(run_id)
     new_id = store.record(module=run["module"], kind="rerun", status="solved", cache_key=run["cache_key"]
                           if engines == run["versions"] else sha256_of({"rerun_of": run_id, "engines": engines}),
                           input_hash=run["input_hash"], own_input_hash=run["own_input_hash"],
@@ -271,7 +302,8 @@ def rerun(store: Any, run_id: int, registry: Registry | None = None, ctx: Any = 
                           warnings=list(out.warnings),
                           credibility=[c.model_dump(mode="python") if isinstance(c, BaseModel) else c
                                        for c in out.credibility],
-                          started_utc=started, finished_utc=utc_now(), duration_s=dur)
-    same = run["result"] is not None and canonical_json(out.values) == canonical_json(run["result"])
+                          started_utc=started, finished_utc=utc_now(), duration_s=dur, project_name=run["project_name"],
+                          design=store.design(kept[0]) if kept else None, project_key=kept[1] if kept else None)
+    same = run["result"] is not None and canonical_json(untimed(out.values)) == canonical_json(untimed(run["result"]))
     return {"run_id": new_id, "of": run_id, "identical": same, "engines_changed": engines != run["versions"],
             "duration_s": dur}

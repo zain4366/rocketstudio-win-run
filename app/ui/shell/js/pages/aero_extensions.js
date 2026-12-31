@@ -63,7 +63,7 @@ export function importBox(onState) {
 export function addonTable(rows) {
   const add = rows.filter((r) => r.type === "add_on");
   if (!add.length) return null;
-  return h("div", { id: "aero-addons" }, h("h4", "Add-on parts (AER-13)"), dataTable({ id: "aero-addon-table", label: "Drag of the add-on parts", height: 150, filename: "aero_addons.csv",
+  return h("div", { id: "aero-addons" }, h("h4", "Add-on parts"), dataTable({ id: "aero-addon-table", label: "Drag of the add-on parts", height: 150, filename: "aero_addons.csv",
     columns: [{ key: "name", label: "Part", width: 170 }, { key: "cd", label: "CD", numeric: true, sig: 3 }, { key: "badge", label: "Badge", width: 130 }, { key: "note", label: "What the coefficient is valid for", width: 640 }], rows: add }));
 }
 
@@ -72,7 +72,7 @@ export function extensionSheets({ sheets, page }) {
   const cred = (r, id, title, ref) => ({ badge: r.badge, method_id: id, method_title: title, reference: ref });
 
   // ------------------------------------------------------------------ High angle (AER-09)
-  const hi = { ctl: h("div.aero-sweep-controls", { id: "aero-high-controls" }), kpis: h("div.kpi-row"), cp: figure("Centre of pressure against angle of attack (AER-09)"), cn: figure("Normal force against angle of attack (AER-09)"), note: h("div") };
+  const hi = { ctl: h("div.aero-sweep-controls", { id: "aero-high-controls" }), kpis: h("div.kpi-row"), cp: figure("Centre of pressure against angle of attack"), cn: figure("Normal force against angle of attack"), note: h("div") };
   const maxIn = h("input.num-field", { id: "aero-high-max", type: "text", value: "30", "aria-label": "Largest angle of attack (deg)" });
   maxIn.addEventListener("change", () => { const v = parseFloat(maxIn.value); if (Number.isFinite(v) && v >= 1 && v <= 60) { X.alpha_max = v; loadHigh(); } else maxIn.value = String(X.alpha_max); });
   hi.ctl.append(h("label.inline-field", "Up to (deg)", maxIn), h("p.muted.small", { id: "aero-high-mach" }));
@@ -102,7 +102,7 @@ export function extensionSheets({ sheets, page }) {
   }
 
   // ------------------------------------------------------------------ Roll and wind (AER-10, AER-11)
-  const rw = { ctl: h("div.st-roll-controls"), kpis: h("div.kpi-row"), roll: figure("Roll rate from a fin misalignment (AER-10)"), wc: figure("Weathercocking against rail-exit speed (AER-11)") };
+  const rw = { ctl: h("div.st-roll-controls"), kpis: h("div.kpi-row"), roll: figure("Roll rate from a fin misalignment"), wc: figure("Weathercocking against rail-exit speed") };
   const angleIn = numberInput({ label: "Fin misalignment", quantity: "angle", value: X.angle_deg / DEG, id: "aero-mis-angle", min: 0, max: 10 / DEG,
     tip: { definition: "The angle by which every fin is turned the same way: the worst case of a building tolerance. 0.5 deg is a careful home build." },
     onCommit: (v) => { X.angle_deg = v * DEG; loadRoll(); } });

@@ -17,6 +17,7 @@ import { modal } from "./components/modal.js";
 import { unitTable } from "./format.js";
 import { register as registerKeys, cheatSheet, bindings, keysOf } from "./shortcuts.js";
 import { openPalette } from "./search.js";
+import { loadFields, helpCard } from "./fieldhelp.js";
 import { autosaveText, onAutosave, take as takeAutosave } from "./recovery.js";
 
 export const shell = { engines: {}, gpu: { state: "starting", label: "" }, page: null, pages: new Map(), lastAction: "",
@@ -60,7 +61,7 @@ function pageMenu() {
     ...(pg && pg.frame ? [{ label: "Show or hide the inputs", onSelect: () => pg.frame.toggleInputs() }] : []),
     { label: "Search everything", onSelect: () => openPalette() },
     { label: "Keyboard shortcuts", onSelect: () => cheatSheet() },
-    { label: "Help for this page", onSelect: () => { window.__rsHelpFor = shell.page; location.hash = "#/help"; } },
+    { label: "Guide to this page", onSelect: () => openGuide() },
   ];
 }
 
@@ -127,7 +128,7 @@ function navMenu(id) {
     ...(mods.length ? [{ label: "Solve", disabled: !need.length, reason: "Nothing to solve: it is up to date", onSelect: async () => {
       try { followJob(await jobs.start("project.solve", { module: need[0] }, "/v1/project/solve"), `Solve ${p.title}`); } catch (e) { toastError("Could not start", e); }
     } }] : []),
-    { label: "Help for this page", onSelect: () => { window.__rsHelpFor = id; location.hash = "#/help"; } }];
+    { label: "Guide to this page", onSelect: () => openGuide(id) }];
 }
 
 export function toggleSidebar(force) {
@@ -205,6 +206,7 @@ export function renderTopbar() {
       h("span.top-sep"),
       tbtn("undo-2", `${withKeys("Undo", "undo")}${st.undo ? "" : ": nothing to undo"}`, () => doUndo(), !st.undo),
       tbtn("redo-2", `${withKeys("Redo", "redo")}${st.redo ? "" : ": nothing to redo"}`, () => doRedo(), !st.redo),
+      h("span.top-sep"), Object.assign(tbtn("search", withKeys("Search everything", "palette"), () => openPalette()), { id: "top-search" }),
       h("span.top-sep"), modeSwitch, unitPill, legend, fileInput),
     h("div.top-right", primaryButton()));
 }
@@ -350,7 +352,7 @@ export function renderStatusbar() {
     h("span.sb-item", { title: "GPU in use" }, icon("cpu"), shell.gpu.label ? shell.gpu.label.slice(0, 40) : "GPU: —"),
     h("span.sb-item", { title: "Units" }, icon("gauge"), `Units ${prefs.unit_system}`),
     h("span.sb-item.sb-autosave", { id: "sb-autosave", title: autosaveText()[1] }, icon("clock"), autosaveText()[0]),
-    h("span.sb-item", { title: "Online data is off by default (ADR-003)" }, icon("wifi-off"), "Offline"));
+    h("span.sb-item", { title: "Online data is off by default" }, icon("wifi-off"), "Offline"));
 }
 
 // ------------------------------------------------------------------------ drawer (UX-S6, UX-C14, UX-C16)
@@ -484,7 +486,8 @@ export function pageFrame(pageId, { tabs = [], onTab, inputs, results }) {
     "-",
     { label: "Reset layout", onSelect: () => { setPageLayout(pageId, { input_px: 380, preset: "default", input_collapsed: false }); setWidth(380); setPreset("default"); setCollapsed(false); } },
   ], { label: "Layout" }));
-  badgeRow.append(layoutMenuBtn);
+  // T32 (HLP-01): the guide of this page, one click from its header
+  badgeRow.append(h("button.btn.small.page-guide", { type: "button", "aria-label": `Guide to ${p.title || "this page"}`, onclick: () => openGuide(pageId) }, icon("circle-question-mark"), "Guide"), layoutMenuBtn);
   // T25 (UX-C20): the plugins that had a hand in this page's results, beside the solve state
   const setMarks = (marks) => { if (markRow.dataset.marks !== marks.join("\n")) { markRow.dataset.marks = marks.join("\n"); markRow.replaceChildren(...[pluginMarks(marks)].filter(Boolean)); } };
   head.append(markRow);
@@ -617,13 +620,18 @@ export function bindShellKeys() {
   ]);
 }
 
-function contextHelp() {
-  const el = document.activeElement;
-  const field = el && el.closest(".field, .kpi, .card");
-  const label = field && (field.querySelector(".field-label, .kpi-label, .card-title") || {}).textContent;
-  // T17 (UX-HE1 core): F1 shows the field's help and links the page's methods page in Help
-  const pageId = shell.page;
-  openDrawer("help", h("div", h("h4", label || "Help"), h("p", label ? `Definition, units and valid range of “${label}” appear in its tooltip.` : "Focus a field and press F1 for its help."),
-    h("button.btn.small", { type: "button", id: "help-open-methods", onclick: () => { window.__rsHelpFor = pageId; closeDrawer(); location.hash = "#/help"; } }, icon("file-text"), "Methods and assumptions for this page"),
-    h("p.small.muted", "Press ? for the keyboard shortcuts.")));
+/** T32 (HLP-01): the guide of a page in the Help page. */
+export function openGuide(pageId = shell.page) { window.__rsGuideFor = pageId; import("./search.js").then((m) => m.openPage("help", "Guide")).catch((e) => toastError("The guide did not open", e)); }
+
+/** F1 (UX-HE1): what the focused field means, with the ways on to the page's guide and its methods. */
+async function contextHelp() {
+  const el = document.activeElement, page = shell.page;
+  try { await loadFields(); } catch (e) { /* the field's own tip still answers */ }
+  const help = await helpPages();
+  openDrawer("help", helpCard(el, page, { hasGuide: help.guides.has(page), hasMethods: help.methods.has(page),
+    guide: (p) => { closeDrawer(); openGuide(p); }, methods: (p) => { window.__rsHelpFor = p; closeDrawer(); location.hash = "#/help"; } }));
 }
+let helpKnown = null;
+/** Which pages have a guide and which a methods page. */
+const helpPages = () => helpKnown || (helpKnown = Promise.all([api.get("/v1/help/guide"), api.get("/v1/help/index")])
+  .then(([g, ix]) => ({ guides: new Set(g.pages.map((p) => p.page)), methods: new Set(ix.methods.map((m) => m.module)) })).catch(() => { helpKnown = null; return { guides: new Set(), methods: new Set() }; }));

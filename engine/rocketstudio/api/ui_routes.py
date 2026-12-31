@@ -32,7 +32,7 @@ DENSITIES = ("comfortable", "compact")
 UNIT_SYSTEMS = ("SI", "Imperial", "Custom")
 ZOOM_MIN, ZOOM_MAX = 0.9, 1.5                       # UX-T7
 DEFAULT_PREFS: dict[str, Any] = {
-    "theme": "dark", "accent": "blue", "zoom": 1.0, "density": "comfortable", "reduce_motion": False,
+    "theme": "dark", "contrast_follow": True, "tour": {}, "accent": "blue", "zoom": 1.0, "density": "comfortable", "reduce_motion": False,
     "unit_system": "SI", "unit_overrides": {}, "sci_notation": True, "sidebar_collapsed": False,
     "layout": {}, "recent": [],
     # T25 (SET-01..SET-08; core/settings_file.py lists them): groups are dictionaries, an entry that is absent has its default
@@ -184,14 +184,16 @@ class Prefs:
 
     @staticmethod
     def validate(patch: dict) -> None:
+        from ..help.guide import tour_ok
         checks: dict[str, Callable[[Any], bool]] = {
-            "theme": lambda v: v in THEMES, "accent": lambda v: v in ACCENTS,
+            "theme": lambda v: v in THEMES, "contrast_follow": lambda v: isinstance(v, bool), "accent": lambda v: v in ACCENTS,
             "density": lambda v: v in DENSITIES, "unit_system": lambda v: v in UNIT_SYSTEMS,
             "zoom": lambda v: isinstance(v, (int, float)) and not isinstance(v, bool) and ZOOM_MIN - 1e-9 <= v <= ZOOM_MAX + 1e-9,
             "reduce_motion": lambda v: isinstance(v, bool), "sci_notation": lambda v: isinstance(v, bool),
             "sidebar_collapsed": lambda v: isinstance(v, bool),
             "unit_overrides": lambda v: isinstance(v, dict) and all(isinstance(x, str) for x in v.values()),
             "layout": lambda v: isinstance(v, dict), "recent": lambda v: isinstance(v, list) and len(v) <= 20,
+            "tour": tour_ok,                                                          # SH-11 (T32)
             "launch_site": lambda v: v is None or _launch_site_ok(v),                 # SET-04 (T15)
         }
         from ..core import settings_file as S

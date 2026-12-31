@@ -36,7 +36,7 @@ export function calibrationTab(ctx) {
   const overlayFig = figureFrame("Model against the test: before and after calibration", null, "td-overlay");
   const paramFig = figureFrame("Fitted parameters with their uncertainty", null, "td-params");
   const outFig = figureFrame("Use the result", null, "td-use");
-  const trimFig = figureFrame("Trim and reduce the measured curve (TST-09)", null, "td-trim");
+  const trimFig = figureFrame("Trim and reduce the measured curve", null, "td-trim");
   sheet.append(bannerHost, setupHost, overlayFig.el, paramFig.el, outFig.el, trimFig.el);
 
   function defaultsFor(model) {
@@ -84,7 +84,7 @@ export function calibrationTab(ctx) {
     });
     const off = h("button.btn.small.ghost", { type: "button", id: "td-cal-off", disabled: !cur }, "No calibration");
     off.addEventListener("click", async () => { try { await api.post("/v1/testdata/calibration", { calibration: null }); await refresh(); } catch (e) { toastError("Could not remove the calibration", e); } });
-    setupHost.replaceChildren(card({ title: "Calibration set-up", id: "card-td-calibration", subtitle: "TST-04", body: [
+    setupHost.replaceChildren(card({ title: "Calibration set-up", id: "card-td-calibration", subtitle: "Fit burn rate, c* and nozzle efficiency", body: [
       h("p.small", { id: "td-cal-record" }, `Fits the selected record: ${recordName(S.view.active)}.${cur && cur.record_id !== S.view.active ? ` The stored set-up fits ${recordName(cur.record_id)}; "Use this set-up" changes it to this record.` : ""}`),
       h("div.field", h("span.field-label", "Model"), seg), h("p.small.muted", z.note || "Fixed inputs filled from the project's motor; change any of them."),
       ...fixed, h("div.field", h("span.field-label", "Fit"), h("div.check-row", frees)), ...extra,
@@ -106,14 +106,14 @@ export function calibrationTab(ctx) {
     box.addEventListener("change", () => set("trim", box.checked ? undefined : false, "Trim and reduce"));
     const inputs = [
       numberInput({ label: "Trim threshold (fraction of the peak)", quantity: "ratio", value: ex.trim_fraction ?? 0.05, inline: true, id: "in-td-trim-fraction", min: 0.001, max: 0.5,
-        tip: { definition: "Ignition and tail-off are cut where the thrust first rises through, and last falls through, this fraction of the peak (interpolated)", source: "TST-09; PLAN 8.4" },
+        tip: { definition: "Ignition and tail-off are cut where the thrust first rises through, and last falls through, this fraction of the peak (interpolated)", source: "our reduction of the thrust curve" },
         onCommit: (v) => set("trim_fraction", v, "Trim threshold") }),
       numberInput({ label: "Points in the motor file (at most)", quantity: "ratio", value: ex.max_points ?? 32, inline: true, id: "in-td-trim-points", min: 4, max: 1000,
-        tip: { definition: "The reduced curve keeps the peak and the total impulse; 32 is the RASP convention", source: "TST-09; PLAN 8.4" },
+        tip: { definition: "The reduced curve keeps the peak and the total impulse; 32 is the RASP convention", source: "our reduction of the thrust curve" },
         onCommit: (v) => set("max_points", v === null || v === undefined ? v : Math.round(v), "Point budget") }),
       ...[["dry_cg_m", "Dry CG from the forward end"], ["propellant_cg_start_m", "Propellant CG at ignition"], ["propellant_cg_end_m", "Propellant CG at burnout"]]
         .map(([key, label]) => numberInput({ label, quantity: "length", value: ex[key], inline: true, id: `in-td-trim-${key}`,
-          tip: { definition: "For the .rse CG curve; half the motor length when not entered (the file says so)", source: "TST-09" }, onCommit: (v) => set(key, v, label) })),
+          tip: { definition: "For the .rse CG curve; half the motor length when not entered (the file says so)", source: "our reduction of the thrust curve" }, onCommit: (v) => set(key, v, label) })),
     ];
     const head = [h("label.check", box, "Trim and reduce the exported curve"), ...inputs];
     if (!on) { trimFig.body.replaceChildren(...head, h("p.small.muted", { id: "td-trim-off" }, "Off: the export writes the curve between the burn handles, reduced without keeping the impulse exactly.")); return; }
@@ -161,7 +161,7 @@ export function calibrationTab(ctx) {
       columns: [{ key: "parameter", label: "Parameter", width: 155 }, { key: "value", label: "Value", numeric: true, sig: 5, width: 105 }, { key: "std_error", label: "Standard error", numeric: true, sig: 3, width: 130 },
         { key: "ci_low", label: `${Math.round(100 * cal.level)} % low`, numeric: true, sig: 5, width: 104 }, { key: "ci_high", label: `${Math.round(100 * cal.level)} % high`, numeric: true, sig: 5, width: 108 },
         { key: "rel", label: "Half-width", unit: "%", numeric: true, sig: 3, width: 135 }, { key: "initial", label: "Initial", numeric: true, sig: 4, width: 95 }, { key: "unit", label: "Unit", width: 170 }], rows }),
-    h("p.small.muted", { id: "td-mc06-note" }, `${rows.some((q) => q.parameter === PNAMES.a) ? `a in ${rows.find((q) => q.parameter === PNAMES.a).unit}; the others have no unit. ` : ""}Stored with the result as value, standard error and interval for Monte Carlo (MC-06). Held fixed: ${Object.entries(cal.held || {}).map(([k, x]) => `${k} ${Number(x).toPrecision(4)}`).join(", ") || "none"}.`));
+    h("p.small.muted", { id: "td-mc06-note" }, `${rows.some((q) => q.parameter === PNAMES.a) ? `a in ${rows.find((q) => q.parameter === PNAMES.a).unit}; the others have no unit. ` : ""}Stored with the result as value, standard error and interval for Monte Carlo. Held fixed: ${Object.entries(cal.held || {}).map(([k, x]) => `${k} ${Number(x).toPrecision(4)}`).join(", ") || "none"}.`));
     renderUse(cal);
   }
 
@@ -184,10 +184,10 @@ export function calibrationTab(ctx) {
         onCommit: async (v) => { if (v === null || v === undefined) delete ex[key]; else ex[key] = v; await ctx.changeRecord({ export: ex }, `${label} changed`); } }));
     const why = stale ? "Reduce first (the result is stale or missing)" : (!ex.outer_diameter_m || !ex.length_m) ? "Enter the motor diameter and length" : null;
     outFig.body.replaceChildren(h("div.btn-row", apply), h("p.small.muted", "Writes the fitted efficiencies and the rate law (a custom law with its source and the test's flux span, or burn-rate a and n) into the motor; one undo step."),
-      h("h4.sub", "Export the measured curve (TST-05)"), ...hw,
+      h("h4.sub", "Export the measured curve"), ...hw,
       h("div.export-row", exportButton({ label: "Measured curve (.eng)", route: "/v1/testdata/export", kind: "eng", id: "td-export-eng", why }),
         exportButton({ label: "Measured curve (.rse)", route: "/v1/testdata/export", kind: "rse", id: "td-export-rse", why })),
-      h("p.small.muted", "The reduced thrust over the burn, trimmed and reduced as set below (TST-09), written by the SOL-10 writers with the comment 'measured thrust curve' and, in the .rse, the CG curve; the Flight page and other simulators read it."));
+      h("p.small.muted", "The reduced thrust over the burn, trimmed and reduced as set below, written with the comment 'measured thrust curve' and, in the .rse, the CG curve; the Flight page and other simulators read it."));
     renderTrim();
   }
 

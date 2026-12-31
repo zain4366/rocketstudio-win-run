@@ -1,7 +1,8 @@
-// Explorer & Provenance (UI_SPEC 5.17). T17 builds its Design diff tab (UX-DF1, EXP-04): pick two versions (the current project, an
+// Explorer & Provenance (UI_SPEC 5.17). T31: the Runs table (UX-EX1, explorer_runs.js) and the Correlogram (UX-EX2, explorer_matrix.js), which share one filter and one inspector.
+// T17: the Design diff tab (UX-DF1, EXP-04): pick two versions (the current project, an
 // undo checkpoint, or a saved file) -> the table of changed inputs (old, new, change), the delta of every key result with better /
 // worse arrows and colours, overlaid plots (baseline grey dashed, current accent solid) and overlaid rocket side views; export the
-// diff as a PDF report. The runs table and the correlogram (UX-EX1, EX2) arrive with T31: their tabs say so.
+// diff as a PDF report.
 // Every number comes from the two projects' stored results (rocketstudio.diff: new - old is its only arithmetic) and is shown
 // through the shared formatter.
 import { h, icon, debounce, cssVar, SVG_NS } from "../dom.js";
@@ -14,6 +15,8 @@ import { api } from "../api.js";
 import { onProject } from "../project.js";
 import { num, fmt } from "../format.js";
 import { prefs } from "../prefs.js";
+import { filterCard, runInspector, runsTab } from "./explorer_runs.js";
+import { matrixTab } from "./explorer_matrix.js";
 
 const note = (kind, text, id) => { const b = banner(kind, text); if (id) b.id = id; return b; };
 const put = (el, ...xs) => el.replaceChildren(...xs.flat(Infinity).filter((x) => x !== null && x !== undefined && x !== false));
@@ -64,15 +67,26 @@ function sideView(outlines, id) {
 }
 
 export function explorerPage(id, p) {
-  const sheets = Object.fromEntries(p.tabs.map((t, i) => [t, h("div.sheet", { dataset: { tab: t }, hidden: t !== "Design diff" })]));
-  const inputsHost = h("div.inputs-stack");
+  const sheets = Object.fromEntries(p.tabs.map((t, i) => [t, h("div.sheet", { dataset: { tab: t }, hidden: i !== 0 })]));
+  const inputsHost = h("div.inputs-stack"), diffSide = h("div.inputs-stack", { hidden: true }), runSide = h("div.inputs-stack"), matrixSide = h("div.inputs-stack", { hidden: true });
+  const S = { a: "undo:1", aText: null, aName: "", b: "current", bText: null, bName: "", d: null, plots: [], tab: "Runs" };
+  const go = (page) => { location.hash = `#/${page}`; };
+  // the Runs and Correlogram tabs: one filter, one inspector; what the hidden tab shows is read again when it is opened
+  const stale = { Runs: true, Correlogram: true };
+  const filter = filterCard(() => { stale.Runs = stale.Correlogram = true; fresh(); });
+  const fill = filter.fill;
+  filter.fill = (t) => { filter.modules = t.modules; fill(t); };
+  const inspector = runInspector((what) => { if (what === "runs" || what === "tags") { stale.Runs = stale.Correlogram = true; if (what === "tags" && S.tab === "Correlogram") stale.Correlogram = !!filter.F.tag; fresh(true); } });
+  const runs = runsTab({ sheet: sheets.Runs, side: runSide, filter, inspector, go });
+  const matrix = matrixTab({ sheet: sheets.Correlogram, side: matrixSide, filter, inspector, go, tagRuns: (ids) => runs.tagMany(ids) });
+  async function fresh(keep = false) {
+    if (S.tab === "Runs" && stale.Runs) { stale.Runs = false; await runs.load({ keep }); }
+    if (S.tab === "Correlogram" && stale.Correlogram) { stale.Correlogram = false; if (!filter.modules) await runs.load(); await matrix.load(); }
+  }
+  inputsHost.append(filter.el, runSide, matrixSide, diffSide);
   const frame = pageFrame(id, { tabs: p.tabs, inputs: inputsHost, results: h("div.sheet-stack", Object.values(sheets)), onTab: (i, t) => show(t) });
-  const S = { a: "undo:1", aText: null, aName: "", b: "current", bText: null, bName: "", d: null, plots: [] };
-  sheets.Runs.append(emptyState({ iconName: "archive", text: "The runs table (UX-EX1: every solve, flight and Monte Carlo with its inputs and versions) arrives with Explorer and replay (T31).",
-    action: "Open Design diff", onAction: () => frame.setTab(2) }));
-  sheets.Correlogram.append(emptyState({ iconName: "chart-line", text: "The correlogram (UX-EX2) arrives with Explorer and replay (T31).", action: "Open Design diff", onAction: () => frame.setTab(2) }));
   const pickHost = h("div", { id: "df-pick" });
-  inputsHost.append(card({ title: "Compare (UX-DF1)", collapsible: false, body: [pickHost] }),
+  diffSide.append(card({ title: "Compare", collapsible: false, body: [pickHost] }),
     card({ title: "Report", collapsible: false, body: [h("div.btn-row", h("button.btn", { type: "button", id: "df-export", onclick: () => exportDiff() }, icon("download"), "Export the diff as PDF")),
       h("p.small.muted", { id: "df-export-note", "aria-live": "polite" })] }));
   const D = sheets["Design diff"];
@@ -181,14 +195,27 @@ export function explorerPage(id, p) {
     } catch (e) { toastError("Not exported", e); return null; }
   }
 
-  function show(t) { for (const [k, el] of Object.entries(sheets)) el.hidden = k !== t; }
-  frame.setTab(2);
-  api.get("/v1/project/status").then((st) => { S.undo = st.undo || 0; renderPick(); run(); }).catch(() => { renderPick(); });
-  const reloadSoon = debounce(() => { if (!frame.el.hidden && (S.a === "current" || S.b === "current")) run(); }, 300);
-  onProject((st) => { if (st && st.undo !== undefined && st.undo !== S.undo) { S.undo = st.undo; if (!frame.el.hidden) renderPick(); } reloadSoon(); });
-  const pg = { el: frame.el, frame, tab: "Design diff", state: S, run, exportDiff, setSides: (a, b) => { S.a = a; S.b = b; renderPick(); return run(); },
-    setFile: (key, text, name) => { S[`${key}Text`] = text; S[`${key}Name`] = name; S[key] = "file"; renderPick(); return run(); },
-    onVisible: (on) => { if (on) run(); } };
+  function show(t) {
+    S.tab = t;
+    for (const [k, el] of Object.entries(sheets)) el.hidden = k !== t;
+    const diff = t === "Design diff";
+    diffSide.hidden = !diff; filter.el.hidden = diff; runSide.hidden = t !== "Runs"; matrixSide.hidden = t !== "Correlogram";
+    if (diff) run(); else { fresh(true); if (t === "Correlogram") matrix.draw(); }
+  }
+  api.get("/v1/project/status").then((st) => { S.undo = st.undo || 0; renderPick(); if (S.tab === "Design diff") run(); }).catch(() => { renderPick(); });
+  const reloadSoon = debounce(() => { if (!frame.el.hidden && S.tab === "Design diff" && (S.a === "current" || S.b === "current")) run(); }, 300);
+  const runsSoon = debounce(() => { if (!frame.el.hidden) fresh(true); }, 400);
+  let revision = null;
+  onProject((st) => {
+    if (st && st.undo !== undefined && st.undo !== S.undo) { S.undo = st.undo; if (!frame.el.hidden) renderPick(); }
+    const now = JSON.stringify([st.modules, st.undo]);                                         // a solve elsewhere has added runs
+    if (now !== revision) { revision = now; stale.Runs = stale.Correlogram = true; if (!frame.el.hidden) runsSoon(); }
+    reloadSoon();
+  });
+  const onDiff = (then) => { if (S.tab !== "Design diff") frame.setTab(p.tabs.indexOf("Design diff")); return then(); };
+  const pg = { el: frame.el, frame, tab: "Runs", state: S, run, exportDiff, runs, matrix, filter, inspector, setSides: (a, b) => onDiff(() => { S.a = a; S.b = b; renderPick(); return run(); }),
+    setFile: (key, text, name) => onDiff(() => { S[`${key}Text`] = text; S[`${key}Name`] = name; S[key] = "file"; renderPick(); return run(); }),
+    onVisible: (on) => { if (!on) return; if (S.tab === "Design diff") run(); else { stale.Runs = stale.Correlogram = true; fresh(true); } } };
   window.__explorer = pg;
   return pg;
 }

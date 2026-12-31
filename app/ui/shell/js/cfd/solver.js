@@ -178,6 +178,17 @@ export class FlowSolver {
     this.device.queue.submit([enc.finish()]);
   }
 
+  /** [time, step] of a transient, without anything else of a sample. */
+  async clock() {
+    const enc = this.device.createCommandEncoder();
+    enc.copyBufferToBuffer(this.CLOCK, 0, this.sample, 0, 16);
+    this.device.queue.submit([enc.finish()]);
+    await this.sample.mapAsync(GPUMapMode.READ, 0, 16);
+    const x = new Float32Array(this.sample.getMappedRange(0, 16)).slice();
+    this.sample.unmap();
+    return [this.time = x[0], x[2]];
+  }
+
   /** The state of every cell: density, momentum, energy. */
   async state() {
     const enc = this.device.createCommandEncoder();
@@ -226,8 +237,9 @@ export class Level {
 }
 
 /** Iterates until the monitor has a verdict (a transient: until its time is reached), in blocks short enough that Windows' watchdog and the page itself never wait for the card.
- *  on(sample, solver): after every sample; may be asynchronous. stop(): true ends the run. blockMs(): how long one block may take. Returns {verdict, stopped, seconds, ms_per_iteration}. */
-export async function iterate(solver, { monitor, every = 100, cap = 200000, on = () => {}, stop = () => false, blockMs = () => 40 }) {
+ *  on(sample, solver): after every sample; may be asynchronous. stop(): true ends the run. blockMs(): how long one block may take. keep (cfd/frames.js Recorder): looks at the state when keep.due iterations have run; it
+ *  only cuts blocks shorter, so the run is the same with and without it. Returns {verdict, stopped, seconds, ms_per_iteration}. */
+export async function iterate(solver, { monitor, every = 100, cap = 200000, on = () => {}, stop = () => false, blockMs = () => 40, keep = null }) {
   const t0 = performance.now();
   let block = 1, warm = null, stopped = false, last = null;
   const level = solver.port && solver.head.level ? new Level(solver.head.level) : null;
@@ -240,16 +252,18 @@ export async function iterate(solver, { monitor, every = 100, cap = 200000, on =
     await on(last, solver);
     const v = monitor ? monitor.add(last) : null, k = level && !v ? level.add(last) : 0;
     if (k) solver.scale(k);
+    if (keep && !last.done) await keep.after(solver, n);
     return v;
   };
   for (let k = 0; k < 5; k++) { const v = await take(1); if (v || last.done) return end(v || "ended"); }
   while (solver.iterations < cap) {
     const next = Math.min(cap, (Math.floor(solver.iterations / every) + 1) * every);
-    while (next - solver.iterations > block) {
-      const t = performance.now();
-      await solver.run(block, false);
+    while (next - solver.iterations > Math.min(block, keep ? keep.due : block)) {
+      const t = performance.now(), n = Math.min(block, keep ? keep.due : block);
+      await solver.run(n, false);
       const dt = Math.max(0.5, performance.now() - t);
-      block = Math.max(1, Math.min(every, Math.round(block * Math.min(2, Math.max(0.25, blockMs() / dt)))));
+      if (keep) await keep.after(solver, n);
+      if (n === block) block = Math.max(1, Math.min(every, Math.round(block * Math.min(2, Math.max(0.25, blockMs() / dt)))));
       if (stop()) { stopped = true; break; }
     }
     const t = performance.now(), n = stopped ? 1 : next - solver.iterations;

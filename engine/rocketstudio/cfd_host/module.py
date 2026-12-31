@@ -15,6 +15,7 @@ Inputs (SI, project file modules.cfd.inputs)
   instant, t_burn_s, gap_m   "solid": "start" | "peak" | "end" | "custom" with t_burn_s; the gap between two segments, assumed when nothing is entered
   machs                      "design": Mach numbers in any order; altitude_m is the height of the air (nothing entered: sea level)
 
+A sudden start keeps its pictures in time where `ctx.frames_folder` says (frames.py); the result then names them.
 A finished field from the graphics card reaches the solver as `ctx.finished_flow` (api/t28.py); without one the engine's own solver runs, up to the coarse mesh."""
 
 from __future__ import annotations
@@ -31,6 +32,7 @@ from ..core.modules import ModuleError, SolverOutput
 from . import body as B
 from . import case as C
 from . import flow as F
+from . import frames
 from . import mesh as M
 from . import monitor as mon
 from . import port as P
@@ -200,9 +202,12 @@ def march(c: F.Case, cap: int, orders: float, ctx: Any = None) -> dict[str, Any]
     level = P.Level(**c.meta["level"]) if c.watch == "port" else None
     rows, t0, told = [], time.perf_counter(), 0.0
     first = 0.0
+    keep = frames.Keeper(ctx.frames_folder, c) if c.unsteady and getattr(ctx, "frames_folder", None) else None          # T31: a sudden start's pictures in time
     while True:
         r = s.step()
         n = s.iterations
+        if keep and not s.done:
+            keep.offer(s.U, s.time, n)
         if n <= mon.FIRST or n % mon.EVERY == 0 or s.done or n >= cap:
             rows.append([n, *sample(s, r), s.time])
             first = max(first, r) if n <= mon.FIRST else first
@@ -218,15 +223,22 @@ def march(c: F.Case, cap: int, orders: float, ctx: Any = None) -> dict[str, Any]
             told = now
             check = getattr(ctx, "check_cancelled", None)
             if check:
-                check()
+                try:
+                    check()
+                except BaseException:
+                    if keep:
+                        keep.drop()
+                    raise
             down = math.log10(first / r) if first > 0 and r > 0 else 0.0
             part = s.time / c.t_end if c.unsteady else max(0.0, min(0.95, down / orders))
             getattr(ctx, "progress", lambda *a: None)(part, f"iteration {n:,}, residual {r:.1e}")
     U = s.U
     if not np.isfinite(U[~c.mesh.blank]).all():
+        if keep:
+            keep.drop()
         raise ModuleError("DIVERGED", "the flow field diverged", why=f"a number stopped being finite after {s.iterations:,} iterations", fix="try a finer mesh, or the inviscid model", field="mesh")
     dt = time.perf_counter() - t0
-    return {"U": U, "history": rows, "stopped": False, "solver": {"id": "numpy", "name": "the engine's own solver, 64-bit", "adapter": None, "seconds": dt, "ms_per_iteration": 1000 * dt / s.iterations, "bytes": None}}
+    return {"U": U, "history": rows, "stopped": False, "frames": keep, "solver": {"id": "numpy", "name": "the engine's own solver, 64-bit", "adapter": None, "seconds": dt, "ms_per_iteration": 1000 * dt / s.iterations, "bytes": None}}
 
 
 def sample(s: F.Solver, residual: float) -> tuple[float, float, float, float, float]:
@@ -388,6 +400,9 @@ def finish(i: CfdInputs, nozzle: dict, c: F.Case, k: dict[str, Any], done: dict[
                  "exit_radius_m": c.meta["exit_radius"] * c.meta["scale"]["length_m"], "exit_x_m": float(c.mesh.x[0, c.mesh.i_exit]) * c.meta["scale"]["length_m"], "spec": c.mesh.spec},
         "convergence": convergence, "solver": dict(done["solver"]), **values, "engine_thrust_vac_N": op["thrust_vac_N"], "label": LABEL, "badge": cr.ESTIMATE, "field": post.encode(W, there),
     }
+    kept = done["frames"].finish(out["field"], W, rows[-1][6], rows[-1][0]) if done.get("frames") else None
+    if kept:                                                                                       # T31: which pictures in time belong to this result; they are not in it
+        out["frames"] = kept
     return SolverOutput(values=out, warnings=_warnings(i, out, steady), credibility=_records(i, out))
 
 

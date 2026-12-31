@@ -95,8 +95,7 @@
     "Design aids",
     "Budgets",
     "Parts & build",
-    "Export",
-    "Photo studio"
+    "Export"
    ],
    "words": "design rocket cad"
   },
@@ -136,7 +135,7 @@
     "Simulations",
     "Compare"
    ],
-   "words": "fly launch simulate trajectory"
+   "words": "fly launch simulate trajectory animation video"
   },
   {
    "id": "monte-carlo",
@@ -233,7 +232,7 @@
     "Correlogram",
     "Design diff"
    ],
-   "words": "history runs compare"
+   "words": "history runs compare correlation restore tags rerun"
   },
   {
    "id": "settings",
@@ -263,7 +262,8 @@
     "Glossary",
     "Validation",
     "About",
-    "Tutorials"
+    "Tutorials",
+    "Guide"
    ],
    "words": "docs documentation manual"
   },
@@ -402,6 +402,24 @@
    "title": "Copy diagnostic information",
    "keys": "",
    "words": "bug crash log"
+  },
+  {
+   "id": "guide",
+   "title": "Guide to this page",
+   "keys": "",
+   "words": "help how to use manual explain"
+  },
+  {
+   "id": "tour",
+   "title": "Start the tour",
+   "keys": "",
+   "words": "first run guided introduction welcome where is"
+  },
+  {
+   "id": "evaluate",
+   "title": "Evaluate in 15 minutes",
+   "keys": "",
+   "words": "walkthrough try demo start tutorial first project"
   }
  ],
  "settings": [
@@ -410,6 +428,12 @@
    "id": "theme",
    "title": "Theme",
    "words": "dark light high contrast colours night"
+  },
+  {
+   "section": "Appearance",
+   "id": "contrast_follow",
+   "title": "Follow a Windows contrast theme",
+   "words": "high contrast accessibility"
   },
   {
    "section": "Appearance",
@@ -1111,7 +1135,7 @@
    "title": "Flow through the nozzle and in the exhaust plume",
    "page": "flowfield",
    "tab": "Field",
-   "words": "CFD axisymmetric shock diamonds mach disk sudden start"
+   "words": "CFD axisymmetric shock diamonds mach disk sudden start play"
   },
   {
    "id": "CFD-02",
@@ -1164,10 +1188,10 @@
   },
   {
    "id": "CFD-09",
-   "title": "Flow field as a VTK file for ParaView, as a picture or as a table",
+   "title": "Flow field as a video, a picture, a VTK file for ParaView or a table",
    "page": "flowfield",
    "tab": "Export",
-   "words": "CFD paraview png csv"
+   "words": "CFD paraview png csv mp4 webm animation sudden start play scrub frames"
   },
   {
    "id": "CFD-10",
@@ -1647,6 +1671,13 @@
    "tab": "Trajectory"
   },
   {
+   "id": "FLT-12",
+   "title": "Replay the launch",
+   "words": "animation video camera follow onboard cinematic burning motor stages parachute play",
+   "page": "flight",
+   "tab": "Replay"
+  },
+  {
    "id": "FLT-13",
    "title": "Compare with a flight log",
    "page": "flight",
@@ -1782,9 +1813,16 @@
   {
    "id": "RPT-02",
    "title": "File formats the app writes",
-   "words": "pdf html csv png svg dxf eng rse kml",
+   "words": "pdf html csv png svg dxf eng rse kml mp4 webm vtk",
    "page": "reports",
    "tab": "Builder"
+  },
+  {
+   "id": "RPT-03",
+   "title": "Record a video: launch, motor burn, flow",
+   "words": "mp4 webm film export png sequence tall wide 16:9 9:16 youtube",
+   "page": "flight",
+   "tab": "Replay"
   },
   {
    "id": "RPT-04",
@@ -1807,9 +1845,17 @@
   },
   {
    "id": "EXP-01",
-   "title": "Every run is kept",
+   "title": "Every run is kept: table, filters, search, tags",
    "page": "explorer",
-   "tab": "Runs"
+   "tab": "Runs",
+   "words": "history runs database log csv"
+  },
+  {
+   "id": "EXP-02",
+   "title": "Correlogram and restoring an old design",
+   "words": "scatter matrix correlation restore run again history tag",
+   "page": "explorer",
+   "tab": "Correlogram"
   },
   {
    "id": "EXP-03",

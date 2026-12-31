@@ -122,8 +122,11 @@ const hex = (c, d) => { const m = /^#([0-9a-f]{6})$/i.exec(c || ""); if (!m) ret
 const mix3 = (a, b, t) => [0, 1, 2].map((k) => a[k] + (b[k] - a[k]) * t);
 function bytes(b64) { const s = atob(b64), n = s.length, a = new Uint8Array(n); for (let i = 0; i < n; i++) a[i] = s.charCodeAt(i); return a.buffer; }
 
-/** T27: `id` starts every element's id, `what` and `ends` name the thing shown, `plain` leaves out what only a rocket has (exploded view, see-through body). */
-export function createView3d({ onSelect, onHover, id: ID = "rd3", what = "rocket", ends = ["Nose", "Tail"], plain = false }) {
+/**
+ * T31 (UX-F5): `layer` makes a view without tools for the launch replay: `paint({w, h, cam, near, far, cut, key, shows})` draws the parts that `shows(component id)`
+ * names on nothing (a transparent picture), seen by a camera {eye, right, up, back, f} given in the rocket's own frame.
+ * T27: `id` starts every element's id, `what` and `ends` name the thing shown, `plain` leaves out what only a rocket has (exploded view, see-through body). */
+export function createView3d({ onSelect, onHover, id: ID = "rd3", what = "rocket", ends = ["Nose", "Tail"], plain = false, layer = false }) {
   const canvas = h("canvas.rd-canvas", { id: `${ID}-canvas`, role: "img", "aria-label": `3-D view of the ${what}` });
   const hover = h("div.rd-hover", { hidden: true, role: "status", "aria-live": "off" });
   const note = h("div.rd3-note", { id: `${ID}-note`, hidden: true });
@@ -155,7 +158,7 @@ export function createView3d({ onSelect, onHover, id: ID = "rd3", what = "rocket
   function start() {
     if (gl || V.failed) return !!gl;
     try {
-      gl = canvas.getContext("webgl2", { antialias: true, alpha: false, powerPreference: "high-performance" });
+      gl = canvas.getContext("webgl2", { antialias: true, alpha: layer, powerPreference: "high-performance" });
       if (!gl) throw new Error("no WebGL 2");
       P = { part: program(VS, FS), line: program(VS, FS_LINE), decal: program(VS_DECAL, FS_DECAL) };
       inst = gl.createBuffer();
@@ -222,7 +225,7 @@ export function createView3d({ onSelect, onHover, id: ID = "rd3", what = "rocket
     V.scene = sc;
     explodePlan();
     rebuild();
-    if (other || (V.auto && grew) || !V.fitted) fit(); else invalidate();
+    if (layer) { V.bodyKey = null; V.shows = null; } else if (other || (V.auto && grew) || !V.fitted) fit(); else invalidate();
   }
   /** The design's components by id: colours, patterns, decals and what is hidden (they change without a new scene). */
   function setDesign(compById) { V.comps = compById; V.preview.clear(); if (V.scene && gl) { rebuild(); invalidate(); } }
@@ -273,6 +276,7 @@ export function createView3d({ onSelect, onHover, id: ID = "rd3", what = "rocket
     for (const p of V.scene.parts) {
       const cid = p.type === "motor" ? p.parent : p.id, c = V.comps.get(cid);
       if (c && c.hidden) continue;
+      if (V.shows && !V.shows(cid)) continue;
       const ap = p.type === "motor" ? {} : ownLook(cid), m = V.store.get(p.mesh[0]);
       if (!m) continue;
       const col = hex(ap.color, C[p.kind] || C.body), t = real && !(p.type === "motor") ? TEXTURE[ap.texture] || 0 : p.type === "motor" && real ? 1 : 0;
@@ -509,6 +513,27 @@ export function createView3d({ onSelect, onHover, id: ID = "rd3", what = "rocket
     m[12] = a * T[0]; m[13] = t * T[1]; m[14] = c * T[2] + d; m[15] = -T[2];
     return m;
   }
+  /** T31: the matrix of a camera from outside (`paint`): its lens `f` counts from the picture's height; `shift` moves the picture's window (a part of a larger picture). */
+  function lensMatrix(O) {
+    const { cam, near, far } = O, t = cam.f * O.full[1] / O.h, a = cam.f * O.full[1] / O.w, c = (far + near) / (near - far), d = 2 * far * near / (near - far), [sx, sy] = O.shift;
+    const m = new Float32Array(16), T = [cam.right, cam.up, cam.back].map((q) => -dot(q, cam.eye));
+    for (let j = 0; j < 3; j++) { const b = cam.back[j]; m[4 * j] = a * cam.right[j] - sx * b; m[4 * j + 1] = t * cam.up[j] - sy * b; m[4 * j + 2] = c * b; m[4 * j + 3] = -b; }
+    m[12] = a * T[0] - sx * T[2]; m[13] = t * T[1] - sy * T[2]; m[14] = c * T[2] + d; m[15] = -T[2];
+    return m;
+  }
+  /**
+   * T31 (UX-F5): the rocket as seen by `cam`, on a transparent picture of w x h points, which is the window at [x, y] of a picture of `full` points. `shows` says which components are on this body;
+   * `key` names that choice (the parts are laid out again only when it changes). Returns false when there is nothing to draw with.
+   */
+  function paint({ cam, w, h: hh, x = 0, y = 0, full = [w, hh], near, far, cut = null, key = "", shows = null }) {
+    if (!V.scene || !start() || V.lost) return false;
+    if (!V.colors) readColors();
+    if (V.w !== w || V.h !== hh || canvas.width !== w || canvas.height !== hh) { V.w = w; V.h = hh; V.dpr = 1; canvas.width = w; canvas.height = hh; }
+    if (V.bodyKey !== key) { V.bodyKey = key; V.shows = shows; rebuild(); }
+    V.outside = { cam, w, h: hh, near, far, cut, full, shift: [(full[0] - 2 * x - w) / w, -(full[1] - 2 * y - hh) / hh] };
+    draw();
+    return true;
+  }
   /** The plane [n, d]: what lies beyond it (n·p > d) is cut away. */
   function cutPlane() {
     const c = V.cut, s = c.flip ? -1 : 1;
@@ -530,11 +555,11 @@ export function createView3d({ onSelect, onHover, id: ID = "rd3", what = "rocket
   }
   function draw() {
     if (!gl || V.lost || !V.scene || !V.w) return;
-    const A = axes(), eye = eyeOf(A), vp = matrix(A, eye), C = V.colors, mode = { wireframe: 0, solid: 1, realistic: 2 }[V.mode];
-    const cutOn = V.cut.on !== "off" ? 1 : 0, cut = cutOn ? cutPlane() : [0, 0, 0, 0];
+    const O = V.outside, A = O ? O.cam : axes(), eye = O ? O.cam.eye : eyeOf(A), vp = O ? lensMatrix(O) : matrix(A, eye), C = V.colors, mode = { wireframe: 0, solid: 1, realistic: 2 }[V.mode];
+    const cutOn = (O ? O.cut : V.cut.on !== "off") ? 1 : 0, cut = cutOn ? (O ? O.cut : cutPlane()) : [0, 0, 0, 0];
     let draws = 0, tris = 0;
     gl.viewport(0, 0, canvas.width, canvas.height);
-    gl.clearColor(...C.bg, 1);
+    if (layer) gl.clearColor(0, 0, 0, 0); else gl.clearColor(...C.bg, 1);
     gl.depthMask(true);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.enable(gl.DEPTH_TEST);
@@ -581,7 +606,7 @@ export function createView3d({ onSelect, onHover, id: ID = "rd3", what = "rocket
     if (mode > 0 && V.groups.some((g) => g.count[1])) {              // see-through parts: their far sides, then their near ones
       use(P.part);
       gl.enable(gl.BLEND);
-      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
       gl.depthMask(false);
       gl.enable(gl.CULL_FACE);
       if (cutOn) gl.disable(gl.CULL_FACE);
@@ -593,7 +618,7 @@ export function createView3d({ onSelect, onHover, id: ID = "rd3", what = "rocket
     if (V.decals.length) {
       use(P.decal);
       gl.enable(gl.BLEND);
-      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
       gl.enable(gl.CULL_FACE);
       gl.cullFace(gl.BACK);
       gl.activeTexture(gl.TEXTURE0);
@@ -804,6 +829,6 @@ export function createView3d({ onSelect, onHover, id: ID = "rd3", what = "rocket
   }
 
   drawCube();
-  return { el: wrap, bar, canvas, V, setScene, setDesign, setSelection, previewLook, setMode, setSee, setExplode, setCut, setVisible, readColors, fit, look, zoom, pan, pick, have, pixels, bench, invalidate,
+  return { el: wrap, bar, canvas, V, paint, setScene, setDesign, setSelection, previewLook, setMode, setSee, setExplode, setCut, setVisible, readColors, fit, look, zoom, pan, pick, have, pixels, bench, invalidate,
     failed: () => V.failed || null };
 }

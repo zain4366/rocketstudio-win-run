@@ -30,6 +30,7 @@ import * as R from "../cfd/run.js";
 import { KIND, LABEL, MAPS, PRESETS, between, caseName, labelBadge, megabytes, n0, percent, say as sayIn, span, unitsOf, verdictBadge } from "../cfd/quantities.js";
 import { SOURCE, bodyInputs, caseChange, portInputs, sourceLine, sourceState } from "./flowfield_cases.js";
 import { dragTableSheet } from "./flowfield_table.js";
+import { startTab } from "./flowfield_start.js";
 
 export function flowfieldPage(id, p) {
   const inputsHost = h("div.inputs-stack");
@@ -217,7 +218,11 @@ export function flowfieldPage(id, p) {
   const colours = h("div", { id: "flow-colours" });
   const fieldFig = figureFrame("Flow field to scale", [labelBadge("cfd-label")], "cfd-field-figure");
   const viewNote = h("span.small.muted", { id: "cfd-view-note" });
-  fieldFig.body.append(tools, view.el, h("div.ff-barrow", barLabel, bar), readout, viewNote);
+  /** A sudden start in time (T31, UX-CF5): the player under the picture. */
+  const start = startTab({ view, name: () => S.name, log: (name) => about(name).scale === "log", range: (name) => range(name), bar: () => barOf(), scale: () => { drawBarNow(); renderColours(); }, final: (name) => S.fields.get(name),
+    results: () => (S.page && !S.live ? S.page.results : null), lost: () => R.run.frames_lost, shown: (k, playing) => { S.at = k; if (!playing) placesAgain(); } });
+  const placesAgain = debounce(() => { if (start.player.playing || S.live) return; if (S.probe) readPoint(S.probe.x, S.probe.r); if (S.line) readLine([S.line.a, S.line.b]); }, 200);
+  fieldFig.body.append(tools, view.el, h("div.ff-barrow", barLabel, bar), start.el, readout, viewNote);
   const pointFig = figureFrame("Values at a point", null, "cfd-point-figure"), lineFig = figureFrame("Values along a line", null, "cfd-line-figure"), colourFig = figureFrame("Colours", null, "cfd-colour-figure");
   colourFig.body.append(colours);
   const alongFig = figureFrame("Along the body", null, "cfd-along-figure");
@@ -241,7 +246,7 @@ export function flowfieldPage(id, p) {
   }
 
   function range(name = S.name) {
-    const g = look(name), r = S.live ? liveRange() : (S.page.results && S.page.results.ranges[name]) || { min: 0, max: 1, low: 0, high: 1 };
+    const g = look(name), r = S.live ? liveRange() : start.range(name) || (S.page.results && S.page.results.ranges[name]) || { min: 0, max: 1, low: 0, high: 1 };
     if (g.locked && !S.live && g.lo !== null) return [g.lo, g.hi];
     let [lo, hi] = [r.low, r.high];
     if (COLORMAPS[g.map].kind === "diverging" && lo < 0 && hi > 0) { const m = Math.max(-lo, hi); [lo, hi] = [-m, m]; }          // white stands for zero
@@ -282,11 +287,12 @@ export function flowfieldPage(id, p) {
     if (n !== latest.field || S.live) return;
     const g = look(name), log = about(name).scale === "log";
     view.setColours(g.map, g.reverse);
-    view.setValues(S.fields.get(name), log);
+    view.setValues(start.values(name) || S.fields.get(name), log);
     view.set({ range: range(name), mark: leaves(v) });
     drawBarNow();
     note();
     S.perf.field_ms = performance.now() - t0;
+    start.update(v).then(() => (start.state.F ? start.changed() : null)).catch((e) => toastError("The start cannot be played", e));
   }
   /** The first place where a criterion lets the flow leave the wall, for the sign on the wall. */
   const leaves = (v) => { if (v.case.source !== "nozzle") return null; const r = (v.screening || []).find((x) => x.separates); if (!r) return null; const m = v.mesh.spec, L = v.mesh.throat_radius_m, i = m.x.findIndex((x) => x * L >= r.x_m - 1e-9); return i < 0 ? null : { x_m: r.x_m, r_m: m.wall[Math.min(i, m.wall.length - 1)] * L }; };
@@ -324,7 +330,7 @@ export function flowfieldPage(id, p) {
   async function readPoint(x, r) {
     if (S.live || !S.page || !S.page.results) return;
     try {
-      const d = await api.post("/v1/cfd/probe", { x_m: x, r_m: r });
+      const d = await api.post("/v1/cfd/probe", { x_m: x, r_m: r, frame: start.frame() });
       S.probe = { x, r, d };
       view.set({ probe: [x, r] });
       renderPoint();
@@ -342,7 +348,7 @@ export function flowfieldPage(id, p) {
   async function readLine([a, b]) {
     if (S.live || !S.page || !S.page.results) return;
     try {
-      const d = await api.post("/v1/cfd/line", { from: a, to: b, points: 300 });
+      const d = await api.post("/v1/cfd/line", { from: a, to: b, points: 300, frame: start.frame() });
       S.line = { a, b, d };
       view.set({ line: [a, b] });
       await renderLine();
@@ -356,7 +362,7 @@ export function flowfieldPage(id, p) {
     if (!q) { lineFig.body.replaceChildren(inputs, h("div.btn-row", h("button.btn.small", { type: "button", id: "cfd-line-axis", onclick: () => readLine(defaultLine()) }, shows() === "design" ? "Beside the body" : "Along the axis"), says("Or choose Line above and drag one across the picture."))); return; }
     const name = S.name, u = shownUnit(name), L = view.state.length, v = q.d.fields[name];
     const pl = plot({ title: `${about(name).label} from A to B`, id: "cfd-line-plot", x: { label: "Distance from A", unit: L.unit, values: q.d.distance_m.map((x) => x * L.per_m) }, y: { label: about(name).label, unit: u.unit, log: about(name).scale === "log" }, series: [{ label: about(name).label, values: v.map((x) => (x === null ? null : u.a * x + u.b)), role: "current" }], height: 220, filename: "flow_field_line.csv" });
-    lineFig.body.replaceChildren(inputs, pl, h("div.btn-row", saveButton("Every quantity along this line (CSV)", "cfd-save-line", () => api.post("/v1/cfd/line", { from: q.a, to: q.b, points: 300, save: true })), h("button.btn.small", { type: "button", id: "cfd-line-axis", onclick: () => readLine(defaultLine()) }, shows() === "design" ? "Beside the body" : "Along the axis")));
+    lineFig.body.replaceChildren(inputs, pl, h("div.btn-row", saveButton("Every quantity along this line (CSV)", "cfd-save-line", () => api.post("/v1/cfd/line", { from: q.a, to: q.b, points: 300, save: true, frame: start.frame() })), h("button.btn.small", { type: "button", id: "cfd-line-axis", onclick: () => readLine(defaultLine()) }, shows() === "design" ? "Beside the body" : "Along the axis")));
   }
   const defaultLine = () => { const m = view.state.mesh; if (!m) return [[0, 0], [0.1, 0]]; if (shows() === "design") { const L = S.page.results.body.length_m, R = 1.5 * S.page.results.body.diameter_m; return [[-0.1 * L, R], [1.15 * L, R]]; } const [x0, x1] = extent(m); return [[x0, 0], [x1, 0]]; };
 
@@ -470,8 +476,8 @@ export function flowfieldPage(id, p) {
     if (name !== was) { S.name = name; picker.value = name; }
     await showField(name);
     const [pa, pc] = await Promise.all([format({ value: v.case.ambient_p_Pa ?? v.gas.p0_Pa, kind: "pressure" }), format({ value: v.gas.p0_Pa, kind: "pressure" })]), ink = themeInk();
-    const text = captions(v, about(name).label, { ambient: pa.text, chamber: pc.text });
-    const out = savedPicture({ s: view.state, values: S.fields.get(name), bar: barOf(), text, project: (project.status && project.status.name) || "", font: ink.font });
+    const text = captions(v, about(name).label, { ambient: pa.text, chamber: pc.text, at: start.moment() });
+    const out = savedPicture({ s: view.state, values: start.values(name) || S.fields.get(name), bar: barOf(), text, project: (project.status && project.status.name) || "", font: ink.font });
     S.picture = out.facts;
     return out;
   }
@@ -483,10 +489,10 @@ export function flowfieldPage(id, p) {
     const picFig = figureFrame("Picture", h("span.export-row", saveButton("Picture (PNG)", "cfd-save-png", async () => { const out = await makePicture(); return R.postBytes(`/v1/cfd/picture?name=${S.name}`, await out.blob()); })), "cfd-picture-figure");
     picFig.body.append(says(`${about().label}, the part of the flow the Field tab shows. Another quantity or part: choose it there.`), pic);
     const files = figureFrame("Files", null, "cfd-files-figure"), line = (b, t) => h("li", b, h("span.small.muted", t));
-    files.body.append(h("ul.ff-files", line(saveButton("Flow field (VTK)", "cfd-save-vtk", () => api.post("/v1/cfd/vtk", {})), "Every cell with every quantity, in SI units, for ParaView or VisIt."),
-      line(saveButton("Values along a line (CSV)", "cfd-save-csv", () => api.post("/v1/cfd/line", { from: a[0], to: a[1], points: 500, save: true })), q ? "Along the line of the Field tab, 500 points, SI units." : `${shows() === "design" ? "Beside the body" : "Along the axis"}, 500 points, SI units. Draw a line on the Field tab to take another one.`)),
+    files.body.append(h("ul.ff-files", line(saveButton("Flow field (VTK)", "cfd-save-vtk", () => api.post("/v1/cfd/vtk", { frame: start.frame() })), "Every cell with every quantity, in SI units, for ParaView or VisIt."),
+      line(saveButton("Values along a line (CSV)", "cfd-save-csv", () => api.post("/v1/cfd/line", { from: a[0], to: a[1], points: 500, save: true, frame: start.frame() })), q ? "Along the line of the Field tab, 500 points, SI units." : `${shows() === "design" ? "Beside the body" : "Along the axis"}, 500 points, SI units. Draw a line on the Field tab to take another one.`)),
     ...(v.sweep ? [h("ul.ff-files", line(saveButton("Drag table (CSV)", "cfd-save-table-2", () => api.post("/v1/cfd/table", {})), "Every Mach number of the sweep with the drag of every part."))] : []),
-    says("Every picture carries its case, solver, model, mesh and iterations, the colour bar with its unit, and the words nonreacting and preliminary. Films of a sudden start are not part of this version."));
+    says("Every picture carries its case, solver, model, mesh and iterations, the colour bar with its unit, and the words nonreacting and preliminary." + (v.case.start === "sudden" ? ` Of a sudden start: the frame the Field tab shows${start.moment() ? `, ${digits(start.moment().time_s * 1000, 4)} ms after the start` : ", now the end of the run"}. Its video and image sequence: Record on the Field tab.` : "")));
     sheets.Export.replaceChildren(...[S.page.status === "stale" ? banner("warning", "Inputs changed since this flow field was worked out. The files show the old one.") : null, picFig.el, files.el].filter(Boolean));
     await new Promise((done) => setTimeout(done, 60));                                             // the tab first, then its picture
     if (n !== previewSeq) return;
@@ -660,6 +666,6 @@ export function flowfieldPage(id, p) {
   let seen = false;
   pg.onState = (st) => { onState(st).catch(report); };
   pg.onVisible = (on) => { R.watch("studio", on); if (!on) return; pg.onState(project.status); if (!seen) { seen = true; units().then(() => { view.redraw(); drawBarNow(); }).catch(() => {}); findCard(); } else { view.redraw(); renderRun(); measure(); } };
-  pg.test = { state: S, view, run: R, findCard, reload: () => { lastKey = ""; return onState(project.status); }, showField, makePicture, readPoint, readLine, estimate, cellAt };
+  pg.test = { state: S, view, run: R, findCard, reload: () => { lastKey = ""; return onState(project.status); }, showField, makePicture, readPoint, readLine, estimate, cellAt, start };
   return pg;
 }

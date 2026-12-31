@@ -291,7 +291,7 @@ export function motorLibraryPage(id, p) {
     const warn = [...S.warnings.map((w) => ({ severity: "warning", what: w, why: "reported by the motor configurations" })),
       ...why.map((w) => ({ severity: "note", what: `motor configurations: ${w}`, why: "the stale graph compares the inputs a result used with the inputs now" }))];
     stateRow.append(pageWarnings(id, warn.length, () => openDrawer("warnings", warningsPanel({ warnings: warn,
-      methods: ["Numbers of every curve by the trapezoid rule from its own points (rocketstudio.motors.curve)", "Class letter: rocketstudio.units.motor_class (PLAN 8.2)",
+      methods: ["Numbers of every curve by the trapezoid rule from its own points (rocketstudio.motors.curve)", "Class letter: rocketstudio.units.motor_class",
         "Cluster thrust = count x motor thrust; stage and configuration totals add the clusters"],
       leftOut: ["thrust misalignment and ignition spread within a cluster", "nozzle erosion and temperature effects of library files", "staging (the Flight page flies the stages)"] }))));
     frame.el.querySelector(".results").classList.toggle("stale", s === "stale" && S.tab === "Configurations");

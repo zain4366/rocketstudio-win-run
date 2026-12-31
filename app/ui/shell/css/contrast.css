@@ -1,0 +1,47 @@
+/* contrast.css - what the two high-contrast themes and Windows' contrast themes change beside their colours (T32; UI-01, UX-A1, UX-A2; ADR-036 decisions 3 to 5). Loaded last. */
+
+/* ---------------------------------------------------------------- the selected item: a bar in every theme, a whole ring in the high-contrast ones */
+.nav-item[aria-current="page"], .settings-nav button[aria-current="true"], .help-toc button[aria-current="page"], .seg[aria-checked="true"], .rd-ed-tab[aria-selected="true"],
+.menu-item:hover:not(:disabled), .menu-item:focus-visible, .palette-item.active, .combo-opt.active, .lb-pick[aria-pressed="true"], .ml-config[aria-current="true"] { box-shadow: var(--select-ring); }
+.settings-nav button[aria-current="true"], .help-toc button[aria-current="page"] { position: relative; }
+.settings-nav button[aria-current="true"]::before, .help-toc button[aria-current="page"]::before { content: ""; position: absolute; left: 0; top: 6px; bottom: 6px; width: 3px; border-radius: 2px; background: var(--accent); }
+.menu-item, .palette-item, .combo-opt { position: relative; }
+.menu-item:hover:not(:disabled)::before, .menu-item:focus-visible::before, .palette-item.active::before, .combo-opt.active::before, .combo-opt:hover::before { content: ""; position: absolute; left: 0; top: 4px; bottom: 4px; width: 3px; border-radius: 2px; background: var(--accent); }
+.dtable tbody tr.selected td:first-child, .lb-table tr[data-selected="1"] > :first-child { box-shadow: inset 3px 0 0 var(--accent); }
+:root[data-theme^="hc-"] :is(.dtable tbody tr.selected, .dtable tbody tr.active, .lb-table tr[data-selected="1"], .ex-table tbody tr[aria-current="true"]) { outline: 2px solid var(--accent); outline-offset: -2px; }
+:root[data-theme^="hc-"] :is(.ml-row[aria-selected="true"], .rd-draw-item[aria-selected="true"], [role="treeitem"][aria-selected="true"] > .rd-row) { box-shadow: var(--select-ring); }
+
+/* ---------------------------------------------------------------- high contrast: nothing is told by a pale shade */
+:root[data-theme^="hc-"] .subtab { border-bottom-width: 4px; }
+:root[data-theme^="hc-"] .splitter::after { background: var(--border-strong); }
+:root[data-theme^="hc-"] .results.stale :is(.kpi-value, .result-values) { opacity: 1; text-decoration: underline dashed; text-underline-offset: 4px; }
+:root[data-theme^="hc-"] a { text-decoration: underline; }
+:root[data-theme^="hc-"] :is(.nav-item, .launch-card, .lane-item, .brand) { text-decoration: none; }
+
+/* ---------------------------------------------------------------- Windows' contrast themes (forced colours). The app shows its own high-contrast theme with the ground, words, edges and selection in the
+   colours the user chose in Windows; adjusting is off, because Windows would take the fills and rings away that tell the selected item, the states and the curves. The colours of states, curves and fluids
+   have no counterpart in Windows: they stay the theme's. A theme that the user picked in Settings is left as it is. */
+@media (forced-colors: active) {
+  :root { forced-color-adjust: none; }
+  :root:root:root[data-theme^="hc-"] {
+    --bg: Canvas;
+    --surface-1: Canvas;
+    --surface-2: Canvas;
+    --surface-3: color-mix(in srgb, CanvasText 12%, Canvas);
+    --border: CanvasText;
+    --border-strong: CanvasText;
+    --text: CanvasText;
+    --text-muted: CanvasText;
+    --text-disabled: GrayText;
+    --accent: Highlight;
+    --accent-hover: Highlight;
+    --accent-text: LinkText;
+    --on-accent: HighlightText;
+    --baseline: CanvasText;
+    --dot-unsolved: GrayText;
+    --plot-grid: color-mix(in srgb, CanvasText 26%, Canvas);
+    --paper-minor: transparent;
+    --paper-major: transparent;
+    --shadow-float: 0 0 0 2px CanvasText;
+  }
+}
