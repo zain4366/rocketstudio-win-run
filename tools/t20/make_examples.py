@@ -65,8 +65,11 @@ def build() -> dict[str, str]:
     return out
 
 
+TUTORIAL = {"hybrid-n2o-htpb-blowdown": "tut-hybrid-blowdown", "hybrid-gox-htpb-regulated": "tut-hybrid-gox"}               # written in T32 (HLP-03)
+
+
 def entries() -> list[dict]:
-    return [{"id": x["id"], "file": f"{x['id']}.rocketstudio", "level": "motor only", "difficulty": "intermediate", "tutorial": None,
+    return [{"id": x["id"], "file": f"{x['id']}.rocketstudio", "level": "motor only", "difficulty": "intermediate", "tutorial": TUTORIAL[x["id"]],
              "title": x["title"], "description": x["description"], "motor": f"{x['pair']} hybrid, solved by this app",
              "modules": ["thermo", "hybrid"], "third_party": [], "feed": x["feed"], "own_data": True, "task": "T20",
              "sources": [LAW_SOURCE] + ([N2O_SOURCE] if x["feed"].startswith("n2o") else [])} for x in EXAMPLES]
@@ -74,8 +77,9 @@ def entries() -> list[dict]:
 
 def index_text() -> str:
     ix = json.loads((EX / "index.json").read_text(encoding="utf-8"))
-    ours = {x["id"] for x in EXAMPLES}
-    ix["examples"] = [x for x in ix.get("examples") or [] if x.get("id") not in ours] + entries()
+    old, ours = ix.get("examples") or [], {x["id"] for x in EXAMPLES}
+    at = next((i for i, x in enumerate(old) if x.get("id") in ours), len(old))               # their own place: later tasks' entries come after them
+    ix["examples"] = [x for x in old[:at] if x.get("id") not in ours] + entries() + [x for x in old[at:] if x.get("id") not in ours]
     return json.dumps(ix, indent=1, ensure_ascii=False) + "\n"
 
 

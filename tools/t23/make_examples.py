@@ -96,7 +96,7 @@ def build() -> str:
 
 
 def entry() -> dict:
-    return {"id": ID, "file": f"{ID}.rocketstudio", "level": "model rocket", "difficulty": "intermediate", "tutorial": None, "title": TITLE, "description": ABOUT,
+    return {"id": ID, "file": f"{ID}.rocketstudio", "level": "model rocket", "difficulty": "intermediate", "tutorial": "tut-three-stage", "title": TITLE, "description": ABOUT,
             "motor": "Three example motors made up for this project", "modules": ["design", "motor_library", "aero", "recovery", "flight"], "third_party": [], "own_data": True, "task": "T23"}
 
 

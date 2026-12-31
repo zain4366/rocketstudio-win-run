@@ -4,7 +4,7 @@ All notable changes to the app are recorded here, newest first. Format: one sect
 
 ## v1.0.0 (Gate G4)
 
-The first full release: solid motors, hybrid motors and liquid engines, the rocket round them, its flight, the gas flow, optimisation, certification papers, replay and video in one app that works without a network. What is below was added after v0.5.0.
+The first full release: solid motors, hybrid motors and liquid engines, the rocket round them, its flight, the gas flow, optimisation, certification papers, replay, video and a test bench for flight computers in one app that works without a network. What is below was added after v0.5.0.
 
 ### Known issues
 Four checks of the plan do not pass, and the owner accepted each of them. The three that compare numbers stand on the app's validation page (Help > Validation) too.
@@ -17,7 +17,7 @@ Four checks of the plan do not pass, and the owner accepted each of them. The th
 ### Added
 - [T32] A tour for the first start (SH-11): eight short steps beside the things they speak of. It is offered on Home and never in the way; Help and the search (Ctrl+K) start it again.
 - [T32] "Evaluate in 15 minutes" (SH-11): ten steps with real work, from opening an example to a report and the validation page. Each one ticks itself off when it is done.
-- [T32] Help for every page and tab (HLP-01, UX-HE1): what it is for, how to use it, how to read it and what it does not do. F1 explains the field you are in, on every page. Methods pages for hybrid motors and test data; 111 words in the glossary; "Guide to this page" in the Help menu.
+- [T32] Help for every page and tab (HLP-01, UX-HE1): what it is for, how to use it, how to read it and what it does not do. F1 explains the field you are in, on every page. Methods pages for hybrid motors and test data; 116 words in the glossary; "Guide to this page" in the Help menu.
 - [T32] Three more tutorials, so that each of the ten examples has one (HLP-03, SH-09). The numbers a tutorial names are solved again by a check.
 - [T32] The validation page shows a compared value and an error for all 76 reference cases, with the whole source (UX-V1).
 - [T32] The two high-contrast themes are finished on every page (UI-01, UX-T3): words at 7:1 or more, lines at 4.5:1, a wider focus ring, softer grids, a selection you can see without its colour. With a Windows contrast theme switched on, the app starts in the one that fits.

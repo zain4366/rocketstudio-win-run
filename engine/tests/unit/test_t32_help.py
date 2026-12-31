@@ -106,6 +106,12 @@ def test_every_example_has_its_tutorial_and_its_numbers_are_in_the_text():
             assert re.search(rf"(?<![\d.,]){re.escape(format(n['says'], ',.%df' % n['digits']))}(?!\d|[.,]\d)", text), (t["id"], n)
 
 
+@pytest.mark.parametrize("task", ["t20", "t23", "t27"])
+def test_the_scripts_that_write_the_examples_know_their_tutorials(task):
+    p = subprocess.run([sys.executable, str(ROOT / "tools" / task / "make_examples.py"), "--check"], capture_output=True, text=True, encoding="utf-8", cwd=ROOT, timeout=120)
+    assert p.returncode == 0, p.stdout + p.stderr[-500:]
+
+
 def test_routes(tmp_path):
     from t6_helpers import req, start, stop
     httpd, _sc, _ = start(tmp_path)
