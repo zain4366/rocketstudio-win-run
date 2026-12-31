@@ -102,8 +102,11 @@ def home(sc: Any, q: dict) -> dict:
         pass
     mods = sc.session.status()["modules"]
     own = next((m for m in ("solid", "hybrid") if m in mods and (not mounts or any(str(x["motor"]) == f"project:{m}" for x in mounts))), None)
+    if own is None and not mounts and "liquid" in mods:                      # T27: a project of an engine; its drawing needs the engine's result
+        own = "liquid"
+        motor = motor or pictures.liquid(_values(sc, "liquid")[0])
     return {"kpis": kpis, "rocket": {"picture": rocket, "state": (mods.get("design") or {}).get("status") or "absent"},
-            "motor": {"picture": motor, "page": {"solid": "solid", "hybrid": "hybrid"}.get(own, "motor-library"), "state": (mods.get(own) or {}).get("status") if own else lib_st,
+            "motor": {"picture": motor, "page": own or "motor-library", "state": (mods.get(own) or {}).get("status") if own else lib_st,
                       "names": list(dict.fromkeys(str(m.get("designation") or m["motor"]) for m in mounts))}}
 
 
@@ -127,6 +130,8 @@ class _Pictures:
             pic = pictures.rocket(d.inputs) if d else None
             if pic is None:
                 pic = pictures.motor_of(lambda m: p.modules[m].inputs if m in p.modules else None, None)
+            if pic is None and "liquid" in p.results:                        # T27: a saved engine with its result
+                pic = pictures.liquid(p.results["liquid"].values)
         except Exception:  # noqa: BLE001 - a file that cannot be read or drawn has no picture
             pass
         with self.lock:
@@ -141,6 +146,7 @@ _PICTURES = _Pictures()
 
 def home_picture(sc: Any, q: dict) -> dict:
     from .. import examples
+    x = None
     if _q(q, "example"):
         x = next((e for e in examples.index().get("examples") or [] if e.get("id") == _q(q, "example")), None)
         path = examples.examples_dir() / str(x["file"]) if x else None
@@ -149,7 +155,7 @@ def home_picture(sc: Any, q: dict) -> dict:
         path = Path(_q(q, "recent")) if _q(q, "recent") in known else None
     if path is None or not path.is_file():
         raise RouteError("NO_PROJECT", "that project is not in the lists of this page", field="recent", status=404)
-    return {"picture": _PICTURES.of(path)}
+    return {"picture": _PICTURES.of(path) or (x or {}).get("drawing")}               # T27: an engine's drawing comes with the example (tools/t27/make_examples.py)
 
 
 # ----------------------------------------------------------------------------- search

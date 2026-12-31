@@ -60,7 +60,10 @@ def first_guess(d: Mapping[str, Any], grid_folder: Any = None) -> dict[str, Any]
     eta_n = float((d.get("nozzle") or {}).get("efficiency", 1.0))
     raw, _ = g.raw(of, pc0)
     g_noz = ideal.gamma_from_cf_vac(raw["Cf_vac"], g.eps_ref)
-    nz = ideal.nozzle(g_noz, pc0, pe=max(pa, 1.0), pa=pa) if pa > 0 else ideal.nozzle(g_noz, pc0, eps=40.0, pa=0.0)
+    if sz.get("eps"):                                # OPT-03 gives the area ratio; the page's sizing expands to the outside pressure
+        nz = ideal.nozzle(g_noz, pc0, eps=float(sz["eps"]), pa=pa)
+    else:
+        nz = ideal.nozzle(g_noz, pc0, pe=max(pa, 1.0), pa=pa) if pa > 0 else ideal.nozzle(g_noz, pc0, eps=40.0, pa=0.0)
     eps = nz["eps"]
     cstar = eta_c * raw["cstar_m_s"]
     cf_amb = eta_n * nz["Cf_vac"] - pa / pc0 * eps

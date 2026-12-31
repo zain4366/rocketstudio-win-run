@@ -1,0 +1,15 @@
+{
+ "case": "V-CFD-06",
+ "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-31T09:29:35.946Z",
+ "tolerance_rel": 1e-09,
+ "engines": {},
+ "points": [
+  {
+   "key": "fan",
+   "values": {
+    "wall_p_ratio": 0.5480228515874545,
+    "wall_mach": 2.381624084718133
+   }
+  }
+ ]
+}

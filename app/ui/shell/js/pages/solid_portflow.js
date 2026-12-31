@@ -1,7 +1,7 @@
 // Solid Motor, Port flow tab (UX-SM9, T21a, SOL-15): the core Mach number, the port-to-throat ratio and the mass flux at the aft end of every
 // segment against time, from GET /v1/solid/port-flow (rocketstudio.solid.bore, stored with the result), and the guidance alert on the core Mach
 // number with the project's own limits (Settings > Safety checks). A changed limit is applied when the page is read: the result stays as it is.
-// The CFD viewer of UX-SM5 joins this tab in T29. Also here: coreMachCard, which the Review tab shows.
+// Below them the flow inside the port itself, worked out on the graphics card (UX-SM5, T29; cfd/portview.js). Also here: coreMachCard, which the Review tab shows.
 import { h, icon } from "../dom.js";
 import { plot } from "../components/plot.js";
 import { dataTable } from "../components/table.js";
@@ -11,6 +11,7 @@ import { api } from "../api.js";
 import { format, onUnits } from "../format.js";
 import { project, STATE_TEXT } from "../project.js";
 import { prefs } from "../prefs.js";
+import { createPortView } from "../cfd/portview.js";
 import { figureFrame, titleBlock, sourceRow, seriesInUnit, errText } from "./sheet.js";
 
 const SYNC = "solid-port-flow";
@@ -60,7 +61,8 @@ export function portFlowTab(ctx) {
   const table = figureFrame("Highest values by segment", null, "solid-portflow-segments");
   const note = h("div.sheet-note");
   const title = h("table.title-block", { "aria-label": "Title block" });
-  sheet.append(bannerHost, srcHost, cards, curves.el, table.el, note, title);
+  const port = createPortView({ visible: () => !sheet.hidden && sheet.isConnected && !!sheet.offsetParent });
+  sheet.append(bannerHost, srcHost, cards, port.el, curves.el, table.el, note, title);
 
   function destroyPlots() { for (const p of F.plots) { try { p.destroy(); } catch (_) { /* gone */ } } F.plots = []; }
 
@@ -99,10 +101,10 @@ export function portFlowTab(ctx) {
         level: c ? (LEVEL[s.level] || LEVEL.na)[0] : "no port", above: spans.join(", ") || "—" };
     }));
     if (F.view !== v) return;
-    table.body.replaceChildren(dataTable({ id: "solid-portflow-table", label: "Highest core Mach number of every segment", height: Math.min(360, 96 + 32 * rows.length), filename: "motor_port_flow.csv",
-      columns: [{ key: "segment", label: "Segment", width: 110 }, { key: "propellant", label: "Propellant", width: 170 }, { key: "mach", label: "Core Mach", numeric: true, sig: 3, width: 130 },
-        { key: "level", label: "Level", width: 150 }, { key: "at", label: "At time", width: 120 }, { key: "ratio", label: "Port-to-throat there", numeric: true, sig: 3, width: 190 },
-        { key: "flux", label: "Mass flux there", unit: "kg/(m² s)", numeric: true, sig: 3, width: 220 }, { key: "above", label: "Above the caution level", width: 230 }], rows }));
+    table.body.replaceChildren(dataTable({ id: "solid-portflow-table", label: "Highest core Mach number of every segment", height: 420, fit: true, filename: "motor_port_flow.csv",
+      columns: [{ key: "segment", label: "Segment", width: 100 }, { key: "propellant", label: "Propellant", width: 120 }, { key: "mach", label: "Core Mach", numeric: true, sig: 3, width: 100 },
+        { key: "level", label: "Level", width: 110 }, { key: "at", label: "At time", width: 100 }, { key: "ratio", label: "Port-to-throat there", numeric: true, sig: 3, width: 130 },
+        { key: "flux", label: "Mass flux there", unit: "kg/(m² s)", numeric: true, sig: 3, width: 130 }, { key: "above", label: "Above the caution level", width: 150 }], rows }));
   }
 
   function renderTitle(v) {
@@ -119,7 +121,7 @@ export function portFlowTab(ctx) {
     renderTitle(v);
     const flows = v.solved && v.segments.some((s) => s.core);
     curves.el.hidden = table.el.hidden = !flows;
-    note.replaceChildren(h("p.small.muted", sentence(v.method), " The view of the flow inside the port (CFD, UX-SM5) arrives in T29."));
+    note.replaceChildren(h("p.small.muted", sentence(v.method)));
     srcHost.replaceChildren(v.solved ? sourceRow("Thermo source", v.thermo_source, v.badge, null) : "");
     if (!v.solved) {
       cards.replaceChildren(emptyState({ iconName: "wind", text: `The core Mach number, the port-to-throat ratio and the mass flux of every segment appear here after you ${S.inp && S.inp.mode === "sizing" ? "size" : "simulate"} the motor.`,
@@ -132,13 +134,14 @@ export function portFlowTab(ctx) {
     renderTable(v).catch((e) => table.body.replaceChildren(banner("error", errText(e))));
   }
 
-  onUnits(() => { if (!F.view || !F.view.solved) return; if (sheet.hidden) F.redraw = true; else render(); });
+  onUnits(() => { port.redraw(); if (!F.view || !F.view.solved) return; if (sheet.hidden) F.redraw = true; else render(); });
 
   return {
     dirty: true,
-    async load() { F.view = await api.get("/v1/solid/port-flow"); F.redraw = false; render(); },
-    onShow() { if (F.redraw) { F.redraw = false; render(); } },                    // the units changed while another tab was open
-    onHide() {},
+    async load() { F.view = await api.get("/v1/solid/port-flow"); F.redraw = false; render(); await port.load(); },
+    onShow() { if (F.redraw) { F.redraw = false; render(); } port.show(true); },                    // the units changed while another tab was open
+    onHide() { port.show(false); },
+    port,
     get view() { return F.view; },
   };
 }
