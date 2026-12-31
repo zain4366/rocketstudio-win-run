@@ -1,0 +1,31 @@
+{
+ "case": "V-LIQ-02",
+ "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-30T10:12:29.503Z",
+ "tolerance_rel": 1e-09,
+ "engines": {},
+ "points": [
+  {
+   "key": "V-LIQ-02",
+   "values": {
+    "cstar_ideal_m_s": 1779.971626389635,
+    "cstar_m_s": 1722.12,
+    "cf_ideal_sl": 1.588112195086997,
+    "cf_ideal_vac": 1.7645121465283602,
+    "cf_sl": 1.561114287770518,
+    "cf_vac": 1.7375142392118814,
+    "isp_ideal_sl_s": 288.25283320789623,
+    "isp_ideal_vac_s": 320.2705873300619,
+    "isp_sl_s": 274.143171955292,
+    "isp_vac_s": 305.1203032260318,
+    "thrust_sl_N": 439855.55105725996,
+    "throat_area_m2": 0.04086546210345049,
+    "exit_area_m2": 0.4903855452414059,
+    "pe_Pa": 67975.96763617221,
+    "te_K": 1682.4594625129516,
+    "mach_exit": 3.405197096225578,
+    "throat_p_Pa": 3891910.580555791,
+    "throat_t_K": 3303.0299999999997
+   }
+  }
+ ]
+}

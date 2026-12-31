@@ -1,0 +1,43 @@
+{
+ "id": "V-LIQ-04",
+ "title": "NASA Lewis hydrogen-cooled channel-wall cylinder at its throat",
+ "kind": "liquid_channel_station",
+ "reference_status": "available",
+ "equation": "as V-LIQ-03 at one station, copper wall with rectangular channels and ribs as fins",
+ "tolerance": {
+  "wall_K": 0.15,
+  "flux_W_m2": 0.2,
+  "source": "T26 checks commit (ADR-029)"
+ },
+ "data": {
+  "inputs": {
+   "oxidizer": "LOX",
+   "fuel": "LH2",
+   "pc_Pa": 4140000.0,
+   "of": 6.0,
+   "cstar_efficiency": 0.945,
+   "inner_diameter_m": 0.066,
+   "centerbody_diameter_m": 0.0533,
+   "coolant": "ParaHydrogen",
+   "mdot_coolant_kg_s": 0.91,
+   "coolant_K": 50.0,
+   "coolant_Pa": 6550019.0,
+   "channels": 72,
+   "channel_width_m": 0.00169,
+   "channel_height_m": 0.00127,
+   "wall_m": 0.000889,
+   "rib_m": 0.00127,
+   "wall_material": "OFHC copper"
+  },
+  "published": {
+   "wall_K": {
+    "value": 778.0,
+    "tol": 0.15
+   },
+   "flux_W_m2": {
+    "value": 54000000.0,
+    "tol": 0.2
+   }
+  }
+ }
+}
