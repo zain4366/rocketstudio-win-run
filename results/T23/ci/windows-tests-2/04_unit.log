@@ -1,0 +1,66 @@
+........................................................................ [  4%]
+........................................................................ [  8%]
+........................................................................ [ 12%]
+........................................................................ [ 17%]
+........................................................................ [ 21%]
+........................................................................ [ 25%]
+........................................................................ [ 29%]
+........................................................................ [ 34%]
+........................................................................ [ 38%]
+........................................................................ [ 42%]
+........................................................................ [ 47%]
+........................................................................ [ 51%]
+........................................................................ [ 55%]
+........................................................................ [ 59%]
+........................................................................ [ 64%]
+........................................................................ [ 68%]
+........................................................................ [ 72%]
+........................................................................ [ 77%]
+........................................................................ [ 81%]
+........................................................................ [ 85%]
+........................................................................ [ 89%]
+........................................................................ [ 94%]
+........................................................................ [ 98%]
+..........................                                               [100%]
+============================== warnings summary ===============================
+engine/tests/unit/test_flight_rocketpy_adapter.py::test_nose_tip_axis_reproduces_notebook_mass_and_margin
+  D:\a\_temp\w\venv\Lib\site-packages\rocketpy\environment\environment.py:687: UserWarning: Provided weather mapping does not match dataset variables. Falling back to built-in mapping 'ECMWF_v0'.
+    warnings.warn(
+
+engine/tests/unit/test_mc_crosscheck.py::test_zero_dispersion_and_a_short_rocketpy_mc
+  D:\a\_temp\w\venv\Lib\site-packages\rocketpy\simulation\monte_carlo.py:139: UserWarning: This class is still under testing and some attributes may be changed in next versions
+    warnings.warn(
+
+engine/tests/unit/test_t25_mcp.py::test_no_answer_holds_a_formulation[knsb-dual-deploy]
+engine/tests/unit/test_t25_mcp.py::test_no_answer_holds_a_formulation[l3-generic-m]
+  D:\a\_temp\w\venv\Lib\site-packages\rocketpy\mathutils\_calc\polation_1d.py:119: RuntimeWarning: invalid value encountered in divide
+    self._slopes = np.diff(self._y) / np.diff(self._x)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================ slowest 25 durations =============================
+24.87s call     engine/tests/unit/test_mc_runner.py::test_watchdog_stops_a_hung_run
+16.90s call     engine/tests/unit/test_mc_crosscheck.py::test_zero_dispersion_and_a_short_rocketpy_mc
+15.88s call     engine/tests/unit/test_hybrid_motor.py::test_time_step_convergence_constant_and_gox
+15.17s call     engine/tests/unit/test_api_t10_routes.py::test_download_refused_while_off_then_runs_from_the_button
+13.97s setup    engine/tests/unit/test_t29_port.py::test_a_short_flow_is_near_the_one_dimensional_one
+8.69s call     engine/tests/unit/test_hybrid_motor.py::test_HYB_02_every_feed_runs_and_conserves_mass[n2o_blowdown]
+7.62s call     engine/tests/unit/test_t23a_api.py::test_a_flight_from_entry_to_correction
+6.43s call     engine/tests/unit/test_mc_runner.py::test_pool_equals_serial[1]
+6.30s call     engine/tests/unit/test_t24_aids.py::test_motor_and_vehicle_for_an_apogee[2500.0]
+5.84s call     engine/tests/unit/test_hybrid_motor.py::test_HYB_02_blowdown_vapour_phase_after_runout
+5.82s call     engine/tests/unit/test_hybrid_motor.py::test_HYB_05_outputs_and_peak_instant_and_export
+5.78s setup    engine/tests/unit/test_t17_diff.py::test_changed_equals_independent_comparison
+5.69s call     engine/tests/unit/test_mc_runner.py::test_cancel_keeps_finished_runs
+5.64s call     engine/tests/unit/test_t24_aids.py::test_motor_and_vehicle_for_an_apogee[250.0]
+5.58s call     engine/tests/unit/test_t23a_api.py::test_a_downloaded_profile_is_flown_and_its_age_counts
+5.30s setup    engine/tests/unit/test_mc_runner.py::test_pool_equals_serial[1]
+4.78s call     engine/tests/unit/test_t25_mcp.py::test_the_study_changes_nothing
+4.77s call     engine/tests/unit/test_t25_search.py::test_solve_everything_solves_what_needs_it_and_only_that
+4.70s call     engine/tests/unit/test_solid_project.py::test_cancel_reaches_every_long_step
+4.70s call     engine/tests/unit/test_t25_mcp.py::test_no_answer_holds_a_formulation[knsb-dual-deploy]
+4.67s call     engine/tests/unit/test_t23a_api.py::test_the_field_day_check
+4.58s call     engine/tests/unit/test_mc_runner.py::test_pool_equals_serial[2]
+4.57s call     engine/tests/unit/test_t23a_api.py::test_use_a_motor_is_one_undo_step
+4.50s call     engine/tests/unit/test_t18_packaging.py::test_runtime_imports_scan_and_check
+4.49s call     engine/tests/unit/test_t25_mcp.py::test_no_answer_holds_a_formulation[l3-generic-m]
+1682 passed, 3 deselected, 4 warnings in 440.83s (0:07:20)
