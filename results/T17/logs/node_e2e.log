@@ -1,0 +1,26 @@
+14:46:31 page switch reports: first 27.1 ms, later 27.8, 27.8, 27.5, 27.9
+14:46:34 page switch certification: first 24.6 ms, later 27.5, 27.9, 28.5, 26.6
+14:46:37 page switch flight-card: first 26.4 ms, later 28.4, 29.8, 12.6, 28.5
+14:46:40 page switch simple: first 26.2 ms, later 27.1, 27.0, 27.2, 28.4
+14:46:43 page switch explorer: first 26.7 ms, later 14.4, 27.4, 27.2, 26.3
+14:46:45 page switch help: first 46.6 ms, later 27.1, 27.4, 27.5, 26.1
+14:46:52 project: flight done, recovery done, solid done, nozzle done
+14:47:03 monte carlo 40 runs: done
+14:47:05 propellants: done
+14:47:17 show calculation propellants: 10 cards, 0 not right
+14:47:22 show calculation solid: 6 cards, 0 not right
+14:47:28 show calculation nozzle: 6 cards, 0 not right
+14:47:32 show calculation motor-library: 4 cards, 0 not right
+14:47:38 show calculation designer: 8 cards, 0 not right
+14:47:42 show calculation aero: 4 cards, 0 not right
+14:47:45 show calculation structures: 1 cards, 0 not right
+14:47:51 show calculation flight: 8 cards, 0 not right
+14:47:56 show calculation monte-carlo: 5 cards, 0 not right
+14:48:00 show calculation flight-card: 5 cards, 0 not right
+14:48:04 show calculation certification: 3 cards, 0 not right
+14:49:12 report solid_motor: 81 numbers, 6 module-page refs
+14:49:54 report flight: 93 numbers, 8 module-page refs
+14:51:07 report design_review: 114 numbers, 15 module-page refs
+14:51:44 report flight_card: 28 numbers, 8 module-page refs
+14:53:54 report design_diff: 73 numbers, 24 module-page refs
+14:55:13 e2e_T17: 38 screenshots, 48 assertions, 0 failed; 0 console errors

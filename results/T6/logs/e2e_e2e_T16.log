@@ -1,0 +1,5 @@
+launch_T6 e2e: app pid 6512, CDP port 9333
+14:40:56 page switch: first 25.0 ms, later 34.4, 21.2, 28.6, 26.8
+14:41:37 Monte Carlo: 100 runs ok, 18 reused, 21.2 s on 2 workers
+14:42:15 e2e_T16: 17 screenshots, 37 assertions, 0 failed; 0 console errors
+launch_T6 e2e: node exit 0, 28 app processes seen
