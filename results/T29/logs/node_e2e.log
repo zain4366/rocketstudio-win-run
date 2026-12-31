@@ -1,0 +1,22 @@
+23:15:17 -- switch
+23:16:09 page switch: flowfield/Field, port 32 then 58 ms, solid/Port flow 69 then 34 ms, flowfield/Field, body 52 then 41 ms, flowfield/Drag table 29 then 66 ms, aero/Sweeps 45 then 42 ms
+23:16:09 -- cases
+23:16:19 -- port
+23:16:39 -- body
+23:16:51 -- port_run
+23:17:12 -- body_run
+23:17:18   sweep: "Mach 1.5 (1 of 3)" at the first picture, read in 883 ms
+23:17:59 -- port_field
+23:18:24 -- body_field
+23:18:33 -- table
+23:18:47 -- aero
+23:19:00 -- port_tab
+23:19:23 -- files
+23:19:37 -- windows
+23:20:18 -- contrast
+23:20:33 contrast dark: 542 texts, worst text 5.21 (flowfield/Field, port: button.seg "Full"), worst line 3.41 (flowfield/Field, port: select#in-cfd-instant.text-field "Start of the burn (0.00523 s)H")
+23:20:54 contrast light: 542 texts, worst text 5.17 (flowfield/Field, port: button.seg "Full"), worst line 3.33 (aero/Sweeps: input#aero-sweep-start.num-field "")
+23:21:13 contrast hc-dark: 543 texts, worst text 8.00 (flowfield/Field, port: button.seg "Full"), worst line 19.80 (flowfield/Field, port: select#in-cfd-instant.text-field "Start of the burn (0.00523 s)H")
+23:21:28 contrast hc-light: 545 texts, worst text 6.63 (flowfield/Field, port: span "Solved"), worst line 21.00 (flowfield/Field, port: select#in-cfd-instant.text-field "Start of the burn (0.00523 s)H")
+23:21:28 -- keyboard
+23:21:48 e2e_T29: 115 assertions, 0 failed; features failed: none; 0 console errors, 0 stray words, 0 external requests
