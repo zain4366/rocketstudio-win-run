@@ -1,0 +1,30 @@
+{
+ "id": "V-MOC-02",
+ "title": "Truncated ideal contour against DLR's cold-flow nozzle (Stark 2010)",
+ "kind": "moc_truncated_ideal",
+ "reference_status": "available",
+ "reference": "R. Stark, Beitrag zum Verständnis der Strömungsablösung in Raketendüsen, dissertation, RWTH Aachen, 2010, Table 3.1, p. 27; exit wall Mach number: R. Stark and C. Génin, Flow Separation in Rocket Nozzles under High Altitude Condition, DLR",
+ "tolerance": {
+  "exit_radius_rel": 0.02,
+  "exit_angle_deg": 0.5,
+  "exit_wall_mach_rel": 0.02,
+  "source": "ADR-030 decision 6"
+ },
+ "data": {
+  "inputs": {
+   "gamma": 1.4,
+   "design_mach": 5.15,
+   "throat_radius_m": 0.01,
+   "length_m": 0.14825,
+   "downstream_radius_ratio": 0.5
+  },
+  "published": {
+   "area_ratio": 20.6,
+   "exit_angle_deg": 5.7,
+   "exit_wall_mach": 4.4
+  },
+  "not_judged": {
+   "opening_angle_deg": 17.3
+  }
+ }
+}

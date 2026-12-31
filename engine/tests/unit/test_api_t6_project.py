@@ -4,6 +4,7 @@ The sidecar holds the open project and calls the T5 functions (io.project_file, 
 CLI uses. Stale states come from the T5 stale graph, never from UI logic.
 """
 
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -114,11 +115,14 @@ def test_mode_is_remembered_per_project(srv):
     assert st == 400 and body["field"] == "mode"
 
 
-def test_solve_needs_a_solver(srv):
+def test_solve_needs_a_solver(srv, monkeypatch):
     port, _, _ = srv
     req(port, "POST", "/v1/project/demo")
     # T15: flight has a solver now; Monte Carlo (T16) was the demo's module without one. T16: Monte Carlo has one too;
     # structures (T22) is the demo's module without one. T22: structures has one; the module without one is Optimise (T30).
-    # Intent unchanged
+    # T30: every module has a solver now, so Optimise's is taken away for this test. Intent unchanged
+    from rocketstudio.core.modules import Registry
+    reg = Registry.default()
+    monkeypatch.setitem(reg._specs, "opt", replace(reg.get("opt"), solver=None))
     st, body = req(port, "POST", "/v1/project/solve", {"module": "opt"})
     assert st == 409 and body["code"] == "NO_SOLVER"
