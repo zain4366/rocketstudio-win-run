@@ -1,0 +1,23 @@
+{
+ "case": "V-LIQ-01",
+ "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-30T10:12:29.503Z",
+ "tolerance_rel": 1e-09,
+ "engines": {},
+ "points": [
+  {
+   "key": "V-LIQ-01",
+   "values": {
+    "isp_vac_s": 305.93113133576054,
+    "mdot_oxidizer_kg_s": 3.193426082624877,
+    "mdot_fuel_kg_s": 1.995891301640548,
+    "throat_area_m2": 0.010499496985253534,
+    "exit_diameter_m": 0.7807675000422536,
+    "oxidizer_tank_volume_m3": 1.023972084252408,
+    "fuel_tank_volume_m3": 1.024003860140395,
+    "helium_bottle_mass_kg": 2.9680531657312637,
+    "helium_isothermal_kg": 4.649343581684361,
+    "helium_adiabatic_kg": 7.749060947593325
+   }
+  }
+ ]
+}

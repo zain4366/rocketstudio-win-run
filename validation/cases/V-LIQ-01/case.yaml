@@ -1,0 +1,65 @@
+{
+ "id": "V-LIQ-01",
+ "title": "Apollo lunar module ascent engine: performance, flows, throat, tanks and helium",
+ "kind": "liquid_ascent_engine",
+ "reference_status": "available",
+ "equation": "CEA c* and Cf times the default efficiencies; At = F / (Cf pc); tank volume = m / rho + ullage; pressurant between an isothermal and an adiabatic bottle",
+ "tolerance": {
+  "source": "T26 checks commit, before any engine code (ADR-029); see source.md"
+ },
+ "data": {
+  "inputs": {
+   "oxidizer": "NTO",
+   "fuel": "Aerozine-50",
+   "thrust_vac_N": 15568.78,
+   "pc_Pa": 827370.9,
+   "of": 1.6,
+   "eps": 45.6,
+   "temperature_K": 294.2611,
+   "oxidizer_density_kg_m3": 1445.026,
+   "fuel_density_kg_m3": 903.2811,
+   "oxidizer_kg": 1459.207,
+   "fuel_kg": 912.1743,
+   "ullage_m3": 0.01415842,
+   "tank_Pa": 1268635.0,
+   "helium_bottle_m3": 0.09486144,
+   "helium_Pa": 21029010.0,
+   "helium_end_Pa": 2068427.0
+  },
+  "published": {
+   "isp_vac_s": {
+    "value": 311.8,
+    "tol": 0.03
+   },
+   "mdot_oxidizer_kg_s": {
+    "value": 3.129787,
+    "tol": 0.03
+   },
+   "mdot_fuel_kg_s": {
+    "value": 1.950447,
+    "tol": 0.03
+   },
+   "throat_area_m2": {
+    "value": 0.01060643,
+    "tol": 0.05
+   },
+   "exit_diameter_m": {
+    "value": 0.7874,
+    "tol": 0.05
+   },
+   "oxidizer_tank_volume_m3": {
+    "value": 1.019406,
+    "tol": 0.03
+   },
+   "fuel_tank_volume_m3": {
+    "value": 1.019406,
+    "tol": 0.03
+   },
+   "helium_bottle_mass_kg": {
+    "value": 2.94835,
+    "tol": 0.03
+   }
+  },
+  "helium_loaded_kg": 5.896701
+ }
+}

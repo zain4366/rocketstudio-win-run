@@ -1,0 +1,18 @@
+{
+ "id": "V-CFD-07",
+ "title": "Cone in a supersonic stream (Taylor and Maccoll)",
+ "kind": "cfd_cone",
+ "reference_status": "available",
+ "reference": "Ames Research Staff, NACA Report 1135 (1953): supersonic flow past cones; equation of Taylor and Maccoll",
+ "tolerance": {
+  "p_ratio": 0.02,
+  "shock_deg": 1.0,
+  "source": "PLAN 11 T29 and 8.19, frozen at T29"
+ },
+ "data": {
+  "gamma": 1.4,
+  "mach": 2.0,
+  "half_angle_deg": 15.0,
+  "cells": 6000
+ }
+}
