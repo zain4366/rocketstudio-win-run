@@ -177,6 +177,471 @@
    "third_party": [],
    "own_data": true,
    "task": "T23"
+  },
+  {
+   "id": "liquid-lox-rp1-pressure-fed",
+   "file": "liquid-lox-rp1-pressure-fed.rocketstudio",
+   "level": "motor only",
+   "difficulty": "intermediate",
+   "tutorial": "tut-liquid-lox-rp1",
+   "title": "Oxygen and kerosene engine, pressure-fed (5 kN)",
+   "description": "A small engine for the ground: liquid oxygen and kerosene pushed out of their tanks by helium, 5 kN in vacuum, a 15 degree cone that flows full at sea level. Follow the pressure from tank to chamber on the Feed tab, change the target and watch the drawing, then save the nozzle as STEP. Our own design, sized with the app's default efficiencies (ESTIMATE); no strength or heat design stands behind it.",
+   "motor": "LOX/RP-1 engine, solved by this app",
+   "modules": [
+    "liquid",
+    "nozzle"
+   ],
+   "third_party": [],
+   "own_data": true,
+   "task": "T27",
+   "sources": [
+    "Injector, chamber length and efficiencies the app takes when nothing is entered: D. K. Huzel and D. H. Huang, Design of Liquid Propellant Rocket Engines, NASA SP-125, 1967"
+   ],
+   "drawing": {
+    "title": "Engine section",
+    "box": [
+     -0.01076,
+     -0.04751,
+     0.349,
+     0.04751
+    ],
+    "width_m": 0.3597,
+    "height_m": 0.09501,
+    "shapes": [
+     {
+      "kind": "nozzle",
+      "pts": [
+       [
+        0.0,
+        0.04482
+       ],
+       [
+        0.2204,
+        0.04482
+       ],
+       [
+        0.2567,
+        0.02393
+       ],
+       [
+        0.2628,
+        0.0217
+       ],
+       [
+        0.2698,
+        0.02078
+       ],
+       [
+        0.2724,
+        0.02105
+       ],
+       [
+        0.349,
+        0.04155
+       ],
+       [
+        0.349,
+        0.04424
+       ],
+       [
+        0.2724,
+        0.02373
+       ],
+       [
+        0.2698,
+        0.02347
+       ],
+       [
+        0.2628,
+        0.02439
+       ],
+       [
+        0.2567,
+        0.02662
+       ],
+       [
+        0.2204,
+        0.04751
+       ],
+       [
+        0.0,
+        0.04751
+       ]
+      ],
+      "closed": true,
+      "d": "M0 -44.817L220.393 -44.817L256.723 -23.929L262.845 -21.701L269.84 -20.78L272.438 -21.045L348.962 -41.55L348.962 -44.239L272.438 -23.734L269.84 -23.469L262.845 -24.39L256.723 -26.618L220.393 -47.506L0 -47.506Z"
+     },
+     {
+      "kind": "nozzle",
+      "pts": [
+       [
+        0.0,
+        -0.04482
+       ],
+       [
+        0.2204,
+        -0.04482
+       ],
+       [
+        0.2567,
+        -0.02393
+       ],
+       [
+        0.2628,
+        -0.0217
+       ],
+       [
+        0.2698,
+        -0.02078
+       ],
+       [
+        0.2724,
+        -0.02105
+       ],
+       [
+        0.349,
+        -0.04155
+       ],
+       [
+        0.349,
+        -0.04424
+       ],
+       [
+        0.2724,
+        -0.02373
+       ],
+       [
+        0.2698,
+        -0.02347
+       ],
+       [
+        0.2628,
+        -0.02439
+       ],
+       [
+        0.2567,
+        -0.02662
+       ],
+       [
+        0.2204,
+        -0.04751
+       ],
+       [
+        0.0,
+        -0.04751
+       ]
+      ],
+      "closed": true,
+      "d": "M0 44.817L220.393 44.817L256.723 23.929L262.845 21.701L269.84 20.78L272.438 21.045L348.962 41.55L348.962 44.239L272.438 23.734L269.84 23.469L262.845 24.39L256.723 26.618L220.393 47.506L0 47.506Z"
+     },
+     {
+      "kind": "case",
+      "pts": [
+       [
+        -0.01076,
+        -0.04751
+       ],
+       [
+        0.0,
+        -0.04751
+       ],
+       [
+        0.0,
+        0.04751
+       ],
+       [
+        -0.01076,
+        0.04751
+       ]
+      ],
+      "closed": true,
+      "d": "M-10.756 47.506L0 47.506L0 -47.506L-10.756 -47.506Z"
+     }
+    ],
+    "note": "Wall thickness is drawn, not calculated."
+   }
+  },
+  {
+   "id": "liquid-lm-ascent-class",
+   "file": "liquid-lm-ascent-class.rocketstudio",
+   "level": "motor only",
+   "difficulty": "advanced",
+   "tutorial": "tut-liquid-lm",
+   "title": "Lunar module ascent engine class",
+   "description": "The class of engine that brought Apollo's crews off the Moon: nitrogen tetroxide and Aerozine-50, 3,500 lb of thrust, 120 psia, area ratio 45.6, fed by helium. Only NASA's design point is entered; the app's own estimate of impulse, flows, throat and exit can be compared with the published ones (V-LIQ-01: each within 3 %). Lines, valves, injector pattern and burn time are ours, not NASA's.",
+   "motor": "N2O4/Aerozine-50 engine, solved by this app",
+   "modules": [
+    "liquid",
+    "nozzle"
+   ],
+   "third_party": [],
+   "own_data": true,
+   "task": "T27",
+   "sources": [
+    "NASA Manned Spacecraft Center, Apollo Operations Handbook / LM-9 systems, Main Propulsion, MP-1 to MP-22 (thrust, chamber pressure, mixture ratio, area ratio, helium pressure)",
+    "Apollo 16 Mission Report, Supplement 3: Ascent Propulsion System Final Flight Evaluation, MSC-07230 suppl. 3 (NASA NTRS 19740024141)",
+    "C. E. Humphries and R. E. Taylor, Apollo Experience Report: Ascent Propulsion System, NASA TN D-7082, 1973 (NTRS 19730010173)",
+    "Injector, chamber length and efficiencies the app takes when nothing is entered: D. K. Huzel and D. H. Huang, Design of Liquid Propellant Rocket Engines, NASA SP-125, 1967"
+   ],
+   "drawing": {
+    "title": "Engine section",
+    "box": [
+     -0.01432,
+     -0.3965,
+     1.303,
+     0.3965
+    ],
+    "width_m": 1.317,
+    "height_m": 0.793,
+    "shapes": [
+     {
+      "kind": "nozzle",
+      "pts": [
+       [
+        0.0,
+        0.1017
+       ],
+       [
+        0.211,
+        0.1017
+       ],
+       [
+        0.2763,
+        0.0647
+       ],
+       [
+        0.2966,
+        0.05888
+       ],
+       [
+        0.3151,
+        0.05837
+       ],
+       [
+        0.4329,
+        0.1249
+       ],
+       [
+        0.5382,
+        0.1773
+       ],
+       [
+        0.6481,
+        0.2247
+       ],
+       [
+        0.7689,
+        0.2691
+       ],
+       [
+        0.8948,
+        0.3078
+       ],
+       [
+        1.026,
+        0.3409
+       ],
+       [
+        1.162,
+        0.3685
+       ],
+       [
+        1.303,
+        0.3904
+       ],
+       [
+        1.303,
+        0.3965
+       ],
+       [
+        1.162,
+        0.3746
+       ],
+       [
+        1.026,
+        0.347
+       ],
+       [
+        0.8948,
+        0.3139
+       ],
+       [
+        0.7689,
+        0.2752
+       ],
+       [
+        0.6481,
+        0.2308
+       ],
+       [
+        0.5382,
+        0.1834
+       ],
+       [
+        0.4329,
+        0.131
+       ],
+       [
+        0.3151,
+        0.06447
+       ],
+       [
+        0.2966,
+        0.06498
+       ],
+       [
+        0.2763,
+        0.0708
+       ],
+       [
+        0.211,
+        0.1078
+       ],
+       [
+        0.0,
+        0.1078
+       ]
+      ],
+      "closed": true,
+      "d": "M0 -101.653L211.039 -101.653L276.329 -64.704L296.647 -58.879L315.139 -58.368L432.859 -124.936L538.188 -177.348L648.146 -224.694L768.891 -269.059L894.765 -307.81L1025.77 -340.948L1161.9 -368.473L1303.16 -390.384L1303.16 -396.483L1161.9 -374.572L1025.77 -347.048L894.765 -313.91L768.891 -275.158L648.146 -230.793L538.188 -183.447L432.859 -131.035L315.139 -64.467L296.647 -64.978L276.329 -70.804L211.039 -107.753L0 -107.753Z"
+     },
+     {
+      "kind": "nozzle",
+      "pts": [
+       [
+        0.0,
+        -0.1017
+       ],
+       [
+        0.211,
+        -0.1017
+       ],
+       [
+        0.2763,
+        -0.0647
+       ],
+       [
+        0.2966,
+        -0.05888
+       ],
+       [
+        0.3151,
+        -0.05837
+       ],
+       [
+        0.4329,
+        -0.1249
+       ],
+       [
+        0.5382,
+        -0.1773
+       ],
+       [
+        0.6481,
+        -0.2247
+       ],
+       [
+        0.7689,
+        -0.2691
+       ],
+       [
+        0.8948,
+        -0.3078
+       ],
+       [
+        1.026,
+        -0.3409
+       ],
+       [
+        1.162,
+        -0.3685
+       ],
+       [
+        1.303,
+        -0.3904
+       ],
+       [
+        1.303,
+        -0.3965
+       ],
+       [
+        1.162,
+        -0.3746
+       ],
+       [
+        1.026,
+        -0.347
+       ],
+       [
+        0.8948,
+        -0.3139
+       ],
+       [
+        0.7689,
+        -0.2752
+       ],
+       [
+        0.6481,
+        -0.2308
+       ],
+       [
+        0.5382,
+        -0.1834
+       ],
+       [
+        0.4329,
+        -0.131
+       ],
+       [
+        0.3151,
+        -0.06447
+       ],
+       [
+        0.2966,
+        -0.06498
+       ],
+       [
+        0.2763,
+        -0.0708
+       ],
+       [
+        0.211,
+        -0.1078
+       ],
+       [
+        0.0,
+        -0.1078
+       ]
+      ],
+      "closed": true,
+      "d": "M0 101.653L211.039 101.653L276.329 64.704L296.647 58.879L315.139 58.368L432.859 124.936L538.188 177.348L648.146 224.694L768.891 269.059L894.765 307.81L1025.77 340.948L1161.9 368.473L1303.16 390.384L1303.16 396.483L1161.9 374.572L1025.77 347.048L894.765 313.91L768.891 275.158L648.146 230.793L538.188 183.447L432.859 131.035L315.139 64.467L296.647 64.978L276.329 70.804L211.039 107.753L0 107.753Z"
+     },
+     {
+      "kind": "case",
+      "pts": [
+       [
+        -0.01432,
+        -0.1078
+       ],
+       [
+        0.0,
+        -0.1078
+       ],
+       [
+        0.0,
+        0.1078
+       ],
+       [
+        -0.01432,
+        0.1078
+       ]
+      ],
+      "closed": true,
+      "d": "M-14.324 107.753L0 107.753L0 -107.753L-14.324 -107.753Z"
+     }
+    ],
+    "note": "Wall thickness is drawn, not calculated."
+   }
   }
  ]
 }

@@ -295,8 +295,24 @@ class PluginHandler(FlightHandler):
         return {"limit_s": args.get("limit_s")}
 
 
+class OptHandler:
+    """T30 (OPT-01, 03, 05): the design optimiser's studies, in a process of their own (api/t30.py), so the Flight page's engine stays free. NASA CEA and
+    RocketPy load when a study first needs them."""
+
+    def warm(self):
+        t = time.perf_counter()
+        import scipy.optimize  # noqa: F401 - COBYQA and SLSQP
+
+        from rocketstudio.opt import module  # noqa: F401
+        return {"engine": "opt", "warm_s": time.perf_counter() - t}
+
+    def op_opt_run(self, args):
+        from rocketstudio.api import t30
+        return t30.op_run(args, self._emit)
+
+
 HANDLERS = {"echo": EchoHandler, "echo_failwarm": EchoFailWarm,
-            "thermo": ThermoHandler, "flight": FlightHandler, "thermo_tables": ThermoTablesHandler, "plugins": PluginHandler}
+            "thermo": ThermoHandler, "flight": FlightHandler, "thermo_tables": ThermoTablesHandler, "plugins": PluginHandler, "opt": OptHandler}
 
 
 # ------------------------------------------------------------------------------ loop

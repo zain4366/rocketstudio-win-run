@@ -35,11 +35,11 @@ def test_API_01_modules_lists_registry():
     assert mods["thermo"]["solver"] is True and mods["thermo"]["task"] == "T5"
     # T15: flight has its solver. T16: Monte Carlo has its solver (it reads the flight and what the flight reads); structures
     # (T22) has none yet. T22: structures has its solver and reads the flight and what the flight reads; Optimise (T30) has none
-    # yet. Intent unchanged: the listing shows solvers and dependencies as registered
+    # yet. T30: Optimise has its solver too. Intent unchanged: the listing shows solvers and dependencies as registered
     assert mods["flight"]["solver"] is True and mods["flight"]["task"] == "T15"
     assert mods["mc"]["solver"] is True and mods["mc"]["task"] == "T16" and "flight" in mods["mc"]["depends_on"]
     assert mods["structures"]["solver"] is True and mods["structures"]["task"] == "T22" and "flight" in mods["structures"]["depends_on"]
-    assert mods["opt"]["solver"] is False and set(mods["opt"]["depends_on"]) == {"flight"}
+    assert mods["opt"]["solver"] is True and mods["opt"]["task"] == "T30" and set(mods["opt"]["depends_on"]) == {"flight"}
 
 
 def test_API_01_units_parse():

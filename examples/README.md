@@ -10,6 +10,8 @@ Home's examples gallery opens them as new, unsaved projects; they hold inputs on
 | `l3-generic-m.rocketstudio` | L3 | 152 mm fibreglass rocket on the generic M motor, drogue at apogee, main at 300 m |
 | `knsb-dual-deploy.rocketstudio` | L2 | the project's own four-grain KNSB motor (Solid Motor page) in a 76 mm dual-deployment rocket |
 | `rocketpy-valetudo.rocketstudio` | L3 | Valetudo (Projeto Jupiter, 2019), one of RocketPy's published validation flights (V-FLT-03), rebuilt in this app's model |
+| `liquid-lox-rp1-pressure-fed.rocketstudio` | engine only | T27: a 5 kN oxygen and kerosene engine fed by pressure, our own design, with its nozzle |
+| `liquid-lm-ascent-class.rocketstudio` | engine only | T27: an engine of the class of the lunar module's ascent engine, from NASA's published design point (V-LIQ-01) |
 
 Our own generic solved motors only; no third-party thrust-curve file. The one exception is the validated flight, whose motor curve,
 drag tables and geometry come from RocketPy's MIT-licensed repository: they are numbers inside the project file, cited in
@@ -19,3 +21,4 @@ drag tables and geometry come from RocketPy's MIT-licensed repository: they are 
 - `goldens/<id>.json`: the solved values of each example, seeded once on the laptop by `tools/run_T18.py goldens` (QA-01: never
   edited by hand); verify_T18 E3 compares the engine stage and the installed app with them at 1e-9 relative.
 - Built by `tools/t18/make_examples.py` through the app's own routes; `--check` says whether the files on disk still match.
+- The two liquid engines: `tools/t27/make_examples.py`, with `--check` as well; their numbers are judged by verify_T27 E1.

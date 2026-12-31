@@ -11,6 +11,10 @@ Convergent: straight cone at the convergent half angle, then a circular arc of r
            from the throat to the exit is a fraction of the 15 degree cone (re - rt) / tan 15 deg,
            the convention of Sutton and Biblarz, Table 3-4. The angles come from that table
            (rao.angles) unless they are entered.
+  tic, moc truncated ideal contour and minimum-length nozzle by the method of characteristics
+           (T27, nozzle/moc.py). Both need the gas: `gamma`. A TIC is as long as `tic_fraction` of
+           the 15 degree cone, or has the design Mach number `tic_design_mach` and the length that
+           follows; the minimum-length nozzle has a sharp corner at the throat and nothing to choose.
 """
 
 from __future__ import annotations
@@ -23,7 +27,9 @@ import numpy as np
 
 from . import rao
 
-TYPES = ("conical", "bell")
+TYPES = ("conical", "bell", "tic", "moc")
+BY_CHARACTERISTICS = ("tic", "moc")      # these two need the ratio of specific heats of the gas
+TIC_FRACTION, TIC_FRACTION_MIN, TIC_FRACTION_MAX = 1.0, 0.4, 4.0
 UPSTREAM_RATIO, DOWNSTREAM_RATIO = 1.5, 0.382
 CONVERGENT_HALF_ANGLE = math.radians(45.0)
 INLET_RATIO = 3.0                    # inlet diameter / throat diameter when none is given
@@ -143,10 +149,12 @@ def build(g: Mapping[str, Any]) -> Contour:
         stations["exit"] = {"x_m": length, "r_m": re, "angle_rad": a}
         dims.update(half_angle_rad=a, length_m=length, length_fraction=length / ref_len if ref_len > 0 else None)
         div = {"factor": 0.5 * (1.0 + math.cos(a)), "basis": "(1 + cos a) / 2 for a cone of half angle a (Sutton and Biblarz, eq. 3-34)"}
+    elif kind in BY_CHARACTERISTICS:
+        angles_from, div = _by_characteristics(kind, g, rt, re, rd, kd, ref_len, n_pts, pieces, stations, dims, warnings)
     else:
         frac = _f(g, "bell_fraction", 0.5, 1.2, 0.8, incl=True)
         if re <= rt:
-            raise NozzleError("BAD_VALUE", "the exit diameter must be larger than the throat diameter", field="exit_diameter_m")
+            raise NozzleError("BAD_VALUE", "the exit diameter must be larger than the throat diameter", why="the part behind the throat widens towards the exit", fix="enter a larger exit diameter or a smaller throat", field="exit_diameter_m")
         tab = rao.angles(eps, frac)
         tn_in, te_in = g.get("theta_n_rad"), g.get("theta_e_rad")
         if tn_in is not None or te_in is not None:
@@ -197,6 +205,70 @@ def build(g: Mapping[str, Any]) -> Contour:
     dims["total_length_m"] = float(dims["length_m"] - x[0])
     return Contour(type=kind, x=x, r=r, angle=ang, stations=stations, dims=dims, divergence=div, angles_from=angles_from,
                    in_table_range=in_range, warnings=warnings, divergent_from=k, pieces=pieces)
+
+
+def _by_characteristics(kind: str, g: Mapping[str, Any], rt: float, re: float, rd: float, kd: float, ref_len: float, n_pts: int, pieces: list, stations: dict, dims: dict,
+                        warnings: list) -> tuple[str, dict[str, Any]]:
+    """The divergent wall of a truncated ideal contour or a minimum-length nozzle; fills pieces, stations and dims."""
+    from ..propellants import ideal
+    from . import moc
+    name = "a truncated ideal contour" if kind == "tic" else "a minimum-length nozzle"
+    if g.get("gamma") is None:
+        raise NozzleError("GAS_NEEDED", f"{name} depends on the gas: its ratio of specific heats is not known", why="the wall is made from the waves in the flow, which differ from gas to gas",
+                          fix="solve the engine first, or enter the gas on the Nozzle page", field="type")
+    gamma = _f(g, "gamma", ideal.GAMMA_MIN, ideal.GAMMA_MAX)
+    if re <= rt:
+        raise NozzleError("BAD_VALUE", "the exit diameter must be larger than the throat diameter", why="the part behind the throat widens towards the exit", fix="enter a larger exit diameter or a smaller throat", field="exit_diameter_m")
+    rr = re / rt
+    mach_in = g.get("tic_design_mach") if kind == "tic" else None
+    try:
+        if kind == "moc":
+            wall = moc.minimum_length(gamma, rr)
+            length = wall.length
+        else:
+            frac = _f(g, "tic_fraction", TIC_FRACTION_MIN, TIC_FRACTION_MAX, TIC_FRACTION, incl=True)
+            cut = moc.truncated(gamma, rr, None if mach_in is not None else frac * ref_len / rt, kd, None if mach_in is None else _f(g, "tic_design_mach", 1.0, moc.MACH_MAX, incl=True))
+            wall, length = cut.wall, cut.length
+    except moc.OutOfReach as exc:
+        limit = exc.length * rt / ref_len
+        if exc.side == "low":
+            raise NozzleError("TIC_MACH_TOO_LOW", exc.args[0], fix=f"enter a design Mach number above {exc.mach:.3g}", field="tic_design_mach") from None
+        raise NozzleError("TIC_TOO_SHORT" if exc.side == "short" else "TIC_TOO_LONG", exc.args[0],
+                          why=f"for this area ratio and gas the length lies {'above' if exc.side == 'short' else 'below'} {100 * limit:.4g} % of the 15 degree cone",
+                          fix=f"enter a length {'above' if exc.side == 'short' else 'below'} {100 * limit:.4g} %, or change the exit diameter", field="tic_fraction") from None
+    except moc.FlowError as exc:
+        raise NozzleError("NO_WALL", f"{name} could not be made: {exc}", fix="choose a bell or a cone, or change the exit diameter", field="type") from None
+    if kind == "tic":
+        ph = _arc(ARC_STEP, 0.0, wall.throat_angle)
+        pieces.append((rd * np.sin(ph), rt + rd * (1.0 - np.cos(ph)), ph))
+    x0 = float(wall.turn[0, 0])
+    s = np.linspace(0.0, 1.0, n_pts)
+    w = wall.sample(x0 + (length - x0) * (0.35 * s + 0.65 * s * s))           # closer together near the throat, where the wall bends most
+    x, r, th = w[:, 0] * rt, w[:, 1] * rt, w[:, 2]
+    x[0], r[0] = pieces[-1][0][-1] if kind == "tic" else 0.0, pieces[-1][1][-1] if kind == "tic" else rt
+    x[-1], r[-1] = length * rt, re
+    th[0] = wall.throat_angle
+    pieces.append((x, r, th))
+    xm, tm = wall.steepest
+    if xm >= length:                                                          # cut off before the wall begins to turn back
+        xm, tm = length, float(th[-1])
+        warnings.append(f"This contour is so short that its wall never turns back towards the axis: the flow leaves at {math.degrees(tm):.0f} degrees. Enter a greater length.")
+    if kind == "tic":
+        stations["inflection"] = {"x_m": float(x[0]), "r_m": float(r[0]), "angle_rad": wall.throat_angle}
+    else:
+        dims["downstream_radius_m"] = 0.0
+        stations["corner"] = {"x_m": 0.0, "r_m": rt, "angle_rad": wall.throat_angle}
+    stations["steepest"] = {"x_m": xm * rt, "r_m": float(wall.sample(xm)[0, 1]) * rt, "angle_rad": tm}
+    stations["exit"] = {"x_m": length * rt, "r_m": re, "angle_rad": float(th[-1])}
+    one = ideal.nozzle(gamma, 1.0, eps=rr * rr)
+    cf = wall.thrust(length)
+    lam = (cf - one["pe_Pa"] * rr * rr) / one["Cf_mom"]
+    dims.update(length_m=length * rt, length_fraction=length * rt / ref_len, theta_n_rad=wall.throat_angle, theta_e_rad=float(th[-1]), steepest_angle_rad=tm, design_mach=wall.design_mach,
+                exit_wall_mach=float(w[-1, 3]), ideal_length_m=wall.length * rt, cf_vac=cf, gamma=gamma)
+    if mach_in is not None:
+        warnings.append(f"This wall's length follows from the design Mach number {wall.design_mach:.3g}; the length percentage is not used.")
+    return (f"method of characteristics, gamma {gamma:.4g}, design Mach number {wall.design_mach:.3g}",
+            {"factor": lam, "basis": "from the pressure on the wall in the same calculation: constant gamma, no friction"})
 
 
 def measured_angles(c: Contour) -> dict[str, float]:
