@@ -75,6 +75,10 @@
   --paper-warn-ink: #A36B00;
   --paper-warn-bg: #FFF4DC;
   --paper-shadow: rgba(0, 0, 0, .25);
+  /* T31: burning gas in the launch replay looks the same in every theme */
+  --flame-core: #FFF4D0;
+  --flame-mid: #FFB23E;
+  --flame-edge: #F2641E;
 }
 :root[data-density="compact"] { --row-h: calc(26px * var(--zoom) * max(1, var(--fs-k))); }
 :root[data-motion="reduced"] { --motion: 0; }
@@ -259,6 +263,21 @@
   --drw-axis: var(--text-muted);
   --drw-select: var(--accent);
   --drw-entity: var(--text);
+  /* T31 launch replay (UX-F5): sky, ground and the drawn hot gas; a video uses the theme that is on */
+  --sky-top: color-mix(in srgb, var(--info) 24%, var(--bg));
+  --sky-low: color-mix(in srgb, var(--info) 12%, var(--surface-2));
+  --sky-ground: color-mix(in srgb, var(--plot-3) 16%, var(--surface-2));
+  --sky-grid: color-mix(in srgb, var(--text-muted) 55%, var(--surface-2));
+  --sky-smoke: color-mix(in srgb, var(--text-muted) 70%, var(--surface-1));
   --drw-entity-2: var(--accent-text);
   --drw-entity-3: var(--warning);
+}
+
+/* ---------------------------------------------------------------- Liquid Engine drawings (T27): UX-T3's domain colours, moved towards the text colour until a line
+   of them stands out from every surface in every theme (3:1, UX-A1) */
+:root {
+  --lq-ox: color-mix(in srgb, var(--dom-oxidizer) 78%, var(--text));
+  --lq-fuel: color-mix(in srgb, var(--dom-fuel) 74%, var(--text));
+  --lq-hot: color-mix(in srgb, var(--danger) 85%, var(--text));
+  --lq-shaft: color-mix(in srgb, var(--dom-structure) 60%, var(--text));
 }

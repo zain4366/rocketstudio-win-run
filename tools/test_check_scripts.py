@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -9,7 +10,7 @@ from pathlib import Path
 import pytest
 
 TOOLS = Path(__file__).resolve().parent
-SCRIPTS = sorted(TOOLS.glob("verify_T*.py"), key=lambda p: int(p.stem[len("verify_T"):]))
+SCRIPTS = sorted(TOOLS.glob("verify_T*.py"), key=lambda p: (int(re.sub(r"\D", "", p.stem)), p.stem))          # T21a after T21
 
 
 @pytest.mark.parametrize("script", SCRIPTS, ids=lambda p: p.stem)

@@ -22,7 +22,7 @@ ellipsis info triangle-exclamation-point circle-x circle-check link undo-2 redo-
 search panel-left panel-right grip-vertical download table image pin zoom-in zoom-out rotate-ccw lock lock-open
 cpu wifi-off file star shield-check list columns-2 maximize-2 eye eye-off arrow-up-down funnel external-link
 clipboard gauge hard-drive layers clock keyboard bug sigma arrow-right arrow-left move-horizontal chart-line send
-menu""".split()
+menu pause video refresh-cw skip-back skip-forward flame""".split()
 
 
 def inner(svg: str) -> str:

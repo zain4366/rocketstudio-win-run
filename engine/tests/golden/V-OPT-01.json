@@ -1,0 +1,44 @@
+{
+ "case": "V-OPT-01",
+ "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-31T12:25:25.798Z",
+ "tolerance_rel": 1e-05,
+ "engines": {},
+ "points": [
+  {
+   "key": "HS35 gradient",
+   "values": {
+    "optimum": 0.11111113405108664
+   }
+  },
+  {
+   "key": "HS35 derivative_free",
+   "values": {
+    "optimum": 0.11111111111111072
+   }
+  },
+  {
+   "key": "HS43 gradient",
+   "values": {
+    "optimum": -44.00000000074314
+   }
+  },
+  {
+   "key": "HS43 derivative_free",
+   "values": {
+    "optimum": -44.000000136050616
+   }
+  },
+  {
+   "key": "HS71 gradient",
+   "values": {
+    "optimum": 17.01401724557312
+   }
+  },
+  {
+   "key": "HS71 derivative_free",
+   "values": {
+    "optimum": 17.014003908001868
+   }
+  }
+ ]
+}
