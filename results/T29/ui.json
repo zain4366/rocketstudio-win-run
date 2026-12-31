@@ -1,0 +1,2182 @@
+{
+ "source": "github-windows-webview2",
+ "code_hash": "16f45c4c97bd021fd63e5391679d1656e19e5caa7fe1e0c9d39e8398e8d7d706",
+ "date": "2026-12-31T14:42:34.447Z",
+ "ids": {
+  "UX-CF1": [
+   {
+    "name": "the new tabs open within the time (P2 has the numbers)",
+    "ok": true
+   },
+   {
+    "name": "nozzle, port flow and outside of the rocket; a case the project has nothing for says what is missing",
+    "ok": true,
+    "detail": {
+     "none": [
+      {
+       "id": "nozzle",
+       "name": "The project's nozzle",
+       "off": false,
+       "on": true,
+       "why": ""
+      },
+      {
+       "id": "solid",
+       "name": "Port flow in the grain",
+       "off": true,
+       "on": false,
+       "why": "The project has no solid motor yet: set one up on the Solid Motor page."
+      },
+      {
+       "id": "design",
+       "name": "Outside of the rocket",
+       "off": true,
+       "on": false,
+       "why": "The project has no rocket yet: build or import one on the Rocket Designer page."
+      }
+     ],
+     "all": [
+      {
+       "id": "nozzle",
+       "name": "The project's nozzle",
+       "off": false,
+       "on": false,
+       "why": ""
+      },
+      {
+       "id": "solid",
+       "name": "Port flow in the grain",
+       "off": false,
+       "on": true,
+       "why": ""
+      },
+      {
+       "id": "design",
+       "name": "Outside of the rocket",
+       "off": false,
+       "on": false,
+       "why": ""
+      }
+     ]
+    }
+   },
+   {
+    "name": "the nozzle's case runs as before, with its thrust",
+    "ok": true,
+    "detail": {
+     "status": "solved",
+     "k": "CELLS\n2,500\nRESIDUAL DROP, POWERS OF TEN\n0.925\nEXIT MACH NUMBER\n3.16\nEstimate\nTHRUST\n1,289 N\nEstimate\nSPECIFIC IMPULSE\n212.2 s\nEstimate"
+    }
+   },
+   {
+    "name": "start, highest pressure and end of the burn with their times; pressure and mass flow of the motor follow",
+    "ok": true,
+    "detail": {
+     "opts": [
+      "Start of the burn (0.00523 s)",
+      "Highest pressure (0.894 s)",
+      "End of the burn (1.51 s)",
+      "Own time"
+     ],
+     "before": "From the motor at this instant: 4.180 MPa, 0.5019 kg/s.",
+     "end": {
+      "i": {
+       "geometry_source": "solid",
+       "domain": "nozzle_plume",
+       "model": "euler",
+       "start": "steady",
+       "t_end_s": null,
+       "mesh": "draft",
+       "cells": 2000,
+       "chamber": "average",
+       "pc_Pa": null,
+       "ambient": "engine",
+       "altitude_m": null,
+       "ambient_p_Pa": null,
+       "ambient_T_K": 288.15,
+       "gas": "engine",
+       "molar_mass_kg_mol": null,
+       "plume_length_d": null,
+       "max_iterations": 60000,
+       "orders": 4,
+       "instant": "end"
+      },
+      "said": "From the motor at this instant: 3.621 MPa, 0.4348 kg/s."
+     }
+    }
+   },
+   {
+    "name": "after a change the old picture is marked as old",
+    "ok": true,
+    "detail": "Inputs or the solid motor changed since this flow field was worked out. The picture shows the old one until you start again."
+   },
+   {
+    "name": "a time of one's own",
+    "ok": true,
+    "detail": {
+     "geometry_source": "solid",
+     "domain": "nozzle_plume",
+     "model": "euler",
+     "start": "steady",
+     "t_end_s": null,
+     "mesh": "draft",
+     "cells": 2000,
+     "chamber": "average",
+     "pc_Pa": null,
+     "ambient": "engine",
+     "altitude_m": null,
+     "ambient_p_Pa": null,
+     "ambient_T_K": 288.15,
+     "gas": "engine",
+     "molar_mass_kg_mol": null,
+     "plume_length_d": null,
+     "max_iterations": 60000,
+     "orders": 4,
+     "instant": "custom",
+     "t_burn_s": 0.755
+    }
+   },
+   {
+    "name": "a time outside the burn is refused beside the field",
+    "ok": true,
+    "detail": "Time in the burn\ns\nms\nmin\nh\nOut of range: allowed 0.00523 to 1.51 s"
+   },
+   {
+    "name": "each mesh at once with its cells and its memory",
+    "ok": true,
+    "detail": [
+     {
+      "key": "draft",
+      "stored": "draft",
+      "want": 6000,
+      "cells": "6,132 (255 × 28)",
+      "memory": "1.0 MB",
+      "limit": "1.5 GB (70 %)",
+      "time": "24 s to 2 min",
+      "iterations": "about 38,000"
+     },
+     {
+      "key": "coarse",
+      "stored": "coarse",
+      "want": 25000,
+      "cells": "24,968 (500 × 58)",
+      "memory": "4.2 MB",
+      "limit": "1.5 GB (70 %)",
+      "time": "3 to 10 min",
+      "iterations": "about 60,000"
+     },
+     {
+      "key": "medium",
+      "stored": "medium",
+      "want": 100000,
+      "cells": "100,352 (992 × 118)",
+      "memory": "16.9 MB",
+      "limit": "1.5 GB (70 %)",
+      "time": "9 to 36 min",
+      "iterations": "about 60,000"
+     },
+     {
+      "key": "fine",
+      "stored": "fine",
+      "want": 200000,
+      "cells": "199,670 (1394 × 167)",
+      "memory": "33.6 MB",
+      "limit": "1.5 GB (70 %)",
+      "time": "17 to 70 min",
+      "iterations": "about 60,000"
+     }
+    ]
+   },
+   {
+    "name": "Ctrl and Z takes the last change back",
+    "ok": true,
+    "detail": {
+     "gap": 0.005,
+     "now": {
+      "geometry_source": "solid",
+      "domain": "nozzle_plume",
+      "model": "euler",
+      "start": "steady",
+      "t_end_s": null,
+      "mesh": "draft",
+      "cells": 2000,
+      "chamber": "average",
+      "pc_Pa": null,
+      "ambient": "engine",
+      "altitude_m": null,
+      "ambient_p_Pa": null,
+      "ambient_T_K": 288.15,
+      "gas": "engine",
+      "molar_mass_kg_mol": null,
+      "plume_length_d": null,
+      "max_iterations": 60000,
+      "orders": 4,
+      "instant": "peak",
+      "t_burn_s": 0.755
+     }
+    }
+   },
+   {
+    "name": "without a graphics card the page says so and offers the processor",
+    "ok": true,
+    "detail": {
+     "said": "No graphics card answered (WebGPU found no adapter that it supports). Fix: Update the graphics driver, or let the processor work out a coarse mesh\nLook again",
+     "where": "Processor"
+    }
+   },
+   {
+    "name": "no angle of attack, and why",
+    "ok": true,
+    "detail": {
+     "angle": "Angle of attack: 0°. The flow is worked out round the axis, and at an angle it is not round. The normal force stays with the Aerodynamics page.",
+     "out": "Not in the flow: Fins. Their drag comes from the drag build-up.",
+     "src": "KNSB dual deployment (76 mm, own 54 mm KNSB motor), 1,680 mm long, 77.00 mm across. Open the Rocket Designer"
+    }
+   },
+   {
+    "name": "fins are not in this flow, and where their drag comes from",
+    "ok": true,
+    "detail": {
+     "angle": "Angle of attack: 0°. The flow is worked out round the axis, and at an angle it is not round. The normal force stays with the Aerodynamics page.",
+     "out": "Not in the flow: Fins. Their drag comes from the drag build-up.",
+     "src": "KNSB dual deployment (76 mm, own 54 mm KNSB motor), 1,680 mm long, 77.00 mm across. Open the Rocket Designer"
+    }
+   },
+   {
+    "name": "the altitude of the air",
+    "ok": true,
+    "detail": {
+     "geometry_source": "design",
+     "domain": "nozzle_plume",
+     "model": "euler",
+     "start": "steady",
+     "t_end_s": null,
+     "mesh": "draft",
+     "cells": 2000,
+     "chamber": "average",
+     "pc_Pa": null,
+     "ambient": "engine",
+     "altitude_m": 3000,
+     "ambient_p_Pa": null,
+     "ambient_T_K": 288.15,
+     "gas": "engine",
+     "molar_mass_kg_mol": null,
+     "plume_length_d": null,
+     "max_iterations": 60000,
+     "orders": 4,
+     "machs": [
+      0.6,
+      1.2,
+      1.5,
+      2
+     ]
+    }
+   },
+   {
+    "name": "one Mach number",
+    "ok": true,
+    "detail": {
+     "one": [
+      1.5
+     ],
+     "own": [
+      1.7
+     ]
+    }
+   },
+   {
+    "name": "a list of Mach numbers, sorted, with the time of all of them",
+    "ok": true,
+    "detail": {
+     "sw": [
+      0.6,
+      0.9,
+      1.2,
+      2
+     ],
+     "e1": {
+      "cells": "5,985 (171 × 35)",
+      "memory": "0.8 MB",
+      "limit": "1.5 GB (70 %)",
+      "time": "4 to 18 s",
+      "iterations": "about 7,100"
+     },
+     "e2": {
+      "cells": "6,012 (167 × 36)",
+      "memory": "0.8 MB",
+      "limit": "1.5 GB (70 %)",
+      "points": "4",
+      "time": "35 s to 2 min",
+      "iterations": "about 56,000"
+     }
+    }
+   },
+   {
+    "name": "a wrong Mach number is refused beside the field",
+    "ok": true,
+    "detail": "Mach 9 is outside 0.1 to 5"
+   },
+   {
+    "name": "the picture of the gas in the port changes while it is worked out",
+    "ok": true,
+    "detail": {
+     "p1": {
+      "colours": 176,
+      "h": 210723221
+     },
+     "p2": {
+      "colours": 176,
+      "h": 2070079726
+     },
+     "drawn": [
+      "wall",
+      "grain",
+      "grain",
+      "grain",
+      "grain"
+     ]
+    }
+   },
+   {
+    "name": "iteration, how far the residual fell and a progress bar",
+    "ok": true,
+    "detail": {
+     "t1": "iteration 1,000, residual down 1.0 powers of ten",
+     "t2": "iteration 3,100, residual down 1.7 powers of ten, about 67 s left",
+     "f1": 3
+    }
+   },
+   {
+    "name": "other pages open during the run",
+    "ok": true,
+    "detail": [
+     39,
+     39,
+     57,
+     55,
+     54,
+     34,
+     56,
+     38,
+     40,
+     39,
+     36,
+     24
+    ]
+   },
+   {
+    "name": "Cancel ends the run; the flow of before stays, marked as old",
+    "ok": true,
+    "detail": {
+     "status": "stale",
+     "at": "peak"
+    }
+   },
+   {
+    "name": "which Mach number it is at, and the drag of the finished ones",
+    "ok": true,
+    "detail": {
+     "w1": "Mach 1.5 (1 of 3)",
+     "w2": "Mach 2 (2 of 3)",
+     "list": "Mach 1.5\ndrag 0.0474"
+    }
+   },
+   {
+    "name": "every Mach number settles, one after the other",
+    "ok": true,
+    "detail": {
+     "status": "solved",
+     "sweep": [
+      [
+       1.5,
+       0.04738587837447166,
+       "converged to the 32-bit floor"
+      ],
+      [
+       2,
+       0.04404278559784571,
+       "converged"
+      ],
+      [
+       2.5,
+       0.04165357080988119,
+       "converged"
+      ]
+     ]
+    }
+   },
+   {
+    "name": "Stop keeps the Mach numbers that are finished, and says how many",
+    "ok": true,
+    "detail": {
+     "n": 1,
+     "w": [
+      "The sweep was stopped after 1 of 3 Mach numbers.",
+      "Not in this flow: Fins. Their drag comes from the drag build-up.",
+      "A mesh this small is for a first look: shocks are smeared, and the drag is less certain."
+     ]
+    }
+   },
+   {
+    "name": "one click leads to the same flow in Flowfield Studio",
+    "ok": true
+   },
+   {
+    "name": "nothing is cut off or wider than its box in three window sizes",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "every new page is walked with Tab",
+    "ok": true
+   },
+   {
+    "name": "no page shows a bare 'null', 'undefined' or 'NaN'",
+    "ok": true,
+    "detail": []
+   }
+  ],
+  "CFD-03": [
+   {
+    "name": "nozzle, port flow and outside of the rocket; a case the project has nothing for says what is missing",
+    "ok": true,
+    "detail": {
+     "none": [
+      {
+       "id": "nozzle",
+       "name": "The project's nozzle",
+       "off": false,
+       "on": true,
+       "why": ""
+      },
+      {
+       "id": "solid",
+       "name": "Port flow in the grain",
+       "off": true,
+       "on": false,
+       "why": "The project has no solid motor yet: set one up on the Solid Motor page."
+      },
+      {
+       "id": "design",
+       "name": "Outside of the rocket",
+       "off": true,
+       "on": false,
+       "why": "The project has no rocket yet: build or import one on the Rocket Designer page."
+      }
+     ],
+     "all": [
+      {
+       "id": "nozzle",
+       "name": "The project's nozzle",
+       "off": false,
+       "on": false,
+       "why": ""
+      },
+      {
+       "id": "solid",
+       "name": "Port flow in the grain",
+       "off": false,
+       "on": true,
+       "why": ""
+      },
+      {
+       "id": "design",
+       "name": "Outside of the rocket",
+       "off": false,
+       "on": false,
+       "why": ""
+      }
+     ]
+    }
+   },
+   {
+    "name": "start, highest pressure and end of the burn with their times; pressure and mass flow of the motor follow",
+    "ok": true,
+    "detail": {
+     "opts": [
+      "Start of the burn (0.00523 s)",
+      "Highest pressure (0.894 s)",
+      "End of the burn (1.51 s)",
+      "Own time"
+     ],
+     "before": "From the motor at this instant: 4.180 MPa, 0.5019 kg/s.",
+     "end": {
+      "i": {
+       "geometry_source": "solid",
+       "domain": "nozzle_plume",
+       "model": "euler",
+       "start": "steady",
+       "t_end_s": null,
+       "mesh": "draft",
+       "cells": 2000,
+       "chamber": "average",
+       "pc_Pa": null,
+       "ambient": "engine",
+       "altitude_m": null,
+       "ambient_p_Pa": null,
+       "ambient_T_K": 288.15,
+       "gas": "engine",
+       "molar_mass_kg_mol": null,
+       "plume_length_d": null,
+       "max_iterations": 60000,
+       "orders": 4,
+       "instant": "end"
+      },
+      "said": "From the motor at this instant: 3.621 MPa, 0.4348 kg/s."
+     }
+    }
+   },
+   {
+    "name": "each mesh at once with its cells and its memory",
+    "ok": true,
+    "detail": [
+     {
+      "key": "draft",
+      "stored": "draft",
+      "want": 6000,
+      "cells": "6,132 (255 × 28)",
+      "memory": "1.0 MB",
+      "limit": "1.5 GB (70 %)",
+      "time": "24 s to 2 min",
+      "iterations": "about 38,000"
+     },
+     {
+      "key": "coarse",
+      "stored": "coarse",
+      "want": 25000,
+      "cells": "24,968 (500 × 58)",
+      "memory": "4.2 MB",
+      "limit": "1.5 GB (70 %)",
+      "time": "3 to 10 min",
+      "iterations": "about 60,000"
+     },
+     {
+      "key": "medium",
+      "stored": "medium",
+      "want": 100000,
+      "cells": "100,352 (992 × 118)",
+      "memory": "16.9 MB",
+      "limit": "1.5 GB (70 %)",
+      "time": "9 to 36 min",
+      "iterations": "about 60,000"
+     },
+     {
+      "key": "fine",
+      "stored": "fine",
+      "want": 200000,
+      "cells": "199,670 (1394 × 167)",
+      "memory": "33.6 MB",
+      "limit": "1.5 GB (70 %)",
+      "time": "17 to 70 min",
+      "iterations": "about 60,000"
+     }
+    ]
+   },
+   {
+    "name": "the picture of the gas in the port changes while it is worked out",
+    "ok": true,
+    "detail": {
+     "p1": {
+      "colours": 176,
+      "h": 210723221
+     },
+     "p2": {
+      "colours": 176,
+      "h": 2070079726
+     },
+     "drawn": [
+      "wall",
+      "grain",
+      "grain",
+      "grain",
+      "grain"
+     ]
+    }
+   },
+   {
+    "name": "iteration, how far the residual fell and a progress bar",
+    "ok": true,
+    "detail": {
+     "t1": "iteration 1,000, residual down 1.0 powers of ten",
+     "t2": "iteration 3,100, residual down 1.7 powers of ten, about 67 s left",
+     "f1": 3
+    }
+   },
+   {
+    "name": "the flow in the port as a picture",
+    "ok": true,
+    "detail": {
+     "colours": 156,
+     "h": 2294028758
+    }
+   },
+   {
+    "name": "the four segments are drawn",
+    "ok": true,
+    "detail": [
+     "wall",
+     "grain",
+     "grain",
+     "grain",
+     "grain"
+    ]
+   },
+   {
+    "name": "highest Mach number in the port, pressure at the head end, mass flow",
+    "ok": true,
+    "detail": "CELLS\n6,132\nRESIDUAL DROP, POWERS OF TEN\n4.01\nHIGHEST MACH NUMBER IN THE PORT\n0.0736\nEstimate\nPRESSURE AT THE HEAD END\n4.215 MPa\nEstimate\nMASS FLOW\n0.5020 kg/s\nEstimate"
+   },
+   {
+    "name": "nonreacting, preliminary beside the picture",
+    "ok": true
+   },
+   {
+    "name": "a click reads every quantity at that point, the engine's own value",
+    "ok": true,
+    "detail": {
+     "shown": "Mach number\n0.0403\nStatic pressure\n4.211 MPa\nDensity\n12.64 kg/m³\nTemperature\n1,592 K\nSpeed\n24.66 m/s\nAxial velocity\n24.64 m/s\nRadial velocity\n-0.9297 m/s\nPressure coefficient\n3.089\nDensity gradient (schlieren)\n1.418e-4",
+     "probes": [
+      {
+       "what": "Mach number at x -64.2 mm, r 8.3 mm",
+       "page": 0.09528317302465439,
+       "engine": 0.09528317399946813
+      },
+      {
+       "what": "Mach number at x -31.3 mm, r 5.0 mm",
+       "page": 0.11396484822034836,
+       "engine": 0.11396485112320394
+      },
+      {
+       "what": "Mach number at x -0.1 mm, r 2.4 mm",
+       "page": 0.895912766456604,
+       "engine": 0.895912741658516
+      },
+      {
+       "what": "Mach number at x -226.8 mm, r 8.3 mm",
+       "page": 0.04026462882757187,
+       "engine": 0.040264627529601686
+      }
+     ]
+    }
+   },
+   {
+    "name": "a line drawn along the port gives its plot",
+    "ok": true,
+    "detail": {
+     "a": [
+      -0.341000777706868,
+      0.0033249997709789967
+     ],
+     "b": [
+      -0.031290769631505094,
+      0.0033249997709789967
+     ],
+     "n": 300,
+     "ok": 300
+    }
+   },
+   {
+    "name": "picture and numbers in the units of Settings",
+    "ok": true,
+    "detail": {
+     "bar": "Colour bar: Static pressure (psi) from 114.4 to 611.4",
+     "kpi": "CELLS\n6,132\nRESIDUAL DROP, POWERS OF TEN\n4.01\nHIGHEST MACH NUMBER IN THE PORT\n0.0736\nEstimate\nPRESSURE AT THE HEAD END\n611.4 psi\nEstimate\nMASS FLOW\n1.107 lb/s\nEstimate"
+    }
+   },
+   {
+    "name": "the residual and the gas balance along the run",
+    "ok": true,
+    "detail": 1
+   },
+   {
+    "name": "beside the motor's one-dimensional numbers: mass flow, pressure and the core Mach number of every segment",
+    "ok": true,
+    "detail": [
+     "Mass flow 0.5020 kg/s 0.5019 kg/s +0.01 %",
+     "Total pressure ahead of the nozzle 4.204 MPa 4.180 MPa +0.58 %",
+     "Mach number at the aft end of segment 1 0.0172 0.0173 -0.82 %",
+     "Mach number at the aft end of segment 2 0.0358 0.0361 -0.75 %",
+     "Mach number at the aft end of segment 3 0.0546 0.0550 -0.62 %",
+     "Mach number at the aft end of segment 4 0.0736 0.0739 -0.43 %"
+    ]
+   },
+   {
+    "name": "the engine's result is the one shown",
+    "ok": true,
+    "detail": {
+     "mass": 0.00011427322542401086,
+     "force": -0.0007520988248638227,
+     "steady": true
+    }
+   },
+   {
+    "name": "the flow in the port on the Solid Motor page, with its numbers",
+    "ok": true,
+    "detail": {
+     "look": {
+      "colours": 156,
+      "h": 2294028758
+     },
+     "facts": "Port flow, highest pressure, 0.894 s\nConverged\nPressure at the head end\n4.215 MPa\nTotal pressure ahead of the nozzle\n4.204 MPa\nChamber pressure of the motor\n4.180 MPa\nMass flow\n0.5020 kg/s\nFlow out less flow in\n0.0114 %\nAft end of\tMach number, this flow\tMach number, one-dimensional\tCore Mach number of the curves\nSegment 1\t0.0172\t0.0173\t0.0188\nSegment 2\t0.0358\t0.0361\t0.0376\nSegment 3\t0.0546\t0.0550\t0.0565\nSegment 4\t0.0736\t0.0739\t0.0754\n\nOne-dimensional: the same gas through the same area. The core Mach number of the curves below also counts the gas that the segment's own aft face makes, so the two differ a little. The flow is without friction and does not change the burn rate.\n\nThe motor has no lengths for the space round the grains. Assumed: 1.32 mm between two segments, 4.4 mm at both ends."
+    }
+   },
+   {
+    "name": "a run from here, live, and Stop keeps the flow",
+    "ok": true,
+    "detail": {
+     "a": {
+      "colours": 176,
+      "h": 1878454479
+     },
+     "b": {
+      "colours": 177,
+      "h": 177734888
+     },
+     "t": "iteration 1,700, residual down 1.9 powers of ten, about 32 s left",
+     "status": "solved",
+     "at": "start"
+    }
+   }
+  ],
+  "CFD-04": [
+   {
+    "name": "nozzle, port flow and outside of the rocket; a case the project has nothing for says what is missing",
+    "ok": true,
+    "detail": {
+     "none": [
+      {
+       "id": "nozzle",
+       "name": "The project's nozzle",
+       "off": false,
+       "on": true,
+       "why": ""
+      },
+      {
+       "id": "solid",
+       "name": "Port flow in the grain",
+       "off": true,
+       "on": false,
+       "why": "The project has no solid motor yet: set one up on the Solid Motor page."
+      },
+      {
+       "id": "design",
+       "name": "Outside of the rocket",
+       "off": true,
+       "on": false,
+       "why": "The project has no rocket yet: build or import one on the Rocket Designer page."
+      }
+     ],
+     "all": [
+      {
+       "id": "nozzle",
+       "name": "The project's nozzle",
+       "off": false,
+       "on": false,
+       "why": ""
+      },
+      {
+       "id": "solid",
+       "name": "Port flow in the grain",
+       "off": false,
+       "on": true,
+       "why": ""
+      },
+      {
+       "id": "design",
+       "name": "Outside of the rocket",
+       "off": false,
+       "on": false,
+       "why": ""
+      }
+     ]
+    }
+   },
+   {
+    "name": "no angle of attack, and why",
+    "ok": true,
+    "detail": {
+     "angle": "Angle of attack: 0°. The flow is worked out round the axis, and at an angle it is not round. The normal force stays with the Aerodynamics page.",
+     "out": "Not in the flow: Fins. Their drag comes from the drag build-up.",
+     "src": "KNSB dual deployment (76 mm, own 54 mm KNSB motor), 1,680 mm long, 77.00 mm across. Open the Rocket Designer"
+    }
+   },
+   {
+    "name": "fins are not in this flow, and where their drag comes from",
+    "ok": true,
+    "detail": {
+     "angle": "Angle of attack: 0°. The flow is worked out round the axis, and at an angle it is not round. The normal force stays with the Aerodynamics page.",
+     "out": "Not in the flow: Fins. Their drag comes from the drag build-up.",
+     "src": "KNSB dual deployment (76 mm, own 54 mm KNSB motor), 1,680 mm long, 77.00 mm across. Open the Rocket Designer"
+    }
+   },
+   {
+    "name": "the altitude of the air",
+    "ok": true,
+    "detail": {
+     "geometry_source": "design",
+     "domain": "nozzle_plume",
+     "model": "euler",
+     "start": "steady",
+     "t_end_s": null,
+     "mesh": "draft",
+     "cells": 2000,
+     "chamber": "average",
+     "pc_Pa": null,
+     "ambient": "engine",
+     "altitude_m": 3000,
+     "ambient_p_Pa": null,
+     "ambient_T_K": 288.15,
+     "gas": "engine",
+     "molar_mass_kg_mol": null,
+     "plume_length_d": null,
+     "max_iterations": 60000,
+     "orders": 4,
+     "machs": [
+      0.6,
+      1.2,
+      1.5,
+      2
+     ]
+    }
+   },
+   {
+    "name": "one Mach number",
+    "ok": true,
+    "detail": {
+     "one": [
+      1.5
+     ],
+     "own": [
+      1.7
+     ]
+    }
+   },
+   {
+    "name": "a list of Mach numbers, sorted, with the time of all of them",
+    "ok": true,
+    "detail": {
+     "sw": [
+      0.6,
+      0.9,
+      1.2,
+      2
+     ],
+     "e1": {
+      "cells": "5,985 (171 × 35)",
+      "memory": "0.8 MB",
+      "limit": "1.5 GB (70 %)",
+      "time": "4 to 18 s",
+      "iterations": "about 7,100"
+     },
+     "e2": {
+      "cells": "6,012 (167 × 36)",
+      "memory": "0.8 MB",
+      "limit": "1.5 GB (70 %)",
+      "points": "4",
+      "time": "35 s to 2 min",
+      "iterations": "about 56,000"
+     }
+    }
+   },
+   {
+    "name": "which Mach number it is at, and the drag of the finished ones",
+    "ok": true,
+    "detail": {
+     "w1": "Mach 1.5 (1 of 3)",
+     "w2": "Mach 2 (2 of 3)",
+     "list": "Mach 1.5\ndrag 0.0474"
+    }
+   },
+   {
+    "name": "every Mach number settles, one after the other",
+    "ok": true,
+    "detail": {
+     "status": "solved",
+     "sweep": [
+      [
+       1.5,
+       0.04738587837447166,
+       "converged to the 32-bit floor"
+      ],
+      [
+       2,
+       0.04404278559784571,
+       "converged"
+      ],
+      [
+       2.5,
+       0.04165357080988119,
+       "converged"
+      ]
+     ]
+    }
+   },
+   {
+    "name": "the picture is of the last Mach number, and the page says so",
+    "ok": true,
+    "detail": {
+     "mach": 2.5,
+     "k": "CELLS\n2,494\nRESIDUAL DROP, POWERS OF TEN\n4.00\nMACH NUMBER SHOWN\n2.50\nPRESSURE DRAG COEFFICIENT OF THE BODY\n0.04165\nEstimate\nMACH NUMBERS SETTLED\n3"
+    }
+   },
+   {
+    "name": "Stop keeps the Mach numbers that are finished, and says how many",
+    "ok": true,
+    "detail": {
+     "n": 1,
+     "w": [
+      "The sweep was stopped after 1 of 3 Mach numbers.",
+      "Not in this flow: Fins. Their drag comes from the drag build-up.",
+      "A mesh this small is for a first look: shocks are smeared, and the drag is less certain."
+     ]
+    }
+   },
+   {
+    "name": "the flow round the body as a picture",
+    "ok": true,
+    "detail": {
+     "colours": 173,
+     "h": 1314262853
+    }
+   },
+   {
+    "name": "the rocket's outline is drawn, with its own length and radius",
+    "ok": true,
+    "detail": {
+     "drawn": [
+      "body",
+      "sting"
+     ],
+     "tip": [
+      0,
+      0
+     ],
+     "wide": [
+      0.379999999995,
+      0.03849999999999505
+     ],
+     "L": 1.6800000000000002,
+     "D": 0.077
+    }
+   },
+   {
+    "name": "the value under the pointer is the engine's own",
+    "ok": true,
+    "detail": [
+     {
+      "what": "Mach number at x 420.0 mm, r 92.4 mm",
+      "page": 2.01703143119812,
+      "engine": 2.0170315393343428
+     },
+     {
+      "what": "Mach number at x 1008.0 mm, r 69.3 mm",
+      "page": 2.0034189224243164,
+      "engine": 2.003418924610376
+     },
+     {
+      "what": "Mach number at x 84.0 mm, r 53.9 mm",
+      "page": 1.9463027715682983,
+      "engine": 1.946302729877855
+     },
+     {
+      "what": "Mach number at x 1512.0 mm, r 154.0 mm",
+      "page": 2.001126527786255,
+      "engine": 2.001126613682286
+     }
+    ]
+   },
+   {
+    "name": "the pressure along the body",
+    "ok": true,
+    "detail": "Pressure coefficient on the body at Mach 2\nDistance from the nose tip (mm)—Pressure coefficient—"
+   },
+   {
+    "name": "a row for every Mach number: the body's pressure drag and the whole rocket, beside the build-up",
+    "ok": true,
+    "detail": [
+     [
+      0.6,
+      0.0062,
+      0,
+      0.7099,
+      0.7037
+     ],
+     [
+      1.2,
+      0.0468,
+      0.1271,
+      0.754,
+      0.8343
+     ],
+     [
+      1.5,
+      0.0448,
+      0.0664,
+      0.6765,
+      0.6981
+     ],
+     [
+      2,
+      0.0422,
+      0.0504,
+      0.5771,
+      0.5853
+     ]
+    ]
+   },
+   {
+    "name": "the same as curves",
+    "ok": true
+   },
+   {
+    "name": "part by part at a chosen Mach number, with their sum",
+    "ok": true,
+    "detail": [
+     "Nose cone 0.0468",
+     "Payload / main bay 0.0000",
+     "Booster 0.0000",
+     "Sum 0.0468"
+    ]
+   }
+  ],
+  "UX-SM5": [
+   {
+    "name": "start, highest pressure and end of the burn with their times; pressure and mass flow of the motor follow",
+    "ok": true,
+    "detail": {
+     "opts": [
+      "Start of the burn (0.00523 s)",
+      "Highest pressure (0.894 s)",
+      "End of the burn (1.51 s)",
+      "Own time"
+     ],
+     "before": "From the motor at this instant: 4.180 MPa, 0.5019 kg/s.",
+     "end": {
+      "i": {
+       "geometry_source": "solid",
+       "domain": "nozzle_plume",
+       "model": "euler",
+       "start": "steady",
+       "t_end_s": null,
+       "mesh": "draft",
+       "cells": 2000,
+       "chamber": "average",
+       "pc_Pa": null,
+       "ambient": "engine",
+       "altitude_m": null,
+       "ambient_p_Pa": null,
+       "ambient_T_K": 288.15,
+       "gas": "engine",
+       "molar_mass_kg_mol": null,
+       "plume_length_d": null,
+       "max_iterations": 60000,
+       "orders": 4,
+       "instant": "end"
+      },
+      "said": "From the motor at this instant: 3.621 MPa, 0.4348 kg/s."
+     }
+    }
+   },
+   {
+    "name": "the flow in the port on the Solid Motor page, with its numbers",
+    "ok": true,
+    "detail": {
+     "look": {
+      "colours": 156,
+      "h": 2294028758
+     },
+     "facts": "Port flow, highest pressure, 0.894 s\nConverged\nPressure at the head end\n4.215 MPa\nTotal pressure ahead of the nozzle\n4.204 MPa\nChamber pressure of the motor\n4.180 MPa\nMass flow\n0.5020 kg/s\nFlow out less flow in\n0.0114 %\nAft end of\tMach number, this flow\tMach number, one-dimensional\tCore Mach number of the curves\nSegment 1\t0.0172\t0.0173\t0.0188\nSegment 2\t0.0358\t0.0361\t0.0376\nSegment 3\t0.0546\t0.0550\t0.0565\nSegment 4\t0.0736\t0.0739\t0.0754\n\nOne-dimensional: the same gas through the same area. The core Mach number of the curves below also counts the gas that the segment's own aft face makes, so the two differ a little. The flow is without friction and does not change the burn rate.\n\nThe motor has no lengths for the space round the grains. Assumed: 1.32 mm between two segments, 4.4 mm at both ends."
+    }
+   },
+   {
+    "name": "another quantity, with its colour bar",
+    "ok": true,
+    "detail": "Colour bar: Temperature (K) from 1320 to 1593"
+   },
+   {
+    "name": "the core flow curves are still below",
+    "ok": true
+   },
+   {
+    "name": "the instant of the burn beside the picture: start, peak, end, an own time",
+    "ok": true,
+    "detail": {
+     "opts": [
+      "start",
+      "peak",
+      "end",
+      "custom"
+     ],
+     "asked": "5,826 cells, 22 to 89 s. The mesh is chosen in Flowfield Studio."
+    }
+   },
+   {
+    "name": "a run from here, live, and Stop keeps the flow",
+    "ok": true,
+    "detail": {
+     "a": {
+      "colours": 176,
+      "h": 1878454479
+     },
+     "b": {
+      "colours": 177,
+      "h": 177734888
+     },
+     "t": "iteration 1,700, residual down 1.9 powers of ten, about 32 s left",
+     "status": "solved",
+     "at": "start"
+    }
+   },
+   {
+    "name": "one click leads to the same flow in Flowfield Studio",
+    "ok": true
+   }
+  ],
+  "SOL-09": [
+   {
+    "name": "start, highest pressure and end of the burn with their times; pressure and mass flow of the motor follow",
+    "ok": true,
+    "detail": {
+     "opts": [
+      "Start of the burn (0.00523 s)",
+      "Highest pressure (0.894 s)",
+      "End of the burn (1.51 s)",
+      "Own time"
+     ],
+     "before": "From the motor at this instant: 4.180 MPa, 0.5019 kg/s.",
+     "end": {
+      "i": {
+       "geometry_source": "solid",
+       "domain": "nozzle_plume",
+       "model": "euler",
+       "start": "steady",
+       "t_end_s": null,
+       "mesh": "draft",
+       "cells": 2000,
+       "chamber": "average",
+       "pc_Pa": null,
+       "ambient": "engine",
+       "altitude_m": null,
+       "ambient_p_Pa": null,
+       "ambient_T_K": 288.15,
+       "gas": "engine",
+       "molar_mass_kg_mol": null,
+       "plume_length_d": null,
+       "max_iterations": 60000,
+       "orders": 4,
+       "instant": "end"
+      },
+      "said": "From the motor at this instant: 3.621 MPa, 0.4348 kg/s."
+     }
+    }
+   },
+   {
+    "name": "a time of one's own",
+    "ok": true,
+    "detail": {
+     "geometry_source": "solid",
+     "domain": "nozzle_plume",
+     "model": "euler",
+     "start": "steady",
+     "t_end_s": null,
+     "mesh": "draft",
+     "cells": 2000,
+     "chamber": "average",
+     "pc_Pa": null,
+     "ambient": "engine",
+     "altitude_m": null,
+     "ambient_p_Pa": null,
+     "ambient_T_K": 288.15,
+     "gas": "engine",
+     "molar_mass_kg_mol": null,
+     "plume_length_d": null,
+     "max_iterations": 60000,
+     "orders": 4,
+     "instant": "custom",
+     "t_burn_s": 0.755
+    }
+   },
+   {
+    "name": "the four segments are drawn",
+    "ok": true,
+    "detail": [
+     "wall",
+     "grain",
+     "grain",
+     "grain",
+     "grain"
+    ]
+   },
+   {
+    "name": "highest Mach number in the port, pressure at the head end, mass flow",
+    "ok": true,
+    "detail": "CELLS\n6,132\nRESIDUAL DROP, POWERS OF TEN\n4.01\nHIGHEST MACH NUMBER IN THE PORT\n0.0736\nEstimate\nPRESSURE AT THE HEAD END\n4.215 MPa\nEstimate\nMASS FLOW\n0.5020 kg/s\nEstimate"
+   },
+   {
+    "name": "the gas comes out of the burning wall: each line begins there",
+    "ok": true,
+    "detail": [
+     [
+      -0.32765664306984854,
+      0.016625001287862276
+     ],
+     [
+      -0.2885210858098492,
+      0.016625001287862276
+     ],
+     [
+      -0.24630512078354574,
+      0.016625001287862276
+     ],
+     [
+      -0.20716694534488364,
+      0.016625001287862276
+     ],
+     [
+      -0.1649231443927209,
+      0.016625001287862276
+     ],
+     [
+      -0.12580292749892472,
+      0.016625001287862276
+     ],
+     [
+      -0.08364099291285251,
+      0.016625001287862276
+     ],
+     [
+      -0.044557034044771605,
+      0.016625001287862276
+     ]
+    ]
+   },
+   {
+    "name": "beside the motor's one-dimensional numbers: mass flow, pressure and the core Mach number of every segment",
+    "ok": true,
+    "detail": [
+     "Mass flow 0.5020 kg/s 0.5019 kg/s +0.01 %",
+     "Total pressure ahead of the nozzle 4.204 MPa 4.180 MPa +0.58 %",
+     "Mach number at the aft end of segment 1 0.0172 0.0173 -0.82 %",
+     "Mach number at the aft end of segment 2 0.0358 0.0361 -0.75 %",
+     "Mach number at the aft end of segment 3 0.0546 0.0550 -0.62 %",
+     "Mach number at the aft end of segment 4 0.0736 0.0739 -0.43 %"
+    ]
+   },
+   {
+    "name": "the flow in the port on the Solid Motor page, with its numbers",
+    "ok": true,
+    "detail": {
+     "look": {
+      "colours": 156,
+      "h": 2294028758
+     },
+     "facts": "Port flow, highest pressure, 0.894 s\nConverged\nPressure at the head end\n4.215 MPa\nTotal pressure ahead of the nozzle\n4.204 MPa\nChamber pressure of the motor\n4.180 MPa\nMass flow\n0.5020 kg/s\nFlow out less flow in\n0.0114 %\nAft end of\tMach number, this flow\tMach number, one-dimensional\tCore Mach number of the curves\nSegment 1\t0.0172\t0.0173\t0.0188\nSegment 2\t0.0358\t0.0361\t0.0376\nSegment 3\t0.0546\t0.0550\t0.0565\nSegment 4\t0.0736\t0.0739\t0.0754\n\nOne-dimensional: the same gas through the same area. The core Mach number of the curves below also counts the gas that the segment's own aft face makes, so the two differ a little. The flow is without friction and does not change the burn rate.\n\nThe motor has no lengths for the space round the grains. Assumed: 1.32 mm between two segments, 4.4 mm at both ends."
+    }
+   },
+   {
+    "name": "another quantity, with its colour bar",
+    "ok": true,
+    "detail": "Colour bar: Temperature (K) from 1320 to 1593"
+   },
+   {
+    "name": "the core flow curves are still below",
+    "ok": true
+   },
+   {
+    "name": "the instant of the burn beside the picture: start, peak, end, an own time",
+    "ok": true,
+    "detail": {
+     "opts": [
+      "start",
+      "peak",
+      "end",
+      "custom"
+     ],
+     "asked": "5,826 cells, 22 to 89 s. The mesh is chosen in Flowfield Studio."
+    }
+   },
+   {
+    "name": "a run from here, live, and Stop keeps the flow",
+    "ok": true,
+    "detail": {
+     "a": {
+      "colours": 176,
+      "h": 1878454479
+     },
+     "b": {
+      "colours": 177,
+      "h": 177734888
+     },
+     "t": "iteration 1,700, residual down 1.9 powers of ten, about 32 s left",
+     "status": "solved",
+     "at": "start"
+    }
+   }
+  ],
+  "UX-CF2": [
+   {
+    "name": "the picture is of the last Mach number, and the page says so",
+    "ok": true,
+    "detail": {
+     "mach": 2.5,
+     "k": "CELLS\n2,494\nRESIDUAL DROP, POWERS OF TEN\n4.00\nMACH NUMBER SHOWN\n2.50\nPRESSURE DRAG COEFFICIENT OF THE BODY\n0.04165\nEstimate\nMACH NUMBERS SETTLED\n3"
+    }
+   },
+   {
+    "name": "the flow in the port as a picture",
+    "ok": true,
+    "detail": {
+     "colours": 156,
+     "h": 2294028758
+    }
+   },
+   {
+    "name": "the four segments are drawn",
+    "ok": true,
+    "detail": [
+     "wall",
+     "grain",
+     "grain",
+     "grain",
+     "grain"
+    ]
+   },
+   {
+    "name": "a click reads every quantity at that point, the engine's own value",
+    "ok": true,
+    "detail": {
+     "shown": "Mach number\n0.0403\nStatic pressure\n4.211 MPa\nDensity\n12.64 kg/m³\nTemperature\n1,592 K\nSpeed\n24.66 m/s\nAxial velocity\n24.64 m/s\nRadial velocity\n-0.9297 m/s\nPressure coefficient\n3.089\nDensity gradient (schlieren)\n1.418e-4",
+     "probes": [
+      {
+       "what": "Mach number at x -64.2 mm, r 8.3 mm",
+       "page": 0.09528317302465439,
+       "engine": 0.09528317399946813
+      },
+      {
+       "what": "Mach number at x -31.3 mm, r 5.0 mm",
+       "page": 0.11396484822034836,
+       "engine": 0.11396485112320394
+      },
+      {
+       "what": "Mach number at x -0.1 mm, r 2.4 mm",
+       "page": 0.895912766456604,
+       "engine": 0.895912741658516
+      },
+      {
+       "what": "Mach number at x -226.8 mm, r 8.3 mm",
+       "page": 0.04026462882757187,
+       "engine": 0.040264627529601686
+      }
+     ]
+    }
+   },
+   {
+    "name": "the gas comes out of the burning wall: each line begins there",
+    "ok": true,
+    "detail": [
+     [
+      -0.32765664306984854,
+      0.016625001287862276
+     ],
+     [
+      -0.2885210858098492,
+      0.016625001287862276
+     ],
+     [
+      -0.24630512078354574,
+      0.016625001287862276
+     ],
+     [
+      -0.20716694534488364,
+      0.016625001287862276
+     ],
+     [
+      -0.1649231443927209,
+      0.016625001287862276
+     ],
+     [
+      -0.12580292749892472,
+      0.016625001287862276
+     ],
+     [
+      -0.08364099291285251,
+      0.016625001287862276
+     ],
+     [
+      -0.044557034044771605,
+      0.016625001287862276
+     ]
+    ]
+   },
+   {
+    "name": "a line drawn along the port gives its plot",
+    "ok": true,
+    "detail": {
+     "a": [
+      -0.341000777706868,
+      0.0033249997709789967
+     ],
+     "b": [
+      -0.031290769631505094,
+      0.0033249997709789967
+     ],
+     "n": 300,
+     "ok": 300
+    }
+   },
+   {
+    "name": "picture and numbers in the units of Settings",
+    "ok": true,
+    "detail": {
+     "bar": "Colour bar: Static pressure (psi) from 114.4 to 611.4",
+     "kpi": "CELLS\n6,132\nRESIDUAL DROP, POWERS OF TEN\n4.01\nHIGHEST MACH NUMBER IN THE PORT\n0.0736\nEstimate\nPRESSURE AT THE HEAD END\n611.4 psi\nEstimate\nMASS FLOW\n1.107 lb/s\nEstimate"
+    }
+   },
+   {
+    "name": "the flow round the body as a picture",
+    "ok": true,
+    "detail": {
+     "colours": 173,
+     "h": 1314262853
+    }
+   },
+   {
+    "name": "the rocket's outline is drawn, with its own length and radius",
+    "ok": true,
+    "detail": {
+     "drawn": [
+      "body",
+      "sting"
+     ],
+     "tip": [
+      0,
+      0
+     ],
+     "wide": [
+      0.379999999995,
+      0.03849999999999505
+     ],
+     "L": 1.6800000000000002,
+     "D": 0.077
+    }
+   },
+   {
+    "name": "the value under the pointer is the engine's own",
+    "ok": true,
+    "detail": [
+     {
+      "what": "Mach number at x 420.0 mm, r 92.4 mm",
+      "page": 2.01703143119812,
+      "engine": 2.0170315393343428
+     },
+     {
+      "what": "Mach number at x 1008.0 mm, r 69.3 mm",
+      "page": 2.0034189224243164,
+      "engine": 2.003418924610376
+     },
+     {
+      "what": "Mach number at x 84.0 mm, r 53.9 mm",
+      "page": 1.9463027715682983,
+      "engine": 1.946302729877855
+     },
+     {
+      "what": "Mach number at x 1512.0 mm, r 154.0 mm",
+      "page": 2.001126527786255,
+      "engine": 2.001126613682286
+     }
+    ]
+   },
+   {
+    "name": "the pressure along the body",
+    "ok": true,
+    "detail": "Pressure coefficient on the body at Mach 2\nDistance from the nose tip (mm)—Pressure coefficient—"
+   }
+  ],
+  "UX-CF4": [
+   {
+    "name": "the residual and the gas balance along the run",
+    "ok": true,
+    "detail": 1
+   },
+   {
+    "name": "converged, said in words",
+    "ok": true,
+    "detail": {
+     "v": "converged",
+     "t": "Converged"
+    }
+   }
+  ],
+  "UX-AE2": [
+   {
+    "name": "without a table CFD cannot be chosen, and the page says why",
+    "ok": true,
+    "detail": {
+     "off": true,
+     "why": "Not available: run a sweep round the outside of the rocket in Flowfield Studio and send it to Aerodynamics.",
+     "cna": "Not available: the flow has no angle of attack, so it has no normal force."
+    }
+   },
+   {
+    "name": "the drag with the flow field's table is a curve of the sweep",
+    "ok": true,
+    "detail": "Mach\nAngle of attack\nRoll rate\nFrom\nTo\nPoints\nCoefficient\nCN_alpha\nCP from the nose tip\nCD (power off)\nCD (power on)\nCN\nRoll forcing coefficient\nRoll damping coefficient\nRun sweep\nExport CSV\nSweep (UX-AE2)\nCD (power off) against mach\nMach—Built-in estimate—CFD, flow field, 6,012 cells—\n\nThe flight uses: Built-in estimate (extended Barrowman, Niskanen drag build-up)."
+   },
+   {
+    "name": "CFD can be chosen for the drag, not for the normal force; what is in the table",
+    "ok": true,
+    "detail": "From Flowfield Studio: the body's pressure drag at 4 Mach numbers (0.600 to 2.00) in place of the build-up's own; friction, fins, base and lugs stay the build-up's. Outside that range the end values are held. Open Flowfield Studio"
+   },
+   {
+    "name": "the flight's drag is now the flow field's, and the Studio says so",
+    "ok": true,
+    "detail": {
+     "src": {
+      "cd": "cfd",
+      "cna": "builtin"
+     },
+     "said": "This table is in Aerodynamics, and the flight uses it. Open Aerodynamics"
+    }
+   },
+   {
+    "name": "after a change of the rocket's outside the page says that the table belongs to another one",
+    "ok": true,
+    "detail": "Source used by flight (UX-AE2)\nDrag coefficient\nBuilt-in estimate (extended Barrowman, Niskanen drag build-up)\nImported table (RASAero, CSV): none yet\nCFD, flow field, 6,012 cells\nNormal force (CN_alpha, CP)\nBuilt-in estimate (extended Barrowman, Niskanen drag build-up)\nImported table (RASAero, CSV): none yet\nCFD, flow field, 6,012 cells\n\nNot available: the flow has no angle of attack, so it has no normal force.\n\nFrom Flowfield Studio: the body's pressure drag at 4 Mach numbers (0.600 to 2.00) in place of the build-up's own; friction, fins, base and lugs stay the build-up's. Outside that range the end values are held. Open Flowfield Studio\n\nThe rocket's outside changed since this drag table was worked out. Run the sweep again in Flowfield Studio and send it here.\nImport a table…\n\nRASAero II export or any CSV with a Mach column and Cd, CN_alpha (1/rad) or CP. Importing alone changes no number: choose the table above to fly with it."
+   }
+  ],
+  "AER-04": [
+   {
+    "name": "without a table CFD cannot be chosen, and the page says why",
+    "ok": true,
+    "detail": {
+     "off": true,
+     "why": "Not available: run a sweep round the outside of the rocket in Flowfield Studio and send it to Aerodynamics.",
+     "cna": "Not available: the flow has no angle of attack, so it has no normal force."
+    }
+   },
+   {
+    "name": "the table goes into Aerodynamics",
+    "ok": true,
+    "detail": [
+     0.6,
+     1.2,
+     1.5,
+     2
+    ]
+   },
+   {
+    "name": "the page says that it was sent and that the flight changes only by a choice",
+    "ok": true,
+    "detail": {
+     "before": "4 of 4 Mach numbers settled and will be sent. The flight changes only when you choose CFD there.",
+     "after": "This table is in Aerodynamics. The flight does not use it yet: choose CFD as the source of the drag coefficient there. Open Aerodynamics",
+     "told": "Sent to Aerodynamics | 4 Mach numbers. Choose CFD there to fly with it."
+    }
+   },
+   {
+    "name": "the drag with the flow field's table is a curve of the sweep",
+    "ok": true,
+    "detail": "Mach\nAngle of attack\nRoll rate\nFrom\nTo\nPoints\nCoefficient\nCN_alpha\nCP from the nose tip\nCD (power off)\nCD (power on)\nCN\nRoll forcing coefficient\nRoll damping coefficient\nRun sweep\nExport CSV\nSweep (UX-AE2)\nCD (power off) against mach\nMach—Built-in estimate—CFD, flow field, 6,012 cells—\n\nThe flight uses: Built-in estimate (extended Barrowman, Niskanen drag build-up)."
+   },
+   {
+    "name": "CFD can be chosen for the drag, not for the normal force; what is in the table",
+    "ok": true,
+    "detail": "From Flowfield Studio: the body's pressure drag at 4 Mach numbers (0.600 to 2.00) in place of the build-up's own; friction, fins, base and lugs stay the build-up's. Outside that range the end values are held. Open Flowfield Studio"
+   },
+   {
+    "name": "the flight's drag is now the flow field's, and the Studio says so",
+    "ok": true,
+    "detail": {
+     "src": {
+      "cd": "cfd",
+      "cna": "builtin"
+     },
+     "said": "This table is in Aerodynamics, and the flight uses it. Open Aerodynamics"
+    }
+   },
+   {
+    "name": "after a change of the rocket's outside the page says that the table belongs to another one",
+    "ok": true,
+    "detail": "Source used by flight (UX-AE2)\nDrag coefficient\nBuilt-in estimate (extended Barrowman, Niskanen drag build-up)\nImported table (RASAero, CSV): none yet\nCFD, flow field, 6,012 cells\nNormal force (CN_alpha, CP)\nBuilt-in estimate (extended Barrowman, Niskanen drag build-up)\nImported table (RASAero, CSV): none yet\nCFD, flow field, 6,012 cells\n\nNot available: the flow has no angle of attack, so it has no normal force.\n\nFrom Flowfield Studio: the body's pressure drag at 4 Mach numbers (0.600 to 2.00) in place of the build-up's own; friction, fins, base and lugs stay the build-up's. Outside that range the end values are held. Open Flowfield Studio\n\nThe rocket's outside changed since this drag table was worked out. Run the sweep again in Flowfield Studio and send it here.\nImport a table…\n\nRASAero II export or any CSV with a Mach column and Cd, CN_alpha (1/rad) or CP. Importing alone changes no number: choose the table above to fly with it."
+   },
+   {
+    "name": "the sweep's table is the flow field's",
+    "ok": true
+   }
+  ],
+  "UX-CF6": [
+   {
+    "name": "a row for every Mach number: the body's pressure drag and the whole rocket, beside the build-up",
+    "ok": true,
+    "detail": [
+     [
+      0.6,
+      0.0062,
+      0,
+      0.7099,
+      0.7037
+     ],
+     [
+      1.2,
+      0.0468,
+      0.1271,
+      0.754,
+      0.8343
+     ],
+     [
+      1.5,
+      0.0448,
+      0.0664,
+      0.6765,
+      0.6981
+     ],
+     [
+      2,
+      0.0422,
+      0.0504,
+      0.5771,
+      0.5853
+     ]
+    ]
+   },
+   {
+    "name": "the same as curves",
+    "ok": true
+   },
+   {
+    "name": "part by part at a chosen Mach number, with their sum",
+    "ok": true,
+    "detail": [
+     "Nose cone 0.0468",
+     "Payload / main bay 0.0000",
+     "Booster 0.0000",
+     "Sum 0.0468"
+    ]
+   },
+   {
+    "name": "the table as a CSV file",
+    "ok": true,
+    "detail": [
+     "mach,cd_body_pressure_flow,cd_body_pressure_build_up,cd_total_with_flow,cd_total_build_up,converged,iterations,cd Nose cone,cd Payload / main bay,cd Booster",
+     "0.6,0.0061866252,3.31277342e-05,0.70987648,0.703722983,yes,16600,0.0061866252,-7.81152452e-15,2.46790162e-16",
+     "1.2,0.0468100475,0.127133577,0.754007456,0.834330985,yes,9400,0.0468100475,-1.63164207e-14,-5.9525972e-16",
+     "1.5,0.044821298,0.0664162665,0.676539545,0.698134514,yes,7100,0.044821298,-1.27732789e-14,4.9478792e-16",
+     "2,0.0421730867,0.0504356275,0.577062493,0.585325033,yes,6200,0.0421730867,-8.71610861e-15,-5.10820346e-16"
+    ]
+   },
+   {
+    "name": "the table goes into Aerodynamics",
+    "ok": true,
+    "detail": [
+     0.6,
+     1.2,
+     1.5,
+     2
+    ]
+   },
+   {
+    "name": "the page says that it was sent and that the flight changes only by a choice",
+    "ok": true,
+    "detail": {
+     "before": "4 of 4 Mach numbers settled and will be sent. The flight changes only when you choose CFD there.",
+     "after": "This table is in Aerodynamics. The flight does not use it yet: choose CFD as the source of the drag coefficient there. Open Aerodynamics",
+     "told": "Sent to Aerodynamics | 4 Mach numbers. Choose CFD there to fly with it."
+    }
+   },
+   {
+    "name": "port: the saved picture says case, solver, model, cells and iterations, and that it is preliminary",
+    "ok": true,
+    "detail": {
+     "header": {
+      "case": "Port flow, highest pressure, 0.894 s",
+      "solver": "2-D flow solver on the graphics card",
+      "model": "Inviscid (Euler)",
+      "cells": "6,132 cells",
+      "iterations": "26,400 iterations, converged"
+     },
+     "footer": "Nonreacting, preliminary: not combustion CFD, not conjugate heat transfer."
+    }
+   },
+   {
+    "name": "port: the flow field as a VTK file",
+    "ok": true,
+    "detail": {
+     "name": "KNSB motor with dual deployment flow field.vtk",
+     "bytes": 547790
+    }
+   },
+   {
+    "name": "body: the saved picture says case, solver, model, cells and iterations, and that it is preliminary",
+    "ok": true,
+    "detail": {
+     "header": {
+      "case": "Outside of the rocket, Mach 2",
+      "solver": "2-D flow solver on the graphics card",
+      "model": "Inviscid (Euler)",
+      "cells": "6,012 cells",
+      "iterations": "6,200 iterations, converged to the 32-bit floor"
+     },
+     "footer": "Nonreacting, preliminary: not combustion CFD, not conjugate heat transfer."
+    }
+   },
+   {
+    "name": "body: the flow field as a VTK file",
+    "ok": true,
+    "detail": {
+     "name": "KNSB motor with dual deployment flow field (1).vtk",
+     "bytes": 534669
+    }
+   }
+  ]
+ },
+ "features": {
+  "three_cases": true,
+  "nozzle_case_still": true,
+  "port_instants": true,
+  "stale_flag": true,
+  "port_custom_time": true,
+  "wrong_input_said": true,
+  "port_mesh_live": true,
+  "undo": true,
+  "no_adapter_said": true,
+  "body_no_angle_said": true,
+  "body_fins_said": true,
+  "body_altitude": true,
+  "one_mach": true,
+  "mach_sweep": true,
+  "port_run": true,
+  "port_run_progress": true,
+  "page_usable_while_running": true,
+  "port_run_cancel": true,
+  "sweep_progress": true,
+  "sweep_run": true,
+  "sweep_point_shown": true,
+  "sweep_stop": true,
+  "port_picture": true,
+  "port_grain_drawn": true,
+  "port_results": true,
+  "label_preliminary": true,
+  "probe": true,
+  "port_lines": true,
+  "line_probe": true,
+  "units": true,
+  "residuals": true,
+  "badge": true,
+  "port_one_dimensional": true,
+  "body_picture": true,
+  "body_drawn": true,
+  "pressure_along_body": true,
+  "aero_unavailable_why": true,
+  "drag_table": true,
+  "drag_plot": true,
+  "drag_by_part": true,
+  "drag_csv": true,
+  "send_to_aerodynamics": true,
+  "send_said": true,
+  "aero_curve": true,
+  "aero_choice": true,
+  "aero_choice_used": true,
+  "aero_other_shape_said": true,
+  "port_tab_viewer": true,
+  "port_tab_field": true,
+  "port_tab_core_flow_still": true,
+  "port_tab_instants": true,
+  "port_tab_run": true,
+  "port_tab_to_studio": true,
+  "png_header": true,
+  "vtk": true
+ },
+ "page_switch": {
+  "flowfield/Field, port": {
+   "first_ms": 55.800000000046566,
+   "later_ms": [
+    40.60000000009313,
+    39.90000000002328,
+    40.09999999997672,
+    33.40000000002328,
+    34.5,
+    36.699999999953434
+   ]
+  },
+  "solid/Port flow": {
+   "first_ms": 55.09999999997672,
+   "later_ms": [
+    16.5,
+    17.400000000023283,
+    30.100000000093132,
+    17.300000000046566,
+    17.599999999976717,
+    19.899999999906868
+   ]
+  },
+  "flowfield/Field, body": {
+   "first_ms": 37.90000000002328,
+   "later_ms": [
+    41,
+    35.09999999997672,
+    37.79999999993015,
+    30.599999999976717,
+    32.40000000002328,
+    34.199999999953434
+   ]
+  },
+  "flowfield/Drag table": {
+   "first_ms": 15.300000000046566,
+   "later_ms": [
+    23.900000000023283,
+    14.800000000046566,
+    17.5,
+    50.40000000002328,
+    17.699999999953434,
+    14.400000000023283
+   ]
+  },
+  "aero/Sweeps": {
+   "first_ms": 34.20000000006985,
+   "later_ms": [
+    27.599999999976717,
+    28.5,
+    33.40000000002328,
+    33.5,
+    6,
+    29
+   ]
+  }
+ },
+ "contrast": {
+  "dark": {
+   "samples": 544,
+   "lines": 27,
+   "worst_text": 5.214736118699698,
+   "worst_line": 3.412359123981078,
+   "worst_text_where": "flowfield/Field, port: button.seg \"Full\"",
+   "worst_line_where": "flowfield/Field, port: select#in-cfd-instant.text-field \"Start of the burn (0.00523 s)H\"",
+   "tabs": [
+    "flowfield/Field, port",
+    "flowfield/Field, body",
+    "flowfield/Drag table",
+    "solid/Port flow",
+    "aero/Sweeps"
+   ],
+   "fails": []
+  },
+  "light": {
+   "samples": 544,
+   "lines": 27,
+   "worst_text": 5.168555560022562,
+   "worst_line": 3.329562845734628,
+   "worst_text_where": "flowfield/Field, port: button.seg \"Full\"",
+   "worst_line_where": "aero/Sweeps: input#aero-sweep-start.num-field \"\"",
+   "tabs": [
+    "flowfield/Field, port",
+    "flowfield/Field, body",
+    "flowfield/Drag table",
+    "solid/Port flow",
+    "aero/Sweeps"
+   ],
+   "fails": []
+  },
+  "hc-dark": {
+   "samples": 545,
+   "lines": 26,
+   "worst_text": 7.998433220198195,
+   "worst_line": 19.79814571052481,
+   "worst_text_where": "flowfield/Field, port: button.seg \"Full\"",
+   "worst_line_where": "flowfield/Field, port: select#in-cfd-instant.text-field \"Start of the burn (0.00523 s)H\"",
+   "tabs": [
+    "flowfield/Field, port",
+    "flowfield/Field, body",
+    "flowfield/Drag table",
+    "solid/Port flow",
+    "aero/Sweeps"
+   ],
+   "fails": []
+  },
+  "hc-light": {
+   "samples": 547,
+   "lines": 26,
+   "worst_text": 6.628103938980884,
+   "worst_line": 21,
+   "worst_text_where": "flowfield/Field, port: span \"Solved\"",
+   "worst_line_where": "flowfield/Field, port: select#in-cfd-instant.text-field \"Start of the burn (0.00523 s)H\"",
+   "tabs": [
+    "flowfield/Field, port",
+    "flowfield/Field, body",
+    "flowfield/Drag table",
+    "solid/Port flow",
+    "aero/Sweeps"
+   ],
+   "fails": []
+  }
+ },
+ "keyboard": {
+  "tabs": {
+   "flowfield/Field, port": {
+    "focusable": 61,
+    "reached": 61,
+    "missed": []
+   },
+   "flowfield/Field, body": {
+    "focusable": 55,
+    "reached": 55,
+    "missed": []
+   },
+   "flowfield/Drag table": {
+    "focusable": 26,
+    "reached": 26,
+    "missed": []
+   },
+   "solid/Port flow": {
+    "focusable": 106,
+    "reached": 106,
+    "missed": []
+   },
+   "aero/Sweeps": {
+    "focusable": 29,
+    "reached": 29,
+    "missed": []
+   }
+  }
+ },
+ "screenshots": [
+  "T29_nothing_yet.png",
+  "T29_port_inputs.png",
+  "T29_body_inputs.png",
+  "T29_port_running.png",
+  "T29_sweep_running.png",
+  "T29_sweep_stopped.png",
+  "T29_port_field.png",
+  "T29_port_probe.png",
+  "T29_port_lines.png",
+  "T29_port_line_probe.png",
+  "T29_port_imperial.png",
+  "T29_port_residuals.png",
+  "T29_body_field.png",
+  "T29_pressure_along_body.png",
+  "T29_aero_before.png",
+  "T29_drag_table.png",
+  "T29_drag_by_part.png",
+  "T29_sent.png",
+  "T29_aero_curve.png",
+  "T29_used_by_the_flight.png",
+  "T29_aero_other_shape.png",
+  "T29_port_tab.png",
+  "T29_port_tab_running.png",
+  "T29_port_in_studio.png",
+  "T29_export_port.png",
+  "T29_saved_picture_port.png",
+  "T29_export_body.png",
+  "T29_saved_picture_body.png",
+  "T29_light_flowfield_field_port.png",
+  "T29_light_flowfield_field_body.png",
+  "T29_light_flowfield_drag_table.png",
+  "T29_light_solid_port_flow.png",
+  "T29_light_aero_sweeps.png",
+  "T29_hc-dark_flowfield_field_port.png",
+  "T29_hc-dark_flowfield_field_body.png",
+  "T29_hc-dark_flowfield_drag_table.png"
+ ],
+ "notes": [],
+ "inputs": {
+  "code_hash": "16f45c4c97bd021fd63e5391679d1656e19e5caa7fe1e0c9d39e8398e8d7d706"
+ },
+ "scale": {
+  "port": {
+   "px_per_m": 1803.9515310908766,
+   "rows": [
+    {
+     "what": "length of the last segment",
+     "size_m": 0.06574999742427552,
+     "drawn_px": 118.60980852274304
+    },
+    {
+     "what": "thickness of its web",
+     "size_m": 0.005374998712137723,
+     "drawn_px": 9.696237156372348
+    },
+    {
+     "what": "distance of the first and the last segment",
+     "size_m": 0.24395999999999995,
+     "drawn_px": 440.09201552493016
+    },
+    {
+     "what": "radius of the throat",
+     "size_m": 0.005900819648165984,
+     "drawn_px": 10.644792639000144
+    },
+    {
+     "what": "radius of the chamber",
+     "size_m": 0.022,
+     "drawn_px": 39.686933683999285
+    }
+   ],
+   "probes": [
+    {
+     "what": "Mach number at x -64.2 mm, r 8.3 mm",
+     "page": 0.09528317302465439,
+     "engine": 0.09528317399946813
+    },
+    {
+     "what": "Mach number at x -31.3 mm, r 5.0 mm",
+     "page": 0.11396484822034836,
+     "engine": 0.11396485112320394
+    },
+    {
+     "what": "Mach number at x -0.1 mm, r 2.4 mm",
+     "page": 0.895912766456604,
+     "engine": 0.895912741658516
+    },
+    {
+     "what": "Mach number at x -226.8 mm, r 8.3 mm",
+     "page": 0.04026462882757187,
+     "engine": 0.040264627529601686
+    }
+   ]
+  },
+  "body": {
+   "px_per_m": 288.08799277087456,
+   "rows": [
+    {
+     "what": "length of the nose to the full width",
+     "size_m": 0.379999999995,
+     "drawn_px": 109.4734372514919
+    },
+    {
+     "what": "length of the rocket",
+     "size_m": 1.6800000000000002,
+     "drawn_px": 483.9878278550693
+    },
+    {
+     "what": "radius of the rocket",
+     "size_m": 0.03849999999999505,
+     "drawn_px": 11.09138772167725
+    }
+   ],
+   "probes": [
+    {
+     "what": "Mach number at x 420.0 mm, r 92.4 mm",
+     "page": 2.01703143119812,
+     "engine": 2.0170315393343428
+    },
+    {
+     "what": "Mach number at x 1008.0 mm, r 69.3 mm",
+     "page": 2.0034189224243164,
+     "engine": 2.003418924610376
+    },
+    {
+     "what": "Mach number at x 84.0 mm, r 53.9 mm",
+     "page": 1.9463027715682983,
+     "engine": 1.946302729877855
+    },
+    {
+     "what": "Mach number at x 1512.0 mm, r 154.0 mm",
+     "page": 2.001126527786255,
+     "engine": 2.001126613682286
+    }
+   ]
+  }
+ },
+ "adapter": "microsoft warp",
+ "while_running": {
+  "switch_ms": [
+   39.300000000046566,
+   39.300000000046566,
+   56.70000000006985,
+   54.5,
+   54.300000000046566,
+   34.09999999997672,
+   55.60000000009313,
+   38,
+   39.5,
+   38.59999999997672,
+   35.59999999997672,
+   23.900000000023283
+  ]
+ },
+ "windows": {
+  "1280x720": {
+   "flowfield/Field, port": {
+    "sideways_px": 0,
+    "cut_off": []
+   },
+   "flowfield/Field, body": {
+    "sideways_px": 0,
+    "cut_off": []
+   },
+   "flowfield/Drag table": {
+    "sideways_px": 0,
+    "cut_off": []
+   },
+   "solid/Port flow": {
+    "sideways_px": 0,
+    "cut_off": []
+   },
+   "aero/Sweeps": {
+    "sideways_px": 0,
+    "cut_off": []
+   }
+  },
+  "1536x864": {
+   "flowfield/Field, port": {
+    "sideways_px": 0,
+    "cut_off": []
+   },
+   "flowfield/Field, body": {
+    "sideways_px": 0,
+    "cut_off": []
+   },
+   "flowfield/Drag table": {
+    "sideways_px": 0,
+    "cut_off": []
+   },
+   "solid/Port flow": {
+    "sideways_px": 0,
+    "cut_off": []
+   },
+   "aero/Sweeps": {
+    "sideways_px": 0,
+    "cut_off": []
+   }
+  },
+  "1920x1080": {
+   "flowfield/Field, port": {
+    "sideways_px": 0,
+    "cut_off": []
+   },
+   "flowfield/Field, body": {
+    "sideways_px": 0,
+    "cut_off": []
+   },
+   "flowfield/Drag table": {
+    "sideways_px": 0,
+    "cut_off": []
+   },
+   "solid/Port flow": {
+    "sideways_px": 0,
+    "cut_off": []
+   },
+   "aero/Sweeps": {
+    "sideways_px": 0,
+    "cut_off": []
+   }
+  }
+ },
+ "stray_words": 0,
+ "strays": [],
+ "all_console_errors": [],
+ "console_errors": 0,
+ "external_requests": 0,
+ "external_urls": [],
+ "ci": {
+  "run_id": "52977499965",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "37d9888c870a05b3bb7771b98f70073b0283b199",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 26 Model 2 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
