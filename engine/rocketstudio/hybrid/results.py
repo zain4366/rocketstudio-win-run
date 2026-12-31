@@ -58,10 +58,11 @@ def build(sim: Mapping[str, Any], d: Mapping[str, Any]) -> tuple[dict[str, Any],
     # fuel remaining and propellant mass for the motor files
     fuel0 = m.rho_f * math.pi * (m.R_out ** 2 - m.R0 ** 2) * m.L
     ox0 = _ox_loaded(feed)
+    ox_start = ox0 if ox0 is not None else recs[-1]["oxidizer_delivered_kg"]          # a regulated feed without a bottle: what the burn draws
     for r in recs:
         fuel_left = m.rho_f * math.pi * (m.R_out ** 2 - (0.5 * r["port_diameter_m"]) ** 2) * m.L
         ox_left = r["m_oxidizer_kg"] if r["m_oxidizer_kg"] is not None and math.isfinite(r["m_oxidizer_kg"]) \
-            else max(ox0 - r["oxidizer_delivered_kg"], 0.0)
+            else max(ox_start - r["oxidizer_delivered_kg"], 0.0)
         r["propellant_mass_kg"] = max(fuel_left, 0.0) + max(ox_left, 0.0)
     thrust = [r["thrust_amb_N"] for r in recs]
     it = _trapz(t, thrust)
@@ -141,7 +142,7 @@ def build(sim: Mapping[str, Any], d: Mapping[str, Any]) -> tuple[dict[str, Any],
     for f in flags:
         if f["raised"]:
             warnings.append(f"{f['id']} ({hazards.LABEL}): {f['condition']}; {f['detail']}")
-    hw = _hardware(d, m, (ox0 or 0.0) + fuel0)
+    hw = _hardware(d, m, ox_start + fuel0)
     badge = cr.OUTSIDE if tr.outside else cr.VERIFIED
     law_ox = m.law["oxidizer"] == getattr(feed, "oxidizer", m.law["oxidizer"])
     if not law_ox:

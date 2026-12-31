@@ -1,0 +1,101 @@
+{
+ "cases": {
+  "hybrid-gox-htpb-regulated": {
+   "file": "8142950e99e0034a4be8d049efd9e2e21fd277d2b1696e7d547dc6e2b185882b",
+   "input_hash": "7dc2eca7dc144cce11267eb503050b4acfcbfa90ce9b9afe72a2da2935157e29"
+  },
+  "hybrid-n2o-htpb-blowdown": {
+   "file": "e385b06754104c5f6c09cd54d3ca0555018b4d2b9d588a690d800a3c817990db",
+   "input_hash": "180d9145037c49c6489470192416fd05eede56a0dc31c40c0a75c6d492f0242a"
+  },
+  "hybrid: constant": {
+   "result": "546c6c4886185878eebcf5c9e0c6dce4285aec6f1bfdb002335258a2467d799a"
+  },
+  "hybrid: gox_regulated": {
+   "result": "a93b3e7743e31d1abe1b1ed4859fd0031a61807e0c3d37e50656e1e72abc6748"
+  },
+  "hybrid: n2o_blowdown": {
+   "result": "aeca9cf64960ff0ea9ff89cd85aeb2bdfb62d564c8f9a38f0dd97da01e4180c0"
+  },
+  "hybrid: n2o_pressurant": {
+   "result": "1b98420851a1299630025c06a0a183bafc31f68e885e488d5e10233bd9d26e38"
+  },
+  "knsb-dual-deploy": {
+   "file": "221e6aea5819b97e552bac1caa4d4afdd498e30b96aec3f23c0e24f2427b9485",
+   "input_hash": "d6778f8752f5a4ec04c7bf2169426e856f0ff006c4994407555d6dd0800bd2c1"
+  },
+  "l1-generic-h": {
+   "file": "94cc91af86cbc5efca49b6e01eee74d7f59516f66abdba16f7502a1d0c07abaf",
+   "input_hash": "d0a72db707a4ebe9df6b803d842e25d39ed655e7aec8fa25fc1847234ff510a5"
+  },
+  "l2-generic-j": {
+   "file": "735227983de04173d4c44735a0d81b4903bdb3e44a3b9d52f169b1e4081bc01d",
+   "input_hash": "56b3c517fd5d34f2b3a08f1d9a060f07bc32b2d15db540977a5cfb6c4d6a98ac"
+  },
+  "l3-generic-m": {
+   "file": "4181821ad04bb77c59f7ffbbc68f9cbf00f51c0cb40daf9a50b6b0b5390bbdb6",
+   "input_hash": "de164b44a6ea9179af3caf8c5b6ca26f3ea133f2b11d65c169a3e8d7948546b5"
+  },
+  "liquid: expander": {
+   "result": "894a2225c4708dd1b2a13d8a5db465fafe3a9297e84ae70e3b6c9e983ef4ec9d"
+  },
+  "liquid: gas_generator": {
+   "result": "bb35c23cda4db2bd40a738d253f7e1231362f8f74d2f3418dd8ca70c8b0d58a6"
+  },
+  "liquid: pressure_fed": {
+   "result": "dcd27171779d1bcc3d844d5ffa94a2d253025dcd174b7f293bdebb4bb1402944"
+  },
+  "liquid: storable": {
+   "result": "ccac306c9b22f4e706dd9ecac2c97ee47a3f5f3277446325b9bf473099f6e1f1"
+  },
+  "nozzle: bell, liquid engine": {
+   "result": "5207994c7b53a32ca50153f983cb63e822532ac01407e6bf13eb78c8212e6bfc"
+  },
+  "nozzle: bell, own geometry": {
+   "result": "4f512b2e7ade3bfe6fb79753533914e3edf9018ca8fcd8bc82d82967fd640453"
+  },
+  "nozzle: bell, solid motor": {
+   "result": "d306b4d4f8d7570ae3506fece2d10365393a77c05d09ef5fa809ab70121a64a0"
+  },
+  "nozzle: conical, liquid engine": {
+   "result": "636f21989bf101617e86712771f5f65ae29878881fa8176c7aa6fa7ac30883b7"
+  },
+  "nozzle: conical, own geometry": {
+   "result": "f11720ea66b5ce753539386c110c1b132fa3506db11dfe507a4125a136241fc7"
+  },
+  "nozzle: conical, solid motor": {
+   "result": "d0322d45edf13cd987ba81d8c457ca5104c40a01ee6fcb2904ee99a349d379fb"
+  },
+  "rocketpy-valetudo": {
+   "file": "7580faac02921c858b933fe23a0c8fbc2f96a50e40e495d937aa7aee20efd5b9",
+   "input_hash": "caa1b90bb168d49c1ca62a02d1e8133a5d9d8d34082a1a06a0f8c56ccd14f4fb"
+  },
+  "solid: BATES x3": {
+   "result": "5a0fb1c64e60aa7530761862890c6d670980150094d6f054e1abff6fbbb7ffc2"
+  },
+  "solid: End burner": {
+   "result": "288c07f7bc688005cede92e83bd659401e99edfeb7e4f8bb52b7821f774c48fb"
+  },
+  "solid: Finocyl": {
+   "result": "c4cee021f9b1eec0474ec68db105121b1631dff9894f8883c4264e5a3b185809"
+  },
+  "solid: Moon": {
+   "result": "332274db665441a0addae6f3556810758fa83541b647f26375bf41c7889b5644"
+  },
+  "solid: Rod and tube": {
+   "result": "1e808b90a02c8dd2066f22df91a96a686ccb22ee2340ede2578f6a014f6a60e6"
+  },
+  "solid: Star": {
+   "result": "85bddcebd3ff9fe40a5a1a3479db9f01511a0b44c5d1a913b4dfd3d60916bbd0"
+  },
+  "solid: Tubular": {
+   "result": "492fb31c4c7a65c09280ff47a03322071ee7f7d9f5b6348c400e2a079557441c"
+  },
+  "three-stage-model": {
+   "file": "a4f6713243a11fe9e38b32b5b98cca085f56c0db1368d3f5eab2c312657999d5",
+   "input_hash": "47005d4ad162e1b545feeb1a37271093cf6731e65b057fe644ca183cdc5f01ff"
+  }
+ },
+ "commit": "5091d2fa850e8fba06741226be55647591c5d92a",
+ "system": "Linux x86_64"
+}

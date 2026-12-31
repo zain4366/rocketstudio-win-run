@@ -191,35 +191,14 @@ export function flightExtras(ctx) {
       h("p.muted.small", "Names: t, altitude, altitude_asl, vz, speed, mach, dynamic_pressure, deployment, apogee (predicted), and the units m, s, Pa.")];
   }
 
-  const SENSORS = [["accelerometer", "Accelerometer", "m/s²"], ["gyroscope", "Gyroscope", "rad/s"], ["barometer", "Barometer", "Pa"], ["gnss", "GNSS", "m"]];
-
-  function sensorConfig() {
-    const given = (ctx.st().inputs || {}).avionics || {}, D = ctx.x().defaults.avionics;
-    return { ...D, ...given, ...Object.fromEntries(SENSORS.map(([k]) => [k, { ...D[k], ...(given[k] || {}) }])) };
-  }
-
   /** FLT-21: the sensors of the exported file; the settings are the project's, the export flies the solved flight again. */
   function openSensors(anchorHost) {
-    const c = sensorConfig(), given = JSON.parse(JSON.stringify((ctx.st().inputs || {}).avionics || {}));
-    const set = (k, f, v) => { if (k) given[k] = { ...(given[k] || {}), [f]: v }; else given[f] = v; };
-    const cell = (k, f, lab, lo, hi) => {
-      const i = h("input.num-field", { type: "text", inputmode: "decimal", id: `fl-av-${k}-${f}`, value: String(c[k][f]), "aria-label": lab });
-      i.addEventListener("change", () => { const v = Number(i.value.replace(",", ".")); if (i.value.trim() !== "" && v >= lo && v <= hi) { set(k, f, v); i.removeAttribute("aria-invalid"); } else { i.setAttribute("aria-invalid", "true"); toast("error", `${lab}: enter ${lo} to ${hi}`); } });
-      return h("td", i);
-    };
-    const rows = SENSORS.map(([k, t, u]) => h("tr", h("th", { scope: "row" }, check(t, `fl-av-${k}-on`, c[k].enabled, (v) => set(k, "enabled", v))), cell(k, "rate_hz", `${t} rate, Hz`, 0.1, k === "gnss" ? 100 : 2000), cell(k, "noise_sd", `${t} noise, ${u}`, 0, 100000),
-      cell(k, "bias", `${t} offset, ${u}`, -100000, 100000), cell(k, "resolution", `${t} resolution, ${u}`, 0, 10000), h("td.muted", u)));
-    const seed = h("input.num-field", { type: "text", inputmode: "numeric", id: "fl-av-seed", value: String(c.seed), "aria-label": "Noise seed" });
-    seed.addEventListener("change", () => { const v = Number(seed.value); if (Number.isInteger(v) && v >= 0 && v < 2 ** 31) set(null, "seed", v); else seed.value = String(c.seed); });
-    const go = async () => {
-      if (JSON.stringify(given) !== JSON.stringify((ctx.st().inputs || {}).avionics || {})) { if (!await ctx.putInputs({ avionics: given }, "Export sensors changed")) return; }
-      const hd = await runJob(anchorHost, { kind: "flight.avionics", params: {}, label: "Sensor data" });
-      if (hd && hd.state === "done" && hd.result) anchorHost.replaceChildren(h("p.small.ok-text", { id: "fl-avionics-saved", dataset: { rows: String(hd.result.rows), path: hd.result.path || "" } }, `Saved ${hd.result.rows} rows to ${hd.result.path}.`), ...(hd.result.notes || []).map((n) => h("p.small.muted", n)));
-    };
-    modal({ title: "Sensor data of this flight", wide: true, body: [h("p", "Flies the solved flight again with these sensors on board and writes what they would have logged as a CSV file: to test flight software, or to try a log reader."),
-      h("table.mapping-table", { id: "fl-av-table" }, h("thead", h("tr", ["Sensor", "Rate (Hz)", "Noise (standard deviation)", "Offset", "Resolution", "Unit"].map((t) => h("th", { scope: "col" }, t)))), h("tbody", rows)),
-      h("div.field.inline", h("label.field-label", { for: "fl-av-seed" }, "Noise seed (same seed, same file)"), seed)],
-    actions: [{ label: "Cancel" }, { label: "Save CSV", primary: true, onClick: go }] });
+    sensorsDialog({ title: "Sensor data of this flight", text: "Flies the solved flight again with these sensors on board and writes what they would have logged as a CSV file: to test flight software, or to try a log reader.", action: "Save CSV",
+      defaults: ctx.x().defaults.avionics, inputs: ctx.st().inputs || {}, onGo: async (given, changed) => {
+        if (changed && !await ctx.putInputs({ avionics: given }, "Export sensors changed")) return;
+        const hd = await runJob(anchorHost, { kind: "flight.avionics", params: {}, label: "Sensor data" });
+        if (hd && hd.state === "done" && hd.result) anchorHost.replaceChildren(h("p.small.ok-text", { id: "fl-avionics-saved", dataset: { rows: String(hd.result.rows), path: hd.result.path || "" } }, `Saved ${hd.result.rows} rows to ${hd.result.path}.`), ...(hd.result.notes || []).map((n) => h("p.small.muted", n)));
+      } });
   }
 
   function render() {
@@ -228,6 +207,28 @@ export function flightExtras(ctx) {
   }
 
   return { host, render, openSensors, download, apply };
+}
+
+const SENSORS = [["accelerometer", "Accelerometer", "m/s²"], ["gyroscope", "Gyroscope", "rad/s"], ["barometer", "Barometer", "Pa"], ["gnss", "GNSS", "m"]];
+
+/** The sensors on board (FLT-21): the Flight page's export and the bench's stream (T30a) have the same ones. onGo(given, changed): the settings to store, and whether they are other than before. */
+export function sensorsDialog({ title, text, action, defaults, inputs, onGo }) {
+  const was = inputs.avionics || {}, given = JSON.parse(JSON.stringify(was));
+  const c = { ...defaults, ...was, ...Object.fromEntries(SENSORS.map(([k]) => [k, { ...defaults[k], ...(was[k] || {}) }])) };
+  const set = (k, f, v) => { if (k) given[k] = { ...(given[k] || {}), [f]: v }; else given[f] = v; };
+  const cell = (k, f, lab, lo, hi) => {
+    const i = h("input.num-field", { type: "text", inputmode: "decimal", id: `fl-av-${k}-${f}`, value: String(c[k][f]), "aria-label": lab });
+    i.addEventListener("change", () => { const v = Number(i.value.replace(",", ".")); if (i.value.trim() !== "" && v >= lo && v <= hi) { set(k, f, v); i.removeAttribute("aria-invalid"); } else { i.setAttribute("aria-invalid", "true"); toast("error", `${lab}: enter ${lo} to ${hi}`); } });
+    return h("td", i);
+  };
+  const rows = SENSORS.map(([k, t, u]) => h("tr", h("th", { scope: "row" }, check(t, `fl-av-${k}-on`, c[k].enabled, (v) => set(k, "enabled", v))), cell(k, "rate_hz", `${t} rate, Hz`, 0.1, k === "gnss" ? 100 : 2000), cell(k, "noise_sd", `${t} noise, ${u}`, 0, 100000),
+    cell(k, "bias", `${t} offset, ${u}`, -100000, 100000), cell(k, "resolution", `${t} resolution, ${u}`, 0, 10000), h("td.muted", u)));
+  const seed = h("input.num-field", { type: "text", inputmode: "numeric", id: "fl-av-seed", value: String(c.seed), "aria-label": "Noise seed" });
+  seed.addEventListener("change", () => { const v = Number(seed.value); if (Number.isInteger(v) && v >= 0 && v < 2 ** 31) set(null, "seed", v); else seed.value = String(c.seed); });
+  modal({ title, wide: true, body: [h("p", text),
+    h("table.mapping-table", { id: "fl-av-table" }, h("thead", h("tr", ["Sensor", "Rate (Hz)", "Noise (standard deviation)", "Offset", "Resolution", "Unit"].map((t) => h("th", { scope: "col" }, t)))), h("tbody", rows)),
+    h("div.field.inline", h("label.field-label", { for: "fl-av-seed" }, "Noise seed (same seed, same file)"), seed)],
+  actions: [{ label: "Cancel" }, { label: action, primary: true, onClick: () => onGo(given, JSON.stringify(given) !== JSON.stringify(was)) }] });
 }
 
 /** FLT-05: what separated, lit and came down, as a table under the events (staged flights only). */

@@ -239,13 +239,19 @@ def cluster_places(sc: Any, body: dict) -> dict:
 
 # ----------------------------------------------------------------------------- budgets, parts, checklist, log
 
+def _engine(sc: Any) -> dict | None:
+    """LIQ-16 (T26): the solved liquid engine, for the mass budget."""
+    r = sc.session.module("liquid").get("result") or {}
+    return r.get("values") if r.get("status") == "solved" else None
+
+
 def build_state(sc: Any) -> dict:
     from ..design import build as B
     from . import t13
     d = t13._design(sc)
     stored = sc.session.build()
     _, lim = _limits(sc)
-    out = B.state(d, t13._ml_values(sc), stored, lim, _launch(sc))
+    out = B.state(d, t13._ml_values(sc), stored, lim, _launch(sc), _engine(sc))
     out["revision"] = sc.session.status()["revision"]
     out["subsystem_of"] = B.assigned(d, stored)
     return _clean(out)
@@ -271,7 +277,7 @@ def build_record(sc: Any, body: dict) -> dict:
     d = t13._design(sc)
     old = sc.session.build()
     _, lim = _limits(sc)
-    it = B.record(d, t13._ml_values(sc), old, lim, _launch(sc), r.date, r.name)
+    it = B.record(d, t13._ml_values(sc), old, lim, _launch(sc), r.date, r.name, _engine(sc))
     try:
         new = B.merged(old, {"iterations": [*(old.get("iterations") or []), it]}, d)
     except B.BuildError as exc:

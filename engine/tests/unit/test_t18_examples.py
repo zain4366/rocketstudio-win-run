@@ -16,8 +16,8 @@ IDS = {"knsb-dual-deploy", "l1-generic-h", "l2-generic-j", "l3-generic-m", "rock
 
 
 def test_index_lists_the_five_examples():
-    # T20 adds the hybrid examples (verify_T20 S1), T23 the three-stage one (verify_T23 X2)
-    xs = [x for x in examples.listing() if not x["id"].startswith("hybrid-") and x["id"] != "three-stage-model"]
+    # T20 adds the hybrid examples (verify_T20 S1), T23 the three-stage one (verify_T23 X2), T27 the liquid engines (verify_T27 E1)
+    xs = [x for x in examples.listing() if not x["id"].startswith(("hybrid-", "liquid-")) and x["id"] != "three-stage-model"]
     assert {x["id"] for x in xs} == IDS
     for x in xs:
         assert x["title"] and x["description"] and x["difficulty"] in ("beginner", "intermediate", "advanced")

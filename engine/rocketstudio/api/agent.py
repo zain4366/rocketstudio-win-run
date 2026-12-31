@@ -50,6 +50,7 @@ class _OnDesk:
     def __init__(self, sc: Any, desk: Any):
         self._sc, self.session = sc, desk.session
         self.mc_live = self.mc_pool = None                         # its own Monte Carlo workers: a run of the user's on the app's is not disturbed
+        self.opt_live = self.opt_worker = None                     # T30: and its own optimiser
 
     def __getattr__(self, name: str) -> Any:
         return getattr(self._sc, name)
@@ -142,11 +143,12 @@ class Agent:
     def solve(self, desk: Any, module: str) -> list[dict]:
         """On the app's own engines, as a job of the page's does it (NASA CEA never runs in this process: ADR-002 finding 6)."""
         from ..core.modules import Registry
+        from . import t30
         from .t16 import stop
         from .ui_routes import make_solve_job
         reg = Registry.default()
         if module == "all":
-            todo = [m for m in reg.topo_order(desk.session.document_copy()) if m in reg and reg.get(m).solver is not None]
+            todo = [m for m in reg.topo_order(desk.session.document_copy()) if m in reg and reg.get(m).solver is not None and not reg.get(m).manual]
         else:
             desk.session.check_solvable(module)
             todo = [module]
@@ -160,6 +162,7 @@ class Agent:
             finally:
                 self.hooks.clear()
                 stop(here)
+                t30.stop(here)
         return out
 
     def study(self, desk: Any, cases: list[dict], results: list[str] | None) -> dict:

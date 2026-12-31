@@ -1,0 +1,50 @@
+{
+ "case": "V-OPT-02",
+ "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-31T12:24:29.833Z",
+ "tolerance_rel": 0.001,
+ "engines": {},
+ "points": [
+  {
+   "key": "H2(L) 1 atm",
+   "values": {
+    "of": 4.0527330344893615,
+    "exhaust_velocity_m_s": 3816.4551139583027
+   }
+  },
+  {
+   "key": "CH4(L) 1 atm",
+   "values": {
+    "of": 3.1932914632942824,
+    "exhaust_velocity_m_s": 3031.875241129564
+   }
+  },
+  {
+   "key": "RP-1 1 atm",
+   "values": {
+    "of": 2.5694575355476257,
+    "exhaust_velocity_m_s": 2938.3000196209464
+   }
+  },
+  {
+   "key": "H2(L) vacuum",
+   "values": {
+    "of": 4.727153976058968,
+    "exhaust_velocity_m_s": 4462.837265391322
+   }
+  },
+  {
+   "key": "CH4(L) vacuum",
+   "values": {
+    "of": 3.4133169984359553,
+    "exhaust_velocity_m_s": 3614.284030249608
+   }
+  },
+  {
+   "key": "RP-1 vacuum",
+   "values": {
+    "of": 2.7547912423754606,
+    "exhaust_velocity_m_s": 3507.8028829107398
+   }
+  }
+ ]
+}

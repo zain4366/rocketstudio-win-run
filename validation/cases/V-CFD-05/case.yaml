@@ -1,0 +1,19 @@
+{
+ "id": "V-CFD-05",
+ "title": "Exit of a nozzle against one-dimensional isentropic flow",
+ "kind": "cfd_quasi_1d",
+ "reference_status": "available",
+ "reference": "Ames Research Staff, NACA Report 1135 (1953), equation (80): area ratio",
+ "tolerance": {
+  "mach": 0.01,
+  "cd": 0.005,
+  "mass_balance": 0.005,
+  "source": "PLAN 8.10, tolerances of T4, frozen at G1"
+ },
+ "data": {
+  "gamma": 1.4,
+  "inlet_area": 2.0,
+  "exit_area": 3.0,
+  "cells": 200
+ }
+}
