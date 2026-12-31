@@ -1,0 +1,20 @@
+node: C:\Program Files\nodejs\node.exe; playwright-core: D:\a\_temp\node\node_modules\playwright-core
+== e2e_e2e_T27 ==  (powershell -NoProfile -ExecutionPolicy Bypass -File D:\a\rocketstudio-win-run\rocketstudio-win-run\tools\t6\launch_T6.ps1 -Mode e2e -Port 9333 -Script D:\a\rocketstudio-win-run\rocketstudio-win-run\tools\t27\e2e_T27.cjs -OutDir D:\a\rocketstudio-win-run\rocketstudio-win-run\results\T27)
+launch_T6 e2e: app pid 3464, CDP port 9333
+10:48:00 -- switch
+10:48:33 -- inputs
+10:49:09 -- define
+10:49:16 -- tabs
+10:49:30 -- cycle
+10:49:47 -- nozzle
+10:50:07 -- examples
+10:50:19 -- windows
+10:50:49 -- contrast
+10:51:02 contrast dark: 1029 texts, worst text 5.21 (liquid/Define: button.seg "Full"), worst line 3.41 (liquid/Injector: select#in-liquid-injector-oxidizer-by.text-field "DropHolesArea")
+10:51:14 contrast light: 1029 texts, worst text 5.17 (liquid/Define: button.seg "Full"), worst line 3.47 (nozzle/Export: button#noz-export-dxf.btn.small "Nozzle contour (DXF)")
+10:51:25 contrast hc-dark: 1029 texts, worst text 8.00 (liquid/Define: button.seg "Full"), worst line 7.02 (liquid/Injector: button.seg "Like doublet")
+10:51:36 contrast hc-light: 1029 texts, worst text 6.63 (liquid/Define: span "Solved"), worst line 7.35 (liquid/Injector: button.seg "Like doublet")
+10:51:36 -- keyboard
+10:51:50 e2e_T27: 94 assertions, 0 failed; features failed: none; 0 console errors, 0 stray words, 0 external requests
+launch_T6 e2e: node exit 0, 15 app processes seen
+run_T6 e2e: done
