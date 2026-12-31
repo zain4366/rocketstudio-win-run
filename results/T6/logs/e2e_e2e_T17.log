@@ -1,0 +1,28 @@
+launch_T6 e2e: app pid 3048, CDP port 9333
+23:13:19 page switch reports: first 28.3 ms, later 27.4, 28.5, 28.9, 29.6
+23:13:22 page switch certification: first 28.0 ms, later 23.9, 27.2, 26.7, 27.3
+23:13:25 page switch flight-card: first 31.0 ms, later 28.3, 26.3, 13.9, 26.7
+23:13:28 page switch simple: first 27.6 ms, later 28.5, 27.5, 11.9, 26.6
+23:13:30 page switch explorer: first 28.2 ms, later 27.7, 27.9, 26.2, 26.6
+23:13:33 page switch help: first 65.2 ms, later 27.0, 28.0, 27.4, 26.4
+23:13:41 project: flight done, recovery done, solid done, nozzle done
+23:13:55 monte carlo 40 runs: done
+23:13:57 propellants: done
+23:14:09 show calculation propellants: 10 cards, 0 not right
+23:14:15 show calculation solid: 6 cards, 0 not right
+23:14:20 show calculation nozzle: 6 cards, 0 not right
+23:14:24 show calculation motor-library: 4 cards, 0 not right
+23:14:30 show calculation designer: 8 cards, 0 not right
+23:14:34 show calculation aero: 4 cards, 0 not right
+23:14:37 show calculation structures: 1 cards, 0 not right
+23:14:43 show calculation flight: 8 cards, 0 not right
+23:14:48 show calculation monte-carlo: 5 cards, 0 not right
+23:14:53 show calculation flight-card: 5 cards, 0 not right
+23:14:56 show calculation certification: 3 cards, 0 not right
+23:16:06 report solid_motor: 81 numbers, 6 module-page refs
+23:16:48 report flight: 93 numbers, 8 module-page refs
+23:18:01 report design_review: 114 numbers, 15 module-page refs
+23:18:38 report flight_card: 28 numbers, 8 module-page refs
+23:20:51 report design_diff: 73 numbers, 24 module-page refs
+23:22:13 e2e_T17: 38 screenshots, 48 assertions, 0 failed; 0 console errors
+launch_T6 e2e: node exit 0, 18 app processes seen

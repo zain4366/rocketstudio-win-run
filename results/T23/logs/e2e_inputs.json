@@ -1,0 +1,50 @@
+{
+ "code_hash": "f66880ea39ed8e28c27029e185d84fe92fc0400615b3bc5910d049d378f55a11",
+ "log_id": "raven-ndrt",
+ "maker": "Featherweight",
+ "max_height_m": 1320.3570240000001,
+ "rows": 1819,
+ "log": "build/T23_e2e/log.csv",
+ "no_header": "build/T23_e2e/log_no_header.csv",
+ "mapping": {
+  "columns": [
+   {
+    "index": 0,
+    "quantity": "time",
+    "unit": "s"
+   },
+   {
+    "index": 3,
+    "quantity": "time",
+    "unit": "s"
+   },
+   {
+    "index": 1,
+    "quantity": "accel_axial_m_s2",
+    "unit": "g",
+    "time": 0
+   },
+   {
+    "index": 4,
+    "quantity": "height_m",
+    "unit": "ft",
+    "time": 3
+   }
+  ],
+  "maker": "Featherweight"
+ },
+ "example": "three-stage-model",
+ "note": "a real altimeter log, MIT",
+ "ci": {
+  "run_id": "53048841279",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "8511b92b4054d803d55cc3793261d25356e89496",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "Intel64 Family 6 Model 207 Stepping 2, GenuineIntel",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
