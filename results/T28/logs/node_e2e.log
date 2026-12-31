@@ -1,0 +1,16 @@
+23:12:59 -- switch
+23:13:19 page switch: flowfield/Field 43 then 82 ms, flowfield/Residuals 17 then 58 ms, flowfield/Export 12 then 38 ms
+23:13:19 -- inputs
+23:13:45 -- run
+23:14:19 -- field
+23:15:06 -- residuals
+23:15:12 -- export
+23:15:20 -- processor
+23:15:29 -- windows
+23:15:43 -- contrast
+23:15:48 contrast dark: 324 texts, worst text 5.21 (flowfield/Field: button.seg "Full"), worst line 3.44 (flowfield/Field: select#cfd-field.text-field "Mach numberStatic pressureDens")
+23:15:56 contrast light: 324 texts, worst text 5.17 (flowfield/Field: button.seg "Full"), worst line 3.47 (flowfield/Field: select#cfd-field.text-field "Mach numberStatic pressureDens")
+23:16:01 contrast hc-dark: 324 texts, worst text 8.00 (flowfield/Field: button.seg "Full"), worst line 19.89 (flowfield/Field: select#cfd-field.text-field "Mach numberStatic pressureDens")
+23:16:05 contrast hc-light: 324 texts, worst text 6.63 (flowfield/Field: span "Solved"), worst line 21.00 (flowfield/Field: select#cfd-field.text-field "Mach numberStatic pressureDens")
+23:16:06 -- keyboard
+23:16:13 e2e_T28: 106 assertions, 0 failed; features failed: none; 0 console errors, 0 stray words, 0 external requests
