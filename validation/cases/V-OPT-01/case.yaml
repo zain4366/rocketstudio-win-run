@@ -1,0 +1,19 @@
+{
+ "id": "V-OPT-01",
+ "title": "Constrained test problems with known optima (Hock and Schittkowski 35, 43, 71)",
+ "kind": "opt_problems",
+ "reference_status": "available",
+ "reference": "W. Hock and K. Schittkowski, Test Examples for Nonlinear Programming Codes, Lecture Notes in Economics and Mathematical Systems 187, Springer, 1981: problems 35, 43 and 71",
+ "tolerance": {
+  "gradient": 1e-05,
+  "derivative_free": 0.001,
+  "source": "PLAN 8.20, frozen at T30"
+ },
+ "data": {
+  "problems": [
+   {"name": "HS35", "optimum": 0.1111111111111111, "at": [1.3333333333333333, 0.7777777777777778, 0.4444444444444444], "start": [0.5, 0.5, 0.5], "min": [0.0, 0.0, 0.0], "max": [3.0, 3.0, 3.0]},
+   {"name": "HS43", "optimum": -44.0, "at": [0.0, 1.0, 2.0, -1.0], "start": [0.0, 0.0, 0.0, 0.0], "min": [-3.0, -3.0, -3.0, -3.0], "max": [3.0, 3.0, 3.0, 3.0]},
+   {"name": "HS71", "optimum": 17.0140173, "at": [1.0, 4.7429996, 3.8211500, 1.3794083], "start": [1.0, 5.0, 5.0, 1.0], "min": [1.0, 1.0, 1.0, 1.0], "max": [5.0, 5.0, 5.0, 5.0]}
+  ]
+ }
+}
