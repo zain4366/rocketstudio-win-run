@@ -1,0 +1,104 @@
+{
+ "task": "T17",
+ "mode": "app",
+ "date": "2026-12-31T23:15:43",
+ "seconds": 60,
+ "tour": "tools\\t17\\tour_T17.ps1",
+ "tour_exit": 0,
+ "network": {
+  "default_routes": 1
+ },
+ "packets_total": 5432,
+ "packets_non_loopback": 5417,
+ "etw_ok": true,
+ "etw_start_errors": [],
+ "etw_events_total": 2958,
+ "etw_network_events_total": 2360,
+ "etw_process_starts": 45,
+ "root_pid": 8532,
+ "app_pids": [
+  {
+   "pid": 2268,
+   "name": "msedgewebview2.exe"
+  },
+  {
+   "pid": 4348,
+   "name": "conhost.exe"
+  },
+  {
+   "pid": 5660,
+   "name": "conhost.exe"
+  },
+  {
+   "pid": 6280,
+   "name": "msedgewebview2.exe"
+  },
+  {
+   "pid": 6620,
+   "name": "rocketstudio-sidecar.exe"
+  },
+  {
+   "pid": 6668,
+   "name": "msedgewebview2.exe"
+  },
+  {
+   "pid": 7752,
+   "name": "msedgewebview2.exe"
+  },
+  {
+   "pid": 7764,
+   "name": "rocketstudio-sidecar.exe"
+  },
+  {
+   "pid": 7856,
+   "name": "rocketstudio-sidecar.exe"
+  },
+  {
+   "pid": 8532,
+   "name": "rocketstudio.exe"
+  },
+  {
+   "pid": 9108,
+   "name": "msedgewebview2.exe"
+  },
+  {
+   "pid": 9164,
+   "name": "conhost.exe"
+  },
+  {
+   "pid": 9228,
+   "name": "msedgewebview2.exe"
+  },
+  {
+   "pid": 9548,
+   "name": "msedgewebview2.exe"
+  }
+ ],
+ "app_pids_reused_by_others": [],
+ "app_events_loopback": 1433,
+ "app_events_non_loopback": 0,
+ "app_remote_addresses": [],
+ "app_dns_queries_non_local": 0,
+ "app_dns_names": [],
+ "app_events_excepted": 0,
+ "app_dns_excepted": 0,
+ "app_events_not_excepted": 0,
+ "app_dns_not_excepted": 0,
+ "exceptions_file": "shared/offline_exceptions.json",
+ "exceptions_applied": [],
+ "app_start_epoch_ms": 1798758872111,
+ "app_external_timeline": [],
+ "method": "ETW Kernel-Network/Kernel-Process/DNS-Client per process; pktmon whole machine as context",
+ "ci": {
+  "run_id": "53048841279",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "8511b92b4054d803d55cc3793261d25356e89496",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
