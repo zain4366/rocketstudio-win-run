@@ -1,0 +1,113 @@
+{
+ "source": "github-actions",
+ "run": "52964050437",
+ "commit": "f7d67c76fb7bab342d2a460b72075e40c148a500",
+ "job": "measure-28-27-26-5-9",
+ "system": "Windows-2025Server-10.0.26100-SP0",
+ "cpu": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+ "logical_cpus": 4,
+ "steps": [
+  {
+   "name": "venv",
+   "exit": 0,
+   "seconds": 3.9
+  },
+  {
+   "name": "pip",
+   "exit": 0,
+   "seconds": 22.3
+  },
+  {
+   "name": "pip_freeze",
+   "exit": 0,
+   "seconds": 0.3
+  },
+  {
+   "name": "T28_env",
+   "exit": 0,
+   "seconds": 0.2
+  },
+  {
+   "name": "T28_engine",
+   "exit": 0,
+   "seconds": 61.9
+  },
+  {
+   "name": "dawn",
+   "exit": 0,
+   "seconds": 2.2
+  },
+  {
+   "name": "T28_flow",
+   "exit": 0,
+   "seconds": 1595.9
+  },
+  {
+   "name": "T27_env",
+   "exit": 0,
+   "seconds": 0.1
+  },
+  {
+   "name": "T27_engine",
+   "exit": 0,
+   "seconds": 56.1
+  },
+  {
+   "name": "T26_env",
+   "exit": 0,
+   "seconds": 0.1
+  },
+  {
+   "name": "T26_engine",
+   "exit": 0,
+   "seconds": 77.6
+  },
+  {
+   "name": "T26_report",
+   "exit": 0,
+   "seconds": 0.3
+  },
+  {
+   "name": "T5_env",
+   "exit": 0,
+   "seconds": 0.5
+  },
+  {
+   "name": "T5_golden",
+   "exit": 0,
+   "seconds": 161.5
+  },
+  {
+   "name": "T5_cli",
+   "exit": 0,
+   "seconds": 2.3
+  },
+  {
+   "name": "T5_golden_verify",
+   "exit": 0,
+   "seconds": 161.1
+  },
+  {
+   "name": "T9_env",
+   "exit": 0,
+   "seconds": 0.2
+  },
+  {
+   "name": "T9_engine",
+   "exit": 0,
+   "seconds": 15.7
+  }
+ ],
+ "ci": {
+  "run_id": "52964050437",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "f7d67c76fb7bab342d2a460b72075e40c148a500",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
