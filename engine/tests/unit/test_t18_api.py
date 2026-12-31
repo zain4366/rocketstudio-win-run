@@ -24,7 +24,7 @@ def test_examples_list_open_and_values(tmp_path):
     httpd, sc, port = _box(tmp_path)
     try:
         st, d = req(port, "GET", "/v1/examples")
-        assert st == 200 and len([x for x in d["examples"] if not x["id"].startswith("hybrid-") and x["id"] != "three-stage-model"]) == 5   # T20, T23: + theirs
+        assert st == 200 and len([x for x in d["examples"] if not x["id"].startswith(("hybrid-", "liquid-")) and x["id"] != "three-stage-model"]) == 5   # T20, T23, T27: + theirs
         st, s = req(port, "POST", "/v1/examples/open", {"id": "l1-generic-h"})
         assert st == 200 and s["example"] == "l1-generic-h" and s["path"] is None and s["name"].startswith("L1")
         st, v = req(port, "GET", "/v1/examples/values")
@@ -69,7 +69,7 @@ def test_help_validation_tutorials_licences(tmp_path):
         st, v = req(port, "GET", "/v1/help/validation")
         assert st == 200 and len(v["rows"]) > 100 and "FR-T15-01" in {r["case"] for r in v["rows"]}
         st, t = req(port, "GET", "/v1/help/tutorials")
-        assert st == 200 and len(t["tutorials"]) == 5
+        assert st == 200 and len([x for x in t["tutorials"] if not x["example"].startswith("liquid-")]) == 5     # T27: + its two
         st, a = req(port, "GET", "/v1/help/licences")
         assert st == 200 and a["entries"][0]["name"] == "x" and "text" not in a["entries"][0] and a["network_exceptions"]
         st, e = req(port, "GET", "/v1/help/licences?name=x")

@@ -1,6 +1,6 @@
 {
  "source": "github-windows",
- "date": "2026-12-24T22:23:10",
+ "date": "2026-12-25T04:03:45",
  "code_hash": "415976a0ef655664d0143e79a0bc3456b3bb2a87e13d02443c70d9f1f9bd0c91",
  "analytic": {
   "cone": {
@@ -169,7 +169,7 @@
   "typed_errors": 446,
   "other_exceptions": 0,
   "timeouts": 0,
-  "slowest_s": 0.033924000000013166,
+  "slowest_s": 0.04117919999998776,
   "example": "",
   "hostile": {
    "entity_expansion": {
@@ -6959,14 +6959,14 @@
   "Two stage high power rocket.ork"
  ],
  "ci": {
-  "run_id": "51677352411",
+  "run_id": "51721134318",
   "run_attempt": "1",
   "job": "measure",
-  "commit": "22800f10d62052c9e664f818a097901cef404ba6",
+  "commit": "1794e1d097a6f49abc3966c1401af4e7e4af9e4e",
   "image": "win25-vs2026",
   "image_version": "20261213.340.1",
   "os": "Windows-2025Server-10.0.26100-SP0",
-  "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
   "cpus": 4,
   "maths_code_path": "Haswell"
  }

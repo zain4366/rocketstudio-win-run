@@ -28,11 +28,14 @@ Routes (all SI; errors {code, message, why, fix, field})
   POST /v1/nozzle/geometry         {throat_diameter_m?, exit_diameter_m?, half_angle_rad?}: writes
                                    the shared geometry where the project keeps it
   GET  /v1/nozzle/export-preview   the entity list the DXF will hold, units, point count
-  POST /v1/nozzle/export           {kind: dxf|csv} -> export folder
+  POST /v1/nozzle/export           {kind: dxf|csv|stl|step, solid?: gas|wall, wall_m?, chamber?, chamber_length_m?} -> export folder (the last four
+                                   for stl and step: T27, t27.py)
 """
 
 from __future__ import annotations
 
+import base64
+import math
 import re
 from typing import Any, Callable
 
@@ -41,6 +44,8 @@ from .engines import EngineError
 from .ui_routes import RouteError, export_save
 
 DEFAULT_HALF_ANGLE = 0.2617993877991494    # 15 degrees, as NozzleIn and GeometryIn
+NOZZLE_EXPORTS = ("dxf", "csv", "stl", "step")
+GAMMA_UNKNOWN = 1.2                        # T27: draws a contour by characteristics while the motor or engine has no result yet
 GEOMETRY_KEYS = ("throat_diameter_m", "exit_diameter_m", "half_angle_rad")
 SOLID_EXPORTS = {"eng": ".eng", "rse": ".rse", "csv": ".csv", "dxf_section": "_section.dxf", "dxf_port": "_port.dxf"}
 MODE_OF = {"solid.simulate": "grain", "solid.size": "sizing"}
@@ -263,8 +268,52 @@ def _owner(sc: Any) -> tuple[str, dict[str, str], dict | None]:
         if cur is not None:
             cur.setdefault("half_angle_rad", DEFAULT_HALF_ANGLE)      # the motor's own default when it is not written out
         return "solid", {k: f"nozzle.{k}" for k in GEOMETRY_KEYS}, cur
+    if src == "liquid":                                               # T26: the engine's own result, nothing to enter here
+        ch = ((_module(sc, "liquid").get("result") or {}).get("values") or {}).get("chamber") or {}
+        return "liquid", {}, {**{k: ch[k] for k in ("throat_diameter_m", "exit_diameter_m")}, "half_angle_rad": DEFAULT_HALF_ANGLE} if ch else None
     g = (n["inputs"] or {}).get("geometry") if n["inputs"] else None
     return "nozzle", {k: f"geometry.{k}" for k in GEOMETRY_KEYS}, dict(g) if isinstance(g, dict) else None
+
+
+def _for_engine(liquid: Any) -> dict:
+    """T27: nozzle inputs that start as the nozzle the liquid engine is solved with (liquid/chamber.py: bell of 80 %, 30 degrees into the throat, unless entered)."""
+    from ..nozzle import module as nmod
+    d = nmod.default_inputs("liquid")
+    ch = (liquid or {}).get("chamber") or {}
+    c = d["contour"]
+    c["type"] = ch.get("nozzle") or "bell"
+    if c["type"] == "bell" and ch.get("bell_fraction"):
+        c["bell_fraction"] = ch["bell_fraction"]
+    c["convergent_half_angle_rad"] = ch.get("convergent_half_angle_rad") or math.radians(30.0)
+    return d
+
+
+def _gas_of(sc: Any) -> tuple[float | None, str]:
+    """The isentropic exponent the nozzle module would use, and where it comes from (None: nothing solved yet)."""
+    n = _module(sc, "nozzle")
+    src = ((n["inputs"] or {}).get("engine") or {}).get("source", "solid") if n["inputs"] is not None else "solid"
+    if src is None:
+        g = ((n["inputs"] or {}).get("gas") or {}).get("gamma")
+        return (float(g), "the gas entered on this page") if g else (None, "")
+    v, _, _ = _result(_module(sc, src))
+    g = ((v or {}).get("thermo") or {}).get("gamma") if src == "solid" else ((v or {}).get("performance") or {}).get("gamma")
+    return (float(g), "the solid motor's result" if src == "solid" else "the liquid engine's result") if g else (None, "")
+
+
+def engine_note(sc: Any, values: dict | None) -> str | None:
+    """T27: how the contour drawn here differs from the one the liquid engine was solved with; its performance does not follow this page."""
+    v, _, _ = _result(_module(sc, "liquid"))
+    if not values or not v or values.get("source") != "liquid":
+        return None
+    c, g = v["chamber"], values["geometry"]
+    names = {"conical": "a cone", "bell": "a bell", "tic": "a truncated ideal contour", "moc": "a minimum-length nozzle"}
+    same = g["type"] == c["nozzle_type"] and abs(g["length_m"] / c["nozzle_length_m"] - 1.0) < 1e-3
+    if same and abs(g["convergent_half_angle_rad"] - c["convergent_half_angle_rad"]) < 1e-6:
+        return None
+    if same:
+        return "The way into the throat drawn here is not the one the engine was solved with; its performance does not change."
+    return (f"The engine was solved with {names[c['nozzle_type']]} {c['nozzle_length_m'] * 1e3:.4g} mm long; this page draws {names[g['type']]} {g['length_m'] * 1e3:.4g} mm long. "
+            "The engine's thrust and Isp do not follow this page: the nozzle efficiency on the Liquid Engine page is where a better contour counts.")
 
 
 def nozzle_defaults(sc: Any) -> dict:
@@ -272,7 +321,9 @@ def nozzle_defaults(sc: Any) -> dict:
     from ..nozzle import rao
     s = _module(sc, "solid")
     t = rao.table()
+    lq = _module(sc, "liquid")
     return {"with_motor": nmod.default_inputs("solid"), "standalone": nmod.default_inputs(None), "has_motor": is_motor(s["inputs"]),
+            "with_engine": _for_engine(lq["inputs"]), "has_engine": lq["inputs"] is not None,
             "table": {"source": t["source"], "verified": bool(t.get("verified")), "note": t.get("note", ""),
                       "area_ratios": t["area_ratios"], "length_fractions": t["length_fractions"]}}
 
@@ -290,6 +341,9 @@ def nozzle_view(sc: Any) -> dict:
                            "credibility": cred, "error": None,
                            "table": {"source": t["source"], "verified": bool(t.get("verified")), "note": t.get("note", ""),
                                      "area_ratios": t["area_ratios"], "length_fractions": t["length_fractions"]}}
+    from .t27 import chamber_length
+    lq = _module(sc, "liquid")
+    out.update(has_engine=lq["inputs"] is not None, engine_status=lq["status"], engine_note=engine_note(sc, values), chamber=chamber_length(sc))
     r = n.get("result") or {}
     if r.get("status") == "failed":
         out["error"] = r.get("error")
@@ -303,25 +357,35 @@ def nozzle_preview(sc: Any, body: dict) -> dict:
     from ..nozzle import contour, flow
     from ..nozzle import module as nmod
     g = body.get("geometry")
+    more: list[str] = []
     if not isinstance(g, dict):
         n = _module(sc, "nozzle")
-        _, _, current = _owner(sc)
+        owner, _, current = _owner(sc)
+        if owner == "liquid" and not current:
+            raise RouteError("ENGINE_NOT_SOLVED", "the liquid engine has no result yet, so its throat and exit are not known", fix="solve the nozzle: the engine is solved first", field="engine", status=409)
         if not current or not current.get("throat_diameter_m") or not current.get("exit_diameter_m"):
             raise RouteError("NO_GEOMETRY", "the project has no nozzle geometry yet", fix="enter a throat and an exit diameter",
                              field="throat_diameter_m", status=409)
         cin = dict(nmod.ContourIn().model_dump(mode="python"), **((n["inputs"] or {}).get("contour") or {}))
         s = _module(sc, "solid")
         inlet = None
-        if is_motor(s["inputs"]):
+        if owner == "liquid":
+            inlet = _result(_module(sc, "liquid"))[0]["chamber"]["chamber_diameter_m"]
+        elif is_motor(s["inputs"]):
             inlet = max((float(x.get("outer_diameter_m") or 0.0) for x in s["inputs"].get("segments") or []), default=0.0) or None
         g = nmod.geometry_dict(cin, current["throat_diameter_m"], current["exit_diameter_m"],
                                current.get("half_angle_rad", 0.2617993877991494), inlet)
+        if g["type"] in contour.BY_CHARACTERISTICS:                       # T27: these two need the gas
+            gas, _ = _gas_of(sc)
+            g["gamma"] = gas or GAMMA_UNKNOWN
+            if gas is None:
+                more.append(f"Drawn for a gas with an isentropic exponent of {GAMMA_UNKNOWN:g}: the {'motor' if owner == 'solid' else 'engine'} has no result yet. The contour changes a little when it has.")
     try:
         c = contour.build(g)
     except contour.NozzleError as exc:
         raise _route_error(exc) from None
     out = nmod.contour_values(c)
-    out["warnings"] = list(c.warnings)
+    out["warnings"] = list(c.warnings) + more
     gamma = body.get("gamma")
     if isinstance(gamma, (int, float)) and 1.01 < gamma < 1.67:
         out["profile"] = flow.axis_profile(c, float(gamma))
@@ -337,6 +401,8 @@ def nozzle_geometry(sc: Any, body: dict) -> dict:
         if isinstance(v, bool) or not isinstance(v, (int, float)) or not v > 0:
             raise RouteError("BAD_VALUE", f"{k} must be a positive number", field=k)
     module, paths, _ = _owner(sc)
+    if not paths:
+        raise RouteError("SET_BY_ENGINE", "this nozzle is the liquid engine's: its throat and exit follow from the engine's target and area ratio", fix="change them on the engine, or give the nozzle its own geometry", field=next(iter(body)), status=409)
     return sc.session.set_inputs(module, set_={paths[k]: float(v) for k, v in body.items()})
 
 
@@ -360,11 +426,20 @@ def nozzle_export_preview(sc: Any) -> dict:
 
 
 def nozzle_export(sc: Any, body: dict) -> dict:
-    from ..nozzle import export
+    from ..nozzle import export, solid
     kind = body.get("kind")
-    if kind not in ("dxf", "csv"):
-        raise RouteError("BAD_KIND", f"unknown export kind {kind!r}", fix="one of: dxf, csv", field="kind", status=400)
+    if kind not in NOZZLE_EXPORTS:
+        raise RouteError("BAD_KIND", f"unknown export kind {kind!r}", fix="one of: " + ", ".join(NOZZLE_EXPORTS), field="kind", status=400)
     values = _solved_nozzle(sc)
+    if kind in ("stl", "step"):                                               # T27 (NOZ-06)
+        from .t27 import solid_options
+        opt = solid_options(sc, body)
+        name = _stem(sc, "nozzle") + ("_wall" if opt["what"] == "wall" else "_gas") + ("_chamber" if opt["chamber"] else "") + "." + kind
+        try:
+            data = {"base64": base64.b64encode(solid.to_stl(values, **opt)).decode("ascii")} if kind == "stl" else {"text": solid.to_step(values, **opt)}
+        except solid.SolidError as exc:
+            raise _route_error(exc) from None
+        return dict(export_save(sc.export_dir, {"filename": name, **data}), kind=kind, options=opt)
     text = export.to_dxf(values) if kind == "dxf" else export.to_csv(values)
     return dict(export_save(sc.export_dir, {"filename": _stem(sc, "nozzle") + "." + kind, "text": text}), kind=kind)
 

@@ -7,7 +7,7 @@
 //   Burnback   the burning fronts the solver stored, coloured by time, slider and play; burning
 //              area and Kn against web (UX-SM4)
 //   Port flow  core Mach number, port-to-throat ratio and mass flux of every segment, with the core
-//              Mach alert (UX-SM9, T21a); the CFD viewer joins in T29 (UX-SM5)
+//              Mach alert (UX-SM9, T21a); the flow inside the port (UX-SM5, T29)
 //   Drawings   section and port drawings with title blocks, DXF and motor-file export (UX-SM6)
 // Every motor number comes from rocketstudio.solid through the sidecar (GET /v1/solid/*); the
 // page computes none. Simulate and Size are the cancellable jobs solid.simulate and solid.size.
@@ -77,7 +77,7 @@ export function solidPage(id, p) {
     stateRow.append(pageWarnings(id, warn.length, () => openDrawer("warnings", warningsPanel({ warnings: warn,
       methods: ["Quasi-steady internal ballistics with burn rate a p^n by pressure range (rocketstudio.solid)",
         "Burnback: closed forms where they exist, else a fast-marching map", "Solve states from the stale graph (input hashes)"],
-      leftOut: ["flow inside the port (CFD, T29); the core Mach number is one-dimensional", "erosive burning correction (screening only)", "ignition transient detail", "nozzle erosion with time"] }))));
+      leftOut: ["the core Mach number is one-dimensional; the Port flow tab can work out the flow itself", "erosive burning correction (screening only)", "ignition transient detail", "nozzle erosion with time"] }))));
     // Define shows the inputs as they are now, so it is never dimmed; the result tabs are.
     frame.el.querySelector(".results").classList.toggle("stale", s === "stale" && (S.kind === "placeholder" || S.tab !== "Define"));
   }

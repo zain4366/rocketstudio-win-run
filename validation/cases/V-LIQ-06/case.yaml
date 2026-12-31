@@ -1,0 +1,167 @@
+{
+ "id": "V-LIQ-06",
+ "title": "Published engines: RL10A-3-3A on the stand (expander), J-2 and F-1 (gas generator)",
+ "kind": "liquid_cycle_engines",
+ "reference_status": "available",
+ "equation": "as V-LIQ-05, whole cycle solved from chamber pressure, flows, efficiencies and turbine inlet temperature",
+ "tolerance": {
+  "rl10": 0.05,
+  "source": "T26 checks commit (ADR-029); per quantity for the gas-generator engines"
+ },
+ "data": {
+  "rl10_test": {
+   "TP1": {
+    "pc_Pa": 3256739.0,
+    "of": 5.63,
+    "fuel_m3_s": 0.03663017,
+    "oxidizer_m3_s": 0.01298522,
+    "turbine_inlet_K": 244.0667,
+    "turbine_inlet_Pa": 5401008.0,
+    "fuel_pump_discharge_Pa": 7318095.0,
+    "oxidizer_discharge_Pa": 4232002.0,
+    "jacket_drop_Pa": 1558215.0
+   },
+   "TP2": {
+    "pc_Pa": 3260944.0,
+    "of": 5.55,
+    "fuel_m3_s": 0.03715382,
+    "oxidizer_m3_s": 0.01297071,
+    "turbine_inlet_K": 240.5111,
+    "turbine_inlet_Pa": 5456925.0,
+    "fuel_pump_discharge_Pa": 7369806.0,
+    "oxidizer_discharge_Pa": 4268544.0
+   },
+   "TP3": {
+    "pc_Pa": 3278319.0,
+    "of": 4.99,
+    "fuel_m3_s": 0.04005597,
+    "oxidizer_m3_s": 0.01259343,
+    "turbine_inlet_K": 216.8611,
+    "turbine_inlet_Pa": 5670248.0,
+    "fuel_pump_discharge_Pa": 7670417.0,
+    "oxidizer_discharge_Pa": 4465734.0
+   },
+   "TP4": {
+    "pc_Pa": 3287420.0,
+    "of": 4.67,
+    "fuel_m3_s": 0.0421064,
+    "oxidizer_m3_s": 0.01238713,
+    "turbine_inlet_K": 204.9611,
+    "turbine_inlet_Pa": 5817451.0,
+    "fuel_pump_discharge_Pa": 7881397.0,
+    "oxidizer_discharge_Pa": 4591219.0
+   },
+   "TP5": {
+    "pc_Pa": 3261427.0,
+    "of": 5.4,
+    "fuel_m3_s": 0.03775317,
+    "oxidizer_m3_s": 0.01289122,
+    "turbine_inlet_K": 233.6833,
+    "turbine_inlet_Pa": 5515806.0,
+    "fuel_pump_discharge_Pa": 7424964.0,
+    "oxidizer_discharge_Pa": 4305776.0
+   }
+  },
+  "gas_generator": {
+   "J-2": {
+    "oxidizer": "LOX",
+    "fuel": "LH2",
+    "thrust_vac_N": 1023091.0,
+    "isp_vac_s": 425.0,
+    "of_engine": 5.5,
+    "pc_Pa": 5260700.0,
+    "oxidizer_density_kg_m3": 1134.107,
+    "fuel_density_kg_m3": 70.48124,
+    "oxidizer_pump": {
+     "inlet_Pa": 268895.5,
+     "discharge_Pa": 7680760.0,
+     "efficiency": 0.8
+    },
+    "fuel_pump": {
+     "inlet_Pa": 206842.7,
+     "discharge_Pa": 8535710.0,
+     "efficiency": 0.73
+    },
+    "turbine_inlet_K": 922.0389,
+    "turbine_inlet_Pa": 4529856.0,
+    "exhaust_Pa": 246832.3,
+    "fuel_turbine_efficiency": 0.601,
+    "oxidizer_turbine_efficiency": 0.484,
+    "arrangement": "series"
+   },
+   "F-1": {
+    "oxidizer": "LOX",
+    "fuel": "RP-1",
+    "mdot_oxidizer_kg_s": 1846.121,
+    "mdot_fuel_kg_s": 777.9109,
+    "oxidizer_density_kg_m3": 1143.718,
+    "fuel_density_kg_m3": 808.9324,
+    "oxidizer_pump": {
+     "inlet_Pa": 448159.2,
+     "discharge_Pa": 11031610.0,
+     "efficiency": 0.746
+    },
+    "fuel_pump": {
+     "inlet_Pa": 310264.1,
+     "discharge_Pa": 12796670.0,
+     "efficiency": 0.726
+    },
+    "turbine_inlet_K": 1060.928,
+    "turbine_inlet_Pa": 6343177.0,
+    "exhaust_Pa": 386779.1,
+    "turbine_efficiency": 0.605,
+    "arrangement": "one_turbine"
+   }
+  },
+  "gas_generator_published": {
+   "J-2": {
+    "fuel_pump_W": {
+     "value": 5948448.0,
+     "tol": 0.05
+    },
+    "oxidizer_pump_W": {
+     "value": 1758360.0,
+     "tol": 0.05
+    },
+    "turbine_flow_kg_s": {
+     "value": 3.175147,
+     "tol": 0.1
+    },
+    "fuel_turbine_pressure_ratio": {
+     "value": 7.3,
+     "tol": 0.1
+    },
+    "oxidizer_turbine_pressure_ratio": {
+     "value": 2.5,
+     "tol": 0.1
+    },
+    "mdot_oxidizer_kg_s": {
+     "value": 208.8339,
+     "tol": 0.05
+    },
+    "mdot_fuel_kg_s": {
+     "value": 37.92032,
+     "tol": 0.05
+    }
+   },
+   "F-1": {
+    "fuel_pump_W": {
+     "value": 16479970.0,
+     "tol": 0.05
+    },
+    "oxidizer_pump_W": {
+     "value": 22520140.0,
+     "tol": 0.05
+    },
+    "turbine_W": {
+     "value": 39447520.0,
+     "tol": 0.05
+    },
+    "turbine_flow_kg_s": {
+     "value": 77.92717,
+     "tol": 0.1
+    }
+   }
+  }
+ }
+}

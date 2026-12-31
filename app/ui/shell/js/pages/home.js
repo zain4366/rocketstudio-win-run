@@ -22,8 +22,8 @@ const LANES = [
 ];
 const MORE = ["flowfield", "reports", "explorer"];
 const SHORT = {
-  propellants: "Isp, c* and flame temperature", liquid: "Pressure-fed engine sizing", solid: "Grains, ballistics, burnback",
-  hybrid: "Regression law and blowdown feed", nozzle: "Contour and export", "test-data": "Reduce and calibrate static fires",
+  propellants: "Isp, c* and flame temperature", liquid: "Chamber, injector, feed, pump cycles", solid: "Grains, ballistics, burnback",
+  hybrid: "Regression law and blowdown feed", nozzle: "Contour, 3-D and CAD export", "test-data": "Reduce and calibrate static fires",
   "motor-library": "Commercial and your own motors", designer: "Components, CG, CP, stability", aero: "Normal force and drag",
   structures: "Loads, flutter, recovery", flight: "Rail to landing, 6-DOF", "monte-carlo": "Dispersion and landing ellipses",
   optimize: "Vehicle and motor optimisation", certification: "Level rules, competition checks, packs", "flight-card": "Pre-launch card for the RSO",
@@ -80,7 +80,8 @@ export function homePage() {
       await openExample(x.id);
       setLastAction(`Opened the example ${x.title}`);
       toast("success", "Example opened", { message: "Inputs only: press Solve on a page (Ctrl+Enter) to solve it. Help > Tutorials walks you through it." });
-      location.hash = `#/${x.modules && x.modules.includes("solid") ? "solid" : "designer"}`;
+      const has = (m) => (x.modules || []).includes(m);
+      location.hash = `#/${has("solid") ? "solid" : has("design") ? "designer" : ["hybrid", "liquid"].find(has) || "designer"}`;       // T27: a project of a motor alone opens on it
     } catch (e) { toastError("Could not open the example", e); }
   }
   async function openRec(r) {
@@ -175,7 +176,7 @@ export function homePage() {
     const s = strip || {}, m = s.motor || {};
     const motorPage = m.page || (mods.solid ? "solid" : "motor-library");
     const motorState = m.state || pageState(mods.solid ? ["solid"] : ["motor_library"]) || "absent";
-    const motorText = (m.names || []).filter((x) => !/^project:/.test(x)).join(", ") || (motorPage === "solid" ? "own solid motor" : motorPage === "hybrid" ? "own hybrid motor" : mods.motor_library ? "library motor" : "no motor yet");
+    const motorText = (m.names || []).filter((x) => !/^project:/.test(x)).join(", ") || (motorPage === "solid" ? "own solid motor" : motorPage === "hybrid" ? "own hybrid motor" : motorPage === "liquid" ? "own liquid engine" : mods.motor_library ? "library motor" : "no motor yet");
     return [item("cur-rocket", "Rocket", "designer", pageState(["design"]) || "absent", mods.design ? (st.name || "Rocket") : "no rocket yet", s.rocket && s.rocket.picture),
       item("cur-motor", "Motor", motorPage, motorState, motorText, m.picture),
       item("cur-flight", "Flight", "flight", pageState(["flight"]) || "absent", mods.flight ? "flight set up" : "not set up")];
