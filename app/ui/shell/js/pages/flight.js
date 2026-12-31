@@ -8,7 +8,7 @@
 //                rings, compass and scale bar (UX-MP1, A20: no map tiles), failure-mode impact points
 //   Plots        UX-F4 plot builder: X and up to 4 Y from a searchable, categorised list, presets, expressions with a live syntax
 //                and unit check; events and warnings marked on the plots (FLT-15)
-//   Replay       UX-F5: T31 (an empty state that says so)
+//   Replay       UX-F5: the launch replay with its player, cameras and video (T31: flight_replay.js)
 //   Simulations  UX-F6 (T23, flight_sims.js): a row per motor, wind and site combination
 //   Compare      UX-F7 (T23, flight_compare.js): flights and real logs over each other, their difference, the log wizard
 // T23 adds the event bar and the stages to Summary, the 3-D view, KML and sensor files to Trajectory (flight_3d.js) and the cards of
@@ -35,6 +35,7 @@ import { timelineBar, track3dView } from "./flight_3d.js";
 import { flightExtras, stagingTable } from "./flight_extras.js";
 import { simulationsTab } from "./flight_sims.js";
 import { compareTab } from "./flight_compare.js";
+import { replayTab } from "./flight_replay.js";
 import { pluginChooser, pluginResults } from "./flight_plugins.js";
 import { delayCard } from "./flight_delay.js";
 import { prefs } from "../prefs.js";
@@ -77,8 +78,6 @@ export function flightPage(id, p) {
   frame.badgeRow.prepend(badgeHost);
   const S = { st: null, x: null, view3d: "side", orbit: null, tab: "Summary", job: null, ms: null, plotSel: { x: "t", y: ["altitude", "vz"], exprs: [] }, plotData: null, bench: null };
 
-  sheets.Replay.append(emptyState({ iconName: "play", text: "Launch replay (UX-F5: the flight to scale, cameras, video export) arrives with Explorer and replay (T31).",
-    action: "Open Trajectory", onAction: () => frame.setTab(1) }));
 
   // ------------------------------------------------------------------ left column (UX-F1)
   const H = { motor: h("div", { id: "fl-motor" }), site: h("div", { id: "fl-site" }), rail: h("div", { id: "fl-rail" }), atm: h("div", { id: "fl-atm" }),
@@ -112,6 +111,7 @@ export function flightPage(id, p) {
   const shared = { st: () => S.st, x: () => S.x, reload: () => load(), visible: () => S.tab === "Compare" && !frame.el.hidden, open: goTab, compare: (items) => { goTab("Compare"); return cmp.show(items); } };
   const sims = simulationsTab(sheets.Simulations, shared);
   const cmp = compareTab(sheets.Compare, shared);
+  const replay = replayTab({ sheet: sheets.Replay, go: goTab, run: () => solve() });       // T31
 
   function renderMotor() {
     const st = S.st, r = st.result;
@@ -196,9 +196,9 @@ export function flightPage(id, p) {
 
   function renderRec() {
     const devs = S.st.devices || [];
-    H.rec.replaceChildren(devs.length ? dataTable({ id: "fl-devices", label: "Recovery devices", height: 120, filename: "devices.csv",
-      columns: [{ key: "name", label: "Device", width: 120 }, { key: "event_label", label: "Deploys at", width: 150 }, { key: "altitude_m", label: "Altitude", unit: "m", numeric: true, sig: 3 },
-        { key: "delay_s", label: "Delay", unit: "s", numeric: true, sig: 3 }, { key: "cda_m2", label: "Cd S", unit: "m²", numeric: true, sig: 3 }],
+    H.rec.replaceChildren(devs.length ? dataTable({ id: "fl-devices", label: "Recovery devices", height: 220, filename: "devices.csv", fit: true,
+      columns: [{ key: "name", label: "Device", width: 124 }, { key: "event_label", label: "Deploys at", width: 108 }, { key: "altitude_m", label: "Altitude", unit: "m", numeric: true, sig: 3, width: 100 },
+        { key: "delay_s", label: "Delay", unit: "s", numeric: true, sig: 3, width: 76 }, { key: "cda_m2", label: "Cd S", unit: "m²", numeric: true, sig: 3, width: 85 }],
       rows: devs.map((d) => ({ ...d, event_label: EVENT_LABEL[d.event] || d.event })) }) : h("p.muted", "No parachute or streamer: the flight is ballistic. Add one in the Rocket Designer."),
     h("div.btn-row", h("button.btn.small", { type: "button", id: "fl-edit-events", onclick: () => { location.hash = "#/structures"; } }, icon("umbrella"), "Edit deployments")),
     h("p.muted.small", "Triggers flown as functions: apogee, altitude (barometric, with the sensor noise set in Advanced), timer, motor ejection, accelerometer."));
@@ -535,6 +535,7 @@ export function flightPage(id, p) {
     if (S.st.has_design && S.x) X.render();
     renderResults();
     if (S.x) { sims.render(); cmp.render(); }
+    if (S.tab === "Replay") replay.load();
   }
 
   async function loadExtras() {
@@ -567,12 +568,13 @@ export function flightPage(id, p) {
     for (const [k, el] of Object.entries(sheets)) el.hidden = k !== t;
     if (t === "Plots" && S.st && S.st.result) drawPlot();
     if (t === "Compare" && S.x) cmp.draw();
+    if (t === "Replay") replay.load();
   }
 
   load();
   const reloadSoon = debounce(() => { if (!frame.el.hidden) load(); }, 200);
   onProject(() => reloadSoon());
-  const pg = { el: frame.el, frame, tab: "Summary", state: S, reload: load, solve, benchPlot, drawPlot, extras: X, sims, compare: cmp, plugins, goTab, onVisible: (on) => { if (on) load(); },
+  const pg = { el: frame.el, frame, tab: "Summary", state: S, reload: load, solve, benchPlot, drawPlot, extras: X, sims, compare: cmp, replay, plugins, goTab, onVisible: (on) => { if (on) load(); },
     // the top bar's primary action: run the flight (creates the missing inputs the first time; the site from SET-04)
     get primary() {
       const st = S.st;
