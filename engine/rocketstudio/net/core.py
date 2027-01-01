@@ -40,7 +40,7 @@ BUTTONS: dict[str, dict[str, Any]] = {
                     "label": "Download GFS forecast", "adr": "ADR-023"},
     "weather.era5": {"source": "era5", "hosts": ("storage.googleapis.com",), "gap_s": 0.25,
                      "label": "Download ERA5 reanalysis", "adr": "ADR-023"},
-    "weather.sounding": {"source": "sounding", "hosts": ("mesonet.agron.iastate.edu",), "gap_s": 1.0,
+    "weather.sounding": {"source": "sounding", "hosts": ("mesonet.agron.iastate.edu", "iem.weather.im"), "gap_s": 1.0,          # the service's second address (ADR-003 amendment 4)
                          "label": "Download balloon sounding", "adr": "ADR-023"},
     "terrain.dem": {"source": "terrain", "hosts": ("copernicus-dem-30m.s3.amazonaws.com",), "gap_s": 0.25,
                     "label": "Download terrain height", "adr": "ADR-023"},

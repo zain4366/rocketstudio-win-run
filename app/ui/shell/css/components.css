@@ -547,9 +547,10 @@ th.right .th-btn { justify-content: flex-end; }
 .help-landing button { text-align: left; }
 .help-toc button { text-align: left; }
 .help-toc button[aria-current="page"] { font-weight: var(--fw-title); text-decoration: underline; }
-.help-gloss dt { font-weight: var(--fw-title); margin-top: var(--s3); }
-.help-gloss dd { margin: 2px 0 0; content-visibility: auto; contain-intrinsic-size: auto calc(40px * var(--zoom)); }
-.help-gloss-eq { margin: 4px 0; }
+.help-term { padding-top: var(--s3); content-visibility: auto; contain-intrinsic-size: auto calc(64px * var(--zoom)); }
+.help-gloss dt { font-weight: var(--fw-title); }
+.help-gloss dd { margin: 2px 0 0; }
+.help-gloss-eq { margin: 4px 0; min-height: 1.6em; }
 .help-ex td { vertical-align: top; }
 .calc-formula .katex-display { margin: 0; }
 .calc-sym .katex { font-size: 1em; }

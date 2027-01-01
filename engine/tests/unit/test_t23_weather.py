@@ -34,7 +34,7 @@ def got(tmp_path, button, **kw):
 @pytest.mark.parametrize("button", WEATHER)
 def test_every_button_gives_a_profile_that_becomes_valid_inputs(tmp_path, button):
     p, c = got(tmp_path, button)
-    assert p["hosts"] == list(BUTTONS[button]["hosts"]) and p["requests"] == len(c.requests)
+    assert p["hosts"] == [BUTTONS[button]["hosts"][0]] and p["requests"] == len(c.requests)
     assert p["valid_utc"] == ("2026-06-20T12:00" if button == "weather.sounding" else "2026-06-20T15:00")
     lv = next(r for r in p["levels"] if r["hpa"] == 500.0)
     w = fixture.truth(500)
@@ -54,6 +54,46 @@ def test_every_button_gives_a_profile_that_becomes_valid_inputs(tmp_path, button
     assert T == pytest.approx(lv["t_k"], abs=1e-9) and P == pytest.approx(50000.0, rel=1e-9)
     if lv["u_m_s"] is not None:
         assert environment.profile_of(v).wind(z) == (pytest.approx(lv["u_m_s"], abs=1e-9), pytest.approx(lv["v_m_s"], abs=1e-9))
+
+
+class FirstAddressGone(FixtureTransport):
+    """The sounding service's first address sends callers to another one (`to`), or does not answer (None); every address asked is kept."""
+
+    def __init__(self, to):
+        super().__init__(motors=1)
+        self.to, self.asked = to, []
+
+    def request(self, method, url, headers, data, timeout, limit):
+        self.asked.append(url.split("/")[2])
+        if self.asked[-1] != "mesonet.agron.iastate.edu":
+            return super().request(method, url, headers, data, timeout, limit)
+        if self.to is None:
+            raise TimeoutError("no answer")
+        return 200, {}, b"{}", url.replace("mesonet.agron.iastate.edu", self.to)
+
+
+@pytest.mark.parametrize("to, asks", [("iem.weather.im", 1), ("example.com", 1), (None, 3)])
+def test_a_sounding_comes_from_the_second_address_when_the_first_is_gone(tmp_path, to, asks):
+    """Wherever the first address sends its callers, the app goes only to the second address of its own list."""
+    s = OnlineSettings(tmp_path)
+    s.set_enabled(True)
+    t = FirstAddressGone(to)
+    p = sources.fetch(sources.prepare("weather.sounding", SITE, NOW), Client(grant_for_button("weather.sounding", s), transport=t, min_gap_s=0.0, backoff_s=(0.0,)))
+    assert t.asked[:asks] == ["mesonet.agron.iastate.edu"] * asks and set(t.asked[asks:]) == {"iem.weather.im"}
+    assert len(p["levels"]) >= 5 and p["file"].startswith("https://iem.weather.im/") and p["hosts"] == sorted(BUTTONS["weather.sounding"]["hosts"])
+
+
+def test_other_faults_of_the_first_address_do_not_lead_to_the_second(tmp_path):
+    class Gone(FirstAddressGone):
+        def request(self, method, url, headers, data, timeout, limit):
+            self.asked.append(url.split("/")[2])
+            return 404, {}, b"", url
+    s = OnlineSettings(tmp_path)
+    s.set_enabled(True)
+    t = Gone(None)
+    with pytest.raises((NetError, WeatherError)):
+        sources.fetch(sources.prepare("weather.sounding", SITE, NOW), Client(grant_for_button("weather.sounding", s), transport=t, min_gap_s=0.0))
+    assert set(t.asked) == {"mesonet.agron.iastate.edu"}
 
 
 def test_a_site_outside_hrrr_is_refused_before_a_grant_or_a_request(tmp_path):

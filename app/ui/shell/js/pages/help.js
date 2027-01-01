@@ -86,15 +86,22 @@ export function helpPage(id, p) {
     put(toc, ...S.index.methods.map((m) => h("li", h("button.link-btn", { type: "button", dataset: { module: m.module }, onclick: () => { frame.setTab(0); openPage(m.module); } }, m.title))));
   }
 
+  // the words of the glossary stand at once; a formula is set when its term comes into sight (all of them in one go kept the tab waiting)
+  const tex = new WeakMap();
+  const inSight = new IntersectionObserver((rows) => {
+    for (const r of rows) if (r.isIntersecting) { inSight.unobserve(r.target); renderTex(r.target, tex.get(r.target), false); }
+  }, { rootMargin: "150px" });
+
   function renderGlossary(filter = "") {
+    inSight.disconnect();
     const f = filter.trim().toLowerCase();
     const terms = S.glossary.terms.filter((t) => !f || `${t.term} ${t.name} ${t.text}`.toLowerCase().includes(f));
     put(glossHost, h("p.small.muted", { id: "help-gloss-count" }, `${terms.length} of ${S.glossary.terms.length} terms`),
       h("dl.help-gloss", terms.map((t) => {
         const eq = t.tex ? h("div.help-gloss-eq") : null;
-        if (eq) renderTex(eq, t.tex, false);
-        return [h("dt", { dataset: { term: t.term } }, t.term, t.name && t.name !== t.term ? h("span.muted", ` · ${t.name}`) : null),
-          h("dd", h("div", t.text), eq, (t.references || []).length ? h("div.small.muted", (t.references || []).join("; ")) : null)];
+        if (eq) { tex.set(eq, t.tex); inSight.observe(eq); }
+        return h("div.help-term", h("dt", { dataset: { term: t.term } }, t.term, t.name && t.name !== t.term ? h("span.muted", ` · ${t.name}`) : null),
+          h("dd", h("div", t.text), eq, (t.references || []).length ? h("div.small.muted", (t.references || []).join("; ")) : null));
       })));
   }
 

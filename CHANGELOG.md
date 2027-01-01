@@ -68,6 +68,8 @@ Four checks of the plan do not pass, and the owner accepted each of them. The th
 - [T32] "Reset layout" put the input column back only at the next start; it does so at once.
 - [T32] The app left an empty lock file in its autosave folder after every session with unsaved work; it clears them away at the next start.
 - [T32] Explorer: moving over the correlogram before its first picture raised an error, and the two long lists of Help open faster.
+- [T32] Balloon sounding download: the Iowa Environmental Mesonet now sends callers of its first address to its second one (iem.weather.im). The app asks that second address itself when the first does not serve it; it still follows no redirect, and every other download keeps its one address.
+- [T32] The fonts for formulas load one at a time in idle moments, so that they no longer hold up a page that is opened a few seconds after the start.
 - [T30] Open project: a project file with many results (over 1 MB, such as a flight, a Monte Carlo and a study together) was refused with "request body over 1048576 bytes". Files up to 64 MB open now.
 - [T30] Monte Carlo > Sensitivity: the ranked table, the row of outputs and the lines with the nominal values fit their boxes in small windows; the last output was cut off.
 - [T30] Hybrid motor: a regulated oxygen feed without a pressurant bottle stopped the calculation with an error.

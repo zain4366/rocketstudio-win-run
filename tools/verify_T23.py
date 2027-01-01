@@ -34,7 +34,7 @@ Checks
   W2  the same for GFS and ERA5; a sounding and the terrain height arrive, are cached and are flown; the terrain tile equals an
       independent reader within DEM_TOL_M
   W3  refusals: a site outside the HRRR domain gets OUTSIDE_CODE and 0 requests; Online data off gives 0 requests for every button; each
-      button's requests go to its own host in BUTTON_HOSTS only
+      button's requests go to its own host in BUTTON_HOSTS only (the sounding service has two, hosts_of)
   E1  WMM2025 (FLT-20): all NCEI test values within DECL_TOL_DEG and FIELD_TOL_NT
   E2  Earth model (FLT-08): eastward drift of a drop within CORIOLIS_TOL of the closed form, 0 with it switched off; WGS84 distances within
       GEODESIC_TOL
@@ -107,6 +107,14 @@ OUTSIDE_CODE = "OUTSIDE_HRRR_DOMAIN"
 BUTTON_HOSTS = {"weather.hrrr": "noaa-hrrr-bdp-pds.s3.amazonaws.com", "weather.gfs": "noaa-gfs-bdp-pds.s3.amazonaws.com",
                 "weather.era5": "storage.googleapis.com", "weather.sounding": "mesonet.agron.iastate.edu",
                 "terrain.dem": "copernicus-dem-30m.s3.amazonaws.com"}
+# T32 (ADR-003 amendment 4, put to the owner on 2027-01-01): the sounding service answers at two addresses of its own, and the button may reach both
+SECOND_HOST = {"weather.sounding": "iem.weather.im"}
+
+
+def hosts_of(button: str) -> tuple[str, ...]:
+    return (BUTTON_HOSTS[button], *([SECOND_HOST[button]] if button in SECOND_HOST else []))
+
+
 WMM_VALUES_MIN = 100
 DECL_TOL_DEG = 0.01
 FIELD_TOL_NT = 0.1
@@ -543,12 +551,12 @@ def w3(eng, online):
     q, why = need(online, "requests", ONLINE_SOURCE, "online.json")
     if q is None:
         return False, why
-    for b, h in BUTTON_HOSTS.items():
-        if (q.get(b) or {}).get("hosts") != [h]:
-            probs.append(f"{b} contacted {(q.get(b) or {}).get('hosts')} (only {h})")
+    for b in BUTTON_HOSTS:
+        if not (got := (q.get(b) or {}).get("hosts")) or got != sorted(got) or not set(got) <= set(hosts_of(b)):
+            probs.append(f"{b} contacted {(q.get(b) or {}).get('hosts')} (only {' or '.join(hosts_of(b))})")
     if probs:
         return _fail(probs)
-    return True, f"outside the domain: {OUTSIDE_CODE}, 0 requests; switch off: 0 requests; {len(BUTTON_HOSTS)} buttons, one host each"
+    return True, f"outside the domain: {OUTSIDE_CODE}, 0 requests; switch off: 0 requests; {len(BUTTON_HOSTS)} buttons, each at its own service only"
 
 
 def e1(eng):
@@ -880,11 +888,11 @@ def k1(root: Path = ROOT):
         probs.append(f"grant_for_button called from {callers} (only api/t10.py)")
     from rocketstudio.net import core
     have = {k: tuple(v["hosts"]) for k, v in core.BUTTONS.items() if k.startswith(("weather.", "terrain."))}
-    if have != {k: (v,) for k, v in BUTTON_HOSTS.items()}:
+    if have != {k: hosts_of(k) for k in BUTTON_HOSTS}:
         probs.append(f"button list {have}")
     adr = next(iter((root / "docs" / "adr").glob("ADR-003*.md")), None)
     text = adr.read_text(encoding="utf-8") if adr else ""
-    probs += [f"ADR-003 does not list {b} with {h}" for b, h in BUTTON_HOSTS.items() if not any(b in ln and h in ln for ln in text.splitlines())]
+    probs += [f"ADR-003 does not list {b} with {h}" for b in BUTTON_HOSTS for h in hosts_of(b) if not any(b in ln and h in ln for ln in text.splitlines())]
     if probs:
         return _fail(probs)
     return True, f"{n} files import no network module; one route grants; {len(BUTTON_HOSTS)} buttons as ADR-003 lists them"

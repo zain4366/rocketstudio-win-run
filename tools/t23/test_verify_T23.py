@@ -182,6 +182,11 @@ def test_online_checks():
     b = copy.deepcopy(o)
     b["requests"]["weather.hrrr"]["hosts"].append("example.com")
     assert not V.w3(e, b)[0]
+    for button, hosts, ok in (("weather.sounding", ["iem.weather.im", "mesonet.agron.iastate.edu"], True), ("weather.sounding", ["example.com", "mesonet.agron.iastate.edu"], False),
+                              ("weather.sounding", [], False), ("weather.gfs", ["iem.weather.im"], False)):
+        b = copy.deepcopy(o)
+        b["requests"][button]["hosts"] = hosts
+        assert V.w3(e, b)[0] is ok, (button, hosts)
     for change in (lambda r: r["outside_domain"].update(requests=1), lambda r: r["outside_domain"].update(code="X"),
                    lambda r: r["switch_off"].pop("terrain.dem"), lambda r: r["switch_off"]["weather.gfs"].update(requests=1)):
         x = good_eng()

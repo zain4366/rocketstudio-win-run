@@ -37,7 +37,7 @@ SOURCES: dict[str, dict[str, Any]] = {
              "about": "The whole Earth, 0.25 degree grid, past weather hour by hour."},
     "sounding": {"title": "Balloon sounding (Iowa Environmental Mesonet)", "button": "weather.sounding",
                  "licence": "Sounding data from the Iowa Environmental Mesonet, Iowa State University (public domain).",
-                 "base": "https://mesonet.agron.iastate.edu/", "size": "under 1 MB", "about": "Measured, usually at 00 and 12 UTC; the nearest station can be far away."},
+                 "base": "https://mesonet.agron.iastate.edu/", "second": "https://iem.weather.im/", "size": "under 1 MB", "about": "Measured, usually at 00 and 12 UTC; the nearest station can be far away."},
     "terrain": {"title": "Copernicus DEM GLO-30", "button": "terrain.dem",
                 "licence": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the "
                            "European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme carry no liability for its use.",
@@ -318,9 +318,17 @@ def _era5(plan: dict, client: Any, ctx: Any, progress: Callable) -> dict[str, An
 # --------------------------------------------------------------------------------------------- balloon soundings
 
 def _sounding(plan: dict, client: Any, ctx: Any, progress: Callable) -> dict[str, Any]:
+    from ..net import NetError
     base, want = SOURCES["sounding"]["base"], plan["station"]
     progress(0.05, "asking for the list of sounding stations")
-    doc = client.get_json(base + "geojson/network/RAOB.geojson", ctx=ctx)
+    try:
+        doc = client.get_json(base + "geojson/network/RAOB.geojson", ctx=ctx)
+    except NetError as exc:                       # the service has two addresses; the first may be down or send callers to the second (a redirect itself is never followed)
+        if exc.code not in ("REDIRECT_REFUSED", "DOWNLOAD_FAILED"):
+            raise
+        base = SOURCES["sounding"]["second"]
+        progress(0.08, "asking the service's second address")
+        doc = client.get_json(base + "geojson/network/RAOB.geojson", ctx=ctx)
     st = []
     for f in (doc or {}).get("features") or []:
         pr, c = f.get("properties") or {}, (f.get("geometry") or {}).get("coordinates") or []

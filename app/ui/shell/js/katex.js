@@ -29,7 +29,9 @@ export async function warm() {
     await loadKatex();
     const faces = ["16px KaTeX_Main", "italic 16px KaTeX_Main", "bold 16px KaTeX_Main", "italic 16px KaTeX_Math",
       "16px KaTeX_Size1", "16px KaTeX_Size2", "16px KaTeX_Size3", "16px KaTeX_Size4", "16px KaTeX_AMS"];
-    if (document.fonts && document.fonts.load) await Promise.all(faces.map((f) => document.fonts.load(f).catch(() => null)));
+    // one font at a time, each in an idle moment: all nine at once held up a page switch on Windows (T32: 246 ms on a first visit)
+    const idle = () => new Promise((r) => (window.requestIdleCallback ? window.requestIdleCallback(r, { timeout: 2000 }) : setTimeout(r, 50)));
+    if (document.fonts && document.fonts.load) for (const f of faces) { await idle(); await document.fonts.load(f).catch(() => null); }
     return true;
   } catch (_) { return false; }
 }
