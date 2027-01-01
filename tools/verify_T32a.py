@@ -510,6 +510,47 @@ def h1(eng):
     return (not old and bool(eng)), ("every part was measured on this code" if eng and not old else f"measured on other code: {', '.join(old) or 'nothing measured'}")
 
 
+# 32a on the machines that it is made for (ADR-037 decision 32): measured by tools/ci/public on GitHub's Windows and Mac machines, kept in results/T32a/windows and results/T32a/mac
+ON_WINDOWS = (d1, d2, d3, d4, m1, m2, m3, r1, r2, n1, b1, b2, b3, p1, p2, p3, p4, t1, t2, t3, f1, f2, f3, f4, f5, i1, o1, o2, z1, a1)
+MACS = ("arm64", "x86_64")
+
+
+def w1():
+    """Every measured check again, on what a Windows machine measured; "as before" there compares with the code before T32a on that same machine."""
+    win, sign, ui = load("windows/engine.json"), load("windows/signing.json"), load("windows/ui.json")
+    if not win or not sign or not ui:
+        return False, "results/T32a/windows: engine.json, signing.json or ui.json is missing"
+    bad = []
+    for fn in ON_WINDOWS:
+        try:
+            ok, msg = fn(win)
+        except Exception as exc:  # noqa: BLE001 - a crashing check is a failing check
+            ok, msg = False, f"{type(exc).__name__}: {exc}"
+        if ok is not True:
+            bad.append(f"{fn.__name__.upper()}: {msg}")
+    bad += [f"{k}: {p.get('source')!r}" for k, p in win.items() if isinstance(p, dict) and k not in ("signing", "mac", "ci") and p.get("source") != "github-windows"]
+    bad += _true(sign, ("from_a_file", "from_the_store", "wrong_password_stops", "password_never_shown", "changed_file_noticed"), "signtool")
+    ok, msg = u2(ui)
+    bad += [] if ok is True else [f"U2: {msg}"]
+    return _fail(bad) if bad else (True, f"{len(ON_WINDOWS)} measured checks, the page run in the installed app, and Windows' own signtool {sign.get('signtool')} with a certificate from a file and from the store")
+
+
+def x2():
+    """The built app on both kinds of Mac. How near the examples' results come to the stored ones is said, not judged: the plan has no limit for it."""
+    bad, said = [], []
+    for m in MACS:
+        app, ex, pages = (load(f"mac/{m}/{n}.json") or {} for n in ("check", "examples", "pages"))
+        bad += _true(app, ("signature_holds", "engine_in_the_app", "page_shown"), m)
+        bad += [f"{m}: {app.get('left_after_kill')} engine processes left"] if app.get("left_after_kill") != 0 else []
+        bad += [f"{m}: pages {pages.get(k)}" for k in ("errors", "problems") if pages.get(k) != []] + ([] if len(pages.get("tabs") or []) >= 100 else [f"{m}: {len(pages.get('tabs') or [])} tabs walked"])
+        rows, over = ex.get("rows") or [], ex.get("not_the_same") or []
+        bad += [f"{m}: {len(rows)} examples"] if len(rows) != EXAMPLES else []
+        bad += [f"{m} {r['example']}: {r['wrong']}" for r in rows if r["wrong"]]
+        said.append(f"{m}: starts in {(app.get('start_ms') or 0) / 1000:.1f} s, {len(pages.get('tabs') or [])} tabs, {len(rows) - len(over)} of {len(rows)} examples within {100 * (ex.get('limit_rel') or 0):g} % of the stored results"
+                    + "".join(f" ({r['example']}: {r['worst']} {100 * r['worst_rel']:.2f} %)" for r in rows if r["example"] in over))
+    return _fail(bad) if bad else (True, "; ".join(said))
+
+
 def checks(eng, ui):
     E = lambda f: (lambda: f(eng))  # noqa: E731
     return [
@@ -520,7 +561,7 @@ def checks(eng, ui):
         ("P1 plugin runs without scatter (FLT-16)", E(p1)), ("P2 the same bits again", E(p2)), ("P3 refusals", E(p3)), ("P4 without plugins as before", E(p4)),
         ("T1 tank against the published test (verify_T19 B1)", E(t1)), ("T2 balances", E(t2)), ("T3 equilibrium tank as before", E(t3)),
         ("F1 turbulent friction (CFD-01)", E(f1)), ("F2 law of the wall", E(f2)), ("F3 32-bit against 64-bit", E(f3)), ("F4 Euler and laminar as before", E(f4)), ("F5 turbulent nozzle", E(f5)),
-        ("I1 igniter (SOL-16)", E(i1)), ("O1 .ork read back (DES-13)", E(o1)), ("O2 .ork in OpenRocket 24.12", E(o2)), ("S1 signing", E(s1)), ("X1 Mac", E(x1)), ("C1 comparison", c1),
+        ("I1 igniter (SOL-16)", E(i1)), ("O1 .ork read back (DES-13)", E(o1)), ("O2 .ork in OpenRocket 24.12", E(o2)), ("S1 signing", E(s1)), ("X1 Mac", E(x1)), ("X2 built on two Macs", x2), ("W1 on Windows", w1), ("C1 comparison", c1),
         ("Z1 older projects as before", E(z1)), ("A1 API", E(a1)), ("U2 page run", lambda: u2(ui)), ("U1 unit tests", u1), ("Q1 plan, ADR, licences", q1), ("H1 results current", E(h1)),
     ]
 

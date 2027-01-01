@@ -18,10 +18,14 @@ const pw = require([process.env.PLAYWRIGHT_CORE, "playwright-core", "playwright"
 (async () => {
   fs.mkdirSync(path.join(OUT, "pages"), { recursive: true });
   const kind = args.browser || "webkit", browser = await pw[kind].launch({ headless: true });
-  const page = await browser.newPage({ viewport: { width: W, height: H } }), errors = [], outside = [];
+  const page = await browser.newPage({ viewport: { width: W, height: H } }), errors = [], outside = [], own = [], notices = [];
+  let shooting = false;
   let where = "start";
-  page.on("console", (m) => { if (m.type() === "error" && !EXPECTED.test(m.text())) errors.push(`${where}: ${m.text()}`); });
-  page.on("pageerror", (e) => errors.push(`${where}: ${e.message}`));
+  // While this script takes a picture, Playwright puts an empty <style> into the page (WebKit only), which the app's content rule refuses: its own doing. The same words at any other moment are an error.
+  // "ResizeObserver loop": the notices go out with the next picture (Resize Observer, 3.4); counted, not judged. "WebGL: context lost": a machine without graphics; the pages must say so (e2e_T32a no_graphics).
+  const sort = (t) => (shooting && /^Refused to apply a stylesheet/.test(t) ? own : /^ResizeObserver loop|^WebGL: context lost/.test(t) ? notices : errors).push(`${where}: ${t}`);
+  page.on("console", (m) => { if (m.type() === "error" && !EXPECTED.test(m.text())) sort(m.text()); });
+  page.on("pageerror", (e) => sort(e.message));
   await page.goto(args.url);
   const origin = new URL(page.url()).origin;
   page.on("request", (r) => { if (!r.url().startsWith(origin) && !/^(data|blob):/.test(r.url())) outside.push(r.url()); });
@@ -30,7 +34,7 @@ const pw = require([process.env.PLAYWRIGHT_CORE, "playwright-core", "playwright"
   const ev = (fn, a) => page.evaluate(fn, a);
   const api = (m, u, d) => ev(async ([m, u, d]) => { const r = await fetch(u, { method: m, headers: { "Content-Type": "application/json" }, body: d === undefined ? undefined : JSON.stringify(d) }); return { status: r.status, body: await r.json().catch(() => null) }; }, [m, u, d]);
   const open = async (text, filename) => { const r = await api("POST", "/v1/project/open", { text, filename, discard: true }); if (r.status !== 200) throw new Error(`open: ${JSON.stringify(r.body).slice(0, 200)}`); await api("POST", "/v1/project/settings", { mode: "full" }); await ev(() => window.__rs.project.refresh()); await sleep(900); };
-  const shot = (name) => page.screenshot({ path: path.join(OUT, "pages", `${name.replace(/[^A-Za-z0-9]+/g, "_").toLowerCase()}.png`) });
+  const shot = async (name) => { shooting = true; await page.screenshot({ path: path.join(OUT, "pages", `${name.replace(/[^A-Za-z0-9]+/g, "_").toLowerCase()}.png`) }); await sleep(150); shooting = false; };
   const show = async (id, tab, ms) => {
     await ev((id) => { location.hash = `#/${id}`; }, id);
     await page.waitForFunction((id) => window.__rs.shell.page === id && window.__rs.shell.pages.get(id), id, { timeout: 20000 });
@@ -69,14 +73,16 @@ const pw = require([process.env.PLAYWRIGHT_CORE, "playwright-core", "playwright"
   await ev(() => window.__rs.project.refresh());
   R.flight.apogee_m = ((((await api("GET", "/v1/project/module/flight")).body || {}).result || {}).values || { summary: {} }).summary.apogee_agl_m;
   await show("flight", "Replay", 2500);
-  R.replay = await ev(async () => { const r = window.__flight.replay, a = r.player.s; r.player.play(); await new Promise((q) => setTimeout(q, 1500)); r.player.pause(); return { moved_s: r.player.s - a, words: document.querySelector("#rpl-said") ? document.querySelector("#rpl-said").innerText.slice(0, 200) : "" }; }).catch((e) => ({ error: e.message.slice(0, 200) }));
+  R.replay = await ev(async () => { const r = window.__flight.replay, a = r.player.s; r.player.play(); await new Promise((q) => setTimeout(q, 1500)); r.player.pause(); return { moved_s: r.player.s - a, words: document.querySelector("#rpl-said") ? document.querySelector("#rpl-said").innerText.slice(0, 400) : "" }; }).catch((e) => ({ error: e.message.slice(0, 200) }));
+  R.graphics = await ev(() => { const g = document.createElement("canvas").getContext("webgl2"); return !!g && !g.isContextLost(); });
+  if (!R.graphics && !/offers no WebGL 2/.test(R.replay.words || "")) R.problems.push("flight/Replay: no working graphics, and the page does not say so");
   await shot("flight_replay");
   await ev(() => window.__rs.prefs.set({ theme: "light" }));
   await sleep(500);
   await shot("flight_replay_light");
   await show("designer", tabs.find(([id]) => id === "designer")[1], 1500);
   await shot("designer_light");
-  Object.assign(R, { tabs_shown: Object.keys(R.tabs).length, errors, outside });
+  Object.assign(R, { tabs_shown: Object.keys(R.tabs).length, errors, outside, notices, by_the_screenshots: own.length });
   if (!(R.flight.state === "done" && R.flight.apogee_m > 700)) R.problems.push(`flight: ${JSON.stringify(R.flight)}`);
   if (!(R.replay.moved_s > 0.5)) R.problems.push(`replay: ${JSON.stringify(R.replay)}`);
   R.ok = !R.problems.length && !errors.length && !outside.length;

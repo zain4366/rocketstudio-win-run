@@ -287,6 +287,19 @@ async function run(page, IN) {
     both("T32a CFD-02", "flow_turbulent_choice", "another project can be opened while a flow's picture is loading", held > 0 && there && !said.length && allErrors.length === errors, { held, there, said, errors: allErrors.slice(errors) });
   });
 
+  /** A computer without working graphics (found on GitHub's Intel Mac): the drawing context is there, but lost from the start. The pages say so, and show the rest. */
+  await section("no_graphics", "T32a UX-F5", async () => {
+    const dead = () => { const real = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (k, o) { const g = real.call(this, k, o); if (k === "webgl2" && g && !g.__dead) { g.__dead = g.getExtension("WEBGL_lose_context"); g.__dead.loseContext(); (window.__lost = window.__lost || []).push(g.__dead); } return g; }; };
+    const fresh = async () => { await nav("home"); await page.reload(); await waitFor(() => window.__rs && window.__rs.shell && window.__rs.shell.shellVisibleMs, null, 60000); await sleep(1000); };
+    await api("POST", "/v1/project/open", { text: fs.readFileSync(path.join(ROOT, "examples", "l1-generic-h.rocketstudio"), "utf8"), filename: "l1-generic-h.rocketstudio", discard: true }); await api("POST", "/v1/project/settings", { mode: "full" }); await solve("flight");
+    await fresh(); await ev(dead);
+    const words = (id) => ev((id) => window.__rs.shell.pages.get(id).frame.el.innerText.replace(/\s+/g, " "), id);
+    await nav("designer"); await tab("designer", "3D view"); await sleep(1200); const view = /The 3-D view needs WebGL 2/.test(await words("designer"));
+    await ev(() => window.__lost[0].restoreContext()); await sleep(1200); const back = !/The 3-D view needs WebGL 2/.test(await words("designer"));
+    await nav("flight"); await tab("flight", "Replay"); await sleep(2500); const replay = /offers no WebGL 2: the rocket is not drawn/.test(await words("flight"));
+    await fresh(); cov("T32a UX-F5", "without working graphics the 3-D view and the replay say so, and the view comes back with the graphics", view && back && replay, { view, back, replay });
+  });
+
   await nav("home");
   cov("T32a", "no page shows a bare 'null', 'undefined' or 'NaN'", !strays.length, strays.slice(0, 12));
   R.stray_words = strays.length; R.strays = strays.slice(0, 12);

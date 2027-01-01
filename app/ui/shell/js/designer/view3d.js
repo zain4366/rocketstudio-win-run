@@ -159,7 +159,7 @@ export function createView3d({ onSelect, onHover, id: ID = "rd3", what = "rocket
     if (gl || V.failed) return !!gl;
     try {
       gl = canvas.getContext("webgl2", { antialias: true, alpha: layer, powerPreference: "high-performance" });
-      if (!gl) throw new Error("no WebGL 2");
+      if (!gl || gl.isContextLost()) throw new Error("no WebGL 2");            // T32a: lost from the start is how WebKit says "no graphics" (a Mac without a working graphics card)
       P = { part: program(VS, FS), line: program(VS, FS_LINE), decal: program(VS_DECAL, FS_DECAL) };
       inst = gl.createBuffer();
     } catch (e) {
@@ -174,6 +174,8 @@ export function createView3d({ onSelect, onHover, id: ID = "rd3", what = "rocket
   canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); V.lost = true; });
   canvas.addEventListener("webglcontextrestored", () => {
     V.lost = false;
+    V.failed = null;
+    note.hidden = true;
     gl = null;
     const old = [...V.store.values()];
     start();

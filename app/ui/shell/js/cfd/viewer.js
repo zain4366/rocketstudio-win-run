@@ -56,7 +56,7 @@ export class FieldPainter {
   constructor(canvas) {
     this.canvas = canvas;
     const gl = this.gl = canvas.getContext("webgl2", { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: "low-power" });
-    if (!gl) throw new Error("this web view offers no WebGL 2, which the flow field's picture needs");
+    if (!gl || gl.isContextLost()) throw new Error("this web view offers no WebGL 2, which the flow field's picture needs");
     canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); this.lost = true; });
     canvas.addEventListener("webglcontextrestored", () => { this.lost = false; this.make(); if (this.last) { this.mesh(this.last.mesh); if (this.last.values) this.field(this.last.values, this.last.log); this.colours(this.last.map, this.last.reverse); } if (this.onRestored) this.onRestored(); });
     this.last = null;

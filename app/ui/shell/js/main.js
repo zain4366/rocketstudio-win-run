@@ -17,7 +17,8 @@ import * as agent from "./agent.js";
 import { fieldOf, loadFields } from "./fieldhelp.js";
 
 // QA-03: every uncaught error goes to the local crash log (never off the machine)
-window.addEventListener("error", (e) => reportCrash(e.error || e.message, "window error"));
+// ("ResizeObserver loop" only says that a size notice goes out with the next picture: not an error, and WebKit would write dozens of them)
+window.addEventListener("error", (e) => { if (!/^ResizeObserver loop/.test(e.message || "")) reportCrash(e.error || e.message, "window error"); });
 window.addEventListener("unhandledrejection", (e) => reportCrash(e.reason, "unhandled promise"));
 
 registerPage("module", modulePage);
