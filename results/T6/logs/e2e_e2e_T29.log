@@ -1,0 +1,24 @@
+launch_T6 e2e: app pid 3256, CDP port 9333
+04:14:32 -- switch
+04:15:24 page switch: flowfield/Field, port 52 then 55 ms, solid/Port flow 38 then 35 ms, flowfield/Field, body 42 then 43 ms, flowfield/Drag table 30 then 31 ms, aero/Sweeps 37 then 37 ms
+04:15:24 -- cases
+04:15:36 -- port
+04:15:56 -- body
+04:16:08 -- port_run
+04:16:29 -- body_run
+04:16:35   sweep: "Mach 1.5 (1 of 3)" at the first picture, read in 925 ms
+04:17:14 -- port_field
+04:17:39 -- body_field
+04:17:48 -- table
+04:18:01 -- aero
+04:18:15 -- port_tab
+04:18:37 -- files
+04:18:52 -- windows
+04:19:33 -- contrast
+04:19:49 contrast dark: 546 texts, worst text 5.21 (flowfield/Field, port: button.seg "Full"), worst line 3.41 (flowfield/Field, port: button.btn.small "Guide")
+04:20:11 contrast light: 546 texts, worst text 5.17 (flowfield/Field, port: button.seg "Full"), worst line 3.33 (aero/Sweeps: input#aero-sweep-start.num-field "")
+04:20:29 contrast hc-dark: 546 texts, worst text 8.00 (flowfield/Field, port: button.seg "Full"), worst line 19.80 (flowfield/Field, port: button.btn.small "Guide")
+04:20:44 contrast hc-light: 546 texts, worst text 8.23 (flowfield/Field, port: button.seg "Full"), worst line 21.00 (flowfield/Field, port: button.btn.small "Guide")
+04:20:45 -- keyboard
+04:21:05 e2e_T29: 115 assertions, 0 failed; features failed: none; 0 console errors, 0 stray words, 0 external requests
+launch_T6 e2e: node exit 0, 14 app processes seen
