@@ -1,0 +1,666 @@
+{
+ "source": "github-windows-webview2",
+ "code_hash": "942526821b97f3ba6c0289356884fc73315b625d8caa6a87156433d763bf86ca",
+ "date": "2027-01-01T16:37:19.719Z",
+ "ids": {
+  "UX-F5": [
+   {
+    "name": "the replay of the whole flight, from the pad to the landing",
+    "ok": true,
+    "detail": {
+     "doc": {
+      "end": 155.49817645787596,
+      "marks": [
+       "Lift-off, 0.00 s",
+       "Rail exit, 0.17 s",
+       "Max-Q, 1.29 s",
+       "Burnout, 1.30 s",
+       "Apogee, 11.16 s",
+       "Main parachute triggered, 11.17 s",
+       "Main parachute open, 11.17 s",
+       "Landing, 155.50 s"
+      ],
+      "events": [
+       [
+        "launch",
+        0
+       ],
+       [
+        "rail_exit",
+        0.17014307027651882
+       ],
+       [
+        "max_q",
+        1.2901058278841269
+       ],
+       [
+        "burnout",
+        1.2961
+       ],
+       [
+        "apogee",
+        11.163233166106687
+       ],
+       [
+        "trigger",
+        11.17
+       ],
+       [
+        "main",
+        11.17
+       ],
+       [
+        "landing",
+        155.49817645787596
+       ]
+      ],
+      "length": 155.49817645787596
+     },
+     "colours": 1402
+    }
+   },
+   {
+    "name": "Play runs it, Pause holds it",
+    "ok": true,
+    "detail": {
+     "a": {
+      "s": 1.2973999999999941,
+      "playing": true,
+      "frames": 20,
+      "speed": 1
+     },
+     "b": {
+      "s": 1.543399999999994,
+      "playing": false,
+      "frames": 22,
+      "speed": 1
+     },
+     "c": {
+      "s": 1.543399999999994,
+      "playing": false,
+      "frames": 22,
+      "speed": 1
+     }
+    }
+   },
+   {
+    "name": "the Space key plays and pauses",
+    "ok": true,
+    "detail": {
+     "p1": {
+      "s": 0.3479999999999891,
+      "playing": true,
+      "frames": 29,
+      "speed": 1
+     },
+     "p2": {
+      "s": 0.43629999999998836,
+      "playing": false,
+      "frames": 31,
+      "speed": 1
+     },
+     "p3": {
+      "s": 0.8083999999999705,
+      "playing": true,
+      "frames": 37,
+      "speed": 1
+     }
+    }
+   },
+   {
+    "name": "on a button, Space presses the button",
+    "ok": true,
+    "detail": [
+     true,
+     false
+    ]
+   },
+   {
+    "name": "the bar goes to any moment",
+    "ok": true,
+    "detail": {
+     "s": 77.74030202843753,
+     "of": 155.49817645787596,
+     "time": "77.74 s"
+    }
+   },
+   {
+    "name": "0.25x to 8x (L5 has the clock)",
+    "ok": true,
+    "detail": [
+     0.25,
+     0.5,
+     1,
+     2,
+     4,
+     8
+    ]
+   },
+   {
+    "name": "comma and full stop, the bar's arrows and the buttons go from one stored moment to the next",
+    "ok": true,
+    "detail": {
+     "n1": 1.0094873377350837,
+     "n2": 0.9948380652808476,
+     "n3": 1.0094873377350837,
+     "n4": 0.9948380652808476
+    }
+   },
+   {
+    "name": "the flight's events stand on the bar, and one can be gone to",
+    "ok": true,
+    "detail": {
+     "ticks": 8,
+     "jump": [
+      "Go to…",
+      "Lift-off, 0.00 s",
+      "Rail exit, 0.17 s",
+      "Max-Q, 1.29 s",
+      "Burnout, 1.30 s",
+      "Apogee, 11.16 s",
+      "Main parachute triggered, 11.17 s",
+      "Main parachute open, 11.17 s",
+      "Landing, 155.50 s"
+     ],
+     "s": 11.163233166106687,
+     "apogee": 11.163233166106687
+    }
+   },
+   {
+    "name": "time, altitude, speed, Mach number, acceleration and attitude over the picture, and they can be hidden",
+    "ok": true,
+    "detail": [
+     [
+      "TIME",
+      "1.00",
+      "s"
+     ],
+     [
+      "ALTITUDE",
+      "71.3",
+      "m"
+     ],
+     [
+      "SPEED",
+      "146.9",
+      "m/s"
+     ],
+     [
+      "MACH",
+      "0.44",
+      ""
+     ],
+     [
+      "ACCELERATION",
+      "145.8",
+      "m/s²"
+     ],
+     [
+      "ATTITUDE",
+      "84.5",
+      "°"
+     ]
+    ]
+   },
+   {
+    "name": "in the unit system of the app",
+    "ok": true,
+    "detail": [
+     [
+      "TIME",
+      "1.00",
+      "s"
+     ],
+     [
+      "ALTITUDE",
+      "234",
+      "ft"
+     ],
+     [
+      "SPEED",
+      "482.1",
+      "ft/s"
+     ],
+     [
+      "MACH",
+      "0.44",
+      ""
+     ],
+     [
+      "ACCELERATION",
+      "478.4",
+      "ft/s²"
+     ],
+     [
+      "ATTITUDE",
+      "84.5",
+      "°"
+     ]
+    ]
+   },
+   {
+    "name": "a place on the plot is the same moment in the picture, and the picture's moment stands on the plot",
+    "ok": true,
+    "detail": {
+     "hov": 79.28593960613352,
+     "line": [
+      84,
+      336,
+      38.87454411446899
+     ]
+    }
+   },
+   {
+    "name": "dragging turns the camera, arrows and plus do it from the keyboard, Home turns it back",
+    "ok": true,
+    "detail": {
+     "l0": {
+      "yaw": 52,
+      "pitch": 7,
+      "zoom": 1
+     },
+     "l1": {
+      "yaw": -4,
+      "pitch": 16,
+      "zoom": 1
+     },
+     "l2": {
+      "yaw": -12,
+      "pitch": 16,
+      "zoom": 1.25
+     },
+     "l3": {
+      "yaw": 52,
+      "pitch": 7,
+      "zoom": 1
+     }
+    }
+   },
+   {
+    "name": "the ground camera shows the rocket at the same moment of the flight",
+    "ok": true,
+    "detail": {
+     "mode": "ground",
+     "t": 0.4,
+     "px": 114.25578659345871,
+     "marker": false,
+     "cut": 0,
+     "length": 155.49817645787596
+    }
+   },
+   {
+    "name": "the follow camera shows the rocket at the same moment of the flight",
+    "ok": true,
+    "detail": {
+     "mode": "follow",
+     "t": 0.8,
+     "px": 221.51267277781292,
+     "marker": false,
+     "cut": 0,
+     "length": 155.49817645787596
+    }
+   },
+   {
+    "name": "the onboard camera shows the rocket at the same moment of the flight",
+    "ok": true,
+    "detail": {
+     "mode": "onboard",
+     "t": 0.6,
+     "px": 1389.2038456335185,
+     "marker": false,
+     "cut": 0,
+     "length": 155.49817645787596
+    }
+   },
+   {
+    "name": "the cinematic camera shows the rocket at the same moment of the flight",
+    "ok": true,
+    "detail": {
+     "mode": "cinematic",
+     "t": 0.5999999999999999,
+     "px": 1598.8567081771482,
+     "marker": false,
+     "cut": 1,
+     "length": 31.607039186112612
+    }
+   },
+   {
+    "name": "the motor cut open while it burns: its grain grows thinner",
+    "ok": true,
+    "detail": {
+     "open": {
+      "cut": 1,
+      "part": 0.7862471249091642,
+      "burning": true
+     },
+     "open1": 0.22555252808983509,
+     "say": "GEN-H: 23 % of its propellant left"
+    }
+   },
+   {
+    "name": "the parachute over the rocket",
+    "ok": true,
+    "detail": {
+     "t": 16.17,
+     "hanging": true,
+     "open": 1,
+     "pixels": 10827
+    }
+   },
+   {
+    "name": "dropped stages fall on their own paths",
+    "ok": true,
+    "detail": [
+     {
+      "t": 0.5,
+      "bodies": [
+       [
+        "Three-stage model rocket",
+        222
+       ]
+      ],
+      "gone": 0
+     },
+     {
+      "t": 1.4,
+      "bodies": [
+       [
+        "First stage",
+        126
+       ],
+       [
+        "Three-stage model rocket",
+        222
+       ]
+      ],
+      "gone": 6
+     },
+     {
+      "t": 2.6,
+      "bodies": [
+       [
+        "First stage",
+        43
+       ],
+       [
+        "Second stage",
+        111
+       ],
+       [
+        "Three-stage model rocket",
+        222
+       ]
+      ],
+      "gone": 10
+     }
+    ]
+   },
+   {
+    "name": "with reduced motion the film's camera does not wander",
+    "ok": true,
+    "detail": {
+     "moves": 29.547723394740547,
+     "still": 0
+    }
+   },
+   {
+    "name": "no page shows a bare 'null', 'undefined' or 'NaN'",
+    "ok": true,
+    "detail": []
+   }
+  ],
+  "FLT-12": [
+   {
+    "name": "the replay of the whole flight, from the pad to the landing",
+    "ok": true,
+    "detail": {
+     "doc": {
+      "end": 155.49817645787596,
+      "marks": [
+       "Lift-off, 0.00 s",
+       "Rail exit, 0.17 s",
+       "Max-Q, 1.29 s",
+       "Burnout, 1.30 s",
+       "Apogee, 11.16 s",
+       "Main parachute triggered, 11.17 s",
+       "Main parachute open, 11.17 s",
+       "Landing, 155.50 s"
+      ],
+      "events": [
+       [
+        "launch",
+        0
+       ],
+       [
+        "rail_exit",
+        0.17014307027651882
+       ],
+       [
+        "max_q",
+        1.2901058278841269
+       ],
+       [
+        "burnout",
+        1.2961
+       ],
+       [
+        "apogee",
+        11.163233166106687
+       ],
+       [
+        "trigger",
+        11.17
+       ],
+       [
+        "main",
+        11.17
+       ],
+       [
+        "landing",
+        155.49817645787596
+       ]
+      ],
+      "length": 155.49817645787596
+     },
+     "colours": 1402
+    }
+   },
+   {
+    "name": "the ground camera shows the rocket at the same moment of the flight",
+    "ok": true,
+    "detail": {
+     "mode": "ground",
+     "t": 0.4,
+     "px": 114.25578659345871,
+     "marker": false,
+     "cut": 0,
+     "length": 155.49817645787596
+    }
+   },
+   {
+    "name": "the follow camera shows the rocket at the same moment of the flight",
+    "ok": true,
+    "detail": {
+     "mode": "follow",
+     "t": 0.8,
+     "px": 221.51267277781292,
+     "marker": false,
+     "cut": 0,
+     "length": 155.49817645787596
+    }
+   },
+   {
+    "name": "the onboard camera shows the rocket at the same moment of the flight",
+    "ok": true,
+    "detail": {
+     "mode": "onboard",
+     "t": 0.6,
+     "px": 1389.2038456335185,
+     "marker": false,
+     "cut": 0,
+     "length": 155.49817645787596
+    }
+   },
+   {
+    "name": "the cinematic camera shows the rocket at the same moment of the flight",
+    "ok": true,
+    "detail": {
+     "mode": "cinematic",
+     "t": 0.5999999999999999,
+     "px": 1598.8567081771482,
+     "marker": false,
+     "cut": 1,
+     "length": 31.607039186112612
+    }
+   },
+   {
+    "name": "the motor cut open while it burns: its grain grows thinner",
+    "ok": true,
+    "detail": {
+     "open": {
+      "cut": 1,
+      "part": 0.7862471249091642,
+      "burning": true
+     },
+     "open1": 0.22555252808983509,
+     "say": "GEN-H: 23 % of its propellant left"
+    }
+   },
+   {
+    "name": "the parachute over the rocket",
+    "ok": true,
+    "detail": {
+     "t": 16.17,
+     "hanging": true,
+     "open": 1,
+     "pixels": 10827
+    }
+   },
+   {
+    "name": "dropped stages fall on their own paths",
+    "ok": true,
+    "detail": [
+     {
+      "t": 0.5,
+      "bodies": [
+       [
+        "Three-stage model rocket",
+        222
+       ]
+      ],
+      "gone": 0
+     },
+     {
+      "t": 1.4,
+      "bodies": [
+       [
+        "First stage",
+        126
+       ],
+       [
+        "Three-stage model rocket",
+        222
+       ]
+      ],
+      "gone": 6
+     },
+     {
+      "t": 2.6,
+      "bodies": [
+       [
+        "First stage",
+        43
+       ],
+       [
+        "Second stage",
+        111
+       ],
+       [
+        "Three-stage model rocket",
+        222
+       ]
+      ],
+      "gone": 10
+     }
+    ]
+   }
+  ],
+  "UX-X2": [
+   {
+    "name": "a place on the plot is the same moment in the picture, and the picture's moment stands on the plot",
+    "ok": true,
+    "detail": {
+     "hov": 79.28593960613352,
+     "line": [
+      84,
+      336,
+      38.87454411446899
+     ]
+    }
+   }
+  ]
+ },
+ "features": {
+  "replay_opens": true,
+  "play_pause": true,
+  "space_plays": true,
+  "space_leaves_controls_alone": true,
+  "scrub": true,
+  "speeds": true,
+  "step_keys": true,
+  "events_on_the_bar": true,
+  "hud": true,
+  "hud_units": true,
+  "linked_plot": true,
+  "drag_turns_camera": true,
+  "camera_ground": true,
+  "camera_follow": true,
+  "camera_onboard": true,
+  "camera_cinematic": true,
+  "motor_cut_open": true,
+  "parachutes_drawn": true,
+  "stages_drawn": true,
+  "reduced_motion_still": true
+ },
+ "page_switch": {},
+ "contrast": {},
+ "keyboard": {
+  "tabs": {}
+ },
+ "screenshots": [
+  "T31_replay.png",
+  "T31_replay_apogee.png",
+  "T31_replay_feet.png",
+  "T31_replay_plots.png",
+  "T31_camera_ground.png",
+  "T31_camera_follow.png",
+  "T31_camera_onboard.png",
+  "T31_camera_cinematic.png",
+  "T31_motor_cut_open.png",
+  "T31_parachute.png",
+  "T31_stages.png",
+  "T31_stages_later.png"
+ ],
+ "notes": [],
+ "webview": "Microsoft Edge 158.0.4370.61, Chromium 158.0.8127.108, Microsoft Edge WebView2 158.0.4370.61",
+ "videos": [],
+ "sequences": [],
+ "stray_words": 0,
+ "strays": [],
+ "all_console_errors": [],
+ "console_errors": 0,
+ "external_requests": 0,
+ "external_urls": [],
+ "ci": {
+  "run_id": "53165459915",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "617470e12595f76226e9b30c2469d0afce540a7c",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
