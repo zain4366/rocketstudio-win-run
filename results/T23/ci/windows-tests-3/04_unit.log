@@ -1,0 +1,67 @@
+........................................................................ [  3%]
+........................................................................ [  7%]
+........................................................................ [ 11%]
+........................................................................ [ 15%]
+........................................................................ [ 19%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+........................................................................ [ 30%]
+........................................................................ [ 34%]
+........................................................................ [ 38%]
+........................................................................ [ 42%]
+........................................................................ [ 46%]
+........................................................................ [ 50%]
+........................................................................ [ 53%]
+........................................................................ [ 57%]
+........................................................................ [ 61%]
+........................................................................ [ 65%]
+........................................................................ [ 69%]
+........................................................................ [ 73%]
+........................................................................ [ 76%]
+........................................................................ [ 80%]
+........................................................................ [ 84%]
+........................................................................ [ 88%]
+........................................................................ [ 92%]
+........................................................................ [ 96%]
+........................................................................ [100%]
+============================== warnings summary ===============================
+engine/tests/unit/test_t23_staging.py::test_solved_flight_reports_the_stages
+  D:\a\_temp\w\venv\Lib\site-packages\rocketpy\simulation\flight.py:630: UnstableRocketWarning: The rocket has a negative static margin (-0.09 cal) at motor ignition (t=0), indicating an aerodynamically unstable configuration. Check the placement of fins and nose cone relative to the center of mass.
+    self.rocket.warn_if_unstable()
+
+engine/tests/unit/test_t25_api.py::test_the_competition_checks_over_http
+engine/tests/unit/test_t25_cert.py::test_a_flown_rocket_is_read_right
+engine/tests/unit/test_t25_reports.py::test_numbers_are_the_formatters_on_their_page[full_review]
+engine/tests/unit/test_t31_replay.py::test_the_projects_own_grain_burns_as_its_motor_did
+engine/tests/unit/test_t32a_bench_loop.py::test_over_the_page
+  D:\a\_temp\w\venv\Lib\site-packages\rocketpy\mathutils\_calc\polation_1d.py:119: RuntimeWarning: invalid value encountered in divide
+    self._slopes = np.diff(self._y) / np.diff(self._x)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================ slowest 25 durations =============================
+67.95s call     engine/tests/unit/test_t21_mc.py::test_autostop_stops_where_the_rule_says_and_repeats
+27.98s call     engine/tests/unit/test_t32a_bench_loop.py::test_over_the_page
+24.22s call     engine/tests/unit/test_t21_mc.py::test_split_adds_up
+22.80s call     engine/tests/unit/test_t21_mc.py::test_sensitivity_small_run
+22.03s call     engine/tests/unit/test_t30_optimise.py::test_the_gradient_method_needs_fewer_rockets
+20.35s call     engine/tests/unit/test_api_mc_t16.py::test_cancel_keeps_runs_and_resume
+12.59s setup    engine/tests/unit/test_t25_reports.py::test_numbers_are_the_formatters_on_their_page[full_review]
+11.82s setup    engine/tests/unit/test_t25_cert.py::test_a_flown_rocket_is_read_right
+11.79s call     engine/tests/unit/test_t30_api.py::test_sensitivity_table_and_files
+11.21s call     tools/t20/test_verify_T20.py::test_run_every_exported_column_has_a_unit_or_is_a_known_ratio
+9.03s call     engine/tests/unit/test_t25_reports.py::test_a_plugin_marks_every_page[flight]
+8.50s call     engine/tests/unit/test_api_mc_t16.py::test_run_live_runs_field_cards_ceiling
+8.40s call     engine/tests/unit/test_t23_staging.py::test_6dof_equals_the_closed_form_and_the_books_balance[two_boosters]
+7.75s call     engine/tests/unit/test_t28_solver.py::test_choked_flow_goes_through_the_throat[laminar]
+7.31s call     engine/tests/unit/test_t25_api.py::test_a_flight_with_a_plugin_is_marked_everywhere
+6.68s call     engine/tests/unit/test_t30_api.py::test_run_apply_undo
+6.40s setup    engine/tests/unit/test_t30_gradients.py::test_the_run_with_derivatives_gives_the_flight_s_own_numbers
+6.23s call     engine/tests/unit/test_t21_propulsion_api.py::test_motor_only_monte_carlo_and_linearised
+6.16s call     engine/tests/unit/test_t23_staging.py::test_6dof_equals_the_closed_form_and_the_books_balance[coast_then_air_start]
+5.43s call     engine/tests/unit/test_t30_api.py::test_a_changed_project_makes_the_result_outdated
+5.23s call     engine/tests/unit/test_t23_staging.py::test_short_burns_are_not_stepped_over
+4.88s call     engine/tests/unit/test_t30_gradients.py::test_a_burning_motor_is_differentiated_through_to_the_apogee
+4.69s call     engine/tests/unit/test_hybrid_pipeline_api.py::test_cli_solves_hybrid
+4.65s call     engine/tests/unit/test_t32a_bench_loop.py::test_a_test_with_the_clock_running[text]
+4.62s call     engine/tests/unit/test_t32a_bench_loop.py::test_a_test_with_the_clock_running[mavlink]
+1872 passed, 1 deselected, 6 warnings in 646.49s (0:10:46)
