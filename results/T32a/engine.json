@@ -1024,19 +1024,19 @@
    "aarch64-apple-darwin": "ok",
    "x86_64-apple-darwin": "ok"
   },
-  "code": "02e70fdbf036ba1d9f1bf3c77c386617951ab4935c9a23df92b87a629ece6b83",
+  "code": "d70d79b52ccad5cde49782b4a01af6f02a19a50ab7ea7ff647d9ff9ebbeab640",
   "engine_ends_with_app": true,
   "engine_ends_with_app_found": {
    "left": 0,
    "processes": 3,
-   "seconds": 0.27
+   "seconds": 0.26
   },
   "engine_paths": true,
   "engine_paths_found": {
    "cores": 2,
    "folder": "Library/Application Support/rocketstudio"
   },
-  "seconds": 33.8,
+  "seconds": 2.6,
   "source": "cloud",
   "workflow_ready": true,
   "workflow_ready_found": {
@@ -1056,6 +1056,8 @@
     "Engine",
     "App",
     "Check",
+    "Examples",
+    "Pages",
     "actions/upload-artifact@v4",
     "Records to their own branch"
    ]
@@ -2158,7 +2160,7 @@
  },
  "signing": {
   "bad_certificate_stops": true,
-  "code": "dfd487d0ef74b4094c27a3fbe108b5b067df982685e6d759799d7b2d9bbe3eae",
+  "code": "033a5aeaadaf5591f914b9dbdc6cc96c24a5dd964a392267808fc8e55e4d1031",
   "files": [
    {
     "by": "T32a",
@@ -2182,7 +2184,7 @@
    },
    {
     "by": "T32a",
-    "bytes": 3489648,
+    "bytes": 3489128,
     "expired": false,
     "intact": true,
     "signed": true,
@@ -2192,7 +2194,7 @@
    },
    {
     "by": "T32a",
-    "bytes": 150848,
+    "bytes": 150856,
     "expired": false,
     "intact": true,
     "signed": true,
@@ -2203,7 +2205,7 @@
   ],
   "no_secret_in_log": true,
   "no_secret_in_repo": true,
-  "seconds": 85.6,
+  "seconds": 113.6,
   "secret_files": [],
   "signs_all_three": true,
   "source": "cloud",

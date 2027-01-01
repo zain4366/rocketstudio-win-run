@@ -19,7 +19,7 @@ import routes  # noqa: E402
 from t26.packaged import compare  # noqa: E402
 
 TOL = 1e-9
-LATER = {"pyserial"}          # packages that later tasks added, each with a check of its own (T30a: verify_T30a S1); T31 itself added none
+LATER = {"pyserial", "platformdirs"}          # packages that later tasks added, each with a check of its own (T30a: verify_T30a S1; T32a: RocketPy 1.14.0 needs platformdirs, verify_T32a Q1); T31 itself added none
 LOGS = ROOT / "results" / "T2" / "logs"          # what tools/run_T2.ps1 wrote about its build
 BUILD = ROOT / "build" / "T2"
 UI = ROOT / "app" / "ui" / "shell"

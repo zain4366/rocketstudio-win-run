@@ -45,11 +45,23 @@ jobs:
             if [ -n "${!k}" ]; then { echo "$k<<__END__"; echo "${!k}"; echo "__END__"; } >> "$GITHUB_ENV"; else echo "$k: none"; fi
           done
       - name: Engine
+        id: engine
         run: python -u tools/packaging/build_mac.py engine
       - name: App
+        id: app
         run: python -u tools/packaging/build_mac.py app
       - name: Check
         run: python -u tools/packaging/build_mac.py check
+      - name: Examples
+        if: always() && steps.engine.outcome == 'success'
+        run: python -u tools/t32a/mac_pages.py examples
+      - name: Pages
+        if: always() && steps.app.outcome == 'success'
+        run: |
+          npm install --prefix "$RUNNER_TEMP/node" --no-audit --no-fund --ignore-scripts playwright-core@1.58.2
+          export PLAYWRIGHT_CORE="$RUNNER_TEMP/node/node_modules/playwright-core"
+          node "$PLAYWRIGHT_CORE/cli.js" install webkit
+          python -u tools/t32a/mac_pages.py pages --engine "$(ls -d app/src-tauri/target/*/release/bundle/macos/*.app | head -1)/Contents/Resources/sidecar/rocketstudio-sidecar"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

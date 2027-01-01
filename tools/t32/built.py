@@ -18,6 +18,7 @@ LOGS = ROOT / "results" / "T2" / "logs"          # what tools/run_T2.ps1 wrote a
 BUILD = ROOT / "build" / "T2"
 PAGES = ROOT / "app" / "ui" / "shell"
 HELP = ("guide", "fields", "evaluate", "index", "glossary", "tutorials", "validation")
+LATER = {"platformdirs"}          # a package that a later task added, with a check of its own (T32a: RocketPy 1.14.0 needs it, verify_T32a Q1)
 NOT_SHIPPED = ("bench/", "vendor/echarts/")      # app/sidecar/rocketstudio-sidecar.spec
 
 
@@ -69,7 +70,7 @@ def main(argv: list[str]) -> int:
     examples_gone = left_out(inside, files(ROOT / "examples", "examples"))
     pages_gone = left_out(inside, files(PAGES, "ui", NOT_SHIPPED))
     says = asked([str(program)])
-    now = {e["name"] for e in json.loads((BUILD / "licenses" / "licences_index.json").read_text(encoding="utf-8"))["entries"] if e["kind"] == "python"}
+    now = {e["name"] for e in json.loads((BUILD / "licenses" / "licences_index.json").read_text(encoding="utf-8"))["entries"] if e["kind"] == "python"} - LATER
     before = set(json.loads((ROOT / "tools" / "t32" / "packages_before.json").read_text(encoding="utf-8"))["python"])
     want = json.loads((ROOT / "shared" / "constants.json").read_text(encoding="utf-8"))["APP_VERSION"]
     n = len(json.loads((ROOT / "examples" / "index.json").read_text(encoding="utf-8"))["examples"])

@@ -16,6 +16,7 @@ import routes  # noqa: E402
 
 LOGS = ROOT / "results" / "T2" / "logs"          # what tools/run_T2.ps1 wrote about its build
 BUILD = ROOT / "build" / "T2"
+LATER = {"platformdirs"}          # a package that a later task added, with a check of its own (T32a: RocketPy 1.14.0 needs it, verify_T32a Q1)
 NETWORK = ("serial.urlhandler", "serial.rfc2217")
 
 
@@ -59,7 +60,7 @@ def main(argv: list[str]) -> int:
         return 2
     theirs, ours, modules = test_of([str(program)]), test_of(None), modules_of(program)
     same = all(theirs[f] == ours[f] and theirs[f]["state"] == "finished" and theirs[f]["lines"] >= 500 for f in ("text", "mavlink"))
-    now = {e["name"] for e in json.loads((BUILD / "licenses" / "licences_index.json").read_text(encoding="utf-8"))["entries"] if e["kind"] == "python"}
+    now = {e["name"] for e in json.loads((BUILD / "licenses" / "licences_index.json").read_text(encoding="utf-8"))["entries"] if e["kind"] == "python"} - LATER
     before = set(json.loads((ROOT / "tools" / "t30a" / "packages_before.json").read_text(encoding="utf-8"))["python"])
     out = {"sidecar_bytes": json.loads((LOGS / "sizes_sidecar.json").read_text(encoding="utf-8-sig"))["bytes"], "installer_bytes": json.loads((LOGS / "installer.json").read_text(encoding="utf-8-sig"))["installer_bytes"],
            "added": sorted(now - before), "gone": sorted(before - now), "serial_network_modules": [m for m in modules if m.startswith(NETWORK)], "bench_in_build": same,

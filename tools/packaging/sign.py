@@ -155,10 +155,12 @@ def certificate(env=os.environ) -> dict | None:
     return {"kind": kind, "pfx": str(p), "password": env.get(E + "PASSWORD") or "", "says": f"the certificate file {p.name}"}
 
 
-def _command(c: dict, f: Path, out: Path | None, pw: Path | None, stamp: str) -> list[str]:
-    """The command line for one file. `out`: osslsigncode writes another file."""
+def _command(c: dict, f: Path, out: Path | None, pw: Path | None, stamp: str) -> list[str] | str:
+    """The command line for one file. `out`: osslsigncode writes another file. On Windows a service's command is one line, which Windows takes apart by its own rules: a path in quotes stays one word."""
     if c["kind"] == "COMMAND":
-        return [x.replace("{file}", str(f)) for x in shlex.split(c["command"], posix=os.name != "nt")]
+        if os.name == "nt":
+            return c["command"].replace('"{file}"', "{file}").replace("{file}", f'"{f}"')
+        return [x.replace("{file}", str(f)) for x in shlex.split(c["command"])]
     tool = _signtool()
     if tool:
         who = ["/sha1", c["thumbprint"]] if c["kind"] == "THUMBPRINT" else ["/f", c["pfx"], *(["/p", c["password"]] if c["password"] else [])]

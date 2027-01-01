@@ -153,6 +153,8 @@ def test_the_windows_build_calls_the_step():
 def test_the_macs_folders(monkeypatch, tmp_path):
     from rocketstudio.core import appinfo
     monkeypatch.delenv("ROCKETSTUDIO_USER_DATA", raising=False)
+    home = Path.home()
+    monkeypatch.setattr(appinfo.Path, "home", classmethod(lambda cls: home))                                            # on Windows a path cannot be made while os.name says "posix"
     monkeypatch.setattr(appinfo.os, "name", "posix")
     monkeypatch.setattr(appinfo.sys, "platform", "darwin")
     assert appinfo.standard_data_dir().parts[-3:] == ("Library", "Application Support", "rocketstudio")

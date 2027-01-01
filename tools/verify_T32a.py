@@ -499,6 +499,8 @@ def q1():
     for f in ("NOTICE.md", "docs/licences.md"):
         if ROCKETPY not in (ROOT / f).read_text(encoding="utf-8"):
             probs.append(f"{f} does not name RocketPy {ROCKETPY}")
+        if "platformdirs" not in (ROOT / f).read_text(encoding="utf-8"):                                               # the package it brings along
+            probs.append(f"{f} does not name platformdirs")
     return _fail(probs) if probs else (True, f"{len(PLAN_ROWS)} PLAN rows frozen at T32a, T32b named, ADR-037, licences")
 
 
