@@ -1,0 +1,30 @@
+{
+ "source": "github-windows",
+ "install_dir": "D:\\a\\_temp\\w\\install",
+ "files_scanned": 2865,
+ "thrustcurve_markers": [],
+ "cache_dirs": [],
+ "foreign_motor_files": [],
+ "generic_motor_files": [
+  "sidecar/_internal/data/motors/generic/generic-h.eng",
+  "sidecar/_internal/data/motors/generic/generic-h.rse",
+  "sidecar/_internal/data/motors/generic/generic-j.eng",
+  "sidecar/_internal/data/motors/generic/generic-j.rse",
+  "sidecar/_internal/data/motors/generic/generic-m.eng",
+  "sidecar/_internal/data/motors/generic/generic-m.rse"
+ ],
+ "bundled_snapshot": null,
+ "licence_text_dirs": [],
+ "ci": {
+  "run_id": "53081598753",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "334ec61f51f48486eac8bd38af8db26787cb9d6c",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "Intel64 Family 6 Model 106 Stepping 6, GenuineIntel",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
