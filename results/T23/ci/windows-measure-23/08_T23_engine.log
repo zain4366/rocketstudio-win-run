@@ -1,0 +1,48 @@
+-- airbrakes
+   3.2 s
+-- control_laws
+   20.4 s
+-- staging_analytic
+   27.6 s
+-- staging_bookkeeping
+D:\a\_temp\w\venv\Lib\site-packages\rocketpy\simulation\flight.py:630: UnstableRocketWarning: The rocket has a negative static margin (-0.09 cal) at motor ignition (t=0), indicating an aerodynamically unstable configuration. Check the placement of fins and nose cone relative to the center of mass.
+  self.rocket.warn_if_unstable()
+   2.8 s
+-- openrocket_three_stage
+   3.2 s
+-- unstaged_identical
+   15.9 s
+-- pods
+   0.1 s
+-- kml
+   5.0 s
+-- logs
+   1.9 s
+-- log_variants
+   16.6 s
+-- log_pairs
+   0.2 s
+-- trackers
+   0.1 s
+-- wmm
+   0.0 s
+-- earth
+   0.1 s
+-- avionics
+D:\a\_temp\w\venv\Lib\site-packages\rocketpy\sensors\sensor.py:143: UserWarning: The Sensor class (and all its subclasses) is still under experimental development. Some features may be changed in future versions, although we will try to keep the changes to a minimum.
+  warnings.warn(
+   15.4 s
+-- compare
+   0.4 s
+-- timeline
+   0.0 s
+-- refusals
+17:27:41 engines: {'thermo': 'ready', 'flight': 'ready'}
+   1.6 s
+-- simtable
+   7.6 s
+-- api
+   11.5 s
+-- example
+   3.4 s
+engine: 21 parts measured
