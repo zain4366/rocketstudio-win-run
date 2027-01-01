@@ -1,0 +1,14 @@
+{
+ "signtool": "10.0.26100.0",
+ "wrong_password_stops": true,
+ "said": [
+  "sign.py: file.exe was not signed: SignTool Error: The specified PFX password is not correct.",
+  "file.exe: signed by T32a test, one day (until 2027-01-02), without a time stamp",
+  "store.exe: signed by T32a test, one day (until 2027-01-02), without a time stamp"
+ ],
+ "from_a_file": true,
+ "from_the_store": true,
+ "password_never_shown": true,
+ "windows_says": "UnknownError",
+ "changed_file_noticed": true
+}

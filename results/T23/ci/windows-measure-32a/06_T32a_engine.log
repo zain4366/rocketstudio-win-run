@@ -1,0 +1,32 @@
+drag: measured in 1.7 s
+Matplotlib is building the font cache; this may take a moment.
+own_engines: measured in 44.2 s
+D:\a\_temp\w\venv\Lib\site-packages\rocketpy\environment\environment.py:760: UserWarning: Provided weather mapping does not match dataset variables. Falling back to built-in mapping 'ECMWF_v0'.
+  warnings.warn(
+D:\a\_temp\w\venv\Lib\site-packages\rocketpy\mathutils\_calc\polation_1d.py:119: RuntimeWarning: invalid value encountered in divide
+  self._slopes = np.diff(self._y) / np.diff(self._x)
+rocketpy: measured in 4.8 s
+burn_rates: measured in 0.0 s
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+bench: measured in 74.4 s
+plugins: measured in 39.2 s
+tank: measured in 15.8 s
+turbulence: measured in 575.3 s
+igniter: measured in 0.3 s
+ork: measured in 30.2 s
+unchanged: measured in 13.9 s
+  own_hybrid: ok
+  own_liquid: ok
+  liquid_eng: ok
+  liquid_rse: ok
+  bench_loop: ok
+  mc_plugins: ok
+  igniter: ok
+  igniter_bad_input_said: ok
+  ork_export: ok
+api: measured in 47.9 s
