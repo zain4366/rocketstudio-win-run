@@ -10,7 +10,10 @@ const stripUnit = (r) => (r.unit_text && r.text.endsWith(r.unit_text) ? r.text.s
 /**
  * UX-C1. opts: {label, quantity, kind?, value (SI), min, max (hard limits, SI), vmin, vmax (validated
  * range, SI), step (in the shown unit, default 1), onCommit(valueSI) (may return a promise),
- * linked: "text" (value computed from another field), tip: {definition, symbol, source}, id, units?}
+ * linked: "text" (value computed from another field), tip: {definition, symbol, source}, id, units?,
+ * and for T27 optional: true (the field may be emptied; onCommit(null)), auto: the value taken while it is empty (SI), empty: what an
+ * empty field says instead of "auto", bare: true (a cell of a table: no unit, the value taken in brackets), unit: the unit shown first,
+ * whole: true (a count)}
  * Exact values (A13): the value is the exact SI double parsed from what was typed; the shown
  * rounding never feeds back (an unedited field commits nothing).
  */
@@ -25,7 +28,9 @@ export function numberInput(opts) {
   const link = opts.linked ? h("span.linked", { tabindex: "0", "aria-label": `Linked: ${opts.linked}` }, icon("link")) : null;
   if (link) tooltip(link, `Computed from ${opts.linked}`);
   const label = h("label.field-label", { for: id }, opts.label);
-  const wrap = h("div.num-input", field, unitSel, link);
+  const oneUnit = opts.bare ? null : h("span.unit-text.unit-one", { hidden: true });      // T27: the only unit of a field, "%" for one
+  const wrap = h("div.num-input", field, unitSel, oneUnit, link);
+  const digits = opts.whole ? { decimals: 0 } : { sig: opts.sig };
   // inline: label and value on one row (input sheets on module pages); default: label above
   const el = h(`div.field${opts.inline ? ".inline" : ""}`, { dataset: { component: "UX-C1" } }, label, wrap, msg);
   const st = { value: opts.value, unit: null, edited: false, busy: null, shownText: "" };
@@ -37,7 +42,7 @@ export function numberInput(opts) {
   let rangeStr = "";
   async function computeRange() {
     if (!Number.isFinite(opts.min) && !Number.isFinite(opts.max)) { rangeStr = ""; return; }
-    const f = (v) => (Number.isFinite(v) ? format({ value: v, kind, unit: st.unit, sig: opts.sig }).then(stripUnit) : Promise.resolve("…"));
+    const f = (v) => (Number.isFinite(v) ? format({ value: v, kind, unit: st.unit, ...digits }).then(stripUnit) : Promise.resolve("…"));
     const [a, b] = await Promise.all([f(opts.min), f(opts.max)]);
     rangeStr = `${a} to ${b} ${unitLabel()}`;
   }
@@ -52,14 +57,25 @@ export function numberInput(opts) {
       const d = q && q.units.find((x) => x.symbol === u);
       return h("option", { value: u }, d ? d.display || u : u);
     }));
-    st.unit = st.unit && list.includes(st.unit) ? st.unit : (await displayUnit(opts.quantity)) || list[0];
+    const usual = opts.unit || (await displayUnit(opts.quantity));
+    st.unit = st.unit && list.includes(st.unit) ? st.unit : list.includes(usual) ? usual : list[0];
     unitSel.value = st.unit;
-    unitSel.hidden = list.length <= 1;
+    unitSel.hidden = list.length <= 1 || !!opts.bare;
+    const only = q && list.length === 1 ? q.units.find((x) => x.symbol === list[0]) : null;
+    if (oneUnit) { oneUnit.textContent = only ? only.display : ""; oneUnit.hidden = !oneUnit.textContent; }
+  }
+
+  // T27: an empty optional field says "auto", with the value the solver took if there is one
+  async function showAuto() {
+    if (!opts.optional) return;
+    const r = Number.isFinite(opts.auto) ? await format({ value: opts.auto, kind, unit: st.unit, ...digits }) : null;
+    field.placeholder = r ? (opts.bare ? `(${stripUnit(r)})` : `auto (${stripUnit(r)})`) : opts.empty || "auto";
   }
 
   async function show() {
+    showAuto().catch(() => {});
     if (st.value === null || st.value === undefined || !Number.isFinite(st.value)) { field.value = ""; return; }
-    const r = await format({ value: st.value, kind, unit: st.unit, sig: opts.sig });
+    const r = await format({ value: st.value, kind, unit: st.unit, ...digits });
     st.shownText = stripUnit(r);
     st.inUnit = r.value_in_unit;
     if (document.activeElement !== field || !st.edited) field.value = st.shownText;
@@ -84,6 +100,13 @@ export function numberInput(opts) {
 
   async function commit(text) {
     if (!st.edited) return;
+    if (!String(text).trim() && opts.optional) {
+      setState(null, "");
+      st.value = null; st.inUnit = null; st.edited = false;
+      delete field.dataset.dirty;
+      if (opts.onCommit) await opts.onCommit(null);
+      return;
+    }
     if (!String(text).trim()) { setState("invalid", "Enter a value with a unit, e.g. 12.5 mm"); return; }
     try {
       const r = await parse(text, opts.quantity, st.unit, opts.label);
@@ -103,6 +126,7 @@ export function numberInput(opts) {
   }
 
   async function stepBy(n) {
+    if (opts.optional && !Number.isFinite(st.inUnit)) return;          // nothing entered: nothing to step from
     const base = Number.isFinite(st.inUnit) ? st.inUnit : 0;
     const step = (opts.step || 1) * n;
     const next = +(base + step).toPrecision(12);

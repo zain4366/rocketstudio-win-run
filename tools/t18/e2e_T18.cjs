@@ -426,7 +426,7 @@ async function run(page) {
     await ev(() => window.__help.frame.setTab(4));
     await waitFor(() => document.querySelectorAll("#help-tutorials section.tut").length > 0, null, 20000);
     R.help.tutorials_listed = await ev(() => [...document.querySelectorAll("#help-tutorials section.tut")].map((s) => s.dataset.tutorial));
-    cov("HLP-03", `tutorials listed (${R.help.tutorials_listed.length})`, R.help.tutorials_listed.length === 5, R.help.tutorials_listed);
+    cov("HLP-03", `tutorials listed (${R.help.tutorials_listed.length})`, R.help.tutorials_listed.filter((t) => !t.startsWith("tut-liquid-")).length === 5, R.help.tutorials_listed);   // T27 adds two of its own
     await themes("help", "tutorials", async () => { await ev(() => window.__help.frame.setTab(4)); await settle(300); }, ["dark", "light"]);
   });
 

@@ -1,0 +1,23 @@
+{
+ "id": "V-OPT-02",
+ "title": "Best mixture ratio of liquid oxygen with hydrogen, methane and RP-1 (Huzel and Huang)",
+ "kind": "opt_best_of",
+ "reference_status": "available",
+ "reference": "D. K. Huzel and D. H. Huang, Design of Liquid Propellant Rocket Engines, NASA SP-125, 2nd edition, 1971: Rocketdyne's table of theoretical performance, shifting equilibrium",
+ "tolerance": {
+  "of": 0.03,
+  "exhaust_velocity": 0.002,
+  "source": "PLAN 8.20, frozen at T30"
+ },
+ "data": {
+  "pc_Pa": 6895166.25,
+  "rows": [
+   {"fuel": "H2(L)", "pe_Pa": 101325.0, "of": 4.13, "exhaust_velocity_m_s": 3816.0},
+   {"fuel": "CH4(L)", "pe_Pa": 101325.0, "of": 3.21, "exhaust_velocity_m_s": 3034.0},
+   {"fuel": "RP-1", "pe_Pa": 101325.0, "of": 2.58, "exhaust_velocity_m_s": 2941.0},
+   {"fuel": "H2(L)", "eps": 40.0, "of": 4.83, "exhaust_velocity_m_s": 4462.0},
+   {"fuel": "CH4(L)", "eps": 40.0, "of": 3.45, "exhaust_velocity_m_s": 3615.0},
+   {"fuel": "RP-1", "eps": 40.0, "of": 2.77, "exhaust_velocity_m_s": 3510.0}
+  ]
+ }
+}

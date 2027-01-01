@@ -485,7 +485,7 @@ async function t23Tour() {
 // Home, every Settings section, the new Certification tabs and every page, for >= 60 s
 async function t25Tour() {
   const t0 = performance.now();
-  const rep = { kind: "t25", errors: [], steps: [], pages: [], refused: [], agent_on: false, html: false, review: false };
+  const rep = { kind: "t25", errors: [], steps: [], pages: [], refused: [], agent_on: false, html: false, review: false, bench: null };
   const step = (x) => rep.steps.push([Date.now(), x]);
   const click = async (sel, name, ms) => {
     const b = [...document.querySelectorAll(sel)].find((x) => x.textContent.trim() === name && x.offsetParent);
@@ -499,6 +499,16 @@ async function t25Tour() {
     const all = await jobs.start("project.solve", { module: "all" }, "/v1/project/solve");
     await Promise.race([all.done, sleep(300000)]);
     step(`example solved: ${all.state}`);
+    // T30a (FLT-25): a test of the flight computer bench in the loop-back, to apogee; its process opens no connection either
+    await api.post("/v1/bench/inputs", { inputs: { pad_s: 2, stop_after_s: 1, rules: [{ id: "apogee", event: "apogee", way: "text", text: "EVENT APOGEE" }] } });
+    await go("bench");
+    await window.__bench.reload();
+    await window.__bench.run();
+    for (let i = 0; i < 480 && window.__bench.state.running; i++) await sleep(250);
+    await window.__bench.ended();
+    const bt = window.__bench.state.last || {};
+    rep.bench = { state: bt.state || null, lines: bt.lines || 0, events: (bt.events || []).map((x) => x.verdict) };
+    step(`bench: ${rep.bench.state}, ${rep.bench.lines} lines, ${rep.bench.events.join(" ")}`);
     const list = await api.post("/v1/plugins/enable", { on: true });
     for (const f of list.files) await api.post("/v1/plugins/trust", { name: f.name, sha256: f.sha256 });
     await api.post("/v1/plugins/flight", { plugins: list.files.map((f) => ({ name: f.name })) });

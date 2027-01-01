@@ -66,6 +66,10 @@ class ModuleSpec:
     hash_view: Callable[[dict], dict] | None = None
     # T21: modules whose (normalised) inputs the solver reads, given as upstream["_inputs"] (MC-06 re-solves the solid motor)
     reads_inputs: Callable[[Mapping[str, Any]], list[str]] | None = None
+    # T28: a result too large for the run history: the values as the history keeps them. Such a result is never taken from the history again
+    history: Callable[[dict], dict] | None = None
+    # T28: left out of "Solve everything": the flow field runs on the page's graphics card for minutes (ADR-031 decision 5)
+    manual: bool = False
 
 
 def _motor_source(inputs: Mapping[str, Any]) -> list[str]:
@@ -102,13 +106,31 @@ def _cfd_sources(inputs: Mapping[str, Any]) -> list[str]:
     return [src] if src in ("nozzle", "solid", "design") else []
 
 
+def _cfd_reads(inputs: Mapping[str, Any]) -> list[str]:
+    """T29 (SOL-09): the port flow reads the shapes of the grain segments from the solid motor's inputs."""
+    return ["solid"] if inputs.get("geometry_source") == "solid" else []
+
+
+def _opt_sources(inputs: Mapping[str, Any]) -> list[str]:
+    """T30 (OPT-03): the engine study reads the engine it is about."""
+    from ..opt.module import engine_source
+    return engine_source(inputs)
+
+
+def _opt_reads(inputs: Mapping[str, Any]) -> list[str]:
+    """T30: the optimiser flies the project from its inputs, as no solved result fits a changed rocket."""
+    from ..opt.module import reads
+    return reads(inputs)
+
+
 # Declared pipeline, in pipeline order (this order is also the order of `modules` and `results`
 # in the project file). Dependencies follow PLAN 9 / UI_SPEC 6 UX-X1 and SH-06.
 DECLARED: tuple[ModuleSpec, ...] = (
     ModuleSpec("thermo", "Propellants and thermochemistry (engine T1, page T7)", "T5"),
     ModuleSpec("solid", "Solid motor", "T8"),
     ModuleSpec("hybrid", "Hybrid motor", "T19", ("thermo",)),
-    ModuleSpec("liquid", "Liquid engine", "T26", ("thermo",)),
+    # T26: the engine has propellants of its own, as the solid motor: the Propellants page's point is another calculation (ADR-029 decision 33)
+    ModuleSpec("liquid", "Liquid engine", "T26"),
     ModuleSpec("nozzle", "Nozzle", "T9", (), _engine_source),
     ModuleSpec("test_data", "Test data", "T20"),
     ModuleSpec("motor_library", "Motor library: motor configurations", "T10", (), _library_sources),
@@ -129,16 +151,17 @@ DECLARED: tuple[ModuleSpec, ...] = (
     # T22: the loads read the flown rocket (design, motor_library), its aerodynamics, the air (environment) and the flight
     # (ADR-022); any change upstream of the flight marks them Stale (UX-X1)
     ModuleSpec("structures", "Structures and loads", "T22", ("design", "motor_library", "aero", "environment", "flight")),
-    ModuleSpec("opt", "Optimise", "T30", ("flight",)),
-    ModuleSpec("cfd", "Flowfield Studio", "T28", (), _cfd_sources),
+    # T30: the optimiser reads the flight (any change upstream of it marks the studies Stale) and, for the engine study, the engine (ADR-033)
+    ModuleSpec("opt", "Optimise", "T30", ("flight",), _opt_sources, reads_inputs=_opt_reads),
+    ModuleSpec("cfd", "Flowfield Studio", "T28", (), _cfd_sources, reads_inputs=_cfd_reads),
 )
 
 # Modules that register solvers (imported by Registry.default()). Later tasks append here.
 PROVIDERS: tuple[str, ...] = ("rocketstudio.propellants.module", "rocketstudio.solid.module", "rocketstudio.nozzle.module",
                               "rocketstudio.motors.module", "rocketstudio.design.module", "rocketstudio.aero.module",
                               "rocketstudio.flight.environment", "rocketstudio.recovery.module", "rocketstudio.flight.module",
-                              "rocketstudio.mc.module", "rocketstudio.hybrid.module",
-                              "rocketstudio.testdata.module", "rocketstudio.structures.module")
+                              "rocketstudio.mc.module", "rocketstudio.hybrid.module", "rocketstudio.liquid.module",
+                              "rocketstudio.testdata.module", "rocketstudio.structures.module", "rocketstudio.cfd_host.module", "rocketstudio.opt.module")
 
 
 class Registry:
@@ -182,10 +205,11 @@ class Registry:
 
     def register_solver(self, mid: str, solver: SolverFn, input_model: type[BaseModel] | None = None,
                         engines: Callable[[], dict[str, str]] | None = None, task: str | None = None,
-                        hash_view: Callable[[dict], dict] | None = None) -> None:
+                        hash_view: Callable[[dict], dict] | None = None, history: Callable[[dict], dict] | None = None, manual: bool = False) -> None:
         spec = self.get(mid)
         self._specs[mid] = replace(spec, solver=solver, input_model=input_model or spec.input_model,
-                                   engines=engines or spec.engines, task=task or spec.task, hash_view=hash_view or spec.hash_view)
+                                   engines=engines or spec.engines, task=task or spec.task, hash_view=hash_view or spec.hash_view,
+                                   history=history or spec.history, manual=manual or spec.manual)
 
     def sort_key(self, mid: str) -> tuple[int, str]:
         order = self.order

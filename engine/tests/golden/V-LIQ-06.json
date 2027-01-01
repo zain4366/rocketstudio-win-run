@@ -1,0 +1,69 @@
+{
+ "case": "V-LIQ-06",
+ "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-30T10:12:29.503Z",
+ "tolerance_rel": 1e-09,
+ "engines": {},
+ "points": [
+  {
+   "key": "RL10 TP1",
+   "values": {
+    "turbine_inlet_Pa": 5224590.27887804,
+    "fuel_pump_discharge_Pa": 7127132.4318061685
+   }
+  },
+  {
+   "key": "RL10 TP2",
+   "values": {
+    "turbine_inlet_Pa": 5278963.644832026,
+    "fuel_pump_discharge_Pa": 7211664.093932729
+   }
+  },
+  {
+   "key": "RL10 TP3",
+   "values": {
+    "turbine_inlet_Pa": 5602059.747012981,
+    "fuel_pump_discharge_Pa": 7657513.159690969
+   }
+  },
+  {
+   "key": "RL10 TP4",
+   "values": {
+    "turbine_inlet_Pa": 5848386.393536944,
+    "fuel_pump_discharge_Pa": 8012974.132939717
+   }
+  },
+  {
+   "key": "RL10 TP5",
+   "values": {
+    "turbine_inlet_Pa": 5339327.275298309,
+    "fuel_pump_discharge_Pa": 7286004.924755912
+   }
+  },
+  {
+   "key": "J-2",
+   "values": {
+    "fuel_pump_W": 5873990.855898297,
+    "oxidizer_pump_W": 1690029.298365941,
+    "turbine_flow_kg_s": 3.145258286979292,
+    "mdot_oxidizer_kg_s": 207.70836706913695,
+    "mdot_fuel_kg_s": 37.76515764893399,
+    "turbine_W": 7564020.154264238,
+    "generator_of": 0.9402085111409776,
+    "fuel_turbine_pressure_ratio": 7.854070336364428,
+    "oxidizer_turbine_pressure_ratio": 2.336617473914562
+   }
+  },
+  {
+   "key": "F-1",
+   "values": {
+    "fuel_pump_W": 16539350.630252639,
+    "oxidizer_pump_W": 22775345.33292184,
+    "turbine_flow_kg_s": 82.36889476836228,
+    "mdot_oxidizer_kg_s": 1846.121,
+    "mdot_fuel_kg_s": 777.9109,
+    "turbine_W": 39314695.963184014,
+    "generator_of": 0.4
+   }
+  }
+ ]
+}

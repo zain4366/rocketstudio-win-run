@@ -198,7 +198,7 @@ const solvers = () => [h("p.small.set-lead", NEW_ONLY),
   card({ title: "Thermochemistry", collapsible: false, body: auto("solver.thermo", "solver_defaults.thermo_model", { id: "set-thermo" }) }),
   card({ title: "Flight", collapsible: false, body: ["flight_engine", "flight_rtol", "flight_max_step_s", "flight_max_time_s"].map((k) => auto("solver.flight", `solver_defaults.${k}`, { id: `set-${k}` })) }),
   card({ title: "Monte Carlo", collapsible: false, body: ["mc_runs", "mc_seed"].map((k) => auto("solver.mc", `solver_defaults.${k}`, { id: `set-${k}` })) }),
-  card({ title: "Flow field", subtitle: "The flow field solver arrives in a later version; these are kept for it", collapsible: false, body: ["cfd_mesh", "cfd_model", "cfd_max_iterations", "cfd_residual"].map((k) => auto("", `solver_defaults.${k}`)) })];
+  card({ title: "Flow field", collapsible: false, body: ["cfd_mesh", "cfd_model", "cfd_iterations", "cfd_orders"].map((k) => auto("solver.cfd", `solver_defaults.${k}`, { id: `set-${k}` })) })];
 
 function launchSite() {
   const keys = [...settings.rows.keys()].filter((k) => k.startsWith("launch_site."));
@@ -238,7 +238,7 @@ const DRAW = { Appearance: appearance, Units: units, Solvers: solvers, "Launch s
 const WHAT = {
   Appearance: "How the window looks.", Units: "What you see. Projects always store SI units.", Solvers: "What new projects start with.", "Launch site defaults": "Where new projects fly from.",
   "Libraries & data folder": "Where your motors, propellants, sites and results are kept.", "Online data": "Off by default. Nothing is sent until you press a Download button.",
-  GPU: "The graphics card for drawings and, later, flow fields.", Reports: "What the reports of new projects say and hold.", "Safety checks": "The limits your design is checked against.",
+  GPU: "The graphics card for drawings and flow fields.", Reports: "What the reports of new projects say and hold.", "Safety checks": "The limits your design is checked against.",
   Plugins: "Your own Python files that take part in a flight. Off by default.", "AI agents": "Lets an AI program on this computer use the app. Off by default.", Shortcuts: "Give any action other keys.",
   Advanced: "Autosave, stored runs, diagnostics and starting again.",
 };
