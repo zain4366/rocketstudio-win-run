@@ -1,0 +1,23 @@
+node: C:\Program Files\nodejs\node.exe; playwright-core: D:\a\_temp\node\node_modules\playwright-core
+== e2e_e2e_T30a ==  (powershell -NoProfile -ExecutionPolicy Bypass -File D:\a\rocketstudio-win-run\rocketstudio-win-run\tools\t6\launch_T6.ps1 -Mode e2e -Port 9333 -Script D:\a\rocketstudio-win-run\rocketstudio-win-run\tools\t30a\e2e_T30a.cjs -OutDir D:\a\rocketstudio-win-run\rocketstudio-win-run\results\T30a)
+launch_T6 e2e: app pid 924, CDP port 9333
+18:16:57 -- switch
+18:17:15 page switch: bench/Test 22 then 29 ms, bench/Format 28 then 29 ms
+18:17:15 -- empty
+18:17:24 -- connect
+18:17:56 -- format
+18:18:19 -- rules
+18:18:36 -- run
+18:19:11 -- verdicts
+18:19:59 -- cancel
+18:20:04 -- kept
+18:20:10 -- windows
+18:20:25 -- contrast
+18:20:30 contrast dark: 287 texts, worst text 5.21 (bench/Test: button.seg "Full"), worst line 3.41 (bench/Test: button.btn.small "Guide")
+18:20:35 contrast light: 287 texts, worst text 5.17 (bench/Test: button.seg "Full"), worst line 3.33 (bench/Format: select#hb-col-8-unit.text-field "°10⁻⁷ °")
+18:20:41 contrast hc-dark: 285 texts, worst text 8.00 (bench/Test: button.seg "Full"), worst line 19.80 (bench/Test: button.btn.small "Guide")
+18:20:46 contrast hc-light: 285 texts, worst text 8.23 (bench/Test: button.seg "Full"), worst line 21.00 (bench/Test: button.btn.small "Guide")
+18:20:46 -- keyboard
+18:20:53 e2e_T30a: 78 assertions, 0 failed; features failed: none; 0 console errors, 0 stray words, 0 external requests
+launch_T6 e2e: node exit 0, 16 app processes seen
+run_T6 e2e: done
