@@ -1,0 +1,24 @@
+launch_T6 e2e: app pid 6408, CDP port 9333
+04:12:48 d -- words
+04:13:33 d   1537 fields asked
+04:13:33 d    words: 44.8 s
+04:13:33 d -- f1
+04:13:34 d    f1: 1.4 s
+04:13:34 d -- guide
+04:14:11 d    guide: 37 s
+04:14:11 d -- methods
+04:14:20 d    methods: 8.9 s
+04:14:20 d -- tutorials
+04:15:03 d    tutorials: 43 s
+04:15:03 d -- typed
+04:15:14 d    typed: 10.6 s
+04:15:14 d -- faults
+04:15:23 d    faults: 9.3 s
+04:15:23 d -- keyboard
+04:17:44 d    keyboard: 140.9 s
+04:17:44 d -- walk
+04:19:17 d    walk: 93.2 s
+04:19:17 d -- stale
+04:21:42 d    stale: 144.9 s
+04:21:42 d e2e_T32 d: 37 assertions, 0 failed; features failed: none; 0 console errors, 0 stray words, 0 external requests; 534 s
+launch_T6 e2e: node exit 0, 18 app processes seen
