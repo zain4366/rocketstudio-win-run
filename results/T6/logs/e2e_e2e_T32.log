@@ -1,0 +1,15 @@
+launch_T6 e2e: app pid 6688, CDP port 9333
+04:13:15 a -- tour
+04:13:56 a    tour: 40.7 s
+04:13:56 a -- tour_steps
+04:14:32 a   FAILED SH-11 UI-01: every step shows its target with the card beside it, in four themes and three window sizes ["dark|1920x1080 pages: {\"target_shown\":false,\"card_beside\":false,\"card_whole\":true,\"card_readable\":true,\"gap\":243,\"part\":null,\"worst\":5.2}"]
+04:14:32 a    tour_steps: 36.1 s
+04:14:32 a -- evaluate
+04:17:58 a   evaluate: waited 158 s in 10 steps
+04:17:58 a    evaluate: 206.2 s
+04:17:58 a -- layout
+04:18:12 a    layout: 14.6 s
+04:18:12 a -- windows_contrast
+04:19:10 a    windows_contrast: 57.8 s
+04:19:10 a e2e_T32 a: 39 assertions, 2 failed; features failed: none; 0 console errors, 0 stray words, 0 external requests; 355 s
+launch_T6 e2e: node exit 0, 14 app processes seen
