@@ -1,0 +1,78 @@
+{
+ "source": "github-windows",
+ "date": "2027-01-01T04:12:17",
+ "code_hash": "b5b35461580ed25e0a21d3381742f4d99c798c245a846a1bd6ee22033ae1f234",
+ "install_dir": "D:\\a\\_temp\\w\\fresh",
+ "fresh_folder": true,
+ "app_data_absent": true,
+ "warmup": {
+  "ran_at": "install",
+  "date_utc": "2027-01-01T04:11:39Z",
+  "imports": {
+   "numpy": 0.053,
+   "scipy": 0.009,
+   "scipy.integrate": 0.386,
+   "scipy.interpolate": 0.045,
+   "pydantic": 0.029,
+   "matplotlib": 0.088,
+   "matplotlib.font_manager": 3.042,
+   "matplotlib.pyplot": 0.281,
+   "netCDF4": 0.028,
+   "cftime": 0.0,
+   "rocketpy": 0.486,
+   "cea": 0.005,
+   "reportlab.platypus": 0.087,
+   "reportlab.pdfbase.ttfonts": 0.0,
+   "yaml": 0.015,
+   "skfmm": 0.003,
+   "rocketstudio.flight.module": 0.087,
+   "rocketstudio.solid.motor": 0.017,
+   "rocketstudio.reports.pdf": 0.014,
+   "rocketstudio.aero.barrowman": 0.012
+  },
+  "failed": [],
+  "frozen": true,
+  "executable": "D:\\a\\_temp\\w\\fresh\\sidecar\\rocketstudio-sidecar.exe",
+  "mplconfigdir": "C:\\Users\\runneradmin\\AppData\\Local\\dev.rocketstudio.desktop\\mplconfig",
+  "font_cache_s": 0.002,
+  "font_cache_files": [
+   "fontlist-v3.11.0.json"
+  ],
+  "font_cache_dir": "C:\\Users\\runneradmin\\AppData\\Local\\dev.rocketstudio.desktop\\mplconfig",
+  "seconds": 4.688
+ },
+ "engines_ready_s": {
+  "thermo": 0.85222412109375,
+  "flight": 2.1322734375
+ },
+ "shell_visible_s": 6.375,
+ "launch": {
+  "first_after_install": true,
+  "timed_out": false,
+  "network": {
+   "default_routes": 1,
+   "default_routes_listed": 1
+  }
+ },
+ "meta": {
+  "install_dir": "D:\\a\\_temp\\w\\fresh",
+  "fresh_folder": true,
+  "app_data_absent_before_install": true,
+  "install_seconds": 17.1053478,
+  "installer_sha256": "d68816434ae7a41c72bd57aa3e861cf4602e7a544fadcdaf2ba8e3a0cc0a92b5",
+  "exe": "D:\\a\\_temp\\w\\fresh\\rocketstudio.exe",
+  "date": "2027-01-01T04:11:44"
+ },
+ "ci": {
+  "run_id": "53081598753",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "334ec61f51f48486eac8bd38af8db26787cb9d6c",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
