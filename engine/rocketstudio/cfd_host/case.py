@@ -46,9 +46,9 @@ def exit_state(eps: float, gamma: float) -> tuple[float, float]:
     return me, float(static(me, gamma)[0])
 
 
-def nozzle_case(contour: dict, gas: Gas, *, cells: int, domain: str = "nozzle_plume", ambient_p_Pa: float = 101325.0, ambient_T_K: float = 288.15, laminar: bool = False, t_end_s: float | None = None,
-                plume_length_d: float | None = None, name: str = "nozzle") -> F.Case:
-    """The flow in a nozzle, alone or with its plume. t_end_s: a sudden start from ambient gas at rest that ends at this time; None: the steady flow."""
+def nozzle_case(contour: dict, gas: Gas, *, cells: int, domain: str = "nozzle_plume", ambient_p_Pa: float = 101325.0, ambient_T_K: float = 288.15, laminar: bool = False, turbulent: bool = False,
+                t_end_s: float | None = None, plume_length_d: float | None = None, name: str = "nozzle") -> F.Case:
+    """The flow in a nozzle, alone or with its plume. laminar: with friction; turbulent: with friction and turbulence, steady only. t_end_s: a sudden start from ambient gas at rest that ends at this time; None: the steady flow."""
     r = np.asarray(contour["r_m"], float)
     rt = float(r.min())
     re = float(r[-1]) / rt
@@ -63,8 +63,8 @@ def nozzle_case(contour: dict, gas: Gas, *, cells: int, domain: str = "nozzle_pl
                             why="a plume in near vacuum spreads without an edge, and its gas is too thin for this solver", fix="take the nozzle alone, or a lower altitude", field="domain")
         wide = max(PLUME_RADIUS_MIN, 1.8 * jet_radius(gas.gamma, me, ratio) + 1.0) * re
         long = 2 * re * (plume_length_d or max(PLUME_LENGTH_D, BEHIND_DISK * mach_disk_distance(gas.gamma, me, ratio) if ratio > 2 else 0.0))
-    m = M.nozzle_mesh(contour, cells, plume=plume, plume_length=long, plume_radius=wide, wall_height=WALL_CELL_LAMINAR if laminar else 1.0)
-    return on_mesh(m, gas, rt, ambient_p_Pa=ambient_p_Pa, ambient_T_K=ambient_T_K, laminar=laminar, t_end_s=t_end_s, name=name)
+    m = M.nozzle_mesh(contour, cells, plume=plume, plume_length=long, plume_radius=wide, wall_height=WALL_CELL_LAMINAR if laminar or turbulent else 1.0)
+    return on_mesh(m, gas, rt, ambient_p_Pa=ambient_p_Pa, ambient_T_K=ambient_T_K, laminar=laminar, turbulent=turbulent, t_end_s=t_end_s, name=name)
 
 
 def _ambient(gas: Gas, ambient_p_Pa: float) -> float:
@@ -73,8 +73,9 @@ def _ambient(gas: Gas, ambient_p_Pa: float) -> float:
     return ambient_p_Pa / gas.p0_Pa
 
 
-def on_mesh(m: M.Mesh, gas: Gas, throat_radius_m: float, *, ambient_p_Pa: float, ambient_T_K: float, laminar: bool, t_end_s: float | None, name: str = "nozzle") -> F.Case:
-    """The case on a mesh that exists, as when a stored result is opened again."""
+def on_mesh(m: M.Mesh, gas: Gas, throat_radius_m: float, *, ambient_p_Pa: float, ambient_T_K: float, laminar: bool, t_end_s: float | None, name: str = "nozzle", turbulent: bool = False, nu0: np.ndarray | None = None) -> F.Case:
+    """The case on a mesh that exists, as when a stored result is opened again; nu0: a turbulent flow's nu~."""
+    laminar = laminar or turbulent
     g, rt = gas.gamma, throat_radius_m
     nj, ni = m.shape
     plume = m.i_exit is not None and m.i_exit < ni
@@ -100,7 +101,7 @@ def on_mesh(m: M.Mesh, gas: Gas, throat_radius_m: float, *, ambient_p_Pa: float,
     meta = {"scale": scale, "ambient_p": pa, "ambient_rho": ra, "exit_radius": re, "exit_mach_1d": me, "domain": "nozzle_plume" if plume else "nozzle", "pe_over_pa_1d": pe / pa if pa > 0 else None,
             "throat_reynolds": gas.throat_reynolds(rt)}
     steady = t_end_s is None
-    return F.Case(m, g, slots, I, J, U, t_end=None if steady else t_end_s / scale["time_s"], mu0=gas.mu0 / (gas.rho0 * gas.velocity * rt) if laminar else 0.0, mu_exponent=0.6, prandtl=gas.prandtl,
+    return F.Case(m, g, slots, I, J, U, t_end=None if steady else t_end_s / scale["time_s"], mu0=gas.mu0 / (gas.rho0 * gas.velocity * rt) if laminar else 0.0, mu_exponent=0.6, prandtl=gas.prandtl, turbulent=turbulent, nu0=nu0,
                   calm=CALM / re if plume and steady else 0.0, memory=MEMORY * re if plume and steady else 1.0, name=name, meta=meta)
 
 
@@ -109,14 +110,15 @@ def on_mesh(m: M.Mesh, gas: Gas, throat_radius_m: float, *, ambient_p_Pa: float,
 BYTES_CELL = 16 + 16 + 8 + 8 + 16                            # state, state before, volume and area, time step and residual, copy for reading
 BYTES_FACE = 16 + 16                                         # flux, normal with size and code
 BYTES_FACE_LAMINAR = 16
+BYTES_CELL_TURBULENT = 8 + 8 + 16                            # nu~ and the distance from the wall, its step, the slopes across the faces
 BYTES_CELL_LAMINAR = 4                                       # and 16 for the running average of a steady plume
 
 
-def memory_bytes(ni: int, nj: int, laminar: bool, calm: bool = False, body: bool = False) -> int:
+def memory_bytes(ni: int, nj: int, laminar: bool, calm: bool = False, body: bool = False, turbulent: bool = False) -> int:
     """Bytes the arrays of a run take on the graphics card (app/ui/shell/js/cfd/solver.js makes them)."""
     n, faces = ni * nj, (ni + 1) * nj + ni * (nj + 1)
     small = 2 * 8 * math.ceil(n / 256) + 3 * 2 * 16 * nj + 1024 + (2 * 2 * 16 * ni if body else 0)
-    return n * (BYTES_CELL + (BYTES_CELL_LAMINAR if laminar else 0) + (16 if calm else 0)) + faces * (BYTES_FACE + (BYTES_FACE_LAMINAR if laminar else 0)) + small
+    return n * (BYTES_CELL + (BYTES_CELL_LAMINAR if laminar else 0) + (BYTES_CELL_TURBULENT if turbulent else 0) + (16 if calm else 0)) + faces * (BYTES_FACE + (BYTES_FACE_LAMINAR if laminar else 0)) + small
 
 
 def arrays(c: F.Case) -> dict[str, np.ndarray]:
@@ -131,6 +133,8 @@ def arrays(c: F.Case) -> dict[str, np.ndarray]:
     if c.laminar:
         out["gradI"], out["gradJ"] = s.grad["i"].astype(float), s.grad["j"].astype(float)
         out["cell"][..., 1] = g["area"]
+    if c.turbulent:
+        out["turb"], out["spread"] = np.stack([s.turb.nu, s.turb.d], axis=-1), s.turb.spread
     return {k: np.ascontiguousarray(v, dtype="<f4") for k, v in out.items()}
 
 
@@ -138,6 +142,7 @@ def header(c: F.Case) -> dict:
     """The numbers beside the arrays."""
     nj, ni = c.mesh.shape
     return {"name": c.name, "ni": ni, "nj": nj, "cells": c.mesh.cells, "axi": c.mesh.axi, "gamma": c.gamma, "cfl": c.cfl, "t_end": c.t_end, "mu0": c.mu0, "mu_exponent": c.mu_exponent, "prandtl": c.prandtl, "calm": c.calm, "memory": c.memory,
+            **({"turbulent": True} if c.turbulent else {}),
             "slots": [{"kind": k, "p": list(p)} for k, p in c.slots], "i_exit": c.mesh.i_exit or ni, "nj_in": c.mesh.nj_in or nj,
             "cells_nozzle": int((~c.mesh.blank[:, :c.mesh.i_exit]).sum()), "watch": c.watch, "calm_from": c.mesh.i_exit or ni if c.calm_from is None else c.calm_from,
             **({"mass_in": c.meta["mass_in"], "level": c.meta["level"]} if c.watch == "port" else {"body": c.meta["body"]} if c.watch == "body" else {}), "meta": c.meta}

@@ -22,7 +22,7 @@ WEB_POINTS = 160                                   # steps of web of one segment
 TUBE_OUTER, TUBE_LENGTH, TUBE_PORT_MIN = 0.44, 0.80, 0.12          # the drawn tube of a motor whose grain nobody publishes: outer radius per motor diameter, length per motor length, least port per outer radius
 TUBE_DENSITY = 1700.0                              # kg/m3, of common composite propellant: only the size of that drawing depends on it
 HALF_CONVERGENT = math.radians(45.0)
-OWN_MOTOR = "project:solid"
+OWN_MOTOR = "project:solid"                         # a hybrid's and a liquid engine's inside is the plain tube (T32a)
 SAID = {
     "attitude_flown": "The attitude is from the same flight, flown again: every number of it equals the stored flight.",
     "attitude_path": "The rocket is drawn along its path: this flight has no attitude of its own.",

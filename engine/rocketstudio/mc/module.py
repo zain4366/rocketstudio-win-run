@@ -180,13 +180,6 @@ def nominal_of(design: dict, ml: dict | None, env: dict, flight_values: dict) ->
             "device_ids": [d["id"] for d in devs], "configuration": cfg}
 
 
-def refuse_plugins(rows: Any) -> None:
-    """T25 (FLT-16): a thousand flights would run somebody's program a thousand times, in processes without the plugins' guard."""
-    if rows:
-        raise plugins.PluginError("PLUGINS_NOT_IN_MC", "the Monte Carlo does not fly plugins", "its flights run many at a time in processes that load no plugin, and without the plugin "
-                                  "they would be other flights than the nominal one", "take the plugins out of the flight, then run the Monte Carlo", "flight.plugins")
-
-
 def build_case(upstream: dict, inputs: McInputs) -> dict:
     """MC-02: everything a run needs (rocketstudio.mc.runner), from the solved upstream modules."""
     from ..core.modules import ModuleError
@@ -194,7 +187,6 @@ def build_case(upstream: dict, inputs: McInputs) -> dict:
     if not isinstance(fv.get("flown_inputs"), dict):
         raise ModuleError("FLIGHT_BEFORE_T16", "the flight result does not say which inputs it was flown with",
                           "it was solved before the Monte Carlo existed", "run the flight again", "flight")
-    refuse_plugins(fv.get("plugins") or fv["flown_inputs"].get("plugins"))
     design = (upstream.get("design") or {}).get("design")
     if not isinstance(design, dict):
         raise ModuleError("NO_DESIGN_RESULT", "the design result carries no rocket", fix="solve the design again", field="design")
@@ -310,7 +302,7 @@ def method(engine: str, rocketpy_version: str | None) -> dict:
     from ..flight import module as fm
     m6 = fm.METHOD_6DOF
     return {"name": "Monte Carlo: every run is the project's flight (T15) with dispersed inputs",
-            "engine": (f"RocketPy 6-DOF ({rocketpy_version or '1.13.0'})" if engine == "6dof" else "our 3-DOF (fast estimate)"),
+            "engine": (f"RocketPy 6-DOF ({rocketpy_version or '1.14.0'})" if engine == "6dof" else "our 3-DOF (fast estimate)"),
             "sampling": "independent draws, one stream per run and parameter (PCG64); per-run seed = hash(master seed, run index)",
             "statistics": "sample mean and standard deviation (n - 1), linear percentiles; ellipses of Mahalanobis radius 1, 2, 3 "
                           "and 2.4477 from the landing points' own mean and covariance (2-D Gaussian: 39.35, 86.47, 98.89, 95 %)",
@@ -427,6 +419,11 @@ def solve(inputs: Any, upstream: dict, settings: dict, ctx: Any):
     from . import autostop
     inp = inputs if isinstance(inputs, McInputs) else McInputs.model_validate(inputs or {})
     case = build_case(upstream, inp)
+    flying = (case["flight_inputs"] or {}).get("plugins") or []               # T32a (FLT-16)
+    if flying and getattr(ctx, "mc_runner", None) is None:                 # the runs fly in this process: only if it may run plugins
+        from ..flight.module import PluginRef
+        from ..plugins.host import ready
+        ready([PluginRef.model_validate(r) for r in flying])
     key = runner.case_key(case)
     prev = getattr(ctx, "mc_previous", None) or {}
     n = int(inp.runs)
@@ -488,6 +485,9 @@ def solve(inputs: Any, upstream: dict, settings: dict, ctx: Any):
                  workers=workers, lost=st.get("lost"), fv=upstream.get("flight"), rocketpy_version=_fe().get("rocketpy"))
     v["timing"]["reused_runs"] = reused
     v["timing"]["watchdog_stops"] = int(st.get("watchdog") or 0)
+    if flying:                                                             # the mark lives in the result, as in the flight's
+        v["plugins"] = [{"name": p["name"], "sha256": p["sha256"], "mark": plugins.mark(p)} for p in flying]
+        v["warnings"] += plugins.marks_of(v)
     _t21_values(v, case, inp, records, n, cfg, stop)
     if inp.sensitivity is not None and inp.sensitivity.on and not cancel.is_set():
         v["sensitivity"] = sensitivity_run(case, inp, ctx, cancel, (getattr(ctx, "mc_previous_values", None) or {}).get("sensitivity"))

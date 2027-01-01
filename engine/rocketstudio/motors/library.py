@@ -1,7 +1,7 @@
 """MOT-01, MOT-02, MOT-04: the local motor database.
 
 Where the motors come from (origin)
-  project      the open project's own solid motor, read from its solid result through
+  project      the open project's own engines (T32a: solid, hybrid, liquid), read from their results through
                rocketstudio.solid.export (eng_motor) and the result values; never recomputed; shown
                Solved or Stale as the project says (MOT-04)
   generic      three generic motors solved by our solid engine from inputs kept in the repository
@@ -507,10 +507,9 @@ class Library:
             self._bundled = recs
         return self._bundled
 
-    def records(self, project: dict | None = None) -> list[dict]:
-        out = []
-        if project:
-            out.append(project)
+    def records(self, project: dict | list[dict] | None = None) -> list[dict]:
+        """`project`: the open project's own engine, or engines."""
+        out = [project] if isinstance(project, dict) else list(project or [])
         out += self.generic()
         stored = self.stored()
         out += stored
@@ -520,7 +519,7 @@ class Library:
             out += [r for r in self.bundled() if r["key"] not in have]
         return out
 
-    def get(self, key: str, project: dict | None = None) -> dict:
+    def get(self, key: str, project: dict | list[dict] | None = None) -> dict:
         for r in self.records(project):
             if r["key"] == key:
                 rec = dict(r)
@@ -529,7 +528,7 @@ class Library:
         raise LibraryError("NO_MOTOR", f"no motor {str(key)[:60]!r} in the library", status=404, field="key")
 
     # -------------------------------------------------------------- query (UX-ML1, UX-ML2)
-    def query(self, filters: dict | None = None, project: dict | None = None) -> dict[str, Any]:
+    def query(self, filters: dict | None = None, project: dict | list[dict] | None = None) -> dict[str, Any]:
         f = dict(filters or {})
         fav = self.favourites()
         recs = self.records(project)
@@ -543,7 +542,7 @@ class Library:
         return {"total": len(recs), "matches": len(sel), "offset": off,
                 "records": [summary(r, fav) for r in sel[off:off + lim]], "facets": facets}
 
-    def compare(self, keys: list[str], project: dict | None = None) -> dict[str, Any]:
+    def compare(self, keys: list[str], project: dict | list[dict] | None = None) -> dict[str, Any]:
         """MOT-03: overlay of up to 6 motors on one time base."""
         if not isinstance(keys, list) or not keys:
             raise LibraryError("NO_MOTORS", "give 1 to 6 motor keys to compare", field="keys")

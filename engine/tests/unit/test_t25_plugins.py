@@ -281,7 +281,7 @@ def test_marks_and_the_dependants(tmp_path):
     out = pipeline.solve(p, "structures", upstream=False)
     assert out[0].status == "solved" and marks_of(p.results["structures"].values) == [mark]
     out = pipeline.solve(p, "mc", upstream=False)
-    assert out[0].status == "failed" and out[0].error["code"] == "PLUGINS_NOT_IN_MC"
+    assert out[0].status == "failed" and out[0].error["code"] == "PLUGINS_NOT_HERE"            # a Monte Carlo flies them only where plugins may run (test_t32a_plugins.py)
 
 
 def test_no_other_way_flies_a_plugin(tmp_path):

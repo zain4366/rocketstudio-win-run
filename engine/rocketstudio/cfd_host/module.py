@@ -4,7 +4,7 @@ Inputs (SI, project file modules.cfd.inputs)
   geometry_source   "nozzle": the project's nozzle, its contour and its gas; "solid": the gas in the bore of the solid motor at an instant of the burn (port.py); "design": the air round the rocket's
                     body at one Mach number or many (body.py, sweep.py). The last two are inviscid and steady
   domain            "nozzle_plume" | "nozzle"
-  model             "euler" (no friction) | "laminar"
+  model             "euler" (no friction) | "laminar" | "turbulent" (T32a, turbulence.py; a steady flow only)
   start             "steady" | "sudden": from ambient gas at rest, chamber conditions at the inlet from the first instant, until t_end_s (nothing entered: long enough to settle)
   mesh              "draft" | "coarse" | "medium" | "fine" | "custom" with `cells`
   chamber           "average" | "highest" pressure of the engine, or "own" with pc_Pa
@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import math
 import time
+from dataclasses import replace
 from typing import Any, Literal
 
 import numpy as np
@@ -47,7 +48,7 @@ LABEL = "nonreacting, preliminary: not combustion CFD, not conjugate heat transf
 SOURCES = [{"id": "nozzle", "label": "The project's nozzle", "available": True, "why": ""}, {"id": "solid", "label": "Port flow in the grain", "available": True, "why": ""},
            {"id": "design", "label": "Outside of the rocket", "available": True, "why": ""}]
 NEW_INPUTS = ("instant", "t_burn_s", "gap_m", "machs")        # T29: written only when they are used, so that a project of before keeps its bytes and its hash
-MODELS = {"euler": "Inviscid (Euler)", "laminar": "Laminar"}
+MODELS = {"euler": "Inviscid (Euler)", "laminar": "Laminar", "turbulent": "Turbulent"}
 DOMAINS = {"nozzle_plume": "Nozzle and plume", "nozzle": "Nozzle alone"}
 STARTS = {"steady": "Steady flow", "sudden": "Sudden start"}
 SETTLE = 6.0                                                 # a sudden start: passes of a sound wave through the nozzle until it has settled
@@ -58,7 +59,7 @@ class CfdInputs(BaseModel):
     model_config = ConfigDict(extra="forbid")
     geometry_source: Literal["nozzle", "solid", "design"] = "nozzle"
     domain: Literal["nozzle_plume", "nozzle"] = "nozzle_plume"
-    model: Literal["euler", "laminar"] = "euler"
+    model: Literal["euler", "laminar", "turbulent"] = "euler"
     start: Literal["steady", "sudden"] = "steady"
     t_end_s: float | None = Field(None, gt=0, le=60)
     mesh: Literal["draft", "coarse", "medium", "fine", "custom"] = "medium"
@@ -97,6 +98,8 @@ class CfdInputs(BaseModel):
             raise ValueError("enter the time in the burn")
         if self.geometry_source != "nozzle" and (self.model != "euler" or self.start != "steady"):
             raise ValueError("this case is worked out without friction and as a steady flow only")
+        if self.model == "turbulent" and self.start != "steady":
+            raise ValueError("a turbulent flow is worked out as a steady flow only")
         if self.geometry_source == "design":
             try:
                 W_.machs(self.machs)
@@ -180,7 +183,7 @@ def body_model(source: dict) -> Any:
 def _build_nozzle(i: CfdInputs, nozzle: dict, cells: int | None = None) -> tuple[F.Case, dict[str, Any]]:
     k = conditions(i, nozzle)
     g = nozzle["geometry"]
-    kw = dict(cells=cells or i.wanted_cells, domain=i.domain, ambient_p_Pa=k["ambient_p_Pa"], ambient_T_K=i.ambient_T_K, laminar=i.model == "laminar", plume_length_d=i.plume_length_d)
+    kw = dict(cells=cells or i.wanted_cells, domain=i.domain, ambient_p_Pa=k["ambient_p_Pa"], ambient_T_K=i.ambient_T_K, laminar=i.model == "laminar", turbulent=i.model == "turbulent", plume_length_d=i.plume_length_d)
     try:
         c = C.nozzle_case(nozzle["contour"], k["gas"], **kw, name=DOMAINS[i.domain])
         if i.start == "sudden":
@@ -238,7 +241,7 @@ def march(c: F.Case, cap: int, orders: float, ctx: Any = None) -> dict[str, Any]
             keep.drop()
         raise ModuleError("DIVERGED", "the flow field diverged", why=f"a number stopped being finite after {s.iterations:,} iterations", fix="try a finer mesh, or the inviscid model", field="mesh")
     dt = time.perf_counter() - t0
-    return {"U": U, "history": rows, "stopped": False, "frames": keep, "solver": {"id": "numpy", "name": "the engine's own solver, 64-bit", "adapter": None, "seconds": dt, "ms_per_iteration": 1000 * dt / s.iterations, "bytes": None}}
+    return {"U": U, **({"nu": s.turb.nu} if s.turb else {}), "history": rows, "stopped": False, "frames": keep, "solver": {"id": "numpy", "name": "the engine's own solver, 64-bit", "adapter": None, "seconds": dt, "ms_per_iteration": 1000 * dt / s.iterations, "bytes": None}}
 
 
 def sample(s: F.Solver, residual: float) -> tuple[float, float, float, float, float]:
@@ -385,6 +388,11 @@ def finish(i: CfdInputs, nozzle: dict, c: F.Case, k: dict[str, Any], done: dict[
     """The stored result from a finished field U (as conserved quantities) and its history."""
     there = ~c.mesh.blank
     W = usable(c, done["U"])
+    if c.turbulent:
+        nu = np.where(there, np.asarray(done["nu"], float).reshape(c.mesh.shape), 0.0)
+        if not np.isfinite(nu).all() or (nu < 0).any():
+            raise ModuleError("DIVERGED", "the turbulence of the flow field is not usable", why="it holds numbers that no flow has", fix="try a finer mesh, or the inviscid model", field="mesh")
+        c = replace(c, nu0=nu.astype("f4").astype(float))
     fl = post.Flow(c, W, k["gas"])
     values = post.results(fl, divergence=k["divergence"])
     gas, rows = k["gas"], done["history"]
@@ -403,6 +411,8 @@ def finish(i: CfdInputs, nozzle: dict, c: F.Case, k: dict[str, Any], done: dict[
     kept = done["frames"].finish(out["field"], W, rows[-1][6], rows[-1][0]) if done.get("frames") else None
     if kept:                                                                                       # T31: which pictures in time belong to this result; they are not in it
         out["frames"] = kept
+    if c.turbulent:                                                                                # T32a: what the eddy viscosity follows from; results of before have no such part
+        out["eddy"] = post.encode_eddy(c.nu0, there)
     return SolverOutput(values=out, warnings=_warnings(i, out, steady), credibility=_records(i, out))
 
 
@@ -452,6 +462,8 @@ def _warnings(i: CfdInputs, v: dict[str, Any], steady: bool) -> list[str]:
         out.append(f"The Reynolds number in the throat is {b['throat_reynolds']:.2g}: a real motor's boundary layer is turbulent, and thicker than this laminar one.")
         if b["cells"] < 8:
             out.append(f"Only {b['cells']} cells lie across the boundary layer: friction and heat at the wall are not resolved. Take a finer mesh.")
+    if v["case"]["model"] == "turbulent" and v["boundary_layer"]["cells"] < 5:
+        out.append(f"Only {v['boundary_layer']['cells']} cells lie across the boundary layer: friction at the wall is rough. Take a finer mesh.")
     if v["gas"]["molar_mass_from"] == "assumed":
         out.append(f"The gas's molar mass is assumed ({v['gas']['molar_mass_kg_mol'] * 1000:g} g/mol). It changes temperatures, not pressures, Mach numbers or thrust.")
     if i.mesh == "draft" or v["mesh"]["cells"] < 10_000:
@@ -463,7 +475,7 @@ def _records(i: CfdInputs, v: dict[str, Any]) -> list[cr.CredibilityRecord]:
     known = cr.load_methods()
     src = {"geometry": f"nozzle result: {v['case']['contour']} contour", "gas": f"nozzle result: gamma, c*; chamber pressure: {v['gas']['p0_from']}; molar mass: {v['gas']['molar_mass_from']}", "ambient": v["case"]["ambient_from"]}
     out = []
-    for mid in ("cfd.euler", *(["cfd.laminar"] if i.model == "laminar" else []), *(["cfd.plume"] if i.domain == "nozzle_plume" else []), "nozzle.screening"):
+    for mid in ("cfd.euler", *([f"cfd.{i.model}"] if i.model != "euler" else []), *(["cfd.plume"] if i.domain == "nozzle_plume" else []), "nozzle.screening"):
         m = known.get(mid) or cr.MethodRecord(method_id=mid, title=mid, module=MODULE_ID, kind="estimate", reference="ADR-031")
         out.append(cr.evaluate(m, {}, src))
     return out
@@ -471,7 +483,7 @@ def _records(i: CfdInputs, v: dict[str, Any]) -> list[cr.CredibilityRecord]:
 
 def without_field(values: dict) -> dict:
     """The result as the run history and the documents for other solvers keep it (ADR-031 decision 18)."""
-    return {k: x for k, x in values.items() if k != "field"}
+    return {k: x for k, x in values.items() if k not in ("field", "eddy")}
 
 
 def engines() -> dict[str, str]:

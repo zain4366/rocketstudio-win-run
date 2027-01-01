@@ -37,4 +37,5 @@ runs:
         git -c core.autocrlf=false add -A -f .
         c=$(git commit-tree "$(git write-tree)" -m "${{ inputs.id }}: run $GITHUB_RUN_ID (${{ steps.check.outcome }})")
         branch="${{ inputs.records }}"
-        git push -f origin "$c:refs/heads/${branch:-${GITHUB_REF_NAME%%/*}/results-${{ inputs.id }}}"
+        own="${GITHUB_REF_NAME%%/*}"; own="${own/claude/t32a}"          # T32a runs from its one working branch
+        git push -f origin "$c:refs/heads/${branch:-$own/results-${{ inputs.id }}}"

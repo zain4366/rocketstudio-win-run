@@ -146,6 +146,7 @@ class BenchInputs(_Given):
     wait_s: float = Field(15.0, ge=1, le=600)
     stop: Literal["after_last", "landing"] = "after_last"
     stop_after_s: float = Field(5.0, ge=0, le=600)
+    board_flies: bool = False                                                  # T32a: a parachute opens when the board fires it, and the rest of the flight follows from that (bench/loop.py)
     rules: list[Rule] | None = Field(None, max_length=30)                      # None: one for apogee and one for each parachute
 
     @field_validator("rules")
@@ -185,13 +186,14 @@ def planned(values: dict) -> list[dict]:
     from ..flight import timeline
     seen: dict[str, int] = {}
     out = []
-    names = {round(float(d["trigger_t_s"]), 6): d["name"] for d in values.get("deployments") or [] if d.get("trigger_t_s") is not None}
+    there = {round(float(d["trigger_t_s"]), 6): d for d in values.get("deployments") or [] if d.get("trigger_t_s") is not None}
     for e in timeline.build(values)["events"]:
         n = seen[e["role"]] = seen.get(e["role"], 0) + 1
-        label = e["label"]
-        if e["kind"] == "deployment" and (name := names.get(round(float(e["t_s"]), 6))) and name.lower() not in label.lower():
-            label = f"{label} ({name})"
-        out.append({"key": e["role"] if n == 1 else f"{e['role']}:{n}", "role": e["role"], "kind": e["kind"], "label": label, "t_s": float(e["t_s"]), "altitude_agl_m": e.get("altitude_agl_m")})
+        label, device = e["label"], there.get(round(float(e["t_s"]), 6)) if e["kind"] == "deployment" else None
+        if device and device["name"] and device["name"].lower() not in label.lower():
+            label = f"{label} ({device['name']})"
+        out.append({"key": e["role"] if n == 1 else f"{e['role']}:{n}", "role": e["role"], "kind": e["kind"], "label": label, "t_s": float(e["t_s"]), "altitude_agl_m": e.get("altitude_agl_m"),
+                    **({"device": device["id"]} if device and device.get("id") else {})})
     return out
 
 

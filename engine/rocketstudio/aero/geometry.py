@@ -29,6 +29,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
+from ..design import fins as finmod
 from ..design import massprops as mp
 from ..design.model import ASSEMBLY_TYPES, BODY_TYPES, clone, walk
 
@@ -95,6 +96,7 @@ class FinSet:
     roughness_m: float = 60e-6
     finish: str = "normal"
     cd_override: float | None = None
+    bevel: float = 0.0            # T32a: length of a bevelled plate's sharpened edges
 
     @property
     def x_root(self) -> float:
@@ -407,7 +409,7 @@ def build(design: dict, active_stages=None) -> AeroModel:
                                list(pl.instances), sets, g["span"], g["area"], g["area_filled"], g["root_chord"], g["mac_length"],
                                g["mac_lead"], g["mac_span"], g["cos_gamma_c"], g["gamma_le"], ar, rt, c["thickness_m"],
                                c["cross_section"], c["cant_rad"], roll_sum(g["ys"], g["c"], rt), g["ys"], g["c"], g["xle"],
-                               roughness_m=rough, finish=str(c.get("finish", "normal")), cd_override=cd_ov))
+                               roughness_m=rough, finish=str(c.get("finish", "normal")), cd_override=cd_ov, bevel=finmod.bevel_of(c)))
         elif t == "tube_fins":
             x_local = (pl.instances[0][0] - places[parent["id"]].instances[0][0]) if pl.instances else 0.0
             rt = mp.outer_radius_at(parent, max(x_local, 0.0)) if parent else 0.0

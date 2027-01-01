@@ -194,11 +194,12 @@ def _stored(design: dict) -> dict:
 
 def _ml_values(sc: Any) -> dict | None:
     from ..design import mounts
+    from . import t10
     ml = sc.session.inputs_of("motor_library")
     if not isinstance(ml, dict) or not ml.get("configurations"):
         return None
     try:
-        return mounts.solved_configurations(ml, sc.session.result_values("solid"))
+        return mounts.solved_configurations(ml, own=t10.own_values(sc))
     except Exception:        # noqa: BLE001 - motor configurations that do not solve are shown on their own page
         return None
 
@@ -453,7 +454,8 @@ def motor_route(sc: Any, body: dict) -> dict:
     """CERT-07 path: a library motor into a mount of the rocket (the mount is named by the component id)."""
     from . import t10
     from ..design import model
-    from ..motors.module import PROJECT_SOLID, MotorLibraryInputs
+    from ..motors import own
+    from ..motors.module import MotorLibraryInputs
     r = _parse(MotorReq, body)
     d = _design(sc)
     comp = model.find(d, r.mount_id)
@@ -475,8 +477,8 @@ def motor_route(sc: Any, body: dict) -> dict:
     conf = next((c for c in ml["configurations"] if c["id"] == cid), None)
     if conf is None:
         raise RouteError("NO_CONFIGURATION", f"no configuration {cid[:40]!r}", field="configuration", status=404)
-    mk = PROJECT_SOLID if rec.get("origin") == "project" else re.sub(r"[^A-Za-z0-9_.:-]", "_", r.key)[:80]
-    if mk != PROJECT_SOLID:
+    mk = own.key_of(rec, re.sub(r"[^A-Za-z0-9_.:-]", "_", r.key)[:80])
+    if mk not in own.MODULE_OF:
         ml["motors"][mk] = t10._embed(rec)
     info = rec.get("delay_info") or {}
     delay = info["seconds"][len(info["seconds"]) // 2] if info.get("seconds") else ("plugged" if info.get("plugged") else None)

@@ -28,7 +28,7 @@ def good_engine() -> dict:
                               [{"name": f"pool_{k}", "workers": k, "digest": "abc", "n_ok": 24} for k in (1, 2, 4)]},
         "ellipse": {"n": 100000, "cov": [[400.0, 150.0], [150.0, 100.0]],
                     "rows": [{"label": k, "r": r, "fraction": theory[k] * 1.002} for k, r in v.ELLIPSE_RADII.items()]},
-        "crosscheck": {"rocketpy_version": "1.13.0", "n_ours": 500, "n_rocketpy": 500, "failed_ours": 0, "failed_rocketpy": 0,
+        "crosscheck": {"rocketpy_version": "1.14.0", "n_ours": 500, "n_rocketpy": 500, "failed_ours": 0, "failed_rocketpy": 0,
                        "parameters": list(v.XC_PARAMETERS), "plots_called": 0, "network_attempts": 0,
                        "quantities": {"apogee_agl_m": _xc_q(3300.0, 40.0, 3302.0, 41.0), "landing_x_m": _xc_q(1200.0, 300.0, 1210.0, 290.0),
                                       "landing_y_m": _xc_q(1100.0, 250.0, 1095.0, 255.0), "rail_exit_speed_m_s": _xc_q(26.2, 0.3, 26.21, 0.31),

@@ -40,7 +40,7 @@ DEFAULT_PREFS: dict[str, Any] = {
     "launch_site": None,                            # T25: was missing here, so the default site (SET-04, T15) was lost at every restart
 }
 PREF_GROUPS = ("plot_style", "solver_defaults", "gpu", "report_defaults")
-EXPORT_EXT = (".html", ".csv", ".tsv", ".png", ".svg", ".json", ".txt", ".pdf", ".eng", ".rse", ".dxf", ".kml", ".obj", ".stl", ".step", ".zip", ".rkt", ".cdx1", ".vtk", ".ino")
+EXPORT_EXT = (".html", ".csv", ".tsv", ".png", ".svg", ".json", ".txt", ".pdf", ".eng", ".rse", ".dxf", ".kml", ".obj", ".stl", ".step", ".zip", ".rkt", ".cdx1", ".ork", ".vtk", ".ino")
 CRASH_LOG_MAX = 1 << 20
 MAX_ITEMS = 5000
 

@@ -110,6 +110,28 @@ export function defineTab(ctx) {
     return card({ title: "Regression law", id: "card-hybrid-law", subtitle: "How fast the grain burns away", body });
   }
 
+  const apart = (f) => f.kind === "n2o_blowdown" && !!f.tank && f.tank.model === "liquid_vapour_apart";
+
+  /** Which model the emptying tank follows, and the diameter that the better one needs. */
+  function tankModelRows(f, t, p) {
+    const on = apart(f);
+    const rows = [h("div.field", { id: "hybrid-tank-model" }, h("span.field-label", "Tank model"), segmented({ label: "Tank model", options: [["liquid_vapour_apart", "Liquid and vapour apart"], ["equilibrium", "In balance"]],
+      value: on ? "liquid_vapour_apart" : "equilibrium", small: true, onChange: async (v) => {
+        if (v === "equilibrium") delete t.model;
+        else {
+          t.model = v;
+          if (!t.inner_diameter_m) t.inner_diameter_m = Math.round(1000 * Math.cbrt((4 * t.volume_m3) / (5 * Math.PI))) / 1000;       // five diameters tall, until the real one is entered
+        }
+        renderInputs();
+        await commit(v === "equilibrium" ? "Tank: liquid and vapour in balance" : "Tank: liquid and vapour apart");
+      } }))];
+    if (on) rows.push(num("Tank inner diameter", t, "inner_diameter_m", "length", { id: "in-hybrid-tank-diameter", min: 0.01, max: 2, path: p("tank", "inner_diameter_m"), tip: "The liquid's surface sets how fast it evaporates" }));
+    rows.push(h("p.small.muted", { id: "hybrid-tank-model-note" }, on
+      ? "Evaporation takes time, so the pressure first drops and the liquid stays warmer than the vapour. Within 10 % of a published test of a 35 litre tank, from the first instant to the last of the vapour."
+      : "The liquid boils as fast as the pressure asks. Simpler, and up to 35 % too high in pressure in the same published test, most of it after the liquid has run out."));
+    return rows;
+  }
+
   function feedCard() {
     const f = S.inp.feed;
     const seg = segmented({ label: "Feed type", options: FEEDS, value: f.kind, small: true, onChange: async (v) => {
@@ -133,6 +155,7 @@ export function defineTab(ctx) {
           tip: "Saturated N2O at this temperature (CoolProp); 309.5 K is the critical point" }));
       if (t.fill_fraction !== undefined && t.fill_fraction !== null) rows.push(num("Fill (liquid volume fraction)", t, "fill_fraction", "ratio", { id: "in-hybrid-tank-fill", min: 0.05, max: 0.99, path: p("tank", "fill_fraction") }));
       else rows.push(num("N2O mass", t, "n2o_mass_kg", "mass", { id: "in-hybrid-tank-mass", min: 0.01, max: 1000, path: p("tank", "n2o_mass_kg") }));
+      if (f.kind === "n2o_blowdown") rows.push(...tankModelRows(f, t, p));
     }
     if (f.pressurant) {
       const q = f.pressurant;
@@ -151,6 +174,11 @@ export function defineTab(ctx) {
       if (j.holes !== undefined && j.holes !== null) rows.push(num("Holes", j, "holes", "ratio", { ...COUNT, id: "in-hybrid-inj-holes", min: 1, max: 200, path: p("injector", "holes") }),
         num("Hole diameter", j, "hole_diameter_m", "length", { id: "in-hybrid-inj-d", min: 1e-4, max: 0.05, path: p("injector", "hole_diameter_m") }));
       else rows.push(num("Flow area", j, "area_m2", "area", { id: "in-hybrid-inj-area", min: 1e-8, max: 0.01, path: p("injector", "area_m2") }));
+      if (apart(f)) {
+        if (!j.cd_vapour) j.cd_vapour = S.defs.cd_vapour;
+        rows.push(num("Discharge coefficient of the vapour", j, "cd_vapour", "ratio", { id: "in-hybrid-inj-cd-vapour", min: 0.1, max: 1, path: p("injector", "cd_vapour"),
+          tip: "After the liquid only vapour flows, and vapour does not boil in the hole. A gas through a square-edged hole: about 0.84 (Perry 1949)" }));
+      }
       if (f.kind.startsWith("n2o")) rows.push(h("div.field", h("span.field-label", "Model"), segmented({ label: "Injector model", options: [["dyer", "Dyer"], ["hem", "HEM"], ["spi", "SPI"]], value: j.model || "dyer", small: true,
         onChange: async (v) => { j.model = v; await commit(`Injector model ${v.toUpperCase()}`); } })), h("p.small.muted", "Dyer (non-homogeneous non-equilibrium) flows the motor; SPI and HEM are always shown beside it on the Review tab."));
     }

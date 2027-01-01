@@ -38,12 +38,13 @@ def _instances(places: dict, cid: str) -> int:
     return len(pl.instances) if pl else 0
 
 
-def solved_configurations(ml_inputs: Any, solid_values: dict | None = None) -> dict:
+def solved_configurations(ml_inputs: Any, solid_values: dict | None = None, own: dict | None = None) -> dict:
     """The motor_library module's solved values for its inputs (the pipeline's solver, run here so the live
-    numbers need no solve; raises ModuleError / pydantic ValidationError as the pipeline would)."""
+    numbers need no solve; raises ModuleError / pydantic ValidationError as the pipeline would). `own` (T32a): the solved values of
+    the project's own engines by module, with "_inputs"."""
     from ..motors.module import MotorLibraryInputs, solve
     m = ml_inputs if isinstance(ml_inputs, MotorLibraryInputs) else MotorLibraryInputs.model_validate(ml_inputs or {})
-    up = {"solid": solid_values} if solid_values else {}
+    up = {**(own or {}), **({"solid": solid_values} if solid_values else {})}
     return solve(m, up, {}, None).values
 
 
@@ -99,8 +100,10 @@ def link(design: dict, ml_values: dict | None, config_id: str | None = None) -> 
             if inst and inst != n:
                 out["warnings"].append(f"{m.get('designation')}: the configuration lights {n} in {mounts[target].get('name')!r}, "
                                        f"which holds {inst}: mass uses {inst}, thrust {n}")
+            known = m.get("cg_full_m") is not None                     # T32a: the project's hybrid or liquid engine
             out["motors"][target] = {"launch_mass_kg": tot, "burnout_mass_kg": max(tot - pm, 0.0), "length_m": L,
-                                     "launch_cg_m": L / 2, "burnout_cg_m": L / 2, "diameter_m": float(m["diameter_m"])}
+                                     "launch_cg_m": float(m["cg_full_m"]) if known else L / 2,
+                                     "burnout_cg_m": float(m["cg_empty_m"]) if known else L / 2, "diameter_m": float(m["diameter_m"])}
             out["linked"].append({"mount_id": target, "mount_name": mounts[target].get("name"), "designation": m.get("designation"),
                                   "class_designation": m.get("class_designation"), "count": n, "stage": si + 1})
             out["designations"].append(m.get("class_designation") or m.get("designation"))

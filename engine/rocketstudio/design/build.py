@@ -519,7 +519,7 @@ def _made(design: dict) -> list[dict]:
         n, t = called[c["id"]], c["type"]
         if t in model.FIN_TYPES and t != "tube_fins":
             add("cut", c, f"Cut {pieces[c['id']]} × {n} with the fin template")
-            add("shape", c, f"Sand the edges of {n}: {({'square': 'square', 'rounded': 'rounded', 'airfoil': 'to an airfoil'})[c['cross_section']]}")
+            add("shape", c, f"Sand the edges of {n}: {({'square': 'square', 'rounded': 'rounded', 'airfoil': 'to an airfoil', 'bevelled': 'to a point'})[c['cross_section']]}")
         elif t in ("centering_ring", "bulkhead"):
             add("cut", c, f"Cut or buy {n}" + (f" ({pieces[c['id']]} pieces)" if pieces[c["id"]] > 1 else "") + " and test the fit")
         elif t == "body_tube":

@@ -1,4 +1,4 @@
-"""T16 verify_T16 R1's harness (development only): RocketPy 1.13.0's own MonteCarlo on the objects our adapter builds, with the
+"""T16 verify_T16 R1's harness (development only): RocketPy 1.14.0's own MonteCarlo on the objects our adapter builds, with the
 same dispersions (on the rebuilt Calisto: RocketPy's own loop does not clean a flight in which two devices trigger at one sampling
 node, which T15's clean_solution does for ours, so the T14 dual-deployment rocket fails there); no dispersion reproduces our
 nominal flight; plotting is blocked and never called; no network attempt."""

@@ -1,18 +1,17 @@
 // Motor Library, Browse tab: the list (UX-ML2) and the selected motor (UX-ML3). Every number is the
 // sidecar's (rocketstudio.motors); the sparkline only scales the points it is given to its box.
 import { h, icon, plainWords } from "../dom.js";
-import { openDrawer, setLastAction } from "../shell.js";
+import { openDrawer } from "../shell.js";
 import { plot } from "../components/plot.js";
 import { dataTable } from "../components/table.js";
 import { kpi } from "../components/kpi.js";
 import { inspector, emptyState } from "../components/feedback.js";
 import { stateBadge, verifyBadge, sourceTag } from "../components/badge.js";
-import { banner, toast, toastError } from "../components/toast.js";
+import { banner, toastError } from "../components/toast.js";
 import { confirm } from "../components/modal.js";
-import { menu } from "../components/overlay.js";
 import { api } from "../api.js";
 import { num } from "../format.js";
-import { refresh } from "../project.js";
+import { useMotor } from "./motor_use.js";
 
 // 40 rows at a time (about three screens of the list): a list rendered while the page is hidden is laid out the first time
 // the page is shown, and 100 rows made that switch the slowest (laptop runs 2 and 3: 171 and 152 ms; traced in the cloud,
@@ -221,26 +220,7 @@ export function browseTab(ctx) {
     t.inspect = () => openInspector(r);
   }
 
-  async function useInFlight(r, anchor) {
-    // more than one stage in the configuration in use: ask which stage the motor goes into
-    let stage = 0;
-    try {
-      const c = await api.get("/v1/motors/configs");
-      const inp = c.inputs;
-      const conf = inp && (inp.configurations.find((x) => x.id === inp.active) || inp.configurations[0]);
-      if (conf && conf.stages.length > 1) {
-        stage = await new Promise((res) => menu(anchor, conf.stages.map((s, i) => ({ label: `Stage ${i + 1}${s.name ? ` (${s.name})` : ""}`, onSelect: () => res(i) })),
-          { label: "Into which stage?" }));
-      }
-    } catch (_) { stage = 0; }
-    try {
-      const out = await api.post("/v1/motors/use", { key: r.key, stage });
-      await refresh();
-      ctx.refreshConfigs();
-      setLastAction(`${r.designation} put into configuration "${out.used.configuration}", stage ${out.used.stage + 1}`);
-      toast("success", `${r.designation} is in the motor configuration`, { message: "Solve the configurations to update the flight; Configurations shows stages, clusters and delays" });
-    } catch (e) { toastError("Could not use the motor", e); }
-  }
+  const useInFlight = (r, anchor) => useMotor(r.key, r.designation, anchor, () => ctx.refreshConfigs());
 
   async function remove(r) {
     if (!(await confirm({ title: "Remove imported motor", message: `Remove ${r.designation} from the library? Its file is deleted from your data folder.`, confirmLabel: "Remove" }))) return;

@@ -85,7 +85,11 @@ function Tauri-Args([string[]]$extra) {
     $nameJson = Join-Path $build 'tauri.name.json'
     $c = App-Constants
     [IO.File]::WriteAllText($nameJson, (@{ productName = $c.APP_NAME } | ConvertTo-Json), $utf8)
-    return @($extra + @('--config', $nameJson))
+    # T32a (docs/signing.md): with a certificate named in the environment Tauri signs the program, the engine, the installer and the
+    # uninstaller through tools\packaging\sign.py; without one this says "not signed" and the build goes on
+    $signJson = Join-Path $build 'tauri.sign.json'
+    Run-Logged 'sign_plan' $py @((Join-Path $repo 'tools\packaging\sign.py'), 'plan', $signJson)
+    return @($extra + @('--config', $nameJson, '--config', $signJson))
 }
 
 function Installed-Exe {
@@ -177,6 +181,7 @@ try {
             [IO.File]::WriteAllText((Join-Path $logDir 'installer.json'), ($info | ConvertTo-Json), $utf8)
             Run-Logged 'sizes_installed' $py @('tools\run_T2.py', 'sizes', $InstallDir, (Join-Path $logDir 'sizes_installed.json'))
             Run-Logged 'sizes_installed_sidecar' $py @('tools\run_T2.py', 'sizes', (Join-Path $InstallDir 'sidecar'), (Join-Path $logDir 'sizes_installed_sidecar.json'), '--base', '_internal')
+            Run-Logged 'signatures' $py @('tools\packaging\sign.py', 'check', $exe, (Join-Path $InstallDir 'sidecar\rocketstudio-sidecar.exe'), $instCopy, '--record', (Join-Path $logDir 'signing.json'))
             [IO.File]::WriteAllText((Join-Path $build 'first_launch_pending'), (Get-Date -Format s), $utf8)
             Write-Host ("installer {0}: {1:N0} MB; installed to {2}" -f $setup.Name, ((Get-Item $instCopy).Length / 1e6), $InstallDir)
         }

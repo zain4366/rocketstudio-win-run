@@ -194,6 +194,14 @@ def build() -> dict:
                           "Shigley's Mechanical Engineering Design); formulas written from memory of the text",
              "verification": [], "validation": [],
              "notes": "Hand formulas without stress concentration; material strengths are entered by the user (SOL-07)."},
+            # T32a (SOL-16)
+            {"method_id": "solid.igniter", "title": "Igniter charge that fills the free volume with gas",
+             "module": "solid", "kind": "estimate",
+             "reference": "Equation of state of a burned charge in a closed volume, NASA SP-8051 (1971), section 2.1.4; beside it the empirical rule of "
+                          "G. P. Sutton and O. Biblarz, Rocket Propulsion Elements, 9th ed., 2017, chapter 15",
+             "verification": ["verify_T32a I1"], "validation": [],
+             "notes": "Heat lost to the cold grain is left out. The igniters of seven published motors (Salama, Belal and Abdalla, 2020) held 0.7 to 5 times "
+                      "the charge calculated this way. Always an estimate: confirm with a test firing."},
             # T9 (NOZ-01 to NOZ-04): the nozzle designer. Code verification by V-NOZ-01..03 (isentropic
             # tables, the published bell table, the standard atmosphere). The gas and the operating point
             # come from the motor, which is an ESTIMATE, so every nozzle result is an ESTIMATE too.
@@ -245,6 +253,12 @@ def cfd_methods() -> list[dict]:
          "reference": "Navier-Stokes equations with central differences for friction and conduction; checked with Couette flow, the flat plate and the pipe (H. Schlichting and K. Gersten, Boundary-Layer Theory, 9th ed., 2017)",
          "verification": ["V-CFD-03", "verify_T28 L1 to L3"], "validation": [],
          "notes": "A real motor's boundary layer is turbulent and thicker. Viscosity from a power law of temperature, one Prandtl number, adiabatic wall."},
+        {"method_id": "cfd.turbulent", "title": "Flow field with friction, heat conduction and turbulence (Spalart-Allmaras)", "module": "cfd", "kind": "estimate",
+         "reference": "P. R. Spalart and S. R. Allmaras, A one-equation turbulence model for aerodynamic flows, La Recherche Aerospatiale 1, 1994, without the trip; S. R. Allmaras, F. T. Johnson and P. R. Spalart, ICCFD7-1902, 2012, for the modified "
+                      "vorticity and the law of the wall; E. R. van Driest, Turbulent boundary layer in compressible fluids, Journal of the Aeronautical Sciences 18, 1951. Checked with friction on a flat plate at Mach 0.5 and 3 against van Driest's "
+                      "second theory as E. J. Hopkins and M. Inouye give it, AIAA Journal 9(6), 1971",
+         "verification": ["verify_T32a F1 to F5"], "validation": [],
+         "notes": "Steady flow, turbulent everywhere, adiabatic smooth wall. The pressure falls steeply along a nozzle, and a wall law from a flat plate is less certain there. A turbulent plume mixes sooner than measured jets do."},
         {"method_id": "cfd.plume", "title": "Exhaust plume in ambient air at rest", "module": "cfd", "kind": "estimate",
          "reference": "Checked with the length of shock cells (D. C. Pack, A note on Prandtl's formula for the wave-length of a supersonic gas jet, Quarterly Journal of Mechanics and Applied Mathematics 3, 1950) and the place of the Mach "
                       "disk (H. Ashkenas and F. S. Sherman, The structure and utilization of supersonic free jets in low density wind tunnels, Rarefied Gas Dynamics 4, 1966). Settling: E. Akervik and others, Steady solutions of the "
@@ -317,8 +331,15 @@ def hybrid_methods() -> list[dict]:
                       "after liquid run-out; compared with Zilliac and Karabeyoglu 2005 test 1 (AIAA 2005-3549, inputs from "
                       "Fernandez 2009, RIT MS thesis)",
          "verification": ["V-HYB-02", "V-HYB-03"], "validation": [],
-         "notes": "Known failure FR-T19-02: the equilibrium tank misses the early pressure dip and the vapour-phase decay of the "
-                  "published test (V-HYB-05, verify_T19 B1); a non-equilibrium tank is in the backlog. " + feed_note},
+         "notes": "The equilibrium tank misses the early pressure dip and the vapour-phase decay of the "
+                  "published test (V-HYB-05): up to 35 % high in pressure. Every project from before T32a keeps it; the model with liquid and vapour apart passes that test."},
+        {"method_id": "hybrid.feed.n2o_blowdown_apart", "title": "Hybrid feed: self-pressurising N2O blowdown, liquid and vapour apart",
+         "module": "hybrid", "kind": "estimate",
+         "reference": "G. Zilliac and M. A. Karabeyoglu, Modeling of Propellant Tank Pressurization, AIAA 2005-3549, as written in J. E. Zimmerman, B. S. Waxman, B. J. Cantwell and G. Zilliac, Review and Evaluation of Models "
+                      "for Self-Pressurizing Propellant Tank Dynamics, AIAA 2013-4045 (eqs. 24 to 29, tables 1 and 4); vapour discharge coefficient 0.84, J. A. Perry, Trans. ASME 71, 1949, 757; N2O properties from CoolProp 8.0.0",
+         "verification": ["V-HYB-02", "V-HYB-03", "verify_T32a T1 to T3"], "validation": [],
+         "notes": "Within 10 % in pressure at every point of one published test, a 35 litre tank (V-HYB-05), and 4 % in the time the liquid lasts. The evaporation factor is the mean of five published values, which lie "
+                  "between 240 and 1000; the value found on that test is left out. With 240 the same test is 13.5 % off, with 1000 it is 8 %: a tank of another shape can differ by as much."},
         {"method_id": "hybrid.feed.gox_regulated", "title": "Hybrid feed: regulated gaseous oxygen",
          "module": "hybrid", "kind": "estimate",
          "reference": "Ideal-gas oxygen at a regulated pressure through a compressible orifice (choked or not), with an optional "

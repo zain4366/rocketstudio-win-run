@@ -78,12 +78,18 @@ def state(sc: Any) -> _State:
     return st
 
 
-def _project_motor(sc: Any) -> dict | None:
+def _project_motor(sc: Any) -> list[dict]:
+    """The project's own engines that are solved (T32a: solid, hybrid and liquid)."""
     from ..motors import project
-    try:
-        return project.record(sc.session.module("solid"))
-    except Exception:  # noqa: BLE001 - no solid module, or a placeholder
-        return None
+    return project.records(sc.session.module)
+
+
+def own_values(sc: Any) -> dict[str, Any]:
+    """What mounts.solved_configurations needs of the project's own engines that the motor configurations fly."""
+    from ..motors import own
+    used = own.used(sc.session.inputs_of("motor_library"))
+    out = {m: v for m in used if (v := sc.session.result_values(m))}
+    return dict(out, _inputs={"hybrid": sc.session.inputs_of("hybrid")}) if "hybrid" in out else out
 
 
 def _call(fn: Callable, *a, **kw):
@@ -272,7 +278,7 @@ def _embed(rec: dict) -> dict:
 
 def motors_use(sc: Any, body: dict) -> dict:
     """"Use in flight" (UX-ML3): put the motor into a configuration (one undo step)."""
-    from ..motors.module import PROJECT_SOLID
+    from ..motors import own
     key = str(body.get("key") or "")
     rec = _call(state(sc).library.get, key, _project_motor(sc))
     m = sc.session.module("motor_library")
@@ -289,8 +295,8 @@ def motors_use(sc: Any, body: dict) -> dict:
     si = int(body.get("stage") or 0)
     if not 0 <= si < len(conf["stages"]):
         raise RouteError("NO_STAGE", f"configuration {cid} has {len(conf['stages'])} stages", field="stage", status=404)
-    mk = PROJECT_SOLID if rec["origin"] == "project" else key
-    if mk != PROJECT_SOLID:
+    mk = own.key_of(rec, key)
+    if mk not in own.MODULE_OF:
         inputs["motors"][mk] = _embed(rec)
     info = rec.get("delay_info") or {}
     delay = info["seconds"][len(info["seconds"]) // 2] if info.get("seconds") else ("plugged" if info.get("plugged") else None)

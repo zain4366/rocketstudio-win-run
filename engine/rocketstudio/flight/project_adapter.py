@@ -1,4 +1,4 @@
-"""FLT-01, FLT-02, FLT-03, FLT-04, FLT-06 (T15): our project to RocketPy 1.13.0 (pinned, ADR-006) objects.
+"""FLT-01, FLT-02, FLT-03, FLT-04, FLT-06 (T15): our project to RocketPy 1.14.0 (pinned, ADR-006) objects.
 
 `build(design, ml_values, aero_values, env_values, inputs, variant)` turns the solved upstream modules of a project into a
 RocketPy Environment, GenericMotor and Rocket plus the Flight arguments, and keeps beside them every number it gave RocketPy
@@ -48,6 +48,7 @@ from typing import Any
 import numpy as np
 
 from .. import plugins
+from .rocketpy_adapter import seed_noise
 
 G_ALTIMETER = 9.80665              # the g an accelerometer altimeter subtracts (PLAN 8.1 g0)
 CALM_WIND_M_S = 0.1                # below this everywhere, with the rail above CALM_INCLINATION_DEG, the 6-DOF flies the rail at
@@ -142,7 +143,7 @@ class Built:
 # ----------------------------------------------------------------------------- simulation clock
 
 def _sim_time() -> float:
-    """The time at which RocketPy 1.13.0 evaluates a parachute trigger. RocketPy's trigger functions receive pressure, height,
+    """The time at which RocketPy evaluates a parachute trigger. RocketPy's trigger functions receive pressure, height,
     the state and (optionally) sensors and the state derivative, but not the time; the time is the local `t` of
     Flight._evaluate_parachute_trigger, the frame that calls the trigger's wrapper. Read from there (pinned version; checked
     by tests/unit/test_flight_triggers.py and verify_T15 E1)."""
@@ -153,7 +154,7 @@ def _sim_time() -> float:
         if f.f_code.co_name == "_evaluate_parachute_trigger" and "t" in f.f_locals:
             return float(f.f_locals["t"])
         f = f.f_back
-    raise RuntimeError("parachute trigger called outside RocketPy's trigger evaluation (RocketPy version other than 1.13.0?)")
+    raise RuntimeError("parachute trigger called outside RocketPy's trigger evaluation (a RocketPy version other than the pinned one?)")
 
 
 def body_axis(q) -> tuple[float, float, float]:
@@ -456,6 +457,13 @@ def link_and_mass(design: dict, ml_values: dict | None, config_id: str | None):
     return link, mp, warns
 
 
+def motor_centres(mot: dict) -> tuple[float, float]:
+    """T32a: (dry, propellant) centres of mass from the motor's front, of a motor whose centres full and empty are known."""
+    ml, mb = float(mot["launch_mass_kg"]), float(mot["burnout_mass_kg"])
+    cb = float(mot["burnout_cg_m"])
+    return cb, (ml * float(mot["launch_cg_m"]) - mb * cb) / (ml - mb) if ml - mb > 1e-12 else cb
+
+
 def _one_motor(link: dict, mp: dict, places: dict, var: Variant, warns: list):
     """The configuration's motors as one GenericMotor on the axis (a flight without stages), and the numbers `build` reports."""
     from rocketpy import GenericMotor
@@ -466,6 +474,7 @@ def _one_motor(link: dict, mp: dict, places: dict, var: Variant, warns: list):
                            "motor_library")
     lit = [x["mount_id"] for x in link.get("linked") or [] if x.get("stage") == 1]
     noz, Ls, Ds, m_l, m_b = [], [], [], 0.0, 0.0
+    known, dry_x, prop_x = False, 0.0, 0.0                  # T32a: mass times distance ahead of its own nozzle, of engines whose parts are known
     for r in rows:
         mid = r["mount_id"]
         mot = link["motors"][mid]
@@ -481,6 +490,10 @@ def _one_motor(link: dict, mp: dict, places: dict, var: Variant, warns: list):
         Ds.append(float(mot.get("diameter_m") or 0.0))
         m_l += cnt * float(mot["launch_mass_kg"])
         m_b += cnt * float(mot["burnout_mass_kg"])
+        xd, xp = motor_centres(mot)
+        known = known or mot["launch_cg_m"] != Ls[-1] / 2 or mot["burnout_cg_m"] != Ls[-1] / 2
+        dry_x += cnt * float(mot["burnout_mass_kg"]) * (Ls[-1] - xd)
+        prop_x += cnt * (float(mot["launch_mass_kg"]) - float(mot["burnout_mass_kg"])) * (Ls[-1] - xp)
         if mid not in lit:
             warns.append(f"{pl.comp.get('name') or mid}: this motor is carried as mass only")
     if len(set(round(n, 9) for n in noz)) > 1 or len(set(Ls)) > 1:
@@ -489,6 +502,9 @@ def _one_motor(link: dict, mp: dict, places: dict, var: Variant, warns: list):
     r_m = D / 2.0
     m_prop = max(m_l - m_b, 0.0)
     m_dry = m_b
+    c_dry = dry_x / m_b if known and m_b > 0 else L / 2.0
+    c_prop = prop_x / m_prop if known and m_prop > 1e-9 else L / 2.0
+    h_prop = 2.0 * min(c_prop, L - c_prop) if known else L                                  # the cylinder the propellant fills, about its own centre
     thrust = [(float(t), float(f)) for t, f in link["thrust"]]
     if thrust[0][0] > 0.0:
         thrust.insert(0, (0.0, 0.0))
@@ -507,16 +523,18 @@ def _one_motor(link: dict, mp: dict, places: dict, var: Variant, warns: list):
         i_cut = float(np.trapezoid(cfs, cts)) if hasattr(np, "trapezoid") else float(np.trapz(cfs, cts))
         burnt = m_prop * (i_cut / i_tot if i_tot > 0 else 0.0)
         m_dry += m_prop - burnt                       # the unburnt propellant stays in the case
+        if known and m_dry > 0:
+            c_dry = (m_b * c_dry + (m_prop - burnt) * c_prop) / m_dry
         m_prop = burnt
         thrust = cut
     burn_time = float(thrust[-1][0])
-    motor = GenericMotor(thrust_source=thrust, burn_time=burn_time, chamber_radius=r_m, chamber_height=L, chamber_position=L / 2.0,
+    motor = GenericMotor(thrust_source=thrust, burn_time=burn_time, chamber_radius=r_m, chamber_height=h_prop, chamber_position=c_prop,
                          propellant_initial_mass=max(m_prop, 1e-9), nozzle_radius=r_m, dry_mass=m_dry,
                          dry_inertia=(m_dry * (3 * r_m * r_m + L * L) / 12.0, m_dry * (3 * r_m * r_m + L * L) / 12.0, m_dry * r_m * r_m / 2.0),
-                         center_of_dry_mass_position=L / 2.0, nozzle_position=0, interpolation_method="linear",
+                         center_of_dry_mass_position=c_dry, nozzle_position=0, interpolation_method="linear",
                          coordinate_system_orientation="nozzle_to_combustion_chamber")
     return motor, {"nozzle_x_m": x_noz, "length_m": L, "diameter_m": D, "launch_mass_kg": m_l, "burnout_mass_kg": m_b, "propellant_kg": m_prop,
-                   "burn_time_s": burn_time, "count": sum(int(r["count"]) for r in rows), "model": "GenericMotor: solid cylinder, CG at L/2"}
+                   "burn_time_s": burn_time, "count": sum(int(r["count"]) for r in rows), "model": "GenericMotor: solid cylinder, CG at " + ("the centre of mass of its parts" if known else "L/2")}
 
 
 def build(design: dict, ml_values: dict | None, aero_values: dict, env_values: dict, inputs: Any, variant: Variant | None = None,
@@ -610,8 +628,8 @@ def build(design: dict, ml_values: dict | None, aero_values: dict, env_values: d
             else:
                 pts = [(float(a), float(b)) for a, b in c["points"]]
                 rocket.add_free_form_fins(n, shape_points=pts, position=x0, cant_angle=cant, radius=rb, name=nm)
-            if c.get("cross_section") == "airfoil":
-                warns.append(f"{nm}: airfoil section flown as a flat plate (RocketPy needs a lift-curve file)")
+            if c.get("cross_section") in ("airfoil", "bevelled"):
+                warns.append(f"{nm}: {c['cross_section']} section flown as a flat plate (RocketPy needs a lift-curve file)")
             surfaces.append({"type": t, "name": nm, "x_m": x0, "n": n})
         elif t == "tube_fins":
             warns.append(f"{nm}: tube fins are not flown by the 6-DOF (no lift model in it); their drag is in the drag table")
@@ -704,6 +722,7 @@ def build(design: dict, ml_values: dict | None, aero_values: dict, env_values: d
         d.update(flown_event=ev, lag_s=lag, expect=expect, sampling_rate_hz=rate)
         triggers[d["id"]] = {"log": log, "est": est, "event": ev}
         flown.append(d)
+    seed_noise(rocket, getattr(getattr(inputs, "sensors", None), "seed", 42))
 
     # ---------------------------------------------------------------- flight arguments
     rail = env_values["rail"]

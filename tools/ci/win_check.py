@@ -31,6 +31,9 @@ OPENMOTOR_RIC = {"8": ("bates_knsb.ric", "finocyl_apcp.ric", "moon_apcp.ric"), "
                  "21a": ("bates_knsb.ric", "finocyl_apcp.ric", "moon_apcp.ric", "bates_knsb_erosion.ric", "finocyl_apcp_erosion.ric")}
 # the development-only reference of verify_T23 S3 (PLAN 3 F3: never shipped): the program's own release file, as installed on the laptop
 OPENROCKET = "https://github.com/openrocket/openrocket/releases/download/release-24.12/OpenRocket-24.12.jar"
+# the examples whose flights RocketPy 1.14.0 moved (T32a, ADR-037 decision 30; results/T32a/changes.json), and the reason that goes into their stored results
+MOVED = ("knsb-dual-deploy", "l1-generic-h", "l2-generic-j", "l3-generic-m", "rocketpy-valetudo", "three-stage-model")
+MOVED_BY = "RocketPy 1.14.0 replaced 1.13.0: the moments of a burning motor are taken about the right point, and the rocket can tip between the two rail buttons (ADR-037 decision 30)"
 # these tests of the check scripts read the planning papers (PLAN.md, STATUS.md, docs/adr), which are not in this repository; they run,
 # with all the others, in the project's own repository on Linux
 NEED_PAPERS = ("tools/t17/test_verify_T17.py::test_e1_needs_the_engine_in_the_built_sidecar", "tools/t18/test_verify_T18.py::test_r2_lists_both_known_failures",
@@ -43,7 +46,7 @@ STAGES = {"3": ("env", "analytic", "validation", "set", "timing", "report"), "5"
           "9": ("env", "engine"), "10": ("env", "engine"), "11": ("env", "engine", "compare"), "12": ("env", "engine", "compare"), "13": ("env", "engine"),
           "14": ("env", "engine"), "15": ("env", "engine"), "16": ("env", "engine"), "17": ("env", "fixtures", "engine"), "18": ("env", "engine", "upstream"),
           "19": ("env", "golden", "engine"), "20": ("env", "engine"), "21": ("env", "golden", "engine"), "22": ("env", "engine"), "23": ("env",), "24": ("env",), "25": ("env",),
-          "21a": ("env",), "23a": ("env",), "24a": ("env",), "26": ("env",), "27": ("env",), "28": ("env",), "28n": ("env",), "29": ("env",), "29p": ("env",), "30": ("env",), "30a": ("env",), "31": ("env",), "32": ("env",), "32g": ()}
+          "21a": ("env",), "23a": ("env",), "24a": ("env",), "26": ("env",), "27": ("env",), "28": ("env",), "28n": ("env",), "29": ("env",), "29p": ("env",), "30": ("env",), "30a": ("env",), "31": ("env",), "32": ("env",), "32g": (), "32s": ()}
 T2_FOLDER = Path(r"D:\rocket\install\T2")          # where run_T2.ps1's own stages install the app and look for it
 T24_PARTS = ("roundtrip", "fidelity", "hostile", "meshes", "scene3d", "fin_files", "templates", "aids", "clusters", "budgets", "bom", "stale", "api")
 NOTEBOOK = "engine/requirements-notebook.txt"          # T25 (API-02): pandas, for the tests and T25's measurement; never in the build's environment
@@ -205,6 +208,15 @@ def measure(j: C.Job, tasks: list[str]) -> None:
                 if f.stat().st_mtime >= START:
                     shutil.copyfile(f, new / f.name)
             j.python("T32_goldens", ["tools/t32/goldens.py", "compare"], 15, ("pip", "T32_seed"))
+        if t == "32s":          # the stored results that RocketPy 1.14.0 moved, made again with the reason in them; then all ten solved and compared
+            j.python("T32_replace", ["tools/t32/goldens.py", "replace", MOVED_BY, *MOVED], 15)
+            new = ROOT / "results/T32a/goldens"
+            new.mkdir(parents=True, exist_ok=True)
+            for eid in MOVED:
+                f = ROOT / "examples/goldens" / f"{eid}.json"
+                if f.stat().st_mtime >= START:
+                    shutil.copyfile(f, new / f.name)
+            j.python("T32_goldens", ["tools/t32/goldens.py", "compare"], 15, ("pip", "T32_replace"))
         if t == "30a":          # real-time streams: the pace and the serial ports are measured alone, after the rest
             j.python("T30a_engine", ["tools/run_T30a.py", "engine"], 45, env=pymavlink(j) | port_pair(j) | {"ROCKET_BEFORE_ENGINE": str(ROOT / "before" / "T30a.tar")})
         if t == "29p":          # the motors' ports two at a time, then the time estimates with nothing beside them

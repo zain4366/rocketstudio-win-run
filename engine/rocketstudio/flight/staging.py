@@ -1,6 +1,6 @@
 """FLT-05 (T23, ADR-023 decisions 5 and 6): stages, strap-on boosters and air starts.
 
-RocketPy 1.13.0 flies one rocket with one motor. A staged flight is therefore a chain of legs, each one RocketPy flight of what is still
+RocketPy flies one rocket with one motor. A staged flight is therefore a chain of legs, each one RocketPy flight of what is still
 attached, started from the last state of the leg before. A leg ends at every ignition and every separation, so nothing changes inside one.
 
 schedule(design, ml_values, config, variant)  when each motor lights and each stage or booster leaves. All of these times depend on the
@@ -70,6 +70,8 @@ class Burn:
     t_ign: float | None = None
     impulse_total: float = 0.0           # of the whole curve, before a failure cut it
     dead_kg: float = 0.0                 # propellant that will never burn (motor failure)
+    case_cg_m: float | None = None       # T32a: centres of mass from the motor's front, of an engine whose parts are known; None: half the length
+    prop_cg_m: float | None = None
 
     @property
     def t_end(self) -> float | None:
@@ -247,6 +249,8 @@ def schedule(design: dict, ml_values: dict | None, config_id: str | None, varian
                  float(mot.get("diameter_m") or 0.0), [(float(x) + float(pl.length) + over - L, float(y), float(z)) for x, y, z, _ in pl.instances],
                  float(ej) if isinstance(ej, (int, float)) and not isinstance(ej, bool) else None)
         b.impulse_total = float(np.sum(0.5 * (c[1:, 1] + c[:-1, 1]) * np.diff(c[:, 0])))
+        if mot["launch_cg_m"] != L / 2 or mot["burnout_cg_m"] != L / 2:
+            b.case_cg_m, b.prop_cg_m = pa.motor_centres(mot)
         events[id(b)] = _ignition(comp, m, (conf or {}).get("id"))
         burns.append(b)
 
@@ -395,21 +399,24 @@ def schedule(design: dict, ml_values: dict | None, config_id: str | None, varian
 
 # ----------------------------------------------------------------------------- one leg's rocket
 
-def _cylinder(m: float, L: float, D: float, front) -> Any:
-    """massprops' motor model: a solid cylinder, its centre of mass at half its length."""
+def _cylinder(m: float, L: float, D: float, front, cg: float | None = None) -> Any:
+    """massprops' motor model: a solid cylinder, its centre of mass at half its length (or at `cg` from its front)."""
     from ..design.massprops import axisym
     r = D / 2.0
-    return axisym(m, L / 2.0, m * r * r / 2.0, m * (3 * r * r + L * L) / 12.0, front)
+    return axisym(m, L / 2.0 if cg is None else cg, m * r * r / 2.0, m * (3 * r * r + L * L) / 12.0, front)
 
 
-def _bodies(bs: list, mass_of: Any) -> Any:
+def _bodies(bs: list, masses: Any) -> Any:
+    """The motors as one body; `masses(burn)` is (case, propellant that will not burn, propellant) of all its instances."""
     from ..design.massprops import Rigid
     tot = Rigid()
     for b in bs:
-        m = mass_of(b) / max(1, len(b.fronts))
-        if m > 0:
-            for fr in b.fronts:
-                tot = tot + _cylinder(m, b.length_m, b.diameter_m, fr)
+        case, dead, prop = masses(b)
+        n = max(1, len(b.fronts))
+        for m, cg in [((case + dead + prop) / n, None)] if b.case_cg_m is None else [(case / n, b.case_cg_m), ((dead + prop) / n, b.prop_cg_m)]:
+            if m > 0:
+                for fr in b.fronts:
+                    tot = tot + _cylinder(m, b.length_m, b.diameter_m, fr, cg)
     return tot
 
 
@@ -448,9 +455,9 @@ def leg_model(plan: Plan, k: int, aero_values: dict) -> SimpleNamespace:
     on = [b for b in plan.burns if b.assembly in leg.attached]
     burning = [b for b in on if b.t_ign is not None and b.t_ign < leg.t1 - 1e-12 and b.t_end > leg.t0 + 1e-12 and b.prop_kg > 0]
     still = [b for b in on if b not in burning]
-    dry = _bodies(on, lambda b: b.case_kg + b.dead_kg) + _bodies(still, lambda b: b.propellant(leg.t0))
+    dry = _bodies(on, lambda b: (b.case_kg, b.dead_kg, 0.0)) + _bodies(still, lambda b: (0.0, 0.0, b.propellant(leg.t0)))
     t1 = min(leg.t1, max((b.t_end for b in burning), default=leg.t0))
-    prop0, prop1 = _bodies(burning, lambda b: b.propellant(leg.t0)), _bodies(burning, lambda b: b.propellant(t1))
+    prop0, prop1 = _bodies(burning, lambda b: (0.0, 0.0, b.propellant(leg.t0))), _bodies(burning, lambda b: (0.0, 0.0, b.propellant(t1)))
     top = leg.attached[0] if leg.attached else None
     top = next((a for a in leg.attached if plan.assemblies[a].kind == "stage" and plan.assemblies[a].core == 0), top)
     src = plan.assemblies[top]
@@ -469,7 +476,7 @@ def leg_model(plan: Plan, k: int, aero_values: dict) -> SimpleNamespace:
         motor_info=lambda x_noz: {
             "nozzle_x_m": x_noz, "length_m": max((b.length_m for b in on), default=0.0), "diameter_m": max((b.diameter_m for b in on), default=0.0),
             "launch_mass_kg": dry.m + prop0.m, "burnout_mass_kg": dry.m + prop1.m, "propellant_kg": prop0.m - prop1.m, "burn_time_s": t1,
-            "count": sum(len(b.fronts) for b in on), "model": "one leg of a staged flight: each motor a solid cylinder, CG at L/2"},
+            "count": sum(len(b.fronts) for b in on), "model": "one leg of a staged flight: each motor a solid cylinder, CG at " + ("the centre of mass of its parts" if any(b.case_cg_m is not None for b in on) else "L/2")},
         burnout_s=src.t_burnout if src.t_burnout is not None else 0.0, ejection_delay_s=src.ejection_delay_s, ejection_s=src.t_ejection,
         lower_separation_s=lower)
 
@@ -555,7 +562,7 @@ def leg_motor(plan: Plan, leg: Leg, on: list, burning: list, dry: Any, prop0: An
         mp, cg, i11, i22, i33 = [], [], [], [], []
         last = float(prop0.c[0])
         for x in t:
-            p = _bodies(burning, lambda b: b.propellant(float(x)))
+            p = _bodies(burning, lambda b: (0.0, 0.0, b.propellant(float(x))))
             last = float(p.c[0]) if p.m > 1e-12 else last
             mp.append(p.m), cg.append(x_noz - last)
             i11.append(float(p.I[1, 1])), i22.append(float(p.I[2, 2])), i33.append(float(p.I[0, 0]))
@@ -752,7 +759,7 @@ def dropped_body(plan: Plan, drop: dict) -> Any:
     else:
         st = Rigid()
     bs = [x for x in plan.burns if x.assembly in drop["ids"]]
-    return st + _bodies(bs, lambda x: x.case_kg + x.dead_kg + x.propellant(drop["t_s"]))
+    return st + _bodies(bs, lambda x: (x.case_kg, x.dead_kg, x.propellant(drop["t_s"])))
 
 
 def _drop_part(plan: Plan, drop: dict, y, x_ref: float, prof: Any, elev: float, cfg_id: str | None) -> dict:
@@ -791,6 +798,12 @@ class StagedFlight:
 
     def z(self, t):
         return self._leg(t).z(t)
+
+    def x(self, t):
+        return self._leg(t).x(t)
+
+    def y(self, t):
+        return self._leg(t).y(t)
 
     def vz(self, t):
         return self._leg(t).vz(t)
@@ -933,7 +946,7 @@ def fly_6dof(design: dict, ml_values: dict, aero_values: dict, env_values: dict,
     first, last = legs[0][1], legs[-1][1]
     lit = [b for b in plan.burns if b.t_ign is not None and b.t_ign <= legs[-1][2].t0 + 1e-9]
     info = {**first.info, "burnout_mass_kg": last.info["burnout_mass_kg"], "devices": last.info["devices"], "warnings": warns,
-            "repeated_rows_removed": removed, "first_burnout_s": min(b.t_end for b in lit), "staged": True}
+            "repeated_rows_removed": removed, "first_burnout_s": min(b.t_end for b in lit), "last_burnout_s": max(b.t_end for b in lit), "staged": True}
     info["motor"] = {**first.info["motor"], "burn_time_s": max(b.t_end for b in lit), "count": sum(len(b.fronts) for b in plan.burns),
                      "launch_mass_kg": first.info["motor"]["launch_mass_kg"], "model": "stages: " + ", ".join(b.designation for b in plan.burns)}
     built = pa.Built(first.environment, SimpleNamespace(burn_out_time=info["motor"]["burn_time_s"]), first.rocket, first.flight_kwargs, info,

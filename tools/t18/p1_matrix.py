@@ -15,7 +15,7 @@ Evidence (the laptop's records, or the same from GitHub's Windows machines)
              >= 1 assertion and none failed (screenshot assertions are e2e assertions with a screenshot beside them)
   verify     a check of tools/verify_T<n>.py (n <= 18) whose paragraph in the docstring names the ID, PASS in the T18 verify
              stage's log results/T18/logs/verify_T<n>.log; IDs named in a docstring's header (before the first check) count
-             when the script passed, or failed only on its known failures (FR-T15-01: verify_T15 B1; FR-T17-01: verify_T17 S2) and B1 does not name them
+             when the script passed, or failed only on its known failure (FR-T17-01: verify_T17 S2) and B1 does not name them
   tests      a unit test (engine/tests/unit/test_*.py, tools/t*/test_verify_T*.py) whose module docstring, name or docstring
              names the ID, "passed" in results/T5/logs/pytest_T5.xml (verify_T5's JUnit run of the whole suite, in the T18
              verify stage) or in results/T18/logs/junit_t18.xml; a module-docstring ID needs every test of the module passed
@@ -37,7 +37,7 @@ from measured_on import counts  # noqa: E402
 ROOT = Path(__file__).resolve().parents[2]
 MAX_TASK = 18
 E2E_SOURCE = "webview2"
-KNOWN_FAILURES = {"verify_T15": ["B1"], "verify_T17": ["S2"]}   # FR-T15-01 (owner, 2026-11-18); FR-T17-01 (owner, 2026-11-27)
+KNOWN_FAILURES = {"verify_T17": ["S2"]}   # FR-T17-01 (owner, 2026-11-27); FR-T15-01 (verify_T15 B1) is closed since T32a
 
 ID_TOKEN = re.compile(r"\b([A-Z]{2,5}(?:-[A-Z]{1,3})?-?\d{1,2}[a-z]?)\b")
 DASHES = "–—…"                       # en dash, em dash, ellipsis

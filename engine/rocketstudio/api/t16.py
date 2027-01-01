@@ -207,6 +207,11 @@ def attach_pool(sc: Any, ctx: Any, inp: Any) -> _Live:
     folder = mp._folder()
 
     def run(case, todo, on_result, cancel_ev):
+        rows = (case.get("flight_inputs") or {}).get("plugins")
+        if rows:                                                        # T32a (FLT-16): workers of their own, made for this Monte Carlo and thrown away after it
+            from ..plugins.process import Pool
+            with Pool(sc, rows, n_workers, folder) as own:
+                return own.run(case, folder, todo, on_result, cancel_ev)
         mp.state = "running"
         try:
             return pool.run(case, folder, todo, on_result, cancel_ev)
@@ -230,7 +235,9 @@ def run_job(sc: Any, ctx: Any, resume: bool = False) -> dict:
     from .ui_routes import make_solve_job
     reg = Registry.default()
     proj = project_file.loads(sc.session.document())
-    M.refuse_plugins((proj.modules["flight"].inputs or {}).get("plugins") if "flight" in proj.modules else None)                # T25: said before anything flies
+    from ..plugins import process as plugin_process
+    if plugin_process.plugin_rows(proj):                            # T32a: switched off, not trusted or changed: said before anything flies
+        plugin_process.config_of(sc, plugin_process.plugin_rows(proj))
     for extra in [m for m in reg.deps_of(proj, "mc") if m not in UP and m in proj.modules]:     # T21 (MC-06): test data, solid
         if state.status(proj, extra, reg) != "solved":
             make_solve_job(sc)(ctx, module=extra)

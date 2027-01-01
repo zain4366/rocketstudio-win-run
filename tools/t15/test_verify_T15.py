@@ -16,7 +16,7 @@ import verify_T15 as v  # noqa: E402
 
 
 def good_engine() -> dict:
-    reb = {"rocketpy_version": "1.13.0",
+    reb = {"rocketpy_version": "1.14.0",
            "rows": [{"case": "V-FLT-21", "ours": {"apogee_agl_m": 3310.0, "max_speed_m_s": 280.0},
                      "rocketpy_own": {"apogee_agl_m": 3317.0, "max_speed_m_s": 280.5}},
                     {"case": "V-FLT-01", "ours": {"apogee_agl_m": 460.1, "max_speed_m_s": 89.0},
@@ -293,5 +293,5 @@ def test_x1_flags_branding_and_offbox(tmp_path):
 def test_thresholds_are_plan_values():
     assert v.REBUILT_TOL == 0.005 and v.MEASURED_TOL == 0.02 and v.MEASURED_APOGEE_M == 458.97
     assert v.MARGIN_TOL == 0.1 and v.BALLISTIC_TOL == 0.05 and v.PAGE_SWITCH_MS == 150.0 and v.PLOT_FPS_MIN == 30.0
-    assert v.SOURCE == "laptop" and v.UI_SOURCE == "webview2" and v.ROCKETPY_VERSION == "1.13.0"
+    assert v.SOURCE == "laptop" and v.UI_SOURCE == "webview2" and v.ROCKETPY_VERSION == "1.14.0"
     assert set(v.REBUILT_CASES) == {"V-FLT-21", "V-FLT-01"}

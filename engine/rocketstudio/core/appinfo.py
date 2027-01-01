@@ -57,8 +57,8 @@ POINTER = "data_folder.json"          # T25 (SET-05): in the standard folder, na
 def user_data_dir() -> Path:
     """Per-user folder for the run store, the libraries and the caches.
 
-    ROCKETSTUDIO_USER_DATA overrides (a pointer in it counts too); otherwise %LOCALAPPDATA%\\<package> on Windows and
-    ~/.local/share/<package> elsewhere (PLAN 4.7: portable paths). When the user moved the data (SET-05, T25), the small file POINTER in
+    ROCKETSTUDIO_USER_DATA overrides (a pointer in it counts too); otherwise %LOCALAPPDATA%\\<package> on Windows,
+    ~/Library/Application Support/<package> on a Mac and ~/.local/share/<package> elsewhere (PLAN 4.7: portable paths). When the user moved the data (SET-05, T25), the small file POINTER in
     that standard folder names the new place; a place that is not there any more is not used, so the app still starts. The running app and
     its engines stay with the folder they started with (NOW, set by api/server.serve).
     """
@@ -84,6 +84,8 @@ def standard_data_dir() -> Path:
     pkg = str(constants().get("PACKAGE_NAME", "rocketstudio"))
     if os.name == "nt" and os.environ.get("LOCALAPPDATA"):
         return Path(os.environ["LOCALAPPDATA"]) / pkg
+    if sys.platform == "darwin":
+        return Path.home() / "Library" / "Application Support" / pkg
     return Path.home() / ".local" / "share" / pkg
 
 

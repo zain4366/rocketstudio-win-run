@@ -20,6 +20,7 @@ import math
 import xml.etree.ElementTree as ET
 from typing import Any
 
+from . import fins as finmod
 from . import interchange as X
 from . import massprops as mp
 from . import model
@@ -31,7 +32,7 @@ FAMILIES = (("conical", (0.0, 0.0)), ("ogive", (1.0, 1.0)), ("haack", (0.0, 0.0)
 SURFACES = (("Smooth (Zero Roughness)", 0.0), ("Polished", 0.00005), ("Sheet Metal", 0.00016), ("Smooth Paint", 0.00025), ("Camouflage Paint", 0.0004),
             ("Rough Camouflage Paint", 0.0012), ("Galvanized Metal", 0.006), ("Cast Iron (Very Rough)", 0.01))
 WALL_M = 0.001                             # drawn for tubes read from a file, which holds no wall
-SECTIONS = {"square": "Square", "rounded": "Rounded", "airfoil": "Subsonic NACA"}
+SECTIONS = {"square": "Square", "rounded": "Rounded", "airfoil": "Subsonic NACA", "bevelled": "Hexagonal"}
 FINS = ("trapezoid_fins", "elliptical_fins", "freeform_fins")
 PARTS = ("NoseCone", "BodyTube", "Transition", "FinCan", "BoatTail", "Booster")
 
@@ -106,12 +107,20 @@ def _tube(el, r: _Reader, name: str, finish: str) -> dict:
             cs = "square"
         elif "round" in sec:
             cs = "rounded"
+        elif sec in ("hexagonal", "double wedge"):                      # T32a: both edges sharp; FX1 and FX3 are the lengths of their bevels
+            cs = "bevelled"
         else:
             cs = "airfoil"
             if "naca" not in sec and sec:
                 r.warn(f"The fin section '{text(f, 'AirfoilSection')[:30]}' is read as an airfoil")
+        more = {}
+        if cs == "bevelled":
+            a, b = _in(f, "FX1"), _in(f, "FX3")
+            more = {"bevel_length_m": chord / 2 if sec == "double wedge" else (a + b) / 2}
+            if sec == "hexagonal" and abs(a - b) > 1e-6:
+                r.warn("The fins' two bevels differ in length: both are read with the mean of the two")
         c["children"].append(r.comp(f, "fin", "trapezoid_fins", "Fins", fin_count=min(n, 64), root_chord_m=chord, tip_chord_m=_in(f, "TipChord"), span_m=span,
-                                    sweep_m=number(f, "SweepDistance", 0.0) * IN, thickness_m=_in(f, "Thickness"), cross_section=cs, finish=finish,
+                                    sweep_m=number(f, "SweepDistance", 0.0) * IN, thickness_m=_in(f, "Thickness"), cross_section=cs, **more, finish=finish,
                                     position={"method": "top", "offset": L - number(f, "Location", 0.0) * IN}))
     ld, ll = _in(el, "LaunchLugDiameter"), _in(el, "LaunchLugLength")
     if ld > 0 and ll > 0:
@@ -365,9 +374,12 @@ class _Writer:
             want = g["mac_lead"] + g["mac_length"] / 4
             sw = (want - mac / 4) * sp / y
             self.report.add("Fins that are no trapezoid are written as the trapezoid with their area, span and centre of pressure", f, "type", "points", "root_chord_m", "span_m")
+        bevel, section = finmod.bevel_of(f) / IN, SECTIONS[f["cross_section"]]
+        if bevel and bevel >= cr / IN / 2 - 1e-9:
+            bevel, section = 0.0, "Double Wedge"
         e = self.el(tube, "Fin", [("Count", str(f["fin_count"])), ("Chord", cr / IN), ("Span", sp / IN), ("SweepDistance", sw / IN), ("TipChord", ct / IN),
-                                  ("Thickness", f["thickness_m"] / IN), ("LERadius", 0.0), ("Location", (rear - self.x0(f)) / IN), ("AirfoilSection", SECTIONS[f["cross_section"]]),
-                                  ("FX1", 0.0), ("FX3", 0.0)])
+                                  ("Thickness", f["thickness_m"] / IN), ("LERadius", 0.0), ("Location", (rear - self.x0(f)) / IN), ("AirfoilSection", section),
+                                  ("FX1", bevel), ("FX3", bevel)])
         self.mark(e, "fin", f)
 
     def lugs(self, c: dict) -> tuple[list[tuple[str, Any]], dict | None]:

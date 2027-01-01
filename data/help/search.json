@@ -166,7 +166,7 @@
     "Test",
     "Format"
    ],
-   "words": "hardware in the loop hil serial usb com port altimeter avionics arduino teensy mavlink px4 pyro loop-back loopback stream sensors"
+   "words": "hardware in the loop hil serial usb com port altimeter avionics arduino teensy mavlink px4 pyro loop-back loopback stream sensors board flies"
   },
   {
    "id": "simple",
@@ -957,6 +957,13 @@
    "tab": "Port flow"
   },
   {
+   "id": "SOL-16",
+   "title": "Charge of the igniter",
+   "page": "solid",
+   "tab": "Review",
+   "words": "igniter ignition pyrogen black powder free volume e-match"
+  },
+  {
    "id": "LIQ-01",
    "title": "Operating point of a liquid engine",
    "page": "liquid",
@@ -1054,6 +1061,13 @@
    "words": "turbopump turbine power balance"
   },
   {
+   "id": "LIQ-18",
+   "title": "Fly the project's liquid engine, and its motor files",
+   "page": "liquid",
+   "tab": "Feed",
+   "words": "use in flight own engine eng rse thrust curve export tanks"
+  },
+  {
    "id": "HYB-01",
    "title": "Sizing a hybrid motor",
    "page": "hybrid",
@@ -1063,7 +1077,8 @@
    "id": "HYB-02",
    "title": "Tank and feed of a hybrid motor",
    "page": "hybrid",
-   "tab": "Tank"
+   "tab": "Tank",
+   "words": "blowdown nitrous oxide evaporation liquid vapour temperature n2o"
   },
   {
    "id": "HYB-03",
@@ -1087,7 +1102,8 @@
    "id": "HYB-06",
    "title": "Hybrid motor files",
    "page": "hybrid",
-   "tab": "Drawings"
+   "tab": "Drawings",
+   "words": "use in flight own hybrid eng rse csv dxf"
   },
   {
    "id": "HYB-08",
@@ -1148,10 +1164,10 @@
   },
   {
    "id": "CFD-02",
-   "title": "Inviscid or laminar flow",
+   "title": "Inviscid, laminar or turbulent flow",
    "page": "flowfield",
    "tab": "Field",
-   "words": "CFD euler navier stokes viscosity friction boundary layer"
+   "words": "CFD euler navier stokes viscosity friction boundary layer turbulence spalart allmaras rans wall law eddy"
   },
   {
    "id": "CFD-03",
@@ -1366,7 +1382,8 @@
    "id": "DES-03",
    "title": "Fins and their sections",
    "page": "designer",
-   "tab": "Side view"
+   "tab": "Side view",
+   "words": "square rounded airfoil bevelled bevel sharp edge cross-section"
   },
   {
    "id": "DES-04",
@@ -1457,7 +1474,8 @@
    "id": "AER-02",
    "title": "Drag against Mach number",
    "page": "aero",
-   "tab": "Drag breakdown"
+   "tab": "Drag breakdown",
+   "words": "wave drag supersonic fin thickness"
   },
   {
    "id": "AER-03",
@@ -1708,7 +1726,8 @@
    "id": "FLT-16",
    "title": "Python plugins",
    "page": "settings",
-   "tab": "Plugins"
+   "tab": "Plugins",
+   "words": "monte carlo trust air brake wind drag thrust"
   },
   {
    "id": "FLT-17",
@@ -1758,6 +1777,13 @@
    "title": "Field-day go / no-go",
    "words": "launch today wind weather field ellipse",
    "page": "go-no-go"
+  },
+  {
+   "id": "FLT-25",
+   "title": "Test a flight computer with the simulated flight, or let it fly the rocket",
+   "page": "bench",
+   "tab": "Test",
+   "words": "late parachute missing closed loop board decisions landing"
   },
   {
    "id": "MC-01",

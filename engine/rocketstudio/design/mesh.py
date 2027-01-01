@@ -435,6 +435,17 @@ def _section_curves(c: dict, n_air: int, n_corner: int):
                 z = np.concatenate([zz, zz[-2::-1], [0.0]])
             return x, z, -z
         return rounded
+    if c["cross_section"] == "bevelled":
+        b0 = finmod.bevel_of({**c, "thickness_m": t})
+
+        def bevelled(ch: float):
+            b, top = min(b0, ch / 2), t / 2
+            if ch - 2 * b > 1e-9 * max(ch, 1e-6):
+                x, z = np.array([0.0, b, ch - b, ch]), np.array([0.0, top, top, 0.0])
+            else:
+                x, z = np.array([0.0, ch / 2, ch / 2, ch]), np.array([0.0, top, top, 0.0])
+            return x, z, -z
+        return bevelled
     s = 0.5 * (1.0 - np.cos(np.linspace(0.0, np.pi, n_air + 1)))
     af = c.get("airfoil") or {}
     if isinstance(af, dict) and af.get("upper") and af.get("lower"):
@@ -675,7 +686,7 @@ def analytic_volume(c: dict, parent: dict | None, x_in_parent: float = 0.0) -> f
     if t in FLAT_FINS:
         pf = mp.fin_planform(c)
         af = c.get("airfoil")
-        v = finmod.section_volume(pf, c["thickness_m"], c["cross_section"], af.get("kappa") if isinstance(af, dict) else None)
+        v = finmod.section_volume(pf, c["thickness_m"], c["cross_section"], af.get("kappa") if isinstance(af, dict) else None, finmod.bevel_of(c))
         tr = finmod.tab_rect(c.get("tab") or {}, pf.root_chord)
         return v + ((tr[1] - tr[0]) * (tr[3] - tr[2]) * c["thickness_m"] if tr else 0.0)
     if t == "rail_button":

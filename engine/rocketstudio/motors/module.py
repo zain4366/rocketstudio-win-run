@@ -6,7 +6,8 @@ Project inputs (modules.motor_library.inputs), SI:
                   solves the same on any computer; origin, licence and source travel with it.
                   "project:solid" is not listed here: it is the project's own solid motor, read from
                   the solid result (the module then depends on solid, and a change there marks the
-                  configurations Stale)
+                  configurations Stale). T32a: "project:hybrid" and "project:liquid" the same way
+                  (motors/own.py), with the centres of gravity of their parts
   configurations  [{id, name, stages: [{name, mounts: [{motor, count, ejection_delay, ignition_delay_s,
                   name}]}]}], stages from the bottom (first to burn) up; a cluster is `count` identical
                   motors of one mount lit together; ejection_delay in s after burnout, "plugged" (no
@@ -29,10 +30,10 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 
 from ..core.modules import SolverOutput
 from .. import units
-from . import curve
+from . import curve, own
 
 MODULE_ID = "motor_library"
-PROJECT_SOLID = "project:solid"
+PROJECT_SOLID = own.SOLID
 ORIGINS = ("generic", "user", "thrustcurve", "project", "thrustcurve_bundled")
 ID_RE = re.compile(r"^[A-Za-z0-9_.:-]{1,80}$")
 
@@ -112,7 +113,7 @@ class MotorLibraryInputs(_M):
         for c in self.configurations:
             for s in c.stages:
                 for m in s.mounts:
-                    if m.motor != PROJECT_SOLID and m.motor not in self.motors:
+                    if m.motor not in own.MODULE_OF and m.motor not in self.motors:
                         raise ValueError(f"configuration {c.id}: motor {m.motor!r} is not in the project's motors")
         for k in self.motors:
             if not ID_RE.match(k):
@@ -121,16 +122,8 @@ class MotorLibraryInputs(_M):
 
 
 def uses_solid(inputs: Any) -> bool:
-    """Dynamic dependency (core.modules): a configuration flies the project's own solid motor."""
-    try:
-        for c in (inputs or {}).get("configurations") or []:
-            for s in c.get("stages") or []:
-                for m in s.get("mounts") or []:
-                    if isinstance(m, dict) and m.get("motor") == PROJECT_SOLID:
-                        return True
-    except AttributeError:
-        return False
-    return False
+    """A configuration flies the project's own solid motor."""
+    return "solid" in own.used(inputs)
 
 
 def solid_motor(values: dict) -> dict[str, Any]:
@@ -164,13 +157,11 @@ def solve(inputs: MotorLibraryInputs, upstream: dict, settings: dict, ctx: Any) 
     """MOT-04 through the pipeline: every configuration resolved to curves and totals."""
     warnings: list[str] = []
     motors: dict[str, dict] = {k: m.model_dump(mode="python") for k, m in inputs.motors.items()}
-    if any(m.motor == PROJECT_SOLID for c in inputs.configurations for s in c.stages for m in s.mounts):
-        sv = upstream.get("solid")
-        if not sv or "nominal" not in sv:
-            from ..core.modules import ModuleError
-            raise ModuleError("NO_SOLID_RESULT", "a configuration uses this project's solid motor, which is not solved",
-                              fix="solve the Solid Motor page first", field="configurations")
-        motors[PROJECT_SOLID] = solid_motor(sv)
+    flown = {m.motor for c in inputs.configurations for s in c.stages for m in s.mounts}
+    for key in own.MODULE_OF:
+        if key in flown:
+            motors[key] = own.motor(key, upstream)
+            warnings += motors[key].get("warnings") or []
     confs = []
     for c in inputs.configurations:
         stages = []
@@ -197,6 +188,8 @@ def solve(inputs: MotorLibraryInputs, upstream: dict, settings: dict, ctx: Any) 
                                "total_mass_kg": None if mo.get("total_mass_kg") is None else mo["total_mass_kg"] * m.count,
                                "propellant_mass_kg": None if mo.get("propellant_mass_kg") is None else mo["propellant_mass_kg"] * m.count,
                                "thrust_curve": curve.scaled(curve.full(mo["points"]), m.count)})
+                if mo.get("cg_full_m") is not None:                    # an engine whose parts are known; any other motor: half its length
+                    mounts[-1].update(cg_full_m=mo["cg_full_m"], cg_empty_m=mo["cg_empty_m"])
                 s_it += cl_it
             stages.append({"name": s.name, "index": si + 1, "mounts": mounts, "total_impulse_Ns": s_it,
                            "class": units.motor_class(s_it) if s_it > 0 else None})

@@ -18,7 +18,7 @@ T16 contents:
   (`WorkerPool`), serial and pooled runs assembled by run index (bit-identical for any pool size).
 - `module.py`: `McInputs` (AsGiven), the pipeline provider (`solve`: reuse by case key, cancel keeps runs, resume), the
   read-time field and ceiling checks, the Flight page's ±1σ.
-- `crosscheck.py`: development only, never used by the app: the same dispersion flown by RocketPy 1.13.0's own
+- `crosscheck.py`: development only, never used by the app: the same dispersion flown by RocketPy 1.14.0's own
   MonteCarlo (verify_T16 R1), with RocketPy's plotting blocked and counted.
 
 Sidecar routes: `rocketstudio.api.t16` (`/v1/mc/*`). Runner: `tools/run_T16.py`; checks: `tools/verify_T16.py`.

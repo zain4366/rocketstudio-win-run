@@ -478,7 +478,29 @@ def results(v: Mapping[str, Any], inputs: Mapping[str, Any], status: str = "solv
     out = {"kpis": kpis(v), "targets": targets(v), "solve": solve_summary(v, status), "drawing": drawing(v), "chamber": chamber_page(v), "injector": injector_page(v, inputs), "feed": feed_page(v), "thermal": thermal_page(v),
            "cycle": cycle_page(v), "stability": stability_page(v["stability"]), "mass": mass_page(v), "nozzle": nozzle_page(v), "taken": taken(v), "effects_left_out": v["effects_left_out"], "source": v["propellant"]["thermo"]}
     out["solve"]["warnings"] = len(warnings or [])
+    m = motor_page(v)
+    if m:
+        out["motor"] = m
     return out
+
+
+def motor_page(v: Mapping[str, Any]) -> dict[str, Any] | None:
+    """LIQ-18 (T32a): the engine, its tanks and its pressurant as the motor a flight takes; None without a burn time."""
+    from ..core.modules import ModuleError
+    from ..motors import own
+    from . import export
+    try:
+        lay = own.liquid_layout(v)
+    except ModuleError:
+        return None
+    m = export.as_motor(v, lay)
+    n, h = m["nominal"], m["hardware"]
+    full, xf, empty, xe = own._balance(lay["parts"])
+    rows = [_row("Total impulse", n["total_impulse_Ns"], "impulse", f"class {n['class']['letter']}"), _row("Thrust", n["peak_thrust_N"], "thrust", "at the ambient pressure of this page"), _row("Burn time", v["tanks"]["burn_time_s"], "time"),
+            _row("Diameter", h["outer_diameter_m"], "length", "the widest part"), _row("Length", h["length_m"], "length", "bottle, tanks and engine in one line"), _row("Loaded mass", full, "mass"),
+            _row("Propellant that burns", h["propellant_mass_kg"], "mass"), _row("Centre of gravity, full", xf, "length", "from the front"), _row("Centre of gravity, empty", xe, "length", "from the front")]
+    return {"rows": rows, "warnings": lay["warnings"], "note": "Without plumbing, supports and gaps: the masses and the length are rough estimates. " + " ".join(f"{w[0].upper()}{w[1:]}." for w in lay["warnings"])
+            + " Use in flight puts the engine into the motor configuration: the flight then follows every change made here. The .eng and .rse files hold the same curve for other simulators."}
 
 
 def tables(page: Mapping[str, Any]) -> list[tuple[str, dict]]:

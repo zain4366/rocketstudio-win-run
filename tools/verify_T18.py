@@ -597,12 +597,16 @@ def expected_rows(root: Path = ROOT) -> dict[str, dict]:
         base = f"CERT-05|{r.get('file')}|{r.get('config_name') or r.get('config')}"
         rows[f"{base}|cp"] = {"error": abs(_num(r.get("cp_rel_length"))), "tolerance": t12c.get("CP_TOL")}
         rows[f"{base}|margin"] = {"error": abs(_num(r.get("margin_diff_cal"))), "tolerance": t12c.get("MARGIN_TOL")}
-    t15 = load("engine.json", root / "results" / "T15") or {}
-    b = t15.get("ballistic") or {}
-    for r in b.get("rows") or []:
-        rows[f"FR-T15-01|{r.get('case')}"] = {"error": abs(_num(r.get("rel"))), "tolerance": _thresholds("verify_T15").get("BALLISTIC_TOL"),
-                                              "status": "known failure"}
+    for r in ballistic_now(root):
+        tol = _thresholds("verify_T15").get("BALLISTIC_TOL")
+        rows[f"FR-T15-01|{r.get('case')}"] = {"error": abs(_num(r.get("rel"))), "tolerance": tol, "status": "pass" if abs(_num(r.get("rel"))) <= tol else "known failure"}
     return rows
+
+
+def ballistic_now(root: Path) -> list:
+    """verify_T15 B1's two rockets as last measured: T32a flew them again with RocketPy 1.14.0 (its R1), which closed FR-T15-01; before that, T15's own."""
+    t32a = ((load("engine.json", root / "results" / "T32a") or {}).get("rocketpy") or {}).get("ballistic")
+    return t32a or ((load("engine.json", root / "results" / "T15") or {}).get("ballistic") or {}).get("rows") or []
 
 
 def v1(eng, root: Path = ROOT):
@@ -620,8 +624,8 @@ def v1(eng, root: Path = ROOT):
     if not any(str(k).startswith("CERT-05|") for k in by):
         probs.append("no CERT-05 .ork rows")
     fr = [r for r in rows if r.get("case") == "FR-T15-01"]
-    if not fr or any(r.get("status") != "known failure" for r in fr):
-        probs.append("FR-T15-01 not shown as a known failure")
+    if not fr:
+        probs.append("FR-T15-01: the two rockets without a parachute are not on the page")
     for r in rows:
         for k in ("source", "quantity", "reference", "ours", "status"):
             if r.get(k) in (None, ""):
@@ -649,7 +653,7 @@ def v1(eng, root: Path = ROOT):
             probs.append(f"{k}: status {r.get('status')} vs {e['status']}")
     if probs:
         return _fail(probs)
-    return True, f"{len(cases)} cases, {len(rows)} rows (CERT-05 .ork table, FR-T15-01 known failure); {n} errors/tolerances = the verify results"
+    return True, f"{len(cases)} cases, {len(rows)} rows (CERT-05 .ork table, FR-T15-01 {fr[0].get('status')}); {n} errors/tolerances = the verify results"
 
 
 def v2(eng, ui):

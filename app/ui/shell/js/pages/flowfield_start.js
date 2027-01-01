@@ -27,6 +27,7 @@ export function startTab(o) {
   const row = h("div.ff-start-row", player.el, recBtn);
   const el = h("div.ff-start", { id: "cfd-start-host", hidden: true }, row, video.el, note);
   const ready = () => !!T.F && T.F.has(o.name());
+  const gone = () => !T.F || !o.results();                                               // another project was opened while the recorder was on show
 
   /** Frame k into the picture. The last one is the finished field itself, in full. */
   function put(k) {
@@ -113,6 +114,7 @@ export function startTab(o) {
   }
   /** One picture of w × hh pixels: frame k. What every saved picture says stands on it too (UX-CF3, CFD-11). */
   function draw(g, w, hh, s, { view }) {
+    if (gone()) throw new Error("the flow field is no longer there");
     const k = clampK(Math.round(s)), name = o.name(), set = T.F.set(name), v = o.results(), m = o.view.state.mesh, st = o.view.state, wide = w > hh, u = Math.min(w, hh) / 720, ink = { ...themeInk() }, bar = o.bar(), font = ink.font;
     g.save();
     g.setTransform(1, 0, 0, 1, 0, 0);
@@ -144,9 +146,9 @@ export function startTab(o) {
     T.drawn = null;
     put(kOf(player.s));
     const what = o.bar().label.replace(/ *\(.*/, "").toLowerCase();
-    return { what: "start", name: `${(project.status && project.status.name) || "project"} start ${what}`, parts: null, numbers: false, rate: false,
+    return { what: "start", name: `${(project.status && project.status.name) || "project"} start ${what}`, parts: null, numbers: false, rate: false, gone,
       views: { label: "Camera", options: [["moving", "Moving in"], ["whole", "Fixed, all of the flow"], ["shown", "Fixed, as in the picture above"]], value: "moving" },
-      film: () => ({ from: 0, to: last(), seconds: Math.max(1, Math.round(T.F.count / RATE)) }), draw, begin() { player.pause(); }, end() { close(); player.invalidate(); } };
+      film: () => (T.F ? { from: 0, to: last(), seconds: Math.max(1, Math.round(T.F.count / RATE)) } : { from: 0, to: 0, seconds: 1 }), draw, begin() { player.pause(); }, end() { close(); player.invalidate(); } };
   }
 
   return { el, player, video, update, changed: fetchName, state: T, source,

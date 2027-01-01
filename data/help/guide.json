@@ -54,12 +54,12 @@
     "Start from an example engine or take over the operating point of the Propellants page.",
     "Choose what the engine is sized from: thrust, mass flow, throat diameter, the injector's holes or the tank pressure.",
     "Set the injector element and how the propellants are fed, by tank pressure or by pumps.",
-    "Press Solve and read the checks. Then open the Nozzle page for the contour, or fly the engine on the Flight page."
+    "Press Solve and read the checks. Then open the Nozzle page for the contour, or press Use in flight on the Feed tab and run the flight."
    ],
    "tabs": {
     "Define": "All inputs of the engine, its main results and a drawing cut along the axis, to scale.",
     "Injector": "The element with its holes, velocities and momentum ratio, the injector face seen from the chamber, and the checks on both.",
-    "Feed": "The pressure budget from tank to chamber through valves, lines and injector, the tank sizes and the pressurant that fills them.",
+    "Feed": "The pressure budget from tank to chamber through valves, lines and injector, the tank sizes and the pressurant that fills them. Below them the engine as a motor: into the flight, or as a file for other simulators.",
     "Thermal": "Heat flux along the wall, the wall and coolant temperatures of a cooling jacket, film cooling and ablative liners.",
     "Cycle": "Pump cycles: gas generator, expander, staged combustion and electric pumps, with their power balance and what the cycle costs in specific impulse.",
     "Stability": "The chamber's acoustic frequencies, the low-frequency chugging margin of the injector, and an estimate of the dry mass."
@@ -87,13 +87,13 @@
    ],
    "tabs": {
     "Define": "Propellant, segments, nozzle and conditions, with the motor drawn to scale beside them.",
-    "Review": "The delivered numbers, thrust and pressure against time, hot and cold grain, the case strength and every screening check on one page.",
+    "Review": "The delivered numbers, thrust and pressure against time, hot and cold grain, the case strength and every screening check on one page. Further down, the charge an igniter needs.",
     "Burnback": "The burning front moving through the grain, with burning area and Kn against the web burnt. Play it, step it or record it as a video.",
     "Port flow": "Mach number and mass flux at the end of every segment, the alert for erosive burning, and the flow inside the port worked out in two dimensions.",
     "Drawings": "The motor and its grain as drawings, and the thrust curve as .eng, .rse and .csv files."
    },
    "read": "Peak chamber pressure and the Kn that causes it come first, then the core Mach number, then the total impulse and the class. The curve should be free of steps you cannot explain by the grain.",
-   "limits": "The burn rate rules everything: an error of 10 % in it changes the pressure by far more. Ignition is a short fixed rise, not a model of the igniter. Calibrate with a static fire on the Test Data page before you rely on a number.",
+   "limits": "The burn rate rules everything: an error of 10 % in it changes the pressure by far more. Ignition is a short fixed rise, not a model of the igniter, and the igniter's charge is an estimate to confirm with a test firing. Calibrate with a static fire on the Test Data page before you rely on a number.",
    "methods": [
     "solid",
     "propellants"
@@ -115,10 +115,10 @@
     "Define": "The motor's inputs, the regression law over the flux range it was tested in, the feed system as a sketch and the motor to scale.",
     "Review": "Impulse, thrust, pressure and mixture ratio against time, the injector's two-phase flow, the hazard notes of nitrous oxide and all warnings.",
     "Tank": "The oxidizer tank through the burn: liquid level, pressure, temperature and flow. Move the time or play it.",
-    "Drawings": "The motor and grain as DXF drawings, and the thrust curve as .eng, .rse and .csv files."
+    "Drawings": "The motor and grain as DXF drawings, the thrust curve as .eng, .rse and .csv files, and the button that puts this motor into the flight."
    },
    "read": "The mixture ratio usually drifts as the port opens; see where the burn starts and ends against the best mixture ratio. Then check that the flux stayed inside the range of the regression law.",
-   "limits": "Regression laws scatter from motor to motor by 10 to 20 %. A flux outside the tested range is flagged. The tank is taken as well mixed, so the first instant of a real blowdown looks rougher than here.",
+   "limits": "Regression laws scatter from motor to motor by 10 to 20 %. A flux outside the tested range is flagged. With liquid and vapour apart, the tank pressure of a published test is met within 10 %; the model in balance is up to 35 % off.",
    "methods": [
     "hybrid",
     "propellants"
@@ -217,7 +217,7 @@
     "Design aids": "Sizes the fins for a margin you want, lays a rocket out round a payload, and finds a motor for an apogee.",
     "Budgets": "Mass by subsystem with its growth allowance, impulse of each burn, and the margins against your targets as the design moves on.",
     "Parts & build": "The parts list with suppliers and costs, the build checklist and the log of what you did and decided.",
-    "Export": "Fin templates and drawings to print, 3-D files, and the design for other rocket programs."
+    "Export": "Fin templates and drawings to print, 3-D files, and the design for other rocket programs: .ork, .rkt and .CDX1, each with a list of what that file cannot hold."
    },
    "read": "The margin is the distance from the balance point to the centre of pressure in body diameters. One to two is the usual range for a sport rocket; far more makes it turn into the wind.",
    "limits": "Masses of parts come from volume and density, so glue, paint and hardware are missing until you add them. The live margin is for launch, at small angles and low speed; the flight shows how it changes.",
@@ -332,7 +332,7 @@
     "Sensitivity": "Which input causes most of the scatter, as a ranked list with first-order and total shares."
    },
    "read": "Look at the spread of the apogee and at the size of the landing ellipse, not only at the mean. The sensitivity says what to measure better before the next flight.",
-   "limits": "The result covers only the uncertainties you ticked. A wrong drag curve or a weak parachute knot is not in it. The same seed gives the same flights again.",
+   "limits": "The result covers only the uncertainties you ticked. A wrong drag curve or a weak parachute knot is not in it. The same seed gives the same flights again, also with plugins.",
    "methods": [
     "monte-carlo"
    ],
@@ -367,12 +367,13 @@
   },
   {
    "page": "bench",
-   "what": "Plays the simulated flight to a real flight computer on your desk, one line for each sensor reading, and shows whether it reports launch, apogee and the parachutes at the right moments.",
+   "what": "Plays the simulated flight to a real flight computer on your desk, one line for each sensor reading, and shows whether it reports launch, apogee and the parachutes at the right moments. Its decisions can also fly the simulated rocket.",
    "steps": [
     "Solve a flight with the full six-degree-of-freedom model on the Flight page.",
     "Try it without hardware first: choose Loop-back, press Start the test and watch the events land on the timeline.",
     "Read the Format tab: your firmware has to take its sensor readings from these lines. Copy the receiver in C++ as a start.",
     "Say under What must come back which text, pin or output stands for each event, and how early or late it may be.",
+    "Tick The board flies the rocket to see what a late or missing parachute leads to.",
     "Take every igniter, e-match and charge off the board, choose Serial or USB port, tick the box and start the test."
    ],
    "tabs": {
@@ -380,7 +381,7 @@
     "Format": "The columns, units and check value of a line, or MAVLink for a board with PX4, described to the byte, with example lines and a receiver to copy."
    },
    "read": "Read the verdict of each event first: on time, too early, too late or did not come. Then the pace: when lines left late, close other programs and test again before you trust a small difference.",
-   "limits": "The flight was worked out before the test, so a parachute that the computer fires late does not change it. The board's own sensors are not used, and nothing measures whether an output can fire an e-match. The app never replaces a test on the ground with your club's rules.",
+   "limits": "Until the first parachute the flight is the one worked out before. The board's own sensors are not used, and nothing measures whether an output can fire an e-match. The app never replaces a test on the ground with your club's rules.",
    "methods": [
     "bench"
    ],
@@ -519,7 +520,7 @@
     "Export": "Pictures with their header and colour bar, a video, VTK files for ParaView and tables."
    },
    "read": "Read the badge first. Only a converged flow is worth numbers. Then compare the thrust with that of the Nozzle page: a few percent apart is normal.",
-   "limits": "The flow is symmetrical round the axis, and the gas has one fixed composition. There is no turbulence model, so separation, wall friction at high Reynolds numbers and base drag are not to be trusted. A graphics card makes it many times faster.",
+   "limits": "The flow is symmetrical round the axis, and the gas has one fixed composition. Friction and turbulence are there for the nozzle and its plume only, and a turbulent plume mixes sooner than a real one. Separation is screened, not simulated, and base drag is not to be trusted. A graphics card makes it many times faster.",
    "methods": [
     "flowfield"
    ],

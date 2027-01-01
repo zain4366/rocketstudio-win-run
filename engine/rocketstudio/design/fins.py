@@ -12,6 +12,8 @@ times the cross-section's mean thickness:
             .dat coordinates, or the NACA 4-digit symmetric thickness distribution (NACA Report 460,
             Jacobs, Ward and Pinkerton 1933: y_t = 5 t (0.2969 sqrt x - 0.1260 x - 0.3516 x^2 +
             0.2843 x^3 - 0.1015 x^4)), kappa = 0.68508
+  bevelled  (T32a) each edge is ground to a point over the bevel's length b (at most half the local chord): a chordwise section
+            loses t b, so V = t (A - integral of min(b, c(y)/2) dy)
   tabs      a rectangle of the tab's length x height below the root (inside the body), same thickness
   fillets   two concave fillets of radius r along the root of each fin: cross-section r^2 (1 - pi/4)
             each, length = root chord, fillet material
@@ -112,7 +114,31 @@ def elliptical(root: float, span: float, n: int = 721) -> Planform:
     return Planform(a, cx, cy, sxx, syy, sxy, span, root, outline)
 
 
-def section_volume(pl: Planform, thickness: float, cross_section: str, airfoil_kappa: float | None = None) -> float:
+BEVEL_AUTO = 3.0        # bevel over the thickness when the project gives none: a wedge of about 9.5 degrees to each side
+
+
+def bevel_of(c: dict) -> float:
+    """T32a: the bevel's length of a fin component (m), 0 for other sections."""
+    if c.get("cross_section") != "bevelled":
+        return 0.0
+    return float(c.get("bevel_length_m") or 0.0) or BEVEL_AUTO * float(c.get("thickness_m") or 0.0)
+
+
+def _half_chords(pl: Planform, bevel: float, n: int = 2000) -> float:
+    """The integral over the span of min(bevel, half the chord)."""
+    p = np.asarray(pl.outline, dtype=float)
+    q = np.roll(p, -1, axis=0)
+    y = (np.arange(n) + 0.5) * pl.span / n
+    chord = np.zeros(n)
+    for (x0, y0), (x1, y1) in zip(p, q):
+        if y0 == y1:
+            continue
+        inside = (y >= min(y0, y1)) & (y < max(y0, y1))
+        chord[inside] += (1.0 if y1 < y0 else -1.0) * (x0 + (y[inside] - y0) * (x1 - x0) / (y1 - y0))
+    return float(np.minimum(bevel, np.abs(chord) / 2.0).sum() * pl.span / n)
+
+
+def section_volume(pl: Planform, thickness: float, cross_section: str, airfoil_kappa: float | None = None, bevel: float = 0.0) -> float:
     """DES-03: fin volume for the cross-section (see module text)."""
     if cross_section == "square":
         return thickness * pl.area
@@ -121,6 +147,8 @@ def section_volume(pl: Planform, thickness: float, cross_section: str, airfoil_k
     if cross_section == "airfoil":
         k = airfoil_kappa if airfoil_kappa else NACA_KAPPA
         return k * thickness * pl.area
+    if cross_section == "bevelled":
+        return max(thickness * (pl.area - _half_chords(pl, bevel)), 0.0)
     raise ValueError(f"unknown cross-section {cross_section!r}")
 
 

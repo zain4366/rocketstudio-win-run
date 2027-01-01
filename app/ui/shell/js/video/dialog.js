@@ -10,7 +10,7 @@ const SECONDS_MAX = 300;
 
 /**
  * o: {id, button (opens the panel), source() -> {what, name, views: {label, options, value} | null, parts: [[key, label]] | null, numbers: true when the HUD can be left out,
- *     film(pick) -> {from, to, seconds}, draw(ctx, w, h, s, pick), begin(), end()}}
+ *     film(pick) -> {from, to, seconds}, draw(ctx, w, h, s, pick), begin(), end(), gone() (optional: true when what is filmed is no longer there)}}
  */
 export function videoPanel(o) {
   const st = { format: "mp4", shape: "wide", size: "720", fps: 30, view: null, part: null, numbers: true, seconds: null, own: false }, W = { src: null, can: null, job: null, last: null };
@@ -43,7 +43,7 @@ export function videoPanel(o) {
     show();
   }
   const show = debounce(() => {
-    if (el.hidden || W.job || !W.src) return;
+    if (el.hidden || W.job || !W.src || (W.src.gone && W.src.gone())) return;
     const [w, hh] = SIZES[st.shape][0][1], k = st.shape === "wide" ? 0.25 : 0.2, f = W.src.film(pick());
     preview.width = Math.round(w * k * 2); preview.height = Math.round(hh * k * 2);
     preview.style.width = `${Math.round(w * k)}px`;

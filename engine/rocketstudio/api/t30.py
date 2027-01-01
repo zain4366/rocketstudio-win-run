@@ -356,7 +356,8 @@ def state(sc: Any) -> dict:
 
 
 def _designation(ml: dict, key: str) -> str:
-    return str(((ml.get("motors") or {}).get(key) or {}).get("designation") or ("this project's solid motor" if key == "project:solid" else key))
+    from ..motors import own
+    return str(((ml.get("motors") or {}).get(key) or {}).get("designation") or own.NAMES.get(key, key))
 
 
 def _solved_hybrid(project: Any) -> dict | None:

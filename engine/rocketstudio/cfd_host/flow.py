@@ -14,6 +14,7 @@ from dataclasses import dataclass, field
 import numpy as np
 
 from . import mesh as M
+from .turbulence import PRANDTL_T, Model, on_face
 
 EXTRAP, SLIP, FIXED, TOTAL, BACKPRESS, OPEN, WALL, INJECT = range(8)
 KINDS = {EXTRAP: "outflow", SLIP: "wall without friction", FIXED: "given state", TOTAL: "total pressure and temperature", BACKPRESS: "outflow against a pressure", OPEN: "ambient gas", WALL: "wall with friction", INJECT: "burning wall"}
@@ -36,6 +37,8 @@ class Case:
     mu0: float = 0.0                                # 0: inviscid
     mu_exponent: float = 0.6
     prandtl: float = 0.72
+    turbulent: bool = False                         # with mu0: Spalart-Allmaras and a wall law (turbulence.py), steady flow only
+    nu0: np.ndarray | None = None                   # turbulent: nu~ of every cell to start from
     calm: float = 0.0                               # selective frequency damping behind the nozzle (steady plumes): strength, and
     memory: float = 1.0                             # width of the running average, both in the case's unit of time
     calm_from: int | None = None                    # first column that is damped; None: behind the exit plane
@@ -94,6 +97,11 @@ class Solver:
             self.grad = {"i": gi.astype(dtype), "j": gj.astype(dtype)}
             self.near = M.neighbours(case.I, case.J)
             self.radius = np.asarray(np.where(self.gas, self.geo64["V"] / np.where(self.geo64["src"] > 0, self.geo64["src"], 1.0), 1.0), dtype=dtype)
+        self.turb = None
+        if case.turbulent:
+            if not case.laminar or case.unsteady:
+                raise ValueError("a turbulent flow needs a viscosity and is steady")
+            self.turb = Model(self, case.nu0)
 
     # ------------------------------------------------------------------ boundaries
     def _groups(self, code: np.ndarray) -> list[dict]:
@@ -272,11 +280,16 @@ class Solver:
             uy, vy, Ty = (a[..., k] * g[..., 1] + b[..., k] * g[..., 3] for k in range(3))
             u, v, T = (self.dtype(0.5) * (q[:, 1:, k] + q[:, :-1, k]) for k in range(3))
             mu = self._mu(T)
+            carry = mu * cp / self.dtype(self.case.prandtl)
+            if self.turb:
+                a, b = t(self.turb.nu), w[..., 0]
+                e = on_face(a[:, 1:], a[:, :-1], self.dtype(0.5) * (b[:, 1:] + b[:, :-1]), mu)
+                mu, carry = mu + e, carry + e * cp / self.dtype(PRANDTL_T)
             div = ux + vy + (v / (self.dtype(0.5) * (r[:, 1:] + r[:, :-1])) if self.case.mesh.axi else 0)
             nxi, nyi = nx[:, 1:-1], ny[:, 1:-1]
             txx, tyy, txy = mu * (2 * ux - self.dtype(2 / 3) * div), mu * (2 * vy - self.dtype(2 / 3) * div), mu * (uy + vx)
             fx, fy = txx * nxi + txy * nyi, txy * nxi + tyy * nyi
-            heat = mu * cp / self.dtype(self.case.prandtl) * (Tx * nxi + Ty * nyi)
+            heat = carry * (Tx * nxi + Ty * nyi)
             use = (code == 0)[..., None]
             F[:, 1:-1] = np.where(use, np.stack([0 * fx, fx, fy, u * fx + v * fy + heat], axis=-1), 0)
         for k in self.groups[d]:
@@ -299,6 +312,8 @@ class Solver:
             T = np.where(Tw > 0, Tw, c1[:, 2])
             mu = self._mu(T)
             tau = -s * mu * slope(t1, t2)                                      # shear along the face's tangent (-ny, nx)
+            if self.turb:
+                tau = -s * np.sign(t1) * self.turb.shear_at(t1, d1, w[L, k["w0"]])
             heat = np.where(Tw > 0, -s * mu * cp / self.dtype(self.case.prandtl) * slope(c1[:, 2] - Tw, c2[:, 2] - Tw), 0)
             fx, fy = -tau * nyf, tau * nxf
             F[L, f] = np.stack([0 * fx, fx, fy, uw * fx + vw * fy + heat], axis=-1)
@@ -322,7 +337,8 @@ class Solver:
                 total = total + side * un * self.S[d][face]
         div = total / self.V
         T = W[..., 3] / W[..., 0]
-        return np.where(self.gas, self._mu(T) * (2 * W[..., 2] / self.radius - self.dtype(2 / 3) * div), 0)
+        mu = self._mu(T) + self.turb.mut if self.turb else self._mu(T)
+        return np.where(self.gas, mu * (2 * W[..., 2] / self.radius - self.dtype(2 / 3) * div), 0)
 
     def residual(self, U):
         """(net outflow of every cell, fluxes through the i faces, through the j faces)."""
@@ -347,7 +363,8 @@ class Solver:
                 visc = visc + S * S
         s = self.dtype(0.5) * s
         if self.case.laminar:
-            nu = max(4 / 3, self.case.gamma / self.case.prandtl) * self._mu(W[..., 3] / W[..., 0]) / W[..., 0]
+            mu = self._mu(W[..., 3] / W[..., 0])
+            nu = max(4 / 3, self.case.gamma / self.case.prandtl) * (mu + self.turb.mut if self.turb else mu) / W[..., 0]
             s = s + nu * visc / self.V
         return self.dtype(self.case.cfl) * self.V / np.where(self.gas, s, 1)
 
@@ -368,6 +385,8 @@ class Solver:
         self.U = (self.dtype(0.5) * U0 + self.dtype(0.5) * (U1 - f * R)).astype(self.dtype)
         if self.case.calm > 0 and not self.case.unsteady:
             self._calm(dt)
+        if self.turb:
+            self.turb.step(primitive(self.U, self.g), self.FI, self.FJ, dt)
         self.iterations += 1
         return res
 

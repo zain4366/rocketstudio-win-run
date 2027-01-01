@@ -4,10 +4,13 @@
 const WG = 64;
 export const KERNELS = ["k_dt", "k_flux_i", "k_flux_j", "k_update1", "k_update2", "k_sum", "k_min1", "k_min2", "k_gather"];
 export const KERNELS_LAMINAR = ["k_dt", "kv_flux_i", "kv_flux_j", "k_hoop", "kv_update1", "kv_update2", "k_sum", "k_min1", "k_min2", "k_gather"];
+export const KERNELS_TURBULENT = ["kt_dt", "kt_flux_i", "kt_flux_j", "kt_hoop", "kv_update1", "kv_update2", "k_turb_a", "k_turb_b", "k_turb_c", "k_sum", "k_gather"];
 const USES = {
   k_dt: [0, 1, 5, 6, 7, 8], k_flux_i: [0, 1, 3, 6], k_flux_j: [0, 1, 4, 7], kv_flux_i: [0, 1, 3, 5, 6, 7, 10], kv_flux_j: [0, 1, 4, 5, 6, 7, 11], k_hoop: [0, 1, 5, 6, 7, 12],
   k_update1: [0, 1, 2, 3, 4, 5, 8, 13], k_update2: [0, 1, 2, 3, 4, 5, 8, 13], kv_update1: [0, 1, 2, 3, 4, 5, 8, 12, 13], kv_update2: [0, 1, 2, 3, 4, 5, 8, 12, 13],
   k_sum: [0, 8, 9], k_min1: [0, 8, 9], k_min2: [0, 9, 13], k_gather: [0, 1, 3, 14], k_calm: [0, 1, 5, 8, 15], k_scale: [0, 1, 5, 13, 15], k_gather_j: [0, 4, 14],
+  kt_dt: [0, 1, 5, 6, 7, 8, 16], kt_flux_i: [0, 1, 3, 5, 6, 7, 10, 16], kt_flux_j: [0, 1, 4, 5, 6, 7, 11, 16], kt_hoop: [0, 1, 5, 6, 7, 12, 16],
+  k_turb_a: [0, 1, 3, 4, 5, 16, 17, 18], k_turb_b: [0, 1, 5, 6, 7, 8, 16, 17], k_turb_c: [0, 16, 17],
 };
 const PARAMS = 720, SLOTS = 32;                       // bytes of Params in kernels.wgsl; boundaries of a case
 
@@ -43,7 +46,7 @@ export class FlowSolver {
     const info = await module.getCompilationInfo();
     const bad = info.messages.filter((m) => m.type === "error");
     if (bad.length) throw new Error(`the flow kernels do not compile: line ${bad[0].lineNum}: ${bad[0].message}`);
-    s.names = [...(head.mu0 > 0 ? KERNELS_LAMINAR : KERNELS), ...(s.calm ? ["k_calm"] : []), ...(s.port ? ["k_scale"] : []), ...(s.body ? ["k_gather_j"] : [])];
+    s.names = [...(s.turbulent ? KERNELS_TURBULENT : head.mu0 > 0 ? KERNELS_LAMINAR : KERNELS), ...(s.calm ? ["k_calm"] : []), ...(s.port ? ["k_scale"] : []), ...(s.body ? ["k_gather_j"] : [])];
     const todo = [...s.names], made = {};
     const some = async () => { for (let name = todo.shift(); name && !left(); name = todo.shift()) made[name] = await device.createComputePipelineAsync({ layout: "auto", compute: { module, entryPoint: name, ...(head.mirror_first ? { constants: { MIRROR_LAST: 0 } } : {}) } }); };
     await Promise.all(Array.from({ length: Math.min(together, todo.length) }, some));
@@ -57,7 +60,7 @@ export class FlowSolver {
   }
 
   constructor(device, head) {
-    Object.assign(this, { device, head, ni: head.ni, nj: head.nj, ncell: head.ni * head.nj, laminar: head.mu0 > 0, unsteady: head.t_end != null, calm: head.t_end == null && head.calm > 0, port: head.watch === "port", body: head.watch === "body", buffers: [], iterations: 0, time: 0 });
+    Object.assign(this, { device, head, ni: head.ni, nj: head.nj, ncell: head.ni * head.nj, laminar: head.mu0 > 0, turbulent: !!head.turbulent, unsteady: head.t_end != null, calm: head.t_end == null && head.calm > 0, port: head.watch === "port", body: head.watch === "body", buffers: [], iterations: 0, time: 0 });
   }
 
   buf(size, usage, data) {
@@ -80,6 +83,7 @@ export class FlowSolver {
     const all = [this.params, this.U, this.buf(16 * ncell, S), this.buf(16 * nfi, S), this.buf(16 * nfj, S), this.buf(8 * ncell, S, a.cell), this.buf(16 * nfi, S, a.faceI), this.buf(16 * nfj, S, a.faceJ),
       this.buf(8 * ncell, S), this.PART, null, null, null, this.CLOCK, this.OUT, this.calm || this.port ? this.buf(16 * ncell, S, a.U) : null];
     if (this.laminar) { all[10] = this.buf(16 * nfi, S, a.gradI); all[11] = this.buf(16 * nfj, S, a.gradJ); all[12] = this.buf(4 * ncell, S); }
+    if (this.turbulent) { all[16] = this.TURB = this.buf(8 * ncell, S | FROM, a.turb); all[17] = this.buf(8 * ncell, S); all[18] = this.buf(16 * ncell, S, a.spread); }
     this.sample = this.buf(8 * this.nPart + this.outBytes + 16, READ | TO);
     this.field = this.buf(16 * ncell, READ | TO);
     this.bytes = this.buffers.reduce((s, b) => s + b.size, 0);
@@ -111,16 +115,17 @@ export class FlowSolver {
   encode(enc, n) {
     const pass = enc.beginComputePass(), { cell, fi, fj } = this.groups;
     const go = (name, count) => { pass.setPipeline(this.pipes[name]); pass.setBindGroup(0, this.binds[name]); pass.dispatchWorkgroups(count); };
-    const v = this.laminar ? "kv" : "k";
+    const v = this.laminar ? "kv" : "k", f = this.turbulent ? "kt" : v, hoop = this.turbulent ? "kt_hoop" : "k_hoop", dt = this.turbulent ? "kt_dt" : "k_dt";
     for (let k = 0; k < n; k++) {
-      go("k_dt", cell);
+      go(dt, cell);
       if (this.unsteady) { go("k_min1", this.nPart); go("k_min2", 1); }
       for (const last of ["update1", "update2"]) {
-        go(`${v}_flux_i`, fi); go(`${v}_flux_j`, fj);
-        if (this.laminar) go("k_hoop", cell);
+        go(`${f}_flux_i`, fi); go(`${f}_flux_j`, fj);
+        if (this.laminar) go(hoop, cell);
         go(`${v}_${last}`, cell);
       }
       if (this.calm) go("k_calm", cell);
+      if (this.turbulent) { go("k_turb_a", cell); go("k_turb_b", cell); go("k_turb_c", cell); }
     }
     return { pass, go };
   }
@@ -196,6 +201,17 @@ export class FlowSolver {
     this.device.queue.submit([enc.finish()]);
     await this.field.mapAsync(GPUMapMode.READ);
     const out = new Float32Array(this.field.getMappedRange()).slice();
+    this.field.unmap();
+    return out;
+  }
+
+  /** nu~ of every cell of a turbulent flow. */
+  async turbulence() {
+    const enc = this.device.createCommandEncoder(), n = 8 * this.ncell;
+    enc.copyBufferToBuffer(this.TURB, 0, this.field, 0, n);
+    this.device.queue.submit([enc.finish()]);
+    await this.field.mapAsync(GPUMapMode.READ, 0, n);
+    const out = new Float32Array(this.field.getMappedRange(0, n)).filter((_, k) => k % 2 === 0);
     this.field.unmap();
     return out;
   }

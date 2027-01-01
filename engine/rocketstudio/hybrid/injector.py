@@ -144,12 +144,41 @@ def hem_flux(T1: float, P1: float, P2: float) -> tuple[float, bool, float]:
     return _hem_flux_at(h1, s.s_l, P2), False, pc_
 
 
-def two_phase(T1: float, P1: float, P2: float, cd: float, area: float) -> Flow:
-    """Dyer, SPI and HEM for liquid N2O at T1 (K) and P1 (Pa) into P2 (Pa)."""
+@lru_cache(maxsize=4096)
+def _flashing(T1: float, P1: float) -> tuple[float, float, float, float]:
+    """(enthalpy, entropy, critical pressure, flux at it) of liquid that is warmer than its boiling point at P1, once it has boiled to equilibrium at P1 without work or heat. From there the
+    homogeneous expansion starts, so no flow is left where the pressures meet."""
+    t = n2o.table()
+    h1 = t.sat(T1).h_l
+    s = t.sat(t.T_sat(P1))
+    x = (h1 - s.h_l) / (s.h_v - s.h_l)
+    s1 = s.s_l + x * (s.s_v - s.s_l)
+    p, G = _critical(h1, s1, P1)
+    return h1, s1, p, G
+
+
+def _superheated(s: Any, P1: float, P2: float, ca: float) -> Flow:
+    """Dyer, SPI and HEM for liquid above its boiling point at P1 (a tank whose liquid boils more slowly than it empties): the same blend, kappa = sqrt((P1 - P2) / (Pv - P2)) < 1."""
+    if P2 >= P1:
+        return Flow(0.0, 0.0, 0.0, None, False, None, "no_flow")
+    h1, s1, pcr, G_crit = _flashing(s.T, P1)
+    P2f = max(P2, p_floor())
+    choked = P2f <= pcr
+    hem = ca * (G_crit if choked else _hem_flux_at(h1, s1, P2f))
+    p2e = max(P2, pcr)
+    kappa = math.sqrt((P1 - p2e) / (s.p - p2e))
+    dyer = kappa / (1.0 + kappa) * ca * math.sqrt(2.0 * s.rho_l * (P1 - p2e)) + 1.0 / (1.0 + kappa) * hem
+    return Flow(dyer, ca * math.sqrt(2.0 * s.rho_l * (P1 - P2)), hem, kappa, choked, pcr, "two_phase")
+
+
+def two_phase(T1: float, P1: float, P2: float, cd: float, area: float, flashing: bool = False) -> Flow:
+    """Dyer, SPI and HEM for liquid N2O at T1 (K) and P1 (Pa) into P2 (Pa). `flashing`: the liquid may stand below its vapour pressure (the tank model with liquid and vapour apart)."""
     if not (cd > 0 and area > 0):
         raise InjectorError("INJECTOR_GEOMETRY", "injector Cd and area must be positive", field="injector")
     s = n2o.sat(T1)
     pv = s.p
+    if flashing and P1 < pv:
+        return _superheated(s, P1, P2, cd * area)
     if P1 < pv * (1.0 - 1e-9):
         raise InjectorError("INJECTOR_UPSTREAM_FLASHING", f"upstream pressure {P1:.6g} Pa is below the vapour pressure {pv:.6g} Pa "
                             f"at {T1:.2f} K: the liquid boils before the injector", fix="raise the tank pressure or lower the line loss",
@@ -178,8 +207,8 @@ def two_phase(T1: float, P1: float, P2: float, cd: float, area: float) -> Flow:
     return Flow(dyer, spi, hem, kappa if math.isfinite(kappa) else None, choked, pcr, "two_phase")
 
 
-def mdot(model: str, T1: float, P1: float, P2: float, cd: float, area: float) -> tuple[float, Flow]:
-    f = two_phase(T1, P1, P2, cd, area)
+def mdot(model: str, T1: float, P1: float, P2: float, cd: float, area: float, flashing: bool = False) -> tuple[float, Flow]:
+    f = two_phase(T1, P1, P2, cd, area, flashing)
     return {"dyer": f.dyer, "spi": f.spi, "hem": f.hem}[model], f
 
 

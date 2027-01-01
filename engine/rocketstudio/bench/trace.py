@@ -69,7 +69,7 @@ def merge(rec: dict[str, dict]) -> tuple[np.ndarray, np.ndarray, dict[str, np.nd
         new[at] |= BITS[k]
         last = np.searchsorted(own, t, side="right") - 1                       # the reading in force at each line, -1 before the first
         v = np.asarray(rec[k]["values"], float).reshape(len(own), WIDTH[k])
-        h = v[np.maximum(last, 0)]
+        h = v[np.maximum(last, 0)] if len(own) else np.full((len(t), WIDTH[k]), np.nan)
         h[last < 0] = np.nan
         held[k] = h
     return t, new, held

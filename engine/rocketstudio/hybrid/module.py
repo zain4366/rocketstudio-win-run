@@ -28,7 +28,7 @@ from __future__ import annotations
 
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, model_serializer, model_validator
 
 from ..core.modules import SolverOutput
 
@@ -37,6 +37,11 @@ MODULE_ID = "hybrid"
 
 class _M(BaseModel):
     model_config = ConfigDict(extra="forbid")
+
+
+def _without_absent(d: dict, names: tuple[str, ...]) -> dict:
+    """T32a's fields are written only where they are used, so that a project of before keeps its bytes and its hash."""
+    return {k: v for k, v in d.items() if v is not None or k not in names}
 
 
 class Propellant(_M):
@@ -100,11 +105,19 @@ class Tank(_M):
     n2o_mass_kg: float | None = Field(None, gt=0)
     fill_fraction: float | None = Field(None, gt=0, lt=1)
     wall: Wall | None = None
+    model: Literal["equilibrium", "liquid_vapour_apart"] | None = None      # none: equilibrium (every project before T32a)
+    inner_diameter_m: float | None = Field(None, gt=0)
+
+    @model_serializer(mode="wrap")
+    def _drop_absent(self, handler):
+        return _without_absent(handler(self), ("model", "inner_diameter_m"))
 
     @model_validator(mode="after")
     def _one(self):
         if (self.n2o_mass_kg is None) == (self.fill_fraction is None):
             raise ValueError("give exactly one of n2o_mass_kg or fill_fraction")
+        if self.model == "liquid_vapour_apart" and self.inner_diameter_m is None:
+            raise ValueError("liquid and vapour apart need the tank's inner_diameter_m")
         return self
 
 
@@ -114,6 +127,11 @@ class Injector(_M):
     holes: int | None = Field(None, ge=1)
     hole_diameter_m: float | None = Field(None, gt=0)
     model: Literal["dyer", "hem", "spi"] = "dyer"
+    cd_vapour: float | None = Field(None, gt=0, le=1.0)                     # the vapour after the liquid, tank model "liquid_vapour_apart" only
+
+    @model_serializer(mode="wrap")
+    def _drop_absent(self, handler):
+        return _without_absent(handler(self), ("cd_vapour",))
 
     @model_validator(mode="after")
     def _area(self):
@@ -157,6 +175,8 @@ class Feed(_M):
             raise ValueError(f"feed {k} needs {', '.join(miss)}")
         if k == "constant" and self.duration_s is None and self.oxidizer_mass_kg is None:
             raise ValueError("feed constant needs duration_s or oxidizer_mass_kg")
+        if k == "n2o_pressurant" and self.tank.model == "liquid_vapour_apart":
+            raise ValueError("liquid and vapour apart is for the self-pressurising tank; the pressurant-topped tank holds its pressure by helium")
         if k == "gox_regulated" and self.duration_s is None and self.bottle is None:
             raise ValueError("feed gox_regulated needs duration_s or a bottle")
         return self

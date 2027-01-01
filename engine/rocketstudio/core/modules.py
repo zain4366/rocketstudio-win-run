@@ -84,9 +84,14 @@ def _engine_source(inputs: Mapping[str, Any]) -> list[str]:
 
 
 def _library_sources(inputs: Mapping[str, Any]) -> list[str]:
-    """MOT-04 (T10): motor configurations that fly the project's own solid motor depend on it."""
-    from ..motors.module import uses_solid
-    return ["solid"] if uses_solid(inputs) else []
+    """MOT-04 (T10): motor configurations that fly the project's own solid motor depend on it. T32a: or its hybrid, or its liquid engine."""
+    from ..motors.own import used
+    return used(inputs)
+
+
+def _library_reads(inputs: Mapping[str, Any]) -> list[str]:
+    """T32a: where the grain of the project's hybrid sits in the engine is an input of its page."""
+    return ["hybrid"] if "hybrid" in _library_sources(inputs) else []
 
 
 def _design_motors(inputs: Mapping[str, Any]) -> list[str]:
@@ -133,7 +138,7 @@ DECLARED: tuple[ModuleSpec, ...] = (
     ModuleSpec("liquid", "Liquid engine", "T26"),
     ModuleSpec("nozzle", "Nozzle", "T9", (), _engine_source),
     ModuleSpec("test_data", "Test data", "T20"),
-    ModuleSpec("motor_library", "Motor library: motor configurations", "T10", (), _library_sources),
+    ModuleSpec("motor_library", "Motor library: motor configurations", "T10", (), _library_sources, reads_inputs=_library_reads),
     ModuleSpec("design", "Rocket design", "T11", (), _design_motors),
     ModuleSpec("aero", "Aerodynamics", "T12", ("design",)),
     ModuleSpec("environment", "Launch site, rail, atmosphere and wind", "T14"),

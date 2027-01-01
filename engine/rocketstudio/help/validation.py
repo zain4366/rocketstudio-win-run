@@ -1,7 +1,7 @@
 """Validation page (HLP-03; T18): every reference case of validation/cases with its source, the quantity compared, the reference,
 our value, our error and its tolerance, read from the results the verify scripts already use (no second copy of a number), plus
-the CERT-05 .ork table (T11 mass and CG, T12 CP and margin vs OpenRocket 24.12) and the open failures the owner accepted: FR-T15-01,
-FR-T19-02 and FR-T20-01 (T32; FR-T17-01 is a timed run by a person, not a number to compare).
+the CERT-05 .ork table (T11 mass and CG, T12 CP and margin vs OpenRocket 24.12) and the open failure the owner accepted: FR-T20-01
+(T32; FR-T17-01 is a timed run by a person, not a number to compare; T32a closed FR-T15-01 and FR-T19-02).
 
 The result files are read where they are: the repository's results/ in development, the copies the sidecar spec ships (the same
 files, byte for byte, under the bundle's results/) in the installed app. RESULT_FILES is the one list of them (the spec reads it).
@@ -22,7 +22,7 @@ from .words import plain
 
 RESULT_FILES = ("results/T5/logs/golden_verify.json", "results/T3/metrics.json", "results/T12/engine.json", "results/T14/engine.json",
                 "results/T11/cert05.json", "results/T12/cert05.json", "results/T15/engine.json", "results/T22/engine.json",
-                "results/T23/engine.json", "results/T19/engine.json", "results/T20/engine.json", "results/T21/engine.json")
+                "results/T23/engine.json", "results/T19/engine.json", "results/T20/engine.json", "results/T21/engine.json", "results/T32a/engine.json")
 CERT05_TOL = {"mass": 0.01, "cg": 0.005, "cp": 0.01, "margin": 0.1}     # PLAN 8.6 CERT-05 (mass 1 %, CG and CP of length, cal)
 FIN_LIFT_REFERENCE = {"wind_tunnel": "NACA wind tunnel", "shock_expansion": "exact flat plate", "exact_linear": "linear theory, closed form",
                       "swept_linear": "linear theory, solved numerically"}
@@ -252,15 +252,12 @@ def rows() -> list[dict]:
                         f"{_g(r.get('or_margin_cal'), 4)} cal (OpenRocket)", f"{_g(r.get('ours_margin_cal'), 4)} cal",
                         _abs(r.get("margin_diff_cal")), CERT05_TOL["margin"], unit="cal"), r.get("file"), "margin"))
 
-    # FR-T15-01: the known failure, shown as such (owner's decision 2026-11-18)
-    t15 = _load("results/T15/engine.json")
-    fm = {"title": "Ballistic impact point, RocketPy 6-DOF vs our 3-DOF",
-          "source": "The app's two flight models on the same rocket without a parachute; known difference FR-T15-01 in the release notes"}
-    for r in ((t15.get("ballistic") or {}).get("rows") or []):
-        out.append(_row(f"FR-T15-01|{r.get('case')}", "FR-T15-01", fm, f"impact point distance, {r.get('case')} (no parachute)",
-                        f"{_g(r.get('distance_6dof_m'), 4)} m from the pad (6-DOF)", f"{_g(r.get('point_error_m'), 4)} m apart",
-                        _abs(r.get("rel")), FR_T15_01_TOL, status="known failure",
-                        note="FR-T15-01: RocketPy 1.13.0 uses a burn-phase moment reference; the apogee, the speeds and the published flights are not affected"))
+    # FR-T15-01 (owner's decision 2026-11-18): a known failure until RocketPy 1.14.0 and the quick model's own corrections closed it (T32a, ADR-037)
+    fm = {"title": "Ballistic impact point, RocketPy 6-DOF vs our 3-DOF", "source": "The app's two flight models on the same rocket without a parachute"}
+    for r in ((_load("results/T32a/engine.json").get("rocketpy") or {}).get("ballistic") or []):
+        rel = _abs(r.get("rel"))
+        out.append(_row(f"FR-T15-01|{r.get('case')}", "FR-T15-01", fm, f"impact point distance, {r.get('case')} (no parachute)", f"{_g(r.get('distance_6dof_m'), 4)} m from the pad (6-DOF)",
+                        f"{_g(rel * r['distance_6dof_m'] if rel is not None else None, 4)} m apart", rel, FR_T15_01_TOL, note="with RocketPy 1.14.0; 5 to 11 % with the version before"))
 
     # T22: the published RASAero II case and its wind-tunnel drag beside ours; reported, no threshold is set
     t22 = _load("results/T22/engine.json")
@@ -331,8 +328,9 @@ def rows() -> list[dict]:
 
 
 def _hybrid_blowdown(metas: dict, covered: set) -> list[dict]:
-    """V-HYB-05: the tank pressure of a measured nitrous oxide blowdown (FR-T19-02: too high early in the run) and its burn time."""
-    p, m = _load("results/T19/engine.json").get("blowdown") or {}, metas.get("V-HYB-05", {})
+    """V-HYB-05: the tank pressure of a measured nitrous oxide blowdown and its burn time. T32a measured the tank with liquid and vapour apart, which closed FR-T19-02; the older tank stands below it."""
+    t32, m = _load("results/T32a/engine.json").get("tank") or {}, metas.get("V-HYB-05", {})
+    p = t32 or _load("results/T19/engine.json").get("blowdown") or {}
     p0, tb = _num(p.get("p0_measured_Pa")), p.get("burn_time") or {}
     pts = [q for q in p.get("points") or [] if p0 and (_num(q.get("p_meas_Pa")) or 0.0) >= BLOW_P_FLOOR * p0 and _num(q.get("p_model_Pa")) is not None]
     out = []
@@ -341,7 +339,7 @@ def _hybrid_blowdown(metas: dict, covered: set) -> list[dict]:
         err = abs(worst["p_model_Pa"] / worst["p_meas_Pa"] - 1.0)
         out.append(_row("V-HYB-05|tank_pressure", "V-HYB-05", m, f"tank pressure, worst of {len(pts)} points (at {worst['t_s']:g} s)", f"{worst['p_meas_Pa'] / 1e6:.3f} MPa (measured)",
                         f"{worst['p_model_Pa'] / 1e6:.3f} MPa", err, BLOW_P_TOL, status=None if err <= BLOW_P_TOL else "known failure",
-                        note="FR-T19-02: 10 to 17 % high in the second second and 15 to 35 % high once the liquid has run out, within 10 % elsewhere; the model keeps liquid and vapour in balance, a real tank lags behind it"))
+                        note="tank model with liquid and vapour apart; the model with both in balance is up to 35 % high in the same test, most of it once the liquid has run out"))
         covered.add("V-HYB-05")
     a, b = _num(tb.get("model_s")), _num(tb.get("measured_s"))
     if a is not None and b:

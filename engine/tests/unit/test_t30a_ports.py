@@ -114,7 +114,7 @@ def test_bits_on_the_line():
 
 def test_no_way_to_a_network():
     files = [*sorted((ROOT / "engine" / "rocketstudio" / "bench").glob("*.py")), ROOT / "engine" / "rocketstudio" / "api" / "t30a.py"]
-    assert len(files) == 11
+    assert len(files) == 12
     for f in files:
         tree = ast.parse(f.read_text(encoding="utf-8"))
         asked = {a.name for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names} | {n.module or "" for n in ast.walk(tree) if isinstance(n, ast.ImportFrom)}

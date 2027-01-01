@@ -35,7 +35,7 @@ def test_library_laws_and_unavailable_records():
     assert {"KNSB (Nakka)", "KNDX (Nakka)", "KNSU (Nakka)"} <= set(lib)
     law = burnrate.from_library("KNSB (Nakka)")
     assert len(law.ranges) == 5 and law.source
-    assert any("not yet checked" in n for n in law.notes)
+    assert not any("not yet checked" in n for n in law.notes) and all(law.verified)                   # T32a: every range was compared with the source table
     with pytest.raises(burnrate.BurnRateError) as e:
         burnrate.from_library("APCP generic")
     assert e.value.code == "BURN_RATE_UNAVAILABLE"

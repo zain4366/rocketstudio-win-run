@@ -38,8 +38,12 @@ def _num(body: dict, k: str, positive: bool = True) -> float:
 
 
 def defaults(sc: Any) -> dict:
-    from ..hybrid import golden, grid, regression
+    from ..hybrid import apart, golden, grid, regression
     sims = {f: golden.demo_motor(f) for f in golden.DEMO_FEEDS}
+    # a new motor starts with the tank model that passes the published test (ADR-037 decision 20); the sizing stays with the equilibrium tank, which needs no diameter
+    feed = sims["n2o_blowdown"]["feed"]
+    feed["tank"].update(model="liquid_vapour_apart", inner_diameter_m=0.12)
+    feed["injector"]["cd_vapour"] = apart.CD_VAPOUR
     sizing = {}
     for f, tg in golden.SIZING_TARGETS.items():
         d = golden.demo_motor(f)
@@ -47,7 +51,7 @@ def defaults(sc: Any) -> dict:
         sizing[f] = d
     return {"simulate": sims, "sizing": sizing, "pairs": list(grid.PAIRS), "pairs_with_grid": grid.shipped(),
             "of_ranges": {p: [grid.OF_MIN[p], grid.OF_MAX] for p in grid.PAIRS},
-            "feeds": ["constant", "n2o_blowdown", "gox_regulated", "n2o_pressurant"], "injector_models": ["dyer", "hem", "spi"],
+            "feeds": ["constant", "n2o_blowdown", "gox_regulated", "n2o_pressurant"], "injector_models": ["dyer", "hem", "spi"], "tank_models": ["liquid_vapour_apart", "equilibrium"], "cd_vapour": apart.CD_VAPOUR,
             "laws": [r["id"] for r in regression.library()], "settings": {"dt_s": 0.001, "burn_end_fraction": 0.02}}
 
 

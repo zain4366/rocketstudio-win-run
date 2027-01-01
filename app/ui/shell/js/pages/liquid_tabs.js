@@ -7,7 +7,8 @@ import { plot } from "../components/plot.js";
 import { emptyState } from "../components/feedback.js";
 import { banner, toastError } from "../components/toast.js";
 import { api } from "../api.js";
-import { figureFrame, seriesInUnit, errText } from "./sheet.js";
+import { exportButton, figureFrame, seriesInUnit, errText } from "./sheet.js";
+import { useEngineButton } from "./motor_use.js";
 import { cycleSvg, faceSvg, fitted, legend, numbers, shown, texts, waterfallSvg } from "./liquid_drawings.js";
 
 const mark = (ok) => (ok === false ? icon("triangle-exclamation-point", "ctl", "worth a look") : null);
@@ -80,8 +81,16 @@ export function feedTab(ctx) {
     return [panel(f.kind === "pump_fed" ? "Pump outlet pressure needed" : "Tank pressure needed", "liquid-required", facts(f.required)), fig.el, h("div.sheet-cards",
       f.needs_burn_time ? panel("Tanks and pressurant", "liquid-needs-time", h("p.muted", "Enter a burn time in the Tanks card to size the tanks and the pressurant.")) : null,
       ...((k2 && k2.cards) || []).map((c, i) => panel(c.title, `liquid-tank-${i}`, facts(c.rows), h("p.small.muted", c.label))),
-      g ? panel(`Pressurant: ${g.gas}, ${g.mode}`, "liquid-pressurant", facts(g.rows), f.end_of_burn ? facts(f.end_of_burn) : null, h("p.small.muted", g.label)) : null)];
+      g ? panel(`Pressurant: ${g.gas}, ${g.mode}`, "liquid-pressurant", facts(g.rows), f.end_of_burn ? facts(f.end_of_burn) : null, h("p.small.muted", g.label)) : null,
+      r.motor ? flies(ctx, r.motor) : null)];
   });
+}
+
+/** The engine with its tanks as a motor: into the flight, and as files for other simulators. */
+function flies(ctx, m) {
+  const why = ctx.S.page.status === "stale" ? "The result is stale: solve again" : null, file = (kind, label) => exportButton({ label, route: "/v1/liquid/export", kind, id: `liquid-export-${kind}`, why });
+  return panel("The engine as a motor", "liquid-motor", facts(m.rows), h("div.export-row", useEngineButton({ key: "project:liquid", name: "This project's liquid engine", id: "liquid-use", why }),
+    file("eng", "RASP (.eng)"), file("rse", "RockSim (.rse)"), file("csv", "Thrust curve (.csv)")), h("p.small.muted", m.note));
 }
 
 // ------------------------------------------------------------------ UX-L5

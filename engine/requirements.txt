@@ -16,12 +16,12 @@ pydantic==2.14.3
 # in T1; tools\run_T1.ps1 -Stage venv also lists PyPI versions to confirm no newer wheel exists.
 cea==3.3.4
 
-# RocketPy, MIT (ADR-006). Latest release tag v1.13.0 (2026-07-21) read from github.com/RocketPy-Team/RocketPy
-# in T3; tools\run_T3.ps1 -Stage venv also lists PyPI versions to confirm no newer release exists.
-rocketpy==1.13.0
+# RocketPy, MIT (ADR-006; 1.14.0 since ADR-037). Tag v1.14.0 (commit d703905) of github.com/RocketPy-Team/RocketPy, on PyPI since
+# 2026-12-02; T3 to T31 were measured with 1.13.0.
+rocketpy==1.14.0
 
-# RocketPy 1.13.0 requirements (its requirements.txt: numpy, scipy, matplotlib, netCDF4, requests, pytz,
-# simplekml, dill; all must be pinned, verify_T3 F1) plus cftime, which rocketpy/tools.py imports directly.
+# RocketPy requirements (its requirements.txt: numpy, scipy, matplotlib, netCDF4, requests, pytz,
+# platformdirs (new in 1.14.0), simplekml, dill; all must be pinned, verify_T3 F1) plus cftime, which rocketpy/tools.py imports directly.
 # Latest release tags read 2026-11-06 (docs/licences.md). matplotlib arrives here (T3) rather than T17
 # because RocketPy imports it; RocketPy's plotting functions are never called (ADR-003).
 matplotlib==3.11.2
@@ -30,6 +30,8 @@ pytz==2026.6
 # simplekml: 1.3.6 (2021) is on PyPI as an sdist only; 1.3.5 is the newest wheel (--only-binary, setup_env.ps1).
 simplekml==1.3.5
 dill==0.4.1
+# MIT. Names the folder for downloaded atmospheres; the app never lets RocketPy download (ADR-003).
+platformdirs==4.16.0
 cftime==1.6.6.1
 
 # T8 solid motor. scikit-fmm, BSD-3-Clause (docs/licences.md, cleared in T0): fast marching for the burnback

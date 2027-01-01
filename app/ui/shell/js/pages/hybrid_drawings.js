@@ -7,6 +7,7 @@ import { banner } from "../components/toast.js";
 import { api } from "../api.js";
 import { entitySvg, drawingTitleBlock } from "./drawing.js";
 import { figureFrame, exportButton } from "./sheet.js";
+import { useEngineButton } from "./motor_use.js";
 
 export function drawingsTab(ctx) {
   const { sheets } = ctx;
@@ -31,7 +32,9 @@ export function drawingsTab(ctx) {
       items.push(fig.el);
     }
     const files = figureFrame("Motor files", null, "hybrid-files");
-    files.body.append(h("div.export-row", v.files.map((f) => exportButton({ label: f.label, route: "/v1/hybrid/export", kind: f.kind, id: `hybrid-export-${f.kind}`, why: block }))),
+    files.body.append(h("div.export-row", v.files.map((f) => exportButton({ label: f.label, route: "/v1/hybrid/export", kind: f.kind, id: `hybrid-export-${f.kind}`, why: block })),
+      useEngineButton({ key: "project:hybrid", name: "This project's hybrid motor", id: "hybrid-use", why: block })),
+      h("p.small.muted", "Use in flight puts this motor into the motor configuration: the flight then follows every change made here."),
       h("p.small.muted", "RASP .eng and RockSim .rse carry the thrust curve for flight simulators (the Flight page reads them); the .csv holds every channel in SI. Written as the Solid Motor page writes them; their comments name the motor hybrid. The result is ESTIMATE."),
       block ? h("p.small.muted", icon("info"), ` ${block}.`) : "");            // not null: the browser's append writes it out as "null"
     items.push(files.el);

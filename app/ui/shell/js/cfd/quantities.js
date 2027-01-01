@@ -4,8 +4,8 @@ import { format } from "../format.js";
 
 export const LABEL = "Nonreacting, preliminary";
 // value kinds of the quantities (units through the sidecar) and the colours each starts with
-export const KIND = { mach: "mach", pressure_Pa: "pressure", density_kg_m3: "density", temperature_K: "temperature", speed_m_s: "speed", axial_velocity_m_s: "speed", radial_velocity_m_s: "speed", pressure_coefficient: "ratio", density_gradient: "ratio" };
-export const MAPS = { mach: "viridis", pressure_Pa: "viridis", density_kg_m3: "grey", temperature_K: "magma", speed_m_s: "cividis", axial_velocity_m_s: "diverging", radial_velocity_m_s: "diverging", pressure_coefficient: "diverging", density_gradient: "contrail" };
+export const KIND = { mach: "mach", pressure_Pa: "pressure", density_kg_m3: "density", temperature_K: "temperature", speed_m_s: "speed", axial_velocity_m_s: "speed", radial_velocity_m_s: "speed", pressure_coefficient: "ratio", density_gradient: "ratio", eddy_viscosity_ratio: "ratio" };
+export const MAPS = { mach: "viridis", pressure_Pa: "viridis", density_kg_m3: "grey", temperature_K: "magma", speed_m_s: "cividis", axial_velocity_m_s: "diverging", radial_velocity_m_s: "diverging", pressure_coefficient: "diverging", density_gradient: "contrail", eddy_viscosity_ratio: "viridis" };
 export const PRESETS = [["draft", "Draft"], ["coarse", "Coarse"], ["medium", "Medium"], ["fine", "Fine"], ["custom", "Own"]];
 const N0 = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });                        // made with the module, which loads ahead: the first one takes 10 ms and more
 export const n0 = (x) => N0.format(Math.round(x));

@@ -47,10 +47,10 @@ class Page:
         st, b = self.raw("POST", "/v1/cfd/case", json.dumps({"adapter": adapter}).encode(), "application/json")
         return (st, C.unpack(b)[0]) if st == 200 else (st, json.loads(b))
 
-    def finish(self, head, iterations=100, U=None, **more):
+    def finish(self, head, iterations=100, U=None, nu=True, **more):
         c = self.sc.cfd_state["cases"][head["id"]]["case"]
         d = cm.march(c, iterations, 4.0)
-        st, b = self.raw("POST", "/v1/cfd/finish", C.pack({"id": head["id"], "adapter": CARD["name"], "seconds": 0.5, "ms_per_iteration": 3.0, "bytes": 1000, **more}, {"U": d["U"] if U is None else U, "history": np.asarray(d["history"])}))
+        st, b = self.raw("POST", "/v1/cfd/finish", C.pack({"id": head["id"], "adapter": CARD["name"], "seconds": 0.5, "ms_per_iteration": 3.0, "bytes": 1000, **more}, {"U": d["U"] if U is None else U, **({"nu": d["nu"]} if "nu" in d and nu else {}), "history": np.asarray(d["history"])}))
         return st, json.loads(b)
 
 
@@ -118,6 +118,27 @@ def test_bad_fields_are_refused_and_say_why(ready):
     st, b = ready.raw("POST", "/v1/cfd/finish", C.pack({"id": "case-9"}, {"U": np.ones(4), "history": np.ones(7)}))
     assert st == 409 and json.loads(b)["code"] == "UNKNOWN_CASE"
     assert ready.ok("GET", "/v1/cfd/page")["results"] is None
+
+
+def test_a_turbulent_run_brings_its_turbulence_and_shows_it(ready):
+    """T32a (CFD-02): more memory, one more quantity, and a field without its turbulence is refused."""
+    plain = ready.ok("POST", "/v1/cfd/estimate", {"adapter": CARD})
+    assert [f["id"] for f in ready.ok("GET", "/v1/cfd/page")["choices"]["fields"]] == list(post.FIELDS)
+    ready.set(model="turbulent")
+    more = ready.ok("POST", "/v1/cfd/estimate", {"adapter": CARD})
+    assert more["memory"]["bytes"] > plain["memory"]["bytes"] and more["time"]["cpu_seconds"] > plain["time"]["cpu_seconds"]
+    _, head = ready.case()
+    assert head["turbulent"] is True and head["names"]["model"] == "Turbulent"
+    st, b = ready.finish(head, nu=False)
+    assert (st, b["code"]) == (400, "BAD_FIELD") and "turbulence" in b["message"]
+    st, p = ready.finish(head)
+    assert st == 200 and "eddy" not in p["results"] and [f["id"] for f in p["choices"]["fields"]] == list(post.EVERY)
+    st, raw = ready.raw("GET", "/v1/cfd/field?name=eddy_viscosity_ratio")
+    assert st == 200 and C.unpack(raw)[1]["q"].max() > 1
+    assert ready.ok("POST", "/v1/cfd/vtk", {})["fields"] == 9
+    ready.set(model="euler")
+    ready.finish(ready.case()[1])
+    assert ready.raw("GET", "/v1/cfd/field?name=eddy_viscosity_ratio")[0] == 400
 
 
 def test_odd_words_about_the_run_do_not_lose_the_flow(ready):

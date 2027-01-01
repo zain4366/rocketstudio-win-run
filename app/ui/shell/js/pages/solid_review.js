@@ -4,7 +4,7 @@
 // peak-pressure card, thrust and chamber pressure against time (linked cursors, event markers,
 // hot and cold grain), targets table in sizing mode, items not checked at source, warnings. T21a: the
 // core Mach card (SOL-15) and, for a motor whose segments burn different propellants, each segment's
-// share of the mass, impulse, pressure, thrust and Kn (UX-SM8, SOL-14).
+// share of the mass, impulse, pressure, thrust and Kn (UX-SM8, SOL-14). T32a: the igniter card (SOL-16, solid_igniter.js).
 import { h, icon } from "../dom.js";
 import { openDrawer, setLastAction } from "../shell.js";
 import { kpi } from "../components/kpi.js";
@@ -19,6 +19,7 @@ import { format, onUnits } from "../format.js";
 import { project, refresh, STATE_TEXT } from "../project.js";
 import { prefs } from "../prefs.js";
 import { coreMachCard } from "./solid_portflow.js";
+import { igniterCard } from "./solid_igniter.js";
 import { figureFrame, titleBlock, sourceRow, notCheckedBadge, factList, seriesInUnit, errText } from "./sheet.js";
 
 const SYNC = "solid-review";
@@ -39,9 +40,10 @@ export function reviewTab(ctx) {
   const curves = figureFrame("Thrust and chamber pressure against time", null, "solid-curves");
   const bySeg = figureFrame("Share of each segment", null, "solid-by-segment");
   const targets = figureFrame("Targets and result", null, "solid-targets");
+  const igniter = igniterCard();
   const warnFig = figureFrame("Warnings and notes", null, "solid-warnings");
   const title = h("table.title-block", { "aria-label": "Title block" });
-  sheet.append(bannerHost, kpiRow, srcHost, unverHost, cards, curves.el, bySeg.el, targets.el, warnFig.el, title);
+  sheet.append(bannerHost, kpiRow, srcHost, unverHost, cards, curves.el, bySeg.el, targets.el, igniter.el, warnFig.el, title);
 
   const credOf = (v) => (v.credibility || [])[0] || null;
 
@@ -235,17 +237,19 @@ export function reviewTab(ctx) {
     renderTitle(v);
   }
 
-  onUnits(() => { if (!R.view || !R.view.kpis.length) return; if (sheet.hidden) R.redraw = true; else render(R.view); });
+  onUnits(() => { if (!R.view || !R.view.kpis.length) return; if (sheet.hidden) R.redraw = true; else { render(R.view); igniter.redraw(); } });
 
   return {
+    igniter,
     dirty: true,
     async load() {
       R.view = (S.reviewP && (await S.reviewP)) || (await api.get("/v1/solid/review"));
       S.warnings = R.view.warnings || [];
       R.redraw = false;
       render(R.view);
+      await igniter.load();
     },
-    onShow() { if (R.redraw) { R.redraw = false; render(R.view); } },             // the units changed while another tab was open
+    onShow() { if (R.redraw) { R.redraw = false; render(R.view); igniter.redraw(); } },             // the units changed while another tab was open
     onHide() {},
     get view() { return R.view; },
   };

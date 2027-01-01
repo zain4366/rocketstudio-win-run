@@ -20,9 +20,10 @@ export const signed = (v, digits = 2) => (Number.isFinite(v) ? `${Math.abs(v) < 
 export const ms = (v) => (Number.isFinite(v) ? `${v < 1 ? v.toFixed(2) : v < 10 ? v.toFixed(1) : Math.round(v)} ms` : "—");
 export const whole = (n) => (Number.isFinite(n) ? n.toLocaleString("en-US", { maximumFractionDigits: 0 }) : "—");
 
-/** UX-HB3: the height of the flight, the planned events under it, and below them what came back, on one axis of time. set({curve, planned, rows, from, end, now}) draws it again. */
+/** UX-HB3: the height of the flight, the planned events under it, and below them what came back, on one axis of time. set({curve, flown, planned, rows, from, end, now}) draws it again.
+ * T32a: `flown` is the height of the flight that the board made of it; the planned one is then drawn with dashes. */
 export function benchTimeline(id) {
-  const D = { curve: [], unit: "", planned: [], rows: [], from: 0, end: 1, now: null };
+  const D = { curve: [], flown: [], unit: "", planned: [], rows: [], from: 0, end: 1, now: null };
   const L = 58, R = 14, TOP = 14, PLOT = 120, ROW = 14, HEAD = 18;
   const x = (t, w) => L + ((t - D.from) / Math.max(1e-6, D.end - D.from)) * (w - L - R);
   // The labels of a lane, the latest event first: each takes the first row where it ends before the labels already there begin, so none covers another.
@@ -46,16 +47,22 @@ export function benchTimeline(id) {
   };
   const box = canvasBox(id, "Timeline", (ctx, w) => lanes(ctx, w).tall, (ctx, w) => {
     const q = lanes(ctx, w), muted = cssVar("--text-muted"), text = cssVar("--text"), grid = cssVar("--border"), base = TOP + PLOT;
-    const top = Math.max(1e-6, ...D.curve.map((p) => p[1])) * 1.06, y = (v) => base - (v / top) * PLOT;
+    const top = Math.max(1e-6, ...D.curve.map((p) => p[1]), ...D.flown.map((p) => p[1])) * 1.06, y = (v) => base - (v / top) * PLOT;
     // height
     ctx.lineWidth = 1; ctx.strokeStyle = grid; ctx.fillStyle = muted; ctx.textAlign = "right";
     const s0 = top / 3, m = 10 ** Math.floor(Math.log10(s0)), step = [1, 2, 5, 10].map((k) => k * m).find((k) => k >= s0) || 10 * m;
     for (let v = 0; v <= top; v += step) { ctx.beginPath(); ctx.moveTo(L, y(v)); ctx.lineTo(w - R, y(v)); ctx.stroke(); ctx.fillText(fmt(v, 4), L - 5, y(v) + 4); }
     ctx.textAlign = "left"; ctx.fillText(D.unit ? `Height, ${D.unit}` : "Height", L + 4, TOP - 3);
     ctx.save(); ctx.beginPath(); ctx.rect(L, 0, w - L - R, base + 1); ctx.clip();
-    ctx.strokeStyle = cssVar("--accent"); ctx.lineWidth = 2; ctx.beginPath();
-    D.curve.forEach((p, i) => { if (i) ctx.lineTo(x(p[0], w), y(p[1])); else { ctx.moveTo(x(D.from, w), y(0)); ctx.lineTo(x(p[0], w), y(p[1])); } });
-    ctx.stroke(); ctx.restore();
+    const path = (pts, dash, color) => {
+      ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.setLineDash(dash); ctx.beginPath();
+      pts.forEach((p, i) => { if (i) ctx.lineTo(x(p[0], w), y(p[1])); else { ctx.moveTo(x(D.from, w), y(0)); ctx.lineTo(x(p[0], w), y(p[1])); } });
+      ctx.stroke(); ctx.setLineDash([]);
+    };
+    path(D.curve, D.flown.length ? [6, 5] : [], cssVar(D.flown.length ? "--text-muted" : "--accent"));
+    if (D.flown.length) path(D.flown, [], cssVar("--accent"));
+    ctx.restore();
+    if (D.flown.length) { ctx.textAlign = "right"; ctx.fillStyle = muted; ctx.fillText("dashed: planned", w - R - 2, TOP - 3); ctx.textAlign = "left"; }
     // what may come when
     for (const r of D.rows) if (r.planned_s !== null && r.verdict !== "no_event") {
       const a = x(Math.max(D.from, r.planned_s - r.early_s), w), b = x(Math.min(D.end, r.planned_s + r.late_s), w);
@@ -80,16 +87,16 @@ export function benchTimeline(id) {
     box.dataset.landed = String(q.came.length); box.dataset.planned = String(q.plan.length); box.dataset.now = D.now === null ? "" : String(D.now);
     box.labels = [...q.plan, ...q.came].map((k) => ({ text: k.text, left: k.lx, right: k.lx + k.tw }));
   });
-  let si = null, seq = 0;
+  let si = [], own = [], seq = 0;
   box.set = async (v) => {
-    const { curve, ...rest } = v;
+    const { curve, flown, ...rest } = v;
     Object.assign(D, rest);
-    if (curve !== undefined) {
+    if (curve !== undefined || flown !== undefined) {
       const k = ++seq;
-      si = curve || si || [];
-      const u = await seriesInUnit([si.map((p) => p[1])], "altitude");
+      si = curve || si; own = flown || own;
+      const u = await seriesInUnit([si.map((p) => p[1]), own.map((p) => p[1])], "altitude");
       if (k !== seq) return;
-      D.curve = si.map((p, i) => [p[0], u.arrays[0][i]]); D.unit = u.unit;
+      D.curve = si.map((p, i) => [p[0], u.arrays[0][i]]); D.flown = own.map((p, i) => [p[0], u.arrays[1][i]]); D.unit = u.unit;
     }
     box.repaint();
   };

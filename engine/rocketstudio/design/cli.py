@@ -7,8 +7,8 @@
                          (each mount named by the component that holds it), like the sidecar's import
                          T24: RockSim .rkt and RASAero .CDX1 files are read as well (no motors in them)
   export <project | design.json> --out <file> [--part NAME] [--drawing KIND ...] [--paper A4|Letter]
-                         DES-13, STR-07 (T24): the file's ending chooses what is written: .rkt, .CDX1 (with a report of what
-                         the format cannot hold), .obj, .stl, .zip (one .stl per part), .svg (one drawing), .dxf, .pdf (1:1 templates)
+                         DES-13, STR-07 (T24): the file's ending chooses what is written: .ork, .rkt, .CDX1 (with a report
+                         of what the format cannot hold), .obj, .stl, .zip (one .stl per part), .svg (one drawing), .dxf, .pdf (1:1 templates)
   mass <project | design.json> [--configuration ID]
                          DES-05: mass, CG and inertia of the rocket (with the motors of the active configuration when
                          the project has one), the same numbers the Designer shows
@@ -40,7 +40,7 @@ def _setup(p):
     b = sub.add_parser("mass", help="mass, CG and inertia of a project's rocket (DES-05)")
     b.add_argument("source", help="a project file or a design JSON file")
     b.add_argument("--json", action="store_true")
-    c = sub.add_parser("export", help="the rocket as .rkt, .CDX1, .obj, .stl, .zip, .svg, .dxf or .pdf (DES-13, STR-07)")
+    c = sub.add_parser("export", help="the rocket as .ork, .rkt, .CDX1, .obj, .stl, .zip, .svg, .dxf or .pdf (DES-13, STR-07)")
     c.add_argument("source", help="a project file or a design JSON file")
     c.add_argument("--out", required=True, help="the file to write; its ending chooses the format")
     c.add_argument("--part", help="only this part (.stl), by its name")
@@ -108,7 +108,9 @@ def _load(source: Path) -> tuple[dict, dict | None]:
         raw = (doc["modules"].get("design") or {}).get("inputs")
         mli = (doc["modules"].get("motor_library") or {}).get("inputs")
         if isinstance(mli, dict) and mli.get("configurations"):
-            ml_vals = mounts.solved_configurations(mli)
+            from ..motors import own
+            done = {m: r["values"] for m in own.used(mli) if (r := (doc.get("results") or {}).get(m) or {}).get("status") == "solved"}
+            ml_vals = mounts.solved_configurations(mli, own=dict(done, _inputs={"hybrid": (doc["modules"].get("hybrid") or {}).get("inputs") or {}}))
     else:
         raw = doc.get("design", doc)
     if not isinstance(raw, dict) or "rocket" not in raw:
@@ -148,7 +150,7 @@ def _run_mass(args) -> int:
 
 
 def _run_export(args) -> int:
-    from ..design import build, drawfiles, drawings, interchange, mesh, meshfiles, mounts, rasaero, rocksim
+    from ..design import build, drawfiles, drawings, interchange, mesh, meshfiles, mounts, ork_write, rasaero, rocksim
     from ..design.model import DesignError
     p, out = Path(args.source), Path(args.out)
     if not p.is_file():
@@ -172,8 +174,8 @@ def _run_export(args) -> int:
         elif ext == ".zip":
             x = meshfiles.stl_zip(d)
             data, info = x["data"], {"files": x["files"], "notes": x["notes"]}
-        elif ext in (".rkt", ".cdx1"):
-            x = rocksim.write(d) if ext == ".rkt" else rasaero.write(d, (mounts.link(d, ml)["motors"] if ml else None) or None)
+        elif ext in (".rkt", ".cdx1", ".ork"):
+            x = ork_write.write_project(d, ml) if ext == ".ork" else rocksim.write(d) if ext == ".rkt" else rasaero.write(d, (mounts.link(d, ml)["motors"] if ml else None) or None)
             data, info = x["data"], {"notes": [ln["text"] + (f" ({', '.join(ln['parts'][:6])})" if ln["parts"] else "") for ln in x["report"]]}
         elif ext in (".svg", ".dxf", ".pdf"):
             ds = drawings.build(d, tuple(args.drawing) if args.drawing else None)
@@ -185,7 +187,7 @@ def _run_export(args) -> int:
                 data = drawfiles.dxf(ds, d["rocket"]["name"]).encode("ascii") if ext == ".dxf" else drawfiles.pdf(ds, args.paper, d["rocket"]["name"], build.parts_list(d, ml))
             info = {"drawings": [x["title"] for x in ds]}
         else:
-            raise CliError({"code": "BAD_FORMAT", "message": f"cannot write {ext or 'a file without an ending'}", "fix": "use .rkt, .CDX1, .obj, .stl, .zip, .svg, .dxf or .pdf"})
+            raise CliError({"code": "BAD_FORMAT", "message": f"cannot write {ext or 'a file without an ending'}", "fix": "use .ork, .rkt, .CDX1, .obj, .stl, .zip, .svg, .dxf or .pdf"})
     except (DesignError, interchange.ExchangeError, meshfiles.MeshFileError, drawings.DrawingError, ValueError) as exc:
         raise _fail(exc) from None
     out.write_bytes(data)

@@ -159,7 +159,7 @@ SETTINGS: tuple[Setting, ...] = (
     _range("solver_defaults.mc_seed", S, "Monte Carlo seed", 42, 0, 2**31 - 1, "The same seed gives the same flights.", whole=True, words="random"),
     _pick("solver_defaults.cfd_mesh", S, "Flow field mesh", {"draft": "Draft, 6,000 cells", "coarse": "Coarse, 25,000", "medium": "Medium, 100,000", "fine": "Fine, 200,000"}, "medium",
           "The mesh a new flow field starts with.", "cfd grid cells"),
-    _pick("solver_defaults.cfd_model", S, "Flow field model", {"euler": "Inviscid (Euler)", "laminar": "Laminar"}, "euler", "Whether a new flow field has friction.", "cfd viscous"),
+    _pick("solver_defaults.cfd_model", S, "Flow field model", {"euler": "Inviscid (Euler)", "laminar": "Laminar", "turbulent": "Turbulent"}, "euler", "Whether a new flow field has friction, and turbulence.", "cfd viscous"),
     _range("solver_defaults.cfd_iterations", S, "Flow field iterations", 200000, 100, 200000, "A run that has not converged by then ends, and says so.", whole=True, words="cfd"),
     _range("solver_defaults.cfd_orders", S, "Flow field residual, orders of ten", 4.0, 4.0, 8.0, "How far the residual has to fall. 32-bit numbers often stop before that; a run also ends when thrust and Mach number stand still.",
            words="cfd convergence"),

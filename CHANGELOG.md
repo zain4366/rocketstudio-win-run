@@ -7,14 +7,27 @@ All notable changes to the app are recorded here, newest first. Format: one sect
 The first full release: solid motors, hybrid motors and liquid engines, the rocket round them, its flight, the gas flow, optimisation, certification papers, replay, video and a test bench for flight computers in one app that works without a network. What is below was added after v0.5.0.
 
 ### Known issues
-Four checks of the plan do not pass, and the owner accepted each of them. The three that compare numbers stand on the app's validation page (Help > Validation) too.
-- **FR-T15-01:** without a parachute, the impact point of the six-degree-of-freedom flight lies 10.5 % (Calisto) and 5.5 % (Bella Lui) from that of our quick flight model, against a limit of 5 %. The cause is a reference point in RocketPy 1.13.0 while the motor burns, reported to its authors (issue #1186). Apogee, speeds and the comparisons with published flights are not affected.
+Two checks of the plan do not pass, and the owner accepted both. Two more that were accepted with T32 are closed by T32a.
 - **FR-T17-01:** nobody has yet timed a first-time flyer in Simple mode from the first start to a saved flight card (the plan wants 10 minutes or less). The steps themselves are tested end to end.
-- **FR-T19-02:** the tank pressure of an emptying nitrous-oxide tank differs from Zilliac and Karabeyoglu's published test 1 by more than 10 % in the early dip and once only vapour is left. The app calls these numbers an estimate.
 - **FR-T20-01:** the evaluation of a real static fire is not compared with published totals, because no source with a trace and its own totals was found that may be used. It is checked on synthetic and measured curves instead.
+- Closed: **FR-T15-01**, the impact point without a parachute. RocketPy 1.14.0 has the correction that we asked for, and our quick model got better in three places: 0.5 % (Calisto) and 2.2 % (Bella Lui) between the two now, limit 5 %.
+- Closed: **FR-T19-02**, the tank pressure of an emptying nitrous-oxide tank. The new tank model stays within 9.6 % of Zilliac and Karabeyoglu's published test 1 from the first instant to the last, limit 10 %. Projects made earlier keep the old model until you change it.
+- Not tried yet: signing with a real certificate, and a build on a real Mac.
 - Two steps by hand are still open: a printed fin template has not been measured with a ruler, and the installer has not been run in a second Windows account.
 
 ### Added
+- [T32a] Your own hybrid motor and your own liquid engine fly directly (HYB-06, LIQ-18): "Use in flight" on their pages puts them into the motor configuration, and every change of the engine reaches the flight. The liquid engine also gets motor files (.eng, .rse, .csv).
+- [T32a] Flight Computer Bench: "The board flies the rocket" (FLT-25). A parachute opens only when your flight computer says so, and the readings it gets follow from that. The result shows the flight that came of it beside the planned one.
+- [T32a] Monte Carlo with plugins (FLT-16, MC-02): the plugins of a project work in every run, in processes of their own that are thrown away afterwards. The same seed gives the same bits.
+- [T32a] Hybrid motor: a second tank model, "Liquid and vapour apart" (HYB-02), within 10 % of a published test. New motors start with it.
+- [T32a] Flowfield Studio: turbulent flow (CFD-02, Spalart-Allmaras with a wall law) beside "without friction" and laminar, for steady flows. The friction on a flat plate is within 2.3 % of van Driest II's formula.
+- [T32a] Igniter sizing on the Solid Motor page, tab Review (SOL-16): the charge by the gas law for a pressure you choose, beside Sutton and Biblarz's rule and seven published motors. An estimate, with no recipe.
+- [T32a] Fins with sharp edges: the section "Bevelled (sharp edges)" with its bevel length (AER-02).
+- [T32a] .ork export (DES-13): the rocket as an OpenRocket file, with a list of what the format cannot hold. OpenRocket 24.12 opens all 23 test rockets without a warning.
+- [T32a] Signing (docs/signing.md): the build signs the program, the engine and the installer when a certificate is named, checks what it signed, and says "not signed" when there is none.
+- [T32a] Mac: the program, its folders and its packaging are ready for Apple silicon and Intel (`tools/packaging/build_mac.py`). The first build on a real Mac is still to come.
+- [T32a] The comparison (`docs/competitive_v1.0.md`) covers OpenRocket's 26.11 beta too: 31 jobs, 19 faster, 11 equal, 1 slower.
+- [T32a] `tools/run_T32a.py`, `tools/run_T32a.ps1`, `tools/verify_T32a.py`, `tools/t32a/`, `docs/adr/ADR-037-improvements-before-T33.md`, and help texts for all of the above. Validation case V-HYB-05 names its tank model.
 - [T32] A tour for the first start (SH-11): eight short steps beside the things they speak of. It is offered on Home and never in the way; Help and the search (Ctrl+K) start it again.
 - [T32] "Evaluate in 15 minutes" (SH-11): ten steps with real work, from opening an example to a report and the validation page. Each one ticks itself off when it is done.
 - [T32] Help for every page and tab (HLP-01, UX-HE1): what it is for, how to use it, how to read it and what it does not do. F1 explains the field you are in, on every page. Methods pages for hybrid motors and test data; 116 words in the glossary; "Guide to this page" in the Help menu.
@@ -58,7 +71,18 @@ Four checks of the plan do not pass, and the owner accepted each of them. The th
 - [T26] The Nozzle module can take its throat, exit and gas from the liquid engine; the combined review has a liquid engine section with drawing, tables and sources.
 - [T26] `tools/run_T26.py`, `tools/run_T26.ps1`, `tools/verify_T26.py`, `tools/t26/`, routes under `/v1/liquid`, validation cases V-LIQ-01 to V-LIQ-07 (Apollo lunar module ascent engine, NASA SP-125, RL10A-3-3A, a NASA Lewis cooled chamber, J-2 and F-1).
 
+### Changed
+- [T32a] RocketPy 1.14.0 replaces 1.13.0 (FLT-01). Six-degree-of-freedom results move a little: it corrects how a burning motor's mass enters the equations, and it lets the rocket tip between the two rail buttons' leaving the rail.
+- [T32a] The quick flight model (FLT-01): the rail exit one button after the other, the drag along the body instead of along the wind, and the turn-over after apogee when no parachute is open.
+- [T32a] Supersonic drag of thin, sharp fins (AER-02) follows the exact wave-drag formula of linear theory and no longer the one value for blunt edges. Square and rounded fins are as before. The published wind-tunnel drag of the ARCAS rocket is met within 7.8 % on average and 14.7 % at worst, seven Mach numbers from 1.19 to 4.66.
+- [T32a] The motor files (.eng, .rse) of a hybrid motor name the propellant that burns; what stays aboard belongs to the empty mass. Other programs flew such a file 1.6 % too low before.
+- [T32a] The burn rates of KNSB and KNDX are compared with Richard Nakka's tables, all ten pressure ranges: every number agrees, and the note "not yet checked" is gone. The lowest pressure of KNDX is 0.103 MPa, not 0.100.
+
 ### Fixed
+- [T32a] A flight that was still in the air when its time limit ended showed a landing at 0 m/s on the launch pad, and the check of the landing energy passed. It now shows the last height and speed and says which limit to raise.
+- [T32a] .ork import: a solid body tube (wall "filled") weighed nothing.
+- [T32a] A flight with sensor noise gave another result each time under RocketPy 1.14; the same seed gives the same flight again.
+- [T32a] Flowfield Studio showed "could not update" when another project was opened while the picture of a flow was still loading.
 - [T32] Numbers of the plan ("MC-02", "ADR-019") are gone from the app's words, reports and help.
 - [T32] Rocket Designer: the line "start a rocket first" stayed under "Add component" after a rocket was there.
 - [T32] Safety checks were shown in SI units with US units switched on, and the header of the page did not count the checks outside their limit.

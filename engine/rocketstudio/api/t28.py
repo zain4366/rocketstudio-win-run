@@ -91,7 +91,7 @@ def page(sc: Any, q: dict | None = None) -> dict:
     from . import t29
 
     def look(values, result_status, status, why, error):
-        res = {k: v for k, v in values.items() if k != "field"} if values and result_status == "solved" else None
+        res = {k: v for k, v in values.items() if k not in ("field", "eddy")} if values and result_status == "solved" else None
         return {"status": status, "why": why, "error": error, "results": res}
     out = sc.session.peek("cfd", look)
     inputs = sc.session.inputs_of("cfd")
@@ -106,7 +106,7 @@ def page(sc: Any, q: dict | None = None) -> dict:
                      **{k: op.get(k) for k in ("pc_Pa", "pc_max_Pa", "ambient_p_Pa", "gamma", "cstar_m_s", "exit_mach", "throat_area_m2", "exit_area_m2")}}
     out.update(t29.about(sc), drag_table=t29.sent(sc))
     out["choices"] = {"sources": t29.sources(sc), "instants": P.INSTANTS, "machs": list(W.DEFAULT_MACHS), "machs_max": W.POINTS_MAX, "mach_range": [W.B.MACH_MIN, W.B.MACH_MAX], "domains": cm.DOMAINS, "models": cm.MODELS, "starts": cm.STARTS, "presets": M.PRESETS, "cells": [M.CELLS_MIN, M.CELLS_MAX], "cpu_cells": cm.CPU_CELLS_MAX,
-                      "fields": [{"id": k, "label": t, "unit": u, "scale": s} for k, (t, u, s) in post.FIELDS.items()]}
+                      "fields": [{"id": k, "label": t, "unit": u, "scale": s} for k, (t, u, s) in (post.EVERY if ((out.get("results") or {}).get("case") or {}).get("model") == "turbulent" else post.FIELDS).items()]}
     out["label"] = cm.LABEL
     return out
 
@@ -188,7 +188,7 @@ def _bytes(i: Any, source: dict, cells: int) -> int:
 def size_of(c: Any) -> int:
     """Bytes of the arrays of a case on the graphics card."""
     from ..cfd_host import case as C
-    return C.memory_bytes(c.mesh.shape[1], c.mesh.shape[0], c.laminar, c.calm > 0 or c.watch == "port", c.watch == "body")
+    return C.memory_bytes(c.mesh.shape[1], c.mesh.shape[0], c.laminar, c.calm > 0 or c.watch == "port", c.watch == "body", c.turbulent)
 
 
 def kind_of(c: Any) -> Any:
@@ -203,12 +203,12 @@ def iterations_expected(c: Any, orders: float, mach: float | None = None) -> int
         from ..cfd_host import flow as F
         s = F.Solver(c)
         return max(1, int(2.6 * c.t_end / float(s.local_dt(s.U)[s.gas].min())))
-    per = BODY_BELOW_MACH_1 if c.watch == "body" and (mach or c.meta["mach"]) < 1 else ITERATIONS[c.meta["domain"], c.laminar]
+    per = BODY_BELOW_MACH_1 if c.watch == "body" and (mach or c.meta["mach"]) < 1 else ITERATIONS[c.meta["domain"], "turbulent" if c.turbulent else c.laminar]
     return int(per * math.sqrt(c.mesh.cells))
 
 
-# per root of the number of cells. Port: 260 to 815 in nine flows of three motors (start, peak and end of the burn). Body: 80 to 105 above Mach 1 in fourteen flows, 214 to 352 below it in six
-ITERATIONS = {("nozzle", False): 230, ("nozzle", True): 260, ("nozzle_plume", False): 380, ("nozzle_plume", True): 430, ("port", False): 480, ("body", False): 92}
+# per root of the number of cells. Turbulent plume: 218 with 6,000 cells, 616 with 25,000. Port: 260 to 815 in nine flows of three motors (start, peak and end of the burn). Body: 80 to 105 above Mach 1 in fourteen flows, 214 to 352 below it in six
+ITERATIONS = {("nozzle", False): 230, ("nozzle", True): 260, ("nozzle_plume", False): 380, ("nozzle_plume", True): 430, ("nozzle", "turbulent"): 240, ("nozzle_plume", "turbulent"): 420, ("port", False): 480, ("body", False): 92}
 BODY_BELOW_MACH_1 = 270
 
 
@@ -237,7 +237,7 @@ def rate(sc: Any, body: dict) -> dict:
     for v, k in ((ms, "ms_per_iteration"), (cells, "cells")):
         if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) or v <= 0:
             raise RouteError("BAD_VALUE", f"{k} must be a positive number", field=k)
-    if model not in ("euler", "laminar") or not a["name"]:
+    if model not in ("euler", "laminar", "turbulent") or not a["name"]:
         raise RouteError("BAD_VALUE", "name the adapter and the model", field="model")
     keep(sc, a["name"], int(cells), str(model), body["watch"] if body.get("watch") in ("port", "body") else body.get("plume") is True, float(ms))
     return {"kept": True, "rows": len(rates(sc)[a["name"]])}
@@ -302,7 +302,7 @@ def estimate(sc: Any, body: dict) -> dict:
     out["time_points"], each, its = len(runs), runs[0], sum(runs)
     s = speed(rates(sc).get(a["name"], []), c.mesh.cells, model, kind_of(c)) if a["name"] else None
     out["time"] = {"iterations": its, "each": each, "ms_per_iteration": s["ms"] if s else None, "measured_near": bool(s and s["near"]), "seconds": its * s["ms"] / 1000 if s else None,
-                   "low_s": its * s["ms"] / 1000 / SPREAD if s else None, "high_s": its * s["ms"] / 1000 * SPREAD if s else None, "cpu_seconds": its * CPU_MS_PER_CELL * c.mesh.cells / 1000 * (1.6 if c.laminar else 1.0)}
+                   "low_s": its * s["ms"] / 1000 / SPREAD if s else None, "high_s": its * s["ms"] / 1000 * SPREAD if s else None, "cpu_seconds": its * CPU_MS_PER_CELL * c.mesh.cells / 1000 * (2.4 if c.turbulent else 1.6 if c.laminar else 1.0)}
     return out
 
 
@@ -390,6 +390,10 @@ def received(sc: Any, raw: bytes) -> tuple[dict, str, dict, Any, list, dict]:
     c = got["case"]
     if U.size != c.U0.size or not len(hist):
         raise RouteError("BAD_FIELD", f"the finished flow has {U.size // 4:,} cells, its case {c.U0.size // 4:,}", fix="start the run again", field="field")
+    if c.turbulent:
+        if "nu" not in a or a["nu"].size != c.mesh.blank.size:
+            raise RouteError("BAD_FIELD", "the finished flow comes without its turbulence", fix="start the run again", field="field")
+        got["nu"] = a["nu"]
     solver = {"id": "webgpu", "name": "graphics card, 32-bit", "adapter": str(head.get("adapter") or "WebGPU adapter")[:160], "seconds": number(head.get("seconds")), "ms_per_iteration": number(head.get("ms_per_iteration")) or None,
               "bytes": int(number(head.get("bytes"))) or None}
     return head, key, got, U, hist.tolist(), solver
@@ -403,7 +407,7 @@ def finish(sc: Any, raw: bytes) -> dict:
     from . import t29
     head, key, got, U, hist, solver = received(sc, raw)
     c, stopped = got["case"], bool(head.get("stopped"))
-    done = t29.finished(got, U, hist, stopped, solver) if got["inputs"].geometry_source == "design" else {"case": c, "conditions": got["conditions"], "U": U, "history": hist, "stopped": stopped, "solver": solver, "frames": got["frames"]}
+    done = t29.finished(got, U, hist, stopped, solver) if got["inputs"].geometry_source == "design" else {"case": c, "conditions": got["conditions"], "U": U, "nu": got.get("nu"), "history": hist, "stopped": stopped, "solver": solver, "frames": got["frames"]}
 
     class Finished:
         """What the module's solver finds instead of a field it has to work out."""
@@ -447,12 +451,12 @@ def flow(sc: Any):
         return hit[1], values
 
 
-def _name(q: dict) -> str:
-    from ..cfd_host import post
+def _name(sc: Any, q: dict) -> str:
     name = q.get("name") or "mach"
     name = name[0] if isinstance(name, list) else name
-    if name not in post.FIELDS:
-        raise RouteError("UNKNOWN_FIELD", f"there is no quantity {str(name)[:40]!r}", fix="one of " + ", ".join(post.FIELDS), field="name")
+    names = flow(sc)[0].names
+    if name not in names:
+        raise RouteError("UNKNOWN_FIELD", f"there is no quantity {str(name)[:40]!r}", fix="one of " + ", ".join(names), field="name")
     return name
 
 
@@ -460,9 +464,9 @@ def field(sc: Any, q: dict) -> bytes:
     from ..cfd_host import case as C
     from ..cfd_host import post
     f, v = flow(sc)
-    name = _name(q)
+    name = _name(sc, q)
     a = f.field(name).astype("<f4")
-    label, unit, scale = post.FIELDS[name]
+    label, unit, scale = post.EVERY[name]
     return C.pack({"name": name, "label": label, "unit": unit, "scale": scale, "rows": a.shape[0], "columns": a.shape[1], "range": v["ranges"][name]}, {"q": np.where(np.isfinite(a), a, 0.0)})
 
 
@@ -480,7 +484,6 @@ def probe(sc: Any, body: dict) -> dict:
 
 
 def line(sc: Any, body: dict) -> dict:
-    from ..cfd_host import post
     from .t31_frames import at
     a, b = _place(body.get("from"), "from"), _place(body.get("to"), "to")
     if math.hypot(b[0] - a[0], b[1] - a[1]) <= 0:
@@ -491,7 +494,7 @@ def line(sc: Any, body: dict) -> dict:
     out = at(sc, flow(sc)[0], body.get("frame")).line(a, b, n)
     if not body.get("save"):
         return out
-    names = list(post.FIELDS)
+    names = list(out["fields"])
     rows = [",".join(["distance_m", "x_m", "r_m", *names])]
     for k in range(n):
         rows.append(",".join([f"{out['distance_m'][k]:.9g}", f"{out['x_m'][k]:.9g}", f"{out['r_m'][k]:.9g}", *("" if out["fields"][f][k] is None else f"{out['fields'][f][k]:.9g}" for f in names)]))
@@ -531,15 +534,15 @@ def vtk(sc: Any, body: dict) -> dict:
     if k is not None:                                                            # T31: one picture of a sudden start
         f, a = t31_frames.at(sc, f, k), t31_frames.shown(sc)
         v = {**v, "convergence": {**v["convergence"], "iterations": a["iterations"][k], "words": f"{a['times_s'][k] * 1000:.4g} ms after the start"}}
-    return {**_save(sc, _file(sc, "flow field", ".vtk"), V.dumps(f, V.title(v, str(sc.app_info.get("name") or "")))), "cells": v["mesh"]["cells"], "fields": len(V.CELL_FIELDS) + 1}
+    return {**_save(sc, _file(sc, "flow field", ".vtk"), V.dumps(f, V.title(v, str(sc.app_info.get("name") or "")))), "cells": v["mesh"]["cells"], "fields": len(V.fields_of(f)) + 1}
 
 
 def picture(sc: Any, raw: bytes, q: dict) -> dict:
     from ..cfd_host import post
     if not raw.startswith(b"\x89PNG\r\n\x1a\n"):
         raise RouteError("NOT_A_PNG", "the picture is not a PNG", field="picture")
-    name = _name(q)
-    return _save(sc, _file(sc, f"flow field {re.sub(' *[(].*', '', post.FIELDS[name][0]).lower()}", ".png"), raw)
+    name = _name(sc, q)
+    return _save(sc, _file(sc, f"flow field {re.sub(' *[(].*', '', post.EVERY[name][0]).lower()}", ".png"), raw)
 
 
 # ----------------------------------------------------------------------------- routing

@@ -22,7 +22,7 @@ let failed = 0;
 device.addEventListener?.("uncapturederror", (e) => { failed++; console.error(`WebGPU: ${e.error.message}`); });
 for (const file of process.argv.slice(2)) {
   const { head, arrays } = unpack(new Uint8Array(readFileSync(file)).buffer), run = head.run || {};
-  const solver = await FlowSolver.create(device, code, head, arrays), history = [], thrust = [];
+  const solver = await FlowSolver.create(device, code, head, arrays), history = [];
   const monitor = run.iterations || solver.unsteady ? null : new Monitor({ max_iterations: run.cap, orders: run.orders });
   if (run.timing) {
     const ms = await timing(solver);
@@ -35,7 +35,7 @@ for (const file of process.argv.slice(2)) {
     on: (s) => { history.push([s.iteration, s.residual, s.thrust, s.mach, s.mass_in, s.mass_out, s.residual_nozzle, s.time]); } });
   const U = await solver.state();
   writeFileSync(`${file}.out`, new Uint8Array(pack({ adapter: adapterName, verdict: got.verdict, at: solver.iterations, seconds: got.seconds, ms_per_iteration: got.ms_per_iteration, bytes: solver.bytes,
-    fallen: monitor ? monitor.fallen : null, time: solver.time, history }, { U })));
+    fallen: monitor ? monitor.fallen : null, time: solver.time, history }, { U, ...(solver.turbulent ? { nu: await solver.turbulence() } : {}) })));
   console.log(`${head.name}: ${head.cells} cells, ${solver.iterations} iterations, ${got.verdict}${monitor ? ` ${monitor.fallen.toFixed(2)} orders` : ""}, ${got.seconds.toFixed(1)} s, ${got.ms_per_iteration.toFixed(3)} ms per iteration`);
   solver.destroy();
 }

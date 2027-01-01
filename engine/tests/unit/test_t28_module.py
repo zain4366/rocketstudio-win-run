@@ -17,7 +17,7 @@ def test_the_defaults_are_the_plans():
     assert cm.CfdInputs(**d).wanted_cells == 100_000 and cm.CfdInputs(mesh="coarse").wanted_cells == 25_000 and cm.CfdInputs(mesh="fine").wanted_cells == 200_000
 
 
-@pytest.mark.parametrize("bad", [{"mesh": "custom"}, {"chamber": "own"}, {"ambient": "altitude"}, {"ambient": "own"}, {"gas": "own"}, {"cells": 1000}, {"max_iterations": 300_000}, {"orders": 3.0}, {"model": "turbulent"}, {"unknown": 1}])
+@pytest.mark.parametrize("bad", [{"mesh": "custom"}, {"chamber": "own"}, {"ambient": "altitude"}, {"ambient": "own"}, {"gas": "own"}, {"cells": 1000}, {"max_iterations": 300_000}, {"orders": 3.0}, {"model": "rans"}, {"model": "turbulent", "start": "sudden"}, {"unknown": 1}])
 def test_a_choice_without_its_value_or_out_of_range_is_refused(bad):
     with pytest.raises(ValidationError):
         cm.CfdInputs(**bad)

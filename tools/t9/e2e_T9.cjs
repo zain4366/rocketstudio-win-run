@@ -70,6 +70,9 @@ async function getPage(pw) {
   return { page, close: () => browser.close() };
 }
 
+// T32a compared KNSB's and KNDX's burn-rate tables with their source; the badge on them belongs only to a record that still has unchecked ranges
+const RANGES_CHECKED = JSON.parse(fs.readFileSync(require("path").join(__dirname, "..", "..", "data", "propellants", "burn_rates.json"), "utf8")).burn_rates.find((r) => r.id === "KNSB (Nakka)").ranges.every((r) => r.verified === true);
+
 // The test motor: the page's own example (two BATES segments) plus a finocyl segment (its fronts
 // come from the fast-marching map), a case with bolt retention and an entered gas viscosity, so
 // every "not checked at source" item of T8 is present (burn-rate ranges, erosive screening,
@@ -207,7 +210,7 @@ async function run(page) {
   }, solidPg);
   cov("UX-SM1", "one card per segment, each with a live cross-section showing its port", sm1.cards === MOTOR.segments.length && sm1.svgs.every(Boolean) && sm1.ports.every((n) => n >= 1), sm1);
   cov("UX-SM1", "mode control: grain definition or sizing", sm1.mode.length === 2 && sm1.mode[0][1] === "true", sm1.mode);
-  cov("UX-SM1", "burn-rate record with ranges not checked at source carries the badge on Define", sm1.badge);
+  cov("UX-SM1", "a burn-rate record carries the badge on Define while it has ranges not checked at source, and only then", sm1.badge === !RANGES_CHECKED);
   // typed dimension -> cross-section preview (< 50 ms; verify_T9 P2), through the real input and the sidecar parser
   const previewMs = [];
   for (let k = 0; k < 7; k++) {
@@ -275,7 +278,7 @@ async function run(page) {
   // ------------------------------------------------------------------ UX-SM3 Review
   const rv = await ev((sel) => {
     const root = document.querySelector(sel);
-    const kpis = [...root.querySelectorAll('.sheet[data-tab="Review"] .kpi')];
+    const kpis = [...root.querySelectorAll('.sheet[data-tab="Review"] .kpi')].filter((k) => !k.closest("#solid-igniter"));          // the motor's own; the igniter card (T32a) says "estimate" in its banner
     const plots = [...root.querySelectorAll('.sheet[data-tab="Review"] figure.plot')];
     const view = window.__rs.shell.pages.get("solid").test.review.view;
     return {
@@ -324,10 +327,10 @@ async function run(page) {
       await page.keyboard.press("Escape");
       await sleep(300);
     }
-    R.badges.unverified[item] = { badge_shown: shown, popover_opens: pop.opens, says_not_verified: pop.says };
+    R.badges.unverified[item] = { badge_shown: shown, popover_opens: pop.opens, says_not_verified: pop.says, ...(item === "burn-rate ranges" && RANGES_CHECKED ? { checked_at_source: true } : {}) };
   }
   cov("UX-SM3", "each item not checked at source has a badge that opens the credibility popover",
-    Object.values(R.badges.unverified).every((u) => u.badge_shown && u.popover_opens && u.says_not_verified), R.badges.unverified);
+    Object.values(R.badges.unverified).every((u) => (u.checked_at_source ? !u.badge_shown : u.badge_shown && u.popover_opens && u.says_not_verified)), R.badges.unverified);
   await shot("solid", "Review", "dark");
 
   // ------------------------------------------------------------------ UX-SM4 Burnback

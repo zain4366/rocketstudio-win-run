@@ -53,7 +53,7 @@ def test_every_file_format_of_a_design(tmp_path):
     try:
         assert req(port, "POST", "/v1/examples/open", {"id": "l1-generic-h"})[0] == 200
         fins = next(d["id"] for d in req(port, "GET", "/v1/design/drawings")[1]["drawings"] if d["kind"] == "fin")
-        first = {"obj": b"", "stl": b"", "svg": b"<", "dxf": b"", "pdf": b"%PDF-", "rkt": b"<", "cdx1": b"<"}
+        first = {"obj": b"", "stl": b"", "svg": b"<", "dxf": b"", "pdf": b"%PDF-", "rkt": b"<", "cdx1": b"<", "ork": b"PK"}
         for fmt, begins in first.items():
             st, x = req(port, "POST", "/v1/design/export", {"format": fmt, **({"drawings": [fins]} if fmt == "svg" else {})})
             assert st == 200, (fmt, x)

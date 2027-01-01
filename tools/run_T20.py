@@ -503,7 +503,9 @@ def export_checks(v: dict, inputs: dict) -> dict:
             worst = math.inf
     allt = list(texts.values()) + list(dx.values())
     heads = [t[:600].lower() for t in allt]
-    return {"eng": eng_checks(texts["eng"], it, v["hardware"]), "rse": rse_checks(texts["rse"], it),
+    used = [v["nominal"].get(k) for k in ("oxidizer_used_kg", "fuel_used_kg")]
+    hw = v["hardware"] if None in used else dict(v["hardware"], propellant_mass_kg=sum(used))       # T32a (ADR-037): the file's propellant is what burns
+    return {"eng": eng_checks(texts["eng"], it, hw), "rse": rse_checks(texts["rse"], it),
             "csv": {"columns_si": columns_si(csv), "rows": len(csv["t_s"]), "roundtrip_rel": rt,
                     "columns": sorted(csv)},
             "dxf": {"reread_max_m": worst, "entities": n_ent, "drawings": sorted(dx, reverse=True)},

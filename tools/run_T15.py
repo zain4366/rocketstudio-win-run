@@ -238,28 +238,6 @@ def m_margin_adapter() -> tuple[dict, dict]:
     return {"rows": mrows}, {"rows": arows}
 
 
-class _RocketPyMomentReference:
-    """Diagnostic for FR-T15-01, measurement only (never shipped, never gated): while the motor burns, the 3-DOF takes its pitch
-    moments about the point RocketPy 1.13.0's u_dot_generalized effectively uses, the CG mirrored through the dry CG
-    (2 x_dryCG - x_CG). The shipped 3-DOF uses the true CG."""
-
-    def __enter__(self):
-        from rocketstudio.flight import fast3dof as F
-        self.F, self.orig = F, F._cg_inertia
-
-        def mirrored(P, t):
-            x, i = self.orig(P, t)
-            if getattr(P, "vm", False) and t < P.t_burn:
-                return 2.0 * P.x_cdm - x, i
-            return x, i
-        F._cg_inertia = mirrored
-        return self
-
-    def __exit__(self, *exc):
-        self.F._cg_inertia = self.orig
-        return False
-
-
 def m_ballistic() -> dict:
     rows = []
     for cid in REBUILT:
@@ -267,20 +245,12 @@ def m_ballistic() -> dict:
         v = _solve(p, {**p.modules["flight"].inputs, "failure": {"enabled": True, "modes": ["no_parachute"]}})
         m = v["failure"]["modes"][0]
         a, b = m["6dof"]["impact_m"], m["3dof"]["impact_m"]
-        with _RocketPyMomentReference():
-            case_r, p_r = _rebuilt_project(cid)
-            v_r = _solve(p_r, {**p_r.modules["flight"].inputs, "failure": {"enabled": True, "modes": ["no_parachute"]}})
-        ref = v_r["failure"]["modes"][0]["3dof"]["impact_m"]
         rng = math.hypot(*a)
         rows.append({"case": cid, "impact_6dof_m": a, "impact_3dof_m": b, "distance_6dof_m": rng, "point_error_m": math.hypot(a[0] - b[0], a[1] - b[1]),
                      "rel": math.hypot(a[0] - b[0], a[1] - b[1]) / rng if rng > 0 else None, "apogee_6dof_m": m["6dof"]["apogee_agl_m"],
                      "apogee_3dof_m": m["3dof"]["apogee_agl_m"], "impact_speed_6dof": m["6dof"]["impact_speed_m_s"],
-                     "impact_speed_3dof": m["3dof"]["impact_speed_m_s"],
-                     # FR-T15-01 diagnostic (reported, not gated): our 3-DOF with RocketPy 1.13.0's burn-phase moment reference
-                     "impact_3dof_ref_m": ref, "rel_ref": math.hypot(a[0] - ref[0], a[1] - ref[1]) / rng if rng > 0 else None})
-    return {"rows": rows, "definition": "distance between the impact points / the 6-DOF impact distance from the pad",
-            "diagnostic": "impact_3dof_ref_m: FR-T15-01, our 3-DOF with the burn-phase pitch moments about RocketPy 1.13.0's "
-                          "reference (the CG mirrored through the dry CG); not gated"}
+                     "impact_speed_3dof": m["3dof"]["impact_speed_m_s"]})
+    return {"rows": rows, "definition": "distance between the impact points / the 6-DOF impact distance from the pad"}
 
 
 def m_events() -> dict:
@@ -674,15 +644,12 @@ def stage_report() -> int:
         lines += ["", f"Bella Lui vs measured: ours {m['ours_m']:.2f} m vs {m['measured_m']} m measured: {m['rel'] * 100:+.2f} % (reference 2 %; "
                   f"RocketPy's own {m['rocketpy_own_m']:.2f} m)."]
     lines += ["", "## Ballistic impact, 6-DOF vs our 3-DOF (<= 5 % of the impact distance)", "",
-              "| Case | 6-DOF impact (m) | 3-DOF impact (m) | Apart (m) | Of the distance | Diagnostic: 3-DOF with RocketPy's burn-phase moment reference |",
-              "|---|---|---|---|---|---|"]
+              "| Case | 6-DOF impact (m) | 3-DOF impact (m) | Apart (m) | Of the distance |", "|---|---|---|---|---|"]
     for r in (eng.get("ballistic") or {}).get("rows") or []:
-        ref = r.get("impact_3dof_ref_m")
-        diag = f"({ref[0]:.0f}, {ref[1]:.0f}): {r['rel_ref'] * 100:.2f} %" if ref and r.get("rel_ref") is not None else "—"
         lines.append(f"| {r['case']} | ({r['impact_6dof_m'][0]:.0f}, {r['impact_6dof_m'][1]:.0f}) | ({r['impact_3dof_m'][0]:.0f}, {r['impact_3dof_m'][1]:.0f}) | "
-                     f"{r['point_error_m']:.1f} | {r['rel'] * 100:.1f} % | {diag} |")
-    lines += ["", "B1 is gated on the shipped 3-DOF (FR-T15-01, results/T15/failure_reports.md). The diagnostic column is not gated: it shows "
-              "that the whole gap is RocketPy 1.13.0's burn-phase moment reference (the CG mirrored through the dry CG)."]
+                     f"{r['point_error_m']:.1f} | {r['rel'] * 100:.1f} % |")
+    lines += ["", "FR-T15-01 (results/T15/failure_reports.md) is closed since T32a: RocketPy 1.14.0 corrected the point the moments are taken about while the motor "
+              "burns, and ADR-037 decision 9 names three corrections of our 3-DOF."]
     lines += ["", "## Static margin, ours vs RocketPy (<= 0.1 cal)", "", "| Rocket | Ours (cal) | RocketPy (cal) | Difference |", "|---|---|---|---|"]
     for r in (eng.get("margin") or {}).get("rows") or []:
         lines.append(f"| {r['name']} | {r['ours_cal']:.3f} | {r['rocketpy_cal']:.3f} | {r['diff_cal']:+.3f} |")

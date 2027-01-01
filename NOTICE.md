@@ -29,7 +29,7 @@ file. `data/materials.json` is derived from its `generic_materials.orc`.
 | Component | Licence | Copyright holder (from its LICENSE) |
 |---|---|---|
 | NASA CEA (`cea`) | Apache-2.0 | United States Government as represented by the NASA Administrator |
-| RocketPy | MIT | Giovani Hidalgo Ceotto and RocketPy contributors |
+| RocketPy 1.14.0 | MIT | Giovani Hidalgo Ceotto and RocketPy contributors |
 | NumPy | BSD-3-Clause | NumPy Developers |
 | SciPy | BSD-3-Clause | Enthought, Inc.; SciPy Developers |
 | netCDF4-python | MIT | Jeffrey Whitaker |

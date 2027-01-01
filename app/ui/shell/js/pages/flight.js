@@ -123,7 +123,7 @@ export function flightPage(id, p) {
     const cfg = r && r.configuration;
     H.motor.replaceChildren(...[h("div.field", h("label.field-label", { for: "fl-config" }, "Motor configuration"), sel),
       cfg ? h("p.mono.small", { id: "fl-motor-name" }, `${(cfg.designations || []).join(" + ") || "—"}${cfg.class ? ` · class ${cfg.class}` : ""}`) : null,
-      h("p.muted.small", "From the project's solid motor, the motor library or a motor file: the motor configurations decide."),
+      h("p.muted.small", "An engine of this project, a motor of the library or a motor file: the motor configurations decide."),
       h("div.btn-row", h("button.btn", { type: "button", id: "fl-choose-motor", onclick: () => { location.hash = "#/designer"; } }, icon("rocket"), "Choose motor"),
         h("button.btn", { type: "button", onclick: () => { location.hash = "#/motor-library"; } }, icon("library"), "Motor Library"))].filter(Boolean));
   }

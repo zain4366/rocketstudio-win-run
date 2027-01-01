@@ -209,7 +209,7 @@ class ProjectSession:
                 p = p.model_copy(update={"settings": p.settings.model_copy(update={"logbook": None})})
             if not photos and "cfd" in p.results:                  # T28: nor the flow field itself, a megabyte that no solve reads
                 r = p.results["cfd"]
-                p = p.model_copy(update={"results": {**p.results, "cfd": r.model_copy(update={"values": {k: v for k, v in r.values.items() if k != "field"}})}})
+                p = p.model_copy(update={"results": {**p.results, "cfd": r.model_copy(update={"values": {k: v for k, v in r.values.items() if k not in ("field", "eddy")}})}})
             return project_file.dumps(p)
 
     # ------------------------------------------------------------------ files
@@ -444,7 +444,7 @@ class ProjectSession:
             return copy.deepcopy(new)
 
     # ------------------------------------------------------------------ T17 fly day
-    FLY_DAY_KEYS = ("card", "cert", "reports", "irec", "fmea", "packs", "arc", "charges")           # irec to packs: T25; the last two: T24a
+    FLY_DAY_KEYS = ("card", "cert", "reports", "irec", "fmea", "packs", "arc", "charges", "igniter")           # irec to packs: T25; arc, charges: T24a; igniter: T32a
 
     def fly_day(self) -> dict:
         """T17: the project's fly-day settings ({card, cert, reports}); {} when none are set."""

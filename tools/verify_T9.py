@@ -462,6 +462,11 @@ def g1(eng):
     return True, "throat is one project input; a change from either page marks solid, nozzle and the loss inputs stale; undo clears it"
 
 
+def rates_closed(text: str) -> bool:
+    """Rows 1 and 2 of docs/open_data_issues.md are closed: both burn-rate tables were compared with their source (T32a)."""
+    return all(re.search(rf"^\| {n} \|[^|]*\*\*closed \d{{4}}-\d\d-\d\d \(T\w+\)\*\*", text, re.M) for n in (1, 2))
+
+
 def e1(eng):
     ok, why = need(eng, ENGINE_SOURCE, "labels")
     if not ok:
@@ -474,12 +479,14 @@ def e1(eng):
             probs.append(f"{name} view: badge {x.get('badge')!r}, thermo source {str(x.get('thermo_source'))[:40]!r}")
     un = {u.get("item"): u for u in v.get("unverified") or []}
     for item in ("burn-rate ranges", "erosive screening", "retention screening"):
+        if item == "burn-rate ranges" and item not in un and rates_closed((ROOT / "docs" / "open_data_issues.md").read_text(encoding="utf-8")):
+            continue                                         # checked at the source since T32a: nothing to mark
         u = un.get(item) or {}
         if u.get("verified") is not False or u.get("shown_as_verified") is not False or len(str(u.get("note", ""))) < 12:
             probs.append(f"{item}: {u}")
     if probs:
         return False, "; ".join(probs[:4])
-    return True, "review, burnback and nozzle views: ESTIMATE with the thermo source named; 3 unverified items arrive as not verified"
+    return True, f"review, burnback and nozzle views: ESTIMATE with the thermo source named; {len(un)} unverified items arrive as not verified"
 
 
 def x1(eng):
@@ -671,6 +678,8 @@ def b1(ui):
         probs.append("a VERIFIED badge is shown on a motor result")
     for item in ("burn-rate ranges", "erosive screening", "retention screening"):
         u = (b.get("unverified") or {}).get(item) or {}
+        if item == "burn-rate ranges" and u.get("checked_at_source") is True and u.get("badge_shown") is False:
+            continue                                                                                   # T32a: the record's ranges have been compared with the page, so no badge is right
         if not (u.get("badge_shown") is True and u.get("popover_opens") is True and u.get("says_not_verified") is True):
             probs.append(f"{item}: {u}")
     if probs:
@@ -737,8 +746,9 @@ def open_issue_problems(root: Path) -> list[str]:
     try:
         br = json.loads((root / "data/propellants/burn_rates.json").read_text(encoding="utf-8"))
         flat = json.dumps(br)
-        if '"verified": false' not in flat:
-            probs.append("burn_rates.json no longer marks unchecked ranges verified: false")
+        closed = rates_closed(text)
+        if ('"verified": false' not in flat) != closed:
+            probs.append("burn_rates.json says every range is checked, but rows 1 and 2 are open" if not closed else "rows 1 and 2 are closed, but burn_rates.json still has verified: false")
     except (OSError, ValueError) as exc:
         probs.append(f"burn_rates.json unreadable: {exc}")
     try:
@@ -754,7 +764,7 @@ def o1(root: Path = ROOT):
     probs = open_issue_problems(root)
     if probs:
         return False, "; ".join(probs[:4])
-    return True, f"{len(OPEN_ISSUES)} open data issues listed in docs/open_data_issues.md; data files still say verified: false"
+    return True, f"{len(OPEN_ISSUES)} data issues listed in docs/open_data_issues.md, open or closed as the data files say"
 
 
 def adr_problems(root: Path) -> list[str]:

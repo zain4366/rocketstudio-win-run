@@ -81,14 +81,15 @@ _TRACE: dict[str, Any] = {}
 
 def op_run(args: dict, emit: Any) -> dict:
     """In the engine process: one test. The readings of the last flight are kept, so a second test starts at once."""
-    from ..bench import runner, settings, trace
+    from ..bench import loop, runner, settings, trace
     inp = settings.BenchInputs.model_validate(args["inputs"])
     if inp.connection == "port" and args.get("word") is not True:
         raise trace.BenchError(*NOT_CONFIRMED)
     if _TRACE.get("key") != args["key"]:
         _TRACE.clear()
-        _TRACE.update(trace=trace.of_flight(str(args["document"]), inp), key=args["key"])
-    return runner.run(_TRACE["trace"], inp, args.get("port"), emit, Path(args["cancel_file"]).exists)
+        _TRACE.update(trace=(loop.prepare if inp.board_flies else trace.of_flight)(str(args["document"]), inp), key=args["key"])
+    flight = loop.BoardFlight(_TRACE["trace"], inp, settings.rules_of(inp, _TRACE["trace"].trace.planned)) if inp.board_flies else None         # T32a: what this test's board makes of it
+    return runner.run(flight.trace if flight else _TRACE["trace"], inp, args.get("port"), emit, Path(args["cancel_file"]).exists, flight)
 
 
 # ----------------------------------------------------------------------------- the job
@@ -122,8 +123,8 @@ def _busy(sc: Any) -> bool:
 def _trace_key(inputs: dict, flight_hash: str, avionics: Any) -> str:
     """What the readings depend on."""
     import hashlib
-    own = {k: inputs.get(k) for k in ("pad_s", "stop", "stop_after_s")}
-    ends = [[r.get("event"), r.get("on", True), r.get("late_s")] for r in inputs["rules"]] if inputs.get("rules") is not None and inputs.get("stop", "after_last") == "after_last" else None
+    own = {k: inputs.get(k) for k in ("pad_s", "stop", "stop_after_s")} if not inputs.get("board_flies") else {"pad_s": inputs.get("pad_s"), "board_flies": True}
+    ends = [[r.get("event"), r.get("on", True), r.get("late_s")] for r in inputs["rules"]] if inputs.get("rules") is not None and inputs.get("stop", "after_last") == "after_last" and not inputs.get("board_flies") else None
     return hashlib.sha256(json.dumps([own, ends, flight_hash, avionics], sort_keys=True, default=str).encode()).hexdigest()
 
 
@@ -301,6 +302,12 @@ def _credibility() -> dict:
     return cr.CredibilityRecord(method_id="flight.bench", badge=cr.ESTIMATE, reference="the stream read back by independent receivers (verify_T30a C1, C2); the sensors are models").model_dump(mode="json")
 
 
+def _chutes(v: dict | None, events: list[dict]) -> list[tuple[str, str]]:
+    """(event, name) of each parachute that the planned flight opens."""
+    names = {d["id"]: d["name"] for d in (v or {}).get("deployments") or [] if d.get("id")}
+    return [(e["key"], names.get(e["device"]) or e["label"]) for e in events if e.get("device")]
+
+
 def state(sc: Any) -> dict:
     from ..bench import settings as S
     from ..bench import trace
@@ -313,7 +320,7 @@ def state(sc: Any) -> dict:
     rules = S.rules_of(inp, events)
     last = _here(sc)
     lv = getattr(sc, "bench_live", None)
-    return _clean({"why": _why_not(v, st), "inputs": {**b["inputs"], "rules": [_full(r) for r in rules]}, "own_rules": inp.rules is not None, "planned": events, "curve": trace.curve_of(v) if v else [],
+    return _clean({"why": _why_not(v, st), "inputs": {**b["inputs"], "rules": [_full(r) for r in rules]}, "own_rules": inp.rules is not None, "planned": events, "unheard": [n for k, n in _chutes(v, events) if not any(r.on and r.event == k for r in rules)], "curve": trace.curve_of(v) if v else [],
                    "end_s": S.end_of(inp, events, rules) if events else None, "preview": preview(sc, inp), "choices": _catalogue(), "credibility": _credibility(), "tests": [_short(t, now) for t in b["tests"]],
                    "last": _short({k: x for k, x in last.items() if k != "log"}, now) if last else None, "kept": bool(last) and any(t["id"] == last["id"] for t in b["tests"]),
                    "job": {"job_id": lv.job_id} if _busy(sc) else None})
@@ -466,7 +473,7 @@ def _last(sc: Any) -> dict:
     return v
 
 
-KEPT = ("id", "time", "state", "connection", "player", "format", "lines", "lines_of_the_trace", "samples", "rate_hz", "from_s", "until_s", "timing", "events", "summary", "echo", "flight")
+KEPT = ("id", "time", "state", "connection", "player", "format", "lines", "lines_of_the_trace", "samples", "rate_hz", "from_s", "until_s", "timing", "events", "summary", "echo", "flight", "flown")
 
 
 def keep(sc: Any, body: dict) -> dict:
@@ -477,7 +484,9 @@ def keep(sc: Any, body: dict) -> dict:
         raise RouteError("ALREADY_KEPT", "this test is in the project already", field="id", status=409)
     if len(b["tests"]) >= S.TESTS_KEPT:
         raise RouteError("FULL", f"the project keeps {S.TESTS_KEPT} tests", "", "remove one first", status=409)
-    test = {"name": r.name.strip() or f"Test {len(b['tests']) + 1}", **{k: copy.deepcopy(v.get(k)) for k in KEPT}}
+    test = {"name": r.name.strip() or f"Test {len(b['tests']) + 1}", **{k: copy.deepcopy(v.get(k)) for k in KEPT if k != "flown" or k in v}}
+    if "flown" in test:
+        test["flown"]["curve"] = []                                              # the plot of a kept test is the planned one
     _store(sc, b["inputs"], [*b["tests"], test])
     return state(sc)
 

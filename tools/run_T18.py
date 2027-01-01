@@ -540,10 +540,8 @@ def stage_report() -> int:
         for label, run in up["runs"].items():
             got = run.get("error") or ", ".join(f"{x['case']} {100 * x['rel']:.2f} %" for x in run.get("rows") or [] if x.get("rel") is not None)
             lines.append(f"  {label}: {str(got)[:160]}")
-    lines += ["", "Known failures carried: FR-T15-01 (verify_T15 B1 fails as written, owner's decision 2026-11-18) and FR-T17-01",
-              "(verify_T17 S2, the owner's timed Simple-mode test not recorded, owner's decision 2026-11-27). run_T18's verify stage",
-              "accepts exactly those two (logs/known_failures.json) and nothing else; no check is changed or skipped. G2 decides",
-              "whether this version ships with them (listed in the release notes; FR-T15-01 also on the validation page) or waits."]
+    lines += ["", "Known failure carried: FR-T17-01 (verify_T17 S2, the owner's timed Simple-mode test not recorded, owner's decision 2026-11-27).",
+              "FR-T15-01 (verify_T15 B1) is closed since T32a (ADR-037). No check is changed or skipped."]
     (OUT / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     offline_note(cap, tour)
     say(f"metrics.json and summary.md written ({sum(1 for r in rows if r['pass'])} of {len(rows)} checks pass)")
@@ -582,6 +580,7 @@ def offline_note(cap: dict, tour: dict) -> None:
 # fixes it with four edits; no release has it (RocketPy 1.13.0, 22 Jul 2026, is the latest on PyPI, checked 2026-11-28).
 # This stage measures verify_T15 B1 with those edits applied to a temporary COPY of the installed RocketPy: measurement only,
 # never gated, never shipped; the app and every check keep the pinned RocketPy 1.13.0 unmodified (ADR-006).
+# Since T32a the pin is 1.14.0, which has the correction: the stage finds nothing to apply and says so.
 RP_ISSUE = "https://github.com/RocketPy-Team/RocketPy/issues/1186"
 RP_PR = "https://github.com/RocketPy-Team/RocketPy/pull/1196"
 RP_PR1196_EDITS = [

@@ -127,7 +127,7 @@ PLOT_FPS_MIN = 30.0             # PLAN 8.11: 10k-point plots >= 30 fps
 PLOT_POINTS_MIN = 10000
 SHOTS_MIN = 10
 UX_IDS = ("UX-F1", "UX-F2", "UX-F3", "UX-F4", "UX-F8", "UX-MP1", "FLT-09", "FLT-10", "FLT-11", "FLT-15", "FLT-17", "FLT-18", "SET-04")
-ROCKETPY_VERSION = "1.13.0"
+ROCKETPY_VERSION = "1.14.0"          # the pin of engine/requirements.txt; 1.13.0 until T32a (ADR-037)
 SOURCE = "laptop"
 UI_SOURCE = "webview2"
 RUN_HINT = "laptop: tools\\run_T15.ps1 -Stage all"

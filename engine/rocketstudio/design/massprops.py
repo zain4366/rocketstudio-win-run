@@ -478,7 +478,7 @@ def _fin(c: dict, at, ang: float, parent, pl: Place, info: dict) -> Rigid:
     th = c["thickness_m"]
     pf = fin_planform(c)
     kappa = (c.get("airfoil") or {}).get("kappa") if isinstance(c.get("airfoil"), dict) else None
-    vol = finmod.section_volume(pf, th, c["cross_section"], kappa)
+    vol = finmod.section_volume(pf, th, c["cross_section"], kappa, finmod.bevel_of(c))
     parts = []                                           # (mass, planform) in fin-local coordinates
     if pf.area > 0:
         parts.append((rho * vol, pf))

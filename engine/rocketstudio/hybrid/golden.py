@@ -4,7 +4,7 @@
   hybrid_mass_conservation       V-HYB-02  four feeds, mass bookkeeping (<= 0.1 %)
   hybrid_n2o_saturation          V-HYB-03  CoolProp vs NIST WebBook (<= 0.1 %), table vs direct (<= 1e-4)
   hybrid_dyer_injector           V-HYB-04  Dyer vs Waxman et al. 2013 Fig. 11 (<= 10 % per two-phase point)
-  hybrid_blowdown_test           V-HYB-05  equilibrium tank vs Zilliac and Karabeyoglu test 1 (<= 10 %)
+  hybrid_blowdown_test           V-HYB-05  emptying tank, liquid and vapour apart, vs Zilliac and Karabeyoglu test 1 (<= 10 %)
   hybrid_law_library             V-HYB-06  library records vs the transcribed tables
   hybrid_grid_interpolation      V-HYB-07  grid vs direct NASA CEA (<= 0.2 %)
 A case whose reference is not digitised yet fails with "reference pending" (never passes on missing data).
@@ -194,9 +194,9 @@ def run_dyer(case: Case, ctx: dict) -> dict:
 
 # ----------------------------------------------------------------------------------- V-HYB-05
 
-def drain(inputs: Mapping[str, Any], dt: float = 0.001, t_max: float = 30.0) -> dict[str, Any]:
+def drain(inputs: Mapping[str, Any], dt: float = 0.001, t_max: float = 30.0, tank: Mapping[str, Any] | None = None) -> dict[str, Any]:
     """Self-pressurising tank into a prescribed downstream pressure (the test's chamber-pressure polynomial), RK4 with the
-    liquid run-out landed on; then vapour until the tank pressure meets the downstream pressure."""
+    liquid run-out landed on; then vapour until the tank pressure meets the downstream pressure. `tank`: what to add to the tank (its model)."""
     poly = inputs["chamber_pressure_poly_Pa"]
 
     def p_down(t: float) -> float:
@@ -209,16 +209,20 @@ def drain(inputs: Mapping[str, Any], dt: float = 0.001, t_max: float = 30.0) -> 
                                            "n2o_mass_kg": inputs["n2o_mass_kg"], "wall": {"mass_kg": inputs["tank_wall"]["mass_kg"],
                                                                                          "cp_J_kgK": inputs["tank_wall"]["cp_J_kgK"]}},
           "injector": {"cd": inputs["cd"], "area_m2": inputs["injector_area_m2"], "model": inputs["injector_model"]}}
-    feed = feeds_mod.BlowdownFeed(fd)
+    fd["tank"].update(tank or {})
+    feed = feeds_mod.make(fd)
     phase: dict[str, Any] = {}
     y = feed.init()
     t = 0.0
-    out = [{"t_s": 0.0, "p_tank_Pa": feed.tank(y).p}]
+    out = [{"t_s": 0.0, "p_tank_Pa": feed.state(y, phase, t)["p_tank_Pa"]}]
     runout = None
 
+    n = len(y)
+    y = y + [0.0, 0.0]                                                          # what has left: kg and J
+
     def f(t_, y_):
-        dl = feed.deliver(y_, p_down(t_), t_, phase)
-        return feed.derivs(y_, dl), dl
+        dl = feed.deliver(y_[:n], p_down(t_), t_, phase)
+        return feed.derivs(y_[:n], dl) + [dl.mdot, dl.mdot * dl.h_out], dl
 
     while t < t_max:
         d1, dl = f(t, y)
@@ -238,13 +242,13 @@ def drain(inputs: Mapping[str, Any], dt: float = 0.001, t_max: float = 30.0) -> 
         h = dt
         yn = stepped(h)
         if not phase.get("vapour"):
-            e0 = feed.events(y, phase)["liquid_runout"]
-            e1 = feed.events(yn, phase)["liquid_runout"]
+            e0 = feed.events(y[:n], phase)["liquid_runout"]
+            e1 = feed.events(yn[:n], phase)["liquid_runout"]
             if e0 > 0 >= e1:
                 lo, hi = 0.0, h
                 while hi - lo > 1e-7:
                     mid = 0.5 * (lo + hi)
-                    if feed.events(stepped(mid), phase)["liquid_runout"] <= 0:
+                    if feed.events(stepped(mid)[:n], phase)["liquid_runout"] <= 0:
                         hi = mid
                     else:
                         lo = mid
@@ -254,11 +258,11 @@ def drain(inputs: Mapping[str, Any], dt: float = 0.001, t_max: float = 30.0) -> 
                 runout = t + h
         t += h
         y = yn
-        st = feed.tank(y)
-        out.append({"t_s": t, "p_tank_Pa": st.p})
-        if st.p <= p_down(t) * 1.001:
+        st = feed.state(y[:n], phase, t)
+        out.append({"t_s": t, **{k: st[k] for k in ("p_tank_Pa", "T_tank_K", "T_vapour_K", "m_oxidizer_kg", "liquid_mass_kg") if k in st}})
+        if st["p_tank_Pa"] <= p_down(t) * 1.001:
             break
-    return {"series": out, "runout_s": runout, "p0_Pa": out[0]["p_tank_Pa"]}
+    return {"series": out, "runout_s": runout, "p0_Pa": out[0]["p_tank_Pa"], "feed": feed, "y": y[:n], "gone_kg": y[n], "gone_J": y[n + 1]}
 
 
 def _interp(series: list[dict], t: float) -> float:
@@ -269,14 +273,19 @@ def _interp(series: list[dict], t: float) -> float:
     return math.nan
 
 
-def blowdown_compare(case_data: Mapping[str, Any], dt: float = 0.001) -> dict[str, Any]:
-    r = drain(case_data["inputs"], dt)
+def blowdown_compare(case_data: Mapping[str, Any], dt: float = 0.001, tank: Mapping[str, Any] | None = None) -> dict[str, Any]:
+    """The test against the tank model the case names (`inputs.tank_model`), or against `tank`. The chamber pressure is a polynomial over the test's own time, so the run ends with the test."""
+    i = case_data["inputs"]
+    if tank is None and i.get("tank_model"):
+        tank = {"model": i["tank_model"], "inner_diameter_m": i["tank_inner_diameter_m"]}
+    r = drain(i, dt, tank=tank, **({"t_max": case_data["points"][-1]["t_s"] + 0.05} if tank else {}))
     pts = [{"t_s": p["t_s"], "p_meas_Pa": p["p_Pa"], "p_model_Pa": _interp(r["series"], p["t_s"]), "read_error_rel": p.get("read_error_rel")}
            for p in case_data["points"]]
     tb = case_data.get("burn_time") or {}
     return {"case": case_data["id"], "points": pts, "p0_measured_Pa": case_data["points"][0]["p_Pa"] if case_data["points"] else None,
             "p0_model_Pa": r["p0_Pa"], "burn_time": {"measured_s": tb.get("measured_s"), "model_s": r["runout_s"],
-                                                   "read_error_rel": tb.get("read_error_rel")}, "series": r["series"][::50]}
+                                                   "read_error_rel": tb.get("read_error_rel")}, "series": [{k: q[k] for k in ("t_s", "p_tank_Pa")} for q in r["series"][::50]],
+            "tank_model": (tank or {}).get("model") or "equilibrium"}
 
 
 def run_blowdown(case: Case, ctx: dict) -> dict:
@@ -378,7 +387,7 @@ def run_grid(case: Case, ctx: dict) -> dict:
 
 
 FIGURE_KINDS = {"hybrid_dyer_injector": "V-HYB-04", "hybrid_blowdown_test": "V-HYB-05"}
-OPEN_FAILURES = {"V-HYB-05": "FR-T19-02"}
+OPEN_FAILURES: dict[str, str] = {}              # a case that fails as written stays out of the harness under its failure report's name
 
 
 def _digitised(case_id: str) -> bool:
@@ -401,8 +410,7 @@ def register_golden(register) -> None:
     # no runner (verify_T5 is not failed by a reference that does not exist yet) and verify_T19 X1 and A1 fail on them
     if _digitised("V-HYB-04"):
         register("hybrid_dyer_injector", run_dyer)
-    # FR-T19-02 (ADR-019, decision A): the blowdown case fails as written (equilibrium tank vs a non-equilibrium test). While it is
-    # open the case stays out of the harness, so verify_T5 is not failed by it; run_T19 still measures it (verify_T19 B1, accepted
-    # with A1 as the known failure FR-T19-02). Remove the name from OPEN_FAILURES when the failure is cleared.
+    # FR-T19-02 (ADR-019, decision A) kept this case out of the harness while the tank was in equilibrium; the model with liquid and
+    # vapour apart passes it as written (T32a, ADR-037 decision 20)
     if _digitised("V-HYB-05") and "V-HYB-05" not in OPEN_FAILURES:
         register("hybrid_blowdown_test", run_blowdown)

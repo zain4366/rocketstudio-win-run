@@ -44,7 +44,7 @@ from .ui_routes import RouteError, export_save
 
 PROPOSALS_KEPT = 12
 MESH_KEYS_MAX = 5000
-FORMATS = ("obj", "stl", "stl_part", "stl_zip", "svg", "dxf", "pdf", "rkt", "cdx1")
+FORMATS = ("obj", "stl", "stl_part", "stl_zip", "svg", "dxf", "pdf", "rkt", "cdx1", "ork")
 
 
 class _M(BaseModel):
@@ -103,7 +103,7 @@ class PreviewReq(_M):
 
 
 class ExportReq(_M):
-    format: Literal["obj", "stl", "stl_part", "stl_zip", "svg", "dxf", "pdf", "rkt", "cdx1"]
+    format: Literal["obj", "stl", "stl_part", "stl_zip", "svg", "dxf", "pdf", "rkt", "cdx1", "ork"]
     ids: list[str] | None = Field(None, min_length=1, max_length=2000)                   # parts, for the mesh formats
     units: Literal["mm", "cm", "m", "in"] = "mm"
     nose_up: bool = False
@@ -389,7 +389,8 @@ def job_kinds(sc: Any) -> dict:
 def aid_apply(sc: Any, body: dict) -> dict:
     """The proposed rocket with its motor in the mount, in place of the project's: one undo step brings the old one back."""
     from ..motors.library import LibraryError
-    from ..motors.module import PROJECT_SOLID, MotorLibraryInputs
+    from ..motors import own
+    from ..motors.module import MotorLibraryInputs
     from . import t10, t13
     r = _parse(ApplyReq, body)
     st = _st(sc)
@@ -402,10 +403,10 @@ def aid_apply(sc: Any, body: dict) -> dict:
         rec = lib.get(p["motor_key"], pm)
     except LibraryError as exc:
         raise _err(exc, 404) from None
-    mk = PROJECT_SOLID if rec.get("origin") == "project" else re.sub(r"[^A-Za-z0-9_.:-]", "_", p["motor_key"])[:80]
+    mk = own.key_of(rec, re.sub(r"[^A-Za-z0-9_.:-]", "_", p["motor_key"])[:80])
     info = rec.get("delay_info") or {}
     delay = info["seconds"][len(info["seconds"]) // 2] if info.get("seconds") else ("plugged" if info.get("plugged") else None)
-    ml = {"motors": {} if mk == PROJECT_SOLID else {mk: t10._embed(rec)}, "active": "default",
+    ml = {"motors": {} if mk in own.MODULE_OF else {mk: t10._embed(rec)}, "active": "default",
           "configurations": [{"id": "default", "name": "Default", "stages": [{"name": "Stage 1", "mounts": [{"motor": mk, "count": 1, "ejection_delay": delay, "ignition_delay_s": 0.0, "name": p["mount_id"]}]}]}]}
     sc.session.set_many({"design": t13._stored(p["design"]), "motor_library": MotorLibraryInputs.model_validate(ml).model_dump(mode="json")})
     return t13.state(sc)
@@ -455,7 +456,7 @@ def export(sc: Any, body: dict) -> dict:
 
 def _file(sc: Any, r: ExportReq) -> dict:
     from ..design import build as B
-    from ..design import drawfiles, drawings, interchange, meshfiles, mounts, rasaero, rocksim
+    from ..design import drawfiles, drawings, interchange, meshfiles, mounts, ork_write, rasaero, rocksim
     from . import t13
     d = t13._design(sc)
     ml = t13._ml_values(sc)
@@ -476,9 +477,9 @@ def _file(sc: Any, r: ExportReq) -> dict:
         if f == "stl_zip":
             x = meshfiles.stl_zip(d)
             return {"filename": f"{stem} parts.zip", "base64": _b64(x["data"]), "notes": x["notes"], "files": x["files"]}
-        if f in ("rkt", "cdx1"):
-            x = rocksim.write(d) if f == "rkt" else rasaero.write(d, (mounts.link(d, ml)["motors"] if ml else None) or None)
-            return {"filename": f"{stem}.{'rkt' if f == 'rkt' else 'CDX1'}", "base64": _b64(x["data"]), "notes": [], "report": [{"text": ln["text"], "parts": ln["parts"]} for ln in x["report"]]}
+        if f in ("rkt", "cdx1", "ork"):
+            x = ork_write.write_project(d, ml) if f == "ork" else rocksim.write(d) if f == "rkt" else rasaero.write(d, (mounts.link(d, ml)["motors"] if ml else None) or None)
+            return {"filename": f"{stem}.{'CDX1' if f == 'cdx1' else f}", "base64": _b64(x["data"]), "notes": [], "report": [{"text": ln["text"], "parts": ln["parts"]} for ln in x["report"]]}
         ds = drawings.build(d, tuple(r.kinds) if r.kinds else None, r.drawings)
         one = f" {B.file_stem(ds[0]['title'])}" if len(ds) == 1 else ""
         if f == "svg":

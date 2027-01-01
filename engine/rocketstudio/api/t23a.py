@@ -205,8 +205,9 @@ def _library(sc: Any) -> tuple[Any, list[dict], dict]:
 def _solved_motors(sc: Any) -> dict | None:
     """The motor configurations as solved values, worked out here so that the page needs no solve; None when they cannot be."""
     from ..design import mounts
+    from . import t10
     try:
-        return mounts.solved_configurations(sc.session.inputs_of("motor_library") or {}, sc.session.result_values("solid"))
+        return mounts.solved_configurations(sc.session.inputs_of("motor_library") or {}, own=t10.own_values(sc))
     except Exception:  # noqa: BLE001 - e.g. the project's own motor is not solved yet: the finder's flight reports it
         return None
 
@@ -236,7 +237,7 @@ def _finder(sc: Any, r: FinderReq) -> dict:
 
 def _case_key(sc: Any, mount: dict) -> str:
     """What a flown row depends on: every input a flight reads, without the motor that is in this mount now (each row brings its own)."""
-    from ..motors.module import uses_solid
+    from ..motors import own
     ml = copy.deepcopy(sc.session.inputs_of("motor_library") or {})
     want = (sc.session.inputs_of("flight") or {}).get("configuration") or ml.get("active")
     conf = next((c for c in ml.get("configurations") or [] if c.get("id") == want), (ml.get("configurations") or [None])[0])
@@ -244,7 +245,8 @@ def _case_key(sc: Any, mount: dict) -> str:
               for si, s in enumerate((conf or {}).get("stages") or []) for m in s.get("mounts") or [] if (m.get("name") or mount["id"]) != mount["id"]]
     env = {k: v for k, v in (sc.session.inputs_of("environment") or {}).items()}
     return _digest([sc.session.inputs_of("design"), sc.session.inputs_of("aero"), env, sc.session.inputs_of("flight"), mount["id"], mount["count"], others,
-                    _digest(sc.session.result_values("solid")) if uses_solid(ml) and any(o[2] == "project:solid" for o in others) else None])
+                    [_digest([sc.session.result_values(own.MODULE_OF[k]), sc.session.inputs_of("hybrid") if k == own.HYBRID else None])
+                     for k in own.MODULE_OF if any(o[2] == k for o in others)] or None])
 
 
 def _motor_key(card: dict) -> str:
@@ -358,8 +360,7 @@ class UseReq(_M):
 
 def finder_use(sc: Any, body: dict) -> dict:
     """The motor into the active configuration, in every tube of the mount, with its recommended delay; one undo step."""
-    from ..motors import finder
-    from ..motors.module import PROJECT_SOLID
+    from ..motors import finder, own
     from . import t10
     r = _parse(UseReq, body)
     x = _finder(sc, FinderReq(mount=r.mount, longest_m=10.0, every_file=True))
@@ -376,9 +377,9 @@ def finder_use(sc: Any, body: dict) -> dict:
     if delay is None:
         secs = card["sold"]["seconds"]
         delay = "plugged" if card["sold"]["plugged"] and not secs else (secs[len(secs) // 2] if secs else None)
-    mk = PROJECT_SOLID if rec["origin"] == "project" else r.key
+    mk = own.key_of(rec, r.key)
     inputs, conf = _configuration(sc, x["mount"]["stage"])
-    if mk != PROJECT_SOLID:
+    if mk not in own.MODULE_OF:
         inputs.setdefault("motors", {})[mk] = t10._embed(rec)
     new = {"motor": mk, "count": x["mount"]["count"], "ejection_delay": delay, "ignition_delay_s": 0.0, "name": r.mount}
     at = finder._entry(conf, r.mount, x["only"])

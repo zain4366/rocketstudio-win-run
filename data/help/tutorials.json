@@ -7,12 +7,12 @@
    "steps": [
     {"page": "home", "text": "On Home, under Examples, open \"L1 certification rocket (H motor)\". It opens as a new, unsaved project with inputs only.", "controls": ["home-examples"], "keys": "Tab to the card, Enter"},
     {"page": "designer", "text": "The Rocket Designer shows the rocket to scale with its CG and CP. The stability margin is 3.06 calibers: more than the usual one to two, so shorter fins would do as well. The bar under the side view says where it sits against your limits in Settings > Safety checks.", "keys": "Alt+number of Rocket Designer"},
-    {"page": "flight", "text": "On Flight, check the launch site, the 1.83 m rail and the wind layers, then press Run flight. The apogee is about 754 m. The rocket leaves the rail with 22 m/s, more than the 15 m/s that are the usual guideline.", "controls": ["fl-rail-card", "fl-wind-card"], "keys": "Ctrl+Enter"},
+    {"page": "flight", "text": "On Flight, check the launch site, the 1.83 m rail and the wind layers, then press Run flight. The apogee is about 755 m. The rocket leaves the rail with 22 m/s, more than the 15 m/s that are the usual guideline.", "controls": ["fl-rail-card", "fl-wind-card"], "keys": "Ctrl+Enter"},
     {"page": "structures", "text": "On Structures & Recovery, Recovery tab: the single parachute opens at apogee. The rocket comes down with about 5.2 m/s; 4.5 to 6 m/s is usual for a rocket this size.", "controls": ["sr-dev-card"]},
     {"page": "certification", "text": "On Certification & Competition, choose your organisation and L1: the H motor is inside the L1 classes. Guidance only: check your organisation's current rules.", "controls": ["cert-org"]},
     {"page": "flight-card", "text": "On Flight Card, fill in your name and the site, then export the card as a PDF for the RSO.", "controls": ["fc-export"]}
    ],
-   "numbers": [{"path": "aero.margin_cal.launch", "says": 3.06, "digits": 2}, {"path": "flight.summary.apogee_agl_m", "says": 754, "digits": 0}, {"path": "flight.summary.rail_exit_speed_m_s", "says": 22, "digits": 0}, {"path": "flight.summary.main_descent_m_s", "says": 5.2, "digits": 1}]
+   "numbers": [{"path": "aero.margin_cal.launch", "says": 3.06, "digits": 2}, {"path": "flight.summary.apogee_agl_m", "says": 755, "digits": 0}, {"path": "flight.summary.rail_exit_speed_m_s", "says": 22, "digits": 0}, {"path": "flight.summary.main_descent_m_s", "says": 5.2, "digits": 1}]
   },
   {
    "id": "tut-l2", "example": "l2-generic-j", "title": "L2 rocket on a J motor with dual deployment",
@@ -20,24 +20,24 @@
    "steps": [
     {"page": "home", "text": "On Home, open the example \"L2 certification rocket (J motor, dual deployment)\".", "controls": ["home-examples"], "keys": "Tab, Enter"},
     {"page": "structures", "text": "On Structures & Recovery, Recovery tab: the drogue is set to open at apogee and the main at 200 m above the ground. Change the main altitude to 300 m and watch Flight turn Stale; undo with Ctrl+Z.", "controls": ["sr-dev-card"], "keys": "Ctrl+Z"},
-    {"page": "flight", "text": "On Flight, press Run flight: about 1,733 m. On the Trajectory tab the descent has two slopes: about 20 m/s under the drogue, 5.8 m/s under the main.", "keys": "Ctrl+Enter, then Ctrl+Tab for the tabs"},
+    {"page": "flight", "text": "On Flight, press Run flight: about 1,735 m. On the Trajectory tab the descent has two slopes: about 20 m/s under the drogue, 5.8 m/s under the main.", "keys": "Ctrl+Enter, then Ctrl+Tab for the tabs"},
     {"page": "monte-carlo", "text": "On Monte Carlo, run 100 flights to see the landing ellipse in the wind.", "controls": ["mc-run"], "keys": "Ctrl+Enter"},
     {"page": "reports", "text": "On Reports, pick the flight report and export it as a PDF.", "controls": ["rp-export"], "keys": "Ctrl+Enter"}
    ],
-   "numbers": [{"path": "flight.summary.apogee_agl_m", "says": 1733, "digits": 0}, {"path": "flight.summary.main_deploy_speed_m_s", "says": 20, "digits": 0}, {"path": "flight.summary.main_descent_m_s", "says": 5.8, "digits": 1}]
+   "numbers": [{"path": "flight.summary.apogee_agl_m", "says": 1735, "digits": 0}, {"path": "flight.summary.main_deploy_speed_m_s", "says": 20, "digits": 0}, {"path": "flight.summary.main_descent_m_s", "says": 5.8, "digits": 1}]
   },
   {
    "id": "tut-l3", "example": "l3-generic-m", "title": "L3 rocket on an M motor",
    "summary": "A 152 mm fibreglass rocket close to Mach 1: check Max-Q, the fin flutter margin and the landing spread before the L3 paperwork.",
    "steps": [
     {"page": "home", "text": "On Home, open \"L3 certification rocket (M motor, dual deployment)\".", "controls": ["home-examples"], "keys": "Tab, Enter"},
-    {"page": "flight", "text": "On Flight, press Run flight: about 2,737 m. The highest Mach number is 0.99: the flight warnings say when a method changes near Mach 0.8.", "keys": "Ctrl+Enter"},
+    {"page": "flight", "text": "On Flight, press Run flight: about 2,744 m. The highest Mach number is 0.99: the flight warnings say when a method changes near Mach 0.8.", "keys": "Ctrl+Enter"},
     {"page": "structures", "text": "On Structures & Recovery, solve and read the Loads and Fin flutter tabs: the flutter margin uses the Max-Q of this flight.", "keys": "Ctrl+Enter, Ctrl+Tab"},
     {"page": "aero", "text": "On Aerodynamics, the Drag breakdown tab shows where the drag comes from at Mach 0.3 and at the maximum Mach.", "keys": "Ctrl+Enter"},
     {"page": "certification", "text": "On Certification & Competition, choose L3: the checklist lists what an L3 usually needs (for example a technical advisor's sign-off); tick what the app cannot check.", "controls": ["cert-org"]},
     {"page": "reports", "text": "On Reports, export the design review as a PDF for your technical advisors.", "controls": ["rp-export"]}
    ],
-   "numbers": [{"path": "flight.summary.apogee_agl_m", "says": 2737, "digits": 0}, {"path": "flight.summary.max_mach", "says": 0.99, "digits": 2}]
+   "numbers": [{"path": "flight.summary.apogee_agl_m", "says": 2744, "digits": 0}, {"path": "flight.summary.max_mach", "says": 0.99, "digits": 2}]
   },
   {
    "id": "tut-knsb", "example": "knsb-dual-deploy", "title": "Your own KNSB motor in a dual-deployment rocket",
@@ -46,22 +46,22 @@
     {"page": "home", "text": "On Home, open \"KNSB motor with dual deployment\". The app opens it on the Solid Motor page.", "controls": ["home-examples"], "keys": "Tab, Enter"},
     {"page": "solid", "text": "On Solid Motor, the four BATES grains, the nozzle and the KNSB burn-rate law are set. Press Solve: the total impulse is about 1,012 N·s, a J motor, with a peak pressure of 4.2 MPa where Kn is highest, at 299.", "keys": "Ctrl+Enter"},
     {"page": "designer", "text": "On Rocket Designer, the motor mount now holds this project's motor (\"project:solid\"): the CG and the stability margin include its mass.", "keys": "Alt+number of Rocket Designer"},
-    {"page": "flight", "text": "On Flight, press Run flight: about 1,612 m. Change a grain length on Solid Motor and come back: Flight is Stale until you run it again.", "keys": "Ctrl+Enter"},
+    {"page": "flight", "text": "On Flight, press Run flight: about 1,614 m. Change a grain length on Solid Motor and come back: Flight is Stale until you run it again.", "keys": "Ctrl+Enter"},
     {"page": "reports", "text": "On Reports, export the solid motor report or the flight report as a PDF.", "controls": ["rp-export"], "keys": "Ctrl+Enter"}
    ],
-   "numbers": [{"path": "solid.nominal.total_impulse_Ns", "says": 1012, "digits": 0}, {"path": "solid.nominal.peak_pressure_instant.pc_Pa", "says": 4.2, "digits": 1, "scale": 1e-06}, {"path": "solid.nominal.kn_max", "says": 299, "digits": 0}, {"path": "flight.summary.apogee_agl_m", "says": 1612, "digits": 0}]
+   "numbers": [{"path": "solid.nominal.total_impulse_Ns", "says": 1012, "digits": 0}, {"path": "solid.nominal.peak_pressure_instant.pc_Pa", "says": 4.2, "digits": 1, "scale": 1e-06}, {"path": "solid.nominal.kn_max", "says": 299, "digits": 0}, {"path": "flight.summary.apogee_agl_m", "says": 1614, "digits": 0}]
   },
   {
    "id": "tut-valetudo", "example": "rocketpy-valetudo", "title": "A RocketPy validated flight: Valetudo",
    "summary": "Projeto Jupiter's Valetudo (LASC 2019), one of RocketPy's published validation flights, rebuilt in this app's model. Its thrust curve, drag tables and geometry come from RocketPy's repository (MIT licence); see Help > About.",
    "steps": [
     {"page": "home", "text": "On Home, open \"A RocketPy validated flight: Valetudo (2019)\".", "controls": ["home-examples"], "keys": "Tab, Enter"},
-    {"page": "flight", "text": "On Flight, press Run flight. The apogee is about 815 m above the ground, reached after 14.0 s.", "keys": "Ctrl+Enter"},
+    {"page": "flight", "text": "On Flight, press Run flight. The apogee is about 812.5 m above the ground, reached after 14.0 s.", "keys": "Ctrl+Enter"},
     {"page": "help", "text": "On Help > Validation, find V-FLT-03: RocketPy's published apogee is 815.26 m and the measured flight reached about 860 m (rounded; the flight recordings were lost). Our pipeline must stay within 0.5 % of the published numbers.", "controls": ["val-search"]},
     {"page": "designer", "text": "On Rocket Designer, the rebuilt rocket carries its measured mass and inertia in one mass component, the way a team enters measured mass properties; the other parts weigh nothing on purpose.", "keys": "Alt+number of Rocket Designer"},
     {"page": "help", "text": "On Help > About, the licences list shows where every piece of this example's data comes from.", "controls": ["help-licences"]}
    ],
-   "numbers": [{"path": "flight.summary.apogee_agl_m", "says": 815, "digits": 0}, {"path": "flight.summary.apogee_t_s", "says": 14.0, "digits": 1}]
+   "numbers": [{"path": "flight.summary.apogee_agl_m", "says": 812.5, "digits": 1}, {"path": "flight.summary.apogee_t_s", "says": 14.0, "digits": 1}]
   },
   {
    "id": "tut-liquid-lox-rp1", "example": "liquid-lox-rp1-pressure-fed", "title": "Oxygen and kerosene engine: from thrust to a nozzle file",

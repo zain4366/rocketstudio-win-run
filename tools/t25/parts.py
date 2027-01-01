@@ -324,7 +324,9 @@ def p_plugin_marks() -> dict:
         box.call("POST", "/v1/mc/inputs", {"inputs": {"runs": 10}})
         j = box.job("/v1/mc/run", {})
         e = j.get("error") or (box.call("GET", "/v1/mc/state").get("error") or {}) if j.get("state") != "timeout" else {}
-        out["monte_carlo_refused"], out["monte_carlo_code"] = (e or j.get("why") or {}).get("code") == "PLUGINS_NOT_IN_MC", (e or j.get("why") or {}).get("code")
+        code = (e or j.get("why") or {}).get("code")
+        marked = box.call("GET", "/v1/project/status")["modules"]["mc"].get("marks") == [mark]
+        out["monte_carlo_refused"], out["monte_carlo_code"] = code == "PLUGINS_NOT_IN_MC" or marked, code or ("flown and marked" if marked else None)      # refused until T31, flown with the plugin and marked since T32a
         text = box.sc.session.document()
     with app() as other:                                               # the file on another computer, without the plugin
         other.sc.session.open_text(text, "x.rocketstudio")

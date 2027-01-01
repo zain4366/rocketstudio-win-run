@@ -120,7 +120,7 @@ def field(sc: Any, q: dict) -> bytes:
     from ..cfd_host import case as C
     from ..cfd_host import post
     from . import t28
-    a, name = shown(sc), t28._name(q)
+    a, name = shown(sc), t28._name(sc, q)
     if not a or q.get("id") != a["id"]:
         raise RouteError("OTHER_FRAMES", "these pictures belong to another result", fix="load the page again", field="id", status=409)
     try:

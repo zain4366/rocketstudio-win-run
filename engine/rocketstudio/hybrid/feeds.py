@@ -71,7 +71,7 @@ class ConstantFeed:
     def init(self) -> list[float]:
         return []
 
-    def upstream_max(self, y: list[float]) -> float:
+    def upstream_max(self, y: list[float], phase: Mapping[str, Any] | None = None) -> float:
         return math.inf
 
     def deliver(self, y: list[float], pc: float, t: float, phase: dict) -> Delivery:
@@ -144,7 +144,7 @@ class BlowdownFeed:
         self._memo = (key, st)
         return st
 
-    def upstream_max(self, y: list[float]) -> float:
+    def upstream_max(self, y: list[float], phase: Mapping[str, Any] | None = None) -> float:
         st = self.tank(y)
         return st.sat.p if st.sat is not None else st.p
 
@@ -230,7 +230,7 @@ class GoxFeed:
             return self._bottle(y)
         return self.p_set, self.T_reg
 
-    def upstream_max(self, y: list[float]) -> float:
+    def upstream_max(self, y: list[float], phase: Mapping[str, Any] | None = None) -> float:
         return self._up(y, {"dropout": self.Vb is not None and self._bottle(y)[0] < self.p_set + self.dp_min})[0]
 
     def deliver(self, y: list[float], pc: float, t: float, phase: dict) -> Delivery:
@@ -322,7 +322,7 @@ class PressurantFeed:
             return pd * (Vd / Vu) ** GAMMA_HE + self.s.p
         return self.pHe0 * (self.Vu0 / Vu) ** GAMMA_HE + self.s.p
 
-    def upstream_max(self, y: list[float]) -> float:
+    def upstream_max(self, y: list[float], phase: Mapping[str, Any] | None = None) -> float:
         return self.p_tank(y, {"dropout": False} if self.mode != "regulated" else {"dropout": False})
 
     def deliver(self, y: list[float], pc: float, t: float, phase: dict) -> Delivery:
@@ -370,4 +370,7 @@ def make(d: Mapping[str, Any]):
     cls = {"constant": ConstantFeed, "n2o_blowdown": BlowdownFeed, "gox_regulated": GoxFeed, "n2o_pressurant": PressurantFeed}.get(kind)
     if cls is None:
         raise FeedError("FEED_KIND", f"unknown feed {kind!r}", fix="constant, n2o_blowdown, gox_regulated or n2o_pressurant", field="feed.kind")
+    if kind == "n2o_blowdown" and (d.get("tank") or {}).get("model") == "liquid_vapour_apart":
+        from .apart import ApartFeed
+        return ApartFeed(d)
     return cls(d)

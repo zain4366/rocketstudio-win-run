@@ -8,7 +8,7 @@
    "name": "KNSB, strand burner (R. Nakka)",
    "propellant": "KNSB",
    "source": "R. Nakka, Experimental Rocketry Web Site, 'KN-Dextrose & KN-Sorbitol Propellants - Burn rate Experimentation', nakka-rocketry.net/bntest.html (strand burner measurements): Table 2, values of a and n for various pressure regimes, KNSB. The 3.79 to 7.03 MPa range (a = 3.907, n = 0.535) is also printed in Nakka's 'Solid Rocket Motor Theory - Chamber Pressure', worked example 8 (nakka-rocketry.net/articles/thr_example8.pdf).",
-   "note": "Table 2 is an image on the source page. The 3.79 to 7.03 MPa range was read from worked example 8 in T8 (verified). The other four ranges were written from memory of the table and agree in range limits and to about 2 % in burn rate with the KNSB table openMotor attributes to the same source; they need the owner's eyes on the page before use beyond screening. The source reports only a minor effect of grain temperature between 0 and 40 C; no sigma_p value is published.",
+   "note": "Table 2 is an image on the source page. All five ranges were compared with it on 2027-01-01 (T32a): every a and n agrees to the digits that the table prints, and so do the range limits, which are the table's psi values in MPa. The source reports only a minor effect of grain temperature between 0 and 40 C; no sigma_p value is published.",
    "ranges": [
     {
      "p_min_Pa": 103000.0,
@@ -16,7 +16,7 @@
      "a_mm_s_MPa_n": 10.708,
      "n": 0.625,
      "a_m_s_Pa_n": 1.9041815922696786e-06,
-     "verified": false
+     "verified": true
     },
     {
      "p_min_Pa": 807000.0,
@@ -24,7 +24,7 @@
      "a_mm_s_MPa_n": 8.763,
      "n": -0.314,
      "a_m_s_Pa_n": 0.6708923066363339,
-     "verified": false
+     "verified": true
     },
     {
      "p_min_Pa": 1503000.0,
@@ -32,7 +32,7 @@
      "a_mm_s_MPa_n": 7.852,
      "n": -0.013,
      "a_m_s_Pa_n": 0.009396806651824477,
-     "verified": false
+     "verified": true
     },
     {
      "p_min_Pa": 3792000.0,
@@ -48,7 +48,7 @@
      "a_mm_s_MPa_n": 9.653,
      "n": 0.064,
      "a_m_s_Pa_n": 0.003987147536711027,
-     "verified": false
+     "verified": true
     }
    ],
    "sigma_p_per_K": null,
@@ -59,15 +59,15 @@
    "name": "KNDX, strand burner (R. Nakka)",
    "propellant": "KNDX",
    "source": "R. Nakka, Experimental Rocketry Web Site, 'KN-Dextrose & KN-Sorbitol Propellants - Burn rate Experimentation', nakka-rocketry.net/bntest.html (strand burner measurements): Table 1, values of a and n for various pressure regimes, KNDX.",
-   "note": "Table 1 is an image on the source page. All five ranges were written from memory of the table and agree in range limits and to about 2 % in burn rate with the KNDX table openMotor attributes to the same source; they need the owner's eyes on the page before use beyond screening. No sigma_p value is published.",
+   "note": "Table 1 is an image on the source page. All five ranges were compared with it on 2027-01-01 (T32a): every a and n agrees to the digits that the table prints, and so do the range limits, which are the table's psi values in MPa; the lower limit of the first range was 0.100 MPa here and is 0.103 MPa (15 psi) in the table. No sigma_p value is published.",
    "ranges": [
     {
-     "p_min_Pa": 100000.0,
+     "p_min_Pa": 103000.0,
      "p_max_Pa": 779000.0,
      "a_mm_s_MPa_n": 8.875,
      "n": 0.619,
      "a_m_s_Pa_n": 1.7146218813525202e-06,
-     "verified": false
+     "verified": true
     },
     {
      "p_min_Pa": 779000.0,
@@ -75,7 +75,7 @@
      "a_mm_s_MPa_n": 7.553,
      "n": -0.009,
      "a_m_s_Pa_n": 0.008553019943518161,
-     "verified": false
+     "verified": true
     },
     {
      "p_min_Pa": 2572000.0,
@@ -83,7 +83,7 @@
      "a_mm_s_MPa_n": 3.841,
      "n": 0.688,
      "a_m_s_Pa_n": 2.860515511772906e-07,
-     "verified": false
+     "verified": true
     },
     {
      "p_min_Pa": 5930000.0,
@@ -91,7 +91,7 @@
      "a_mm_s_MPa_n": 17.2,
      "n": -0.148,
      "a_m_s_Pa_n": 0.1329010606364608,
-     "verified": false
+     "verified": true
     },
     {
      "p_min_Pa": 8502000.0,
@@ -99,7 +99,7 @@
      "a_mm_s_MPa_n": 4.775,
      "n": 0.442,
      "a_m_s_Pa_n": 1.06407778377657e-05,
-     "verified": false
+     "verified": true
     }
    ],
    "sigma_p_per_K": null,

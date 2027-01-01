@@ -46,7 +46,7 @@ class DesignError(ValueError):
 
 POSITION_METHODS = ("after", "top", "middle", "bottom", "absolute")
 SHAPE_NAMES = ("conical", "ogive", "ellipsoid", "power", "parabolic", "haack")
-CROSS_SECTIONS = ("square", "rounded", "airfoil")
+CROSS_SECTIONS = ("square", "rounded", "airfoil", "bevelled")          # bevelled (T32a): a flat plate with both edges ground sharp over bevel_length_m
 CLUSTERS = ("single", "double", "3-row", "3-ring", "4-line", "4-ring", "5-ring", "6-row", "6-ring", "7-ring",
             "8-ring", "9-ring", "custom")
 CLUSTER_POINTS_MAX = 19                 # DES-07 (T24): tubes of a custom pattern
@@ -343,6 +343,11 @@ def normalize(comp: dict, parent_type: str | None = None, seen: set | None = Non
         raise DesignError("BAD_FIELD", f"{name}: shape {out['shape']!r}", name, "shape")
     if "cross_section" in out and out["cross_section"] not in CROSS_SECTIONS:
         raise DesignError("BAD_FIELD", f"{name}: cross-section {out['cross_section']!r}", name, "cross_section")
+    if out.get("cross_section") == "bevelled":                  # T32a: kept only where it is used, so older projects keep their bytes
+        b = comp.get("bevel_length_m")
+        if b is not None and not _within(b, 0.0, 10.0):
+            raise DesignError("BAD_FIELD", f"{name}: the bevel's length must be 0 (automatic) or more", name, "bevel_length_m")
+        out["bevel_length_m"] = float(b or 0.0)
     if "cluster" in out and out["cluster"] not in CLUSTERS:
         raise DesignError("BAD_FIELD", f"{name}: cluster {out['cluster']!r}", name, "cluster")
     if out.get("cluster") == "custom":

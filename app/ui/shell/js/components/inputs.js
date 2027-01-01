@@ -137,6 +137,7 @@ export function numberInput(opts) {
 
   field.addEventListener("input", () => { st.edited = true; field.dataset.dirty = "1"; setState(null, ""); });
   field.addEventListener("focus", async () => {
+    await ready;                                                        // a field focused the moment it is made: its unit first
     await computeRange();
     if (!el.classList.contains("invalid") && !el.classList.contains("outside")) msg.textContent = rangeStr ? `Valid: ${rangeStr}` : "";
     field.select();

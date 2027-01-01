@@ -1,4 +1,4 @@
-"""Windows process helpers for the sidecar (ADR-007). No-ops elsewhere. Standard library only.
+"""How the sidecar ends with the app (ADR-007; macOS: ADR-037). Standard library only.
 
 The shell (Rust) puts the sidecar into a Job Object with KILL_ON_JOB_CLOSE, so Windows kills the
 sidecar and its engine workers when the shell exits for any reason. These helpers let the
@@ -6,17 +6,23 @@ sidecar (1) wait until it is inside a job before it starts workers, so no worker
 job, and (2) exit if the shell vanished but the job somehow did not kill it. The fallback waits
 PARENT_GRACE_S first so that verify_T2 K7 (no process left 3 s after the shell is killed)
 measures the Job Object, not this fallback.
+
+macOS (and Linux) have no Job Object. The shell starts the sidecar as the leader of a process group of its own, the engine workers
+belong to that group, and the sidecar looks four times a second whether the shell still lives. When it is gone, however it ended,
+the whole group is killed, as Windows does it.
 """
 
 from __future__ import annotations
 
 import logging
 import os
+import signal
 import threading
 import time
 
 log = logging.getLogger("rocketstudio.api.winproc")
 PARENT_GRACE_S = 10.0
+PARENT_POLL_S = 0.25
 SYNCHRONIZE = 0x00100000
 INFINITE = 0xFFFFFFFF
 
@@ -59,10 +65,35 @@ def wait_in_job(timeout: float = 3.0) -> bool | None:
     return state
 
 
+def _gone(pid: int, ours: bool) -> bool:
+    """A parent that ended hands its children on, so getppid names another process at once; a process that never was our parent is asked for."""
+    if ours:
+        return os.getppid() != pid
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return True
+    except OSError:
+        pass
+    return False
+
+
+def _watch_posix(pid: int, ours: bool) -> None:
+    while not _gone(pid, ours):
+        time.sleep(PARENT_POLL_S)
+    log.warning("shell process %d ended; sidecar and workers end", pid)
+    if os.getpgrp() == os.getpid():                          # never the group of whoever started us by hand
+        os.killpg(os.getpgrp(), signal.SIGKILL)
+    os._exit(0)
+
+
 def watch_parent(pid: int) -> bool:
-    """Exit PARENT_GRACE_S after process `pid` ends (fallback only; the Job Object comes first)."""
-    if os.name != "nt" or pid <= 0:
+    """End this process when process `pid` ends: on Windows after PARENT_GRACE_S (fallback only; the Job Object comes first), elsewhere at once and with every worker."""
+    if pid <= 0:
         return False
+    if os.name != "nt":
+        threading.Thread(target=_watch_posix, args=(pid, os.getppid() == pid), daemon=True, name="parent-watch").start()
+        return True
     try:
         k32, _, _ = _k32()
         h = k32.OpenProcess(SYNCHRONIZE, False, pid)

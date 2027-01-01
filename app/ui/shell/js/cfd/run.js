@@ -159,7 +159,7 @@ async function go(job, solve) {
       if (last) job.update(0.99, "Working out forces");
       const U = await solver.state();
       if (got.verdict === "diverged" && points === 1) throw fail("DIVERGED", "The flow field diverged", `a number stopped being finite after ${solver.iterations} iterations`, "Choose a finer mesh, or the inviscid model");
-      const block = pack({ id: head.id, adapter: c.info.name, seconds: got.seconds, ms_per_iteration: got.ms_per_iteration, bytes: solver.bytes, stopped: job.keep }, { U, history: new Float32Array(run.history.flat()) });
+      const block = pack({ id: head.id, adapter: c.info.name, seconds: got.seconds, ms_per_iteration: got.ms_per_iteration, bytes: solver.bytes, stopped: job.keep }, { U, ...(solver.turbulent ? { nu: await solver.turbulence() } : {}), history: new Float32Array(run.history.flat()) });
       if (points > 1) { run.points.push({ mach: head.machs[at], verdict: got.verdict, iterations: solver.iterations, cd: dragOf(run.head, got.last.thrust) }); tell("point"); }
       if (last) { const page = await postBytes("/v1/cfd/finish", block); run.kept = true; return page; }
       const next = unpack(await bytes("POST", "/v1/cfd/next", block));

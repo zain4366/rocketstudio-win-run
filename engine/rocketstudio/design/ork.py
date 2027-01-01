@@ -448,7 +448,7 @@ def _component(el: ET.Element, ctx: _Ctx) -> dict | None:
         c["aft_radius_m"] = _f(el, tag_r, 0.0, 0, 100) or 0.0
         c["aft_radius_auto"] = _auto(el, tag_r)
         c["aft_shoulder"] = _shoulder(el, "aft") if not c["flipped"] or el.find("aftshoulderlength") is not None else _shoulder(el, "fore")
-        c["filled"] = _b(el, "filled")
+        c["filled"] = _b(el, "filled") or (_txt(el, "thickness") or "").lower() == "filled"
         ctx.counts["geometry"] += 1
     elif t == "transition":
         _shape(el, c, ctx)
@@ -458,14 +458,14 @@ def _component(el: ET.Element, ctx: _Ctx) -> dict | None:
             c[f"{end}_radius_m"] = _f(el, f"{end}radius", 0.0, 0, 100) or 0.0
             c[f"{end}_radius_auto"] = _auto(el, f"{end}radius")
             c[f"{end}_shoulder"] = _shoulder(el, end)
-        c["filled"] = _b(el, "filled")
+        c["filled"] = _b(el, "filled") or (_txt(el, "thickness") or "").lower() == "filled"
         ctx.counts["geometry"] += 1
     elif t == "body_tube":
         c["length_m"] = _f(el, "length", 0.0, 0, 1000) or 0.0
         c["thickness_m"] = _f(el, "thickness", 0.0, 0, 100) or 0.0
         c["outer_radius_m"] = _f(el, "radius", 0.0, 0, 100) or 0.0
         c["outer_radius_auto"] = _auto(el, "radius")
-        c["filled"] = _b(el, "filled")
+        c["filled"] = _b(el, "filled") or (_txt(el, "thickness") or "").lower() == "filled"
         ctx.counts["geometry"] += 1
     elif t in ("inner_tube", "tube_coupler", "centering_ring", "bulkhead", "engine_block", "launch_lug", "rail_button"):
         c["instance_count"] = _count(el, "instancecount", 1)

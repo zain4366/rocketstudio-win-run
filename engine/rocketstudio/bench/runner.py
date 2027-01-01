@@ -9,6 +9,7 @@ from __future__ import annotations
 import gc
 import math
 import os
+import queue
 import sys
 import threading
 import time
@@ -19,6 +20,7 @@ from typing import Any
 import numpy as np
 
 from . import compare, mavlink, players, text
+from .loop import CHUNK_S, LEAD_S, BoardFlight
 from .ports import LoopPort, SerialPort, bits_per_byte
 from .settings import BenchInputs, Rule, rules_of
 from .trace import BenchError, Trace
@@ -84,17 +86,21 @@ def check_load(x: dict, inp: BenchInputs) -> None:
 
 
 class Run:
-    """One test. `emit` gets {"live": {...}} about ten times a second; `cancelled()` ends it early with what there is."""
+    """One test. `emit` gets {"live": {...}} about ten times a second; `cancelled()` ends it early with what there is. `flight`: the flight that the board decides (bench/loop.py); `trace` is
+    its trace then, and both it and the lines change while the test runs."""
 
-    def __init__(self, trace: Trace, inp: BenchInputs, port: Any, emit: Callable[[dict], None] = lambda m: None, cancelled: Callable[[], bool] = lambda: False):
+    def __init__(self, trace: Trace, inp: BenchInputs, port: Any, emit: Callable[[dict], None] = lambda m: None, cancelled: Callable[[], bool] = lambda: False, flight: BoardFlight | None = None):
         self.trace, self.inp, self.port, self.emit, self.cancelled = trace, inp, port, emit, cancelled
         self.rules: list[Rule] = rules_of(inp, trace.planned)
-        self.frames = frames_of(trace, inp)
+        self.flight, self.signals, self.reaction_s = flight, queue.SimpleQueue(), 0.0
+        self.frames = frames_of(trace, inp) if flight is None else flight.frames
         self.load = load(trace.t, [len(f) for f in self.frames], inp)
         self.matcher = compare.Matcher(self.rules, trace.planned, float(trace.t[0]))
         self.lock, self.stop, self.done = threading.Lock(), threading.Event(), threading.Event()
         self.state, self.start, self.sent, self.bytes_back = "opening", None, 0, 0
-        self.late = np.full(len(trace), np.nan)
+        self._late: list[float] = []
+        if flight is not None:
+            self.matcher.first = lambda rule, arrived: self.signals.put((rule.event, arrived))
         self.log: list[dict] = []
         self.log_total, self.lines_back = 0, 0
         self.echo: dict[int, float] = {}                                  # line of the stream -> when it came back
@@ -102,9 +108,21 @@ class Run:
         self.heard = threading.Event()                                  # the text of `wait_for`
         self.rest = b""
         self.parser = mavlink.Parser() if inp.format == "mavlink" else None
-        self.mine = {f.rstrip(b"\r\n"): i for i, f in enumerate(self.frames)} if self.parser is None else {}
-        self.clocks = {round(float(c) * 1e6): i for i, c in enumerate(trace.t - trace.t[0])} if self.parser is not None else {}
+        self.mine: dict[bytes, int] = {}                                 # our own lines, or the clocks of our packets, with their numbers: what comes back and is one of them is an echo
+        self.clocks: dict[int, int] = {}
+        self._learn(0)
         self.watch_pins = any(r.on and r.way == "pin" for r in self.rules)
+
+    @property
+    def late(self) -> np.ndarray:
+        """How late each line left, s."""
+        return np.array(self._late)
+
+    def _learn(self, first: int) -> None:
+        if self.parser is None:
+            self.mine.update((f.rstrip(b"\r\n"), i) for i, f in enumerate(self.frames[first:], first))
+        else:
+            self.clocks.update((round(float(c) * 1e6), i) for i, c in enumerate(self.trace.t[first:] - self.trace.t[0], first))
 
     # ------------------------------------------------------------------------- what comes back
     def _flight_time(self, now: float) -> float | None:
@@ -170,6 +188,23 @@ class Run:
             if data := self.port.read():
                 self._take(data, time.perf_counter())
 
+    def _fly(self) -> None:
+        """Works out what the board has made of the flight, and keeps the lines ahead of the stream."""
+        f = self.flight
+        while not self.done.is_set():
+            try:
+                key, at = self.signals.get(timeout=0.02)
+            except queue.Empty:
+                if not f.complete and f.until < (self._flight_time(time.perf_counter()) or 0.0) + LEAD_S:
+                    f.extend(f.until + CHUNK_S)
+            else:
+                f.fire(key, at, self.sent)
+                if self.start is not None:
+                    self.reaction_s = max(self.reaction_s, self._flight_time(time.perf_counter()) - at)
+            if (first := f.news) < len(self.frames):
+                f.news = len(self.frames)
+                self._learn(first)
+
     def _look_at_pins(self) -> None:
         while not self.done.is_set():
             state = self.port.pins()
@@ -193,11 +228,13 @@ class Run:
         with self.lock:
             sent = self.sent
             new = self.log[shown:shown + 200]
-            rows = self.matcher.rows(float(self.trace.t[sent - 1]) if sent else -1e9)
+            at = float(self.trace.t[min(sent, len(self.trace)) - 1]) if sent else None
+            rows = self.matcher.rows(at if sent else -1e9)
             back, echo = self.lines_back, len(self.echo)
-        worst = float(np.nanmax(self.late[max(0, sent - 200):sent]) * 1e3) if sent else None
+        worst = max(self._late[-200:]) * 1e3 if sent else None
+        flown = {} if self.flight is None else {"flown": {"height_m": self.flight.height(at) if sent else 0.0, "opened": [dict(o) for o in self.flight.opened]}}
         try:
-            self.emit({"live": {"state": self.state, "t_s": float(self.trace.t[sent - 1]) if sent else None, "sent": sent, "of": len(self.trace), "late_ms": worst, "back": back, "echo": echo, "log": new, "events": rows}})
+            self.emit({"live": {"state": self.state, "t_s": at, "sent": sent, "of": len(self.trace), "late_ms": worst, "back": back, "echo": echo, "log": new, "events": rows, **flown}})
         except Exception:  # noqa: BLE001 - a view that is not taken never disturbs the test
             pass
         return shown + len(new)
@@ -209,6 +246,8 @@ class Run:
 
     def _to_come(self, now: float) -> float:
         """How long a rule that is not met yet can still be met, in seconds."""
+        if self.flight is not None:                                     # the stream went on for as long as the board had something to do
+            return 0.0
         at = {e["key"]: e["t_s"] for e in self.trace.planned}
         with self.lock:
             open_ = [at[r.event] + r.late_s for r in self.rules if r.on and r.event in at and r.id not in self.matcher.landed]
@@ -221,29 +260,41 @@ class Run:
 
     def _send(self) -> None:
         t0, clock, sleep = float(self.trace.t[0]), time.perf_counter, time.sleep
-        due = (self.trace.t - t0).tolist()
-        write, late, stop = self.port.write, self.late, self.stop.is_set
+        write, late, stop, frames, flight = self.port.write, self._late, self.stop.is_set, self.frames, self.flight
         if self.inp.format == "text" and self.inp.text.header:
             write(text.header(self.inp.text))
         start = clock() + 0.02
         with self.lock:
             self.start = start
         self.state = "sending"
-        for i, frame in enumerate(self.frames):
-            at = start + due[i]
+        i = 0
+        while True:
+            whole = flight is None or flight.complete
+            if i >= len(frames):
+                if whole:
+                    break
+                sleep(SPIN_S)                                              # the board's new flight is still being worked out; the lines that follow say how late that made them
+                if stop():
+                    self._ended()
+                continue
+            frame, t = frames[i], float(self.trace.t[i])
+            if flight is not None and flight.stop_at is not None and t > flight.stop_at:
+                break
+            at = start + (t - t0)
             while (wait := at - clock()) > 0:
                 sleep(wait - SPIN_S if wait > SPIN_S else 0)
                 if stop():
                     self._ended()
-            late[i] = clock() - at
+            late.append(clock() - at)
             write(frame)
-            self.sent = i + 1
+            i += 1
+            self.sent = i
             if stop():
                 self._ended()
 
     def __call__(self) -> dict:
         """Runs it and gives the result (`result`), also after a cancel."""
-        threads = [threading.Thread(target=self._guard(f), name=f"bench-{n}", daemon=True) for n, f in (("listen", self._listen), ("show", self._show), *((("pins", self._look_at_pins),) if self.watch_pins else ()))]
+        threads = [threading.Thread(target=self._guard(f), name=f"bench-{n}", daemon=True) for n, f in (("listen", self._listen), ("show", self._show), *((("fly", self._fly),) if self.flight is not None else ()), *((("pins", self._look_at_pins),) if self.watch_pins else ()))]
         how = "finished"
         check_load(self.load, self.inp)
         with _quiet():
@@ -292,7 +343,7 @@ class Run:
         return {"lines": len(late), "period_ms": period, "late_50_ms": at(0.5), "late_99_ms": at(0.99), "late_999_ms": at(0.999), "late_max_ms": float(late[-1]), "kept": at(0.999) <= period}
 
     def result(self, how: str) -> dict:
-        sent, tr = self.sent, self.trace
+        sent, tr, own = self.sent, self.trace, self.flight
         until = float(tr.t[sent - 1]) if sent else None
         rows = self.matcher.rows(None if how == "finished" else until if until is not None else -1e9)
         for r in rows:
@@ -300,7 +351,7 @@ class Run:
                 r["verdict"] = "not_sent"
             # what the difference means in height
             r["planned_height_m"] = tr.height_at(r["planned_s"]) if r["planned_s"] is not None else None
-            r["landed_height_m"] = tr.height_at(r["landed_s"]) if r["landed_s"] is not None else None
+            r["landed_height_m"] = None if r["landed_s"] is None else tr.height_at(r["landed_s"]) if own is None else own.height(r["landed_s"])
         echo = None
         if self.echo:
             t0 = float(tr.t[0])
@@ -309,7 +360,8 @@ class Run:
         return {"state": how, "connection": self.inp.connection, "player": self.inp.player if self.inp.connection == "loop" else None, "format": self.inp.format, "lines": sent, "lines_of_the_trace": len(tr),
                 "samples": tr.samples(sent), "bytes": sum(len(f) for f in self.frames[:sent]), "load": self.load, "from_s": float(tr.t[0]), "until_s": until, "rate_hz": tr.rate_hz, "timing": self.timing(),
                 "events": rows, "summary": compare.summary(rows), "back": {"lines": self.lines_back, "bytes": self.bytes_back, "broken": self.parser.bad if self.parser else 0, "log_total": self.log_total},
-                "log": self.log, "echo": echo, "planned": tr.planned, "curve": tr.curve, "notes": tr.notes}
+                "log": self.log, "echo": echo, "planned": tr.planned, "curve": tr.curve, "notes": tr.notes,
+                **({"flown": {**own.result(), "reaction_ms": self.reaction_s * 1e3}} if own is not None else {})}
 
 
 def open_port(inp: BenchInputs, name: str | None, trace: Trace) -> Any:
@@ -318,11 +370,11 @@ def open_port(inp: BenchInputs, name: str | None, trace: Trace) -> Any:
     return LoopPort(players.make(inp, trace, rules_of(inp, trace.planned)))
 
 
-def run(trace: Trace, inp: BenchInputs, port_name: str | None = None, emit: Callable[[dict], None] = lambda m: None, cancelled: Callable[[], bool] = lambda: False) -> dict:
+def run(trace: Trace, inp: BenchInputs, port_name: str | None = None, emit: Callable[[dict], None] = lambda m: None, cancelled: Callable[[], bool] = lambda: False, flight: BoardFlight | None = None) -> dict:
     check_load(load(trace.t, [len(f) for f in frames_of(trace, inp)], inp), inp)               # before the port is touched
     port = open_port(inp, port_name, trace)
     try:
-        r = Run(trace, inp, port, emit, cancelled)
+        r = Run(trace, inp, port, emit, cancelled, flight)
     except BaseException:
         port.close()
         raise

@@ -29,6 +29,14 @@ Model
     and damp w (the surfaces' rotation term), I_pitch dw/dt = M with the CG and pitch inertia given
     against time. On the rail e is the rail direction and w = 0. With no wind and a vertical rail
     v_perp = 0 throughout and the flight equals the gravity turn (verify_T12 G1).
+    Rail exit (T32a): with the place of the lower rail button given, the rocket turns about that button from the moment the upper one
+    leaves the rail until the lower one does (RocketPy 1.14's tip-off phase). The button pushes with the force normal to the rail that
+    keeps it in the rail: two conditions, two unknowns, solved in closed form (_hold_button); roll is not modelled.
+    Drag (T32a): along the body axis, in proportion to the air's speed along it, as Cd at zero angle of attack and Barrowman's force
+    normal to the body are defined (RocketPy takes them the same way); until then it was laid along the wind, which counted its
+    sideways part twice.
+    Past apogee (T32a): `turn_over` flies on with the same equations until the nose points along the path, for a rocket without an
+    open parachute; a point mass keeps the sideways speed that the turning rocket loses broadside.
 * Atmosphere and wind: any `atmosphere` object (ISA, layered wind, sampled profiles), read
   from a uniform altitude table; gravity constant or tabulated against altitude ASL.
 * Integration: classical RK4, 5 ms during the burn and 20 ms after (PLAN 8.7); steps land
@@ -96,11 +104,15 @@ class Fast3DofInput:
     pitch_inertia_time_s: Sequence[float] | None = None   # "pitch": transverse inertia about the CG vs time
     pitch_inertia_kg_m2: Sequence[float] | None = None
     # "pitch", variable-mass terms (T15, ADR-015 decision 14): with the dry centre of mass (rocket + empty motors) and the
-    # nozzle exit given (x from the nose tip, m), the pitch equation gains RocketPy 1.13.0's variable-mass terms
+    # nozzle exit given (x from the nose tip, m), the pitch equation gains RocketPy's variable-mass terms
     # (Flight.u_dot_generalized): jet damping, the inertia's rate of change and the jet's Coriolis moment
     pitch_dry_cg_x_m: float | None = None
     pitch_nozzle_x_m: float | None = None
     pitch_nozzle_radius_m: float = 0.0
+    # "pitch", rail exit (T32a): the lower button's place (from the nose tip) and the length travelled when it leaves the rail;
+    # None, or a length not above rail_length_m: the rocket is free when the upper button leaves
+    rail_button_x_m: float | None = None
+    rail_length_lower_m: float | None = None
 
 
 @dataclass
@@ -121,6 +133,9 @@ class Fast3DofResult:
     method: dict = field(default_factory=lambda: dict(METHOD))
     trajectory: dict | None = None
     apogee_velocity_m_s: tuple | None = None   # T15: (vx, vy, vz) at apogee, inertial (the descent starts from it)
+    free_time_s: float | None = None           # T32a, "pitch": the lower button leaves the rail, and how fast the rocket turns then
+    free_pitch_rate_rad_s: float | None = None
+    end: tuple | None = None                   # "pitch": (prepared input, time, state) at apogee, for turn_over
 
 
 # ----------------------------------------------------------------------------- preparation
@@ -197,6 +212,10 @@ class _Prepared:
                 self.x_cdm = float(inp.pitch_dry_cg_x_m)
                 self.x_noz = float(inp.pitch_nozzle_x_m)
                 self.r_noz = float(inp.pitch_nozzle_radius_m or 0.0)
+            # T32a: as RocketPy 1.14, only where the lower button stays longer and the upper one was on the rail at all
+            self.tip = inp.rail_button_x_m is not None and inp.rail_length_lower_m is not None and float(inp.rail_length_lower_m) > self.rail_len > 0.0
+            if self.tip:
+                self.x_low, self.rail_len2 = float(inp.rail_button_x_m), float(inp.rail_length_lower_m)
 
     # thrust and mass at time t (segment index found by bisection on the knots)
     def thrust_mass(self, t: float, burning: bool | None = None):
@@ -318,11 +337,11 @@ def _slope(ts, ys, t):
 
 
 def _vm_damping(P: _Prepared, t, f, m, burning) -> float:
-    """RocketPy 1.13.0's variable-mass pitch terms (Flight.u_dot_generalized) for a body without roll, as one coefficient D:
+    """RocketPy's variable-mass pitch terms (Flight.u_dot_generalized) for a body without roll, as one coefficient D:
     I_CG dw/dt = M_aero + D w, with every moment arm from the dry centre of mass (CDM), as RocketPy writes them:
         D = mdot S11 - dI_cdm/dt - tau z,   tau = 2 mdot (z_n - z) - 2 m dz/dt,   S11 = r_n^2 / 4 + z_n^2 / 4,
     z the CG and z_n the nozzle exit from the CDM, I_cdm = I_CG + m z^2 (RocketPy's tensor about the CDM), mdot < 0 the mass
-    rate (the propellant burns with the impulse delivered). After burnout every term is zero."""
+    rate (the propellant burns with the impulse delivered). RocketPy 1.13 had the signs of z and z_n turned round; D has only their products. After burnout every term is zero."""
     if not burning or P.i_total <= 0.0:
         return 0.0
     mdot = -P.m_prop * f / P.i_total
@@ -352,6 +371,38 @@ def _air(P: _Prepared, z):
     wv = T.v_l[k] + w * (T.v_l[k + 1] - T.v_l[k])
     g = P.g_const if P.g_l is None else P.g_l[k] + w * (P.g_l[k + 1] - P.g_l[k])
     return rho, a, wu, wv, g
+
+
+def _hold_button(P: _Prepared, m, xcg, inertia, S, d):
+    """T32a: the derivatives `d` of the free rocket with the force of the lower rail button added. The button sits at b e from the CG
+    (b = x_CG - x_button); its acceleration normal to the rail is zero. A force N normal to the rail adds N / m to the CG's
+    acceleration and b (e x N) / I to the angular one, so the button gains N / m + b^2 / I (N - (N.e) e)."""
+    ux, uy, uz = P.rail
+    ex, ey, ez, wx, wy, wz = S[6:12]
+    b = xcg - P.x_low
+    ax, ay, az, hx, hy, hz = d[3], d[4], d[5], d[9], d[10], d[11]
+    w2 = wx * wx + wy * wy + wz * wz                         # w x (w x b e) = -b w^2 e for w normal to e
+    bx = ax + b * (hy * ez - hz * ey) - b * w2 * ex
+    by = ay + b * (hz * ex - hx * ez) - b * w2 * ey
+    bz = az + b * (hx * ey - hy * ex) - b * w2 * ez
+    # two directions normal to the rail
+    if abs(ux) < 0.9:
+        px, py, pz = 0.0, uz, -uy
+    else:
+        px, py, pz = -uz, 0.0, ux
+    n = math.sqrt(px * px + py * py + pz * pz)
+    px, py, pz = px / n, py / n, pz / n
+    qx, qy, qz = uy * pz - uz * py, uz * px - ux * pz, ux * py - uy * px
+    c, j = 1.0 / m, b * b / inertia
+    pe, qe = px * ex + py * ey + pz * ez, qx * ex + qy * ey + qz * ez
+    a11, a12, a22 = c + j * (1.0 - pe * pe), -j * pe * qe, c + j * (1.0 - qe * qe)
+    r1, r2 = -(bx * px + by * py + bz * pz), -(bx * qx + by * qy + bz * qz)
+    det = a11 * a22 - a12 * a12
+    n1, n2 = (r1 * a22 - r2 * a12) / det, (r2 * a11 - r1 * a12) / det
+    fx, fy, fz = n1 * px + n2 * qx, n1 * py + n2 * qy, n1 * pz + n2 * qz
+    k = b / inertia
+    return (d[0], d[1], d[2], ax + c * fx, ay + c * fy, az + c * fz, d[6], d[7], d[8],
+            hx + k * (ey * fz - ez * fy), hy + k * (ez * fx - ex * fz), hz + k * (ex * fy - ey * fx))
 
 
 def _deriv_pitch(P: _Prepared, f, m, xcg, inertia, S, on_rail, burning, damp=0.0):
@@ -398,9 +449,9 @@ def _deriv_pitch(P: _Prepared, f, m, xcg, inertia, S, on_rail, burning, damp=0.0
     km, ki = k / m, k / inertia
     fm = f / m
     return (vx, vy, vz,
-            fm * ex - kd * rx - km * (c0 * px + c1 * wex),
-            fm * ey - kd * ry - km * (c0 * py + c1 * wey),
-            fm * ez - kd * rz - g - km * (c0 * pz + c1 * wez),
+            (fm - kd * dot) * ex - km * (c0 * px + c1 * wex),
+            (fm - kd * dot) * ey - km * (c0 * py + c1 * wey),
+            (fm - kd * dot) * ez - g - km * (c0 * pz + c1 * wez),
             wex, wey, wez,
             -ki * (c1 * (ey * pz - ez * py) + c2 * wx) + damp * wx / inertia,
             -ki * (c1 * (ez * px - ex * pz) + c2 * wy) + damp * wy / inertia,
@@ -413,7 +464,11 @@ def _cg_inertia(P: _Prepared, t):
     return _hold(P.cg_t, P.cg_x, t), _hold(P.ip_t, P.ip, t)
 
 
-def _rk4_pitch(P, t, S, h, on_rail, burning):
+def _deriv_tip(P: _Prepared, f, m, xcg, inertia, S, on_rail, burning, damp=0.0):
+    return _hold_button(P, m, xcg, inertia, S, _deriv_pitch(P, f, m, xcg, inertia, S, False, burning, damp))
+
+
+def _rk4_pitch(P, t, S, h, on_rail, burning, tip=False):
     h2 = 0.5 * h
     f1, m1 = P.thrust_mass(t, burning)
     f2, m2 = P.thrust_mass(t + h2, burning)
@@ -425,7 +480,7 @@ def _rk4_pitch(P, t, S, h, on_rail, burning):
         d1, d2, d4 = (_vm_damping(P, tt, ff, mm, burning) for tt, ff, mm in ((t, f1, m1), (t + h2, f2, m2), (t + h, f4, m4)))
     else:
         d1 = d2 = d4 = 0.0
-    D = _deriv_pitch
+    D = _deriv_tip if tip else _deriv_pitch
     k1 = D(P, f1, m1, c1_, i1, S, on_rail, burning, d1)
     k2 = D(P, f2, m2, c2_, i2, [s + h2 * d for s, d in zip(S, k1)], on_rail, burning, d2)
     k3 = D(P, f2, m2, c2_, i2, [s + h2 * d for s, d in zip(S, k2)], on_rail, burning, d2)
@@ -456,7 +511,7 @@ def _omega_est(P: _Prepared, t, S) -> float:
     return math.sqrt(c1 / inertia) + c2 / inertia
 
 
-def _step_pitch(P, t, S, h, on_rail, burning, cache=None):
+def _step_pitch(P, t, S, h, on_rail, burning, cache=None, tip=False):
     """One scheduled step, split so that each RK4 sub-step resolves the pitch motion (h * omega <= 0.5);
     the frequency estimate is refreshed every 10 steps (it changes slowly)."""
     if on_rail:
@@ -470,11 +525,11 @@ def _step_pitch(P, t, S, h, on_rail, burning, cache=None):
         cache[1] -= 1
     n = max(1, math.ceil(h * om / 0.5))
     if n == 1:
-        return _rk4_pitch(P, t, S, h, False, burning)
+        return _rk4_pitch(P, t, S, h, False, burning, tip)
     hs = h / n
     mach = 0.0
     for i in range(n):
-        S, mach_i = _rk4_pitch(P, t + i * hs, S, hs, False, burning)
+        S, mach_i = _rk4_pitch(P, t + i * hs, S, hs, False, burning, tip)
         mach = mach_i if i == 0 else mach
     return S, mach
 
@@ -484,8 +539,8 @@ def _simulate_pitch(inp: Fast3DofInput, P: _Prepared, keep_trajectory: bool) -> 
     t = 0.0
     ux, uy, uz = P.rail
     S = (0.0, 0.0, P.elev, 0.0, 0.0, 0.0, ux, uy, uz, 0.0, 0.0, 0.0)
-    on_rail = True
-    rail_exit_t = rail_exit_v = None
+    on_rail, tip = True, False                               # tip: only the lower button is on the rail (T32a)
+    rail_exit_t = rail_exit_v = free_t = free_w = None
     bo = None
     vmax = mmax = 0.0
     steps = 0
@@ -498,8 +553,9 @@ def _simulate_pitch(inp: Fast3DofInput, P: _Prepared, keep_trajectory: bool) -> 
     while t < P.t_max:
         t1, burning = _schedule_next(P, t)
         h = t1 - t
-        S1, mach0 = _step_pitch(P, t, S, h, on_rail, burning, om_cache)
+        S1, mach0 = _step_pitch(P, t, S, h, on_rail, burning, om_cache, tip)
         steps += 1
+        ta, Sa = t, S
         if on_rail:
             dist0 = S[0] * ux + S[1] * uy + (S[2] - P.elev) * uz
             dist1 = S1[0] * ux + S1[1] * uy + (S1[2] - P.elev) * uz
@@ -511,9 +567,21 @@ def _simulate_pitch(inp: Fast3DofInput, P: _Prepared, keep_trajectory: bool) -> 
                 t_ex = t + th * h
                 rail_exit_t = t_ex
                 rail_exit_v = math.sqrt(s_ex[3] ** 2 + s_ex[4] ** 2 + s_ex[5] ** 2)
-                on_rail = False
+                on_rail, tip = False, P.tip
                 rest = h - th * h
-                S1 = _step_pitch(P, t_ex, s_ex, rest, False, burning)[0] if rest > 1e-15 else s_ex
+                S1 = _step_pitch(P, t_ex, s_ex, rest, False, burning, None, tip)[0] if rest > 1e-15 else s_ex
+                ta, Sa = t_ex, s_ex
+        if tip and t1 > ta:
+            dist0 = Sa[0] * ux + Sa[1] * uy + (Sa[2] - P.elev) * uz
+            dist1 = S1[0] * ux + S1[1] * uy + (S1[2] - P.elev) * uz
+            if dist1 > P.rail_len2:
+                hh = t1 - ta
+                th = _hermite_root(dist0, Sa[3] * ux + Sa[4] * uy + Sa[5] * uz, dist1, S1[3] * ux + S1[4] * uy + S1[5] * uz, hh, P.rail_len2)
+                s_ex = _step_pitch(P, ta, Sa, th * hh, False, burning, None, True)[0]
+                free_t, free_w = ta + th * hh, math.sqrt(s_ex[9] ** 2 + s_ex[10] ** 2 + s_ex[11] ** 2)
+                tip = False
+                rest = hh - th * hh
+                S1 = _step_pitch(P, free_t, s_ex, rest, False, burning)[0] if rest > 1e-15 else s_ex
         sp1 = math.sqrt(S1[3] ** 2 + S1[4] ** 2 + S1[5] ** 2)
         if bo is None and burning and t1 >= P.t_burn:
             bo = (P.t_burn, S1[2] - P.elev, sp1)
@@ -547,6 +615,8 @@ def _simulate_pitch(inp: Fast3DofInput, P: _Prepared, keep_trajectory: bool) -> 
                 steps=steps, trajectory=traj)
             res.method = dict(METHOD, attitude="pitch", max_angle_of_attack_deg=max_alpha)
             res.apogee_velocity_m_s = (float(s_ap[3]), float(s_ap[4]), float(s_ap[5]))
+            res.end = (P, t_ap, s_ap)
+            res.free_time_s, res.free_pitch_rate_rad_s = (free_t, free_w) if free_t is not None else (res.rail_exit_time_s, 0.0)
             return res
         if sp1 > vmax:
             vmax = sp1
@@ -565,6 +635,34 @@ def _simulate_pitch(inp: Fast3DofInput, P: _Prepared, keep_trajectory: bool) -> 
         if on_rail and t > P.t_burn and S[5] <= 0.0:
             raise RuntimeError("rocket did not leave the rail (thrust-to-weight too low)")
     raise RuntimeError(f"no apogee before t_max = {P.t_max} s")
+
+
+TURNED_RAD = math.radians(2.0)                                # what is left of the swing when the point mass takes over
+TURN_MAX_S = 60.0
+
+
+def turn_over(res: Fast3DofResult, floor_asl_m: float) -> dict:
+    """T32a: from apogee until the rocket points along its path again (the swing about it below TURNED_RAD), at the latest at
+    `floor_asl_m` or after TURN_MAX_S. Lists t_s, x_m, y_m, z_m and the speeds vx, vy, vz; the first point is apogee."""
+    P, t, S = res.end
+    out = {"t_s": [t], "x_m": [S[0]], "y_m": [S[1]], "z_m": [S[2]], "vx": [S[3]], "vy": [S[4]], "vz": [S[5]]}
+    t_end = t + TURN_MAX_S
+    while t < t_end:
+        S1, _ = _step_pitch(P, t, S, P.dt_coast, False, False)
+        if S1[2] <= floor_asl_m:
+            break
+        t, S = t + P.dt_coast, S1
+        for k, v in (("t_s", t), ("x_m", S[0]), ("y_m", S[1]), ("z_m", S[2]), ("vx", S[3]), ("vy", S[4]), ("vz", S[5])):
+            out[k].append(v)
+        rho, a, wu, wv, g = _air(P, S[2])
+        rx, ry, rz = S[3] - wu, S[4] - wv, S[5]
+        vr = math.sqrt(rx * rx + ry * ry + rz * rz)
+        if S[5] < 0.0 and vr > 1e-6:
+            c = max(-1.0, min(1.0, (rx * S[6] + ry * S[7] + rz * S[8]) / vr))
+            swing = (S[9] ** 2 + S[10] ** 2 + S[11] ** 2) / max(_omega_est(P, t, S), 1e-9) ** 2
+            if math.acos(c) ** 2 + swing < TURNED_RAD ** 2:
+                break
+    return out
 
 
 def _hermite_root(p0, d0, p1, d1, h, target):

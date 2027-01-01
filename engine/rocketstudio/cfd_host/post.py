@@ -31,6 +31,8 @@ FIELDS = {                       # id: (name, unit, scale on the page)
     "pressure_coefficient": ("Pressure coefficient", "", "linear"),
     "density_gradient": ("Density gradient (schlieren)", "", "log"),
 }
+FIELDS_TURBULENT = {"eddy_viscosity_ratio": ("Eddy viscosity over the gas's own", "", "linear")}
+EVERY = {**FIELDS, **FIELDS_TURBULENT}
 VECTOR = "velocity_m_s"
 
 
@@ -42,6 +44,22 @@ def encode(W: np.ndarray, gas: np.ndarray) -> dict:
     b = a.view(np.uint8).reshape(a.size, 4).T.copy()
     return {"cells": int(gas.sum()), "of": ["density", "axial velocity", "radial velocity", "pressure"], "encoding": "float32, little endian, one quantity after the other, bytes sorted by place, zlib, base64",
             "data": base64.b64encode(zlib.compress(b.tobytes(), 6)).decode("ascii")}
+
+
+def encode_eddy(nu: np.ndarray, gas: np.ndarray) -> dict:
+    """The turbulence model's own quantity of every cell that holds gas, in the case's units, packed like the field."""
+    a = np.ascontiguousarray(nu[gas], dtype="<f4")
+    return {"cells": int(gas.sum()), "of": "nu~ of Spalart and Allmaras over throat radius and sqrt(p0 / rho0)", "encoding": "float32, little endian, bytes sorted by place, zlib, base64",
+            "data": base64.b64encode(zlib.compress(a.view(np.uint8).reshape(a.size, 4).T.copy().tobytes(), 6)).decode("ascii")}
+
+
+def decode_eddy(f: dict, gas: np.ndarray) -> np.ndarray:
+    n, b = int(gas.sum()), np.frombuffer(zlib.decompress(base64.b64decode(f["data"])), dtype=np.uint8)
+    if b.size != 4 * n:
+        raise ValueError("the stored turbulence does not belong to this mesh")
+    out = np.zeros(gas.shape)
+    out[gas] = b.reshape(4, n).T.copy().view("<f4").reshape(n)
+    return out
 
 
 def decode(f: dict, gas: np.ndarray) -> np.ndarray:
@@ -76,7 +94,8 @@ class Flow:
             return (port.PortFlow if source == "solid" else body.BodyFlow).of(values)
         g, k, m = values["gas"], values["case"], M.from_spec(values["mesh"]["spec"])
         gas = Gas(g["gamma"], g["p0_Pa"], g["cstar_m_s"], g["molar_mass_kg_mol"])
-        c = C.on_mesh(m, gas, values["mesh"]["throat_radius_m"], ambient_p_Pa=k["ambient_p_Pa"], ambient_T_K=k["ambient_T_K"], laminar=k["model"] == "laminar", t_end_s=k["t_end_s"])
+        c = C.on_mesh(m, gas, values["mesh"]["throat_radius_m"], ambient_p_Pa=k["ambient_p_Pa"], ambient_T_K=k["ambient_T_K"], laminar=k["model"] == "laminar", t_end_s=k["t_end_s"],
+                      turbulent=k["model"] == "turbulent", nu0=decode_eddy(values["eddy"], ~m.blank) if k["model"] == "turbulent" else None)
         return cls(c, decode(values["field"], ~m.blank), gas)
 
     @property
@@ -92,9 +111,22 @@ class Flow:
         return ~self.case.mesh.blank
 
     @cached_property
+    def solver(self) -> F.Solver:
+        """The engine's solver of this case; a turbulent one with the wall's shear of this flow."""
+        s = F.Solver(self.case)
+        if s.turb:
+            s.turb.near_wall(np.where(self.there[..., None], self.W, 1.0))
+        return s
+
+    @property
+    def names(self) -> dict:
+        """The quantities this flow has."""
+        return EVERY if self.case.turbulent else FIELDS
+
+    @cached_property
     def fluxes(self) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
         """(all through the i faces, all through the j faces, friction's part of each)."""
-        s = F.Solver(self.case)
+        s = self.solver
         U = np.where(self.there[..., None], F.conserved(*(self.W[..., k] for k in range(4)), self.case.gamma), s.U)
         _, FI, FJ = s.residual(U)
         if not self.case.laminar:
@@ -125,6 +157,9 @@ class Flow:
             q = (p - self.case.meta["ambient_p"]) / self.reference_q
         elif name == "density_gradient":
             q = self.gradient * self.case.meta["exit_radius"] / rho
+        elif name == "eddy_viscosity_ratio" and self.case.turbulent:
+            t = self.solver.turb
+            q = t.mut / (rho * t._nu(np.where(self.there[..., None], self.W, 1.0)))
         else:
             raise KeyError(name)
         return np.where(self.there, q, np.nan)
@@ -152,7 +187,7 @@ class Flow:
     def ranges(self) -> dict:
         """Smallest and largest value of every field, and the range that holds 99 % of the cells, for the colours."""
         out = {}
-        for k in FIELDS:
+        for k in self.names:
             q = self.field(k)[self.there]
             lo, hi = np.percentile(q, (0.5, 99.5))
             out[k] = {"min": float(q.min()), "max": float(q.max()), "low": float(lo), "high": float(hi)}
@@ -181,11 +216,11 @@ class Flow:
         if at is None:
             return None
         g, L = self.geo, self.scale["length_m"]
-        return {"x_m": x_m, "r_m": r_m, "cell": [int(at[0]), int(at[1])], "centre_m": [float(g["cx"][at] * L), float(g["cy"][at] * L)], "values": {k: float(self._all[k][at]) for k in FIELDS}}
+        return {"x_m": x_m, "r_m": r_m, "cell": [int(at[0]), int(at[1])], "centre_m": [float(g["cx"][at] * L), float(g["cy"][at] * L)], "values": {k: float(self._all[k][at]) for k in self.names}}
 
     @cached_property
     def _all(self) -> dict:
-        return {k: self.field(k) for k in FIELDS}
+        return {k: self.field(k) for k in self.names}
 
     def line(self, a: tuple[float, float], b: tuple[float, float], n: int = 200) -> dict:
         """Every field along a straight line; None outside the gas."""
@@ -328,15 +363,21 @@ class Flow:
         return rows
 
     def boundary_layer(self) -> dict | None:
-        """Laminar runs: cells across the boundary layer that a flat plate as long as the nozzle would have. Blasius: 5 L / sqrt(Re)."""
+        """Runs with friction: cells across the boundary layer that a flat plate as long as the nozzle would have. Laminar: Blasius, 5 L / sqrt(Re); turbulent: 0.16 L / Re^(1/7), and where the first cell stands."""
         if not self.case.laminar:
             return None
         m = self.case.mesh
         re = self.case.meta["throat_reynolds"]
         length = max(1.0, float(-m.x[0, 0]))
         d = 5 * length / math.sqrt(max(1.0, re * length / 2))
+        if self.case.turbulent:
+            d = 0.16 * length / max(1.0, re * length / 2) ** (1 / 7)
         rows = np.asarray(m.spec["rows"])
-        return {"thickness_over_throat_radius": d, "cells": int(((1 - rows[:-1]) < d).sum()), "throat_reynolds": re}
+        out = {"thickness_over_throat_radius": d, "cells": int(((1 - rows[:-1]) < d).sum()), "throat_reynolds": re}
+        if self.case.turbulent:
+            yp = self.solver.turb.y_plus[m.nj_in - 1, :m.i_exit]
+            out["y_plus"] = {"throat": float(yp[int(np.argmin(np.abs(0.5 * (m.x[0, :m.i_exit] + m.x[0, 1:m.i_exit + 1]))))]), "exit": float(yp[-1]), "least": float(yp.min()), "most": float(yp.max())}
+        return out
 
 
 def _short(a) -> list[float]:

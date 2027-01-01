@@ -1,5 +1,5 @@
 """verify_T16 R1 (T16, development and measurement only; never used by the app): the same dispersion flown by RocketPy
-1.13.0's own MonteCarlo, to compare its statistics with ours.
+1.14.0's own MonteCarlo, to compare its statistics with ours.
 
 Same inputs: RocketPy's MonteCarlo flies the very objects our adapter builds for the project's nominal flight (T15's
 project_adapter.build: the GenericMotor, the Rocket with its surfaces, rail buttons and parachutes, the Environment), wrapped in
@@ -10,12 +10,12 @@ scale), rail inclination and heading, each parachute's CdS and lag. Equivalences
                             thrust times I/I0, the burn time and the propellant kept, as ours
   inclination, heading      StochasticFlight(inclination=sd, heading=sd)
   CdS, lag                  StochasticParachute(cd_s=s CdS0, lag=sd) per device, as ours (each device its own draw)
-Three things RocketPy 1.13.0's stochastic classes need, found while building this (none changes a flight):
+Two things RocketPy's stochastic classes need, found while building this (none changes a flight):
   * rail buttons: their position must be given as a one-item list (a number is read as a standard deviation, none crashes)
-  * every stochastic object is seeded on its own (StochasticRocket._set_stochastic gives all its parts one seed, so their
-    first draws would be identical: perfectly correlated inputs)
   * StochasticParachute rebuilds a parachute from its CdS alone (radius and Cd dropped): with no dispersion the landing point
     moves by about 0.2 m on the Calisto (measured; reported in zero_dispersion)
+The study's seed goes to MonteCarlo.simulate (since 1.14 it gives every part a stream of its own; up to 1.13.0 all parts of a rocket
+shared one seed, so that their first draws were the same, and this file seeded each part itself).
 RocketPy's plotting is never called (PLAN C7: its Monte Carlo plots download map backgrounds): every method of its plots class
 is counted while this runs (plots_called must stay 0), all inside a NetworkGuard.
 """
@@ -88,7 +88,6 @@ def rocketpy_mc(case: dict, n: int, seed: int = 1616, folder: str | None = None)
         i0 = float(built.motor.total_impulse)
         smot = StochasticGenericMotor(generic_motor=built.motor, total_impulse=(i0, SETTINGS["thrust_scale"]["sd"] * i0))
         sr.add_motor(smot)
-        parts = [smot]
         for c in r.aerodynamic_surfaces:
             o = c.component
             if isinstance(o, NoseCone):
@@ -102,23 +101,14 @@ def rocketpy_mc(case: dict, n: int, seed: int = 1616, folder: str | None = None)
                 sr.add_tail(s)
             else:
                 raise RuntimeError(f"surface {type(o).__name__} has no RocketPy stochastic class: use another rocket")
-            parts.append(s)
         for c in r.rail_buttons:
             s = StochasticRailButtons(rail_buttons=c.component)
             sr.set_rail_buttons(s, lower_button_position=[float(c.position.z)])
-            parts.append(s)
         for pc in r.parachutes:
             s = StochasticParachute(parachute=pc, cd_s=SETTINGS["chute_cd"]["sd"] * float(pc.cd_s), lag=SETTINGS["chute_delay"]["sd"])
             sr.add_parachute(s)
-            parts.append(s)
         senv = StochasticEnvironment(environment=built.environment)
         sfl = StochasticFlight(flight=nominal, inclination=SETTINGS["rail_inclination"]["sd"], heading=SETTINGS["rail_heading"]["sd"])
-        # each stochastic object seeded on its own (see the module text)
-        senv._set_stochastic(seed)
-        sr._set_stochastic(seed + 1)
-        for k, s in enumerate(parts):
-            s._set_stochastic(seed + 10 + k)
-        sfl._set_stochastic(seed + 2)
         folder = folder or tempfile.mkdtemp(prefix="rs_xc_")
         Path(folder).mkdir(parents=True, exist_ok=True)
         fn = Path(folder) / "rocketpy_mc"
@@ -131,7 +121,7 @@ def rocketpy_mc(case: dict, n: int, seed: int = 1616, folder: str | None = None)
             try:
                 # its progress line goes to the console file; include_function_data=False keeps RocketPy's inputs log to the
                 # drawn numbers (with its default every run's Function arrays are written: about 20 MB per run, measured)
-                mc.simulate(number_of_simulations=int(n), append=False, include_function_data=False)
+                mc.simulate(number_of_simulations=int(n), append=False, include_function_data=False, random_seed=int(seed))
             except Exception:  # noqa: BLE001 - counted: R1 needs no failed run
                 failed += 1
         wall = time.perf_counter() - t0

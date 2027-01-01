@@ -390,6 +390,8 @@ RULES: dict[str, str] = {
     "cluster_points": "A cluster is written as separate tubes",
     "instance_count": "Repeated parts are written one by one",
     "instance_separation_m": "Repeated parts are written one by one",
+    "cross_section": "Bevelled fin edges are written as RockSim's airfoil: its nearest section; the fin keeps its mass",
+    "bevel_length_m": "Bevelled fin edges are written as RockSim's airfoil: its nearest section; the fin keeps its mass",
     "airfoil": "An imported fin airfoil is written as RockSim's own airfoil; the fin keeps its mass",
     "fillet_radius_m": "Fin fillets are not written; their mass is in the fin's",
     "fillet_material": "Fin fillets are not written; their mass is in the fin's",
@@ -587,7 +589,7 @@ class _Writer:
             pf = mp.fin_planform(ch)
             f = [("FinCount", str(ch["fin_count"])), ("RootChord", fmt_num(pf.root_chord * MM)),
                  ("TipChord", fmt_num((ch.get("tip_chord_m", 0.0)) * MM)), ("SemiSpan", fmt_num((ch.get("span_m") or pf.span) * MM)), ("SweepDistance", fmt_num(ch.get("sweep_m", 0.0) * MM)),
-                 ("Thickness", fmt_num(ch["thickness_m"] * MM)), ("ShapeCode", str(FINS.index(t))), ("TipShapeCode", str(SECTION.index(ch["cross_section"]))),
+                 ("Thickness", fmt_num(ch["thickness_m"] * MM)), ("ShapeCode", str(FINS.index(t))), ("TipShapeCode", str(SECTION.index("airfoil" if ch["cross_section"] == "bevelled" else ch["cross_section"]))),
                  ("CantAngle", fmt_num(ch["cant_rad"]))]
             tr = finmod.tab_rect(ch.get("tab") or {}, pf.root_chord)
             f += [("TabLength", fmt_num((tr[1] - tr[0]) * MM if tr else 0.0)), ("TabDepth", fmt_num(-tr[2] * MM if tr else 0.0)), ("TabOffset", fmt_num(tr[0] * MM if tr else 0.0))]

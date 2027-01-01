@@ -24,6 +24,7 @@ from typing import Any
 
 import numpy as np
 
+from . import fins as finmod
 from . import massprops as mp
 from . import mesh, model
 
@@ -93,7 +94,8 @@ def fin(c: dict, pieces: int) -> dict[str, Any]:
     _label(ents, x0 + a * 1.1, y0 - h / 2, "front", h)
     notes = [f"Cut {pieces} from {_mm(c['thickness_m'])} {(c.get('material') or {}).get('name') or 'sheet'}"]
     if c["cross_section"] != "square":
-        notes.append(f"Then sand the edges: {'rounded' if c['cross_section'] == 'rounded' else 'to an airfoil'}")
+        bevel = f"to a point over {1000 * finmod.bevel_of(c):.4g} mm"
+        notes.append(f"Then sand the edges: {({'rounded': 'rounded', 'bevelled': bevel}).get(c['cross_section'], 'to an airfoil')}")
     return _drawing("fin", f"fin:{c['id']}", f"{c['name']}: fin template", [c], pieces, ents, notes)
 
 

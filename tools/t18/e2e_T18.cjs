@@ -373,7 +373,7 @@ async function run(page) {
     const shown = new Set(R.validation.rows.map((r) => r.key));
     const missing = R.validation.model_rows.filter((r) => !shown.has(r.key)).map((r) => r.key);
     cov("HLP-03", `validation page shows all ${R.validation.model_rows.length} rows of the model`, !missing.length && R.validation.rows.length > 100, missing.slice(0, 5));
-    cov("HLP-03", "FR-T15-01 shown as a known failure", R.validation.rows.some((r) => r.key.startsWith("FR-T15-01") && /known failure/.test(r.text)));
+    cov("HLP-03", "FR-T20-01 shown as a known failure", R.validation.rows.some((r) => r.key.startsWith("V-TST-01") && /known failure/.test(r.text)));
     sweep("CERT-05", "the CERT-05 .ork table is on the validation page (mass, CG, CP, margin vs OpenRocket)", R.validation.rows.filter((r) => r.key.startsWith("CERT-05|")).length >= 4);
     await themes("help", "validation", async () => { await ev(() => window.__help.frame.setTab(2)); await settle(300); });
     // the real credibility popover (components/credibility.js) on VERIFIED records of the app's own methods, opened with the keyboard

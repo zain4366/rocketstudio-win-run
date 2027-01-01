@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from collections.abc import Callable
 from typing import Any
 
 from .settings import Rule
@@ -20,6 +21,7 @@ class Matcher:
         self.pins: dict[str, bool] | None = None
         self.high: dict[int, bool] = {}
         self.patterns = {r.id: self._pattern(r.text) for r in rules if r.on and r.way == "text"}
+        self.first: Callable[[Rule, float], None] | None = None        # told of each rule's first hit and when it arrived
 
     @staticmethod
     def _pattern(words: str) -> tuple[Any, float]:
@@ -34,6 +36,8 @@ class Matcher:
             self.again[r.id] = self.again.get(r.id, 0) + 1
         else:
             self.landed[r.id] = {"t_s": t, "arrived_s": arrived, "by": by[:200], "own_time": own_time}
+            if self.first is not None:
+                self.first(r, arrived)
 
     def line(self, words: str, t: float) -> None:
         for r in self.rules:

@@ -28,6 +28,15 @@ EFFECTS_LEFT_OUT = [
     "nozzle throat erosion and two-dimensional nozzle losses beyond the nozzle efficiency",
 ]
 
+APART_LEFT_OUT = {                                                      # the same two lines for the tank with liquid and vapour apart
+    EFFECTS_LEFT_OUT[4]: "heat from outside the tank's wall (the wall itself warms the liquid and the vapour)",
+    EFFECTS_LEFT_OUT[5]: "layers of different temperature within the liquid and within the vapour, and the bubbles that lift the liquid as it boils",
+}
+
+
+def _apart(feed: Any) -> bool:
+    return getattr(feed, "model_name", "") == "liquid_vapour_apart"
+
 
 def _decimate(n: int, keep: set[int], max_points: int) -> list[int]:
     if n <= max_points:
@@ -79,6 +88,8 @@ def build(sim: Mapping[str, Any], d: Mapping[str, Any]) -> tuple[dict[str, Any],
     idx = _decimate(len(recs), keep, int(m.s["max_points"]))
     curves = {k: [recs[i].get(k) for i in idx] for k in CURVE_KEYS}
     if feed.kind.startswith("n2o"):
+        if _apart(feed):
+            curves["T_vapour_K"] = [recs[i].get("T_vapour_K") for i in idx]
         curves["liquid_fraction"] = [_level(recs[i], feed.V) for i in idx]      # here the property table is already loaded
     nominal = {
         "curves": curves, "total_impulse_Ns": it, "total_impulse_vac_Ns": it_vac, "burn_time_s": tb, "average_thrust_N": avg_thrust,
@@ -160,6 +171,10 @@ def build(sim: Mapping[str, Any], d: Mapping[str, Any]) -> tuple[dict[str, Any],
                              verification=["V-HYB-02"], input_sources={"properties": n2o.backend_label()} if feed.kind.startswith("n2o") else {}),
     ]
     if getattr(feed, "two_phase", False):
+        if _apart(feed):
+            creds[-1] = cr.CredibilityRecord(method_id="hybrid.feed.n2o_blowdown_apart", badge=cr.ESTIMATE, validation_case="V-HYB-05",
+                                             reference="Zilliac and Karabeyoglu 2005, AIAA 2005-3549, as written in Zimmerman et al. 2013, AIAA 2013-4045 (one published test)",
+                                             verification=["V-HYB-02"], input_sources={"properties": n2o.backend_label()})
         creds.append(cr.CredibilityRecord(method_id="hybrid.injector.dyer", badge=cr.ESTIMATE, validation_case="V-HYB-04",
                                           reference="Waxman et al. 2013, AIAA 2013-3636 (one published injector)"))
     values = {
@@ -172,9 +187,10 @@ def build(sim: Mapping[str, Any], d: Mapping[str, Any]) -> tuple[dict[str, Any],
         "hazards": {"label": hazards.LABEL, "flags": flags, "limits": hazards.limits(d.get("hazard_limits"))},
         "mass_balance": mass_balance, "hardware": hw,
         "feed": {"kind": feed.kind, "oxidizer": getattr(feed, "oxidizer", None)},
-        "effects_left_out": list(EFFECTS_LEFT_OUT),
+        "effects_left_out": [APART_LEFT_OUT.get(e, e) if _apart(feed) else e for e in EFFECTS_LEFT_OUT],
         "methods": ["regression r = a Gox^n, one circular port (HYB-03)", "quasi-steady chamber, thermochemistry from the CEA grid (HYB-04)",
-                    {"constant": "constant oxidizer flow", "n2o_blowdown": "equilibrium self-pressurising N2O tank with vapour phase (HYB-02)",
+                    {"constant": "constant oxidizer flow",
+                     "n2o_blowdown": "self-pressurising N2O tank, liquid and vapour apart, with vapour phase (HYB-02)" if _apart(feed) else "equilibrium self-pressurising N2O tank with vapour phase (HYB-02)",
                      "gox_regulated": "regulated GOX, compressible orifice", "n2o_pressurant": "pressurant-topped N2O tank"}[feed.kind],
                     "RK4, fixed step with event landing (PLAN 8.5)"],
         "solver": {"dt_s": m.s["dt_s"], "steps": len(recs) - 1, "seconds": sim["seconds"], "integrator": "RK4, fixed step, events landed"},
@@ -201,6 +217,11 @@ def _ox_loaded(feed) -> float | None:
 
 def _tank_block(feed) -> dict[str, Any] | None:
     k = feed.kind
+    if k == "n2o_blowdown" and _apart(feed):
+        return {"volume_m3": feed.V, "n2o_mass_kg": feed.m0, "temperature_K": feed.T0, "pressure_Pa": feed.p0, "quality": feed.x0,
+                "liquid_volume_fraction": feed.liquid_fraction0, "wall_heat_capacity_J_K": feed.C_wall, "inner_diameter_m": feed.D, "height_m": feed.height,
+                "evaporation_factor": feed.factor, "cd_vapour": feed.cd_vapour, "choice": feed.model_name,
+                "model": "liquid and vapour apart: evaporation takes time, the liquid stays warmer than the vapour; then vapour with a discharge coefficient of its own"}
     if k == "n2o_blowdown":
         return {"volume_m3": feed.V, "n2o_mass_kg": feed.m0, "temperature_K": feed.T0, "pressure_Pa": feed.p0, "quality": feed.x0,
                 "liquid_volume_fraction": feed.liquid_fraction0, "wall_heat_capacity_J_K": feed.C_wall,

@@ -50,7 +50,8 @@ export function tankTab(ctx) {
     // without an N2O tank the stored state is the supply's: regulated GOX has its bottle, a constant flow only the oxidizer left
     const n2o = String(v.kind || "").startsWith("n2o"), gox = v.kind === "gox_regulated";
     const rows = [["Time", v.t_s[D.i], "time"], [n2o ? "Tank pressure" : "Supply pressure", (v.p_tank_Pa || [])[D.i], "pressure"],
-      [n2o ? "Tank temperature" : gox ? "Bottle temperature" : "Oxidizer temperature", (v.T_tank_K || [])[D.i], "temperature"],
+      [v.T_vapour_K ? "Liquid temperature" : n2o ? "Tank temperature" : gox ? "Bottle temperature" : "Oxidizer temperature", (v.T_tank_K || [])[D.i], "temperature"],
+      ...(v.T_vapour_K ? [["Vapour temperature", v.T_vapour_K[D.i], "temperature"]] : []),
       [n2o ? "N2O in the tank" : gox ? "Oxygen in the bottle" : "Oxidizer left", (v.m_oxidizer_kg || [])[D.i], "mass"]]
       .concat(n2o ? [["Quality (vapour mass fraction)", q, "ratio"], ["Liquid volume fraction", lf, "ratio"]] : [], [["Chamber pressure", (v.pc_Pa || [])[D.i], "pressure"]]);
     read.replaceChildren(...rows.flatMap(([k, val, kind]) => {

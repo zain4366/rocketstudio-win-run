@@ -114,7 +114,7 @@ class Motor:
             return dl.mdot + mf - pc * self.At / cs, dl, mf, of, gox, r, cs
 
         lo = max(self.pa * 1.0001, 1.0e3)
-        hi = min(feed.upstream_max(yf) * (1.0 - 1e-9), 50.0e6)
+        hi = min(feed.upstream_max(yf, phase) * (1.0 - 1e-9), 50.0e6)
         if not hi > lo:
             dl = feed.deliver(yf, lo, t, phase)
             return Aux(lo, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, dl, flameout=True)
@@ -338,4 +338,6 @@ def _record(m: Motor, t: float, y: list[float], phase: dict, ax: Aux) -> dict[st
          "mdot_dyer_kg_s": fl.dyer if fl else None, "mdot_spi_kg_s": fl.spi if fl else None, "mdot_hem_kg_s": fl.hem if fl else None,
          "kappa": fl.kappa if fl else None, "backflow": ax.backflow, "flameout": ax.flameout, "grid_clamp": th.clamped,
          "liquid_mass_kg": st.get("liquid_mass_kg"), "p_bottle_Pa": st.get("p_bottle_Pa")}
+    if "T_vapour_K" in st:
+        r["T_vapour_K"] = st["T_vapour_K"]
     return r

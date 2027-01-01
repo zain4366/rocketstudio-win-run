@@ -4,7 +4,9 @@
 // 1. Start the PyInstaller onedir sidecar (bundled as a resource folder) with a per-launch
 //    random token in its environment, no console window, stdout piped.
 // 2. Put it in a Job Object with KILL_ON_JOB_CLOSE before it starts its engine workers, so
-//    Windows kills the sidecar and every worker when this process ends for any reason.
+//    Windows kills the sidecar and every worker when this process ends for any reason. macOS has
+//    no such object (T32a, ADR-037): there the sidecar leads a process group of its own, watches
+//    this process (ROCKETSTUDIO_PARENT_PID) and ends the whole group when it is gone.
 // 3. Meanwhile open the window on about:blank; on "ROCKETSTUDIO_READY {port}" move it
 //    to http://127.0.0.1:<port>/auth?token=..., which the sidecar turns into a session cookie.
 // The webview may navigate only to that origin (ADR-003). If the sidecar does not start, a
@@ -21,7 +23,15 @@ use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 use tauri::{Manager, WebviewUrl, WebviewWindowBuilder};
 
 const CONSTANTS: &str = include_str!("../../../shared/constants.json");
+#[cfg(windows)]
 const SIDECAR_EXE: &str = "rocketstudio-sidecar.exe";
+#[cfg(not(windows))]
+const SIDECAR_EXE: &str = "rocketstudio-sidecar";
+// The bundled error page (src-tauri/static): WebView2 serves it under a host name, WKWebView under a scheme.
+#[cfg(windows)]
+const ERROR_PAGE: &str = "http://tauri.localhost/index.html";
+#[cfg(not(windows))]
+const ERROR_PAGE: &str = "tauri://localhost/index.html";
 const READY_PREFIX: &str = "ROCKETSTUDIO_READY ";
 const READY_TIMEOUT: Duration = Duration::from_secs(30);
 #[cfg(windows)]
@@ -37,6 +47,7 @@ const CREATE_NO_WINDOW: u32 = 0x0800_0000;
 // the msOneAuthWAM feature stopped it in WebView2Feedback issue #5760. T6 (capture of a 70 s
 // e2e run with a remote-debugging port attached) saw it once more, so implicit sign-in with the
 // Windows account (msSingleSignOnOSForPrimaryAccountIsShared, WebView2 browser flags page) is off too.
+#[cfg(windows)]
 const BROWSER_ARGS: &str = "--disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection,\
 AutofillServerCommunication,OptimizationHints,Translate,MediaRouter,msOneAuthWAM,\
 msSingleSignOnOSForPrimaryAccountIsShared \
@@ -184,6 +195,11 @@ fn start_sidecar(
     {
         use std::os::windows::process::CommandExt;
         cmd.creation_flags(CREATE_NO_WINDOW);
+    }
+    #[cfg(unix)]
+    {
+        use std::os::unix::process::CommandExt;
+        cmd.process_group(0); // the sidecar and its workers in one group, which the sidecar ends with this process
     }
     let mut child = cmd
         .spawn()
@@ -441,7 +457,7 @@ fn launch(handle: tauri::AppHandle, title: String, t0: u64) {
                     .url()
                     .ok()
                     .and_then(|u| u.join("index.html").ok())
-                    .or_else(|| tauri::Url::parse("http://tauri.localhost/index.html").ok());
+                    .or_else(|| tauri::Url::parse(ERROR_PAGE).ok());
                 if let Some(mut page) = page {
                     page.set_fragment(Some(msg.as_str()));
                     if let Err(e) = win.navigate(page) {

@@ -30,7 +30,7 @@ from .scene import KIND
 
 VERSION = 1                                  # changes when the meshes of an unchanged part change (the page's store is keyed by it)
 _SHAPE_KEYS = ("type", "length_m", "shape", "shape_param", "clipped", "flipped", "filled", "thickness_m", "aft_radius_m", "fore_radius_m", "outer_radius_m",
-               "inner_radius_m", "aft_shoulder", "fore_shoulder", "root_chord_m", "tip_chord_m", "sweep_m", "span_m", "points", "cross_section", "tab",
+               "inner_radius_m", "aft_shoulder", "fore_shoulder", "root_chord_m", "tip_chord_m", "sweep_m", "span_m", "points", "cross_section", "bevel_length_m", "tab",
                "cant_rad", "outer_diameter_m", "inner_diameter_m", "height_m", "base_height_m", "flange_height_m", "addon_kind", "width_m",
                "nose_length_m", "base_fraction", "packed_length_m", "packed_radius_m")
 _cache: "collections.OrderedDict[str, dict]" = collections.OrderedDict()

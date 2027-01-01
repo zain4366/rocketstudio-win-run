@@ -165,7 +165,7 @@ def test_views_come_from_the_engine_with_estimate_and_source(solved):
     st, r = req(port, "GET", "/v1/solid/review")
     assert st == 200 and r["status"] == "solved" and r["badge"] == "ESTIMATE" and len(r["thermo_source"]) > 8
     assert r["class"]["designation"].startswith("L ") and r["stale"] is False
-    assert {u["item"] for u in r["unverified"]} >= {"burn-rate ranges", "erosive screening"}
+    assert {u["item"] for u in r["unverified"]} == {"erosive screening"}
     n_t = len(r["curves"]["t_s"])
     for name in ("hot", "cold"):                    # drawn on the nominal time axis without UI arithmetic
         on = r["curves"][name]["on_nominal_t"]

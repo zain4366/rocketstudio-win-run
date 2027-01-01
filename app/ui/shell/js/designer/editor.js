@@ -17,7 +17,7 @@ const SHAPES = [["conical", "Conical"], ["ogive", "Ogive (tangent to secant)"], 
   ["parabolic", "Parabolic series"], ["haack", "Haack series (LD to LV)"]];
 const PARAM = { ogive: [0, 1], power: [0, 1], parabolic: [0, 1], haack: [0, 1 / 3] };
 const POS = [["top", "Top of the parent"], ["middle", "Middle of the parent"], ["bottom", "Bottom of the parent"], ["absolute", "From the nose tip"]];
-const XSEC = [["square", "Square"], ["rounded", "Rounded"], ["airfoil", "Airfoil"]];
+const XSEC = [["square", "Square"], ["rounded", "Rounded"], ["airfoil", "Airfoil"], ["bevelled", "Bevelled (sharp edges)"]];
 const DEPLOY = [["ejection", "Motor ejection charge"], ["apogee", "Apogee"], ["altitude", "Altitude during descent"], ["launch", "Timer after lift-off"],
   ["accelerometer", "Accelerometer (integrated velocity reaches zero)"], ["lowerstageseparation", "Lower stage separation"], ["never", "Never"]];
 // T23 (FLT-05, DES-01): when a stage or booster drops off and what lights a motor (rocketstudio.flight.staging), and what a pod's distance is
@@ -85,6 +85,7 @@ const SHAPE_FIELDS = {
   booster: [["instance_count", "Number of boosters", "count"], ["radius_offset.method", "Distance is measured", "select:RADIAL"], L("radius_offset.value_m", "Distance"),
     ["angle_offset_rad", "Rotation", "angle"], ...POSF, ...SEPF],
 };
+const BEVEL = L("bevel_length_m", "Bevel length (0: automatic)");          // only for bevelled fins: how far the edges are ground from each side
 const LISTS = { SHAPES, POS, XSEC, CLUSTER, DEPLOY, MASSKIND, SEPARATE, IGNITE, RADIAL, ADDONKIND };
 const MAT_KIND = { parachute: "surface", streamer: "surface", shock_cord: "line" };
 const TABS = ["Shape", "Material & finish", "Mass & CG", "Appearance", "Comment"];
@@ -100,7 +101,7 @@ export function createEditor({ onCommand, onMotorPick, kpiOf, isTop = () => fals
     // the parts, their fin points, and what decides which fields there are: a motor mount and its motor, and which stage is the top one (T23)
     const mountKey = (c) => { const m = c.motor_mount ? E.mounts.get(c.id) : null; return c.motor_mount ? `m${(m && m.motor && m.motor.designation) || ""}${JSON.stringify(Object.values(c.motor_mount.motors || {}).map((v) => v && v.ignition))}` : c.separation ? JSON.stringify(c.separation.by_config || 0) : ""; };
     const key = comps.map((c) => `${c.id}:${c.type}:${mountKey(c)}:${c.type === "stage" && isTop(c.id) ? "top" : ""}:${looksKey(c)}`).join(",")
-      + `|${comps.map((c) => (c.points || []).length).join(",")}`;
+      + `|${comps.map((c) => (c.points || []).length).join(",")}|${comps.map((c) => (c.cross_section === "bevelled" ? "b" : "")).join("")}`;
     if (key === E.key) { update(comps); return; }
     const focusId = host.contains(document.activeElement) ? document.activeElement.id : "";
     E.key = key;
@@ -139,6 +140,8 @@ export function createEditor({ onCommand, onMotorPick, kpiOf, isTop = () => fals
     }
     // Shape
     let shared = types.size === 1 ? (SHAPE_FIELDS[c0.type] || []) : sharedFields(comps);
+    const at = shared.findIndex((f) => f[0] === "cross_section");
+    if (at >= 0 && comps.every((c) => c.cross_section === "bevelled")) shared = [...shared.slice(0, at + 1), BEVEL, ...shared.slice(at + 1)];      // T32a
     const top = comps.some((c) => c.type === "stage" && isTop(c.id));
     if (top) shared = shared.filter((f) => !f[0].startsWith("separation."));
     const tube = onCluster && comps.length === 1 && c0.type === "inner_tube" ? clusterEditor(c0, { onCluster }) : null;       // T24, DES-07: in place of the plain list

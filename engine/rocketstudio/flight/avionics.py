@@ -170,11 +170,12 @@ def times_of(motion: Motion, rate_hz: float, pad_s: float, until_s: float | None
     return np.arange(a, b + 1) / float(rate_hz)
 
 
-def record(fl: Any, built: Any, cfg: Avionics, env_values: dict, until_s: float | None = None) -> dict:
-    """{sensor: {"t": [...], "values": rows, "true": rows}} for the sensors that are on; `until_s` stops earlier than the landing with the same readings up to there (T30a)."""
+def record(fl: Any, built: Any, cfg: Avionics, env_values: dict, until_s: float | None = None, after_s: float | None = None, motion: Any = None) -> dict:
+    """{sensor: {"t": [...], "values": rows, "true": rows}} for the sensors that are on; `until_s` stops earlier than the landing with the same readings up to there (T30a), `after_s` leaves
+    the earlier ones out, and the others are the same (T32a). `motion`: another path than that of `fl`, with the same methods."""
     from . import geodesy
     from .project_adapter import AdapterError
-    motion = Motion(fl, built)
+    motion = motion or Motion(fl, built)
     site = env_values["site"]
     elev = float(site["elevation_m"])
     on = [k for k in COLUMNS if getattr(cfg, k).enabled]
@@ -190,9 +191,13 @@ def record(fl: Any, built: Any, cfg: Avionics, env_values: dict, until_s: float 
         if not s.enabled:
             continue
         t = times_of(motion, s.rate_hz, cfg.pad_s, until_s)
+        skip = 0 if after_s is None else int(np.searchsorted(t, after_s + 1e-9, side="right"))
+        t = t[skip:]
         if s.rate_hz not in seen:
             seen[s.rate_hz] = truth(motion, t, cfg.position_m, elev)
         tr, rng = seen[s.rate_hz], np.random.default_rng([int(cfg.seed), n])
+        if skip:
+            rng.normal(0.0, 1.0, (skip, len(COLUMNS[k])))                    # the noise of a reading goes by its number
         if k == "gnss":
             pos = _measure(tr["position"], s, rng, [s.noise_sd, s.noise_sd, cfg.gnss.vertical_noise_sd])
             lat0, lon0 = site.get("latitude_deg"), site.get("longitude_deg")

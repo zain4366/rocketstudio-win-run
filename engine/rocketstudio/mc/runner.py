@@ -21,6 +21,8 @@ order (PLAN 8.9 reproducibility). The pool:
     reported as failed "stopped by the watchdog"; the others go on. The limit is WATCHDOG_FIRST_S until three runs have
     finished, then max(WATCHDOG_MIN_S, WATCHDOG_FACTOR x their median)
   * cancel: no new run starts, the runs in flight are stopped (their workers restarted), every finished run is kept
+  * a flight with plugins (T32a, ADR-037 decisions 15 to 17): the runs fly in workers of their own, armed with the plugins' guard (rocketstudio.plugins.process.Pool); these workers
+    never load a plugin. Each run loads the plugins afresh and starts the shared random numbers from its seed, so it stays a pure function of (case, i)
   * results are kept by run index, so the statistics never depend on the pool size or the finishing order
 """
 
@@ -31,6 +33,7 @@ import json
 import os
 import queue
 import statistics
+import sys
 import threading
 import time
 from pathlib import Path
@@ -48,8 +51,8 @@ TEST_HOOKS_ENV = "ROCKETSTUDIO_MC_TEST_HOOKS"
 # ----------------------------------------------------------------------------- the machine
 
 def physical_cores() -> int:
-    """PLAN 8.9: the pool's default size. Windows: GetLogicalProcessorInformation (RelationProcessorCore records); Linux:
-    distinct (physical id, core id) pairs in /proc/cpuinfo; otherwise half the logical processors (at least 1)."""
+    """PLAN 8.9: the pool's default size. Windows: GetLogicalProcessorInformation (RelationProcessorCore records); macOS:
+    hw.physicalcpu; Linux: distinct (physical id, core id) pairs in /proc/cpuinfo; otherwise half the logical processors (at least 1)."""
     try:
         if os.name == "nt":
             import ctypes
@@ -65,6 +68,11 @@ def physical_cores() -> int:
                 cores = sum(1 for x in buf if x.Relationship == 0)
                 if cores > 0:
                     return cores
+        elif sys.platform == "darwin":
+            import ctypes
+            n, size = ctypes.c_int(0), ctypes.c_size_t(ctypes.sizeof(ctypes.c_int))
+            if ctypes.CDLL(None).sysctlbyname(b"hw.physicalcpu", ctypes.byref(n), ctypes.byref(size), None, ctypes.c_size_t(0)) == 0 and n.value > 0:
+                return n.value
         else:
             pairs, phys, core = set(), None, None
             with open("/proc/cpuinfo", encoding="utf-8") as f:
@@ -144,6 +152,7 @@ def run_one(case: dict, index: int) -> dict:
     from ..flight import module as fm
     from ..flight.rocketpy_adapter import NetworkGuard
     from ..flight.series import SUMMARY_VARS
+    from ..plugins import PluginError, flying_run
     from . import perturb, sampling
     t0 = time.perf_counter()
     hooks = os.environ.get(TEST_HOOKS_ENV) == "1"
@@ -161,7 +170,8 @@ def run_one(case: dict, index: int) -> dict:
         var = perturb.variant(s)
         from . import propulsion
         ml = propulsion.ml_for(case, s) or case["ml"]           # T21 (MC-06): the run's re-solved motor; else the case's own
-        with guard:
+        with flying_run(inp.plugins, rec["sensor_seed"]) as host, guard:
+            env = env if host is None else host.wind(env)
             if case.get("engine") == "3dof":
                 r3 = fm.run_3dof(case["design"], ml, case["aero"], env, inp, var)
                 _, sm, _, _, _, _ = fm.summary_3dof(r3, case["design"], ml, inp, float(env["site"]["elevation_m"]))
@@ -170,6 +180,8 @@ def run_one(case: dict, index: int) -> dict:
                 _, sm, _, _, _ = fm.summary_6dof(fl, built, SUMMARY_VARS)
         rec["out"] = {k: _plain(sm.get(k)) for k in OUT_KEYS}
         rec["ok"] = True
+    except PluginError as exc:
+        rec["error"] = exc.message[:300]
     except Exception as exc:  # noqa: BLE001 - one failed run is reported, the others go on
         rec["error"] = f"{type(exc).__name__}: {exc}"[:300]
     rec["attempts"] = int(guard.attempts)
@@ -298,6 +310,10 @@ def run_pool(workers: list, case: dict, case_path: str, key: str, indices: list[
                 elif exc.code == "ENGINE_UNAVAILABLE":
                     q.put(i)                                       # this worker cannot run: another one takes the run
                     return
+                elif exc.code.startswith("PLUGIN_"):                # T32a: a plugin ran over its time, or brought its worker down; the message names it
+                    rec = failed_record(i, exc.message, time.perf_counter() - t0)
+                    with lock:
+                        stats["restarts"] += 1
                 else:
                     rec = failed_record(i, f"the worker stopped during the run: {exc.message}", time.perf_counter() - t0)
                     with lock:

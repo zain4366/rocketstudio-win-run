@@ -19,7 +19,17 @@ The project stores the name and the SHA-256 of each plugin it flies, not the fil
 trusted the project opens, its stored results stay readable, and the flight does not run until you decide.
 
 Every result of such a flight carries "modified by plugin <name> <hash>" on its cards, beside the page's badges, on every page of every
-report, and in the tables you export. Its badge is ESTIMATE. The Monte Carlo and the 3-DOF engine do not fly plugins and say so.
+report, and in the tables you export. Its badge is ESTIMATE. The 3-DOF engine does not fly plugins and says so.
+
+## In a Monte Carlo
+
+Every run flies with the plugins of the flight, and the result carries their mark. Each run starts them afresh, so nothing is left over from
+the run before. Files that a plugin writes are thrown away, and `results` is not called: a thousand folders help nobody. A plugin that hangs,
+fails or reaches for the network fails its own run, with its name in the runs table, and the other runs go on.
+
+The same seed gives the same runs again, also for a plugin that draws random numbers with `random` or `numpy.random`, because both start
+from the run's own seed. A generator of your own starts there too when you write `numpy.random.default_rng(numpy.random.randint(2**31))`;
+`default_rng()` with nothing in the brackets starts somewhere else each time.
 
 ## What a plugin cannot do
 

@@ -113,7 +113,7 @@ SUMMARY_VARS = ("altitude", "speed", "mach", "acceleration", "dynamic_pressure",
 
 
 def from_rocketpy(flight: Any, built: Any, keep_times: list[float], only: tuple[str, ...] | None = None) -> dict:
-    """FLT-10: every catalogue variable from a RocketPy 1.13.0 Flight, on its solution times (thinned). T16: `only` limits the
+    """FLT-10: every catalogue variable from a RocketPy Flight, on its solution times (thinned). T16: `only` limits the
     work to the variables named (and the position, velocity and acceleration they are built from), with the same arithmetic,
     so a Monte Carlo run's summary (SUMMARY_VARS) equals the Flight page's bit for bit at a third of the cost."""
     def want(k: str) -> bool:

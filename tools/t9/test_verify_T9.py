@@ -264,7 +264,11 @@ def test_o1_fails_when_an_issue_is_dropped_or_data_is_marked_verified(tmp_path):
     assert v.open_issue_problems(tmp_path) == []
     (tmp_path / "data/propellants/burn_rates.json").write_text('{"laws": [{"verified": true}]}', encoding="utf-8")
     assert v.open_issue_problems(tmp_path)
+    rows = "\n| 1 | KNSB, **closed 2027-01-01 (T32a)** | x |\n| 2 | KNDX, **closed 2027-01-01 (T32a)** | x |\n"                  # T32a: with both rows closed, every range must say verified: true
+    (tmp_path / "docs/open_data_issues.md").write_text(" ".join(v.OPEN_ISSUES) + rows, encoding="utf-8")
+    assert v.open_issue_problems(tmp_path) == []
     (tmp_path / "data/propellants/burn_rates.json").write_text('{"laws": [{"verified": false}]}', encoding="utf-8")
+    assert v.open_issue_problems(tmp_path)
     (tmp_path / "docs/open_data_issues.md").write_text(" ".join(w for w in v.OPEN_ISSUES if w != "Shigley"), encoding="utf-8")
     assert any("Shigley" in p for p in v.open_issue_problems(tmp_path))
 

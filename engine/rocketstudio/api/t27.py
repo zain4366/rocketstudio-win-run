@@ -7,6 +7,7 @@ Routes
   POST /v1/liquid/targets     {inputs} or {}: the five quantities an engine can be sized from, as this engine has them; nothing is stored
   POST /v1/liquid/compare     {inputs} or {}: the five pump cycles as a table
   POST /v1/liquid/dead-time   {dead_time_s}: chugging of the solved engine with another combustion dead time; nothing is stored
+  POST /v1/liquid/export      {kind: eng | rse | csv}: the engine with its tanks as a motor file (LIQ-18, T32a)
   POST /v1/nozzle/scene       {solid?: gas | wall, wall_m?, chamber?: bool, chamber_length_m?, have?}: the 3-D preview of the solved nozzle
 t9.py's POST /v1/nozzle/export makes the STEP and STL files with `solid_options` and the same fields.
 """
@@ -97,6 +98,27 @@ def dead_time(sc: Any, body: dict) -> dict:
 
 # ----------------------------------------------------------------------------- the nozzle as a solid
 
+def export(sc: Any, body: dict) -> dict:
+    """LIQ-18: RASP, RockSim and CSV files of the solved engine with its tanks."""
+    from ..core.modules import ModuleError
+    from ..liquid import export as lx
+    from .t20 import _stem
+    from .ui_routes import export_save
+    kind = body.get("kind")
+    if kind not in lx.EXPORTS:
+        raise RouteError("BAD_KIND", f"unknown export kind {str(kind)[:40]!r}", fix="one of: " + ", ".join(lx.EXPORTS), field="kind", status=400)
+    m = sc.session.module("liquid")
+    r = m.get("result") or {}
+    if r.get("status") != "solved" or m["status"] != "solved":
+        raise RouteError("NOT_SOLVED", "the liquid engine has no current result to export", why="inputs changed since the last run" if m["status"] == "stale" else "it has not been solved",
+                         fix="solve the engine, then export", field="liquid", status=409)
+    try:
+        text = lx.write(r["values"], kind)
+    except ModuleError as exc:
+        raise RouteError(exc.code, exc.message, why=exc.why, fix=exc.fix, field="tanks", status=409) from None
+    return dict(export_save(sc.export_dir, {"filename": _stem(sc, "liquid") + lx.EXPORTS[kind], "text": text}), kind=kind)
+
+
 def chamber_length(sc: Any) -> dict[str, Any]:
     """The chamber the nozzle sits on: {length_m, from}; length_m None when the project has none."""
     n = sc.session.module("nozzle")
@@ -168,7 +190,7 @@ def scene(sc: Any, body: dict) -> dict:
 # ------------------------------------------------------------------------------ dispatch
 
 GET = {"/v1/liquid/page": page}
-POST = {"/v1/liquid/point": point, "/v1/liquid/targets": targets, "/v1/liquid/compare": compare, "/v1/liquid/dead-time": dead_time, "/v1/nozzle/scene": scene}
+POST = {"/v1/liquid/point": point, "/v1/liquid/targets": targets, "/v1/liquid/compare": compare, "/v1/liquid/dead-time": dead_time, "/v1/liquid/export": export, "/v1/nozzle/scene": scene}
 
 
 def handle(handler: Any, method: str, path: str) -> bool:

@@ -18,6 +18,8 @@ Routes (all SI; errors {code, message, why, fix, field})
   GET  /v1/solid/review            KPIs, class, peak, curves, events, targets, labels
   GET  /v1/solid/port-flow         core Mach number, port-to-throat ratio and mass flux by segment, with the guidance alert
                                    against the project's limits (SOL-15, T21a)
+  GET  /v1/solid/igniter           T32a (SOL-16): charge that fills the free volume, the published rule beside it, the sources
+  POST /v1/solid/igniter           {material?, target_Pa?, force_J_kg?, charge_kg?}: the same with these choices, kept in the project (one undo step)
   GET  /v1/solid/burnback          stored burning fronts with their time; area and Kn against web
   GET  /v1/solid/drawings          drawing entity lists with title blocks
   POST /v1/solid/export            {kind: eng|rse|csv|dxf_section|dxf_port} -> export folder
@@ -245,6 +247,25 @@ def solid_export(sc: Any, body: dict) -> dict:
     return dict(export_save(sc.export_dir, {"filename": _stem(sc, "motor") + SOLID_EXPORTS[kind], "text": text}), kind=kind)
 
 
+def solid_igniter(sc: Any, body: dict | None = None) -> dict:
+    """SOL-16 (T32a): igniter sizing for the motor as it was simulated. With a body the choices are checked and kept."""
+    from ..solid import igniter as I
+    m = _module(sc, "solid")
+    values, _, _ = _result(m)
+    solved = bool(values and is_motor(m["inputs"]))
+    stored = sc.session.fly_day().get("igniter") or {}
+    try:
+        mot = I.motor(values, m["inputs"]) if solved else None
+        if body is not None:
+            stored = I.check(body, mot["ambient_Pa"] if mot else 0.0)
+            sc.session.set_fly_day("igniter", None if stored == I.check({}) else stored)
+        choice = I.check(stored)
+        sized = I.size(mot, choice) if mot else None
+    except I.IgniterError as exc:
+        raise RouteError(exc.code, exc.message, "", exc.fix, exc.field, status=422) from None
+    return {"solved": solved, "status": m["status"], "label": I.LABEL, "choice": choice, "materials": [{"id": k, **v} for k, v in I.MATERIALS.items()], "result": sized}
+
+
 def solid_apply_proposal(sc: Any, body: dict) -> dict:
     m = _module(sc, "solid")
     values, _, _ = _result(m)
@@ -447,9 +468,9 @@ def nozzle_export(sc: Any, body: dict) -> dict:
 # ------------------------------------------------------------------------------ dispatch
 
 GET = {"/v1/solid/defaults": solid_defaults, "/v1/solid/section": solid_section, "/v1/solid/review": solid_review,
-       "/v1/solid/port-flow": solid_port_flow, "/v1/solid/burnback": solid_burnback, "/v1/solid/drawings": solid_drawings, "/v1/nozzle/defaults": nozzle_defaults,
+       "/v1/solid/port-flow": solid_port_flow, "/v1/solid/igniter": solid_igniter, "/v1/solid/burnback": solid_burnback, "/v1/solid/drawings": solid_drawings, "/v1/nozzle/defaults": nozzle_defaults,
        "/v1/nozzle/view": nozzle_view, "/v1/nozzle/export-preview": nozzle_export_preview}
-POST = {"/v1/solid/preview": solid_preview, "/v1/solid/export": solid_export, "/v1/solid/apply-proposal": solid_apply_proposal,
+POST = {"/v1/solid/preview": solid_preview, "/v1/solid/export": solid_export, "/v1/solid/apply-proposal": solid_apply_proposal, "/v1/solid/igniter": solid_igniter,
         "/v1/nozzle/preview": nozzle_preview, "/v1/nozzle/geometry": nozzle_geometry, "/v1/nozzle/export": nozzle_export}
 
 
@@ -457,18 +478,12 @@ def handle(handler: Any, method: str, path: str) -> bool:
     """Answer a /v1/solid/ or /v1/nozzle/ route; False when the path is not one."""
     if not path.startswith(("/v1/solid/", "/v1/nozzle/")):
         return False
-    sc = handler.sc
-    if path in GET:
-        if method != "GET":
-            handler._err(405, "METHOD", f"use GET on {path}")
-            return True
-        handler._json(200, GET[path](sc))
+    sc, known = handler.sc, [m for m, t in (("GET", GET), ("POST", POST)) if path in t]
+    if known and method not in known:
+        handler._err(405, "METHOD", f"use {' or '.join(known)} on {path}")
         return True
-    if path in POST:
-        if method != "POST":
-            handler._err(405, "METHOD", f"use POST on {path}")
-            return True
-        handler._json(200, POST[path](sc, handler._body()))
+    if known:
+        handler._json(200, GET[path](sc) if method == "GET" else POST[path](sc, handler._body()))
         return True
     handler._err(404, "NOT_FOUND", f"no route {path}")
     return True

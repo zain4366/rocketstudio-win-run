@@ -322,7 +322,7 @@ class FlightHandler:
 
 
 class PluginHandler(FlightHandler):
-    """T25 (FLT-16): the flight engine for one flight with the user's plugins, thrown away after it (rocketstudio.plugins.process)."""
+    """T25 (FLT-16): the flight engine for one flight, or one Monte Carlo (T32a), with the user's plugins, thrown away after it (rocketstudio.plugins.process)."""
 
     def op_arm(self, args):
         from rocketstudio.plugins import guard, host
@@ -332,6 +332,11 @@ class PluginHandler(FlightHandler):
             os._exit(guard.EXIT)
         host.permit(args, on_timeout)
         return {"limit_s": args.get("limit_s")}
+
+    def op_mc_run(self, args):
+        """T32a (FLT-16, MC-02): a run of a Monte Carlo with plugins; each request says what this worker may run, because a worker that a plugin brought down starts again knowing nothing."""
+        self.op_arm(args["plugins"])
+        return super().op_mc_run(args)
 
 
 class OptHandler:

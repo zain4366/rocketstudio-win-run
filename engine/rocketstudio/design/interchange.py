@@ -221,7 +221,7 @@ LABELS = {"name": "Name", "comment": "Notes", "hidden": "Hidden in the views", "
           "cluster": "Cluster", "cluster_scale": "Cluster spacing", "cluster_rotation_rad": "Cluster rotation", "cluster_points": "Cluster pattern",
           "instance_count": "Repeat count", "instance_separation_m": "Repeat spacing", "radial_position_m": "Distance from the axis",
           "radial_direction_rad": "Direction from the axis", "angle_offset_rad": "Angle around the body", "fin_count": "Number of fins", "cross_section": "Fin cross-section",
-          "airfoil": "Imported airfoil", "cant_rad": "Cant angle", "tab": "Fin tab", "fillet_radius_m": "Fillets", "fillet_material": "Fillet material",
+          "airfoil": "Imported airfoil", "bevel_length_m": "Bevel of the fin edges", "cant_rad": "Cant angle", "tab": "Fin tab", "fillet_radius_m": "Fillets", "fillet_material": "Fillet material",
           "root_chord_m": "Root chord", "tip_chord_m": "Tip chord", "sweep_m": "Sweep", "span_m": "Span", "points": "Fin outline", "diameter_m": "Diameter",
           "cd": "Drag coefficient", "cd_auto": "Automatic drag coefficient", "line_count": "Lines", "line_length_m": "Line length", "line_material": "Line material",
           "deploy": "Deployment", "deploy_by_config": "Deployment per configuration", "strip_length_m": "Streamer length", "strip_width_m": "Streamer width",
@@ -273,7 +273,7 @@ def differences(a: dict, b: dict) -> list[str]:
     """The top-level fields of component `a` that component `b` does not have equal ("type" first when the types differ)."""
     out = ["type"] if a["type"] != b["type"] else []
     keys = {**model.COMMON, **model.FIELDS[a["type"]]}
-    for k in [*keys, *(["cluster_points"] if "cluster_points" in a else [])]:
+    for k in [*keys, *(k for k in ("cluster_points", "bevel_length_m") if k in a)]:
         if k == "children":
             continue
         if k not in b:

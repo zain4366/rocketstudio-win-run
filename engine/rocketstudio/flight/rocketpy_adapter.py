@@ -3,7 +3,7 @@
 Converts a case in our conventions (cases.py, PLAN 9) into RocketPy objects and runs the
 flight. RocketPy is imported lazily so the rest of the package works without it.
 
-Conversions (RQ7, recorded in ADR-006 for rocketpy==1.13.0):
+Conversions (RQ7, recorded in ADR-006; the same in rocketpy==1.14.0):
 * Rocket axis: our x from the nose tip, positive aft == RocketPy coordinate_system_orientation
   "nose_to_tail" with the origin at the nose tip. Positions pass through unchanged.
 * Motor axis: RocketPy "nozzle_to_combustion_chamber" with nozzle_position 0, so the motor
@@ -97,6 +97,13 @@ class NetworkGuard:
 
 
 # ------------------------------------------------------------------------------ build and run
+
+def seed_noise(rocket, seed: int) -> None:
+    """T32a: every parachute of RocketPy 1.14 draws its pressure noise from a generator of its own, started from nowhere; 1.13 drew from
+    NumPy's global one. Each gets the flight's seed and its number, so that a flight with sensor noise repeats."""
+    for k, p in enumerate(rocket.parachutes):
+        p._set_noise_seed([int(seed), k])
+
 
 def rocketpy_version() -> str:
     """Installed distribution version; 'unpackaged' for a source checkout without metadata
@@ -216,6 +223,7 @@ def build_rocket(case, motor):
         rocket.add_parachute(p["name"], cd_s=p["cd_s_m2"], trigger=p["trigger"],
                              sampling_rate=p.get("sampling_rate_hz", 100), lag=p.get("lag_s", 0.0),
                              noise=tuple(p.get("noise", (0, 0, 0))))
+    seed_noise(rocket, 42)
     return rocket
 
 

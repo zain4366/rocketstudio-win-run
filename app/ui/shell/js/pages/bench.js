@@ -31,7 +31,7 @@ const cap = (t) => `${t.charAt(0).toUpperCase()}${t.slice(1)}`;
 
 export function benchPage(id, p) {
   const TABS = p.tabs;
-  const S = { st: null, tab: TABS[0], error: null, running: false, jobId: null, live: null, next: 0, poll: null, ports: null, port: "", typed: false, word: false, view: null, last: null, name: "" };
+  const S = { st: null, tab: TABS[0], error: null, running: false, jobId: null, live: null, track: [], next: 0, poll: null, ports: null, port: "", typed: false, word: false, view: null, last: null, name: "" };
   const left = Object.fromEntries(TABS.map((t, i) => [t, h("div.inputs-stack", { dataset: { tab: t }, hidden: i !== 0 })]));
   const sheets = Object.fromEntries(TABS.map((t, i) => [t, h("div.sheet", { dataset: { tab: t }, hidden: i !== 0 })]));
   const frame = pageFrame(id, { tabs: TABS, inputs: h("div", Object.values(left)), results: h("div.sheet-stack", Object.values(sheets)), onTab: (i, t) => show(t) });
@@ -74,7 +74,7 @@ export function benchPage(id, p) {
   // ------------------------------------------------------------------ running a test
   const cancel = () => (S.running && S.jobId ? api.del(`/v1/jobs/${S.jobId}`).catch(() => {}) : null);
   function follow(jobId) {
-    Object.assign(S, { running: true, jobId, live: null, next: 0, view: null });
+    Object.assign(S, { running: true, jobId, live: null, next: 0, view: null, track: [] });
     log.clear("Waiting for the first line.");
     const tick = async () => {
       let v;
@@ -94,7 +94,7 @@ export function benchPage(id, p) {
   function finish(jobId) {
     if (S.jobId !== jobId || !S.running) return;
     clearInterval(S.poll);
-    S.running = false; S.live = null; bar = null;
+    S.running = false; S.live = null; S.track = []; bar = null;
     ended = (async () => {
       const j = await api.get(`/v1/jobs/${jobId}`).catch(() => null);
       await load();
@@ -144,11 +144,20 @@ export function benchPage(id, p) {
   const startRow = h("div.btn-row"), startNote = h("p.small.muted", { id: "hb-start-note", "aria-live": "polite" });
   left.Test.append(card({ title: "Connection", id: "hb-connect-card", collapsible: false, body: [H.connect, startRow, startNote] }), card({ title: "What is sent", id: "hb-send-card", body: [H.send] }), card({ title: "What must come back", id: "hb-back-card", body: [H.back] }));
 
+  /** T32a: the board's own flight, for both kinds of connection. */
+  function fliesRow() {
+    const on = !!inputs().board_flies, deaf = S.st.unheard || [];
+    return h("div", check("The board flies the rocket", "hb-board-flies", on, (v) => tryStore({ board_flies: v }, "The board flies the rocket")),
+      h("p.small.muted", { id: "hb-board-flies-note" }, on ? "A parachute opens only when the flight computer says so, and the readings that it gets follow from that. When it says nothing, the rocket comes down without a parachute."
+        : "Off: the flight goes as planned, whatever the flight computer says."),
+      on && deaf.length ? h("p.small.warn-text", { id: "hb-unheard" }, `No rule listens for ${deaf.join(" and ")}: it cannot open in this test.`) : null);
+  }
+
   function renderStart() {
     const bad = hindrance();
     put(startRow, h("button.btn.primary", { type: "button", id: "hb-run", disabled: S.running || !!bad, title: bad || null, onclick: run }, icon("play"), "Start the test"));
     const end = S.st.end_s, pad = inputs().pad_s;
-    startNote.textContent = S.running ? "A test is running." : bad ? `${bad}.` : end === null ? "" : `Runs in real time: about ${Math.round(end + pad + 1 + (inputs().connection === "port" ? inputs().settle_s : 0))} seconds.`;
+    startNote.textContent = S.running ? "A test is running." : bad ? `${bad}.` : end === null ? "" : inputs().board_flies ? `Runs in real time until every parachute is open${inputs().stop === "landing" ? " and the rocket has landed" : ""}, or down to the ground.` : `Runs in real time: about ${Math.round(end + pad + 1 + (inputs().connection === "port" ? inputs().settle_s : 0))} seconds.`;
   }
 
   function renderConnect() {
@@ -157,7 +166,7 @@ export function benchPage(id, p) {
     seg.id = "hb-connection";
     if (!real) {
       put(H.connect, seg, h("p.small.muted", "Without hardware: a flight computer made of software sits at the other end of the line."),
-        select("Who answers", "hb-player", s.player, S.st.choices.players.map((q) => [q.id, q.label]), (v) => tryStore({ player: v }, "Who answers")), h("p.small", { id: "hb-player-note" }, `${PLAYER[s.player]}`));
+        select("Who answers", "hb-player", s.player, S.st.choices.players.map((q) => [q.id, q.label]), (v) => tryStore({ player: v }, "Who answers")), h("p.small", { id: "hb-player-note" }, `${PLAYER[s.player]}`), fliesRow());
       return;
     }
     const list = (S.ports && S.ports.ports) || [], other = S.typed || (S.port && !list.some((q) => q.name === S.port));
@@ -174,7 +183,7 @@ export function benchPage(id, p) {
         select("Parity", "hb-parity", s.serial.parity, [["none", "None"], ["even", "Even"], ["odd", "Odd"]], (v) => soft(setSerial)({ parity: v }, "Parity")),
         select("Stop bits", "hb-stop-bits", s.serial.stop_bits, [[1, "1"], [2, "2"]], (v) => soft(setSerial)({ stop_bits: Number(v) }, "Stop bits")),
         plainField({ label: "Pause after opening", id: "hb-settle", value: s.settle_s, min: 0, max: 60, unit: "s", onCommit: (v) => tryStore({ settle_s: v }, "Pause after opening") })),
-      word);
+      fliesRow(), word);
   }
 
   async function openSensors() {
@@ -231,9 +240,10 @@ export function benchPage(id, p) {
   const timeFig = figureFrame("Planned and what came back"), tableFig = figureFrame("Every event"), logFig = figureFrame("Lines from the flight computer"), keptFig = figureFrame("Tests kept in the project");
   timeFig.body.append(line); logFig.body.append(log);
   const R = { empty: h("div", { id: "hb-empty" }), state: h("div.hb-state", { id: "hb-state", "aria-live": "polite" }), acts: h("div", { id: "hb-acts" }), counts: h("div", { id: "hb-counts" }),
-    note: h("p.small.muted", { id: "hb-open-loop" }, "The flight was worked out before the test, so nothing that the computer does changes it: a parachute that it fires late does not make this rocket fall longer. The test shows when the computer decides, not what would follow. "
-      + "The sensor readings are the app's model with the noise that you set, not those of the real part.") };
-  sheets.Test.append(R.empty, R.state, timeFig.el, tableFig.el, R.acts, h("div.hb-pair", logFig.el, R.counts), keptFig.el, R.note);
+    note: h("p.small.muted", { id: "hb-open-loop" }) };
+  const MODEL = " The sensor readings are the app's model with the noise that you set, not those of the real part.";
+  const flownFig = figureFrame("What became of the flight");
+  sheets.Test.append(R.empty, R.state, timeFig.el, tableFig.el, flownFig.el, R.acts, h("div.hb-pair", logFig.el, R.counts), keptFig.el, R.note);
   let bar = null, drawn = null;
 
   const shownTest = () => (S.view ? S.st.tests.find((t) => t.id === S.view) : S.last);
@@ -252,6 +262,22 @@ export function benchPage(id, p) {
         h("td", Number.isFinite(r.landed_height_m) ? num(r.landed_height_m, "altitude") : h("span.mono", "—")), h("td", verdictPill(r.verdict, live))))))));
   }
 
+  /** T32a: the landing that the board's decisions led to, beside the planned one, and what each parachute did. */
+  function flownPanel(t) {
+    const f = t && t.flown;
+    flownFig.el.hidden = !f;
+    if (!f) return;
+    const a = f.planned_landing, b = f.landing, n = (v, kind) => (Number.isFinite(v) ? num(v, kind) : h("span.mono", "—"));
+    const HOW = { on_pad: "fired on the pad: its charge was gone before the flight", too_late: "fired too late: the rocket was on the ground first", burning: "fired while the motor burned: opened at its burnout here, and a real one would tear" };
+    put(flownFig.body, f.ballistic ? banner("error", h("span", "No parachute opened. The rocket came down ballistic and hit the ground at ", n(b.speed_m_s, "speed"), ".")) : f.never.length ? banner("warning", `Did not open: ${f.never.join(", ")}.`) : null,
+      h("div.table-scroll", { tabindex: "0", role: "region", "aria-label": "Landing" }, h("table.lq-table", { id: "hb-flown", "aria-label": "Landing", dataset: { ballistic: f.ballistic ? "1" : "0", time: String(b.t_s), speed: String(b.speed_m_s), distance: String(b.distance_m) } },
+        h("thead", h("tr", ["Landing", "With this flight computer", "As planned"].map((x, i) => h(i ? "th.right" : "th", { scope: "col" }, x)))),
+        h("tbody", [["Time", h("span.mono", seconds(b.t_s, 1)), h("span.mono", seconds(a.t_s, 1))], ["Speed", n(b.speed_m_s, "speed"), n(a.speed_m_s, "speed")], ["Distance from the pad", n(b.distance_m, "altitude"), n(a.distance_m, "altitude")]]
+          .map(([x, y, z]) => h("tr", h("th", { scope: "row" }, x), h("td.right", y), h("td.right", z)))))),
+      f.opened.length ? h("ul.small", { id: "hb-opened" }, f.opened.map((o) => h("li", { dataset: { event: o.event, what: o.what, open: String(o.open_s) } }, `${o.name}: signal at ${seconds(o.signal_s)}`, o.open_s === null ? "" : [`, open at ${seconds(o.open_s)} in `, n(o.height_m, "altitude"), " at ", n(o.speed_m_s, "speed")], HOW[o.what] ? h("span.warn-text", `; ${HOW[o.what]}`) : ""))) : null,
+      t.state === "cancelled" ? h("p.small.muted", "The test was cancelled: this is the flight as if the computer had done nothing more.") : null);
+  }
+
   function renderLive() {
     if (!S.running) return;
     const v = S.live || { state: "starting", events: [] };
@@ -259,7 +285,8 @@ export function benchPage(id, p) {
     const j = jobs.all().find((x) => x.id === S.jobId);
     const words = v.sent ? `${v.state === "sending" ? `${v.t_s < 0 ? "on the pad" : "in flight"}, ${seconds(v.t_s, 1)}` : v.state} · ${whole(v.sent)} of ${whole(v.of)} lines sent · ${v.echo ? `${whole(v.echo)} came back` : `${whole(v.back)} line${v.back === 1 ? "" : "s"} back`}` : v.state;
     bar.update({ fraction: v.sent ? v.sent / v.of : (j && j.fraction) || 0, etaS: v.sent && v.state === "sending" ? Math.max(0, S.st.end_s - v.t_s) : null, message: cap(words) });
-    draw(v.events || [], { from: -inputs().pad_s, end: S.st.end_s, now: Number.isFinite(v.t_s) ? v.t_s : -inputs().pad_s });
+    if (v.flown && Number.isFinite(v.t_s)) S.track.push([v.t_s, v.flown.height_m]);
+    draw(v.events || [], { ...(v.flown ? { flown: S.track } : {}), from: -inputs().pad_s, end: Math.max(S.st.end_s, v.flown && Number.isFinite(v.t_s) ? v.t_s : 0), now: Number.isFinite(v.t_s) ? v.t_s : -inputs().pad_s });
     const key = JSON.stringify((v.events || []).map((r) => [r.rule, r.verdict, r.landed_s, r.repeats]));
     if (key !== S.tableKey) { S.tableKey = key; table(v.events || [], true); }
   }
@@ -285,6 +312,9 @@ export function benchPage(id, p) {
 
   function renderTest() {
     const st = S.st, t = shownTest(), busy = S.running;
+    R.note.textContent = (t && !busy ? t.flown : inputs().board_flies) ? `The climb was worked out before the test. From the first parachute on, the flight is what the flight computer made of it: a point under the open parachute in the flight's wind and air.${MODEL}`
+      : `The flight was worked out before the test, so nothing that the computer does changes it: a parachute that it fires late does not make this rocket fall longer. The test shows when the computer decides, not what would follow.${MODEL}`;
+    flownPanel(busy ? null : t);
     put(R.empty, st.why && !t && !busy ? emptyState({ iconName: "cpu", text: h("span", h("strong", st.why.message), `: ${st.why.why}. To go on: ${st.why.fix}.`), action: "Open the Flight page", onAction: () => { location.hash = "#/flight"; } }) : null);
     timeFig.el.hidden = !st.planned.length && !t;
     for (const el of [tableFig.el, logFig.el, R.counts]) el.hidden = !(t || busy);
@@ -293,12 +323,12 @@ export function benchPage(id, p) {
     bar = null;
     if (!t) {
       put(R.state, S.failed ? banner("error", `${cap(S.failed.message || "the test did not run")}${S.failed.why ? ` (${S.failed.why})` : ""}. ${cap(S.failed.fix || "")}`) : st.why ? null : banner("info", "No test yet. Start one with the loop-back: it needs no hardware and shows what the page does."));
-      put(R.acts); draw([], { from: -inputs().pad_s, end: st.end_s === null ? 1 : st.end_s, now: null }); renderKept(); return;
+      put(R.acts); draw([], { flown: [], from: -inputs().pad_s, end: st.end_s === null ? 1 : st.end_s, now: null }); renderKept(); return;
     }
     const kept = st.tests.some((q) => q.id === t.id), old = t.outdated !== undefined ? t.outdated : st.last && st.last.outdated;
     put(R.state, S.failed && !S.view ? banner("error", `${cap(S.failed.message || "the test did not run")}. ${cap(S.failed.fix || "")} Below is the test before it.`) : null, S.view ? banner("info", `This is the kept test “${t.name}”.`, { action: S.last ? "Back to the last test" : "Close", onAction: () => { S.view = null; renderTest(); } }) : null,
       old ? banner("warning", "Outdated: the flight has changed since this test, so the planned times below are not those of the present flight.", st.why || hindrance() ? {} : { action: "Test again", onAction: run }) : null, verdictBanner(t));
-    draw(t.events, { from: t.from_s, end: t.until_s === null ? st.end_s || 1 : Math.max(t.until_s, ...t.events.map((r) => r.landed_s || 0)), now: null, ...(old && t.planned ? { planned: t.planned } : {}) });
+    draw(t.events, { flown: (t.flown && t.flown.curve) || [], from: t.from_s, end: t.until_s === null ? st.end_s || 1 : Math.max(t.until_s, t.flown && t.flown.curve.length ? t.flown.landing.t_s : 0, ...t.events.map((r) => r.landed_s || 0)), now: null, ...(old && t.planned ? { planned: t.planned } : {}) });
     table(t.events, false);
     counts(t);
     if (t.log) { if (S.logOf !== t.id) { S.logOf = t.id; log.clear("Nothing came back."); log.add(t.log); } } else { S.logOf = null; log.clear("The lines are kept only for the last test."); }

@@ -98,7 +98,9 @@ def test_review_view_names_the_source_and_marks_unverified_items():
     assert r["class"]["designation"] == out.values["nominal"]["class"]["designation"]
     kp = {k["id"]: k for k in r["kpis"]}
     assert set(kp) >= {"total_impulse", "burn_time", "pc_max", "isp", "average_thrust"} and kp["pc_max"]["value"] == out.values["nominal"]["pc_max_Pa"]
-    un = {u["item"]: u for u in r["unverified"]}
+    assert {u["item"] for u in r["unverified"]} == {"erosive screening", "retention screening"}      # T32a: the burn-rate tables were compared with their source
+    v1 = dict(out.values, burn_rate=dict(out.values["burn_rate"], ranges=[dict(x, verified=i > 0) for i, x in enumerate(out.values["burn_rate"]["ranges"])]))
+    un = {u["item"]: u for u in view.review(v1, motor, [c.model_dump(mode="json") for c in out.credibility], out.warnings, "solved")["unverified"]}
     assert set(un) == {"burn-rate ranges", "erosive screening", "retention screening"}
     for u in un.values():
         assert u["verified"] is False and u["shown_as_verified"] is False and len(u["note"]) > 20 and u["credibility"]["badge"] == "ESTIMATE"

@@ -459,7 +459,7 @@ def hybrid_tank(sc: Any) -> dict:
         return out
     tank, feed = values.get("tank") or {}, values.get("feed") or {}
     cur = values["nominal"]["curves"]
-    out.update(kind=feed.get("kind"), tank=tank, t_s=cur["t_s"], p_tank_Pa=cur.get("p_tank_Pa"), T_tank_K=cur.get("T_tank_K"),
+    out.update(kind=feed.get("kind"), tank=tank, t_s=cur["t_s"], p_tank_Pa=cur.get("p_tank_Pa"), T_tank_K=cur.get("T_tank_K"), **({"T_vapour_K": cur["T_vapour_K"]} if cur.get("T_vapour_K") else {}),
                quality=cur.get("quality"), m_oxidizer_kg=cur.get("m_oxidizer_kg"), pc_Pa=cur.get("pc_Pa"),
                liquid_runout_s=values["nominal"].get("liquid_runout_s"), events=values.get("events") or [])
     if feed.get("kind") not in ("n2o_blowdown", "n2o_pressurant") or not tank.get("volume_m3"):

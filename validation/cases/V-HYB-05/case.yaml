@@ -34,6 +34,9 @@
     "chamber_pressure_poly_note": "Pe(t) = sum c_i t^(6-i), Pa, t in s, Fernandez 2009 Table 4.1 test 1",
     "injector_model": "spi",
     "injector_model_note": "Fernandez 2009 Eq. (A.3) and Table 3.1 'Flow relation': molar flow = CD A sqrt(2 (P - Pe) / (MW V2l)), i.e. mass flow CD A sqrt(2 rho_l (P - Pe)): single-phase incompressible, so the case uses SPI with her CD (read from the thesis before any run)",
+    "tank_model": "liquid_vapour_apart",
+    "tank_inner_diameter_m": 0.1905,
+    "tank_inner_diameter_source": "Zimmerman, Waxman, Cantwell and Zilliac 2013, AIAA 2013-4045, table 2 (Zilliac and Karabeyoglu's tank: 0.0354 m3, 19.05 cm inside, 3.18 mm aluminium)",
     "tank_wall_note": "Fernandez's energy equation includes the tank's internal energy m_T U_T (Table 3.1): the lumped wall matches it"
   },
   "points": [

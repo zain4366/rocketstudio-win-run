@@ -41,9 +41,11 @@ def _designation(values: Mapping[str, Any]) -> str:
 
 
 def motor_kind(values: Mapping[str, Any]) -> str:
-    """'hybrid' for a rocketstudio.hybrid result (HYB-06, T20), 'measured' for a reduced static fire (TST-05), else 'solid'."""
+    """'hybrid' for a rocketstudio.hybrid result (HYB-06, T20), 'liquid' for an engine laid out as a motor (T32a), 'measured' for a reduced static fire (TST-05), else 'solid'."""
     if values.get("measured"):
         return "measured"
+    if values.get("liquid"):                                               # rocketstudio.liquid.export (T32a)
+        return "liquid"
     return "hybrid" if values.get("of_shift") is not None or values.get("feed") is not None else "solid"
 
 
@@ -58,17 +60,27 @@ def _comments(values: Mapping[str, Any]) -> list[str]:
                 f"dry mass: {values['hardware']['dry_mass_from']}"] + (
                 [f"curve: {values['curve_points'].get('rule', '')}", f"CG: {values['curve_points'].get('cg_from', '')}"]
                 if values.get("curve_points") else [])
-    what = "hybrid motor" if kind == "hybrid" else "solid motor"
+    what = {"hybrid": "hybrid motor", "liquid": "liquid engine"}.get(kind, "solid motor")
+    stays = _stays(values)
     return [f"{a['name']} {a['version']} {what}, ESTIMATE (predicted, not a certified motor)",
             f"thermo source: {str(values.get('source', ''))[:150]}",
             f"total impulse {nom['total_impulse_Ns']:.1f} N s, burn time {nom['burn_time_s']:.3f} s, class {nom['class']['designation']}",
-            f"dry mass: {values['hardware']['dry_mass_from']}"]
+            f"dry mass: {values['hardware']['dry_mass_from']}"] + (
+                [f"propellant mass: what burns; {stays:.3f} kg that stays aboard is part of the empty mass"] if stays > 0 else [])
+
+
+def _stays(values: Mapping[str, Any]) -> float:
+    """T32a (ADR-037 decision 6): oxidizer and fuel of a hybrid that do not burn. A flight takes a motor file's propellant mass off the rocket, so they belong to the empty mass."""
+    nom = values["nominal"]
+    if motor_kind(values) != "hybrid" or nom.get("oxidizer_used_kg") is None or nom.get("fuel_used_kg") is None:
+        return 0.0
+    return max(float(values["hardware"]["propellant_mass_kg"]) - float(nom["oxidizer_used_kg"]) - float(nom["fuel_used_kg"]), 0.0)
 
 
 def eng_motor(values: Mapping[str, Any]) -> dict[str, Any]:
     nom, cur, hw = _need(values)
     return {"designation": _designation(values), "diameter_m": hw["outer_diameter_m"], "length_m": hw["length_m"],
-            "delays": "P", "propellant_mass_kg": hw["propellant_mass_kg"], "total_mass_kg": hw["loaded_mass_kg"],
+            "delays": "P", "propellant_mass_kg": hw["propellant_mass_kg"] - _stays(values), "total_mass_kg": hw["loaded_mass_kg"],
             "manufacturer": hw.get("manufacturer") or app_ref()["name"],
             "points": _points(values) or eng.reduce_curve(cur["t_s"], cur["thrust_amb_N"]), "comments": _comments(values)}
 
@@ -88,7 +100,8 @@ def to_rse(values: Mapping[str, Any]) -> str:
     cp = values.get("curve_points")
     pts = _points(values) or eng.reduce_curve(cur["t_s"], cur["thrust_amb_N"], 100)
     t_all, m_all = cur["t_s"], cur["propellant_mass_kg"]
-    mp, dry = hw["propellant_mass_kg"], hw["dry_mass_kg"]
+    stays = _stays(values)
+    mp, dry = hw["propellant_mass_kg"] - stays, hw["dry_mass_kg"] + stays
 
     def mass_at(t: float) -> float:
         # linear interpolation of the stored propellant mass
@@ -121,7 +134,7 @@ def to_rse(values: Mapping[str, Any]) -> str:
              f'    <eng-data cg="{(1e3 * cp["cg0_m"]) if cgs else cg:.2f}" f="0.000" m="{mp * 1e3:.3f}" t="0.0000"/>']
     for i, (t, f) in enumerate(pts):
         lines.append(f'    <eng-data cg="{cgs[i] if cgs else cg:.2f}" f="{f:.3f}" '
-                     f'm="{(ms[i] if ms else max(mass_at(t), 0.0) * 1e3):.3f}" t="{t:.4f}"/>')
+                     f'm="{(ms[i] if ms else max(mass_at(t) - stays, 0.0) * 1e3):.3f}" t="{t:.4f}"/>')
     lines += ["   </data>", "  </engine>", " </engine-list>", "</engine-database>"]
     return "\n".join(lines) + "\n"
 

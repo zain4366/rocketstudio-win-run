@@ -4,6 +4,7 @@
 // whose reconstruction is not positive, two-stage SSP Runge-Kutta. Steady: every cell its own time step. Transient: the smallest one for all, found by k_min1 and k_min2.
 //
 // One iteration: k_dt, [k_min1, k_min2], flux i, flux j, [k_hoop], update1, flux i, flux j, [k_hoop], update2. Laminar runs take the kv_ versions, which add friction and heat conduction.
+// Turbulent: the kt_ versions, and after update2 (and k_calm) k_turb_a, k_turb_b, k_turb_c, which move the model's own quantity nu~ one step on (the engine's cfd_host/turbulence.py; ADR-037).
 //
 // faceI, faceJ: normal (x, y), size, code. Code 0: between two cells. +k: boundary k with the gas on the lower side, -k: with the gas on the upper side. 99: between empty cells.
 // gradI, gradJ (laminar): between cells the two vectors a, b of gradient = a (right - left) + b (difference along the face); at a boundary the distances of the first two cells from it.
@@ -47,6 +48,9 @@ override MIRROR_LAST : bool = true;                                        // fa
 @group(0) @binding(13) var<storage, read_write> CLOCK : array<f32>;       // time, its rest, step, factor of k_scale
 @group(0) @binding(14) var<storage, read_write> OUT : array<vec4<f32>>;
 @group(0) @binding(15) var<storage, read_write> SLOWLY : array<vec4<f32>>; // the state averaged over the last iterations
+@group(0) @binding(16) var<storage, read_write> TURB : array<vec2<f32>>;   // turbulent: nu~, distance from the wall
+@group(0) @binding(17) var<storage, read_write> TSUM : array<vec2<f32>>;   // turbulent: what a step brings and what it drains; then the new nu~
+@group(0) @binding(18) var<storage, read> SPREAD : array<vec4<f32>>;      // turbulent: for the faces left, right, below, above: the slope across the face for a difference of 1, times the face
 
 fn prim(q : vec4<f32>) -> vec4<f32> {
   let u = q.y / q.x;
@@ -228,13 +232,12 @@ fn uvT(q : vec4<f32>) -> vec3<f32> { let w = prim(q); return vec3<f32>(w.y, w.z,
 fn radius(c : u32) -> f32 { return cell[c].x / cell[c].y; }
 fn conductivity(mu : f32) -> f32 { return mu * P.gamma / (P.gamma - 1.0) / P.prandtl; }
 
-// What friction and conduction carry through a face between two cells: a, b of `grad`, q1 and q2 the cells, along: the difference along the face.
-fn viscous_inner(q1 : vec3<f32>, q2 : vec3<f32>, along : vec3<f32>, G : vec4<f32>, f : vec4<f32>, r : f32) -> vec4<f32> {
+// What friction and conduction carry through a face between two cells: a, b of `grad`, q1 and q2 the cells, along: the difference along the face; mu, carry: viscosity and conductivity on the face.
+fn carried(q1 : vec3<f32>, q2 : vec3<f32>, along : vec3<f32>, G : vec4<f32>, f : vec4<f32>, r : f32, mu : f32, carry : f32) -> vec4<f32> {
   let d = q2 - q1;
   let gx = d * G.x + along * G.z;
   let gy = d * G.y + along * G.w;
   let m = 0.5 * (q1 + q2);
-  let mu = mu_of(m.z);
   var div = gx.x + gy.y;
   if (P.axi == 1u) { div += m.y / r; }
   let txx = mu * (2.0 * gx.x - (2.0 / 3.0) * div);
@@ -242,7 +245,11 @@ fn viscous_inner(q1 : vec3<f32>, q2 : vec3<f32>, along : vec3<f32>, G : vec4<f32
   let txy = mu * (gy.x + gx.y);
   let fx = txx * f.x + txy * f.y;
   let fy = txy * f.x + tyy * f.y;
-  return vec4<f32>(0.0, fx, fy, m.x * fx + m.y * fy + conductivity(mu) * (gx.z * f.x + gy.z * f.y)) * f.z;
+  return vec4<f32>(0.0, fx, fy, m.x * fx + m.y * fy + carry * (gx.z * f.x + gy.z * f.y)) * f.z;
+}
+fn viscous_inner(q1 : vec3<f32>, q2 : vec3<f32>, along : vec3<f32>, G : vec4<f32>, f : vec4<f32>, r : f32) -> vec4<f32> {
+  let mu = mu_of(0.5 * (q1.z + q2.z));
+  return carried(q1, q2, along, G, f, r, mu, conductivity(mu));
 }
 
 fn wall_slope(x1 : f32, x2 : f32, d1 : f32, d2 : f32) -> f32 {
@@ -410,6 +417,234 @@ fn k_update2(@builtin(global_invocation_id) gid : vec3<u32>) { if (gid.x < P.nce
 fn kv_update1(@builtin(global_invocation_id) gid : vec3<u32>) { if (gid.x < P.ncell) { first(gid.x, HOOP[gid.x]); } }
 @compute @workgroup_size(64)
 fn kv_update2(@builtin(global_invocation_id) gid : vec3<u32>) { if (gid.x < P.ncell) { second(gid.x, HOOP[gid.x]); } }
+
+// ---------------------------------------------------------------- turbulence (Spalart and Allmaras 1992, without the trip; Allmaras, Johnson and Spalart 2012)
+
+const KAPPA : f32 = 0.41;
+const CB1 : f32 = 0.1355;
+const CB2 : f32 = 0.622;
+const SIGMA : f32 = 2.0 / 3.0;
+const CW1 : f32 = CB1 / (KAPPA * KAPPA) + (1.0 + CB2) / SIGMA;
+const CV1_3 : f32 = 357.911;                                               // 7.1 cubed
+const PRANDTL_T : f32 = 0.9;
+const NU_IN : f32 = 3.0;                                                   // nu~ over nu of what flows in
+
+fn fv1(chi : f32) -> f32 { let c = chi * chi * chi; return c / (c + CV1_3); }
+fn nu_of(w : vec4<f32>) -> f32 { return mu_of(w.w / w.x) / w.x; }
+fn eddy(w : vec4<f32>, nu : f32) -> f32 { return w.x * nu * fv1(nu / nu_of(w)); }
+
+// What stands against a flux between two cells with nu~ a and b (c0, c1: over the gas's own), from the first cell to the face and from there to the second: nu~ is a straight line; Gauss' four points.
+fn halves(c0 : f32, c1 : f32) -> vec2<f32> {
+  let x = c0 + (c1 - c0) * vec4<f32>(0.0694318442029737, 0.3300094782075719, 0.6699905217924281, 0.9305681557970263);
+  let c = x * x * x;
+  let r = vec4<f32>(0.1739274225687269, 0.3260725774312731, 0.3260725774312731, 0.1739274225687269) / (1.0 + x * c / (c + CV1_3));
+  return vec2<f32>(r.x + r.y, r.z + r.w);
+}
+
+// u+ at y+ from a smooth wall, as the model itself has it where the shear is constant (Allmaras, Johnson and Spalart 2012, Appendix).
+fn law(y : f32) -> f32 {
+  let p = y + 8.148221580024245;
+  let q = y - 6.9287093849022945;
+  return 5.0333908790505579 + 2.5496773539754747 * log(p * p + 55.6529071228069) - 1.3301651588535228 * log(q * q + 55.77320154669673)
+    - 3.599459109332379 * atan2(7.4600876082527945, p) - 3.6397531868684494 * atan2(7.468145790401841, q);
+}
+
+// Shear at a wall that takes no heat, from the speed along it at the distance y (van Driest's transformed speed): w is the state there.
+fn wall_shear(speed : f32, y : f32, w : vec4<f32>) -> f32 {
+  let cp = P.gamma / (P.gamma - 1.0);
+  let r = pow(P.prandtl, 1.0 / 3.0);
+  let tw = w.w / w.x + r * speed * speed / (2.0 * cp);
+  let c = sqrt(2.0 * cp * tw / r);
+  let u = c * asin(min(speed / c, 1.0));
+  let rw = w.w / tw;
+  let re = max(rw * u * y / mu_of(tw), 0.01);
+  let want = log(re);
+  var x = max(0.5 * want, want - 3.0);
+  for (var k = 0; k < 5; k++) {
+    let yp = exp(x);
+    let up = law(yp);
+    let chi = KAPPA * yp;
+    x -= (log(up) + x - want) / (1.0 + yp / (up * (1.0 + chi * fv1(chi))));
+  }
+  let ut = u * exp(x) / re;
+  return rw * ut * ut;
+}
+
+fn viscous_inner_t(c1 : u32, c2 : u32, along : vec3<f32>, G : vec4<f32>, f : vec4<f32>, r : f32) -> vec4<f32> {
+  let q1 = uvT(U[c1]);
+  let q2 = uvT(U[c2]);
+  let mu = mu_of(0.5 * (q1.z + q2.z));
+  let over = 0.5 * (U[c1].x + U[c2].x) / mu;
+  let h = halves(over * TURB[c1].x, over * TURB[c2].x);
+  let e = mu * (1.0 / (h.x + h.y) - 1.0);
+  return carried(q1, q2, along, G, f, r, mu + e, conductivity(mu) + e * P.gamma / (P.gamma - 1.0) / PRANDTL_T);
+}
+
+fn viscous_wall_t(c : u32, y : f32, f : vec4<f32>) -> vec4<f32> {
+  if (slot_kind(f.w) != WALL) { return vec4<f32>(0.0); }
+  let prm = slot_prm(f.w);
+  let w = prim(U[c]);
+  let t1 = -(w.y - prm.x) * f.y + (w.z - prm.y) * f.x;
+  let tau = -select(-1.0, 1.0, f.w > 0.0) * sign(t1) * wall_shear(abs(t1), y, w);
+  let fx = -tau * f.y;
+  let fy = tau * f.x;
+  return vec4<f32>(0.0, fx, fy, prm.x * fx + prm.y * fy) * f.z;
+}
+
+@compute @workgroup_size(64)
+fn kt_flux_i(@builtin(global_invocation_id) gid : vec3<u32>) {
+  let id = gid.x;
+  let n = P.ni + 1u;
+  if (id >= n * P.nj) { return; }
+  let f = faceI[id];
+  if (f.w == CLOSED) { Fi[id] = vec4<f32>(0.0); return; }
+  let i = id % n;
+  let j = id / n;
+  let L = line_i(id, i, j);
+  let c = j * P.ni + i;
+  var V : vec4<f32>;
+  if (f.w == 0.0) {
+    V = viscous_inner_t(c - 1u, c, 0.5 * (across_j(c - 1u) + across_j(c)), gradI[id], f, 0.5 * (radius(c - 1u) + radius(c)));
+  } else {
+    V = viscous_wall_t(select(c - 1u, c, f.w < 0.0), gradI[id].x, f);
+  }
+  Fi[id] = face_flux(L.m2, L.m1, L.p0, L.p1, f, id % n > P.i_exit) - V;
+}
+
+@compute @workgroup_size(64)
+fn kt_flux_j(@builtin(global_invocation_id) gid : vec3<u32>) {
+  let id = gid.x;
+  if (id >= P.ni * (P.nj + 1u)) { return; }
+  let f = faceJ[id];
+  if (f.w == CLOSED) { Fj[id] = vec4<f32>(0.0); return; }
+  let L = line_j(id);
+  let c = id;
+  var V : vec4<f32>;
+  if (f.w == 0.0) {
+    V = viscous_inner_t(c - P.ni, c, 0.5 * (across_i(c - P.ni) + across_i(c)), gradJ[id], f, 0.5 * (radius(c - P.ni) + radius(c)));
+  } else {
+    V = viscous_wall_t(select(c - P.ni, c, f.w < 0.0), gradJ[id].x, f);
+  }
+  Fj[id] = face_flux(L.m2, L.m1, L.p0, L.p1, f, id % P.ni >= P.i_exit) - V;
+}
+
+@compute @workgroup_size(64)
+fn kt_hoop(@builtin(global_invocation_id) gid : vec3<u32>) {
+  let c = gid.x;
+  if (c >= P.ncell) { return; }
+  let V = cell[c].x;
+  if (V <= 0.0 || P.axi == 0u) { HOOP[c] = 0.0; return; }
+  let fi = c + c / P.ni;
+  let last = P.ncell - 1u;
+  let div = (through(c, min(c + 1u, last), faceI[fi + 1u]) - through(c, max(c, 1u) - 1u, faceI[fi])
+    + through(c, min(c + P.ni, last), faceJ[c + P.ni]) - through(c, max(c, P.ni) - P.ni, faceJ[c])) / V;
+  let w = prim(U[c]);
+  HOOP[c] = (mu_of(w.w / w.x) + eddy(w, TURB[c].x)) * (2.0 * w.z / radius(c) - (2.0 / 3.0) * div);
+}
+
+@compute @workgroup_size(64)
+fn kt_dt(@builtin(global_invocation_id) gid : vec3<u32>) {
+  let id = gid.x;
+  if (id >= P.ncell) { return; }
+  let V = cell[id].x;
+  if (V <= 0.0) { DR[id].x = 1e30; return; }
+  let w = prim(U[id]);
+  let c = sqrt(P.gamma * w.w / w.x);
+  let k = id + id / P.ni;
+  let a = faceI[k];
+  let b = faceI[k + 1u];
+  let d = faceJ[id];
+  let e = faceJ[id + P.ni];
+  let s = (abs(w.y * a.x + w.z * a.y) + c) * a.z + (abs(w.y * b.x + w.z * b.y) + c) * b.z + (abs(w.y * d.x + w.z * d.y) + c) * d.z + (abs(w.y * e.x + w.z * e.y) + c) * e.z;
+  let nu = max(4.0 / 3.0, P.gamma / P.prandtl) * (mu_of(w.w / w.x) + eddy(w, TURB[id].x)) / w.x;
+  DR[id].x = P.cfl * V / (0.5 * s + nu * (a.z * a.z + b.z * b.z + d.z * d.z + e.z * e.z) / V);
+}
+
+// What one face brings into a cell and what it drains, over the cell's volume: m is the mass flow out of the cell, `slope` the face's number in SPREAD, other the cell behind it.
+fn exchange(c : u32, other : u32, inner : bool, m : f32, slope : f32, lam : f32, rho : f32) -> vec2<f32> {
+  let pad = TURB[c].x + lam;
+  let into = max(-m, 0.0) / rho;
+  if (!inner) { return vec2<f32>(into * NU_IN * lam, into); }
+  let nb = TURB[other].x;
+  let w = into + ((1.0 + CB2) * 0.5 * (pad + nb + nu_of(prim(U[other]))) - CB2 * pad) * slope / SIGMA;
+  return vec2<f32>(w * nb, w);
+}
+
+// nu~ carried by the flow, first order upstream, and spread by both viscosities; (1 + cb2) div((nu + nu~) grad nu~) - cb2 (nu + nu~) div grad nu~ has only positive shares.
+@compute @workgroup_size(64)
+fn k_turb_a(@builtin(global_invocation_id) gid : vec3<u32>) {
+  let c = gid.x;
+  if (c >= P.ncell) { return; }
+  let V = cell[c].x;
+  if (V <= 0.0) { TSUM[c] = vec2<f32>(0.0); return; }
+  let w = prim(U[c]);
+  let lam = nu_of(w);
+  let k = c + c / P.ni;
+  let s = SPREAD[c];                                                       // 0 at a boundary
+  let g = exchange(c, max(c, 1u) - 1u, s.x != 0.0, -Fi[k].x, s.x, lam, w.x) + exchange(c, min(c + 1u, P.ncell - 1u), s.y != 0.0, Fi[k + 1u].x, s.y, lam, w.x)
+    + exchange(c, max(c, P.ni) - P.ni, s.z != 0.0, -Fj[c].x, s.z, lam, w.x) + exchange(c, min(c + P.ni, P.ncell - 1u), s.w != 0.0, Fj[c + P.ni].x, s.w, lam, w.x);
+  TSUM[c] = g / V;
+}
+
+// The speed on a face of cell c times the face, along the circulation round the cell; between two cells the same shear stands on both sides of the face.
+fn round_face(c : u32, other : u32, f : vec4<f32>, q : vec3<f32>, rho : f32) -> f32 {
+  var v = q.xy;
+  if (f.w == 0.0) {
+    let o = uvT(U[other]);
+    let over = 0.5 * (rho + U[other].x) / mu_of(0.5 * (q.z + o.z));
+    let h = halves(over * TURB[c].x, over * TURB[other].x);
+    v = (v * h.y + o.xy * h.x) / (h.x + h.y);
+  } else if (slot_kind(f.w) == WALL) { v = slot_prm(f.w).xy; }
+  return (v.y * f.x - v.x * f.y) * f.z;
+}
+
+// The largest speed along a wall with friction next to cell c; -1: there is none.
+fn along_wall(f : vec4<f32>, q : vec3<f32>) -> f32 {
+  if (f.w == 0.0 || f.w == CLOSED || slot_kind(f.w) != WALL) { return -1.0; }
+  let prm = slot_prm(f.w);
+  return abs(-(q.x - prm.x) * f.y + (q.y - prm.y) * f.x);
+}
+
+@compute @workgroup_size(64)
+fn k_turb_b(@builtin(global_invocation_id) gid : vec3<u32>) {
+  let c = gid.x;
+  if (c >= P.ncell) { return; }
+  let V = cell[c].x;
+  if (V <= 0.0) { TSUM[c] = vec2<f32>(0.0); return; }
+  let w = prim(U[c]);
+  let q = vec3<f32>(w.y, w.z, w.w / w.x);
+  let k = c + c / P.ni;
+  let fa = faceI[k];
+  let fb = faceI[k + 1u];
+  let fd = faceJ[c];
+  let fe = faceJ[c + P.ni];
+  let d = TURB[c].y;
+  let wall = max(max(along_wall(fa, q), along_wall(fb, q)), max(along_wall(fd, q), along_wall(fe, q)));
+  if (wall >= 0.0) { TSUM[c].x = KAPPA * d * sqrt(wall_shear(wall, d, w) / w.x); return; }
+  let last = P.ncell - 1u;
+  var omega = (round_face(c, min(c + 1u, last), fb, q, w.x) - round_face(c, max(c, 1u) - 1u, fa, q, w.x)
+    + round_face(c, min(c + P.ni, last), fe, q, w.x) - round_face(c, max(c, P.ni) - P.ni, fd, q, w.x)) / V;
+  if (P.axi == 1u) { omega += w.y / radius(c); }
+  omega = abs(omega);
+  let nu = TURB[c].x;
+  let chi = nu / nu_of(w);
+  let kd2 = KAPPA * KAPPA * d * d;
+  let bar = nu / kd2 * (1.0 - chi / (1.0 + chi * fv1(chi)));
+  var shat = omega + bar;
+  if (bar < -0.7 * omega) { shat = omega + omega * (0.49 * omega + 0.9 * bar) / (-0.5 * omega - bar); }
+  var r = 10.0;
+  if (shat > 0.0) { r = min(nu / max(shat * kd2, 1e-30), 10.0); }
+  let r2 = r * r;
+  let g = r + 0.3 * (r2 * r2 * r2 - r);
+  let g2 = g * g;
+  let fw = g * pow(65.0 / (g2 * g2 * g2 + 64.0), 1.0 / 6.0);
+  let dt = DR[c].x;
+  let sum = TSUM[c];
+  TSUM[c].x = (nu + dt * (sum.x + CB1 * shat * nu)) / (1.0 + dt * (sum.y + CW1 * fw * nu / (d * d)));
+}
+
+@compute @workgroup_size(64)
+fn k_turb_c(@builtin(global_invocation_id) gid : vec3<u32>) { if (gid.x < P.ncell) { TURB[gid.x].x = TSUM[gid.x].x; } }
 
 // Selective frequency damping (Akervik et al., Physics of Fluids 18, 068102, 2006; in the split form of Jordi, Cotter and Sherwin, 2014): the flow behind the nozzle is drawn towards its own running
 // average. That stops waves which would travel along the jet's edge for ever, and vanishes in a steady flow, which is therefore the one of the equations without it.

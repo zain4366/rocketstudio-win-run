@@ -416,7 +416,8 @@ def _set_path(c: dict, path: str, value: Any) -> None:
             raise EditError("BAD_FIELD", f"{_label(c)} has no field {path!r}", field="path")
         cur = nxt
     key = parts[-1]
-    optional = (len(parts) == 1 and (key in ("motor_mount", "airfoil", "preset") or (key == "cluster_points" and c["type"] == "inner_tube"))
+    optional = (len(parts) == 1 and (key in ("motor_mount", "airfoil", "preset") or (key == "cluster_points" and c["type"] == "inner_tube")
+                                    or (key == "bevel_length_m" and c.get("cross_section") == "bevelled"))
                 or len(parts) == 2 and parts[0] == "appearance" and key in ("color2", "texture", "texture_size_m", "sides", "decals"))
     if key not in cur and not optional:
         raise EditError("BAD_FIELD", f"{_label(c)} has no field {path!r}", field="path")

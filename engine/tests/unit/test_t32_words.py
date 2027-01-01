@@ -53,5 +53,5 @@ def test_every_case_has_a_value_an_error_and_no_place_holder():
     rows = validation.rows()
     assert not [r["key"] for r in rows if r["status"] == "not measured" or "?" in r["quantity"] or r["error_text"] in ("", "—")]
     assert not [r["key"] for r in rows if r["status"] == "fail"]
-    assert validation.page()["known_failures"] == ["FR-T15-01", "FR-T19-02", "FR-T20-01"]
+    assert validation.page()["known_failures"] == ["FR-T20-01"]                  # T32a closed FR-T15-01 and FR-T19-02
     assert all(r["source"] and not r["source"].startswith(("Citation", "Source")) for r in rows)

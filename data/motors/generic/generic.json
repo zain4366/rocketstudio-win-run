@@ -18,7 +18,6 @@
    "thermo_source": "Embedded table (KNSB): NASA CEA 3.3.4, shifting equilibrium, infinite-area combustor, 16 x 10 grid computed by tools/t7/make_tables.py --cea; includes the T1 nodes of V-THERMO-15",
    "total_impulse_Ns": 193.66416527139023,
    "warnings": [
-    "burn-rate record KNSB (Nakka): 4 of 5 pressure ranges are not yet checked against the source table",
     "embedded table used instead of NASA CEA: transport properties and species are not available",
     "no temperature sensitivity of burn rate (sigma_p) is given for this propellant, so hot and cold curves were not computed and the case check uses the nominal peak pressure",
     "erosive-burning screening skipped: no gas viscosity is available: this thermochemistry source gives no transport properties and none was entered (propellant.viscosity_Pa_s)",
@@ -42,7 +41,6 @@
    "thermo_source": "Embedded table (KNSB): NASA CEA 3.3.4, shifting equilibrium, infinite-area combustor, 16 x 10 grid computed by tools/t7/make_tables.py --cea; includes the T1 nodes of V-THERMO-15",
    "total_impulse_Ns": 1070.5776058558924,
    "warnings": [
-    "burn-rate record KNSB (Nakka): 4 of 5 pressure ranges are not yet checked against the source table",
     "embedded table used instead of NASA CEA: transport properties and species are not available",
     "no temperature sensitivity of burn rate (sigma_p) is given for this propellant, so hot and cold curves were not computed and the case check uses the nominal peak pressure",
     "erosive-burning screening skipped: no gas viscosity is available: this thermochemistry source gives no transport properties and none was entered (propellant.viscosity_Pa_s)",
@@ -66,7 +64,6 @@
    "thermo_source": "Embedded table (KNSB): NASA CEA 3.3.4, shifting equilibrium, infinite-area combustor, 16 x 10 grid computed by tools/t7/make_tables.py --cea; includes the T1 nodes of V-THERMO-15",
    "total_impulse_Ns": 7551.772068758874,
    "warnings": [
-    "burn-rate record KNSB (Nakka): 4 of 5 pressure ranges are not yet checked against the source table",
     "embedded table used instead of NASA CEA: transport properties and species are not available",
     "no temperature sensitivity of burn rate (sigma_p) is given for this propellant, so hot and cold curves were not computed and the case check uses the nominal peak pressure",
     "erosive-burning screening skipped: no gas viscosity is available: this thermochemistry source gives no transport properties and none was entered (propellant.viscosity_Pa_s)",

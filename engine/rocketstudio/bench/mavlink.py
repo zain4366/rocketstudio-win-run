@@ -48,8 +48,17 @@ def _short(x: float) -> int:
     return int(min(max(round(x), -32768), 32767))
 
 
-def encode(trace, cfg: Mavlink) -> list[bytes]:
-    """The packets of each moment of the trace, joined; a HEARTBEAT opens the stream and every full second."""
+def last_number(frame: bytes) -> int:
+    """The sequence number of the last packet in a line of ours."""
+    at = 0
+    while (after := at + 12 + frame[at + 1]) < len(frame):
+        at = after
+    return frame[at + 4]
+
+
+def encode(trace, cfg: Mavlink, t0: float | None = None, seq: int = 0, second: int = -1) -> list[bytes]:
+    """The packets of each moment of the trace, joined; a HEARTBEAT opens the stream and every full second. `t0`, `seq`, `second`: where a stream that goes on has its clock's zero, its next
+    sequence number and its last full second."""
     from .text import axes
     from .trace import pressure_altitude, standard_temperature
     n, zero = len(trace), np.zeros((len(trace), 3))
@@ -59,9 +68,9 @@ def encode(trace, cfg: Mavlink) -> list[bytes]:
     height, temperature = np.nan_to_num(pressure_altitude(p)), np.nan_to_num(standard_temperature(p) - 273.15)
     p = np.nan_to_num(p)
     gps = trace.values.get("gnss")
-    clock = np.round((trace.t - trace.t[0]) * 1e6).astype(np.int64)
+    clock = np.round((trace.t - (trace.t[0] if t0 is None else t0)) * 1e6).astype(np.int64)
     acc, gyr, vel = acc.tolist(), gyr.tolist(), trace.velocity.tolist()
-    out, seq, second = [], 0, -1
+    out = []
     imu = BITS["accelerometer"] | BITS["gyroscope"] | BITS["barometer"]
     for i in range(n):
         new, us, parts = int(trace.new[i]), int(clock[i]), []

@@ -4,7 +4,7 @@
 `compute(design, ml_values, aero_values, env_values, recovery_values, inputs)` flies the project's rocket with the motors of a
 motor configuration in the launch environment and gives everything the Flight page shows:
 
-  engine "6dof" (default)  RocketPy 1.13.0 (pinned, ADR-006) through rocketstudio.flight.project_adapter, LSODA, rtol 1e-6,
+  engine "6dof" (default)  RocketPy 1.14.0 (pinned, ADR-006) through rocketstudio.flight.project_adapter, LSODA, rtol 1e-6,
                            max 600 s (PLAN 8.7), inside the network guard; every catalogue variable (rocketstudio.flight.series)
   engine "3dof"            our own fast 3-DOF (FLT-01 ✚): the pitch-term ascent of rocketstudio.flight.fast3dof (T12) and the
                            descent of rocketstudio.recovery.events (T14) with the same devices and triggers; the series a
@@ -43,7 +43,7 @@ from .avionics import Avionics
 
 MODULE_ID = "flight"
 METHOD_6DOF = {
-    "name": "RocketPy 6-DOF (pinned 1.13.0, ADR-006) through rocketstudio.flight.project_adapter",
+    "name": "RocketPy 6-DOF (pinned 1.14.0, ADR-006) through rocketstudio.flight.project_adapter",
     "integrator": "LSODA, rtol 1e-6, RocketPy's default atol, max 600 s (PLAN 8.7)",
     "inputs": ["mass, CG and inertia from rocketstudio.design.massprops", "drag tables from the aerodynamics (T12) or the flight inputs",
                "lifting surfaces built from the design; RocketPy's own Barrowman gives their lift", "the motor configuration's thrust curve",
@@ -51,15 +51,13 @@ METHOD_6DOF = {
     "effects_left_out": ["interference between a pod or booster and the body, and between parting stages", "tube fins' lift", "fin airfoil lift curves (flat plates)",
                          "off-axis cluster inertia", "parachute inflation dynamics beyond RocketPy's lag and added mass",
                          "thrust misalignment", "dispersion (the Monte Carlo page, T16)"],
-    # FR-T15-01: measured against our 3-DOF at identical states; reported upstream, not corrected (ADR-006 pins RocketPy unmodified)
-    "known_issues": ["RocketPy 1.13.0 takes the pitch moments during the burn about the CG mirrored through the dry CG, not the CG: "
-                     "while the propellant's CG differs from the dry CG the rocket turns into the wind faster than a rigid body "
-                     "would; in wind the ballistic impact point can move by about 10 % of its distance (FR-T15-01)"],
+    "known_issues": [],                                                     # FR-T15-01, the moment reference during the burn, is corrected in RocketPy 1.14.0
 }
 METHOD_3DOF = {
     "name": "own fast 3-DOF: pitch-term ascent (rocketstudio.flight.fast3dof, T12) and point-mass descent (rocketstudio.recovery.events, T14)",
     "integrator": "RK4 5 ms burn / 20 ms coast (ascent); RK4 10 ms / 50 ms under a canopy (descent)",
-    "includes": ["RocketPy 1.13.0's variable-mass pitch terms during the burn (jet damping, inertia rate, jet Coriolis moment)"],
+    "includes": ["RocketPy 1.14's variable-mass pitch terms during the burn (jet damping, inertia rate, jet Coriolis moment)",
+                 "the turn about the lower rail button while only that one is on the rail", "without an open parachute: the turnover past apogee"],
     "effects_left_out": ["roll and yaw", "lift on the descent", "a deployment during the ascent changes nothing until apogee",
                          "Earth rotation", "weathercocking of a staged flight (thrust along the velocity)"],
 }
@@ -222,7 +220,8 @@ def _rocketpy_version() -> str:
 
 
 class _Seeded:
-    """np.random seeded for one flight (RocketPy's parachute noise uses the global generator), restored afterwards."""
+    """np.random seeded for one flight, restored afterwards: for whatever draws from the global generator (RocketPy's parachutes have
+    generators of their own since 1.14: rocketpy_adapter.seed_noise)."""
 
     def __init__(self, seed: int):
         self.seed = int(seed)
@@ -239,7 +238,7 @@ class _Seeded:
 # ----------------------------------------------------------------------------- 6-DOF
 
 def clean_solution(fl) -> int:
-    """RocketPy 1.13.0 adds a flight phase at the same time as the one before it when two devices trigger at one sampling node
+    """RocketPy (1.13 and 1.14) adds a flight phase at the same time as the one before it when two devices trigger at one sampling node
     (it says so: "Trying to add flight phase starting *together*..."); the solution then holds a repeated time, and the spline
     Functions built from it (vx, vy, vz and everything derived) get NaN coefficients. The repeated rows are removed (the last
     state at a time is kept) before any of those Functions is built; the integration itself is not touched. Returns the number
@@ -306,13 +305,27 @@ def deployments_6dof(fl, built) -> list[dict]:
     return out
 
 
+IN_THE_AIR_M = 5.0        # a landing ends within centimetres of the ground
+
+
 def impact_6dof(fl, built) -> dict:
     elev = float(built.environment.elevation)
     x, y = float(fl.x_impact), float(fl.y_impact)
     tf = float(fl.t_final)
+    vz = float(fl.impact_velocity)
+    up = float(fl.z(tf)) - elev
+    if up > IN_THE_AIR_M:                                  # T32a: stopped at its time limit; RocketPy then gives zeros for the impact, which read like a landing at rest on the pad
+        x, y, vz = float(fl.x(tf)), float(fl.y(tf)), float(fl.vz(tf))
     return {"impact_m": [x, y], "distance_m": math.hypot(x, y), "bearing_deg": _bearing(x, y), "impact_speed_m_s": abs(float(fl.speed(tf))),
-            "vertical_m_s": abs(float(fl.impact_velocity)), "landing_t_s": tf, "apogee_agl_m": float(fl.apogee) - elev,
-            "apogee_t_s": float(fl.apogee_time), "apogee_m": [float(fl.apogee_x), float(fl.apogee_y)]}
+            "vertical_m_s": abs(vz), "landing_t_s": tf, "apogee_agl_m": float(fl.apogee) - elev,
+            "apogee_t_s": float(fl.apogee_time), "apogee_m": [float(fl.apogee_x), float(fl.apogee_y)], **({"in_the_air_m": up} if up > IN_THE_AIR_M else {})}
+
+
+def not_landed(imp: dict) -> list[str]:
+    """The warning of a flight that its time limit stopped above the ground."""
+    up = imp.get("in_the_air_m")
+    return [] if up is None else [f"The flight was stopped at its time limit, {imp['landing_t_s']:.0f} s after lift-off and still {up:.0f} m above the ground. What is called landing here is that moment: "
+                                  "the rocket drifts farther than shown. Raise Maximum time under Advanced on the Flight page and fly again."]
 
 
 # ----------------------------------------------------------------------------- 3-DOF
@@ -346,7 +359,7 @@ def run_3dof(design, ml_values, aero_values, env_values, inputs, variant=None, k
     from . import environment as envm
     from . import project_adapter as pa
     from .atmosphere import G0
-    from .fast3dof import Fast3DofInput, simulate
+    from .fast3dof import Fast3DofInput, simulate, turn_over
     from . import staging
     if inputs.plugins:                                                       # T25 (FLT-16)
         raise plugins.PluginError("PLUGINS_6DOF_ONLY", "the 3-DOF engine does not fly plugins", "plugins act on what enters the 6-DOF flight",
@@ -403,7 +416,8 @@ def run_3dof(design, ml_values, aero_values, env_values, inputs, variant=None, k
                         rail_length_m=max(eff, 0.0), inclination_deg=float(rail["inclination_deg"]), heading_deg=float(rail["heading_deg"]),
                         elevation_m=elev, gravity_m_s2=g, atmosphere=prof.layered(), attitude="pitch", pitch_surfaces=surf,
                         cg_time_s=ct, cg_x_m=cg, pitch_inertia_time_s=ct, pitch_inertia_kg_m2=ii,
-                        pitch_dry_cg_x_m=float(mp["burnout"]["cg_m"][0]), pitch_nozzle_x_m=x_noz, pitch_nozzle_radius_m=r_noz)
+                        pitch_dry_cg_x_m=float(mp["burnout"]["cg_m"][0]), pitch_nozzle_x_m=x_noz, pitch_nozzle_radius_m=r_noz,
+                        rail_button_x_m=rb[1] if rb else None, rail_length_lower_m=rl - abs(x_noz - rb[1]) if rb else None)     # T32a
     asc = simulate(inp, keep_trajectory=True)
     tr = asc.trajectory
     tacc, vest = _accel_estimate(tr, G0)
@@ -453,9 +467,20 @@ def run_3dof(design, ml_values, aero_values, env_values, inputs, variant=None, k
     vx, vy, vz = asc.apogee_velocity_m_s or (0.0, 0.0, 0.0)
     start = {"t_s": asc.apogee_time_s, "x_m": asc.apogee_x_m, "y_m": asc.apogee_y_m, "z_asl_m": asc.apogee_asl_m, "vx": vx, "vy": vy,
              "vz": 0.0, "v_est": float(vest[-1]) if len(vest) else 0.0}
+    # T32a: nothing is open at apogee and nothing opens before half its height: the rocket turns over by its own aerodynamics first
+    turned = None
+    if not opened and all(d["event"] == "altitude" and float(d["altitude_m"]) < 0.5 * asc.apogee_agl_m for d in active):
+        turned = turn_over(asc, asc.apogee_asl_m - 0.5 * asc.apogee_agl_m)
+        start.update(t_s=turned["t_s"][-1], x_m=turned["x_m"][-1], y_m=turned["y_m"][-1], z_asl_m=turned["z_m"][-1],
+                     vx=turned["vx"][-1], vy=turned["vy"][-1], vz=turned["vz"][-1])
     machs, cdo = [m for m, _ in off], [c for _, c in off]
     levels = [x["height_agl_m"] for x in env_values["wind"]["levels"]] or [0.0]
     dsc = rev.descend(start, m_b, active, lambda M: float(np.interp(M, machs, cdo)) * aref, prof, elev, levels, opened=opened)
+    if turned is not None and len(turned["t_s"]) > 1:                                       # the path between, before the descent's own
+        d = dsc["trajectory"]
+        for k, v in (("t_s", turned["t_s"]), ("z_agl_m", [z - elev for z in turned["z_m"]]), ("x_m", turned["x_m"]), ("y_m", turned["y_m"]),
+                     ("vertical_m_s", [-v for v in turned["vz"]])):
+            d[k] = [*v, *list(d[k])[1:]]
     land = dsc["landing"]
     out = {"impact_m": [land["x_m"], land["y_m"]], "distance_m": math.hypot(land["x_m"], land["y_m"]), "bearing_deg": _bearing(land["x_m"], land["y_m"]),
            "impact_speed_m_s": land["speed_m_s"], "vertical_m_s": land["vertical_m_s"], "landing_t_s": land["t_s"], "apogee_agl_m": asc.apogee_agl_m,
@@ -721,7 +746,7 @@ def _compute(design, ml_values, aero_values, env, recovery_values, inp, prog, gu
                 fl, built, sec = run_6dof(design, ml_values, aero_values, env, inp, None, guard)
                 prog(0.35, "reading the flight")
                 ser, sm, events, deps, imp = summary_6dof(fl, built)
-                warnings = list(built.info["warnings"])
+                warnings = list(built.info["warnings"]) + not_landed(imp)
                 fm = None
                 if inp.failure.enabled:
                     fm = failure_modes(design, ml_values, aero_values, env, inp, deps,

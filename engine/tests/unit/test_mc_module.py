@@ -72,7 +72,7 @@ def test_solve_cancel_resume_extend():
     assert set(full["stats"]["apogee_agl_m"]) >= {"n", "mean", "sd", "min", "max", "p5", "p50", "p95"}
     assert [e["key"] for e in full["landing"]["ellipses"]] == ["1sigma", "2sigma", "3sigma", "95"]
     assert full["convergence"]["n"][-1] == 16 and sum(full["histograms"]["apogee_agl_m"]["counts"]) == 16
-    assert full["nominal"]["track"] and full["method"]["known_issues"]
+    assert full["nominal"]["track"] and full["method"]["known_issues"] == []
     d_full = runner.digest(M.records_from_values(full))
     # cancel after 5 results: the finished runs are kept, each equal to the uninterrupted run's
     q = mc_project({"runs": 16})

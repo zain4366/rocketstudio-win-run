@@ -1,0 +1,14 @@
+{
+ "case": "V-HYB-05",
+ "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2027-01-01T12:13:11.364Z",
+ "tolerance_rel": 1e-09,
+ "engines": {},
+ "points": [
+  {
+   "key": "runout",
+   "values": {
+    "model_s": 5.025149414062513
+   }
+  }
+ ]
+}

@@ -20,9 +20,16 @@ Pressure (3.4.3, 3.4.4, Appendix B):
   the ogive rule at its minimum, k = 0.5 (ESTIMATE). Shoulders: the same on A_aft - A_fore.
   boattails (3.88): base drag of the step times 1 (gamma < 1), (3 - gamma)/2 (1..3), 0 (> 3),
   gamma = l / (d1 - d2), on A_fore - A_aft.
-  fins: leading edge (3.89) for rounded and airfoil edges, the stagnation value (3.90, B.2) for square
-  edges, times cos^2 of the leading-edge angle (3.91); trailing edge the base drag (square), half of it
-  (rounded), 0 (airfoil) (3.92); on N t s (3.93).
+  fins: leading edge (3.89) for rounded edges, the stagnation value (3.90, B.2) for square edges, times
+  cos^2 of the leading-edge angle (3.91); trailing edge the base drag (square), half of it (rounded),
+  0 (airfoil, bevelled) (3.92); on N t s (3.93). An airfoil is blunt only over its leading-edge radius
+  (T32a, ADR-037): (3.89) acts on the height 2 r, r = 1.1019 (t/c)^2 c (NACA 4-digit, Abbott and von
+  Doenhoff 1959), and its thickness adds the thin-section wave drag below; a bevelled plate, sharp at
+  both edges, has the wave drag alone.
+  Thin-section wave drag: K (t/c)^2 / sqrt(M^2 - 1) on the exposed fin area (Ackeret's linear theory 1925;
+  DATCOM 4.1.5.1), K = 16/3 biconvex (used for airfoils), 2 c/b for a plate bevelled over the length b at
+  both edges (4 for a double wedge, b = c/2); 1/sqrt(M^2 - 1) is held at cot(sweep) once the leading edge
+  is subsonic and at its value for Mach 1.2 below that; faded in from Mach 0.9 to 1.1. ESTIMATE.
 Base (3.4.5): 0.12 + 0.13 M^2 below Mach 1, 0.25/M above (3.94), on the area where the body steps down
   (or ends). Power on (AER-07): the area of the thrusting motors is removed from that base area
   (Niskanen p. 50-51): a base the size of the motor has no base drag while it burns.
@@ -327,6 +334,43 @@ def _slope_end(part: geo.BodyPart) -> float:
     return abs(float(r[1] - r[0]) / h)
 
 
+NACA_LE_RADIUS = 1.1019       # r / c = 1.1019 (t/c)^2, NACA 4-digit
+K_BICONVEX = 16.0 / 3.0
+WAVE_FADE = (0.9, 1.1)       # Mach numbers between which the wave drag grows from nothing
+WAVE_MACH_MIN = 1.2          # linear theory has no finite value at Mach 1
+
+
+def wave_cd(t_c: float, k: float, mach: float, sweep_rad: float = 0.0) -> float:
+    """AER-02 (T32a): wave drag of a thin section at no angle of attack, on its planform area (see the module text)."""
+    lo, hi = WAVE_FADE
+    if mach <= lo:
+        return 0.0
+    u = min((mach - lo) / (hi - lo), 1.0)
+    b = 1.0 / math.sqrt(max(mach, WAVE_MACH_MIN) ** 2 - 1.0)
+    tan = abs(math.tan(sweep_rad))
+    if tan * b > 1.0:
+        b = 1.0 / tan
+    return u * u * (3 - 2 * u) * k * t_c * t_c * b
+
+
+def bevel_k(chord: float, bevel: float) -> float:
+    """K of a flat plate bevelled over `bevel` at the leading and the trailing edge: 2 c/b, at least a double wedge's 4."""
+    b = min(max(bevel, 1e-9), chord / 2.0)
+    return 2.0 * chord / b if chord > 0 else 0.0
+
+
+def _fin_pressure(f, mach: float) -> float:
+    """Pressure drag of one airfoil or bevelled fin as CD times its area (m^2)."""
+    c = f.mac_length
+    if c <= 0:
+        return 0.0
+    t_c = f.thickness / c
+    if f.cross_section == "bevelled":
+        return wave_cd(t_c, bevel_k(c, f.bevel), mach, f.gamma_le) * f.area
+    blunt = min(2.0 * NACA_LE_RADIUS * t_c * t_c * c, f.thickness)
+    return fin_le_cd(mach) * math.cos(f.gamma_le) ** 2 * blunt * f.span + wave_cd(t_c, K_BICONVEX, mach, f.gamma_le) * f.area
+
+
 # ----------------------------------------------------------------------------- build-up
 
 def _next_fore(model: geo.AeroModel) -> dict:
@@ -399,14 +443,12 @@ def _core(model: geo.AeroModel, mach: float, air: Air | None):
         nfin = f.fin_count * f.sets
         thick = 1.0 + 2.0 * f.thickness / f.mac_length if f.mac_length > 0 else 1.0
         fr = cfc(f.roughness_m) * 2.0 * f.area * nfin * thick / aref
-        cos2 = math.cos(f.gamma_le) ** 2
-        if f.cross_section == "square":
-            le, te = stag, cdb
-        elif f.cross_section == "rounded":
-            le, te = fin_le_cd(mach), cdb / 2.0
+        if f.cross_section in ("square", "rounded"):           # this order of the products since T12: the same bits (ADR-037 decision 4)
+            cos2 = math.cos(f.gamma_le) ** 2
+            le, te = (stag, cdb) if f.cross_section == "square" else (fin_le_cd(mach), cdb / 2.0)
+            pr = (le * cos2 + te) * nfin * f.thickness * f.span / aref
         else:
-            le, te = fin_le_cd(mach), 0.0
-        pr = (le * cos2 + te) * nfin * f.thickness * f.span / aref
+            pr = _fin_pressure(f, mach) * nfin / aref
         rows.append({"id": f.id, "name": f.name, "type": f.type, "friction": fr, "pressure": pr, "base": 0.0,
                      "override": f.cd_override})
     for t in model.tube_fins:

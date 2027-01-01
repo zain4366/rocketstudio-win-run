@@ -64,16 +64,16 @@ def back(v: np.ndarray, nose: str) -> np.ndarray:
     return out
 
 
-def column_values(trace, key: str, nose: str) -> np.ndarray:
-    """One column at every line, in SI."""
+def column_values(trace, key: str, nose: str, t0: float | None = None, line: int = 0) -> np.ndarray:
+    """One column at every line, in SI. `t0`, `line`: the time and the number that the stream's clock and its lines count from, for a trace that goes on from another."""
     from .trace import pressure_altitude
     n = len(trace)
     if key == "clock":
-        return trace.t - trace.t[0]
+        return trace.t - (trace.t[0] if t0 is None else t0)
     if key == "time":
         return np.array(trace.t)
     if key == "line":
-        return np.arange(n, dtype=float)
+        return np.arange(line, line + n, dtype=float)
     if key == "fresh":
         return trace.new.astype(float)
     sensor = COLUMNS[key][1]
@@ -103,13 +103,13 @@ def header(fmt: Text) -> bytes:
     return ("#" + SEPARATORS[fmt.separator].join(names(fmt)) + ENDS[fmt.end]).encode("ascii")
 
 
-def encode(trace, fmt: Text) -> list[bytes]:
-    """One line per moment of the trace, without the header."""
+def encode(trace, fmt: Text, t0: float | None = None, line: int = 0) -> list[bytes]:
+    """One line per moment of the trace, without the header (`t0`, `line`: column_values)."""
     sep, end, cells = SEPARATORS[fmt.separator], ENDS[fmt.end], []
     nothing = "nan" if fmt.separator == "space" else ""
     for c in fmt.columns:
         sensor = COLUMNS[c.key][1]
-        v = column_values(trace, c.key, fmt.nose_axis) * COLUMNS[c.key][2][c.unit][0]
+        v = column_values(trace, c.key, fmt.nose_axis, t0, line) * COLUMNS[c.key][2][c.unit][0]
         show = np.isfinite(v)
         if fmt.missing == "empty" and sensor:
             show &= (trace.new & BITS[sensor]) != 0

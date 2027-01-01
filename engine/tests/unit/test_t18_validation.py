@@ -1,4 +1,4 @@
-"""T18 HLP-03 validation page: every case folder, the CERT-05 .ork table with explained differences, FR-T15-01 as a known failure,
+"""T18 HLP-03 validation page: every case folder, the CERT-05 .ork table with explained differences, FR-T15-01 (closed by T32a),
 and every error and tolerance equal to what verify_T18 reads itself from the verify results."""
 
 from __future__ import annotations
@@ -36,7 +36,8 @@ def test_cert05_and_known_failure():
         if r["error"] is not None and r["error"] > r["tolerance"]:
             assert r["status"] == "explained" and r["note"], r["key"]
     fr = [r for r in rows if r["case"] == "FR-T15-01"]
-    assert fr and all(r["status"] == "known failure" for r in fr)
+    assert len(fr) == 2 and all(r["status"] == "pass" and r["error"] <= 0.05 for r in fr)            # a known failure until T32a
+    assert {r["case"] for r in rows if r["status"] == "known failure"} == {"V-TST-01"}                  # FR-T20-01
 
 
 def test_errors_equal_the_verify_results():

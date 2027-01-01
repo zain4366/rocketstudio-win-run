@@ -33,3 +33,8 @@ Tank wall: the case includes the tank's 6.4882 kg as a lumped heat capacity at t
 
 Tolerance: tank pressure <= 10 % at every digitised point while the reading is >= 25 % of the initial pressure, >= 15 points;
 burn time (liquid run-out) <= 10 % (PLAN 8.5, frozen at T19; ADR-019).
+
+Since T32a (2027-01-01) the case runs the tank model with liquid and vapour apart (ADR-037 decisions 18 to 20), which needs the tank's inner diameter: 19.05 cm, from J. E. Zimmerman, B. S. Waxman,
+B. J. Cantwell and G. Zilliac, "Review and Evaluation of Models for Self-Pressurizing Propellant Tank Dynamics", AIAA 2013-4045, table 2, which lists this same tank. Inputs, readings and
+tolerance are as they were. That paper also fits its evaporation factor to this very test (1.3e3); our model does not use that value but the mean of the five it gives for other tests (572).
+Measured: FR-T19-02 is closed by it (results/T32a). The equilibrium model is still measured beside it (up to 35 % high).

@@ -672,12 +672,7 @@ def stage_report() -> int:
         if z:
             lines += ["", f"No dispersion (the same built objects through RocketPy's stochastic classes): apogee {z.get('apogee_rel', 0):.1e} "
                       f"relative, landing points {z.get('landing_apart_m', 0):.2f} m apart (RocketPy's StochasticParachute keeps only CdS)."]
-    lines += ["", "## Method notes", "", "Every Monte Carlo run is the T15 flight with dispersed inputs; the 6-DOF carries FR-T15-01's known issue "
-              "(RocketPy 1.13.0's burn-phase moment reference), listed in the Monte Carlo's method notes. Our 3-DOF stays rigid-body correct "
-              "(ADR-015 decision 14).",
-              "", "Known failure: T15 merged with verify_T15 B1 failing as written (FR-T15-01, owner's instruction 2026-11-18), so "
-              "verify_all reports FAIL on that check alone. run_T16.ps1's verify stage accepts exactly that (verify_T15 failing on B1 "
-              "alone, verify_all on verify_T15 alone) and fails on anything else; logs/known_failures.json records it."]
+    lines += ["", "## Method notes", "", "Every Monte Carlo run is the T15 flight with dispersed inputs. FR-T15-01 (verify_T15 B1) is closed since T32a (RocketPy 1.14.0, ADR-037)."]
     (OUT / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
     return 0

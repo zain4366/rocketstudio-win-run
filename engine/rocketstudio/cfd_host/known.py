@@ -287,6 +287,81 @@ def measure_plate(case: F.Case, W: np.ndarray, FJ_friction: np.ndarray, mach: fl
     return {"rows": rows, "cells": m.cells}
 
 
+def turbulent_plate(mach: float, reynolds: float, cells: tuple[int, int] = (64, 48), first: float = 4e-5, g: float = 1.4) -> F.Case:
+    """Turbulent flow along a flat plate that starts at x = 0 and is one long, with no heat through it; Reynolds number at its end, height of the first cell. Supersonic: the whole flow comes in as it is given."""
+    ni, nj = cells
+    ahead = max(4, ni // 8)
+    a = np.linspace(0, 1, ni - ahead + 1) ** 1.4
+    b = -0.15 * np.linspace(0, 1, ahead + 1)[::-1] ** 1.4
+    height = 0.12 if mach > 1 else 0.3
+    ys, lo, hi = None, 1.0 + 1e-6, 2.0
+    for _ in range(60):                                       # the growth that fills the height with this many cells
+        q = 0.5 * (lo + hi)
+        lo, hi = (q, hi) if first * (q ** nj - 1) / (q - 1) < height else (lo, q)
+    ys = first * (hi ** np.arange(nj + 1) - 1) / (hi - 1)
+    x, y = _grid(np.concatenate([b[:-1], a]), ys)
+    k = 1 + 0.5 * (g - 1) * mach * mach
+    nu = mach / reynolds
+    xc, yc = np.maximum(0.25 * (x[1:, 1:] + x[1:, :-1] + x[:-1, 1:] + x[:-1, :-1]), 1e-9), 0.25 * (y[1:, 1:] + y[1:, :-1] + y[:-1, 1:] + y[:-1, :-1])
+    plate = 0.25 * (x[1:, 1:] + x[1:, :-1] + x[:-1, 1:] + x[:-1, :-1]) > 0
+    layer = np.where(plate, 0.16 * xc * (xc * reynolds) ** (-1 / 7), 1e-9)                                   # the first flow: a layer with the 1/7 profile; where the run ends does not depend on it
+    u = mach * np.minimum(1, yc / layer) ** (1 / 7)
+    W = np.stack(np.broadcast_arrays(1 / (1 + 0.5 * (g - 1) * 0.88 * (mach * mach - u * u)), u, 0.0, 1 / g), axis=-1)
+    nu0 = 3 * nu + np.where(yc < layer, 0.41 * 0.04 * mach * yc * (1 - yc / layer), 0)
+    here = (F.FIXED, (1.0, mach, 0.0, 1 / g))
+    sides = [here, (F.EXTRAP, ()), (F.SLIP, ()), here] if mach > 1 else [(F.TOTAL, (k ** (g / (g - 1)) / g, k ** (1 / (g - 1)), 1, 0)), (F.BACKPRESS, (1 / g,)), (F.SLIP, ()), (F.BACKPRESS, (1 / g, 0, 0.9))]
+    c = block(x, y, [*sides, (F.WALL, ())], g, W, "turbulent_plate", mu0=mach / reynolds * g ** 0.7, mu_exponent=0.7, prandtl=0.72, turbulent=True, nu0=nu0)
+    c.J[0, ahead:] = -5
+    return c
+
+
+def van_driest_2(re_x: float, mach: float, g: float = 1.4, exponent: float = 0.7, recovery: float = 0.88) -> float:
+    """Friction coefficient of a turbulent layer on a flat plate that takes no heat: E. R. van Driest's second theory (Aeronautical Engineering Review 15, 1956) in the form of E. J. Hopkins and M. Inouye,
+    AIAA Journal 9(6), 1971, on the Karman-Schoenherr law: F_c c_f and F_x Re_x are those of a flow of constant density."""
+    m = 0.5 * (g - 1) * mach * mach * recovery
+    wall = 1 + m                                              # wall temperature over the edge's
+    fc = m / math.asin(math.sqrt(m / wall)) ** 2 if m > 1e-9 else 1.0
+    re = re_x * wall ** -exponent / fc
+    cf = 0.003
+    for _ in range(60):                                       # 0.242 / sqrt(C_F) = log10(Re C_F)
+        cf = (0.242 / math.log10(re * cf)) ** 2
+    return 0.242 * cf / (0.242 + 0.8686 * math.sqrt(cf)) / fc
+
+
+def measure_turbulent_plate(case: F.Case, W: np.ndarray, mach: float, reynolds: float, stations: tuple = (0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9), at: float = 0.8) -> dict:
+    """Friction at some places against van_driest_2, and the speed across the layer at one place against the law of the wall, u+ = ln(y+) / 0.41 + 5.0 (D. Coles, 1968), on van Driest's transformed speed."""
+    from . import turbulence as T
+    s = F.Solver(case)
+    tau = s.turb.shear(W)[0]
+    geo, g = s.geo64, case.gamma
+    rows = []
+
+    def column(i):
+        k = int(np.argmax(W[:, i, 1]))
+        edge = W[k if mach > 1 else -1, i] if mach <= 1 else W[int(np.argmin(np.abs(geo["cy"][:, i] - 0.05))), i]
+        rho, u, p = float(edge[0]), float(edge[1]), float(edge[3])
+        return rho, u, case.mu0 * (p / rho) ** case.mu_exponent, u / math.sqrt(g * p / rho)
+    for want in stations:
+        i = int(np.argmin(np.abs(geo["cx"][0] - want)))
+        x = float(geo["cx"][0, i])
+        rho, u, mu, me = column(i)
+        rows.append({"x": x, "re_x": rho * u * x / mu, "ours": float(tau[i] / (0.5 * rho * u * u)), "van_driest_2": van_driest_2(rho * u * x / mu, me, g, case.mu_exponent), "mach": me})
+    i = int(np.argmin(np.abs(geo["cx"][0] - at)))
+    w = W[:, i]
+    cp, r = g / (g - 1), case.prandtl ** (1 / 3)
+    tw = float(w[0, 3] / w[0, 0] + r * w[0, 1] ** 2 / (2 * cp))
+    rw, c = float(w[0, 3] / tw), math.sqrt(2 * cp * tw / r)
+    ut = math.sqrt(tau[i] / rw)
+    yp = geo["cy"][:, i] * rw * ut / (case.mu0 * tw ** case.mu_exponent)
+    up = c * np.arcsin(np.minimum(w[:, 1] / c, 1)) / ut
+    rho, u, mu, _ = column(i)
+    layer = geo["cy"][int(np.argmax(w[:, 1] > 0.99 * u)), i]
+    inside = (yp >= 30) & (geo["cy"][:, i] <= 0.15 * layer) & (np.arange(len(yp)) > 0)
+    law = np.log(yp[inside]) / T.KAPPA + T.B_LOG
+    return {"mach": mach, "reynolds": reynolds, "cells": case.mesh.cells, "cf": rows, "first_y_plus": float(yp[0]), "y_plus": yp[inside].tolist(), "u_plus": up[inside].tolist(), "law": law.tolist(),
+            "law_worst_rel": float(np.abs(up[inside] / law - 1).max()) if inside.any() else None, "law_points": int(inside.sum()), "layer": float(layer)}
+
+
 def blasius() -> tuple[np.ndarray, np.ndarray]:
     """(eta, u over the outer speed) of Blasius' equation 2 f''' + f f'' = 0 with eta = y sqrt(U / nu x)."""
     n, h = 4000, 12 / 4000

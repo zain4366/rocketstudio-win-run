@@ -9,7 +9,10 @@ from __future__ import annotations
 
 import contextlib
 import math
+import random
 import re
+import shutil
+import tempfile
 import time
 import traceback
 import types
@@ -265,16 +268,42 @@ def check(rows: list, config: dict) -> list[tuple[Any, bytes]]:
     return out
 
 
+def ready(rows: list) -> list[tuple[Any, bytes]]:
+    """What `check` says, in a process that may run plugins; any other process says that it does not."""
+    if _PERMIT is None:
+        raise PluginError("PLUGINS_NOT_HERE", "plugins fly in a process of their own", "this process does not run them", "run the flight from the Flight page or the command line")
+    return check(rows, _PERMIT)
+
+
 @contextlib.contextmanager
-def flying(rows: list):
-    """The plugins of a flight, loaded and active while it is flown; None for a flight without any."""
+def flying_run(rows: list, seed: int):
+    """One run of a Monte Carlo with plugins (ADR-037 decisions 15 to 17): loaded afresh, so nothing of an earlier run is left in them; Python's and NumPy's shared random numbers
+    start from the run's seed; what the plugins write is thrown away with the run."""
     if not rows:
         yield None
         return
-    if _PERMIT is None:
-        raise PluginError("PLUGINS_NOT_HERE", "plugins fly in a process of their own", "this process does not run them", "run the flight from the Flight page or the command line")
-    found = check(rows, _PERMIT)
-    root = Path(_PERMIT["output"])
+    ready(rows)
+    work = tempfile.mkdtemp(prefix="run-", dir=_PERMIT.get("marker"))
+    before = random.getstate(), np.random.get_state()
+    random.seed(seed)
+    np.random.seed(seed)
+    try:
+        with flying(rows, Path(work)) as host:
+            yield host
+    finally:
+        random.setstate(before[0])
+        np.random.set_state(before[1])
+        shutil.rmtree(work, ignore_errors=True)
+
+
+@contextlib.contextmanager
+def flying(rows: list, output: Path | None = None):
+    """The plugins of a flight, loaded and active while it is flown; None for a flight without any. `output`: where their files go instead of the user's folder."""
+    if not rows:
+        yield None
+        return
+    found = ready(rows)
+    root = output or Path(_PERMIT["output"])
     root.mkdir(parents=True, exist_ok=True)
     plugins = []
     for r, data in found:
@@ -286,6 +315,7 @@ def flying(rows: list):
     watch = Watch(_PERMIT["limit_s"], Path(_PERMIT.get("marker") or root), _PERMIT["on_timeout"])
     host = Host(plugins, watch)
     GUARD.arm()
+    GUARD.refused.clear()                                     # the last flight's, in a process that flies several
     _set_active(host)
     try:
         host.load()

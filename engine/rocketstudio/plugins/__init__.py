@@ -54,6 +54,12 @@ def flying(rows: list):
     return f(rows)
 
 
+def flying_run(rows: list, seed: int):
+    """The context one run of a Monte Carlo with plugins is flown in (host.flying_run)."""
+    from .host import flying_run as f
+    return f(rows, seed)
+
+
 def refuse_outside(inputs: Any, what: str) -> None:
     """Called where a flight is flown: a flight that names plugins never flies without them, silently or not."""
     if getattr(inputs, "plugins", None) and _ACTIVE is None:

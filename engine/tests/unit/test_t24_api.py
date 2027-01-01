@@ -167,13 +167,13 @@ def test_drawings_and_every_file_format(up):
     ET.fromstring(ok(port, "POST", "/v1/design/drawings/preview", {"id": fin["id"]})["svg"])
     part = next(p for p in s["parts"] if p["type"] == "nose_cone")
     sizes = {}
-    for f, extra in (("obj", {}), ("stl", {}), ("stl_part", {"ids": [part["id"]]}), ("stl_zip", {}), ("svg", {"drawings": [fin["id"]]}), ("dxf", {}), ("pdf", {"paper": "Letter", "parts_list": True}), ("rkt", {}), ("cdx1", {})):
+    for f, extra in (("obj", {}), ("stl", {}), ("stl_part", {"ids": [part["id"]]}), ("stl_zip", {}), ("svg", {"drawings": [fin["id"]]}), ("dxf", {}), ("pdf", {"paper": "Letter", "parts_list": True}), ("rkt", {}), ("cdx1", {}), ("ork", {})):
         x = ok(port, "POST", "/v1/design/export", {"format": f, **extra})
         data = base64.b64decode(x["base64"]) if "base64" in x else x["text"].encode()
         saved = ok(port, "POST", "/v1/design/export", {"format": f, **extra, "save": True})
         assert "base64" not in saved and "text" not in saved and saved["bytes"] == len(data) > 300 and Path(saved["path"]).read_bytes() == data
         sizes[f] = data
-        if f in ("rkt", "cdx1"):
+        if f in ("rkt", "cdx1", "ork"):
             assert x["report"] and all(ln["text"] for ln in x["report"])
     assert sizes["pdf"][:5] == b"%PDF-" and len(zipfile.ZipFile(io.BytesIO(sizes["stl_zip"])).namelist()) == 4                 # the starter: nose cone, body tube, motor mount, fins
     st, e = req(port, "POST", "/v1/design/export", {"format": "svg"})
@@ -202,7 +202,7 @@ def test_the_command_line_writes_the_same_files(tmp_path):
     d, _ = designs.case("elliptical-fins")
     src = tmp_path / "d.json"
     src.write_text(json.dumps({"design": {k: v for k, v in d.items()}}), encoding="utf-8")
-    for name, extra in (("a.rkt", []), ("a.CDX1", []), ("a.obj", []), ("a.stl", []), ("a.zip", []), ("a.svg", ["--drawing", "nose"]), ("a.dxf", []), ("a.pdf", ["--paper", "Letter"])):
+    for name, extra in (("a.ork", []), ("a.rkt", []), ("a.CDX1", []), ("a.obj", []), ("a.stl", []), ("a.zip", []), ("a.svg", ["--drawing", "nose"]), ("a.dxf", []), ("a.pdf", ["--paper", "Letter"])):
         assert main(["design", "export", str(src), "--out", str(tmp_path / name), *extra]) == 0, name
         assert (tmp_path / name).stat().st_size > 300
     assert main(["design", "import", str(tmp_path / "a.rkt"), "--out", str(tmp_path / "b.json")]) == 0

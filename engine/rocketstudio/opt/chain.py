@@ -76,6 +76,30 @@ def flies_project_solid(ml_inputs: dict) -> bool:
     return any(m["motor"] == PROJECT_SOLID for c in ml_inputs.get("configurations") or [] if c["id"] == active for s in c["stages"] for m in s["mounts"])
 
 
+def _own_motors(project: Any, ml: dict) -> dict[str, dict]:
+    """T32a: the project's hybrid motor or liquid engine where the active configuration flies it: read from its solved result, and never varied."""
+    from ..core import state
+    from ..core.modules import ModuleError
+    from ..motors import own
+    active = ml.get("active") or next((c["id"] for c in ml["configurations"]), None)
+    out = {}
+    for mid in own.used(ml):
+        key = next(k for k, v in own.MODULE_OF.items() if v == mid)
+        if key == own.SOLID:
+            continue
+        st = state.statuses(project).get(mid)
+        r = project.results.get(mid)
+        if st != "solved" or r is None:
+            if any(m["motor"] == key for c in ml["configurations"] if c["id"] == active for s in c["stages"] for m in s["mounts"]):
+                raise ChainError("NOT_SOLVED", f"the rocket flies {own.NAMES[key]}, which is not solved", fix=f"solve the {own.PAGES[key]} page first", field=mid)
+            continue
+        try:
+            out[key] = own.motor(key, {mid: r.values, "_inputs": {mid: _inputs(project, mid)}})
+        except ModuleError as exc:
+            raise ChainError(exc.code, exc.message, exc.why, exc.fix, exc.field) from None
+    return out
+
+
 def complete_inputs(project: Any, configuration: str | None = None) -> dict[str, Any]:
     """{module: inputs with every default filled in} of the modules a flight is computed from. Raises ChainError where the project
     has no rocket or no motor to fly. `configuration`: this motor configuration instead of the project's active one."""
@@ -114,6 +138,9 @@ def complete_inputs(project: Any, configuration: str | None = None) -> dict[str,
             d["segments"] = [x.geometry() for x in s.segments]
             out["solid"] = d
             out["solid_settings"] = dict(project.settings.solver.get("solid", {}) or {})
+        mine = _own_motors(project, out["motor_library"])
+        if mine:
+            out["own_motors"] = mine
     except ValidationError as exc:
         e = exc.errors()[0]
         raise ChainError("BAD_INPUTS", f"the project's inputs are not complete: {e['msg']}", field=".".join(map(str, e["loc"]))) from None
@@ -190,7 +217,7 @@ def motor_values(source: Any, data: dict) -> tuple[dict, dict | None]:
     if data.get("solid"):
         d = dict(data["solid"], grain_temperature=dict(data["solid"]["grain_temperature"], delta_K=0.0))
         solid, _, _ = source.get("solid.motor").run(d, data.get("solid_settings") or {}, None)
-    ml = source.get("motors.module").solve(source.motors(data["motor_library"]), {"solid": solid}, {}, None).values
+    ml = source.get("motors.module").solve(source.motors(data["motor_library"]), {"solid": solid, "_motors": data.get("own_motors") or {}}, {}, None).values
     return ml, solid
 
 

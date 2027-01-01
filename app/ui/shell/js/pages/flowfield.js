@@ -32,6 +32,13 @@ import { SOURCE, bodyInputs, caseChange, portInputs, sourceLine, sourceState } f
 import { dragTableSheet } from "./flowfield_table.js";
 import { startTab } from "./flowfield_start.js";
 
+const MODELS = [["euler", "Inviscid"], ["laminar", "Laminar"], ["turbulent", "Turbulent"]];
+const MODEL_SAYS = {
+  euler: "Without friction: quick, and right for shocks and for most of the thrust.",
+  laminar: "With friction and heat conduction, without turbulence. A real motor's boundary layer is turbulent and thicker.",
+  turbulent: "With friction, heat conduction and turbulence (Spalart-Allmaras, with a wall law). For the steady flow only. Takes more time and memory for every cell.",
+};
+
 export function flowfieldPage(id, p) {
   const inputsHost = h("div.inputs-stack");
   const sheets = Object.fromEntries(p.tabs.map((t, k) => [t, h("div.sheet", { dataset: { tab: t }, hidden: k > 0 })]));
@@ -73,7 +80,7 @@ export function flowfieldPage(id, p) {
     }
     const contour = { conical: "Cone", bell: "Bell", tic: "Truncated ideal contour", moc: "Minimum-length contour" }[z.contour], from = { solid: "the solid motor's gas", liquid: "the liquid engine's gas", standalone: "the gas entered on the Nozzle page" }[z.source];
     const source = h("p.small", { id: "cfd-source" }, z.contour ? `${contour}, ${from}. ` : "There is no solved nozzle yet. ", h("a", { href: "#/nozzle" }, "Open the Nozzle page"));
-    const out = [list, source, choice("Region", "domain", [["nozzle_plume", "Nozzle and plume"], ["nozzle", "Nozzle alone"]]), choice("Flow", "start", [["steady", "Steady"], ["sudden", "Sudden start"]])];
+    const out = [list, source, choice("Region", "domain", [["nozzle_plume", "Nozzle and plume"], ["nozzle", "Nozzle alone"]]), choice("Flow", "start", [["steady", "Steady"], ["sudden", "Sudden start"]], { onChange: (v) => (v === "sudden" && S.inp.model === "turbulent" ? set({ start: v, model: "laminar" }, "Flow: Sudden start, laminar") : set({ start: v }, `Flow: ${v === "sudden" ? "Sudden start" : "Steady"}`)) })];
     if (S.inp.start === "sudden") out.push(number("Follow it for", "t_end_s", "time", { optional: true, auto: S.est && S.est.t_end_s ? S.est.t_end_s : undefined, min: 1e-7, max: 60, unit: "ms", says: "Time after the start at which the run ends; left empty: until the flow has settled" }),
       says("From ambient gas at rest, with chamber conditions at the inlet from the first instant. A real ignition is slower."));
     return card({ title: "Case", id: "card-cfd-case", body: out });
@@ -106,12 +113,12 @@ export function flowfieldPage(id, p) {
   }
 
   function solverCard() {
-    const c = S.page.choices, laminar = S.inp.model === "laminar";
+    const c = S.page.choices;
     const where = segmented({ label: "Worked out by", options: [["gpu", "Graphics card"], ["cpu", "Processor"]], value: byCard() ? "gpu" : "cpu", small: true, onChange: (v) => { S.where = v; renderEstimate(); renderInputs(); renderTopbar(); } });
     where.id = "in-cfd-where";
     return card({ title: "Solver", id: "card-cfd-solver", body: [
-      isCase("nozzle") ? choice("Model", "model", [["euler", "Inviscid"], ["laminar", "Laminar"]]) : null,
-      says(isCase("solid") ? "Inviscid and steady: friction in a port is small beside the momentum the entering gas takes up." : isCase("design") ? "Inviscid and steady: the drag table takes the friction from the drag build-up." : laminar ? "With friction and heat conduction, without turbulence. A real motor's boundary layer is turbulent and thicker." : "Without friction. Turbulent flow is not part of this version."),
+      isCase("nozzle") ? choice("Model", "model", MODELS, { onChange: (v) => (v === "turbulent" && S.inp.start === "sudden" ? set({ model: v, start: "steady" }, "Model: Turbulent, steady flow") : set({ model: v }, `Model: ${MODELS.find(([k]) => k === v)[1]}`)) }) : null,
+      says(isCase("solid") ? "Inviscid and steady: friction in a port is small beside the momentum the entering gas takes up." : isCase("design") ? "Inviscid and steady: the drag table takes the friction from the drag build-up." : MODEL_SAYS[S.inp.model]),
       S.inp.start === "steady" ? number("Most iterations", "max_iterations", "ratio", { units: ["1"], whole: true, sig: 7, min: 100, max: 200000, says: "A steady run ends here at the latest, as not converged" }) : null,
       S.inp.start === "steady" ? number("Residual falls by, powers of ten", "orders", "ratio", { units: ["1"], sig: 2, min: 4, max: 8, says: "The run has converged when the residual has fallen this far. It also ends when the residual no longer falls and thrust, Mach number and flow stand still" }) : null,
       h("div.field", h("span.field-label", "Worked out by"), where),
@@ -274,6 +281,7 @@ export function flowfieldPage(id, p) {
   async function showField(name = S.name) {
     const n = ++latest.field, v = S.page && S.page.results, t0 = performance.now();
     if (!v || S.live) return;
+    if (!S.page.choices.fields.some((f) => f.id === name)) S.name = name = "mach";                    // a quantity that only a turbulent flow has
     if (S.stamp !== S.page.solved_utc) {
       const { head, arrays } = await R.getBlock("/v1/cfd/mesh");
       if (n !== latest.field) return;
@@ -574,7 +582,11 @@ export function flowfieldPage(id, p) {
     renderField();
     renderRun();
     renderBadges(project.status);
-    if (S.page.results && !S.live) { if (S.tab === "Field") { await showField(); renderColours(); await renderAlong(S.page.results); renderPoint(); await renderLine(); } }
+    if (S.page.results && !S.live && S.tab === "Field") {
+      await showField();
+      if (!S.page.results || S.live) return;                                   // another project was opened, or a run began, while the field came: the redraw of that has the page now
+      renderColours(); await renderAlong(S.page.results); renderPoint(); await renderLine();
+    }
     if (S.tab === "Residuals") renderResiduals();
     if (S.tab === "Drag table") drag.render();
     if (S.tab === "Export") await renderExport();

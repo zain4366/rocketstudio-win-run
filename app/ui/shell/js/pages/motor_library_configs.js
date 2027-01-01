@@ -14,7 +14,7 @@ import { num } from "../format.js";
 import { refresh } from "../project.js";
 import { figure, classKpi, licencePill } from "./motor_library_browse.js";
 
-const PROJECT_SOLID = "project:solid";
+const OWN = { "project:solid": "This project's solid motor", "project:hybrid": "This project's hybrid motor", "project:liquid": "This project's liquid engine" };
 const clone = (x) => JSON.parse(JSON.stringify(x));
 
 export function configsTab(ctx) {
@@ -41,13 +41,13 @@ export function configsTab(ctx) {
   }
 
   function motorName(inputs, key) {
-    if (key === PROJECT_SOLID) return "This project's solid motor";
+    if (OWN[key]) return OWN[key];
     const m = (inputs.motors || {})[key];
     return m ? `${m.designation}${m.manufacturer ? ` (${m.manufacturer})` : ""}` : key;
   }
 
   function delayControl(inputs, ci, si, mi, mount) {
-    const m = mount.motor === PROJECT_SOLID ? { delays: "P" } : (inputs.motors || {})[mount.motor] || {};
+    const m = OWN[mount.motor] ? { delays: "P" } : (inputs.motors || {})[mount.motor] || {};
     const listed = String(m.delays || "").split(/[-,/]/).map((x) => x.trim()).filter((x) => x && !Number.isNaN(Number(x)));
     const opts = [["", "not set"], ["plugged", "plugged (no ejection charge)"], ...listed.map((x) => [x, `${x} s`])];
     const cur = mount.ejection_delay === null || mount.ejection_delay === undefined ? "" : String(mount.ejection_delay);
