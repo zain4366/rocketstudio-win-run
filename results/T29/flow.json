@@ -1,0 +1,409 @@
+{
+ "source": "github-windows",
+ "code_hash": "8a9785fd89c4f07194b33df742c9cb189c11717eec0c491b550fad814ca12abc",
+ "date": "2027-01-01T17:24:55",
+ "prandtl_meyer": {
+  "solver": "webgpu",
+  "adapter": "microsoft microsoft-basic-render-driver D3D12 driver version 10.0.26100.33648",
+  "rows": [
+   {
+    "mach": 2.0,
+    "angle_deg": 10.0,
+    "gamma": 1.4,
+    "wall_p_ratio": 0.548024515823719,
+    "wall_mach": 2.3816221558760358,
+    "fan_error": 0.012389552949964936,
+    "verdict": "converged",
+    "iterations": 800
+   },
+   {
+    "mach": 3.0,
+    "angle_deg": 15.0,
+    "gamma": 1.4,
+    "wall_p_ratio": 0.268631737670988,
+    "wall_mach": 3.8939696836508655,
+    "fan_error": 0.010381833743758395,
+    "verdict": "converged",
+    "iterations": 900
+   }
+  ]
+ },
+ "adapter": "microsoft microsoft-basic-render-driver D3D12 driver version 10.0.26100.33648",
+ "cones": {
+  "solver": "webgpu",
+  "adapter": "microsoft microsoft-basic-render-driver D3D12 driver version 10.0.26100.33648",
+  "rows": [
+   {
+    "mach": 2.0,
+    "half_angle_deg": 10.0,
+    "gamma": 1.4,
+    "surface_p_ratio": 1.2922315474539456,
+    "shock_angle_deg": 31.442270040852538,
+    "cells": 5984,
+    "verdict": "floor",
+    "iterations": 6300
+   },
+   {
+    "mach": 2.0,
+    "half_angle_deg": 20.0,
+    "gamma": 1.4,
+    "surface_p_ratio": 1.9083099292500065,
+    "shock_angle_deg": 37.818132471645356,
+    "cells": 6012,
+    "verdict": "converged",
+    "iterations": 1500
+   },
+   {
+    "mach": 3.0,
+    "half_angle_deg": 15.0,
+    "gamma": 1.4,
+    "surface_p_ratio": 2.0849262428340993,
+    "shock_angle_deg": 25.31237917044571,
+    "cells": 5985,
+    "verdict": "converged",
+    "iterations": 1100
+   }
+  ]
+ },
+ "culick": {
+  "solver": "webgpu",
+  "adapter": "microsoft microsoft-basic-render-driver D3D12 driver version 10.0.26100.33648",
+  "axial_error": 0.0029423603594782802,
+  "radial_error": 0.007216269068405768,
+  "pressure_drop_error": 0.0013387579758550316,
+  "length_over_radius": 6.0,
+  "centre_mach": 0.09205035778343576,
+  "station_over_radius": 5.049999999999994,
+  "injection_mach": 0.005,
+  "verdict": "not_converged",
+  "iterations": 20000
+ },
+ "ogives": {
+  "solver": "webgpu",
+  "adapter": "microsoft microsoft-basic-render-driver D3D12 driver version 10.0.26100.33648",
+  "rows": [
+   {
+    "calibres": 3.0,
+    "mach": 1.5,
+    "gamma": 1.4,
+    "cd": 0.10609562804266479,
+    "cd_exact_method": 0.1051864364867488,
+    "cells": 5984,
+    "verdict": "floor",
+    "iterations": 7200
+   },
+   {
+    "calibres": 3.0,
+    "mach": 2.0,
+    "gamma": 1.4,
+    "cd": 0.09893071295539363,
+    "cd_exact_method": 0.09855154210463081,
+    "cells": 6014,
+    "verdict": "floor",
+    "iterations": 6600
+   },
+   {
+    "calibres": 3.0,
+    "mach": 3.0,
+    "gamma": 1.4,
+    "cd": 0.08969808849476528,
+    "cd_exact_method": 0.08991083358886345,
+    "cells": 6014,
+    "verdict": "floor",
+    "iterations": 6500
+   },
+   {
+    "calibres": 5.0,
+    "mach": 2.0,
+    "gamma": 1.4,
+    "cd": 0.040181119706642676,
+    "cd_exact_method": 0.03961894843755947,
+    "cells": 6016,
+    "verdict": "floor",
+    "iterations": 6500
+   },
+   {
+    "calibres": 5.0,
+    "mach": 3.0,
+    "gamma": 1.4,
+    "cd": 0.03688156117120125,
+    "cd_exact_method": 0.036651217685173654,
+    "cells": 6000,
+    "verdict": "floor",
+    "iterations": 6200
+   }
+  ]
+ },
+ "subsonic": {
+  "solver": "webgpu",
+  "adapter": "microsoft microsoft-basic-render-driver D3D12 driver version 10.0.26100.33648",
+  "calibres": 3.0,
+  "mach": 0.6,
+  "gamma": 1.4,
+  "cd": 0.008508188633629121,
+  "cells": 5984,
+  "verdict": "floor",
+  "iterations": 27200
+ },
+ "f32_f64": {
+  "solver": "webgpu",
+  "adapter": "microsoft microsoft-basic-render-driver D3D12 driver version 10.0.26100.33648",
+  "rows": [
+   {
+    "case": "port",
+    "iterations": 200,
+    "largest": 7.310243910430003e-06
+   },
+   {
+    "case": "body_supersonic",
+    "iterations": 200,
+    "largest": 5.499000251152353e-06
+   },
+   {
+    "case": "body_subsonic",
+    "iterations": 200,
+    "largest": 1.6568097087610312e-06
+   }
+  ]
+ },
+ "rockets": {
+  "solver": "webgpu",
+  "adapter": "microsoft microsoft-basic-render-driver D3D12 driver version 10.0.26100.33648",
+  "rows": [
+   {
+    "rocket": "l1-generic-h",
+    "mach": 0.6,
+    "status": "solved",
+    "verdict": "floor",
+    "iterations": 19200,
+    "cells": 5994,
+    "mass_balance": -2.9402608792139517e-08,
+    "cd": 0.005886608319689357,
+    "cd_build_up": 4.914962817827139e-05,
+    "cd_steps": 0
+   },
+   {
+    "rocket": "l1-generic-h",
+    "mach": 1.3,
+    "status": "solved",
+    "verdict": "floor",
+    "iterations": 7700,
+    "cells": 6004,
+    "mass_balance": 3.6527809781361498e-06,
+    "cd": 0.04955709734465026,
+    "cd_build_up": 0.08654550017840433,
+    "cd_steps": 0
+   },
+   {
+    "rocket": "l1-generic-h",
+    "mach": 2.0,
+    "status": "solved",
+    "verdict": "floor",
+    "iterations": 6700,
+    "cells": 5984,
+    "mass_balance": 4.2695886790511395e-06,
+    "cd": 0.04501169834765384,
+    "cd_build_up": 0.053596640726488266,
+    "cd_steps": 0
+   },
+   {
+    "rocket": "l3-generic-m",
+    "mach": 0.6,
+    "status": "solved",
+    "verdict": "floor",
+    "iterations": 19200,
+    "cells": 6012,
+    "mass_balance": -2.3421017136815436e-07,
+    "cd": 0.005837667254866718,
+    "cd_build_up": 3.961472128166159e-05,
+    "cd_steps": 0
+   },
+   {
+    "rocket": "l3-generic-m",
+    "mach": 1.3,
+    "status": "solved",
+    "verdict": "floor",
+    "iterations": 8000,
+    "cells": 6012,
+    "mass_balance": 3.581985378309227e-06,
+    "cd": 0.0473084596999446,
+    "cd_build_up": 0.08401173491997539,
+    "cd_steps": 0
+   },
+   {
+    "rocket": "l3-generic-m",
+    "mach": 2.0,
+    "status": "solved",
+    "verdict": "floor",
+    "iterations": 6500,
+    "cells": 6016,
+    "mass_balance": 3.880526688204711e-06,
+    "cd": 0.04308762637682988,
+    "cd_build_up": 0.05182710943484162,
+    "cd_steps": 0
+   },
+   {
+    "rocket": "knsb-dual-deploy",
+    "mach": 0.6,
+    "status": "solved",
+    "verdict": "floor",
+    "iterations": 16600,
+    "cells": 6012,
+    "mass_balance": -2.3344234290068044e-07,
+    "cd": 0.006186625195970892,
+    "cd_build_up": 3.312773421649491e-05,
+    "cd_steps": 0
+   },
+   {
+    "rocket": "knsb-dual-deploy",
+    "mach": 1.3,
+    "status": "solved",
+    "verdict": "floor",
+    "iterations": 8100,
+    "cells": 5994,
+    "mass_balance": 2.5529626106468584e-06,
+    "cd": 0.045944627973015184,
+    "cd_build_up": 0.08201156906141983,
+    "cd_steps": 0
+   },
+   {
+    "rocket": "knsb-dual-deploy",
+    "mach": 2.0,
+    "status": "solved",
+    "verdict": "floor",
+    "iterations": 6500,
+    "cells": 6006,
+    "mass_balance": 3.6273174881529258e-06,
+    "cd": 0.04175521309612008,
+    "cd_build_up": 0.05043562749519426,
+    "cd_steps": 0
+   },
+   {
+    "rocket": "rocketpy-valetudo",
+    "mach": 0.6,
+    "status": "solved",
+    "verdict": "floor",
+    "iterations": 17600,
+    "cells": 6004,
+    "mass_balance": -5.90144434653439e-07,
+    "cd": 0.009244841954003633,
+    "cd_build_up": 0.0006570802766682762,
+    "cd_steps": 0
+   },
+   {
+    "rocket": "rocketpy-valetudo",
+    "mach": 1.3,
+    "status": "solved",
+    "verdict": "floor",
+    "iterations": 7900,
+    "cells": 6004,
+    "mass_balance": 3.175039662295376e-06,
+    "cd": 0.09060760145134583,
+    "cd_build_up": 0.13269979715774716,
+    "cd_steps": 0
+   },
+   {
+    "rocket": "rocketpy-valetudo",
+    "mach": 2.0,
+    "status": "solved",
+    "verdict": "floor",
+    "iterations": 7000,
+    "cells": 5984,
+    "mass_balance": 3.5428195690467845e-06,
+    "cd": 0.08112715912817393,
+    "cd_build_up": 0.0869506390320989,
+    "cd_steps": 0
+   }
+  ]
+ },
+ "memory": {
+  "solver": "webgpu",
+  "adapter": "microsoft microsoft-basic-render-driver D3D12 driver version 10.0.26100.33648",
+  "rows": [
+   {
+    "case": "port, coarse",
+    "estimated_bytes": 4514448,
+    "allocated_bytes": 4514192
+   },
+   {
+    "case": "port, fine",
+    "estimated_bytes": 36008720,
+    "allocated_bytes": 36008464
+   },
+   {
+    "case": "body, draft",
+    "estimated_bytes": 793792,
+    "allocated_bytes": 793520
+   },
+   {
+    "case": "body, medium",
+    "estimated_bytes": 12977552,
+    "allocated_bytes": 12977296
+   }
+  ]
+ },
+ "sweep": {
+  "solver": "webgpu",
+  "adapter": "microsoft microsoft-basic-render-driver D3D12 driver version 10.0.26100.33648",
+  "cells": 5984,
+  "rows": [
+   {
+    "mach": 0.5,
+    "cd_sweep": 0.009143407674717973,
+    "verdict": "floor",
+    "iterations": 22200,
+    "cd_alone": 0.009143407674717973,
+    "verdict_alone": "floor",
+    "iterations_alone": 22200
+   },
+   {
+    "mach": 0.8,
+    "cd_sweep": 0.008340104222033871,
+    "verdict": "floor",
+    "iterations": 21400,
+    "cd_alone": 0.008340757787851844,
+    "verdict_alone": "floor",
+    "iterations_alone": 32200
+   },
+   {
+    "mach": 1.2,
+    "cd_sweep": 0.11026832143457434,
+    "verdict": "floor",
+    "iterations": 10200,
+    "cd_alone": 0.11025628881814828,
+    "verdict_alone": "floor",
+    "iterations_alone": 8900
+   },
+   {
+    "mach": 1.6,
+    "cd_sweep": 0.10476889841938379,
+    "verdict": "converged",
+    "iterations": 1800,
+    "cd_alone": 0.10476079490788175,
+    "verdict_alone": "floor",
+    "iterations_alone": 6800
+   },
+   {
+    "mach": 2.2,
+    "cd_sweep": 0.09696492808944658,
+    "verdict": "converged",
+    "iterations": 1100,
+    "cd_alone": 0.09696333115765415,
+    "verdict_alone": "floor",
+    "iterations_alone": 6200
+   }
+  ]
+ },
+ "ci": {
+  "run_id": "53172552629",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "6ced9145195da19935679e92798870565379719f",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
