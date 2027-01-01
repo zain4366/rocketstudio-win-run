@@ -119,3 +119,39 @@ def test_a_worker_that_a_plugin_brought_down_comes_back(tmp_path, up):
     for i in range(4):
         assert got.runs[i]["ok"] == (x[i] >= below)
         assert x[i] >= below or got.runs[i]["error"].startswith("plugin leaves.py ended the process in drag")
+
+
+SLOW_TO_END = '''
+import json, sys, time
+from pathlib import Path
+from rocketstudio.api.engines import PROTO
+from rocketstudio.plugins.guard import EXIT, MARKER
+say = lambda d: print(PROTO + json.dumps(d), flush=True)
+say({"type": "ready", "info": {}})
+for line in sys.stdin:
+    r = json.loads(line[len(PROTO):])
+    if r["args"]["index"] == 0:
+        (Path(r["args"]["plugins"]["marker"]) / MARKER).write_text(json.dumps({"plugin": "slow.py", "hook": "drag", "since": time.time() - 2.0, "limit_s": 1.0}))
+        say({"id": r["id"], "ok": False, "error": {"code": "PLUGIN_TIMEOUT", "message": "plugin slow.py took more than 1 s in one call of drag; the flight was stopped"}})
+        time.sleep(0.5)
+        sys.exit(EXIT)
+    say({"id": r["id"], "ok": True, "result": {"index": r["args"]["index"], "ok": True}})
+'''
+
+
+def test_the_run_after_a_hang_is_not_given_to_the_worker_that_is_ending(tmp_path):
+    """The worker says that a plugin ran over its time and then ends. What is asked in between went to a process that was about to end, and was blamed on the plugin."""
+    import sys
+
+    from rocketstudio.api import paths
+    from rocketstudio.api.engines import EngineError, EngineProcess
+    w = process._Armed(EngineProcess("slow", [sys.executable, "-c", SLOW_TO_END], env=paths.worker_env(), max_restarts=1000), {}, str(tmp_path))
+    w.process.start()
+    try:
+        for again in range(2):
+            with pytest.raises(EngineError) as e:
+                w.request("mc_run", {"index": 0}, timeout=30.0)
+            assert e.value.code == "PLUGIN_TIMEOUT", again
+            assert w.request("mc_run", {"index": 1}, timeout=30.0) == {"index": 1, "ok": True}
+    finally:
+        w.process.stop()

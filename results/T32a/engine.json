@@ -2003,12 +2003,12 @@
  },
  "plugins": {
   "app_workers_never_load": true,
-  "code": "4f51e74755d1e2d230680055a6537b1c945006d31f29a229d30ec7457a3779ec",
+  "code": "3f26f4ac08d4093f5e6aba71c7c99906ebe358c7829be7366f43902baf50e790",
   "differs_from_without": true,
   "digests": {
-   "1": "c062bbcd227c2d6f41f1e2264cfb59586e4e91b2957937263bbc975b49fb081b",
-   "3": "c062bbcd227c2d6f41f1e2264cfb59586e4e91b2957937263bbc975b49fb081b",
-   "again": "c062bbcd227c2d6f41f1e2264cfb59586e4e91b2957937263bbc975b49fb081b"
+   "1": "1955c21c5ae5d9524ef75e86d4d7a78ad01fb23b0a173d078de320a5891b813f",
+   "3": "1955c21c5ae5d9524ef75e86d4d7a78ad01fb23b0a173d078de320a5891b813f",
+   "again": "1955c21c5ae5d9524ef75e86d4d7a78ad01fb23b0a173d078de320a5891b813f"
   },
   "files_thrown_away": true,
   "hang_named": true,
@@ -2018,6 +2018,10 @@
   "network_named_says": "plugin sometimes.py, drag: a plugin may not connect to anything (socket.getaddrinfo ('127.0.0.1', 9, 0, 1, 0))",
   "ok": 12,
   "others_go_on": true,
+  "others_said": {
+   "hang_named": {},
+   "network_named": {}
+  },
   "random_plugin_repeats": true,
   "refused": {
    "changed": "PLUGIN_CHANGED",
@@ -2025,7 +2029,7 @@
    "off": "PLUGINS_OFF"
   },
   "runs": 12,
-  "seconds": 43.9,
+  "seconds": 43.8,
   "source": "cloud",
   "unchanged": [
    {

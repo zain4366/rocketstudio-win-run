@@ -41,6 +41,16 @@ def stale(eng: dict) -> list[str]:
     return [n for n in PARTS if (eng.get(n) or {}).get("code") != digest([*module(n).FILES, f"tools/t32a/{n}.py"])]
 
 
+def _stored(names) -> str:
+    """Whether the stored results of the examples that moved were made again (QA-01: on Windows only, with the reason in them)."""
+    docs = {e: json.loads((ROOT / "examples" / "goldens" / f"{e}.json").read_text(encoding="utf-8")) for e in names}
+    left = [e for e, d in docs.items() if "RocketPy 1.14.0" not in (d.get("replaced") or {}).get("reason", "")]
+    if left:
+        return f"The stored results of {', '.join(left)} (examples/goldens) are made on Windows only, so they wait for a run there."
+    runs = sorted({str((d.get("ci") or {}).get("run_id")) for d in docs.values()})
+    return f"The stored results of these {len(docs)} (examples/goldens) were made again on a Windows machine of GitHub (run {', '.join(runs)}), with the reason in each file; the other four are as they were."
+
+
 def report() -> int:
     import verify_T32a as V
     eng, ui, ch = V.load("engine.json"), V.load("ui.json"), V.load("changes.json") or {}
@@ -66,7 +76,7 @@ def report() -> int:
         a, mass, _ = x["summary"]["flight.summary.landing_distance_m"]
         lines.append(f"| {e} | {cell('apogee_agl_m', 1)} | {cell('landing_distance_m', 1)} | {mass - a:+.1f} | {cell('max_speed_m_s', 2)} | {cell('rail_exit_speed_m_s', 2)} |")
     lines += ["", "In five of them nearly the whole change is the mass terms: 1.13.0 took the moments of a burning motor about a point on the wrong side of the dry centre of gravity. In rocketpy-valetudo it is the tip-off at the end of the rail.",
-              "The stored results of these six (examples/goldens) are made on Windows only, so they wait for a run there; the other four are as stored."]
+              _stored(rows)]
     (OUT / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     print("\n".join(lines[6:]))
     return 0

@@ -81,7 +81,10 @@ class _Armed:
             return self.process.request(op, {**args, "plugins": self.cfg}, timeout=timeout)
         except EngineError as exc:
             said = _gone(exc, self.marker)
-            if said is not exc:                                        # read once: the next worker may go away before it has written its own
+            over = exc.code == "PLUGIN_TIMEOUT"                        # the worker said so itself, and is about to end: the next run must not reach it
+            if over:
+                self.process.interrupt()
+            if over or said is not exc:                                # read once: the next worker may go away before it has written its own
                 with contextlib.suppress(OSError):
                     (Path(self.marker) / MARKER).unlink()
             raise said from None

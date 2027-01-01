@@ -56,6 +56,7 @@ MINUTES = {"timing": 40, "engine": 60, "upstream": 40}
 DAWN = "webgpu@0.6.2"
 T28_FLOWS = ("sod", "nozzle_q1d", "normal_shock", "wedge", "conical15", "as_t4", "f32_f64", "couette", "flat_plate", "pipe", "plumes", "sudden_start", "memory", "time_estimate", "engines")
 T29_FLOWS = ("prandtl_meyer", "cones", "culick", "ogives", "subsonic", "f32_f64", "sweep", "memory", "rockets")          # all but "ports" and "time_estimate", which have a machine of their own
+BEFORE_T32A = "2adb58ce51c7e7487e6aff45e528fc2f1ce98a5b"          # t32/run-10 of the public repository: the engine, data and examples of the last commit before T32a
 T32A_PARTS = ("drag", "own_engines", "rocketpy", "burn_rates", "bench", "plugins", "tank", "turbulence", "igniter", "ork", "unchanged", "api")
 WEBGPU = "--enable-unsafe-webgpu --ignore-gpu-blocklist"
 
@@ -219,6 +220,10 @@ def measure(j: C.Job, tasks: list[str]) -> None:
                     shutil.copyfile(f, new / f.name)
             j.python("T32_goldens", ["tools/t32/goldens.py", "compare"], 15, ("pip", "T32_replace"))
         if t == "32a":          # every part but signing and mac, which use Linux tools; then the signing step with Windows' own signtool
+            old = j.work / "old"          # the code from before T32a on this same machine: "as before, bit for bit" can only be judged within one machine
+            j.run("T32a_old", ["git", "fetch", "--depth", "1", "origin", BEFORE_T32A], 5)
+            j.run("T32a_old_tree", ["git", "worktree", "add", "--detach", old, BEFORE_T32A], 5, ("T32a_old",))
+            j.python("T32a_before", ["tools/t32a/before.py", old], 20, ("pip", "T32a_old_tree"), env=dawn(j))
             j.python("T32a_engine", ["tools/run_T32a.py", *T32A_PARTS], 30, env=dawn(j) | {"ROCKET_OR_JAR": str(openrocket(j))})
             j.python("T32a_signing", ["tools/t32a/signing_windows.py"], 5)
         if t == "30a":          # real-time streams: the pace and the serial ports are measured alone, after the rest

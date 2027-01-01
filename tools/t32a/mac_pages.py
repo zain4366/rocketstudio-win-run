@@ -67,7 +67,7 @@ def pages(engine: str | None, browser: str) -> int:
     with tempfile.TemporaryDirectory(prefix="t32a_mac_", ignore_cleanup_errors=True) as user:
         (Path(user) / "online_data.json").write_text('{"enabled": false, "by": "t32a"}', encoding="utf-8")
         env = {**os.environ, "ROCKETSTUDIO_USER_DATA": user, "ROCKETSTUDIO_EXPORT_DIR": str(Path(user) / "exports")}
-        argv, cwd = ([engine], user) if engine else ([sys.executable, "-u", "-m", "rocketstudio.api"], str(ROOT / "engine"))
+        argv, cwd = ([str(Path(engine).resolve())], user) if engine else ([sys.executable, "-u", "-m", "rocketstudio.api"], str(ROOT / "engine"))
         log = Path(user) / "engine.log"
         with open(log, "wb") as f:
             p = subprocess.Popen(argv, cwd=cwd, stdin=subprocess.DEVNULL, stdout=f, stderr=subprocess.STDOUT, env=env if engine else {**env, "PYTHONPATH": str(ROOT / "engine")})

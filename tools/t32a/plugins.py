@@ -123,14 +123,15 @@ def measure() -> dict:
                 out["refused"][why] = exc.code
         # one that hangs, one that reaches out: in one run each, which is named, and the others go on
         which, below = _threshold()
-        go_on = []
+        go_on, out["others_said"] = [], {}
         for key, what, code, says in (("hang_named", "hangs", "while True: pass", "took more than"), ("network_named", "connects", "import socket; socket.create_connection(('127.0.0.1', 9))", "connect")):
             s = _store(tmp / key, {"sometimes.py": SOMETIMES.format(what=what, below=below, code=code)}, limit_s=1.0)
             got = _fly(s, _with(plain, [ref(s, "sometimes.py")]), 3)
             e = got[which]["error"] or ""
             out[key] = not got[which]["ok"] and "sometimes.py" in e and says in e
             out[key + "_says"] = e
-            go_on.append(all(got[i]["ok"] for i in range(RUNS) if i != which) and len(got) == RUNS)
+            out["others_said"][key] = {str(i): got[i]["error"] if i in got else "no result" for i in range(RUNS) if i != which and not (i in got and got[i]["ok"])}
+            go_on.append(all(i in got and got[i]["ok"] for i in range(RUNS) if i != which) and len(got) == RUNS)
         out["others_go_on"] = all(go_on)
         # the standing workers' code, which a Monte Carlo without plugins flies on
         r = serial(case, [0])[0]
