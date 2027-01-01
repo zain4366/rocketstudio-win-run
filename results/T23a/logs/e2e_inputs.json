@@ -1,0 +1,50 @@
+{
+ "code_hash": "a18f960c4dffe600e69fed593f83a1597d40c291f3caaaa7f128833b265a0f7e",
+ "example": "l1-generic-h",
+ "motors": 75,
+ "weather": {
+  "calm": "gfs_20270101T1816_39.5000_-8.3000",
+  "windy": "gfs_20270101T1916_39.5000_-8.3000",
+  "old": "gfs_20261231T2216_39.5000_-8.3000"
+ },
+ "log": "build/T23a_e2e/flight.csv",
+ "drag_factor": 1.12,
+ "measured_m": 711.0984000000001,
+ "photo": "build/T23a_e2e/pad.jpg",
+ "photo_px": [
+  3200,
+  2400
+ ],
+ "field_m": [
+  [
+   -900.0,
+   -900.0
+  ],
+  [
+   900.0,
+   -900.0
+  ],
+  [
+   900.0,
+   900.0
+  ],
+  [
+   -900.0,
+   900.0
+  ]
+ ],
+ "ceiling_m": 1200.0,
+ "stability_max_cal": 3.5,
+ "ci": {
+  "run_id": "53172552629",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "6ced9145195da19935679e92798870565379719f",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}

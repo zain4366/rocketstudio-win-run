@@ -1,0 +1,15 @@
+launch_T6 e2e: app pid 7540, CDP port 9333
+18:16:22 -- finder
+18:16:52 -- delay
+18:17:21 -- logbook
+18:18:11 -- gonogo
+18:18:41 -- units
+18:18:56 -- switches
+18:19:11 -- contrast
+18:19:18 contrast dark: 574 texts, worst text 5.21 (motor-library/Finder: button.seg "Full"), worst line 3.41
+18:19:24 contrast light: 574 texts, worst text 5.17 (motor-library/Finder: button.seg "Full"), worst line 3.33
+18:19:30 contrast hc-dark: 574 texts, worst text 8.00 (motor-library/Finder: button.seg "Full"), worst line 19.80
+18:19:36 contrast hc-light: 574 texts, worst text 8.23 (motor-library/Finder: button.seg "Full"), worst line 21.00
+18:19:37 -- keyboard
+18:19:53 e2e_T23a: 32 assertions, 0 failed; features failed: none; 0 console errors
+launch_T6 e2e: node exit 0, 19 app processes seen
