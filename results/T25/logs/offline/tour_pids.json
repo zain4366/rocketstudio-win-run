@@ -1,0 +1,123 @@
+{
+ "root_pid": 8384,
+ "start_epoch_ms": 1798778925787,
+ "pids": [
+  {
+   "pid": 8876,
+   "name": "conhost.exe",
+   "type": ""
+  },
+  {
+   "pid": 4212,
+   "name": "conhost.exe",
+   "type": ""
+  },
+  {
+   "pid": 4432,
+   "name": "msedgewebview2.exe",
+   "type": "utility:network.mojom.NetworkService"
+  },
+  {
+   "pid": 6648,
+   "name": "msedgewebview2.exe",
+   "type": "crashpad-handler"
+  },
+  {
+   "pid": 8384,
+   "name": "rocketstudio.exe",
+   "type": ""
+  },
+  {
+   "pid": 8232,
+   "name": "rocketstudio-sidecar.exe",
+   "type": ""
+  },
+  {
+   "pid": 5236,
+   "name": "rocketstudio-sidecar.exe",
+   "type": ""
+  },
+  {
+   "pid": 6460,
+   "name": "conhost.exe",
+   "type": ""
+  },
+  {
+   "pid": 6968,
+   "name": "conhost.exe",
+   "type": ""
+  },
+  {
+   "pid": 3420,
+   "name": "rocketstudio-sidecar.exe",
+   "type": ""
+  },
+  {
+   "pid": 7748,
+   "name": "conhost.exe",
+   "type": ""
+  },
+  {
+   "pid": 3860,
+   "name": "conhost.exe",
+   "type": ""
+  },
+  {
+   "pid": 8044,
+   "name": "rocketstudio-sidecar.exe",
+   "type": ""
+  },
+  {
+   "pid": 8104,
+   "name": "conhost.exe",
+   "type": ""
+  },
+  {
+   "pid": 4144,
+   "name": "msedgewebview2.exe",
+   "type": "gpu-process"
+  },
+  {
+   "pid": 3152,
+   "name": "msedgewebview2.exe",
+   "type": "renderer"
+  },
+  {
+   "pid": 3484,
+   "name": "rocketstudio-sidecar.exe",
+   "type": ""
+  },
+  {
+   "pid": 5296,
+   "name": "rocketstudio-sidecar.exe",
+   "type": ""
+  },
+  {
+   "pid": 6164,
+   "name": "msedgewebview2.exe",
+   "type": "utility:storage.mojom.StorageService"
+  },
+  {
+   "pid": 8448,
+   "name": "msedgewebview2.exe",
+   "type": "browser"
+  },
+  {
+   "pid": 1184,
+   "name": "rocketstudio-sidecar.exe",
+   "type": ""
+  }
+ ],
+ "ci": {
+  "run_id": "53089092555",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "d8e93e928bf3e4dceefcff7f239dede9b85fa675",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "Intel64 Family 6 Model 106 Stepping 6, GenuineIntel",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}

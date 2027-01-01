@@ -1,0 +1,107 @@
+{
+ "written_ms": 1798779014194.823,
+ "app": {
+  "name_status": "codename; product name chosen at G1 (ADR-005)",
+  "version": "1.0.0"
+ },
+ "sidecar": {
+  "pid": 1184,
+  "started_ms": 1798778926178.1394,
+  "frozen": true,
+  "executable": "D:\\a\\_temp\\w\\install\\sidecar\\rocketstudio-sidecar.exe",
+  "parent_pid": 8384,
+  "in_job": true,
+  "shell_t0_ms": 1798778925868.0,
+  "log_dir": "C:\\Users\\runneradmin\\AppData\\Local\\dev.rocketstudio.desktop\\logs"
+ },
+ "tour": {
+  "kind": "t25",
+  "errors": [],
+  "steps": [
+   [
+    1798778943015,
+    "example solved: done"
+   ],
+   [
+    1798778967828,
+    "bench: finished, 1939 lines, on_time"
+   ],
+   [
+    1798778974075,
+    "flight with 1 plugin(s): done, 5 tries refused"
+   ],
+   [
+    1798778974081,
+    "agent server on: true"
+   ],
+   [
+    1798778989720,
+    "settings and certification shown"
+   ],
+   [
+    1798779014188,
+    "done"
+   ]
+  ],
+  "pages": [
+   "home",
+   "propellants",
+   "liquid",
+   "solid",
+   "hybrid",
+   "nozzle",
+   "test-data",
+   "motor-library",
+   "designer",
+   "aero",
+   "structures",
+   "flight",
+   "monte-carlo",
+   "optimize",
+   "bench",
+   "simple",
+   "certification",
+   "go-no-go",
+   "flight-card",
+   "logbook",
+   "flowfield",
+   "reports",
+   "explorer",
+   "settings",
+   "help",
+   "diagnostics"
+  ],
+  "refused": [
+   "connect to anything",
+   "connect to anything",
+   "connect to anything",
+   "connect to anything",
+   "start a program"
+  ],
+  "agent_on": true,
+  "html": true,
+  "review": true,
+  "bench": {
+   "state": "finished",
+   "lines": 1939,
+   "events": [
+    "on_time"
+   ]
+  },
+  "external": [],
+  "net_requests": 0,
+  "duration_s": 79.6873
+ },
+ "ci": {
+  "run_id": "53089092555",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "d8e93e928bf3e4dceefcff7f239dede9b85fa675",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "Intel64 Family 6 Model 106 Stepping 6, GenuineIntel",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
