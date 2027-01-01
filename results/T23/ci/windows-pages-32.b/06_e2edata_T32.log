@@ -1,0 +1,13 @@
+solid done 
+thermo has no inputs ('/v1/project/solve', 409, {'code': 'NO_INPUTS', 'message': "the project has no inputs for 'thermo'"
+liquid done 
+hybrid done 
+nozzle has no inputs ('/v1/project/solve', 409, {'code': 'NO_INPUTS', 'message': "the project has no inputs for 'nozzle'"
+motor_library done 
+design done 
+aero done 
+recovery done 
+flight done 
+structures done 
+{'solid': 'solved', 'hybrid': 'solved', 'liquid': 'solved', 'motor_library': 'solved', 'design': 'solved', 'aero': 'solved', 'environment': 'solved', 'recovery': 'solved', 'flight': 'solved', 'mc': 'solved', 'structures': 'solved', 'opt': 'solved'}
+e2e_inputs.json: 3.8 MB in 89 s
