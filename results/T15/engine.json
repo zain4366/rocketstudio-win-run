@@ -1,0 +1,838 @@
+{
+ "source": "github-windows",
+ "date": "2027-01-01T17:23:22",
+ "code_hash": "496eab074a71a18264cc94cc1c3cb0e1c3d9df39e1513c9bc1e2a841120e1fd6",
+ "rebuilt": {
+  "rocketpy_version": "1.14.0",
+  "rows": [
+   {
+    "case": "V-FLT-21",
+    "name": "Calisto (RocketPy example rocket)",
+    "run_s": 1.3843732000000273,
+    "ours": {
+     "apogee_agl_m": 3314.2000528928065,
+     "max_speed_m_s": 285.81585845084476,
+     "apogee_t_s": 25.917449363866524,
+     "liftoff_mass_kg": 19.196911961392022,
+     "static_margin_t0_cal": 2.193923594055438
+    },
+    "rocketpy_own": {
+     "apogee_agl_m": 3313.7832229153773,
+     "max_speed_m_s": 285.7923526684214,
+     "apogee_time_s": 25.91674400805696,
+     "static_margin_t0_cal": 2.19392359405544
+    },
+    "apogee_rel": 0.00012578673660579298,
+    "max_speed_rel": 8.224776556775559e-05,
+    "warnings": []
+   },
+   {
+    "case": "V-FLT-01",
+    "name": "Bella Lui (EPFL Rocket Team, 2020)",
+    "run_s": 0.5299190999999723,
+    "ours": {
+     "apogee_agl_m": 460.4803789412433,
+     "max_speed_m_s": 86.1994759955371,
+     "apogee_t_s": 10.606087365405978,
+     "liftoff_mass_kg": 19.05077224311505,
+     "static_margin_t0_cal": 2.7769661655845366
+    },
+    "rocketpy_own": {
+     "apogee_agl_m": 460.35082841083215,
+     "max_speed_m_s": 86.18480155474782,
+     "apogee_time_s": 10.604667593043454,
+     "static_margin_t0_cal": 2.7769661655845366
+    },
+    "apogee_rel": 0.0002814169594489435,
+    "max_speed_rel": 0.00017026715296153405,
+    "warnings": []
+   }
+  ],
+  "measured": {
+   "case": "V-FLT-01",
+   "measured_m": 458.97,
+   "ours_m": 460.4803789412433,
+   "rocketpy_own_m": 460.35082841083215,
+   "rel": 0.0032908010136682986
+  }
+ },
+ "adapter": {
+  "rows": [
+   {
+    "name": "Calisto (RocketPy example rocket) (rebuilt)",
+    "mass_rel": 0.0,
+    "cg_diff_m": 0.0,
+    "i11_rel": 0.0,
+    "drag_max_abs": 1.1102230246251565e-16,
+    "drag_points": 402,
+    "wind_max_abs": 1.2926762403409727e-16,
+    "cds_max_rel": 0.0,
+    "parachutes": 2
+   },
+   {
+    "name": "Bella Lui (EPFL Rocket Team, 2020) (rebuilt)",
+    "mass_rel": 0.0,
+    "cg_diff_m": 0.0,
+    "i11_rel": 4.814475293082388e-16,
+    "drag_max_abs": 0.0,
+    "drag_points": 4,
+    "wind_max_abs": 0.0,
+    "cds_max_rel": 0.0,
+    "parachutes": 1
+   },
+   {
+    "name": "T14 dual-deployment rocket",
+    "mass_rel": 0.0,
+    "cg_diff_m": 2.220446049250313e-16,
+    "i11_rel": 4.564578312505047e-16,
+    "drag_max_abs": 2.220446049250313e-16,
+    "drag_points": 82,
+    "wind_max_abs": 0.0,
+    "cds_max_rel": 0.0,
+    "parachutes": 2
+   },
+   {
+    "name": "starter rocket",
+    "mass_rel": 0.0,
+    "cg_diff_m": 3.3306690738754696e-16,
+    "i11_rel": 4.1540587019224765e-16,
+    "drag_max_abs": 2.220446049250313e-16,
+    "drag_points": 82,
+    "wind_max_abs": 0.0,
+    "cds_max_rel": 0.0,
+    "parachutes": 0
+   }
+  ]
+ },
+ "margin": {
+  "rows": [
+   {
+    "name": "Calisto (RocketPy example rocket) (rebuilt)",
+    "ours_cal": 2.1939236938148685,
+    "rocketpy_cal": 2.193923594055438,
+    "diff_cal": 9.97594304941174e-08
+   },
+   {
+    "name": "Bella Lui (EPFL Rocket Team, 2020) (rebuilt)",
+    "ours_cal": 2.776966233778591,
+    "rocketpy_cal": 2.7769661655845366,
+    "diff_cal": 6.81940544033921e-08
+   },
+   {
+    "name": "T14 dual-deployment rocket",
+    "ours_cal": 1.2808612594050024,
+    "rocketpy_cal": 1.280861142013649,
+    "diff_cal": 1.1739135330479655e-07
+   },
+   {
+    "name": "starter rocket",
+    "ours_cal": 1.3803072702343528,
+    "rocketpy_cal": 1.3803071528429978,
+    "diff_cal": 1.1739135508115339e-07
+   }
+  ]
+ },
+ "ballistic": {
+  "rows": [
+   {
+    "case": "V-FLT-21",
+    "impact_6dof_m": [
+     -205.56179725754646,
+     844.3661673053651
+    ],
+    "impact_3dof_m": [
+     -202.7185789972326,
+     840.5543965918597
+    ],
+    "distance_6dof_m": 869.0281220890981,
+    "point_error_m": 4.755363923835889,
+    "rel": 0.005472048375608655,
+    "apogee_6dof_m": 3314.2000528928065,
+    "apogee_3dof_m": 3309.8728313488373,
+    "impact_speed_6dof": 204.17302762036792,
+    "impact_speed_3dof": 204.20459176073697
+   },
+   {
+    "case": "V-FLT-01",
+    "impact_6dof_m": [
+     -12.358251873210067,
+     -31.493817307814755
+    ],
+    "impact_3dof_m": [
+     -12.192404671510058,
+     -32.237081861088306
+    ],
+    "distance_6dof_m": 33.83174423495946,
+    "point_error_m": 0.7615428356072003,
+    "rel": 0.0225097124853608,
+    "apogee_6dof_m": 460.4803789412433,
+    "apogee_3dof_m": 460.52551352782143,
+    "impact_speed_6dof": 89.49882760879707,
+    "impact_speed_3dof": 89.53221946325705
+   }
+  ],
+  "definition": "distance between the impact points / the 6-DOF impact distance from the pad"
+ },
+ "events": {
+  "rows": [
+   {
+    "event": "apogee",
+    "sampling_rate_hz": 100.0,
+    "trigger_t_s": 10.21,
+    "expected_t_s": 10.202348835539931,
+    "lag_s": 1.0,
+    "inflated_t_s": 11.21
+   },
+   {
+    "event": "altitude",
+    "sampling_rate_hz": 100.0,
+    "deploy_altitude_agl_m": 149.94287497197774,
+    "set_altitude_agl_m": 150.0,
+    "descent_speed_m_s": 12.14798377988987,
+    "trigger_t_s": 58.54
+   },
+   {
+    "event": "launch",
+    "sampling_rate_hz": 100.0,
+    "trigger_t_s": 4.0,
+    "expected_t_s": 4.0,
+    "lag_s": 0.0,
+    "inflated_t_s": 4.0
+   },
+   {
+    "event": "ejection",
+    "sampling_rate_hz": 100.0,
+    "trigger_t_s": 6.3,
+    "expected_t_s": 6.2961,
+    "lag_s": 0.5,
+    "inflated_t_s": 6.8
+   },
+   {
+    "event": "accelerometer",
+    "sampling_rate_hz": 100.0,
+    "trigger_t_s": 10.200000000000001,
+    "expected_t_s": 10.19677255274272,
+    "lag_s": 0.0,
+    "inflated_t_s": 10.200000000000001,
+    "inclination_flown_deg": 89.5
+   }
+  ],
+  "noise": {
+   "same_seed_identical": true,
+   "noise_changes_deployment": true,
+   "zero_noise_equals_none": true,
+   "deploy_times": {
+    "none": [
+     9.9,
+     58.54
+    ],
+    "noise_200Pa": [
+     9.9,
+     53.800000000000004
+    ]
+   }
+  }
+ },
+ "failure": {
+  "nominal": {
+   "impact_speed_m_s": 5.682251174671281,
+   "landing_t_s": 95.2983476973869,
+   "apogee_agl_m": 737.7041542791251,
+   "impact_m": [
+    453.17861292437505,
+    129.3967438391531
+   ]
+  },
+  "modes": [
+   {
+    "id": "no_parachute",
+    "title": "No parachute (ballistic)",
+    "applies": true,
+    "what": "no device opens: the rocket falls ballistically",
+    "6dof": {
+     "impact_m": [
+      66.97750462416883,
+      82.74706414660305
+     ],
+     "distance_m": 106.45685863561162,
+     "bearing_deg": 38.987557988350915,
+     "impact_speed_m_s": 62.50147653175717,
+     "vertical_m_s": 62.27680202190842,
+     "landing_t_s": 26.24121059837237,
+     "apogee_agl_m": 737.7041542791251,
+     "apogee_t_s": 9.894374370989155,
+     "apogee_m": [
+      -17.43342611193879,
+      44.359674340918794
+     ],
+     "deployments": [],
+     "run_s": 0.310173299999974,
+     "sampling_rate_hz": 100.0,
+     "max_deploy_speed_m_s": null
+    },
+    "3dof": {
+     "impact_m": [
+      68.32379906389033,
+      81.4929215921704
+     ],
+     "distance_m": 106.34490015111442,
+     "bearing_deg": 39.97652367430258,
+     "impact_speed_m_s": 62.383220788851965,
+     "vertical_m_s": 62.356280870970124,
+     "landing_t_s": 26.14354593880785,
+     "apogee_agl_m": 736.9923013122253,
+     "notes": []
+    }
+   },
+   {
+    "id": "drogue_only",
+    "title": "Drogue only",
+    "applies": true,
+    "what": "the main (Main) does not open",
+    "6dof": {
+     "impact_m": [
+      344.8983229215885,
+      123.4960427662039
+     ],
+     "distance_m": 366.3415424614528,
+     "bearing_deg": 70.29932789172948,
+     "impact_speed_m_s": 12.738704188265213,
+     "vertical_m_s": 12.060979586534806,
+     "landing_t_s": 70.92746640779337,
+     "apogee_agl_m": 737.7041542791251,
+     "apogee_t_s": 9.894374370989155,
+     "apogee_m": [
+      -17.43342611193879,
+      44.359674340918794
+     ],
+     "deployments": [
+      {
+       "id": "f2b52131-e122-4776-8bb7-f4e96dcddbee",
+       "name": "Drogue",
+       "trigger_t_s": 9.9,
+       "inflated_t_s": 9.9,
+       "altitude_agl_m": 737.7040058504907,
+       "speed_m_s": 4.349688318095971
+      }
+     ],
+     "run_s": 0.20918969999996762,
+     "sampling_rate_hz": 100.0,
+     "max_deploy_speed_m_s": 4.349688318095971
+    },
+    "3dof": {
+     "impact_m": [
+      342.3100186849323,
+      122.32686566897503
+     ],
+     "distance_m": 363.51067516164386,
+     "bearing_deg": 70.33529747566139,
+     "impact_speed_m_s": 12.078017462273175,
+     "vertical_m_s": 12.077535487080564,
+     "landing_t_s": 70.7533364267103,
+     "apogee_agl_m": 736.9923013122253,
+     "notes": []
+    }
+   },
+   {
+    "id": "main_at_apogee",
+    "title": "Main at apogee",
+    "applies": true,
+    "what": "the main (Main) opens at apogee",
+    "6dof": {
+     "impact_m": [
+      1064.2995957668315,
+      264.16727090919
+     ],
+     "distance_m": 1096.5938065523853,
+     "bearing_deg": 76.06045203492916,
+     "impact_speed_m_s": 5.681888798819124,
+     "vertical_m_s": 4.019118971296529,
+     "landing_t_s": 190.72565459225171,
+     "apogee_agl_m": 737.7041542791251,
+     "apogee_t_s": 9.894374370989155,
+     "apogee_m": [
+      -17.43342611193879,
+      44.359674340918794
+     ],
+     "deployments": [
+      {
+       "id": "f2b52131-e122-4776-8bb7-f4e96dcddbee",
+       "name": "Drogue",
+       "trigger_t_s": 9.9,
+       "inflated_t_s": 9.9,
+       "altitude_agl_m": 737.7040058504907,
+       "speed_m_s": 4.3496883180959705
+      },
+      {
+       "id": "7e48b7fb-8ec6-433d-8abd-c9b3a8e8e6ce",
+       "name": "Main",
+       "trigger_t_s": 9.9,
+       "inflated_t_s": 9.9,
+       "altitude_agl_m": 737.7040058504907,
+       "speed_m_s": 4.3496883180959705
+      }
+     ],
+     "run_s": 0.225506600000017,
+     "sampling_rate_hz": 100.0,
+     "max_deploy_speed_m_s": 4.3496883180959705
+    },
+    "3dof": {
+     "impact_m": [
+      1117.4324001980308,
+      273.30516025040214
+     ],
+     "distance_m": 1150.3698881802452,
+     "bearing_deg": 76.2562316323318,
+     "impact_speed_m_s": 3.818108212306244,
+     "vertical_m_s": 3.8180930041339622,
+     "landing_t_s": 199.84833324981201,
+     "apogee_agl_m": 736.9923013122253,
+     "notes": []
+    }
+   },
+   {
+    "id": "motor_failure",
+    "title": "Motor failure",
+    "applies": true,
+    "what": "the motor stops at t = 0.65 s (unburnt propellant stays in the case)",
+    "set_t_s": 0.64805,
+    "6dof": {
+     "impact_m": [
+      266.6627840535071,
+      59.82611658206427
+     ],
+     "distance_m": 273.2914280113046,
+     "bearing_deg": 77.35500349334721,
+     "impact_speed_m_s": 5.894313070980842,
+     "vertical_m_s": 4.312931361698102,
+     "landing_t_s": 64.1622624185922,
+     "apogee_agl_m": 420.41983303506953,
+     "apogee_t_s": 8.35792597392707,
+     "apogee_m": [
+      -4.627183030753455,
+      25.996235727813385
+     ],
+     "deployments": [
+      {
+       "id": "f2b52131-e122-4776-8bb7-f4e96dcddbee",
+       "name": "Drogue",
+       "trigger_t_s": 8.36,
+       "inflated_t_s": 8.36,
+       "altitude_agl_m": 420.41981284874134,
+       "speed_m_s": 3.1831405604499783
+      },
+      {
+       "id": "7e48b7fb-8ec6-433d-8abd-c9b3a8e8e6ce",
+       "name": "Main",
+       "trigger_t_s": 29.96,
+       "inflated_t_s": 29.96,
+       "altitude_agl_m": 149.8933493741914,
+       "speed_m_s": 13.999364583956577
+      }
+     ],
+     "run_s": 0.21958109999997077,
+     "sampling_rate_hz": 100.0,
+     "max_deploy_speed_m_s": 13.999364583956577
+    },
+    "3dof": {
+     "impact_m": [
+      271.46698280484964,
+      59.69689232288786
+     ],
+     "distance_m": 277.953308500149,
+     "bearing_deg": 77.59778436965584,
+     "impact_speed_m_s": 4.097218979387477,
+     "vertical_m_s": 4.097200185858705,
+     "landing_t_s": 66.01707813142878,
+     "apogee_agl_m": 419.7775018765959,
+     "notes": []
+    }
+   },
+   {
+    "id": "early_deployment",
+    "title": "Early deployment",
+    "applies": true,
+    "what": "every device opens at t = 1.30 s",
+    "set_t_s": 1.2961,
+    "6dof": {
+     "impact_m": [
+      205.75959043191446,
+      22.339302199409705
+     ],
+     "distance_m": 206.9687258439442,
+     "bearing_deg": 83.80367201877891,
+     "impact_speed_m_s": 5.682158617641391,
+     "vertical_m_s": 4.019119736641744,
+     "landing_t_s": 47.81904596294083,
+     "apogee_agl_m": 182.35076481574964,
+     "apogee_t_s": 2.2288496260166557,
+     "apogee_m": [
+      -3.6503031196011886,
+      7.296515924472079
+     ],
+     "deployments": [
+      {
+       "id": "f2b52131-e122-4776-8bb7-f4e96dcddbee",
+       "name": "Drogue",
+       "trigger_t_s": 1.3,
+       "inflated_t_s": 1.3,
+       "altitude_agl_m": 172.3946259579349,
+       "speed_m_s": 248.10636550873195
+      },
+      {
+       "id": "7e48b7fb-8ec6-433d-8abd-c9b3a8e8e6ce",
+       "name": "Main",
+       "trigger_t_s": 1.3,
+       "inflated_t_s": 1.3,
+       "altitude_agl_m": 172.3946259579349,
+       "speed_m_s": 248.10636550873195
+      }
+     ],
+     "run_s": 0.13555149999996274,
+     "sampling_rate_hz": 100.0,
+     "deploy_t_s": 1.3,
+     "set_t_s": 1.2961,
+     "max_deploy_speed_m_s": 248.10636550873195
+    },
+    "3dof": {
+     "impact_m": [
+      1117.4324001980308,
+      273.30516025040214
+     ],
+     "distance_m": 1150.3698881802452,
+     "bearing_deg": 76.2562316323318,
+     "impact_speed_m_s": 3.818108212306244,
+     "vertical_m_s": 3.8180930041339622,
+     "landing_t_s": 199.84833324981201,
+     "apogee_agl_m": 736.9923013122253,
+     "notes": [
+      "Drogue opens during the ascent (t = 1.30 s): the 3-DOF opens it at apogee",
+      "Main opens during the ascent (t = 1.30 s): the 3-DOF opens it at apogee"
+     ]
+    }
+   }
+  ],
+  "motor_fail_t_s": 0.64805,
+  "early_deploy_t_s": 1.2961,
+  "single_deployment": {
+   "drogue_only_applies": false,
+   "why": "single deployment: there is no drogue (the only device is the main)"
+  }
+ },
+ "ceiling": {
+  "rows": [
+   {
+    "source": "site",
+    "ceiling_m": 687.7041542791251,
+    "apogee_m": 737.7041542791251,
+    "verdict": "warn",
+    "flight_status": "solved"
+   },
+   {
+    "source": "site",
+    "ceiling_m": 787.7041542791251,
+    "apogee_m": 737.7041542791251,
+    "verdict": "pass",
+    "flight_status": "solved"
+   },
+   {
+    "source": "limit",
+    "ceiling_m": 687.7041542791251,
+    "apogee_m": 737.7041542791251,
+    "verdict": "warn",
+    "flight_status": "solved"
+   },
+   {
+    "source": "limit",
+    "ceiling_m": 787.7041542791251,
+    "apogee_m": 737.7041542791251,
+    "verdict": "pass",
+    "flight_status": "solved"
+   }
+  ],
+  "resolved": false,
+  "mc_3sigma": "n/a until Monte Carlo runs for these inputs: the 3-sigma apogee is checked when a fresh Monte Carlo result exists"
+ },
+ "warnings": {
+  "kinds": {
+   "mach": {
+    "raised": true,
+    "t_s": 0.4983260785520769,
+    "flight_time_s": 95.2983476973869,
+    "on_plot": true,
+    "message": "above Mach 0.3 at t = 0.50 s (transonic: drag and stability are estimates)"
+   },
+   "deploy_under_thrust": {
+    "raised": true,
+    "t_s": 0.5,
+    "flight_time_s": 9.99834378571912,
+    "on_plot": true,
+    "message": "Main triggers at t = 0.50 s while the motor still burns (burnout 1.30 s)"
+   },
+   "high_alpha": {
+    "raised": true,
+    "t_s": 2.6269385892961457,
+    "flight_time_s": 94.26326499201201,
+    "on_plot": true,
+    "message": "angle of attack 10.7 deg above 10 deg at t = 2.63 s (Barrowman assumes small angles)"
+   },
+   "recovery_speed": {
+    "raised": true,
+    "t_s": 58.54,
+    "flight_time_s": 95.2983476973869,
+    "on_plot": true,
+    "message": "Main opens at 13 m/s, above 5 m/s (zippering and opening-load risk)"
+   },
+   "rail_exit": {
+    "raised": true,
+    "t_s": 0.14641732581463665,
+    "flight_time_s": 95.2983476973869,
+    "on_plot": true,
+    "message": "rail-exit speed 28.0 m/s below 80 m/s"
+   },
+   "stability": {
+    "raised": true,
+    "t_s": 0.14641732581463665,
+    "flight_time_s": 95.2983476973869,
+    "on_plot": true,
+    "message": "stability margin 1.36 cal below 3.5 cal at t = 0.15 s"
+   },
+   "ceiling": {
+    "raised": true,
+    "t_s": 9.894374370989155,
+    "flight_time_s": 95.2983476973869,
+    "on_plot": true,
+    "message": "apogee 738 m is above the site ceiling 50 m"
+   }
+  },
+  "benign_unearned": [],
+  "benign_case": "T14 dual rocket, wind 2-3 m/s, rail 2 m at 88 deg",
+  "benign_max_alpha_deg": 153.18438292872995
+ },
+ "variables": {
+  "categories": [
+   "Time",
+   "Position",
+   "Velocity",
+   "Acceleration",
+   "Aerodynamics",
+   "Stability",
+   "Attitude",
+   "Forces",
+   "Motor and mass",
+   "Atmosphere",
+   "Recovery"
+  ],
+  "count": 42,
+  "all_have_unit_and_category": true,
+  "missing": [],
+  "series_lengths_ok": true,
+  "points": 428,
+  "presets": {
+   "altitude": {
+    "unknown": []
+   },
+   "stability": {
+    "unknown": []
+   },
+   "aero": {
+    "unknown": []
+   },
+   "forces": {
+    "unknown": []
+   },
+   "motor": {
+    "unknown": []
+   },
+   "recovery": {
+    "unknown": []
+   },
+   "trajectory": {
+    "unknown": []
+   }
+  },
+  "expressions": [
+   {
+    "expr": "speed**2",
+    "max_rel": 0.0,
+    "unit": "m2/s2",
+    "expected_unit": "m2/s2"
+   },
+   {
+    "expr": "0.5 * density * airspeed**2",
+    "max_rel": 0.0,
+    "unit": "Pa",
+    "expected_unit": "Pa"
+   },
+   {
+    "expr": "mass * acceleration",
+    "max_rel": 0.0,
+    "unit": "N",
+    "expected_unit": "N"
+   },
+   {
+    "expr": "altitude / t",
+    "max_rel": 0.0,
+    "unit": "m/s",
+    "expected_unit": "m/s"
+   },
+   {
+    "expr": "thrust / (mass * g0)",
+    "max_rel": 0.0,
+    "unit": "1",
+    "expected_unit": "1"
+   },
+   {
+    "expr": "deg(alpha)",
+    "max_rel": 0.0,
+    "unit": "1",
+    "expected_unit": "1"
+   },
+   {
+    "expr": "hypot(vx, vy)",
+    "max_rel": 0.0,
+    "unit": "m/s",
+    "expected_unit": "m/s"
+   },
+   {
+    "expr": "ddt(altitude)",
+    "max_rel": 0.0,
+    "unit": "m/s",
+    "expected_unit": "m/s"
+   }
+  ],
+  "syntax_error": {
+   "position": 8,
+   "message": "syntax error: '(' was never closed"
+  },
+  "unsafe": [
+   {
+    "expr": "__import__('os').system('x')",
+    "refused": true,
+    "kind": "unsafe"
+   },
+   {
+    "expr": "speed.__class__",
+    "refused": true,
+    "kind": "unsafe"
+   },
+   {
+    "expr": "open('f')",
+    "refused": true,
+    "kind": "unsafe"
+   },
+   {
+    "expr": "[a for a in t]",
+    "refused": true,
+    "kind": "unsafe"
+   },
+   {
+    "expr": "lambda: 0",
+    "refused": true,
+    "kind": "unsafe"
+   },
+   {
+    "expr": "eval('1')",
+    "refused": true,
+    "kind": "unsafe"
+   },
+   {
+    "expr": "'s'",
+    "refused": true,
+    "kind": "unsafe"
+   },
+   {
+    "expr": "speed[0]",
+    "refused": true,
+    "kind": "unsafe"
+   }
+  ]
+ },
+ "environment": {
+  "csv_rows_max_rel": 8.315380130495344e-16,
+  "p_max_rel": 0.0,
+  "T_max_rel": 0.0,
+  "rho_max_rel": 4.5287824526861586e-07,
+  "wind_max_abs": 3.552713678800501e-15,
+  "heights_compared": 57,
+  "date_reaches_rocketpy": true,
+  "set04_defaults_applied": true,
+  "isa_unchanged": true,
+  "csv_wind_levels": 5
+ },
+ "stale": {
+  "motor": true,
+  "design": true,
+  "environment": true,
+  "recovery": true,
+  "flight_to_mc": true,
+  "undo_restores": true,
+  "undo_each": {
+   "motor": true,
+   "design": true,
+   "environment": true,
+   "recovery": true,
+   "flight_to_mc": true
+  },
+  "why_motor": null
+ },
+ "carry": {
+  "flight_in_providers": true,
+  "flight_input_model": "FlightInputs",
+  "flight_input_model_is_pydantic": true,
+  "flight_deps": [
+   "design",
+   "motor_library",
+   "aero",
+   "environment",
+   "recovery"
+  ],
+  "pipeline_solved": [
+   "aero",
+   "design",
+   "environment",
+   "flight",
+   "motor_library",
+   "recovery"
+  ],
+  "pipeline_s": 0.5841489999999112
+ },
+ "byte_identity": {
+  "files": 6,
+  "identical": 6,
+  "failed": [],
+  "flight_reset_identical": true
+ },
+ "network": {
+  "flights": 35,
+  "attempts": 0,
+  "examples": []
+ },
+ "errors": {},
+ "timing_s": {
+  "rebuilt": 2.929,
+  "margin": 2.083,
+  "ballistic": 3.022,
+  "events": 3.214,
+  "failure": 2.572,
+  "ceiling": 0.595,
+  "warnings": 1.971,
+  "variables": 0.006,
+  "environment": 0.516,
+  "stale": 0.553,
+  "carry": 0.588,
+  "byte_identity": 0.012
+ },
+ "ci": {
+  "run_id": "53172552629",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "6ced9145195da19935679e92798870565379719f",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "Intel64 Family 6 Model 207 Stepping 2, GenuineIntel",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
