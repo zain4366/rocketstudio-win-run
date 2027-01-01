@@ -96,7 +96,7 @@ jobs:
                           j["args"] = head + "--tasks " + ",".join(ts) if ts else ""
                   groups[g] = [j for j in js if j["args"]]
           m = re.search(r"\[ci:([^\]]*)\]", os.environ["MSG"])
-          want = m.group(1).split() if m else [] if "[mac]" in os.environ["MSG"] else None          # "[mac]" alone is for the Mac workflow
+          want = m.group(1).split() if m else [] if "[mac]" in os.environ["MSG"] and not everything else None          # "[mac]" alone is for the Mac workflow
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
               for g, js in groups.items():
                   f.write(f"{g}={json.dumps([j for j in js if want is None or j['id'] in want] + [j for j in extra.get(g, []) if want and j['id'] in want and j not in js])}\n")
