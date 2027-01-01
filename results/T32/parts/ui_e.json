@@ -1,0 +1,1165 @@
+{
+ "source": "github-windows-webview2",
+ "code_hash": "25f5cbe1707fc0651b4fcc5ae0cfaf55d88fb2393e868a545e526fc6a77d81d6",
+ "date": "2027-01-01T04:50:10.051Z",
+ "ids": {
+  "UX-PF1": [
+   {
+    "name": "every page and tab opens within 150 ms, the first time and later",
+    "ok": true
+   },
+   {
+    "name": "a typed key is on the screen within 50 ms",
+    "ok": true
+   },
+   {
+    "name": "side view with 200 parts: 60 pictures a second or more",
+    "ok": true
+   },
+   {
+    "name": "3-D view with 200 parts: it turns, also without a graphics card",
+    "ok": true
+   },
+   {
+    "name": "plots, landing points and flow field: 30 pictures a second or more",
+    "ok": true
+   }
+  ]
+ },
+ "features": {},
+ "console_errors": [],
+ "stray_words": [],
+ "external_requests": 0,
+ "external_urls": [],
+ "screenshots": [],
+ "notes": [],
+ "seconds": {
+  "switch": 129.2,
+  "typing": 5.8,
+  "drawing": 32.6
+ },
+ "page_switch": {
+  "home/": {
+   "first_ms": 27.1,
+   "later_ms": [
+    24.5,
+    18.2,
+    18,
+    19,
+    17.8
+   ]
+  },
+  "propellants/Point": {
+   "first_ms": 73.5,
+   "later_ms": [
+    23.2,
+    24.4,
+    24.1,
+    28,
+    24.2
+   ]
+  },
+  "propellants/Sweeps": {
+   "first_ms": 14.1,
+   "later_ms": [
+    17.8,
+    14.9,
+    15.8,
+    14.8,
+    12
+   ]
+  },
+  "propellants/Library": {
+   "first_ms": 32.9,
+   "later_ms": [
+    26.6,
+    28.5,
+    26.7,
+    32.2,
+    27.2
+   ]
+  },
+  "liquid/Define": {
+   "first_ms": 29.5,
+   "later_ms": [
+    15.6,
+    13.6,
+    14.1,
+    16.6,
+    16
+   ]
+  },
+  "liquid/Injector": {
+   "first_ms": 23,
+   "later_ms": [
+    22.7,
+    20.4,
+    15.9,
+    23.7,
+    15
+   ]
+  },
+  "liquid/Feed": {
+   "first_ms": 25.3,
+   "later_ms": [
+    18.1,
+    20.5,
+    18.1,
+    19.7,
+    18.7
+   ]
+  },
+  "liquid/Thermal": {
+   "first_ms": 14.9,
+   "later_ms": [
+    14.8,
+    13.3,
+    11.8,
+    23.4,
+    15.3
+   ]
+  },
+  "liquid/Cycle": {
+   "first_ms": 10.6,
+   "later_ms": [
+    15.3,
+    15.2,
+    16.5,
+    8.7,
+    15.8
+   ]
+  },
+  "liquid/Stability": {
+   "first_ms": 15.3,
+   "later_ms": [
+    14.8,
+    13.7,
+    14,
+    14.8,
+    14.8
+   ]
+  },
+  "solid/Define": {
+   "first_ms": 28.5,
+   "later_ms": [
+    20.2,
+    20.3,
+    19.3,
+    28.4,
+    20.4
+   ]
+  },
+  "solid/Review": {
+   "first_ms": 28.2,
+   "later_ms": [
+    13.7,
+    13,
+    14.1,
+    15.2,
+    13.8
+   ]
+  },
+  "solid/Burnback": {
+   "first_ms": 10.9,
+   "later_ms": [
+    15.9,
+    15.5,
+    15.9,
+    15.9,
+    15.5
+   ]
+  },
+  "solid/Port flow": {
+   "first_ms": 10.3,
+   "later_ms": [
+    14.5,
+    14.7,
+    14,
+    14.2,
+    29.9
+   ]
+  },
+  "solid/Drawings": {
+   "first_ms": 23.9,
+   "later_ms": [
+    14,
+    15,
+    13.7,
+    14.2,
+    14.7
+   ]
+  },
+  "hybrid/Define": {
+   "first_ms": 57.9,
+   "later_ms": [
+    18.5,
+    17.7,
+    16.7,
+    17.4,
+    17.7
+   ]
+  },
+  "hybrid/Review": {
+   "first_ms": 22,
+   "later_ms": [
+    20.3,
+    13.8,
+    14,
+    13.9,
+    13.9
+   ]
+  },
+  "hybrid/Tank": {
+   "first_ms": 24.6,
+   "later_ms": [
+    9.9,
+    14.8,
+    10.9,
+    13.9,
+    14.5
+   ]
+  },
+  "hybrid/Drawings": {
+   "first_ms": 7.6,
+   "later_ms": [
+    16.2,
+    13.7,
+    14.7,
+    14.9,
+    13.6
+   ]
+  },
+  "nozzle/Contour": {
+   "first_ms": 26.9,
+   "later_ms": [
+    14.7,
+    15.7,
+    13.5,
+    13.5,
+    13.5
+   ]
+  },
+  "nozzle/3-D": {
+   "first_ms": 8.8,
+   "later_ms": [
+    14,
+    14.9,
+    14.2,
+    14.7,
+    17.3
+   ]
+  },
+  "nozzle/Export": {
+   "first_ms": 26.4,
+   "later_ms": [
+    16.4,
+    16.2,
+    16.8,
+    17.3,
+    15
+   ]
+  },
+  "test-data/Import": {
+   "first_ms": 35.9,
+   "later_ms": [
+    9.3,
+    10.7,
+    12.6,
+    12.3,
+    11.8
+   ]
+  },
+  "test-data/Results": {
+   "first_ms": 11.3,
+   "later_ms": [
+    14.7,
+    15.9,
+    15.4,
+    15.4,
+    15.4
+   ]
+  },
+  "test-data/Calibration": {
+   "first_ms": 18.7,
+   "later_ms": [
+    15,
+    14.6,
+    15.1,
+    14.5,
+    14.8
+   ]
+  },
+  "test-data/Erosion": {
+   "first_ms": 17.1,
+   "later_ms": [
+    13.3,
+    13.3,
+    13.7,
+    12.7,
+    13.4
+   ]
+  },
+  "motor-library/Browse": {
+   "first_ms": 24.3,
+   "later_ms": [
+    19.5,
+    15.9,
+    15.9,
+    16.3,
+    15.9
+   ]
+  },
+  "motor-library/Finder": {
+   "first_ms": 11.5,
+   "later_ms": [
+    14.6,
+    14.8,
+    12.7,
+    14.8,
+    14
+   ]
+  },
+  "motor-library/Compare": {
+   "first_ms": 10.9,
+   "later_ms": [
+    13.6,
+    14.1,
+    14.2,
+    16.4,
+    16.5
+   ]
+  },
+  "motor-library/Configurations": {
+   "first_ms": 6,
+   "later_ms": [
+    15.5,
+    14,
+    12.8,
+    14.6,
+    13.4
+   ]
+  },
+  "designer/Side view": {
+   "first_ms": 25.7,
+   "later_ms": [
+    17.6,
+    16,
+    16.9,
+    16.3,
+    17.4
+   ]
+  },
+  "designer/3D view": {
+   "first_ms": 13,
+   "later_ms": [
+    14.5,
+    14.1,
+    14.7,
+    15.8,
+    14.1
+   ]
+  },
+  "designer/Design aids": {
+   "first_ms": 10.7,
+   "later_ms": [
+    11.1,
+    13.9,
+    10.9,
+    12.8,
+    13.9
+   ]
+  },
+  "designer/Budgets": {
+   "first_ms": 10.8,
+   "later_ms": [
+    20.1,
+    21,
+    22.6,
+    21.4,
+    19.9
+   ]
+  },
+  "designer/Parts & build": {
+   "first_ms": 11.8,
+   "later_ms": [
+    17.8,
+    17,
+    17.2,
+    16.8,
+    17.5
+   ]
+  },
+  "designer/Export": {
+   "first_ms": 9.1,
+   "later_ms": [
+    13.8,
+    14.9,
+    16.8,
+    14,
+    13.8
+   ]
+  },
+  "aero/Components": {
+   "first_ms": 28.6,
+   "later_ms": [
+    14.4,
+    15.6,
+    15,
+    16.4,
+    14.8
+   ]
+  },
+  "aero/Sweep": {
+   "first_ms": 10.3,
+   "later_ms": [
+    16.2,
+    16.3,
+    16,
+    13.2,
+    16
+   ]
+  },
+  "aero/Drag breakdown": {
+   "first_ms": 9.8,
+   "later_ms": [
+    16.3,
+    15.5,
+    16.8,
+    15.7,
+    15.4
+   ]
+  },
+  "aero/High angle": {
+   "first_ms": 9.8,
+   "later_ms": [
+    13.1,
+    14,
+    13.2,
+    14.6,
+    14.9
+   ]
+  },
+  "aero/Roll and wind": {
+   "first_ms": 11.9,
+   "later_ms": [
+    19.6,
+    17.2,
+    12.3,
+    17.9,
+    18.8
+   ]
+  },
+  "structures/Loads": {
+   "first_ms": 25.9,
+   "later_ms": [
+    21.1,
+    20.8,
+    22.1,
+    23.8,
+    22.6
+   ]
+  },
+  "structures/Fin flutter": {
+   "first_ms": 18.9,
+   "later_ms": [
+    28.7,
+    24.9,
+    22.5,
+    23.8,
+    26.6
+   ]
+  },
+  "structures/Recovery": {
+   "first_ms": 27.1,
+   "later_ms": [
+    27.8,
+    25.7,
+    36.4,
+    25.8,
+    25.5
+   ]
+  },
+  "structures/Safety checks": {
+   "first_ms": 16.8,
+   "later_ms": [
+    14.3,
+    14.8,
+    15,
+    13.9,
+    14.8
+   ]
+  },
+  "structures/Heating": {
+   "first_ms": 16.6,
+   "later_ms": [
+    17.2,
+    16.5,
+    16.5,
+    16.1,
+    16.9
+   ]
+  },
+  "structures/Charge & vents": {
+   "first_ms": 31.6,
+   "later_ms": [
+    15.8,
+    16.7,
+    14.8,
+    33.3,
+    14.6
+   ]
+  },
+  "flight/Summary": {
+   "first_ms": 25.9,
+   "later_ms": [
+    31.7,
+    27.7,
+    29.9,
+    29.7,
+    30.9
+   ]
+  },
+  "flight/Trajectory": {
+   "first_ms": 16.7,
+   "later_ms": [
+    29.8,
+    29.8,
+    22.6,
+    22.4,
+    29.2
+   ]
+  },
+  "flight/Plots": {
+   "first_ms": 20.4,
+   "later_ms": [
+    19.2,
+    19.4,
+    19.4,
+    18.7,
+    22.7
+   ]
+  },
+  "flight/Replay": {
+   "first_ms": 12.6,
+   "later_ms": [
+    24.7,
+    21.9,
+    20.5,
+    16.8,
+    16.4
+   ]
+  },
+  "flight/Simulations": {
+   "first_ms": 12.8,
+   "later_ms": [
+    15.2,
+    11.8,
+    15.5,
+    10.6,
+    12.3
+   ]
+  },
+  "flight/Compare": {
+   "first_ms": 7.9,
+   "later_ms": [
+    14.7,
+    13.9,
+    16.9,
+    7.4,
+    14.3
+   ]
+  },
+  "monte-carlo/Landing": {
+   "first_ms": 20.4,
+   "later_ms": [
+    32.7,
+    26.7,
+    23.1,
+    23.9,
+    26.5
+   ]
+  },
+  "monte-carlo/Distributions": {
+   "first_ms": 53.4,
+   "later_ms": [
+    32.5,
+    34.5,
+    33.3,
+    34.7,
+    36
+   ]
+  },
+  "monte-carlo/Convergence": {
+   "first_ms": 35.7,
+   "later_ms": [
+    25.3,
+    26.9,
+    26,
+    30.5,
+    26.6
+   ]
+  },
+  "monte-carlo/Runs": {
+   "first_ms": 10.3,
+   "later_ms": [
+    24.7,
+    24.5,
+    14.6,
+    15.3,
+    25.3
+   ]
+  },
+  "monte-carlo/Sensitivity": {
+   "first_ms": 27,
+   "later_ms": [
+    25,
+    25.1,
+    21.9,
+    20.6,
+    24.1
+   ]
+  },
+  "optimize/Rocket": {
+   "first_ms": 21.7,
+   "later_ms": [
+    19.1,
+    21.8,
+    22.1,
+    21.5,
+    29.1
+   ]
+  },
+  "optimize/Engine": {
+   "first_ms": 21.8,
+   "later_ms": [
+    25.9,
+    22.5,
+    21.5,
+    18.6,
+    27.4
+   ]
+  },
+  "optimize/Sensitivity": {
+   "first_ms": 19.3,
+   "later_ms": [
+    15.9,
+    16.5,
+    16.3,
+    17.1,
+    17.2
+   ]
+  },
+  "bench/Test": {
+   "first_ms": 21.2,
+   "later_ms": [
+    24,
+    24.4,
+    21.8,
+    23.8,
+    23.9
+   ]
+  },
+  "bench/Format": {
+   "first_ms": 22.5,
+   "later_ms": [
+    23.3,
+    32.2,
+    28,
+    23.8,
+    23.6
+   ]
+  },
+  "simple/": {
+   "first_ms": 21.8,
+   "later_ms": [
+    15.2,
+    16.7,
+    15.9,
+    16.2,
+    16.9
+   ]
+  },
+  "certification/Level": {
+   "first_ms": 22.9,
+   "later_ms": [
+    18.1,
+    17.2,
+    18.2,
+    16.8,
+    15.7
+   ]
+  },
+  "certification/Checklist": {
+   "first_ms": 8.3,
+   "later_ms": [
+    25.6,
+    15.7,
+    16.3,
+    15,
+    12
+   ]
+  },
+  "certification/Documents": {
+   "first_ms": 3.9,
+   "later_ms": [
+    14.9,
+    14.7,
+    10,
+    16,
+    19.2
+   ]
+  },
+  "certification/IREC checks": {
+   "first_ms": 11,
+   "later_ms": [
+    20.3,
+    26.9,
+    26.3,
+    27.7,
+    32
+   ]
+  },
+  "certification/Rocketry Challenge": {
+   "first_ms": 12.3,
+   "later_ms": [
+    30.7,
+    30,
+    38.1,
+    31.3,
+    27.8
+   ]
+  },
+  "certification/FMEA": {
+   "first_ms": 12.8,
+   "later_ms": [
+    45.7,
+    35.7,
+    41.1,
+    36.8,
+    39
+   ]
+  },
+  "certification/Document packs": {
+   "first_ms": 11.7,
+   "later_ms": [
+    14.2,
+    15.4,
+    13.8,
+    22.3,
+    15.8
+   ]
+  },
+  "go-no-go/": {
+   "first_ms": 42.5,
+   "later_ms": [
+    25.9,
+    14.2,
+    14,
+    12.9,
+    14.5
+   ]
+  },
+  "flight-card/Card": {
+   "first_ms": 22.6,
+   "later_ms": [
+    19,
+    17.6,
+    16.4,
+    19.1,
+    15.6
+   ]
+  },
+  "flight-card/Print preview": {
+   "first_ms": 11.7,
+   "later_ms": [
+    8.4,
+    23.1,
+    12.8,
+    13.8,
+    14
+   ]
+  },
+  "logbook/Flights": {
+   "first_ms": 25.5,
+   "later_ms": [
+    12,
+    9.6,
+    10,
+    10.3,
+    10.7
+   ]
+  },
+  "logbook/Predicted and measured": {
+   "first_ms": 10.1,
+   "later_ms": [
+    15.1,
+    14.6,
+    12.7,
+    14.8,
+    12.7
+   ]
+  },
+  "logbook/Drag correction": {
+   "first_ms": 3.1,
+   "later_ms": [
+    14.6,
+    11.7,
+    15,
+    14.4,
+    14.6
+   ]
+  },
+  "flowfield/Field": {
+   "first_ms": 29.1,
+   "later_ms": [
+    16.9,
+    17.8,
+    16.8,
+    18.3,
+    17.9
+   ]
+  },
+  "flowfield/Residuals": {
+   "first_ms": 8,
+   "later_ms": [
+    13.9,
+    14.2,
+    14.1,
+    14.4,
+    13.9
+   ]
+  },
+  "flowfield/Drag table": {
+   "first_ms": 9.1,
+   "later_ms": [
+    14.6,
+    13.9,
+    12.3,
+    14.2,
+    13.7
+   ]
+  },
+  "flowfield/Export": {
+   "first_ms": 9.8,
+   "later_ms": [
+    13.8,
+    14.1,
+    13.7,
+    13.9,
+    13.7
+   ]
+  },
+  "reports/Builder": {
+   "first_ms": 27.3,
+   "later_ms": [
+    26.6,
+    28.6,
+    27.5,
+    27.1,
+    26.5
+   ]
+  },
+  "reports/Preview": {
+   "first_ms": 17.8,
+   "later_ms": [
+    17.3,
+    16.3,
+    16.9,
+    16.1,
+    17.1
+   ]
+  },
+  "explorer/Runs": {
+   "first_ms": 21.5,
+   "later_ms": [
+    10.2,
+    10,
+    11.7,
+    9,
+    12.5
+   ]
+  },
+  "explorer/Correlogram": {
+   "first_ms": 12.7,
+   "later_ms": [
+    13.8,
+    15.5,
+    15.9,
+    13.9,
+    14.8
+   ]
+  },
+  "explorer/Design diff": {
+   "first_ms": 16.7,
+   "later_ms": [
+    15.4,
+    15,
+    14.7,
+    14.8,
+    14.2
+   ]
+  },
+  "settings/Appearance": {
+   "first_ms": 22.7,
+   "later_ms": [
+    10,
+    11.8,
+    9.3,
+    11.2,
+    10.7
+   ]
+  },
+  "settings/Units": {
+   "first_ms": 17.6,
+   "later_ms": [
+    18.3,
+    14.6,
+    16.3,
+    13.2,
+    16.8
+   ]
+  },
+  "settings/Solvers": {
+   "first_ms": 8.7,
+   "later_ms": [
+    11.1,
+    14.1,
+    14.2,
+    14.9,
+    14
+   ]
+  },
+  "settings/Launch site defaults": {
+   "first_ms": 7.7,
+   "later_ms": [
+    14.5,
+    14.7,
+    15.1,
+    13.3,
+    14.4
+   ]
+  },
+  "settings/Libraries & data folder": {
+   "first_ms": 11.2,
+   "later_ms": [
+    14.1,
+    13.9,
+    14.2,
+    12.4,
+    13.8
+   ]
+  },
+  "settings/Online data": {
+   "first_ms": 4.7,
+   "later_ms": [
+    14.1,
+    12.8,
+    14,
+    15,
+    13.7
+   ]
+  },
+  "settings/GPU": {
+   "first_ms": 13.3,
+   "later_ms": [
+    14.2,
+    13.5,
+    15,
+    14.7,
+    13.7
+   ]
+  },
+  "settings/Reports": {
+   "first_ms": 11.6,
+   "later_ms": [
+    13.7,
+    14.8,
+    14,
+    13.8,
+    13.9
+   ]
+  },
+  "settings/Safety checks": {
+   "first_ms": 15.7,
+   "later_ms": [
+    16.3,
+    16.5,
+    16.2,
+    16.5,
+    16.1
+   ]
+  },
+  "settings/Plugins": {
+   "first_ms": 10.3,
+   "later_ms": [
+    15.1,
+    11.8,
+    13.5,
+    12,
+    14.4
+   ]
+  },
+  "settings/AI agents": {
+   "first_ms": 18.2,
+   "later_ms": [
+    14,
+    13,
+    12.6,
+    14.7,
+    14.6
+   ]
+  },
+  "settings/Shortcuts": {
+   "first_ms": 9,
+   "later_ms": [
+    15.5,
+    14.8,
+    14.9,
+    14.5,
+    14.7
+   ]
+  },
+  "settings/Advanced": {
+   "first_ms": 11.2,
+   "later_ms": [
+    14.6,
+    13.4,
+    14.4,
+    15,
+    15.9
+   ]
+  },
+  "help/Docs": {
+   "first_ms": 28.2,
+   "later_ms": [
+    15.3,
+    14,
+    15.6,
+    19.2,
+    13.7
+   ]
+  },
+  "help/Glossary": {
+   "first_ms": 12.5,
+   "later_ms": [
+    14,
+    15,
+    13,
+    14.8,
+    16.1
+   ]
+  },
+  "help/Validation": {
+   "first_ms": 12.7,
+   "later_ms": [
+    17.1,
+    16.2,
+    16.8,
+    16.4,
+    16.3
+   ]
+  },
+  "help/About": {
+   "first_ms": 14.7,
+   "later_ms": [
+    32.4,
+    31.5,
+    31.2,
+    29.1,
+    30.7
+   ]
+  },
+  "help/Tutorials": {
+   "first_ms": 27.5,
+   "later_ms": [
+    18.2,
+    18.5,
+    18.5,
+    18.5,
+    18
+   ]
+  },
+  "help/Guide": {
+   "first_ms": 6.2,
+   "later_ms": [
+    13.9,
+    14.8,
+    14,
+    15,
+    13.7
+   ]
+  }
+ },
+ "speed": {
+  "typing_ms": [
+   9.8,
+   9.3,
+   7.2,
+   7.1,
+   7.6,
+   7.4,
+   7.1,
+   7.4,
+   7.4,
+   7.1,
+   7.5,
+   7,
+   7.4,
+   7.5,
+   7.1,
+   7.3,
+   7.4,
+   7.3
+  ],
+  "view_2d": {
+   "fps": 579.4,
+   "parts": 286,
+   "paced_fps": 65.5,
+   "frames_differ": true
+  },
+  "view_3d": {
+   "fps": 19.7,
+   "parts": 221,
+   "paced_fps": 18.6,
+   "work_ms": 0.3,
+   "frames_differ": true,
+   "draw_calls": 26,
+   "triangles": 117816,
+   "size": [
+    430,
+    316
+   ],
+   "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  },
+  "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "plot": {
+   "fps": 64.7,
+   "points": 10000
+  },
+  "scatter": {
+   "fps": 64,
+   "points": 5000,
+   "colours": 447,
+   "width": 756
+  },
+  "flow": {
+   "fps": 51.2,
+   "width": 1282,
+   "height": 644,
+   "cells": 6000,
+   "different": 12
+  }
+ },
+ "ci": {
+  "run_id": "53089092555",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "d8e93e928bf3e4dceefcff7f239dede9b85fa675",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
