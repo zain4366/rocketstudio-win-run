@@ -1,0 +1,180 @@
+{
+ "source": "github-windows-webview2",
+ "code_hash": "942526821b97f3ba6c0289356884fc73315b625d8caa6a87156433d763bf86ca",
+ "date": "2027-01-01T18:17:59.306Z",
+ "ids": {
+  "UX-EX2": [
+   {
+    "name": "every pair of numbers as points, on the diagonal how often each occurs, above it how closely they go together",
+    "ok": true,
+    "detail": {
+     "cols": [
+      "Rocket › Fins › span",
+      "Apogee",
+      "Max speed"
+     ],
+     "far": [
+      3.3306690738754696e-16,
+      0,
+      0
+     ],
+     "colours": 627
+    }
+   },
+   {
+    "name": "numbers added and left out",
+    "ok": true,
+    "detail": {
+     "was": [
+      "Rocket › Fins › span",
+      "Apogee",
+      "Max speed"
+     ],
+     "offered": [
+      "Max Machresult"
+     ],
+     "added": [
+      "Rocket › Fins › span",
+      "Apogee",
+      "Max speed",
+      "Max Mach"
+     ],
+     "left": [
+      "Apogee",
+      "Max speed",
+      "Max Mach"
+     ]
+    }
+   },
+   {
+    "name": "a box dragged round points marks the same runs in every panel",
+    "ok": true,
+    "detail": {
+     "picked": 8,
+     "inside": 8,
+     "of": 14
+    }
+   },
+   {
+    "name": "a click on a point opens its run",
+    "ok": true,
+    "detail": {
+     "q": {
+      "q": 9,
+      "run": 29,
+      "room": 19.310184398443777
+     },
+     "tip": "Run 29\nFlight\nApogee: 849.5 m\nMax speed: 191.5 m/s"
+    }
+   },
+   {
+    "name": "and its design comes back from there",
+    "ok": true,
+    "detail": "solved"
+   },
+   {
+    "name": "points coloured by a number, with its scale",
+    "ok": true,
+    "detail": {
+     "byNumber": "design.Fins.span_m",
+     "legend": true
+    }
+   },
+   {
+    "name": "arrows from run to run, Enter opens it, Escape lets go",
+    "ok": true,
+    "detail": {
+     "k0": 0,
+     "k1": 1,
+     "opens": 61,
+     "said": 61
+    }
+   }
+  ],
+  "EXP-02": [
+   {
+    "name": "every pair of numbers as points, on the diagonal how often each occurs, above it how closely they go together",
+    "ok": true,
+    "detail": {
+     "cols": [
+      "Rocket › Fins › span",
+      "Apogee",
+      "Max speed"
+     ],
+     "far": [
+      3.3306690738754696e-16,
+      0,
+      0
+     ],
+     "colours": 627
+    }
+   },
+   {
+    "name": "a click on a point opens its run",
+    "ok": true,
+    "detail": {
+     "q": {
+      "q": 9,
+      "run": 29,
+      "room": 19.310184398443777
+     },
+     "tip": "Run 29\nFlight\nApogee: 849.5 m\nMax speed: 191.5 m/s"
+    }
+   },
+   {
+    "name": "and its design comes back from there",
+    "ok": true,
+    "detail": "solved"
+   }
+  ],
+  "UX-F5": [
+   {
+    "name": "no page shows a bare 'null', 'undefined' or 'NaN'",
+    "ok": true,
+    "detail": []
+   }
+  ]
+ },
+ "features": {
+  "correlogram": true,
+  "correlogram_choose": true,
+  "correlogram_brush": true,
+  "correlogram_click_inspector": true,
+  "correlogram_restore": true,
+  "correlogram_colour": true,
+  "correlogram_keyboard": true
+ },
+ "page_switch": {},
+ "contrast": {},
+ "keyboard": {
+  "tabs": {}
+ },
+ "screenshots": [
+  "T31_correlogram.png",
+  "T31_correlogram_marked.png",
+  "T31_correlogram_point.png",
+  "T31_correlogram_colour.png"
+ ],
+ "notes": [],
+ "webview": "Microsoft Edge 158.0.4370.61, Chromium 158.0.8127.108, Microsoft Edge WebView2 158.0.4370.61",
+ "videos": [],
+ "sequences": [],
+ "stray_words": 0,
+ "strays": [],
+ "all_console_errors": [],
+ "console_errors": 0,
+ "external_requests": 0,
+ "external_urls": [],
+ "ci": {
+  "run_id": "53172552629",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "6ced9145195da19935679e92798870565379719f",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
