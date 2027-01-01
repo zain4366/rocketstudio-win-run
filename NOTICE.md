@@ -1,6 +1,6 @@
 # NOTICE
 
-This product (codename in `shared/constants.json`) is released under the MIT License (see `LICENSE`), copyright (c) 2026 the RocketStudio author.
+This product (codename in `shared/constants.json`) is released under the MIT License (see `LICENSE`), copyright (c) 2026 the app's author.
 
 It is designed to bundle the third-party components listed below. Each is used under its own licence; the full licence texts are shipped in `licenses/` inside the installer (collected in T2 from each package's own files). Versions and sources are recorded in `docs/licences.md`. Components are added to this file in the task that first bundles them; until then the entries describe intended use. Since T2 the installer's `licenses/INDEX.md` lists every bundled Python distribution with its declared licence and licence files (generated at build time, ADR-007).
 

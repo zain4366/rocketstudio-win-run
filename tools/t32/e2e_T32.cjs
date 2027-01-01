@@ -734,6 +734,8 @@ async function shareWords() {
       await open(id, tab, 350);
       if (id === "reports") { await sleep(600); await waitFor(() => !document.querySelector(".rp-preview.busy") && !!document.querySelector("#rp-pages, #rp-pages-big")); await sleep(300); }          // its pages are drawn a moment later
       await ev(() => { for (const d of document.querySelectorAll(".page:not([hidden]) details")) d.open = true; });
+      // a licence text is fetched when its part opens: count when nothing more arrives
+      for (let k = 0, was = -1; k < 40; k++) { const now = await ev(() => document.querySelectorAll(".page:not([hidden]) [tabindex='0'], .page:not([hidden]) button").length); if (now === was) break; was = now; await sleep(300); }
       // reached = the element, or one with the same stable key: a part that is drawn anew makes new elements (as T30's walk)
       const n = await ev(() => { window.__seen = new Set(); window.__keys = new Set(); window.__key = (e) => `${e.tagName}|${e.id || ""}|${e.getAttribute("aria-label") || ""}|${(e.textContent || "").trim().slice(0, 40)}`;
         const see = () => { const a = document.activeElement; if (!a || a === document.body) return; window.__seen.add(a); window.__keys.add(window.__key(a)); }; if (window.__see) document.removeEventListener("focusin", window.__see, true); window.__see = see; document.addEventListener("focusin", see, true);

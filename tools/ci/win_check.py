@@ -350,7 +350,7 @@ def t32_pages(j: C.Job, names: str) -> None:
     j.python("e2edata_T32", ["tools/run_T32.py", "e2edata"], 15)
     for k in names or "abcde":
         j.ps(f"page_T32_{k}", "tools/run_T6.ps1", ["-Stage", "e2e", "-Venv", j.venv, "-E2EScript", "tools\\t32\\e2e_T32.cjs", "-E2EOutDir", "results\\T32"], 40, ("pip", "install", "e2edata_T32"),
-             env=user_data(j, f"T32_{k}") | {"ROCKET_T32_SHARE": k})
+             env=user_data(j, f"release_{k}") | {"ROCKET_T32_SHARE": k})          # the app shows this folder's name, and no page may speak of a task (verify_T32 N1)
         app_logs(j, f"T32_{k}")
 
 

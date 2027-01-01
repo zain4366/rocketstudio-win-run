@@ -696,6 +696,8 @@ def p_fmea() -> dict:
         def table() -> dict:
             return box.call("GET", "/v1/fmea")
 
+        from rocketstudio.help.words import plain
+
         def not_there(t: dict) -> list[str]:
             fs = box.call("GET", "/v1/flight/state")
             want = [c["title"] for c in fs.get("cards") or [] if c["verdict"] in ("fail", "warn", "caution")]
@@ -703,7 +705,7 @@ def p_fmea() -> dict:
                 want += [w if isinstance(w, str) else str(w.get("message") or w.get("text")) for w in (box.sc.session.result_values(m) or {}).get("warnings") or []]
             seeds = " ".join(x["text"] for r in t["rows"] for x in r["seeds"])
             flat = " ".join(seeds.split())
-            return [w[:120] for w in want if " ".join(w.split())[:60] not in flat]
+            return [w[:120] for w in want if " ".join(plain(w).split())[:60] not in flat]          # the table says them in the app's words (T32: help/words.py)
         for ex in EXAMPLES:
             H.open_example(box, ex)
             H.solve_every(box)

@@ -232,6 +232,7 @@ export function matrixTab({ sheet, side, filter, inspector, go, tagRuns }) {
 
   /** The run under the pointer or the keyboard in every panel, and the box being dragged. */
   function drawTop() {
+    if (!S.data || !S.g) return;                                              // the pointer left before the first picture (T32)
     const g = S.g, dpr = window.devicePixelRatio || 1, ctx = top.getContext("2d");
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, g.W, g.H);
