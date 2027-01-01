@@ -1,0 +1,63 @@
+{
+ "source": "github-actions",
+ "run": "53089560402",
+ "commit": "2adb58ce51c7e7487e6aff45e528fc2f1ce98a5b",
+ "job": "measure-30a",
+ "system": "Windows-2025Server-10.0.26100-SP0",
+ "cpu": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+ "logical_cpus": 4,
+ "steps": [
+  {
+   "name": "venv",
+   "exit": 0,
+   "seconds": 4.8
+  },
+  {
+   "name": "pip",
+   "exit": 0,
+   "seconds": 28.6
+  },
+  {
+   "name": "pip_freeze",
+   "exit": 0,
+   "seconds": 0.4
+  },
+  {
+   "name": "T30a_env",
+   "exit": 0,
+   "seconds": 0.2
+  },
+  {
+   "name": "mav_venv",
+   "exit": 0,
+   "seconds": 4.2
+  },
+  {
+   "name": "pymavlink",
+   "exit": 0,
+   "seconds": 10.2
+  },
+  {
+   "name": "port_pair",
+   "exit": 0,
+   "seconds": 11.8
+  },
+  {
+   "name": "T30a_engine",
+   "exit": 0,
+   "seconds": 749.5
+  }
+ ],
+ "ci": {
+  "run_id": "53089560402",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "2adb58ce51c7e7487e6aff45e528fc2f1ce98a5b",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}

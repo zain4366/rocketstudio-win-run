@@ -1,0 +1,1466 @@
+{
+ "source": "github-windows",
+ "code_hash": "759f6554ecbcff3fe16ba4a1b8e8b4f6b698d22617d207c373ad16b1a9c1c7c4",
+ "shares": {
+  "flight:l2-generic-j mavlink": {
+   "stream": [
+    {
+     "project": "l2-generic-j",
+     "format": "mavlink",
+     "lines_of_the_trace": 13251,
+     "sent": 13251,
+     "until_s": 127.5,
+     "timing": {
+      "lines": 13251,
+      "period_ms": 10.0,
+      "late_50_ms": 0.0004000000330961484,
+      "late_99_ms": 0.24239999999053907,
+      "late_999_ms": 0.3230000000371547,
+      "late_max_ms": 0.3466000000571512,
+      "kept": true
+     },
+     "receiver": "pymavlink",
+     "received": 13251,
+     "twice": 0,
+     "out_of_order": 0,
+     "not_readable": 0,
+     "values": 147750,
+     "not_equal_32_bit": 0,
+     "worst_at": "",
+     "samples": {
+      "accelerometer": {
+       "trace": 13251,
+       "read": 13251
+      },
+      "gyroscope": {
+       "trace": 13251,
+       "read": 13251
+      },
+      "barometer": {
+       "trace": 6626,
+       "read": 6626
+      },
+      "gnss": {
+       "trace": 663,
+       "read": 663
+      }
+     },
+     "messages": 14047
+    }
+   ],
+   "practice": {
+    "project": "l2-generic-j",
+    "format": "mavlink",
+    "events": {
+     "apogee": {
+      "planned_s": 17.056203753906168,
+      "found_s": 17.36029030000003,
+      "verdict": "on_time"
+     },
+     "drogue": {
+      "planned_s": 17.06,
+      "found_s": 17.36029030000003,
+      "verdict": "on_time"
+     },
+     "main": {
+      "planned_s": 93.98,
+      "found_s": 94.04029250000002,
+      "verdict": "on_time"
+     }
+    },
+    "log": [
+     "PRACTICE COMPUTER READY",
+     "EVENT LAUNCH 5110",
+     "EVENT APOGEE 22360",
+     "EVENT DROGUE 22360",
+     "EVENT MAIN 99040"
+    ]
+   }
+  },
+  "flight:l2-generic-j text": {
+   "stream": [
+    {
+     "project": "l2-generic-j",
+     "format": "text",
+     "lines_of_the_trace": 13251,
+     "sent": 13251,
+     "until_s": 127.5,
+     "timing": {
+      "lines": 13251,
+      "period_ms": 10.0,
+      "late_50_ms": 0.0004000000330961484,
+      "late_99_ms": 0.23279999999203937,
+      "late_999_ms": 0.3080000000181826,
+      "late_max_ms": 0.3842000000418011,
+      "kept": true
+     },
+     "receiver": "own",
+     "received": 13251,
+     "twice": 0,
+     "out_of_order": 0,
+     "not_readable": 0,
+     "values": 101372,
+     "worst_last_digits": 0.49998931509515065,
+     "worst_at": "line 7167, gyro_x_deg_s: -0.137 for -0.13650001068490486",
+     "samples": {
+      "accelerometer": {
+       "trace": 13251,
+       "read": 13251
+      },
+      "gyroscope": {
+       "trace": 13251,
+       "read": 13251
+      },
+      "barometer": {
+       "trace": 6626,
+       "read": 6626
+      },
+      "gnss": {
+       "trace": 663,
+       "read": 663
+      }
+     }
+    },
+    {
+     "project": "l2-generic-j",
+     "format": "text",
+     "lines_of_the_trace": 13251,
+     "sent": 13251,
+     "until_s": 127.5,
+     "timing": {
+      "lines": 13251,
+      "period_ms": 10.0,
+      "late_50_ms": 0.0004000000330961484,
+      "late_99_ms": 0.23279999999203937,
+      "late_999_ms": 0.3080000000181826,
+      "late_max_ms": 0.3842000000418011,
+      "kept": true
+     },
+     "receiver": "compiled",
+     "received": 13251,
+     "twice": 0,
+     "out_of_order": 0,
+     "not_readable": 0,
+     "values": 101372,
+     "worst_last_digits": 0.49998931509515065,
+     "worst_at": "line 7167, gyro_x_deg_s: -0.137 for -0.13650001068490486",
+     "samples": {
+      "accelerometer": {
+       "trace": 13251,
+       "read": 13251
+      },
+      "gyroscope": {
+       "trace": 13251,
+       "read": 13251
+      },
+      "barometer": {
+       "trace": 6626,
+       "read": 6626
+      },
+      "gnss": {
+       "trace": 663,
+       "read": 663
+      }
+     }
+    }
+   ],
+   "practice": {
+    "project": "l2-generic-j",
+    "format": "text",
+    "events": {
+     "apogee": {
+      "planned_s": 17.056203753906168,
+      "found_s": 17.36026770000001,
+      "verdict": "on_time"
+     },
+     "drogue": {
+      "planned_s": 17.06,
+      "found_s": 17.36026770000001,
+      "verdict": "on_time"
+     },
+     "main": {
+      "planned_s": 93.98,
+      "found_s": 94.04036910000002,
+      "verdict": "on_time"
+     }
+    },
+    "log": [
+     "PRACTICE COMPUTER READY",
+     "EVENT LAUNCH 5110",
+     "EVENT APOGEE 22360",
+     "EVENT DROGUE 22360",
+     "EVENT MAIN 99040"
+    ]
+   }
+  },
+  "flight:l1-generic-h text": {
+   "stream": [
+    {
+     "project": "l1-generic-h",
+     "format": "text",
+     "lines_of_the_trace": 16036,
+     "sent": 16036,
+     "until_s": 155.35,
+     "timing": {
+      "lines": 16036,
+      "period_ms": 10.0,
+      "late_50_ms": 0.0004000000330961484,
+      "late_99_ms": 0.23570000001882363,
+      "late_999_ms": 0.39090000001351655,
+      "late_max_ms": 8.954500000015742,
+      "kept": true
+     },
+     "receiver": "own",
+     "received": 16036,
+     "twice": 0,
+     "out_of_order": 0,
+     "not_readable": 0,
+     "values": 192432,
+     "worst_last_digits": 0.4999969997809828,
+     "worst_at": "line 11778, accel_x_m_s2: 10.28 for 10.28499996999781",
+     "samples": {
+      "accelerometer": {
+       "trace": 16036,
+       "read": 16036
+      },
+      "gyroscope": {
+       "trace": 16036,
+       "read": 16036
+      },
+      "barometer": {
+       "trace": 8018,
+       "read": 8018
+      },
+      "gnss": {
+       "trace": 802,
+       "read": 802
+      }
+     }
+    },
+    {
+     "project": "l1-generic-h",
+     "format": "text",
+     "lines_of_the_trace": 16036,
+     "sent": 16036,
+     "until_s": 155.35,
+     "timing": {
+      "lines": 16036,
+      "period_ms": 10.0,
+      "late_50_ms": 0.0004000000330961484,
+      "late_99_ms": 0.23570000001882363,
+      "late_999_ms": 0.39090000001351655,
+      "late_max_ms": 8.954500000015742,
+      "kept": true
+     },
+     "receiver": "compiled",
+     "received": 16036,
+     "twice": 0,
+     "out_of_order": 0,
+     "not_readable": 0,
+     "values": 192432,
+     "worst_last_digits": 0.4999969997809828,
+     "worst_at": "line 11778, accel_x_m_s2: 10.28 for 10.28499996999781",
+     "samples": {
+      "accelerometer": {
+       "trace": 16036,
+       "read": 16036
+      },
+      "gyroscope": {
+       "trace": 16036,
+       "read": 16036
+      },
+      "barometer": {
+       "trace": 8018,
+       "read": 8018
+      },
+      "gnss": {
+       "trace": 802,
+       "read": 802
+      }
+     }
+    }
+   ],
+   "practice": {
+    "project": "l1-generic-h",
+    "format": "text",
+    "events": {
+     "apogee": {
+      "planned_s": 11.156936747196374,
+      "found_s": 11.480279800000005,
+      "verdict": "on_time"
+     },
+     "main": {
+      "planned_s": 11.16,
+      "found_s": 11.480279800000005,
+      "verdict": "on_time"
+     }
+    },
+    "log": [
+     "PRACTICE COMPUTER READY",
+     "EVENT LAUNCH 5110",
+     "EVENT APOGEE 16480",
+     "EVENT MAIN 16480"
+    ]
+   }
+  },
+  "flight:l1-generic-h mavlink": {
+   "stream": [
+    {
+     "project": "l1-generic-h",
+     "format": "mavlink",
+     "lines_of_the_trace": 16036,
+     "sent": 16036,
+     "until_s": 155.35,
+     "timing": {
+      "lines": 16036,
+      "period_ms": 10.0,
+      "late_50_ms": 0.0004000000330961484,
+      "late_99_ms": 0.23620000007440467,
+      "late_999_ms": 0.3198000000566026,
+      "late_max_ms": 4.006100000083279,
+      "kept": true
+     },
+     "receiver": "pymavlink",
+     "received": 16036,
+     "twice": 0,
+     "out_of_order": 0,
+     "not_readable": 0,
+     "values": 178802,
+     "not_equal_32_bit": 0,
+     "worst_at": "",
+     "samples": {
+      "accelerometer": {
+       "trace": 16036,
+       "read": 16036
+      },
+      "gyroscope": {
+       "trace": 16036,
+       "read": 16036
+      },
+      "barometer": {
+       "trace": 8018,
+       "read": 8018
+      },
+      "gnss": {
+       "trace": 802,
+       "read": 802
+      }
+     },
+     "messages": 16999
+    }
+   ],
+   "practice": {
+    "project": "l1-generic-h",
+    "format": "mavlink",
+    "events": {
+     "apogee": {
+      "planned_s": 11.156936747196374,
+      "found_s": 11.48030680000005,
+      "verdict": "on_time"
+     },
+     "main": {
+      "planned_s": 11.16,
+      "found_s": 11.48030680000005,
+      "verdict": "on_time"
+     }
+    },
+    "log": [
+     "PRACTICE COMPUTER READY",
+     "EVENT LAUNCH 5110",
+     "EVENT APOGEE 16480",
+     "EVENT MAIN 16480"
+    ]
+   }
+  },
+  "flight:knsb-dual-deploy text": {
+   "stream": [
+    {
+     "project": "knsb-dual-deploy",
+     "format": "text",
+     "lines_of_the_trace": 12488,
+     "sent": 12488,
+     "until_s": 119.87,
+     "timing": {
+      "lines": 12488,
+      "period_ms": 10.0,
+      "late_50_ms": 0.0005000000555810402,
+      "late_99_ms": 0.262200000008761,
+      "late_999_ms": 0.34279999999853317,
+      "late_max_ms": 0.4634000000578453,
+      "kept": true
+     },
+     "receiver": "own",
+     "received": 12488,
+     "twice": 0,
+     "out_of_order": 0,
+     "not_readable": 0,
+     "values": 174832,
+     "worst_last_digits": 0.499998562833337,
+     "worst_at": "line 8593, accel_x_m_s2: -1.919 for -1.9185000014371667",
+     "samples": {
+      "accelerometer": {
+       "trace": 12488,
+       "read": 12488
+      },
+      "gyroscope": {
+       "trace": 12488,
+       "read": 12488
+      },
+      "barometer": {
+       "trace": 6244,
+       "read": 6244
+      },
+      "gnss": {
+       "trace": 625,
+       "read": 625
+      }
+     }
+    },
+    {
+     "project": "knsb-dual-deploy",
+     "format": "text",
+     "lines_of_the_trace": 12488,
+     "sent": 12488,
+     "until_s": 119.87,
+     "timing": {
+      "lines": 12488,
+      "period_ms": 10.0,
+      "late_50_ms": 0.0005000000555810402,
+      "late_99_ms": 0.262200000008761,
+      "late_999_ms": 0.34279999999853317,
+      "late_max_ms": 0.4634000000578453,
+      "kept": true
+     },
+     "receiver": "compiled",
+     "received": 12488,
+     "twice": 0,
+     "out_of_order": 0,
+     "not_readable": 0,
+     "values": 174832,
+     "worst_last_digits": 0.499998562833337,
+     "worst_at": "line 8593, accel_x_m_s2: -1.919 for -1.9185000014371667",
+     "samples": {
+      "accelerometer": {
+       "trace": 12488,
+       "read": 12488
+      },
+      "gyroscope": {
+       "trace": 12488,
+       "read": 12488
+      },
+      "barometer": {
+       "trace": 6244,
+       "read": 6244
+      },
+      "gnss": {
+       "trace": 625,
+       "read": 625
+      }
+     }
+    }
+   ],
+   "practice": {
+    "project": "knsb-dual-deploy",
+    "format": "text",
+    "events": {
+     "apogee": {
+      "planned_s": 16.38638675283261,
+      "found_s": 16.640310500000055,
+      "verdict": "on_time"
+     },
+     "drogue": {
+      "planned_s": 16.39,
+      "found_s": 16.640310500000055,
+      "verdict": "on_time"
+     },
+     "main": {
+      "planned_s": 86.76,
+      "found_s": 86.84033630000005,
+      "verdict": "on_time"
+     }
+    },
+    "log": [
+     "PRACTICE COMPUTER READY",
+     "EVENT LAUNCH 5110",
+     "EVENT APOGEE 21640",
+     "EVENT DROGUE 21640",
+     "EVENT MAIN 91840"
+    ]
+   }
+  },
+  "flight:knsb-dual-deploy mavlink": {
+   "stream": [
+    {
+     "project": "knsb-dual-deploy",
+     "format": "mavlink",
+     "lines_of_the_trace": 12488,
+     "sent": 12488,
+     "until_s": 119.87,
+     "timing": {
+      "lines": 12488,
+      "period_ms": 10.0,
+      "late_50_ms": 0.0004999999418942025,
+      "late_99_ms": 0.2801000000545173,
+      "late_999_ms": 0.3348000000187312,
+      "late_max_ms": 0.4883000000290849,
+      "kept": true
+     },
+     "receiver": "pymavlink",
+     "received": 12488,
+     "twice": 0,
+     "out_of_order": 0,
+     "not_readable": 0,
+     "values": 139243,
+     "not_equal_32_bit": 0,
+     "worst_at": "",
+     "samples": {
+      "accelerometer": {
+       "trace": 12488,
+       "read": 12488
+      },
+      "gyroscope": {
+       "trace": 12488,
+       "read": 12488
+      },
+      "barometer": {
+       "trace": 6244,
+       "read": 6244
+      },
+      "gnss": {
+       "trace": 625,
+       "read": 625
+      }
+     },
+     "messages": 13238
+    }
+   ],
+   "practice": {
+    "project": "knsb-dual-deploy",
+    "format": "mavlink",
+    "events": {
+     "apogee": {
+      "planned_s": 16.38638675283261,
+      "found_s": 16.640502500000025,
+      "verdict": "on_time"
+     },
+     "drogue": {
+      "planned_s": 16.39,
+      "found_s": 16.640502500000025,
+      "verdict": "on_time"
+     },
+     "main": {
+      "planned_s": 86.76,
+      "found_s": 86.84038520000001,
+      "verdict": "on_time"
+     }
+    },
+    "log": [
+     "PRACTICE COMPUTER READY",
+     "EVENT LAUNCH 5110",
+     "EVENT APOGEE 21640",
+     "EVENT DROGUE 21640",
+     "EVENT MAIN 91840"
+    ]
+   }
+  },
+  "injected:text 0": {
+   "way": "text",
+   "period_ms": 10.0,
+   "injected": 20,
+   "landed_minus_sample_ms": [
+    0.10370000007231539,
+    0.08840000004495252,
+    0.12589999997536516,
+    0.14710000000833778,
+    0.16150000000381137,
+    0.09250000002336556,
+    0.2057000000514897,
+    0.06440000003760105,
+    0.16869999999924445,
+    0.05410000001582205,
+    0.05499999998370697,
+    0.056700000077292145,
+    0.08270000000276667,
+    0.07100000005699769,
+    0.09500000000084441,
+    0.06200000001577166,
+    0.060200000056909175,
+    0.11039999999873373,
+    0.09020000001314088,
+    0.0679000000491925
+   ]
+  },
+  "injected:text 1": {
+   "way": "text",
+   "period_ms": 10.0,
+   "injected": 21,
+   "landed_minus_sample_ms": [
+    0.08339999998963066,
+    0.1038999999765089,
+    0.05640000006224,
+    0.2588000000105506,
+    0.06980000003298237,
+    0.056600000070794465,
+    0.05859999997470666,
+    0.06410000005852012,
+    0.2089999999634884,
+    0.33640000005519255,
+    0.08190000003693854,
+    0.08849999998794544,
+    0.06490000007008945,
+    0.08030000003600435,
+    0.07110000003685002,
+    0.10730000004066653,
+    0.07799999999491547,
+    0.09449999998167868,
+    0.1129000000226199,
+    0.10230000000710504,
+    0.1748000000638683
+   ]
+  },
+  "injected:text with the board's time 0": {
+   "way": "text with the board's time",
+   "period_ms": 10.0,
+   "injected": 20,
+   "landed_minus_sample_ms": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2.220446049250313e-13,
+    4.440892098500626e-13,
+    4.440892098500626e-13,
+    0.0,
+    0.0,
+    -4.440892098500626e-13,
+    4.440892098500626e-13,
+    0.0,
+    0.0,
+    -8.881784197001252e-13,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "injected:text with the board's time 1": {
+   "way": "text with the board's time",
+   "period_ms": 10.0,
+   "injected": 21,
+   "landed_minus_sample_ms": [
+    0.0,
+    0.0,
+    5.551115123125783e-14,
+    1.3877787807814457e-13,
+    1.942890293094024e-13,
+    2.220446049250313e-13,
+    4.440892098500626e-13,
+    0.0,
+    0.0,
+    0.0,
+    4.440892098500626e-13,
+    0.0,
+    8.881784197001252e-13,
+    -8.881784197001252e-13,
+    -8.881784197001252e-13,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "injected:status text 0": {
+   "way": "status text",
+   "period_ms": 10.0,
+   "injected": 20,
+   "landed_minus_sample_ms": [
+    0.19479999997651376,
+    0.114600000006293,
+    0.13389999997343027,
+    0.09340000001889504,
+    0.09529999995716576,
+    0.11089999994973176,
+    0.21449999999734182,
+    0.09180000002295685,
+    0.5742000000052983,
+    0.09620000002108497,
+    0.20550000002028668,
+    0.08989999996611431,
+    0.1819000000526927,
+    0.1153999999594646,
+    0.12660000005837446,
+    0.10070000000261814,
+    0.09839999998284554,
+    0.09539999998153803,
+    0.08919999997480943,
+    0.11249999999485283
+   ]
+  },
+  "injected:status text 1": {
+   "way": "status text",
+   "period_ms": 10.0,
+   "injected": 21,
+   "landed_minus_sample_ms": [
+    0.1210000000082534,
+    0.29779999997581186,
+    0.1084999999330094,
+    0.09309999997642038,
+    0.0978000000122839,
+    0.08069999997134536,
+    0.09080000000261101,
+    0.08599999997849217,
+    0.08719999997541805,
+    0.15140000004087995,
+    0.0829999999405473,
+    0.10769999994408863,
+    0.11290000002661671,
+    0.08069999997584176,
+    0.08710000001421747,
+    0.08960000000080015,
+    0.15299999999562885,
+    0.08620000000014727,
+    0.11289999999064548,
+    0.1452000000199405,
+    0.4710999999488763
+   ]
+  },
+  "flight:l3-generic-m text": {
+   "stream": [
+    {
+     "project": "l3-generic-m",
+     "format": "text",
+     "lines_of_the_trace": 17494,
+     "sent": 17494,
+     "until_s": 169.93,
+     "timing": {
+      "lines": 17494,
+      "period_ms": 10.0,
+      "late_50_ms": 0.00040000008993956726,
+      "late_99_ms": 0.24340000004485773,
+      "late_999_ms": 0.3253000000427164,
+      "late_max_ms": 0.7788000000346074,
+      "kept": true
+     },
+     "receiver": "own",
+     "received": 17494,
+     "twice": 0,
+     "out_of_order": 0,
+     "not_readable": 0,
+     "values": 209928,
+     "worst_last_digits": 0.49999968939035133,
+     "worst_at": "line 5384, gyro_x_rad_s: -0.1156 for -0.11564999996893903",
+     "samples": {
+      "accelerometer": {
+       "trace": 17494,
+       "read": 17494
+      },
+      "gyroscope": {
+       "trace": 17494,
+       "read": 17494
+      },
+      "barometer": {
+       "trace": 8747,
+       "read": 8747
+      },
+      "gnss": {
+       "trace": 875,
+       "read": 875
+      }
+     }
+    },
+    {
+     "project": "l3-generic-m",
+     "format": "text",
+     "lines_of_the_trace": 17494,
+     "sent": 17494,
+     "until_s": 169.93,
+     "timing": {
+      "lines": 17494,
+      "period_ms": 10.0,
+      "late_50_ms": 0.00040000008993956726,
+      "late_99_ms": 0.24340000004485773,
+      "late_999_ms": 0.3253000000427164,
+      "late_max_ms": 0.7788000000346074,
+      "kept": true
+     },
+     "receiver": "compiled",
+     "received": 17494,
+     "twice": 0,
+     "out_of_order": 0,
+     "not_readable": 0,
+     "values": 209928,
+     "worst_last_digits": 0.49999968939035133,
+     "worst_at": "line 5384, gyro_x_rad_s: -0.1156 for -0.11564999996893903",
+     "samples": {
+      "accelerometer": {
+       "trace": 17494,
+       "read": 17494
+      },
+      "gyroscope": {
+       "trace": 17494,
+       "read": 17494
+      },
+      "barometer": {
+       "trace": 8747,
+       "read": 8747
+      },
+      "gnss": {
+       "trace": 875,
+       "read": 875
+      }
+     }
+    }
+   ],
+   "practice": {
+    "project": "l3-generic-m",
+    "format": "text",
+    "events": {
+     "apogee": {
+      "planned_s": 22.146129747500247,
+      "found_s": 22.26025640000006,
+      "verdict": "on_time"
+     },
+     "drogue": {
+      "planned_s": 22.150000000000002,
+      "found_s": 22.26025640000006,
+      "verdict": "on_time"
+     },
+     "main": {
+      "planned_s": 126.03,
+      "found_s": 126.14031890000001,
+      "verdict": "on_time"
+     }
+    },
+    "log": [
+     "PRACTICE COMPUTER READY",
+     "EVENT LAUNCH 5110",
+     "EVENT APOGEE 27260",
+     "EVENT DROGUE 27260",
+     "EVENT MAIN 131140"
+    ]
+   }
+  },
+  "flight:l3-generic-m mavlink": {
+   "stream": [
+    {
+     "project": "l3-generic-m",
+     "format": "mavlink",
+     "lines_of_the_trace": 17494,
+     "sent": 17494,
+     "until_s": 169.93,
+     "timing": {
+      "lines": 17494,
+      "period_ms": 10.0,
+      "late_50_ms": 0.0004000000330961484,
+      "late_99_ms": 0.26880000007167837,
+      "late_999_ms": 0.3297999999176682,
+      "late_max_ms": 0.6624999999758074,
+      "kept": true
+     },
+     "receiver": "pymavlink",
+     "received": 17494,
+     "twice": 0,
+     "out_of_order": 0,
+     "not_readable": 0,
+     "values": 195059,
+     "not_equal_32_bit": 0,
+     "worst_at": "",
+     "samples": {
+      "accelerometer": {
+       "trace": 17494,
+       "read": 17494
+      },
+      "gyroscope": {
+       "trace": 17494,
+       "read": 17494
+      },
+      "barometer": {
+       "trace": 8747,
+       "read": 8747
+      },
+      "gnss": {
+       "trace": 875,
+       "read": 875
+      }
+     },
+     "messages": 18544
+    }
+   ],
+   "practice": {
+    "project": "l3-generic-m",
+    "format": "mavlink",
+    "events": {
+     "apogee": {
+      "planned_s": 22.146129747500247,
+      "found_s": 22.260345200000017,
+      "verdict": "on_time"
+     },
+     "drogue": {
+      "planned_s": 22.150000000000002,
+      "found_s": 22.260345200000017,
+      "verdict": "on_time"
+     },
+     "main": {
+      "planned_s": 126.03,
+      "found_s": 126.14054429999999,
+      "verdict": "on_time"
+     }
+    },
+    "log": [
+     "PRACTICE COMPUTER READY",
+     "EVENT LAUNCH 5110",
+     "EVENT APOGEE 27260",
+     "EVENT DROGUE 27260",
+     "EVENT MAIN 131140"
+    ]
+   }
+  },
+  "injected:pin 0": {
+   "way": "pin",
+   "period_ms": 10.0,
+   "injected": 8,
+   "landed_minus_sample_ms": [
+    1.423600000048264,
+    0.4157000000213351,
+    1.8787000000246579,
+    1.4873000000168446,
+    1.8303000000239322,
+    0.8273999999941495,
+    0.4415000000195235,
+    0.5439000000340144
+   ]
+  },
+  "injected:pin 1": {
+   "way": "pin",
+   "period_ms": 10.0,
+   "injected": 8,
+   "landed_minus_sample_ms": [
+    1.4894999999796599,
+    1.1709999999220955,
+    0.38060000000772476,
+    0.43239999993138767,
+    1.3917999999968345,
+    1.4853999999839829,
+    1.1193000000222497,
+    1.7906999999972584
+   ]
+  },
+  "injected:pin 2": {
+   "way": "pin",
+   "period_ms": 10.0,
+   "injected": 8,
+   "landed_minus_sample_ms": [
+    1.2068000000045043,
+    1.119199999998266,
+    1.1050000000434324,
+    1.4822000000549451,
+    1.3668000000457425,
+    1.3289999999912538,
+    1.7862000000103961,
+    1.466600000021856
+   ]
+  },
+  "injected:pin 3": {
+   "way": "pin",
+   "period_ms": 10.0,
+   "injected": 8,
+   "landed_minus_sample_ms": [
+    0.348200000021226,
+    0.8162000000220271,
+    0.49769999996440717,
+    0.8401000000231029,
+    1.4997000000041005,
+    1.199299999993464,
+    0.9206999999467058,
+    0.9226999999594199
+   ]
+  },
+  "injected:pin 4": {
+   "way": "pin",
+   "period_ms": 10.0,
+   "injected": 8,
+   "landed_minus_sample_ms": [
+    1.6131000000632056,
+    1.2337000000115506,
+    1.1434000000508648,
+    0.17030000007256518,
+    1.5207000000962978,
+    0.28400000005124326,
+    1.4396000000846954,
+    1.7386000000083612
+   ]
+  },
+  "injected:actuator 0": {
+   "way": "actuator",
+   "period_ms": 10.0,
+   "injected": 16,
+   "landed_minus_sample_ms": [
+    0.10780000004606549,
+    0.23590000010242917,
+    0.10870000007798253,
+    0.11530000002951679,
+    0.14500000011596903,
+    0.2075000001149352,
+    0.12170000011790805,
+    0.1678000000491231,
+    0.15900000008084447,
+    0.16420000012207225,
+    0.12740000004196617,
+    0.2633000000376029,
+    0.4112000000624505,
+    0.18410000006063854,
+    0.23160000006505754,
+    0.18250000005615163
+   ]
+  },
+  "injected:actuator 1": {
+   "way": "actuator",
+   "period_ms": 10.0,
+   "injected": 16,
+   "landed_minus_sample_ms": [
+    0.14820000004434064,
+    0.1141999999754173,
+    0.14359999996949036,
+    0.14779999998154603,
+    0.12889999994059043,
+    0.2760999999600333,
+    0.1412999999454989,
+    0.150699999994508,
+    0.15679999993611915,
+    0.14689999993588998,
+    0.12190000003986512,
+    0.23329999999965878,
+    0.22349999994730751,
+    0.12209999998979981,
+    0.32290000004131514,
+    0.4511000000047005
+   ]
+  },
+  "injected:actuator 2": {
+   "way": "actuator",
+   "period_ms": 10.0,
+   "injected": 16,
+   "landed_minus_sample_ms": [
+    0.19279999999521902,
+    0.21600000007315767,
+    0.17920000001137026,
+    0.4122000000279513,
+    0.1634000000829694,
+    0.24170000001033642,
+    0.15300000000895153,
+    0.1744000000458712,
+    0.14140000000217867,
+    0.1637000000798139,
+    0.17120000002268654,
+    0.17690000003334205,
+    0.17670000009317732,
+    0.176400000027499,
+    0.3570000000348017,
+    0.168100000077942
+   ]
+  },
+  "sockets": {
+   "control_seen": true,
+   "listening_before": [
+    "127.0.0.1:64609"
+   ],
+   "listening_during": [
+    "127.0.0.1:64609"
+   ],
+   "listening_after": [
+    "127.0.0.1:64609"
+   ],
+   "to_other_machines": [],
+   "bench_process_seen": true,
+   "bench_process_sockets": 0,
+   "udp": 0,
+   "looks": 157,
+   "lines_sent": 1417
+  },
+  "refusals": {
+   "pair": "com0com",
+   "names": {
+    "socket://127.0.0.1:4000": "BAD_PORT",
+    "rfc2217://host:23": "BAD_PORT",
+    "loop://": "BAD_PORT",
+    "spy://COM3": "BAD_PORT",
+    "hwgrep://USB": "BAD_PORT",
+    "\\\\host\\pipe\\x": "BAD_PORT",
+    "\\\\.\\PhysicalDrive0": "BAD_PORT",
+    "/dev/sda": "BAD_PORT",
+    "/dev/tty/../sda": "BAD_PORT",
+    "C:\\file.txt": "BAD_PORT",
+    "COM": "BAD_PORT",
+    "COM0x3": "BAD_PORT",
+    "": "BAD_PORT"
+   },
+   "without_the_word": "NOT_CONFIRMED",
+   "port_opened_without_the_word": false,
+   "overfull": "LINE_FULL",
+   "overfull_load_percent": 926.4583333333334
+  },
+  "verdicts": {
+   "got": {
+    "on time": "on_time",
+    "early": "early",
+    "late": "late",
+    "missing": "missing",
+    "must not come, came": "unexpected",
+    "must not come, did not come": "as_wanted",
+    "repeated": "on_time",
+    "event no longer in the flight": "no_event",
+    "nothing came back": "missing"
+   },
+   "repeats_sent": 3,
+   "repeats_counted": 3
+  },
+  "api:settings": {
+   "features": {
+    "no_flight_said": true,
+    "needs_6dof_said": true,
+    "state": true,
+    "inputs_one_undo_step": true,
+    "bad_inputs_refused": true,
+    "preview": true,
+    "example_receiver": true,
+    "port_list": true,
+    "port_names_refused": true,
+    "real_port_needs_the_word": true,
+    "overfull_refused": true
+   },
+   "wrong": {}
+  },
+  "unchanged": {
+   "before_commit": "a037368d3c78fe1926eef9a370da70d67b92d9ee",
+   "system": "Windows AMD64",
+   "rows": [
+    {
+     "case": "flight: l1-generic-h",
+     "what": "result",
+     "before": "22c2c33911412be19a2690333f3f52e6c252cc78c24a203f53a39bd01428c83c",
+     "now": "22c2c33911412be19a2690333f3f52e6c252cc78c24a203f53a39bd01428c83c"
+    },
+    {
+     "case": "sensors: l1-generic-h",
+     "what": "sensor file",
+     "before": "7f6b4c3bbce7a6beaf84afd585ba429461003923e90cc5f1184ea4d676765c42",
+     "now": "7f6b4c3bbce7a6beaf84afd585ba429461003923e90cc5f1184ea4d676765c42"
+    },
+    {
+     "case": "knsb-dual-deploy",
+     "what": "file",
+     "before": "221e6aea5819b97e552bac1caa4d4afdd498e30b96aec3f23c0e24f2427b9485",
+     "now": "221e6aea5819b97e552bac1caa4d4afdd498e30b96aec3f23c0e24f2427b9485"
+    },
+    {
+     "case": "knsb-dual-deploy",
+     "what": "input_hash",
+     "before": "d6778f8752f5a4ec04c7bf2169426e856f0ff006c4994407555d6dd0800bd2c1",
+     "now": "d6778f8752f5a4ec04c7bf2169426e856f0ff006c4994407555d6dd0800bd2c1"
+    },
+    {
+     "case": "l1-generic-h",
+     "what": "file",
+     "before": "94cc91af86cbc5efca49b6e01eee74d7f59516f66abdba16f7502a1d0c07abaf",
+     "now": "94cc91af86cbc5efca49b6e01eee74d7f59516f66abdba16f7502a1d0c07abaf"
+    },
+    {
+     "case": "l1-generic-h",
+     "what": "input_hash",
+     "before": "d0a72db707a4ebe9df6b803d842e25d39ed655e7aec8fa25fc1847234ff510a5",
+     "now": "d0a72db707a4ebe9df6b803d842e25d39ed655e7aec8fa25fc1847234ff510a5"
+    },
+    {
+     "case": "l2-generic-j",
+     "what": "file",
+     "before": "735227983de04173d4c44735a0d81b4903bdb3e44a3b9d52f169b1e4081bc01d",
+     "now": "735227983de04173d4c44735a0d81b4903bdb3e44a3b9d52f169b1e4081bc01d"
+    },
+    {
+     "case": "l2-generic-j",
+     "what": "input_hash",
+     "before": "56b3c517fd5d34f2b3a08f1d9a060f07bc32b2d15db540977a5cfb6c4d6a98ac",
+     "now": "56b3c517fd5d34f2b3a08f1d9a060f07bc32b2d15db540977a5cfb6c4d6a98ac"
+    },
+    {
+     "case": "l3-generic-m",
+     "what": "file",
+     "before": "4181821ad04bb77c59f7ffbbc68f9cbf00f51c0cb40daf9a50b6b0b5390bbdb6",
+     "now": "4181821ad04bb77c59f7ffbbc68f9cbf00f51c0cb40daf9a50b6b0b5390bbdb6"
+    },
+    {
+     "case": "l3-generic-m",
+     "what": "input_hash",
+     "before": "de164b44a6ea9179af3caf8c5b6ca26f3ea133f2b11d65c169a3e8d7948546b5",
+     "now": "de164b44a6ea9179af3caf8c5b6ca26f3ea133f2b11d65c169a3e8d7948546b5"
+    },
+    {
+     "case": "rocketpy-valetudo",
+     "what": "file",
+     "before": "7580faac02921c858b933fe23a0c8fbc2f96a50e40e495d937aa7aee20efd5b9",
+     "now": "7580faac02921c858b933fe23a0c8fbc2f96a50e40e495d937aa7aee20efd5b9"
+    },
+    {
+     "case": "rocketpy-valetudo",
+     "what": "input_hash",
+     "before": "caa1b90bb168d49c1ca62a02d1e8133a5d9d8d34082a1a06a0f8c56ccd14f4fb",
+     "now": "caa1b90bb168d49c1ca62a02d1e8133a5d9d8d34082a1a06a0f8c56ccd14f4fb"
+    },
+    {
+     "case": "three-stage-model",
+     "what": "file",
+     "before": "a4f6713243a11fe9e38b32b5b98cca085f56c0db1368d3f5eab2c312657999d5",
+     "now": "a4f6713243a11fe9e38b32b5b98cca085f56c0db1368d3f5eab2c312657999d5"
+    },
+    {
+     "case": "three-stage-model",
+     "what": "input_hash",
+     "before": "47005d4ad162e1b545feeb1a37271093cf6731e65b057fe644ca183cdc5f01ff",
+     "now": "47005d4ad162e1b545feeb1a37271093cf6731e65b057fe644ca183cdc5f01ff"
+    },
+    {
+     "case": "hybrid-n2o-htpb-blowdown",
+     "what": "file",
+     "before": "e385b06754104c5f6c09cd54d3ca0555018b4d2b9d588a690d800a3c817990db",
+     "now": "e385b06754104c5f6c09cd54d3ca0555018b4d2b9d588a690d800a3c817990db"
+    },
+    {
+     "case": "hybrid-n2o-htpb-blowdown",
+     "what": "input_hash",
+     "before": "180d9145037c49c6489470192416fd05eede56a0dc31c40c0a75c6d492f0242a",
+     "now": "180d9145037c49c6489470192416fd05eede56a0dc31c40c0a75c6d492f0242a"
+    },
+    {
+     "case": "hybrid-gox-htpb-regulated",
+     "what": "file",
+     "before": "8142950e99e0034a4be8d049efd9e2e21fd277d2b1696e7d547dc6e2b185882b",
+     "now": "8142950e99e0034a4be8d049efd9e2e21fd277d2b1696e7d547dc6e2b185882b"
+    },
+    {
+     "case": "hybrid-gox-htpb-regulated",
+     "what": "input_hash",
+     "before": "7dc2eca7dc144cce11267eb503050b4acfcbfa90ce9b9afe72a2da2935157e29",
+     "now": "7dc2eca7dc144cce11267eb503050b4acfcbfa90ce9b9afe72a2da2935157e29"
+    },
+    {
+     "case": "liquid-lox-rp1-pressure-fed",
+     "what": "file",
+     "before": "6f294d09c4560c6f59a873439ed7d4bbbb62ddf976e56fb9563287d8616097e2",
+     "now": "6f294d09c4560c6f59a873439ed7d4bbbb62ddf976e56fb9563287d8616097e2"
+    },
+    {
+     "case": "liquid-lox-rp1-pressure-fed",
+     "what": "input_hash",
+     "before": "d199591271749cf6dd8b8ca06be4c1653d542ad57d6064f3827789d7e6fee277",
+     "now": "d199591271749cf6dd8b8ca06be4c1653d542ad57d6064f3827789d7e6fee277"
+    },
+    {
+     "case": "liquid-lm-ascent-class",
+     "what": "file",
+     "before": "e3037dd010b1106b6398261251a80d5733f5671f0b99e6df7cc8be845caf909b",
+     "now": "e3037dd010b1106b6398261251a80d5733f5671f0b99e6df7cc8be845caf909b"
+    },
+    {
+     "case": "liquid-lm-ascent-class",
+     "what": "input_hash",
+     "before": "7b2208cc1ece844244dbd64c9ae4e77a8ae591a3b33b1a66a553cfae3082a4a4",
+     "now": "7b2208cc1ece844244dbd64c9ae4e77a8ae591a3b33b1a66a553cfae3082a4a4"
+    }
+   ]
+  },
+  "api:files": {
+   "features": {
+    "csv": true,
+    "log_file": true,
+    "agent_cannot_reach_it": true
+   },
+   "wrong": {}
+  },
+  "api:more": {
+   "features": {
+    "keep_and_undo": true,
+    "cancel": true,
+    "one_at_a_time": true,
+    "kept_test_outdated": true,
+    "saved_and_opened_again": true
+   },
+   "wrong": {}
+  },
+  "api:runs": {
+   "features": {
+    "practice_run": true,
+    "live_since": true,
+    "perfect_run": true,
+    "wire_run": true
+   },
+   "wrong": {}
+  },
+  "serial": {
+   "pair": "com0com",
+   "rows": [
+    {
+     "format": "text",
+     "rate_hz": 100.0,
+     "lines": 2117,
+     "seconds": 21.16,
+     "late_50_ms": 0.097300000070355,
+     "late_99_ms": 0.4284000000041033,
+     "late_999_ms": 0.6419999999991433,
+     "late_max_ms": 0.8837999999897761,
+     "earliest_ms": 0.05850000003171374,
+     "drift_ms": 0.0035000000018214905,
+     "received": 2117,
+     "wrong_lines": 0,
+     "bytes_equal": true,
+     "asked_first": true
+    },
+    {
+     "format": "mavlink",
+     "rate_hz": 100.0,
+     "lines": 2117,
+     "seconds": 21.16,
+     "late_50_ms": 0.08400000002950492,
+     "late_99_ms": 0.40110000002169244,
+     "late_999_ms": 0.5725000000529334,
+     "late_max_ms": 0.626399999955396,
+     "earliest_ms": 0.058100000064342794,
+     "drift_ms": -0.0030000000927898895,
+     "received": 2117,
+     "wrong_lines": 0,
+     "bytes_equal": true,
+     "asked_first": true
+    }
+   ],
+   "back": [
+    {
+     "format": "text",
+     "way": "text",
+     "off_s": 0.2008769528036911,
+     "verdict": "on_time"
+    },
+    {
+     "format": "text",
+     "way": "pin",
+     "off_s": 0.1981304000000499,
+     "verdict": "on_time"
+    },
+    {
+     "format": "mavlink",
+     "way": "text",
+     "off_s": 0.20062105280362097,
+     "verdict": "on_time"
+    },
+    {
+     "format": "mavlink",
+     "way": "pin",
+     "off_s": 0.19894819999998603,
+     "verdict": "on_time"
+    }
+   ]
+  },
+  "timing": {
+   "rows": [
+    {
+     "format": "text",
+     "rate_hz": 100.0,
+     "lines": 2317,
+     "seconds": 23.16,
+     "late_50_ms": 0.050500000069675366,
+     "late_99_ms": 0.29140000011018685,
+     "late_999_ms": 0.36560000012286764,
+     "late_max_ms": 0.3702000000771477,
+     "earliest_ms": 0.01830000008595789,
+     "drift_ms": 1.509903313490213e-11,
+     "said_by_the_bench": {
+      "lines": 2317,
+      "period_ms": 10.0,
+      "late_50_ms": 0.00040000008993956726,
+      "late_99_ms": 0.24290000010296353,
+      "late_999_ms": 0.3158000000667016,
+      "late_max_ms": 0.3255000000308428,
+      "kept": true
+     }
+    },
+    {
+     "format": "mavlink",
+     "rate_hz": 100.0,
+     "lines": 2317,
+     "seconds": 23.16,
+     "late_50_ms": 0.0492000000438253,
+     "late_99_ms": 0.2901000000470333,
+     "late_999_ms": 0.34910000006505015,
+     "late_max_ms": 0.369800000026288,
+     "earliest_ms": 0.01810000001079004,
+     "drift_ms": 0.0011999999181000476,
+     "said_by_the_bench": {
+      "lines": 2317,
+      "period_ms": 10.0,
+      "late_50_ms": 0.00040000008993956726,
+      "late_99_ms": 0.2422000000024127,
+      "late_999_ms": 0.3052000000707267,
+      "late_max_ms": 0.31880000005912734,
+      "kept": true
+     }
+    },
+    {
+     "format": "text",
+     "rate_hz": 200.0,
+     "lines": 4633,
+     "seconds": 23.16,
+     "late_50_ms": 0.0424000000069924,
+     "late_99_ms": 0.24940000000306384,
+     "late_999_ms": 0.3546999999493039,
+     "late_max_ms": 0.5664000000109581,
+     "earliest_ms": 0.017999999958107082,
+     "drift_ms": 0.0007000000135093387,
+     "said_by_the_bench": {
+      "lines": 4633,
+      "period_ms": 5.0,
+      "late_50_ms": 0.0004999999418942025,
+      "late_99_ms": 0.20279999989725184,
+      "late_999_ms": 0.3030999999964479,
+      "late_max_ms": 0.4850999999916894,
+      "kept": true
+     }
+    },
+    {
+     "format": "mavlink",
+     "rate_hz": 200.0,
+     "lines": 4633,
+     "seconds": 23.16,
+     "late_50_ms": 0.04659999995482167,
+     "late_99_ms": 0.2516000000234442,
+     "late_999_ms": 0.3501999999979688,
+     "late_max_ms": 0.4025000000371648,
+     "earliest_ms": 0.016099999960772493,
+     "drift_ms": 0.0012000000157996737,
+     "said_by_the_bench": {
+      "lines": 4633,
+      "period_ms": 5.0,
+      "late_50_ms": 0.00039999997625272954,
+      "late_99_ms": 0.2005999999710184,
+      "late_999_ms": 0.30819999994946556,
+      "late_max_ms": 0.33319999988634663,
+      "kept": true
+     }
+    }
+   ]
+  }
+ },
+ "ci": {
+  "run_id": "53089560402",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "2adb58ce51c7e7487e6aff45e528fc2f1ce98a5b",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
