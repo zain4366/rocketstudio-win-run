@@ -1,0 +1,483 @@
+{
+ "source": "github-windows-webview2",
+ "code_hash": "942526821b97f3ba6c0289356884fc73315b625d8caa6a87156433d763bf86ca",
+ "date": "2027-01-01T18:16:20.597Z",
+ "ids": {
+  "RPT-03": [
+   {
+    "name": "Record opens a panel: camera, part, format, shape, size, pictures per second, length, with a preview",
+    "ok": true,
+    "detail": {
+     "facts": "900 pictures of 1280 × 720, 5.2× real speed.",
+     "can": {
+      "mp4": "avc",
+      "webm": "vp9"
+     }
+    }
+   },
+   {
+    "name": "a wide video of the film's camera, saved where the panel says",
+    "ok": true,
+    "detail": {
+     "wide": "60 pictures of 1280 × 720, 4.3× real speed.",
+     "done": "Video saved: C:\\Users\\runneradmin\\Downloads\\L1 certification rocket (H motor) replay.mp4",
+     "told": {
+      "path": "C:\\Users\\runneradmin\\Downloads\\L1 certification rocket (H motor) replay.mp4",
+      "frames": 60,
+      "width": 1280,
+      "height": 720,
+      "codec": "avc1.64001f",
+      "container": "mp4"
+     }
+    }
+   },
+   {
+    "name": "while it works: which picture of how many, and how far",
+    "ok": true,
+    "detail": [
+     "5.0 % ETA — Cancel Picture 3 of 60",
+     "73 % ETA 3.1 s Cancel Picture 44 of 60",
+     "75 % ETA 2.9 s Cancel Picture 45 of 60"
+    ]
+   },
+   {
+    "name": "a tall video",
+    "ok": true,
+    "detail": {
+     "tall": "60 pictures of 720 × 1280, 4.3× real speed.",
+     "size": [
+      720,
+      1280
+     ]
+    }
+   },
+   {
+    "name": "MP4 and WebM are both written (F1, F2 read them)",
+    "ok": true,
+    "detail": [
+     "avc1.64001f",
+     "vp09.00.31.08"
+    ]
+   },
+   {
+    "name": "and the same as numbered pictures (F3 reads them)",
+    "ok": true,
+    "detail": [
+     "L1 certification rocket (H motor) replay_0001.png",
+     "L1 certification rocket (H motor) replay_0002.png"
+    ]
+   },
+   {
+    "name": "Cancel stops it, and nothing is saved",
+    "ok": true,
+    "detail": "Recording cancelled. Nothing was saved."
+   },
+   {
+    "name": "a video of the burn, tall with a fixed camera and wide with a moving one",
+    "ok": true,
+    "detail": [
+     "avc1.64001f",
+     "vp09.00.31.08"
+    ]
+   },
+   {
+    "name": "the burn as numbered pictures",
+    "ok": true,
+    "detail": [
+     "motor burn_0001.png",
+     "motor burn_0002.png"
+    ]
+   },
+   {
+    "name": "without an encoder it says so and saves numbered pictures",
+    "ok": true,
+    "detail": {
+     "note": "This computer's web view has no video encoder. The pictures are saved as numbered PNG files instead; any video program joins them.",
+     "off": [
+      [
+       "mp4",
+       true,
+       "false"
+      ],
+      [
+       "webm",
+       true,
+       "false"
+      ],
+      [
+       "png",
+       false,
+       "true"
+      ]
+     ],
+     "done": "30 pictures saved in C:\\Users\\runneradmin\\Downloads\\motor burn pictures (1)"
+    }
+   }
+  ],
+  "UX-F5": [
+   {
+    "name": "Record opens a panel: camera, part, format, shape, size, pictures per second, length, with a preview",
+    "ok": true,
+    "detail": {
+     "facts": "900 pictures of 1280 × 720, 5.2× real speed.",
+     "can": {
+      "mp4": "avc",
+      "webm": "vp9"
+     }
+    }
+   },
+   {
+    "name": "a wide video of the film's camera, saved where the panel says",
+    "ok": true,
+    "detail": {
+     "wide": "60 pictures of 1280 × 720, 4.3× real speed.",
+     "done": "Video saved: C:\\Users\\runneradmin\\Downloads\\L1 certification rocket (H motor) replay.mp4",
+     "told": {
+      "path": "C:\\Users\\runneradmin\\Downloads\\L1 certification rocket (H motor) replay.mp4",
+      "frames": 60,
+      "width": 1280,
+      "height": 720,
+      "codec": "avc1.64001f",
+      "container": "mp4"
+     }
+    }
+   },
+   {
+    "name": "a tall video",
+    "ok": true,
+    "detail": {
+     "tall": "60 pictures of 720 × 1280, 4.3× real speed.",
+     "size": [
+      720,
+      1280
+     ]
+    }
+   },
+   {
+    "name": "no page shows a bare 'null', 'undefined' or 'NaN'",
+    "ok": true,
+    "detail": []
+   }
+  ]
+ },
+ "features": {
+  "record_dialog": true,
+  "record_wide": true,
+  "record_progress": true,
+  "record_tall": true,
+  "record_png_sequence": true,
+  "record_cancel": true,
+  "burn_video": true,
+  "burn_image_sequence": true,
+  "record_no_encoder_said": true
+ },
+ "page_switch": {},
+ "contrast": {},
+ "keyboard": {
+  "tabs": {}
+ },
+ "screenshots": [
+  "T31_record.png",
+  "T31_recording.png",
+  "T31_recorded.png",
+  "T31_record_tall.png",
+  "T31_record_burn.png",
+  "T31_no_encoder.png"
+ ],
+ "notes": [],
+ "webview": "Microsoft Edge 158.0.4370.61, Chromium 158.0.8127.108, Microsoft Edge WebView2 158.0.4370.61",
+ "videos": [
+  {
+   "what": "replay",
+   "container": "mp4",
+   "shape": "wide",
+   "camera": "moving",
+   "view": "cinematic",
+   "codec": "avc1.64001f",
+   "fps": 30,
+   "asked_seconds": 3,
+   "asked_frames": 90,
+   "told_frames": 90,
+   "asked_size": [
+    1280,
+    720
+   ],
+   "bytes": 1817919,
+   "file": "replay_mp4_wide.mp4",
+   "drawn": {
+    "2": "replay_mp4_wide_00002.png",
+    "3": "replay_mp4_wide_00003.png",
+    "4": "replay_mp4_wide_00004.png",
+    "31": "replay_mp4_wide_00031.png",
+    "32": "replay_mp4_wide_00032.png",
+    "33": "replay_mp4_wide_00033.png",
+    "56": "replay_mp4_wide_00056.png",
+    "57": "replay_mp4_wide_00057.png",
+    "58": "replay_mp4_wide_00058.png",
+    "86": "replay_mp4_wide_00086.png",
+    "87": "replay_mp4_wide_00087.png",
+    "88": "replay_mp4_wide_00088.png"
+   },
+   "seconds_taken": 16.452199999999955
+  },
+  {
+   "what": "replay",
+   "container": "webm",
+   "shape": "tall",
+   "camera": "fixed",
+   "view": "ground",
+   "codec": "vp09.00.31.08",
+   "fps": 30,
+   "asked_seconds": 2,
+   "asked_frames": 60,
+   "told_frames": 60,
+   "asked_size": [
+    720,
+    1280
+   ],
+   "bytes": 229861,
+   "file": "replay_webm_tall.webm",
+   "drawn": {
+    "1": "replay_webm_tall_00001.png",
+    "2": "replay_webm_tall_00002.png",
+    "3": "replay_webm_tall_00003.png",
+    "20": "replay_webm_tall_00020.png",
+    "21": "replay_webm_tall_00021.png",
+    "22": "replay_webm_tall_00022.png",
+    "37": "replay_webm_tall_00037.png",
+    "38": "replay_webm_tall_00038.png",
+    "39": "replay_webm_tall_00039.png",
+    "57": "replay_webm_tall_00057.png",
+    "58": "replay_webm_tall_00058.png",
+    "59": "replay_webm_tall_00059.png"
+   },
+   "seconds_taken": 10.868700000000011
+  },
+  {
+   "what": "burn",
+   "container": "mp4",
+   "shape": "tall",
+   "camera": "fixed",
+   "view": "fixed",
+   "codec": "avc1.64001f",
+   "fps": 30,
+   "asked_seconds": 2,
+   "asked_frames": 60,
+   "told_frames": 60,
+   "asked_size": [
+    720,
+    1280
+   ],
+   "bytes": 1185296,
+   "file": "burn_mp4_tall.mp4",
+   "drawn": {
+    "1": "burn_mp4_tall_00001.png",
+    "2": "burn_mp4_tall_00002.png",
+    "3": "burn_mp4_tall_00003.png",
+    "20": "burn_mp4_tall_00020.png",
+    "21": "burn_mp4_tall_00021.png",
+    "22": "burn_mp4_tall_00022.png",
+    "37": "burn_mp4_tall_00037.png",
+    "38": "burn_mp4_tall_00038.png",
+    "39": "burn_mp4_tall_00039.png",
+    "57": "burn_mp4_tall_00057.png",
+    "58": "burn_mp4_tall_00058.png",
+    "59": "burn_mp4_tall_00059.png"
+   },
+   "seconds_taken": 10.125800000000046
+  },
+  {
+   "what": "burn",
+   "container": "webm",
+   "shape": "wide",
+   "camera": "moving",
+   "view": "moving",
+   "codec": "vp09.00.31.08",
+   "fps": 30,
+   "asked_seconds": 2,
+   "asked_frames": 60,
+   "told_frames": 60,
+   "asked_size": [
+    1280,
+    720
+   ],
+   "bytes": 1314802,
+   "file": "burn_webm_wide.webm",
+   "drawn": {
+    "1": "burn_webm_wide_00001.png",
+    "2": "burn_webm_wide_00002.png",
+    "3": "burn_webm_wide_00003.png",
+    "20": "burn_webm_wide_00020.png",
+    "21": "burn_webm_wide_00021.png",
+    "22": "burn_webm_wide_00022.png",
+    "37": "burn_webm_wide_00037.png",
+    "38": "burn_webm_wide_00038.png",
+    "39": "burn_webm_wide_00039.png",
+    "57": "burn_webm_wide_00057.png",
+    "58": "burn_webm_wide_00058.png",
+    "59": "burn_webm_wide_00059.png"
+   },
+   "seconds_taken": 9.663400000000022
+  }
+ ],
+ "sequences": [
+  {
+   "what": "replay",
+   "asked_frames": 30,
+   "told_files": 30,
+   "size": [
+    1280,
+    720
+   ],
+   "folder": "replay_png",
+   "names": [
+    "L1 certification rocket (H motor) replay_0001.png",
+    "L1 certification rocket (H motor) replay_0002.png",
+    "L1 certification rocket (H motor) replay_0003.png",
+    "L1 certification rocket (H motor) replay_0004.png",
+    "L1 certification rocket (H motor) replay_0005.png",
+    "L1 certification rocket (H motor) replay_0006.png",
+    "L1 certification rocket (H motor) replay_0007.png",
+    "L1 certification rocket (H motor) replay_0008.png",
+    "L1 certification rocket (H motor) replay_0009.png",
+    "L1 certification rocket (H motor) replay_0010.png",
+    "L1 certification rocket (H motor) replay_0011.png",
+    "L1 certification rocket (H motor) replay_0012.png",
+    "L1 certification rocket (H motor) replay_0013.png",
+    "L1 certification rocket (H motor) replay_0014.png",
+    "L1 certification rocket (H motor) replay_0015.png",
+    "L1 certification rocket (H motor) replay_0016.png",
+    "L1 certification rocket (H motor) replay_0017.png",
+    "L1 certification rocket (H motor) replay_0018.png",
+    "L1 certification rocket (H motor) replay_0019.png",
+    "L1 certification rocket (H motor) replay_0020.png",
+    "L1 certification rocket (H motor) replay_0021.png",
+    "L1 certification rocket (H motor) replay_0022.png",
+    "L1 certification rocket (H motor) replay_0023.png",
+    "L1 certification rocket (H motor) replay_0024.png",
+    "L1 certification rocket (H motor) replay_0025.png",
+    "L1 certification rocket (H motor) replay_0026.png",
+    "L1 certification rocket (H motor) replay_0027.png",
+    "L1 certification rocket (H motor) replay_0028.png",
+    "L1 certification rocket (H motor) replay_0029.png",
+    "L1 certification rocket (H motor) replay_0030.png"
+   ],
+   "sums": [
+    "ea7a018cefaca1b100e341af2e99eb8d1bbf33ebe0bc5db8dde4b1b5e36844ff",
+    "a305341fb17b41b84dd93c3728ecf82d63a1d9291192276acd045d6ec7a4d2ec",
+    "312cb50ce9d6eed106e9821d7905dc9652bb9105212d391b14c213c2a0b9b8b9",
+    "25f2c7fe822ed4d2c84e2ea9bb13707ef19d285997edb54e2cd93c6374d1e238",
+    "04319a486f5597067b7fbb34c69d76d18e5869cf88962c9bf8d3dab0db014a77",
+    "1bec5a6327e8c044ff67651cc797df7c6ba5e381bc2ad041b5c70b6dd7ca605f",
+    "e92acba0f8386f73b071b6e6f72984f8bcff97cd2d352672539666b611f4d956",
+    "8a97ca36ab8e7d9881a1cf382417daeb6bea95433548107e4d96198a2ef7343c",
+    "cff9dc9961cb231e8132686d6e18fceb7f9ddd3f213bab23679a64c6595a99c2",
+    "363ee0c1b7222655048f5d563648baebb5d69dde5254e7dcf51ed03843fe8a6a",
+    "05050066513b29249d6e6b2131985bec89551939e638d6af0e41e5de17076cc7",
+    "73e3306fbe28f4215933d0f43f5f645e9f00271595f07bccaae968fba0615f10",
+    "a0b6cb417a4fcfae9f6232e60d3095aaa90e7c088414c6c43b2e23d768bed5e4",
+    "a83465eba54bfcf00215ee18152c3eeaa3e5360bf9a64ee45966262a8271918b",
+    "e36c7d59177590f9d2f6a78c99438d0fb5e442b6b2d5c739a628796648a7c9a1",
+    "8dc95aea66966bec3157da158d021f7389c53f0606fe45512613828e339b9d51",
+    "64cd44f27e1a4b86180bc01b1fed32a5522e50eec1c075b0b43c0d5a3ba02e2c",
+    "e52dc23c30d0281044d3be07772f0eb428907e4f82c9846249ed8d99c125e614",
+    "932b9469a1828108a667e8b781d526dfc9b3a93975f500922bdf23b2ae5d8ff4",
+    "bacef4c77a5b61252992b344151e53a120a43e9824e5eed5f6e84d11a14be8e3",
+    "20a3b4f9a00379f6ead824b5a79bf961af907345219e38fc0de60254c9c7c9f2",
+    "215167d187627c60071be4f06c0061e14ed6efb9fd81ddf51d2851170229fc04",
+    "4ec428193b7d2372ad395d7b86e93bb3348340f5952d53c610ef30b0eea753cd",
+    "b52ce191b35ecce27b340972eb600f58c3e558bbd9b24ae3d84a713b4fad7397",
+    "2530f6a287488f09147295a5458daf37883ec5f115d806042c90a47fee1c5193",
+    "44df216c4c9947dc553d8a4a984bb507ceec35005ed4984c6ce60f889204c541",
+    "f19b32bbbca615335e30f69cba3fb37a2b2ecb1a7e501f36858c2ea9c184d36c",
+    "47fab67d09bed2d53411a0b5ac8fbd58a1455be766b4901ef00e8937f1dae5a0",
+    "1f942f1e62866ad8fffe8997d3b25d2d6c403573a8bf48b9a8067a63f5a6b36b",
+    "ce5261ff89b46275fa1c13941e01a7a9fe830da8f36116dde667a60f6f91887f"
+   ]
+  },
+  {
+   "what": "burn",
+   "asked_frames": 24,
+   "told_files": 24,
+   "size": [
+    1280,
+    720
+   ],
+   "folder": "burn_png",
+   "names": [
+    "motor burn_0001.png",
+    "motor burn_0002.png",
+    "motor burn_0003.png",
+    "motor burn_0004.png",
+    "motor burn_0005.png",
+    "motor burn_0006.png",
+    "motor burn_0007.png",
+    "motor burn_0008.png",
+    "motor burn_0009.png",
+    "motor burn_0010.png",
+    "motor burn_0011.png",
+    "motor burn_0012.png",
+    "motor burn_0013.png",
+    "motor burn_0014.png",
+    "motor burn_0015.png",
+    "motor burn_0016.png",
+    "motor burn_0017.png",
+    "motor burn_0018.png",
+    "motor burn_0019.png",
+    "motor burn_0020.png",
+    "motor burn_0021.png",
+    "motor burn_0022.png",
+    "motor burn_0023.png",
+    "motor burn_0024.png"
+   ],
+   "sums": [
+    "f9ace6f7e7ed4a0b693a657bbbbb53d0c97c0922d9b324d2dfa978cfddb58f3b",
+    "2292461db0c262ab1e92a49f2dcb052d5df6e637b49a0710677896365245fa39",
+    "366f2f06061985c29607bca63543ab475b7ed3d1b3a7892dcc6e2a009e9eba4a",
+    "3e04fd9f0aa57d804b11ac1d3fb11da18f7159fa4f55ea66e41adefa04f55a2b",
+    "c0171a94f1ab310dceaecb368931f66b1e3d2e0c979e17b8bba8a3b6a5571209",
+    "5c3a8b0957b967e25ea1c129652c3799c64779b77fa76c9ee5516ab79c8cdf5d",
+    "a8961d5e347f2c0576a4c0a2a5042e999d39ef58a06fa3f5ee281aa7eb180293",
+    "2fc21d2a99eff8fa9d1761875799d5ca04c117dfbced5a721e86af7ba3af6958",
+    "52bce5606ab75ea09c78dbb8dabde5df36fb3dc8e613713333c64b0b613b82bd",
+    "7d12bde47812b82120c12647f8e9a622fbc555f53242c0bdd74badbe8bf6f613",
+    "60ad2b94cc0bf54c9cb50abcebd71c12d210adb23f1f3788e02e950448b80c9b",
+    "e01a782779b4ed43f70cb8a0d14fc34535dc229e5ddf145b5b5d99f2c99e710e",
+    "9146791d22f25b34b3ee8039b5d67b62df3822e1a4a48f0c8541d6bea28ad54d",
+    "cd10d5061464750154e5961ba58fc9f0f80651cbd038f7e6a2082274ed0839fe",
+    "503176ae747d5a739ce2c5c5c512c1ee6982f88404ef994cb4633a68a4751744",
+    "7b59fad8fd96ff08cd39bf7789854640e28daca64af17cf737e2e7f718f7f0c1",
+    "fbceddf360dddef787247934c098b767159487e42ca4edfac90e4430a345b386",
+    "2f7337581da501fdc0bb690e4bf64ee7ff80acc723f67e9e1fcff6e60c796d1f",
+    "a87a624b865fc9e78b6e87309f40a31b5f4e7672d9202bb3d0d205153763c60d",
+    "e1ded7b91c9c7ed397013101a89d8054a031f0f727531bd926bee385e46768c4",
+    "bebbb5b123ad4ba35da08db03e9f3d1c677062dbcaf6e1daccd3fe290f5b74a2",
+    "5d0231a63da54215bb00794d2ffe61ae9849d5977d1f2a16853b4954ade54565",
+    "e684e3eb8dcc85e957554a015e3aa6c60f461ec84cd45a6b482099583b720c06",
+    "f3fe6638da9df9bec9fe1672388792c704dbaad7396bf08ca59426b418f9fee7"
+   ]
+  }
+ ],
+ "encoders": {
+  "mp4": "avc",
+  "webm": "vp9"
+ },
+ "stray_words": 0,
+ "strays": [],
+ "all_console_errors": [],
+ "console_errors": 0,
+ "external_requests": 0,
+ "external_urls": [],
+ "ci": {
+  "run_id": "53172552629",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "6ced9145195da19935679e92798870565379719f",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
