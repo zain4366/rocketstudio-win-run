@@ -34,6 +34,13 @@ Python plugins and the server for AI agents are off on every new installation, a
 The network capture of T25 has both switched on, with a plugin that tries to reach other computers in five ways: no packet left the machine
 (tools/t25/capture.py, verify_T25 O1).
 
+## Flight Computer Bench (T30a, ADR-035)
+
+- A test with a flight computer sends its readings to a serial or USB port of this computer and to nothing else. The bench opens no connection
+  and listens on none. The parts of pySerial that open connections (`socket://`, `rfc2217://`) are left out of the installed program, and an
+  address typed in the place of a port is refused.
+- The loop-back runs inside the app.
+
 ## Named platform exceptions
 
 | ID | What | Why it is not blocked | Decided |
@@ -50,4 +57,5 @@ that this affects every app that uses WebView2 (Teams, Widgets, Outlook and othe
 
 Each release's capture of the shipped app touring itself with Wi-Fi on (tools/offline_check.ps1), newest first.
 
-- v0.1.0 (T18, 2026-12-24): WebView2 runtime 158.0.4370.61; tour of every page with an example solved and a PDF exported; 0 app network events and 0 DNS queries outside EX-01/EX-02, 3637 loopback events; PASS (results/T18/logs/offline/offline_check_app.json, GitHub Windows machine).
+- v0.5.0 (T18, 2026-12-25): WebView2 runtime 158.0.4370.61; tour of every page with an example solved and a PDF exported; 0 app network events and 0 DNS queries outside EX-01/EX-02, 3630 loopback events; PASS (results/T18/logs/offline/offline_check_app.json).
+- v0.1.0 (T18, 2026-11-29): WebView2 runtime 158.0.4370.45; tour of every page with an example solved and a PDF exported; 0 app network events and 0 DNS queries outside EX-01/EX-02, 3039 loopback events; PASS (results/T18/logs/offline/offline_check_app.json).

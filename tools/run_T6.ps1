@@ -34,7 +34,8 @@ param(
     [string]$PlaywrightCore = '',
     [int]$Port = 9333,
     [string]$E2EScript = '',      # T7: another e2e script through the same launcher (tools\t7\e2e_T7.cjs)
-    [string]$E2EOutDir = ''       #     and its results folder (results\T7)
+    [string]$E2EOutDir = '',      #     and its results folder (results\T7)
+    [string]$E2EBrowserArgs = ''  # T28: switches for the app's web view, on a machine without a graphics card
 )
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $PSScriptRoot
@@ -219,6 +220,7 @@ function Stage-E2E {
     $more = @('-Mode', 'e2e', '-Port', "$Port")
     $name = 'e2e'
     if ($E2EScript) { $more += @('-Script', (Join-Path $repo $E2EScript), '-OutDir', (Join-Path $repo $E2EOutDir)); $name = 'e2e_' + [IO.Path]::GetFileNameWithoutExtension($E2EScript) }
+    if ($E2EBrowserArgs) { $more += @('-ExtraArgs', $E2EBrowserArgs) }
     PS-File $name 'tools\t6\launch_T6.ps1' $more
 }
 

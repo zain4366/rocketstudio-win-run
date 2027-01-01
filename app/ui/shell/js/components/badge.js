@@ -16,7 +16,7 @@ export const VERIFY = {
   "OUTSIDE VALIDATED RANGE": ["Outside validated range", "triangle-exclamation-point", "warning"],
 };
 
-function pill(text, ic, tone, extra = {}) {
+export function pill(text, ic, tone, extra = {}) {
   return h(`span.badge.${tone}`, extra, icon(ic), h("span", text));
 }
 

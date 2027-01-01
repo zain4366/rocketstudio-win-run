@@ -16,3 +16,23 @@ results/*/logs/offline/*.txt
 results/T4/raw/dxdiag.txt
 # a ThrustCurve.org snapshot put here by hand for a dev run (the build ships build/thrustcurve_bundle); never committed
 data/motors/thrustcurve/
+# T27: the STEP and STL files that FreeCAD reads, written again by every run
+results/T27/logs/files/
+# T28: the VTK file that VTK reads and the project the page run opens, written again by every run
+results/T28/logs/files/
+results/T28/logs/e2e_inputs.json
+results/T29/logs/*.log
+results/T29/logs/e2e_inputs.json
+results/T30/logs/*.log
+results/T30/logs/e2e_inputs.json
+results/T30/logs/shares.json
+results/T31/logs/*.log
+results/T31/logs/e2e_*.txt
+results/T31/logs/shares.json
+results/T31/logs/ui_*.json
+results/T31/video/
+results/T31/installed/video/
+results/T31/installed/logs/
+results/T30a/logs/*.log
+results/T30a/logs/e2e_inputs.json
+results/T30a/logs/shares.json

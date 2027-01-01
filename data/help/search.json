@@ -25,9 +25,11 @@
     "Define",
     "Injector",
     "Feed",
-    "Thermal"
+    "Thermal",
+    "Cycle",
+    "Stability"
    ],
-   "words": "engine"
+   "words": "engine bipropellant lox kerosene thrust chamber"
   },
   {
    "id": "solid",
@@ -57,6 +59,7 @@
    "title": "Nozzle",
    "tabs": [
     "Contour",
+    "3-D",
     "Export"
    ],
    "words": "contour expansion"
@@ -133,7 +136,7 @@
     "Simulations",
     "Compare"
    ],
-   "words": "fly launch simulate trajectory"
+   "words": "fly launch simulate trajectory animation video"
   },
   {
    "id": "monte-carlo",
@@ -151,11 +154,20 @@
    "id": "optimize",
    "title": "Optimize",
    "tabs": [
-    "Setup",
-    "Progress",
-    "Results"
+    "Rocket",
+    "Engine",
+    "Sensitivity"
    ],
-   "words": "optimise"
+   "words": "optimise optimiser optimizer best ballast target altitude gradient sensitivity derivative"
+  },
+  {
+   "id": "bench",
+   "title": "Flight Computer Bench",
+   "tabs": [
+    "Test",
+    "Format"
+   ],
+   "words": "hardware in the loop hil serial usb com port altimeter avionics arduino teensy mavlink px4 pyro loop-back loopback stream sensors"
   },
   {
    "id": "simple",
@@ -208,9 +220,10 @@
    "tabs": [
     "Field",
     "Residuals",
+    "Drag table",
     "Export"
    ],
-   "words": "CFD flow"
+   "words": "CFD flow simulation nozzle plume exhaust shock diamonds Mach disk euler laminar mesh graphics card webgpu paraview vtk port grain drag rocket body sweep"
   },
   {
    "id": "reports",
@@ -229,7 +242,7 @@
     "Correlogram",
     "Design diff"
    ],
-   "words": "history runs compare"
+   "words": "history runs compare correlation restore tags rerun"
   },
   {
    "id": "settings",
@@ -490,6 +503,12 @@
    "id": "solver.mc",
    "title": "Monte Carlo runs and seed",
    "words": "number of runs random"
+  },
+  {
+   "section": "Solvers",
+   "id": "solver.cfd",
+   "title": "Flow field mesh, model and end of a run",
+   "words": "CFD cells grid laminar inviscid iterations residual convergence"
   },
   {
    "section": "Launch site defaults",
@@ -914,6 +933,103 @@
    "tab": "Port flow"
   },
   {
+   "id": "LIQ-01",
+   "title": "Operating point of a liquid engine",
+   "page": "liquid",
+   "tab": "Define",
+   "words": "propellants chamber pressure mixture ratio ambient"
+  },
+  {
+   "id": "LIQ-02",
+   "title": "Sizing a liquid engine from one target",
+   "page": "liquid",
+   "tab": "Define",
+   "words": "thrust mass flow throat injector tank pressure"
+  },
+  {
+   "id": "LIQ-03",
+   "title": "Chamber, injector and feed solved together",
+   "page": "liquid",
+   "tab": "Define",
+   "words": "coupled converged"
+  },
+  {
+   "id": "LIQ-04",
+   "title": "Chamber and nozzle of a liquid engine",
+   "page": "liquid",
+   "tab": "Define",
+   "words": "characteristic length contraction ratio drawing"
+  },
+  {
+   "id": "LIQ-05",
+   "title": "Injector elements and their holes",
+   "page": "liquid",
+   "tab": "Injector",
+   "words": "doublet triplet pintle coaxial swirl showerhead orifice momentum"
+  },
+  {
+   "id": "LIQ-06",
+   "title": "Pressure budget from tank to chamber",
+   "page": "liquid",
+   "tab": "Feed",
+   "words": "waterfall pressurant"
+  },
+  {
+   "id": "LIQ-07",
+   "title": "Results of a liquid engine",
+   "page": "liquid",
+   "tab": "Define",
+   "words": "isp thrust c* cf flow separation"
+  },
+  {
+   "id": "LIQ-08",
+   "title": "Heat flux along the wall of a liquid engine",
+   "page": "liquid",
+   "tab": "Thermal",
+   "words": "bartz"
+  },
+  {
+   "id": "LIQ-10",
+   "title": "Valves and lines of the feed system",
+   "page": "liquid",
+   "tab": "Feed",
+   "words": "cv swagelok"
+  },
+  {
+   "id": "LIQ-12",
+   "title": "Acoustic modes and chugging",
+   "page": "liquid",
+   "tab": "Stability",
+   "words": "combustion instability"
+  },
+  {
+   "id": "LIQ-14",
+   "title": "Cooling jacket: wall and coolant temperature",
+   "page": "liquid",
+   "tab": "Thermal",
+   "words": "regenerative channels"
+  },
+  {
+   "id": "LIQ-15",
+   "title": "Film cooling",
+   "page": "liquid",
+   "tab": "Thermal"
+  },
+  {
+   "id": "LIQ-16",
+   "title": "Dry mass of a liquid engine",
+   "page": "liquid",
+   "tab": "Stability",
+   "words": "weight"
+  },
+  {
+   "id": "LIQ-17",
+   "title": "Pump cycles: gas generator, expander, staged combustion, electric pump",
+   "page": "liquid",
+   "tab": "Cycle",
+   "words": "turbopump turbine power balance"
+  },
+  {
    "id": "HYB-01",
    "title": "Sizing a hybrid motor",
    "page": "hybrid",
@@ -963,9 +1079,10 @@
   },
   {
    "id": "NOZ-01",
-   "title": "Conical and bell contours",
+   "title": "Nozzle contours: cone, bell, truncated ideal, minimum length",
    "page": "nozzle",
-   "tab": "Contour"
+   "tab": "Contour",
+   "words": "tic moc characteristics rao prandtl meyer"
   },
   {
    "id": "NOZ-02",
@@ -987,9 +1104,128 @@
   },
   {
    "id": "NOZ-05",
-   "title": "Contour as a DXF drawing",
+   "title": "Nozzle as a drawing (DXF) and in 3-D",
    "page": "nozzle",
    "tab": "Export"
+  },
+  {
+   "id": "NOZ-06",
+   "title": "Nozzle as a STEP or STL solid",
+   "page": "nozzle",
+   "tab": "Export",
+   "words": "cad 3d print freecad mould wall"
+  },
+  {
+   "id": "CFD-01",
+   "title": "Flow through the nozzle and in the exhaust plume",
+   "page": "flowfield",
+   "tab": "Field",
+   "words": "CFD axisymmetric shock diamonds mach disk sudden start play"
+  },
+  {
+   "id": "CFD-02",
+   "title": "Inviscid or laminar flow",
+   "page": "flowfield",
+   "tab": "Field",
+   "words": "CFD euler navier stokes viscosity friction boundary layer"
+  },
+  {
+   "id": "CFD-03",
+   "title": "Flow in the port of a solid motor's grain",
+   "page": "flowfield",
+   "tab": "Field",
+   "words": "CFD core bore mass injection burning wall start peak end of burn"
+  },
+  {
+   "id": "CFD-04",
+   "title": "Flow round the rocket and its drag against Mach number",
+   "page": "flowfield",
+   "tab": "Drag table",
+   "words": "CFD external aerodynamics sweep cd nose shock wave drag wind tunnel"
+  },
+  {
+   "id": "SOL-09",
+   "title": "Pressure and speed along the grain, two-dimensional",
+   "page": "solid",
+   "tab": "Port flow",
+   "words": "CFD port core Mach head end pressure"
+  },
+  {
+   "id": "CFD-06",
+   "title": "Mach number, pressure, temperature, density, velocity and schlieren pictures",
+   "page": "flowfield",
+   "tab": "Field",
+   "words": "CFD field contour streamlines colour map"
+  },
+  {
+   "id": "CFD-07",
+   "title": "When a flow field is finished: residual, thrust, Mach number, mass balance",
+   "page": "flowfield",
+   "tab": "Residuals",
+   "words": "CFD convergence residual separation screening"
+  },
+  {
+   "id": "CFD-08",
+   "title": "Mesh presets, memory and time before the start",
+   "page": "flowfield",
+   "tab": "Field",
+   "words": "CFD cells grid draft coarse medium fine estimate VRAM"
+  },
+  {
+   "id": "CFD-09",
+   "title": "Flow field as a video, a picture, a VTK file for ParaView or a table",
+   "page": "flowfield",
+   "tab": "Export",
+   "words": "CFD paraview png csv mp4 webm animation sudden start play scrub frames"
+  },
+  {
+   "id": "CFD-10",
+   "title": "Forces on the parts of the nozzle, thrust, moment",
+   "page": "flowfield",
+   "tab": "Field",
+   "words": "CFD axial force normal force pitching moment"
+  },
+  {
+   "id": "CFD-11",
+   "title": "Values at a point and along a line of the flow",
+   "page": "flowfield",
+   "tab": "Field",
+   "words": "CFD probe cut"
+  },
+  {
+   "id": "UX-CF1",
+   "title": "Setting up a flow field",
+   "page": "flowfield",
+   "tab": "Field",
+   "words": "CFD case conditions mesh solver"
+  },
+  {
+   "id": "UX-CF2",
+   "title": "Watching a flow field settle",
+   "page": "flowfield",
+   "tab": "Field",
+   "words": "CFD live progress stop"
+  },
+  {
+   "id": "UX-CF3",
+   "title": "Saved pictures of the flow with their header and colour bar",
+   "page": "flowfield",
+   "tab": "Export",
+   "words": "CFD png"
+  },
+  {
+   "id": "UX-CF4",
+   "title": "Colour maps, range, mirror, zoom",
+   "page": "flowfield",
+   "tab": "Field",
+   "words": "CFD shock colours"
+  },
+  {
+   "id": "UX-CF6",
+   "title": "Converged or not: the badge of a flow field",
+   "page": "flowfield",
+   "tab": "Residuals",
+   "words": "CFD badge"
   },
   {
    "id": "TST-01",
@@ -1207,9 +1443,10 @@
   },
   {
    "id": "AER-04",
-   "title": "Drag and lift tables from other programs",
+   "title": "Drag and lift tables from other programs, and drag from Flowfield Studio",
    "page": "aero",
-   "tab": "Sweep"
+   "tab": "Sweep",
+   "words": "CFD import RASAero source used by flight"
   },
   {
    "id": "AER-05",
@@ -1419,6 +1656,13 @@
    "tab": "Trajectory"
   },
   {
+   "id": "FLT-12",
+   "title": "Replay the launch",
+   "words": "animation video camera follow onboard cinematic burning motor stages parachute play",
+   "page": "flight",
+   "tab": "Replay"
+  },
+  {
    "id": "FLT-13",
    "title": "Compare with a flight log",
    "page": "flight",
@@ -1554,9 +1798,16 @@
   {
    "id": "RPT-02",
    "title": "File formats the app writes",
-   "words": "pdf html csv png svg dxf eng rse kml",
+   "words": "pdf html csv png svg dxf eng rse kml mp4 webm vtk",
    "page": "reports",
    "tab": "Builder"
+  },
+  {
+   "id": "RPT-03",
+   "title": "Record a video: launch, motor burn, flow",
+   "words": "mp4 webm film export png sequence tall wide 16:9 9:16 youtube",
+   "page": "flight",
+   "tab": "Replay"
   },
   {
    "id": "RPT-04",
@@ -1579,9 +1830,17 @@
   },
   {
    "id": "EXP-01",
-   "title": "Every run is kept",
+   "title": "Every run is kept: table, filters, search, tags",
    "page": "explorer",
-   "tab": "Runs"
+   "tab": "Runs",
+   "words": "history runs database log csv"
+  },
+  {
+   "id": "EXP-02",
+   "title": "Correlogram and restoring an old design",
+   "words": "scatter matrix correlation restore run again history tag",
+   "page": "explorer",
+   "tab": "Correlogram"
   },
   {
    "id": "EXP-03",

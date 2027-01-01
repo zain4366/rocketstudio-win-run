@@ -36,6 +36,7 @@ file. `data/materials.json` is derived from its `generic_materials.orc`.
 | pydantic | MIT | Pydantic Services Inc. and contributors |
 | matplotlib | Matplotlib License (PSF-based) | Matplotlib Development Team |
 | reportlab | BSD-3-Clause | ReportLab Inc. |
+| pyserial | BSD-3-Clause | Chris Liechti |
 | ezdxf | MIT | Manfred Moitzi |
 | scikit-fmm (if used) | BSD-3-Clause | the scikit-fmm team |
 | CoolProp (if used) | MIT | Ian H. Bell and other CoolProp developers |
@@ -44,6 +45,7 @@ file. `data/materials.json` is derived from its `generic_materials.orc`.
 | uPlot (if chosen) | MIT | Leon Sorokin |
 | Plotly.js (if chosen) | MIT | Plotly Technologies Inc. |
 | KaTeX | MIT | Khan Academy and other contributors |
+| Mediabunny (`mediabunny`; unmodified, source: github.com/Vanilagy/mediabunny, tag v1.66.8) | MPL-2.0 | Vanilagy and contributors |
 | Lucide icons | ISC; MIT for Feather-derived icons | Lucide Icons and Contributors; Cole Bemis (Feather) |
 | Inter | SIL OFL 1.1 | The Inter Project Authors |
 | JetBrains Mono | SIL OFL 1.1 | The JetBrains Mono Project Authors |

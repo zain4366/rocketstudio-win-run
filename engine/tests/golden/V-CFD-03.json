@@ -1,0 +1,22 @@
+{
+ "case": "V-CFD-03",
+ "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2026-12-30T17:03:57.008Z",
+ "tolerance_rel": 1e-09,
+ "engines": {},
+ "points": [
+  {
+   "key": "exponent 0",
+   "values": {
+    "speed_mid": 0.4124973709839105,
+    "temperature_mid": 0.7306290800017021
+   }
+  },
+  {
+   "key": "exponent 0.7",
+   "values": {
+    "speed_mid": 0.4124328747963083,
+    "temperature_mid": 0.7306304388197585
+   }
+  }
+ ]
+}

@@ -58,6 +58,8 @@ class ProjectSettings(_M):
     # rocketstudio.flight.logbook) and what the go/no-go page was set to (rocketstudio.flight.fieldday). As the four above.
     logbook: dict[str, Any] | None = None
     field_day: dict[str, Any] | None = None
+    # T30a (FLT-25): the flight computer bench: its settings and the tests that were kept (rocketstudio.bench.settings). As the five above.
+    bench: dict[str, Any] | None = None
 
     @model_serializer(mode="wrap")
     def _omit_unset(self, handler):
@@ -70,7 +72,7 @@ class ProjectSettings(_M):
             d.pop("simulations", None)
         if d.get("build") is None:
             d.pop("build", None)
-        for k in ("logbook", "field_day"):
+        for k in ("logbook", "field_day", "bench"):
             if d.get(k) is None:
                 d.pop(k, None)
         return d

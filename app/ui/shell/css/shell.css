@@ -336,7 +336,6 @@ body.narrow .more-row { grid-template-columns: minmax(0, 1fr); }
 .burnback-stage { display: flex; justify-content: center; }
 .burnback-canvas { display: block; border-radius: 50%; }
 .burnback-controls { display: flex; align-items: center; gap: var(--s3); }
-.burnback-slider { flex: 1; accent-color: var(--accent); }
 .burnback-readout { font-size: var(--fs-body); min-width: calc(300px * var(--zoom)); }
 .burnback-legend { display: flex; align-items: center; gap: var(--s2); flex-wrap: wrap; }
 .screen-labels { display: flex; flex-wrap: wrap; gap: var(--s4); }

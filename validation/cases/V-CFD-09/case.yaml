@@ -1,0 +1,17 @@
+{
+ "id": "V-CFD-09",
+ "title": "Drag of an ogive nose on a cylinder (McCoy)",
+ "kind": "cfd_ogive",
+ "reference_status": "available",
+ "reference": "R. L. McCoy, MC DRAG - A Computer Program for Estimating the Drag Coefficients of Projectiles, BRL Technical Report ARBRL-TR-02293, February 1981",
+ "tolerance": {
+  "cd": 0.05,
+  "source": "PLAN 8.19, frozen at T29"
+ },
+ "data": {
+  "gamma": 1.4,
+  "mach": 2.0,
+  "calibres": 3.0,
+  "cells": 6000
+ }
+}
