@@ -1,0 +1,4311 @@
+{
+ "source": "github-windows",
+ "code_hash": "377e8881c1c94f7201c00437c09ae078e8e342e9f56d84a418ee7f216f2ca87f",
+ "date": "2027-01-01T17:56:47",
+ "huzel_huang": {
+  "ours": {
+   "cstar_ideal_m_s": 1779.971626389635,
+   "cstar_m_s": 1722.12,
+   "cf_ideal_sl": 1.588112195086997,
+   "cf_ideal_vac": 1.7645121465283602,
+   "cf_sl": 1.561114287770518,
+   "cf_vac": 1.7375142392118814,
+   "isp_ideal_sl_s": 288.25283320789623,
+   "isp_ideal_vac_s": 320.2705873300619,
+   "isp_sl_s": 274.143171955292,
+   "isp_vac_s": 305.1203032260318,
+   "thrust_sl_N": 439855.55105725996,
+   "throat_area_m2": 0.04086546210345049,
+   "exit_area_m2": 0.4903855452414059,
+   "pe_Pa": 67975.96763617221,
+   "te_K": 1682.4594625129516,
+   "mach_exit": 3.405197096225578,
+   "throat_p_Pa": 3891910.580555791,
+   "throat_t_K": 3303.0299999999997
+  }
+ },
+ "lm": {
+  "ours": {
+   "isp_vac_s": 305.9311313357555,
+   "mdot_oxidizer_kg_s": 3.19342608262493,
+   "mdot_fuel_kg_s": 1.995891301640581,
+   "throat_area_m2": 0.010499496985248899,
+   "exit_diameter_m": 0.7807675000420813,
+   "oxidizer_tank_volume_m3": 1.023972084252408,
+   "fuel_tank_volume_m3": 1.024003860140395,
+   "helium_bottle_mass_kg": 2.9680531657312637,
+   "helium_isothermal_kg": 4.649343581684361,
+   "helium_adiabatic_kg": 7.749060947593325
+  }
+ },
+ "rl10_jacket": {
+  "ours": {
+   "coolant_rise_K": 187.27740978137206,
+   "wall_max_K": 1143.6058085311383,
+   "flux_max_W_m2": 27897857.96858747,
+   "pressure_drop_Pa": 281982.30419145245,
+   "fitted_factor": 1.0,
+   "heat_from_flux_W": 7770900.363246746,
+   "heat_into_coolant_W": 7770900.363246751,
+   "tube_height_factor": 0.6190425390345935,
+   "exposed_factor": 1.1789385830904953
+  }
+ },
+ "lewis_cylinder": {
+  "ours": {
+   "wall_K": 818.6062315569588,
+   "flux_W_m2": 48430312.07029585,
+   "wall_cold_K": 703.2979078119816,
+   "h_coolant_W_m2K": 53891.35432021355
+  }
+ },
+ "targets": {
+  "rows": [
+   {
+    "design": "LOX/ethanol",
+    "target": "mass_flow",
+    "worst_rel": 0.0,
+    "worst_what": "thrust_vac_N",
+    "compared": 17
+   },
+   {
+    "design": "LOX/ethanol",
+    "target": "throat_diameter",
+    "worst_rel": 2.220446049250313e-16,
+    "worst_what": "thrust_vac_N",
+    "compared": 17
+   },
+   {
+    "design": "LOX/ethanol",
+    "target": "injector",
+    "worst_rel": 2.220446049250313e-16,
+    "worst_what": "thrust_vac_N",
+    "compared": 17
+   },
+   {
+    "design": "LOX/ethanol",
+    "target": "tank_pressure",
+    "worst_rel": 6.661338147750939e-16,
+    "worst_what": "dry_mass_kg",
+    "compared": 17
+   },
+   {
+    "design": "LOX/ethanol",
+    "target": "vacuum_thrust",
+    "worst_rel": 6.661338147750939e-16,
+    "worst_what": "dry_mass_kg",
+    "compared": 17
+   },
+   {
+    "design": "NTO/MMH",
+    "target": "mass_flow",
+    "worst_rel": 0.0,
+    "worst_what": "thrust_vac_N",
+    "compared": 17
+   },
+   {
+    "design": "NTO/MMH",
+    "target": "throat_diameter",
+    "worst_rel": 4.440892098500626e-16,
+    "worst_what": "mdot_kg_s",
+    "compared": 17
+   },
+   {
+    "design": "NTO/MMH",
+    "target": "injector",
+    "worst_rel": 0.0,
+    "worst_what": "thrust_vac_N",
+    "compared": 17
+   },
+   {
+    "design": "NTO/MMH",
+    "target": "tank_pressure",
+    "worst_rel": 2.220446049250313e-16,
+    "worst_what": "thrust_vac_N",
+    "compared": 17
+   },
+   {
+    "design": "NTO/MMH",
+    "target": "vacuum_thrust",
+    "worst_rel": 4.440892098500626e-16,
+    "worst_what": "mdot_kg_s",
+    "compared": 17
+   },
+   {
+    "design": "N2O/ethanol",
+    "target": "mass_flow",
+    "worst_rel": 0.0,
+    "worst_what": "thrust_vac_N",
+    "compared": 17
+   },
+   {
+    "design": "N2O/ethanol",
+    "target": "throat_diameter",
+    "worst_rel": 0.0,
+    "worst_what": "thrust_vac_N",
+    "compared": 17
+   },
+   {
+    "design": "N2O/ethanol",
+    "target": "injector",
+    "worst_rel": 3.3306690738754696e-16,
+    "worst_what": "thrust_vac_N",
+    "compared": 17
+   },
+   {
+    "design": "N2O/ethanol",
+    "target": "tank_pressure",
+    "worst_rel": 4.440892098500626e-16,
+    "worst_what": "thrust_vac_N",
+    "compared": 17
+   },
+   {
+    "design": "N2O/ethanol",
+    "target": "vacuum_thrust",
+    "worst_rel": 4.440892098500626e-16,
+    "worst_what": "thrust_vac_N",
+    "compared": 17
+   }
+  ]
+ },
+ "hardware": {
+  "injector": [
+   {
+    "element": "doublet",
+    "streams": [
+     {
+      "stream": "oxidizer",
+      "cd": 0.75,
+      "orifices": 29,
+      "diameter_m": 0.0014953477330130686,
+      "density_kg_m3": 1146.30896549501,
+      "dp_Pa": 400000.0,
+      "mdot_kg_s": 1.156723007839364,
+      "velocity_m_s": 26.417647986586285
+     },
+     {
+      "stream": "fuel",
+      "cd": 0.75,
+      "orifices": 29,
+      "diameter_m": 0.0013882942857643308,
+      "density_kg_m3": 787.2057541793652,
+      "dp_Pa": 400000.0,
+      "mdot_kg_s": 0.82623071988526,
+      "velocity_m_s": 31.87871914177676
+     }
+    ],
+    "momentum_ratio_ox_fuel": 1.1601691716889808
+   },
+   {
+    "element": "like_doublet",
+    "streams": [
+     {
+      "stream": "oxidizer",
+      "cd": 0.75,
+      "orifices": 30,
+      "diameter_m": 0.0014702140483185023,
+      "density_kg_m3": 1146.30896549501,
+      "dp_Pa": 400000.0,
+      "mdot_kg_s": 1.156723007839364,
+      "velocity_m_s": 26.417647986586285
+     },
+     {
+      "stream": "fuel",
+      "cd": 0.75,
+      "orifices": 30,
+      "diameter_m": 0.0013649599468200635,
+      "density_kg_m3": 787.2057541793652,
+      "dp_Pa": 400000.0,
+      "mdot_kg_s": 0.82623071988526,
+      "velocity_m_s": 31.87871914177676
+     }
+    ],
+    "momentum_ratio_ox_fuel": 1.1601691716889808
+   },
+   {
+    "element": "triplet",
+    "streams": [
+     {
+      "stream": "oxidizer",
+      "cd": 0.75,
+      "orifices": 30,
+      "diameter_m": 0.0014702140483185023,
+      "density_kg_m3": 1146.30896549501,
+      "dp_Pa": 400000.0,
+      "mdot_kg_s": 1.156723007839364,
+      "velocity_m_s": 26.417647986586285
+     },
+     {
+      "stream": "fuel",
+      "cd": 0.75,
+      "orifices": 15,
+      "diameter_m": 0.0019303448688889923,
+      "density_kg_m3": 787.2057541793652,
+      "dp_Pa": 400000.0,
+      "mdot_kg_s": 0.82623071988526,
+      "velocity_m_s": 31.87871914177676
+     }
+    ],
+    "momentum_ratio_ox_fuel": 1.1601691716889808
+   },
+   {
+    "element": "showerhead",
+    "streams": [
+     {
+      "stream": "oxidizer",
+      "cd": 0.75,
+      "orifices": 29,
+      "diameter_m": 0.0014953477330130686,
+      "density_kg_m3": 1146.30896549501,
+      "dp_Pa": 400000.0,
+      "mdot_kg_s": 1.156723007839364,
+      "velocity_m_s": 26.417647986586285
+     },
+     {
+      "stream": "fuel",
+      "cd": 0.75,
+      "orifices": 29,
+      "diameter_m": 0.0013882942857643308,
+      "density_kg_m3": 787.2057541793652,
+      "dp_Pa": 400000.0,
+      "mdot_kg_s": 0.82623071988526,
+      "velocity_m_s": 31.87871914177676
+     }
+    ],
+    "momentum_ratio_ox_fuel": 1.1601691716889808
+   },
+   {
+    "element": "pintle",
+    "streams": [
+     {
+      "stream": "oxidizer",
+      "cd": 0.75,
+      "orifices": 20,
+      "diameter_m": 0.0018006371155259515,
+      "density_kg_m3": 1146.30896549501,
+      "dp_Pa": 400000.0,
+      "mdot_kg_s": 1.156723007839364,
+      "velocity_m_s": 26.417647986586285
+     },
+     {
+      "stream": "fuel",
+      "cd": 0.75,
+      "area_m2": 4.389862844255038e-05,
+      "density_kg_m3": 787.2057541793652,
+      "dp_Pa": 400000.0,
+      "mdot_kg_s": 0.82623071988526,
+      "velocity_m_s": 31.87871914177676
+     }
+    ],
+    "momentum_ratio_ox_fuel": 1.1601691716889808
+   },
+   {
+    "element": "coaxial_swirl",
+    "streams": [
+     {
+      "stream": "oxidizer",
+      "cd": 0.35,
+      "area_m2": 0.00010913536156816289,
+      "density_kg_m3": 1146.30896549501,
+      "dp_Pa": 400000.0,
+      "mdot_kg_s": 1.156723007839364,
+      "velocity_m_s": 26.417647986586285
+     },
+     {
+      "stream": "fuel",
+      "cd": 0.75,
+      "area_m2": 4.389862844255038e-05,
+      "density_kg_m3": 787.2057541793652,
+      "dp_Pa": 400000.0,
+      "mdot_kg_s": 0.82623071988526,
+      "velocity_m_s": 31.87871914177676
+     }
+    ],
+    "momentum_ratio_ox_fuel": 1.1601691716889808
+   }
+  ],
+  "packing": [
+   {
+    "case": "doublet, oxidizer holes at 8.9 mm",
+    "ring_radius_m": 0.008865502177515756,
+    "on_ring": 3,
+    "diameter_m": 0.0014953477330130686,
+    "ligament_m": 0.013860152473056737,
+    "needed_m": 0.0014953477330130686,
+    "warned": false
+   },
+   {
+    "case": "doublet, fuel holes at 8.9 mm",
+    "ring_radius_m": 0.008865502177515756,
+    "on_ring": 3,
+    "diameter_m": 0.0013882942857643308,
+    "ligament_m": 0.013967205920305474,
+    "needed_m": 0.0013882942857643308,
+    "warned": false
+   },
+   {
+    "case": "like_doublet, oxidizer holes at 14.8 mm",
+    "ring_radius_m": 0.01477583696252626,
+    "on_ring": 8,
+    "diameter_m": 0.0014702140483185023,
+    "ligament_m": 0.00983872196145452,
+    "needed_m": 0.0014702140483185023,
+    "warned": false
+   },
+   {
+    "case": "like_doublet, fuel holes at 14.8 mm",
+    "ring_radius_m": 0.01477583696252626,
+    "on_ring": 8,
+    "diameter_m": 0.0013649599468200635,
+    "ligament_m": 0.009943976062952959,
+    "needed_m": 0.0013649599468200635,
+    "warned": false
+   },
+   {
+    "case": "triplet, oxidizer holes at 14.8 mm",
+    "ring_radius_m": 0.01477583696252626,
+    "on_ring": 8,
+    "diameter_m": 0.0014702140483185023,
+    "ligament_m": 0.00983872196145452,
+    "needed_m": 0.0014702140483185023,
+    "warned": false
+   },
+   {
+    "case": "triplet, fuel holes at 14.8 mm",
+    "ring_radius_m": 0.01477583696252626,
+    "on_ring": 4,
+    "diameter_m": 0.0019303448688889923,
+    "ligament_m": 0.018965844158929324,
+    "needed_m": 0.0019303448688889923,
+    "warned": false
+   },
+   {
+    "case": "showerhead, oxidizer holes at 8.9 mm",
+    "ring_radius_m": 0.008865502177515756,
+    "on_ring": 3,
+    "diameter_m": 0.0014953477330130686,
+    "ligament_m": 0.013860152473056737,
+    "needed_m": 0.0014953477330130686,
+    "warned": false
+   },
+   {
+    "case": "showerhead, fuel holes at 8.9 mm",
+    "ring_radius_m": 0.008865502177515756,
+    "on_ring": 3,
+    "diameter_m": 0.0013882942857643308,
+    "ligament_m": 0.013967205920305474,
+    "needed_m": 0.0013882942857643308,
+    "warned": false
+   },
+   {
+    "case": "pintle, radial holes of the pintle",
+    "ring_radius_m": 0.012045519262929016,
+    "on_ring": 20,
+    "diameter_m": 0.0018006371155259515,
+    "ligament_m": 0.001968031608530242,
+    "needed_m": 0.0018006371155259515,
+    "warned": false
+   },
+   {
+    "case": "coaxial_swirl, elements at 28.9 mm",
+    "ring_radius_m": 0.02890924623102964,
+    "on_ring": 7,
+    "diameter_m": 0.0061438102087961015,
+    "ligament_m": 0.018942693490782526,
+    "needed_m": 0.0030719051043980507,
+    "warned": false
+   },
+   {
+    "case": "12 mm pintle, radial holes of the pintle",
+    "ring_radius_m": 0.006,
+    "on_ring": 20,
+    "diameter_m": 0.0018006371155259515,
+    "ligament_m": 7.6576464956819e-05,
+    "needed_m": 0.0018006371155259515,
+    "warned": true
+   }
+  ],
+  "valves": [
+   {
+    "valve": "bv-3/8",
+    "cv": 3.8,
+    "mdot_kg_s": 1.156723007839364,
+    "density_kg_m3": 1146.30896549501,
+    "dp_Pa": 140156.30710446739
+   },
+   {
+    "valve": "bv-1/2",
+    "cv": 7.5,
+    "mdot_kg_s": 1.156723007839364,
+    "density_kg_m3": 1146.30896549501,
+    "dp_Pa": 35979.68132601795
+   },
+   {
+    "valve": "bv-3/4",
+    "cv": 13.6,
+    "mdot_kg_s": 1.156723007839364,
+    "density_kg_m3": 1146.30896549501,
+    "dp_Pa": 10942.13383752438
+   },
+   {
+    "valve": "bv-1",
+    "cv": 40.0,
+    "mdot_kg_s": 1.156723007839364,
+    "density_kg_m3": 1146.30896549501,
+    "dp_Pa": 1264.910671617818
+   }
+  ],
+  "tanks": [
+   {
+    "case": "oxidizer, cylinder, ullage 0.03",
+    "shape": "cylinder",
+    "propellant_kg": 51.416527664178346,
+    "density_kg_m3": 1147.5975199600653,
+    "ullage_fraction": 0.030000000000000027,
+    "volume_m3": 0.04618930298188854,
+    "meop_Pa": 3343766.9050699607,
+    "radius_m": 0.1402160093627292,
+    "safety_factor": 2.0,
+    "strength_Pa": 255000000.0,
+    "wall_required_m": 0.003677252169945676
+   },
+   {
+    "case": "fuel, cylinder, ullage 0.03",
+    "shape": "cylinder",
+    "propellant_kg": 22.355012027903634,
+    "density_kg_m3": 808.932,
+    "ullage_fraction": 0.030000000000000027,
+    "volume_m3": 0.028489915286424538,
+    "meop_Pa": 3339281.9806221253,
+    "radius_m": 0.11935689684874695,
+    "safety_factor": 2.0,
+    "strength_Pa": 255000000.0,
+    "wall_required_m": 0.0031260104698823095
+   },
+   {
+    "case": "oxidizer, cylinder, ullage 0.1",
+    "shape": "cylinder",
+    "propellant_kg": 51.416527664178346,
+    "density_kg_m3": 1147.5975199600653,
+    "ullage_fraction": 0.09999999999999998,
+    "volume_m3": 0.04978180432492431,
+    "meop_Pa": 3343766.9050699607,
+    "radius_m": 0.14376086512060476,
+    "safety_factor": 2.0,
+    "strength_Pa": 255000000.0,
+    "wall_required_m": 0.003770218219878468
+   },
+   {
+    "case": "fuel, cylinder, ullage 0.1",
+    "shape": "cylinder",
+    "propellant_kg": 22.355012027903634,
+    "density_kg_m3": 808.932,
+    "ullage_fraction": 0.09999999999999998,
+    "volume_m3": 0.030705797586479778,
+    "meop_Pa": 3339281.9806221253,
+    "radius_m": 0.1223744052271369,
+    "safety_factor": 2.0,
+    "strength_Pa": 255000000.0,
+    "wall_required_m": 0.003205040362857477
+   },
+   {
+    "case": "oxidizer, sphere, ullage 0.03",
+    "shape": "sphere",
+    "propellant_kg": 51.416527664178346,
+    "density_kg_m3": 1147.5975199600653,
+    "ullage_fraction": 0.030000000000000027,
+    "volume_m3": 0.04618930298188854,
+    "meop_Pa": 3343766.9050699607,
+    "radius_m": 0.22257904076517923,
+    "safety_factor": 2.0,
+    "strength_Pa": 255000000.0,
+    "wall_required_m": 0.002918636981462055
+   },
+   {
+    "case": "fuel, sphere, ullage 0.03",
+    "shape": "sphere",
+    "propellant_kg": 22.355012027903634,
+    "density_kg_m3": 808.932,
+    "ullage_fraction": 0.030000000000000027,
+    "volume_m3": 0.028489915286424538,
+    "meop_Pa": 3339281.9806221253,
+    "radius_m": 0.18946726361736077,
+    "safety_factor": 2.0,
+    "strength_Pa": 255000000.0,
+    "wall_required_m": 0.0024811161541773916
+   },
+   {
+    "case": "oxidizer, sphere, ullage 0.1",
+    "shape": "sphere",
+    "propellant_kg": 51.416527664178346,
+    "density_kg_m3": 1147.5975199600653,
+    "ullage_fraction": 0.09999999999999998,
+    "volume_m3": 0.04978180432492431,
+    "meop_Pa": 3343766.9050699607,
+    "radius_m": 0.22820614852430643,
+    "safety_factor": 2.0,
+    "strength_Pa": 255000000.0,
+    "wall_required_m": 0.0029924241841923762
+   },
+   {
+    "case": "fuel, sphere, ullage 0.1",
+    "shape": "sphere",
+    "propellant_kg": 22.355012027903634,
+    "density_kg_m3": 808.932,
+    "ullage_fraction": 0.09999999999999998,
+    "volume_m3": 0.030705797586479778,
+    "meop_Pa": 3339281.9806221253,
+    "radius_m": 0.19425725959153983,
+    "safety_factor": 2.0,
+    "strength_Pa": 255000000.0,
+    "wall_required_m": 0.002543842221800249
+   }
+  ],
+  "pressurant": [
+   {
+    "mode": "regulated",
+    "case": "helium, oxidizer, isothermal",
+    "bottle": "isothermal",
+    "gas_R": 2077.1,
+    "gas_gamma": 1.6667,
+    "temperature_K": 290.0,
+    "bottle_Pa": 25000000.0,
+    "bottle_end_Pa": 3662189.7980385963,
+    "tank_Pa": 2441459.865359064,
+    "volume_m3": 0.010090848476787906,
+    "answer": 0.047919472817163127
+   },
+   {
+    "mode": "regulated",
+    "case": "helium, fuel, isothermal",
+    "bottle": "isothermal",
+    "gas_R": 2077.1,
+    "gas_gamma": 1.6667,
+    "temperature_K": 290.0,
+    "bottle_Pa": 25000000.0,
+    "bottle_end_Pa": 3662189.7980385963,
+    "tank_Pa": 2427917.1938043605,
+    "volume_m3": 0.010495740351219574,
+    "answer": 0.04956575276579689
+   },
+   {
+    "mode": "blowdown",
+    "case": "helium, oxidizer, isothermal",
+    "bottle": "isothermal",
+    "gas_R": 2077.1,
+    "gas_gamma": 1.6667,
+    "temperature_K": 293.15,
+    "start_Pa": 2441459.865359064,
+    "ullage_start_m3": 0.006861776964215775,
+    "ullage_end_m3": 0.01695262544100368,
+    "answer": 988209.9455024783
+   },
+   {
+    "mode": "blowdown",
+    "case": "helium, fuel, isothermal",
+    "bottle": "isothermal",
+    "gas_R": 2077.1,
+    "gas_gamma": 1.6667,
+    "temperature_K": 293.15,
+    "start_Pa": 2427917.1938043605,
+    "ullage_start_m3": 0.00713710343882931,
+    "ullage_end_m3": 0.017632843790048883,
+    "answer": 982728.3879684316
+   },
+   {
+    "mode": "regulated",
+    "case": "helium, oxidizer, adiabatic",
+    "bottle": "adiabatic",
+    "gas_R": 2077.1,
+    "gas_gamma": 1.6667,
+    "temperature_K": 290.0,
+    "bottle_Pa": 25000000.0,
+    "bottle_end_Pa": 3662189.7980385963,
+    "tank_Pa": 2441459.865359064,
+    "volume_m3": 0.010090848476787906,
+    "answer": 0.07986738534436578
+   },
+   {
+    "mode": "regulated",
+    "case": "helium, fuel, adiabatic",
+    "bottle": "adiabatic",
+    "gas_R": 2077.1,
+    "gas_gamma": 1.6667,
+    "temperature_K": 290.0,
+    "bottle_Pa": 25000000.0,
+    "bottle_end_Pa": 3662189.7980385963,
+    "tank_Pa": 2427917.1938043605,
+    "volume_m3": 0.010495740351219574,
+    "answer": 0.08261124013475368
+   },
+   {
+    "mode": "blowdown",
+    "case": "helium, oxidizer, adiabatic",
+    "bottle": "adiabatic",
+    "gas_R": 2077.1,
+    "gas_gamma": 1.6667,
+    "temperature_K": 293.15,
+    "start_Pa": 2441459.865359064,
+    "ullage_start_m3": 0.006861776964215775,
+    "ullage_end_m3": 0.01695262544100368,
+    "answer": 540715.9920913778
+   },
+   {
+    "mode": "blowdown",
+    "case": "helium, fuel, adiabatic",
+    "bottle": "adiabatic",
+    "gas_R": 2077.1,
+    "gas_gamma": 1.6667,
+    "temperature_K": 293.15,
+    "start_Pa": 2427917.1938043605,
+    "ullage_start_m3": 0.00713710343882931,
+    "ullage_end_m3": 0.017632843790048883,
+    "answer": 537716.6640298485
+   },
+   {
+    "mode": "regulated",
+    "case": "nitrogen, oxidizer, isothermal",
+    "bottle": "isothermal",
+    "gas_R": 296.8,
+    "gas_gamma": 1.4,
+    "temperature_K": 290.0,
+    "bottle_Pa": 25000000.0,
+    "bottle_end_Pa": 3662189.7980385963,
+    "tank_Pa": 2441459.865359064,
+    "volume_m3": 0.010090848476787906,
+    "answer": 0.33535558284544986
+   },
+   {
+    "mode": "regulated",
+    "case": "nitrogen, fuel, isothermal",
+    "bottle": "isothermal",
+    "gas_R": 296.8,
+    "gas_gamma": 1.4,
+    "temperature_K": 290.0,
+    "bottle_Pa": 25000000.0,
+    "bottle_end_Pa": 3662189.7980385963,
+    "tank_Pa": 2427917.1938043605,
+    "volume_m3": 0.010495740351219574,
+    "answer": 0.3468767691032234
+   },
+   {
+    "mode": "blowdown",
+    "case": "nitrogen, oxidizer, isothermal",
+    "bottle": "isothermal",
+    "gas_R": 296.8,
+    "gas_gamma": 1.4,
+    "temperature_K": 293.15,
+    "start_Pa": 2441459.865359064,
+    "ullage_start_m3": 0.006861776964215775,
+    "ullage_end_m3": 0.01695262544100368,
+    "answer": 988209.9455024783
+   },
+   {
+    "mode": "blowdown",
+    "case": "nitrogen, fuel, isothermal",
+    "bottle": "isothermal",
+    "gas_R": 296.8,
+    "gas_gamma": 1.4,
+    "temperature_K": 293.15,
+    "start_Pa": 2427917.1938043605,
+    "ullage_start_m3": 0.00713710343882931,
+    "ullage_end_m3": 0.017632843790048883,
+    "answer": 982728.3879684316
+   },
+   {
+    "mode": "regulated",
+    "case": "nitrogen, oxidizer, adiabatic",
+    "bottle": "adiabatic",
+    "gas_R": 296.8,
+    "gas_gamma": 1.4,
+    "temperature_K": 290.0,
+    "bottle_Pa": 25000000.0,
+    "bottle_end_Pa": 3662189.7980385963,
+    "tank_Pa": 2441459.865359064,
+    "volume_m3": 0.010090848476787906,
+    "answer": 0.4694978159836298
+   },
+   {
+    "mode": "regulated",
+    "case": "nitrogen, fuel, adiabatic",
+    "bottle": "adiabatic",
+    "gas_R": 296.8,
+    "gas_gamma": 1.4,
+    "temperature_K": 290.0,
+    "bottle_Pa": 25000000.0,
+    "bottle_end_Pa": 3662189.7980385963,
+    "tank_Pa": 2427917.1938043605,
+    "volume_m3": 0.010495740351219574,
+    "answer": 0.48562747674451273
+   },
+   {
+    "mode": "blowdown",
+    "case": "nitrogen, oxidizer, adiabatic",
+    "bottle": "adiabatic",
+    "gas_R": 296.8,
+    "gas_gamma": 1.4,
+    "temperature_K": 293.15,
+    "start_Pa": 2441459.865359064,
+    "ullage_start_m3": 0.006861776964215775,
+    "ullage_end_m3": 0.01695262544100368,
+    "answer": 688222.8262985112
+   },
+   {
+    "mode": "blowdown",
+    "case": "nitrogen, fuel, adiabatic",
+    "bottle": "adiabatic",
+    "gas_R": 296.8,
+    "gas_gamma": 1.4,
+    "temperature_K": 293.15,
+    "start_Pa": 2427917.1938043605,
+    "ullage_start_m3": 0.00713710343882931,
+    "ullage_end_m3": 0.017632843790048883,
+    "answer": 684405.2842511266
+   }
+  ]
+ },
+ "film": {
+  "points": [
+   {
+    "entrainment_fraction": 0.004,
+    "effective_distance_m": 0.02,
+    "injection_radius_m": 0.08,
+    "fraction": 0.02,
+    "effectiveness": 0.9708381662047113
+   },
+   {
+    "entrainment_fraction": 0.004,
+    "effective_distance_m": 0.02,
+    "injection_radius_m": 0.08,
+    "fraction": 0.05,
+    "effectiveness": 1.0
+   },
+   {
+    "entrainment_fraction": 0.004,
+    "effective_distance_m": 0.02,
+    "injection_radius_m": 0.08,
+    "fraction": 0.1,
+    "effectiveness": 1.0
+   },
+   {
+    "entrainment_fraction": 0.004,
+    "effective_distance_m": 0.1,
+    "injection_radius_m": 0.08,
+    "fraction": 0.02,
+    "effectiveness": 0.7597712541514025
+   },
+   {
+    "entrainment_fraction": 0.004,
+    "effective_distance_m": 0.1,
+    "injection_radius_m": 0.08,
+    "fraction": 0.05,
+    "effectiveness": 0.9083670771423523
+   },
+   {
+    "entrainment_fraction": 0.004,
+    "effective_distance_m": 0.1,
+    "injection_radius_m": 0.08,
+    "fraction": 0.1,
+    "effectiveness": 0.9769438707903222
+   },
+   {
+    "entrainment_fraction": 0.004,
+    "effective_distance_m": 0.4,
+    "injection_radius_m": 0.08,
+    "fraction": 0.02,
+    "effectiveness": 0.4486672608217645
+   },
+   {
+    "entrainment_fraction": 0.004,
+    "effective_distance_m": 0.4,
+    "injection_radius_m": 0.08,
+    "fraction": 0.05,
+    "effectiveness": 0.6732499723110916
+   },
+   {
+    "entrainment_fraction": 0.004,
+    "effective_distance_m": 0.4,
+    "injection_radius_m": 0.08,
+    "fraction": 0.1,
+    "effectiveness": 0.8169943584945167
+   },
+   {
+    "entrainment_fraction": 0.004,
+    "effective_distance_m": 1.0,
+    "injection_radius_m": 0.08,
+    "fraction": 0.02,
+    "effectiveness": 0.22834464971359872
+   },
+   {
+    "entrainment_fraction": 0.004,
+    "effective_distance_m": 1.0,
+    "injection_radius_m": 0.08,
+    "fraction": 0.05,
+    "effectiveness": 0.4624929758879287
+   },
+   {
+    "entrainment_fraction": 0.004,
+    "effective_distance_m": 1.0,
+    "injection_radius_m": 0.08,
+    "fraction": 0.1,
+    "effectiveness": 0.6414899910965817
+   },
+   {
+    "entrainment_fraction": 0.012,
+    "effective_distance_m": 0.02,
+    "injection_radius_m": 0.08,
+    "fraction": 0.02,
+    "effectiveness": 0.8485086105138759
+   },
+   {
+    "entrainment_fraction": 0.012,
+    "effective_distance_m": 0.02,
+    "injection_radius_m": 0.08,
+    "fraction": 0.05,
+    "effectiveness": 0.9592447617110701
+   },
+   {
+    "entrainment_fraction": 0.012,
+    "effective_distance_m": 0.02,
+    "injection_radius_m": 0.08,
+    "fraction": 0.1,
+    "effectiveness": 1.0
+   },
+   {
+    "entrainment_fraction": 0.012,
+    "effective_distance_m": 0.1,
+    "injection_radius_m": 0.08,
+    "fraction": 0.02,
+    "effectiveness": 0.5365085914742185
+   },
+   {
+    "entrainment_fraction": 0.012,
+    "effective_distance_m": 0.1,
+    "injection_radius_m": 0.08,
+    "fraction": 0.05,
+    "effectiveness": 0.731237031158226
+   },
+   {
+    "entrainment_fraction": 0.012,
+    "effective_distance_m": 0.1,
+    "injection_radius_m": 0.08,
+    "fraction": 0.1,
+    "effectiveness": 0.8622789373626325
+   },
+   {
+    "entrainment_fraction": 0.012,
+    "effective_distance_m": 0.4,
+    "injection_radius_m": 0.08,
+    "fraction": 0.02,
+    "effectiveness": 0.19679891606305816
+   },
+   {
+    "entrainment_fraction": 0.012,
+    "effective_distance_m": 0.4,
+    "injection_radius_m": 0.08,
+    "fraction": 0.05,
+    "effectiveness": 0.410780051600547
+   },
+   {
+    "entrainment_fraction": 0.012,
+    "effective_distance_m": 0.4,
+    "injection_radius_m": 0.08,
+    "fraction": 0.1,
+    "effectiveness": 0.6053582116999142
+   },
+   {
+    "entrainment_fraction": 0.012,
+    "effective_distance_m": 1.0,
+    "injection_radius_m": 0.08,
+    "fraction": 0.02,
+    "effectiveness": 0.09037583241790147
+   },
+   {
+    "entrainment_fraction": 0.012,
+    "effective_distance_m": 1.0,
+    "injection_radius_m": 0.08,
+    "fraction": 0.05,
+    "effectiveness": 0.21032462554329484
+   },
+   {
+    "entrainment_fraction": 0.012,
+    "effective_distance_m": 1.0,
+    "injection_radius_m": 0.08,
+    "fraction": 0.1,
+    "effectiveness": 0.3772012047806481
+   }
+  ],
+  "rows": [
+   {
+    "fraction": 0.0,
+    "wall_max_K": 1014.304803793757,
+    "heat_load_W": 3912133.5043347892,
+    "isp_vac_s": 300.72496334005916,
+    "core_of": null
+   },
+   {
+    "fraction": 0.02,
+    "wall_max_K": 917.5994964812863,
+    "heat_load_W": 2735811.694259605,
+    "isp_vac_s": 296.44732620109295,
+    "core_of": 2.575107296137339
+   },
+   {
+    "fraction": 0.05,
+    "wall_max_K": 717.8802872096279,
+    "heat_load_W": 1482899.5460784486,
+    "isp_vac_s": 286.68527074356115,
+    "core_of": 2.891566265060241
+   },
+   {
+    "fraction": 0.1,
+    "wall_max_K": 487.05636702238394,
+    "heat_load_W": 513395.1064419267,
+    "isp_vac_s": 264.6295049822732,
+    "core_of": 3.6363636363636367
+   }
+  ],
+  "zero_film_identical": true,
+  "labelled": true
+ },
+ "published_cycles": {
+  "rl10_table": {
+   "fuel_pump_1_W": 234052.040160484,
+   "fuel_pump_2_W": 248658.4832997776,
+   "oxidizer_pump_W": 78621.21795871956,
+   "turbine_W": 568784.3203174031,
+   "turbine_work_J_kg": 207059.93375115466,
+   "turbine_pressure_ratio": 1.3796960237054823,
+   "turbine_exit_K": 201.44512645676122,
+   "fuel_pump_discharge_Pa": 7270876.533711322
+  },
+  "mit_expander": {
+   "injector_pressure_max_Pa": 7939474.582672119,
+   "turbine_pressure_ratio_at_max": 2.6805268249987555
+  }
+ },
+ "published_engines": {
+  "rl10_test": {
+   "TP1": {
+    "turbine_inlet_Pa": 5224590.279063622,
+    "fuel_pump_discharge_Pa": 7127132.431990505
+   },
+   "TP2": {
+    "turbine_inlet_Pa": 5278963.644720351,
+    "fuel_pump_discharge_Pa": 7211664.093819787
+   },
+   "TP3": {
+    "turbine_inlet_Pa": 5602059.747139552,
+    "fuel_pump_discharge_Pa": 7657513.159816177
+   },
+   "TP4": {
+    "turbine_inlet_Pa": 5848386.393633556,
+    "fuel_pump_discharge_Pa": 8012974.133034889
+   },
+   "TP5": {
+    "turbine_inlet_Pa": 5339327.275067922,
+    "fuel_pump_discharge_Pa": 7286004.924524244
+   }
+  },
+  "J-2": {
+   "fuel_pump_W": 5873990.855899045,
+   "oxidizer_pump_W": 1690029.2983660433,
+   "turbine_flow_kg_s": 3.1452582869810364,
+   "mdot_oxidizer_kg_s": 207.70836706913695,
+   "mdot_fuel_kg_s": 37.76515764893399,
+   "turbine_W": 7564020.154265088,
+   "generator_of": 0.9402085111409776,
+   "fuel_turbine_pressure_ratio": 7.854070336355204,
+   "oxidizer_turbine_pressure_ratio": 2.3366174739131376
+  },
+  "F-1": {
+   "fuel_pump_W": 16539350.630252639,
+   "oxidizer_pump_W": 22775345.33292227,
+   "turbine_flow_kg_s": 82.36889476836228,
+   "mdot_oxidizer_kg_s": 1846.121,
+   "mdot_fuel_kg_s": 777.9109,
+   "turbine_W": 39314695.963184014,
+   "generator_of": 0.4
+  }
+ },
+ "coupled": {
+  "rows": [
+   {
+    "design": "LOX/ethanol, as designed",
+    "pair": "LOX/ethanol",
+    "converged": true,
+    "message": "",
+    "throat_area_m2": 0.0016316807092532986,
+    "pc_Pa": 2000000.0,
+    "pc_design_Pa": 2000000.0,
+    "of": 1.4000000000000001,
+    "cstar_m_s": 1645.7072965848781,
+    "mdot_oxidizer_kg_s": 1.156723007839364,
+    "mdot_fuel_kg_s": 0.82623071988526,
+    "oxidizer_tank_Pa": 2441459.865359064,
+    "fuel_tank_Pa": 2427917.1938043605,
+    "pressure_chain": {
+     "oxidizer": [
+      2000000.0,
+      400000.0,
+      41459.865359064046
+     ],
+     "fuel": [
+      2000000.0,
+      400000.0,
+      27917.193804360326
+     ]
+    }
+   },
+   {
+    "design": "LOX/ethanol, both tanks 8 % up",
+    "pair": "LOX/ethanol",
+    "converged": true,
+    "message": "",
+    "throat_area_m2": 0.0016316807092532986,
+    "pc_Pa": 2134531.810929275,
+    "pc_design_Pa": 2000000.0,
+    "of": 1.3988779740863302,
+    "cstar_m_s": 1646.1446000818898,
+    "mdot_oxidizer_kg_s": 1.2337907335507368,
+    "mdot_fuel_kg_s": 0.8819859604670527,
+    "oxidizer_tank_Pa": 2636776.6545877894,
+    "fuel_tank_Pa": 2622150.5693087094,
+    "pressure_chain": {
+     "oxidizer": [
+      2134531.810929275,
+      455076.33474224,
+      47168.50891627408
+     ],
+     "fuel": [
+      2134531.810929275,
+      455806.6517910179,
+      31812.106588416074
+     ]
+    }
+   },
+   {
+    "design": "LOX/ethanol, oxidizer 6 % up, fuel 4 % down",
+    "pair": "LOX/ethanol",
+    "converged": true,
+    "message": "",
+    "throat_area_m2": 0.0016316807092532986,
+    "pc_Pa": 2017488.0912692668,
+    "pc_design_Pa": 2000000.0,
+    "of": 1.8598839489403867,
+    "cstar_m_s": 1628.1239956257486,
+    "mdot_oxidizer_kg_s": 1.3149102725016844,
+    "mdot_fuel_kg_s": 0.7069851176740437,
+    "oxidizer_tank_Pa": 2587947.4572806084,
+    "fuel_tank_Pa": 2330800.506052186,
+    "pressure_chain": {
+     "oxidizer": [
+      2017488.0912692668,
+      516884.46517995914,
+      53574.900831382336
+     ],
+     "fuel": [
+      2017488.0912692668,
+      292872.00357381505,
+      20440.41120910376
+     ]
+    }
+   },
+   {
+    "design": "LOX/ethanol, oxidizer 5 % down, fuel 5 % up",
+    "pair": "LOX/ethanol",
+    "converged": true,
+    "message": "",
+    "throat_area_m2": 0.0016316807092532986,
+    "pc_Pa": 1947300.6760819466,
+    "pc_design_Pa": 2000000.0,
+    "of": 1.083630848394716,
+    "cstar_m_s": 1556.0488785803695,
+    "mdot_oxidizer_kg_s": 1.0619535963270565,
+    "mdot_fuel_kg_s": 0.9799957226210643,
+    "oxidizer_tank_Pa": 2319386.872091111,
+    "fuel_tank_Pa": 2549313.0534945787,
+    "pressure_chain": {
+     "oxidizer": [
+      1947300.6760819466,
+      337141.5842810766,
+      34944.61172808745
+     ],
+     "fuel": [
+      1947300.6760819466,
+      562737.2642454429,
+      39275.1131671889
+     ]
+    }
+   },
+   {
+    "design": "LOX/RP-1, as designed",
+    "pair": "LOX/RP-1",
+    "converged": true,
+    "message": "",
+    "throat_area_m2": 0.001243357763400595,
+    "pc_Pa": 2500000.0,
+    "pc_design_Pa": 2500000.0,
+    "of": 2.2999999999999994,
+    "cstar_m_s": 1719.1249145159532,
+    "mdot_oxidizer_kg_s": 1.2602090113769202,
+    "mdot_fuel_kg_s": 0.5479169614682263,
+    "oxidizer_tank_Pa": 3039788.0955181457,
+    "fuel_tank_Pa": 3035710.891474659,
+    "pressure_chain": {
+     "oxidizer": [
+      2500000.0,
+      500000.0,
+      39788.09551814571
+     ],
+     "fuel": [
+      2500000.0,
+      500000.0,
+      35710.89147465892
+     ]
+    }
+   },
+   {
+    "design": "LOX/RP-1, both tanks 8 % up",
+    "pair": "LOX/RP-1",
+    "converged": true,
+    "message": "",
+    "throat_area_m2": 0.001243357763400595,
+    "pc_Pa": 2668721.90368212,
+    "pc_design_Pa": 2500000.0,
+    "of": 2.2995544470893567,
+    "cstar_m_s": 1720.222346526368,
+    "mdot_oxidizer_kg_s": 1.3443218060535798,
+    "mdot_fuel_kg_s": 0.5846009898809506,
+    "oxidizer_tank_Pa": 3282971.1431595976,
+    "fuel_tank_Pa": 3278567.762792632,
+    "pressure_chain": {
+     "oxidizer": [
+      2668721.90368212,
+      568972.5695857151,
+      45276.669891762474
+     ],
+     "fuel": [
+      2668721.90368212,
+      569193.0748614988,
+      40652.784249012795
+     ]
+    }
+   },
+   {
+    "design": "LOX/RP-1, oxidizer 6 % up, fuel 4 % down",
+    "pair": "LOX/RP-1",
+    "converged": true,
+    "message": "",
+    "throat_area_m2": 0.001243357763400595,
+    "pc_Pa": 2528800.603537864,
+    "pc_design_Pa": 2500000.0,
+    "of": 3.0730064662237035,
+    "cstar_m_s": 1660.9024367703753,
+    "mdot_oxidizer_kg_s": 1.4282852440807121,
+    "mdot_fuel_kg_s": 0.46478432758909083,
+    "oxidizer_tank_Pa": 3222175.3812492345,
+    "fuel_tank_Pa": 2914282.4558156724,
+    "pressure_chain": {
+     "oxidizer": [
+      2528800.603537864,
+      642265.71822207,
+      51109.05948930036
+     ],
+     "fuel": [
+      2528800.603537864,
+      359785.3416949269,
+      25696.510582881223
+     ]
+    }
+   },
+   {
+    "design": "LOX/RP-1, oxidizer 5 % down, fuel 5 % up",
+    "pair": "LOX/RP-1",
+    "converged": true,
+    "message": "",
+    "throat_area_m2": 0.001243357763400595,
+    "pc_Pa": 2433028.9371713665,
+    "pc_design_Pa": 2500000.0,
+    "of": 1.7789221433219478,
+    "cstar_m_s": 1674.1610380923212,
+    "mdot_oxidizer_kg_s": 1.1567159277485841,
+    "mdot_fuel_kg_s": 0.6502341499828319,
+    "oxidizer_tank_Pa": 2887798.6907422384,
+    "fuel_tank_Pa": 3187496.436048392,
+    "pressure_chain": {
+     "oxidizer": [
+      2433028.9371713665,
+      421248.4096507683,
+      33521.343920103485
+     ],
+     "fuel": [
+      2433028.9371713665,
+      704174.127205247,
+      50293.371671778485
+     ]
+    }
+   },
+   {
+    "design": "LOX/methane, as designed",
+    "pair": "LOX/methane",
+    "converged": true,
+    "message": "",
+    "throat_area_m2": 0.001507883438989949,
+    "pc_Pa": 2000000.0,
+    "pc_design_Pa": 2000000.0,
+    "of": 3.0,
+    "cstar_m_s": 1770.764639391309,
+    "mdot_oxidizer_kg_s": 1.2773155213119762,
+    "mdot_fuel_kg_s": 0.4257718404373254,
+    "oxidizer_tank_Pa": 2439454.2216094625,
+    "fuel_tank_Pa": 2415400.84942961,
+    "pressure_chain": {
+     "oxidizer": [
+      2000000.0,
+      400000.0,
+      39454.22160946233
+     ],
+     "fuel": [
+      2000000.0,
+      400000.0,
+      15400.849429610325
+     ]
+    }
+   },
+   {
+    "design": "LOX/methane, both tanks 8 % up",
+    "pair": "LOX/methane",
+    "converged": true,
+    "message": "",
+    "throat_area_m2": 0.001507883438989949,
+    "pc_Pa": 2134962.853892643,
+    "pc_design_Pa": 2000000.0,
+    "of": 2.9956571289258274,
+    "cstar_m_s": 1772.1018019317758,
+    "mdot_oxidizer_kg_s": 1.3619881147493622,
+    "mdot_fuel_kg_s": 0.4546542064504356,
+    "oxidizer_tank_Pa": 2634610.5593382195,
+    "fuel_tank_Pa": 2608632.917383979,
+    "pressure_chain": {
+     "oxidizer": [
+      2134962.853892643,
+      454789.30989959376,
+      44858.39554598253
+     ],
+     "fuel": [
+      2134962.853892643,
+      456108.9021765224,
+      17561.16131481372
+     ]
+    }
+   },
+   {
+    "design": "LOX/methane, oxidizer 6 % up, fuel 4 % down",
+    "pair": "LOX/methane",
+    "converged": true,
+    "message": "",
+    "throat_area_m2": 0.001507883438989949,
+    "pc_Pa": 2022610.7809763986,
+    "pc_design_Pa": 2000000.0,
+    "of": 4.0221668279559974,
+    "cstar_m_s": 1689.165562455526,
+    "mdot_oxidizer_kg_s": 1.4460283756802657,
+    "mdot_fuel_kg_s": 0.3595147684152909,
+    "oxidizer_tank_Pa": 2585821.4749060306,
+    "fuel_tank_Pa": 2318784.8154524257,
+    "pressure_chain": {
+     "oxidizer": [
+      2022610.7809763986,
+      512645.61015427025,
+      50565.08377536153
+     ],
+     "fuel": [
+      2022610.7809763986,
+      285193.47987150797,
+      10980.554604519244
+     ]
+    }
+   },
+   {
+    "design": "LOX/methane, oxidizer 5 % down, fuel 5 % up",
+    "pair": "LOX/methane",
+    "converged": true,
+    "message": "",
+    "throat_area_m2": 0.001507883438989949,
+    "pc_Pa": 1948108.6925447006,
+    "pc_design_Pa": 2000000.0,
+    "of": 2.31163338952658,
+    "cstar_m_s": 1750.9906476754738,
+    "mdot_oxidizer_kg_s": 1.1710456777096399,
+    "mdot_fuel_kg_s": 0.5065879749857173,
+    "oxidizer_tank_Pa": 2317481.510528989,
+    "fuel_tank_Pa": 2536170.8919010907,
+    "pressure_chain": {
+     "oxidizer": [
+      1948108.6925447006,
+      336210.50823586865,
+      33162.30974841981
+     ],
+     "fuel": [
+      1948108.6925447006,
+      566259.9873484734,
+      21802.21200791722
+     ]
+    }
+   },
+   {
+    "design": "LOX/LH2, as designed",
+    "pair": "LOX/LH2",
+    "converged": true,
+    "message": "",
+    "throat_area_m2": 0.0019145927320187595,
+    "pc_Pa": 1500000.0,
+    "pc_design_Pa": 1500000.0,
+    "of": 5.0,
+    "cstar_m_s": 2256.908853630197,
+    "mdot_oxidizer_kg_s": 1.0604065428579292,
+    "mdot_fuel_kg_s": 0.21208130857158583,
+    "oxidizer_tank_Pa": 1843228.1839593563,
+    "fuel_tank_Pa": 1801554.2682408919,
+    "pressure_chain": {
+     "oxidizer": [
+      1500000.0,
+      300000.0,
+      43228.183959356276
+     ],
+     "fuel": [
+      1500000.0,
+      300000.0,
+      1554.2682408918174
+     ]
+    }
+   },
+   {
+    "design": "LOX/LH2, both tanks 8 % up",
+    "pair": "LOX/LH2",
+    "converged": true,
+    "message": "",
+    "throat_area_m2": 0.0019145927320187595,
+    "pc_Pa": 1600907.976749099,
+    "pc_design_Pa": 1500000.0,
+    "of": 4.983162604286874,
+    "cstar_m_s": 2259.056960569523,
+    "mdot_oxidizer_kg_s": 1.1300296695477992,
+    "mdot_fuel_kg_s": 0.2267695757259991,
+    "oxidizer_tank_Pa": 1990686.4386761049,
+    "fuel_tank_Pa": 1945678.6097001634,
+    "pressure_chain": {
+     "oxidizer": [
+      1600907.976749099,
+      340687.46112046705,
+      49091.00080653863
+     ],
+     "fuel": [
+      1600907.976749099,
+      342993.61931993923,
+      1777.0136311250653
+     ]
+    }
+   },
+   {
+    "design": "LOX/LH2, oxidizer 6 % up, fuel 4 % down",
+    "pair": "LOX/LH2",
+    "converged": true,
+    "message": "",
+    "throat_area_m2": 0.0019145927320187595,
+    "pc_Pa": 1519265.8671632751,
+    "pc_design_Pa": 1500000.0,
+    "of": 6.738150406203355,
+    "cstar_m_s": 2122.804082255566,
+    "mdot_oxidizer_kg_s": 1.193174070097749,
+    "mdot_fuel_kg_s": 0.17707738743843934,
+    "oxidizer_tank_Pa": 1953821.8749969178,
+    "fuel_tank_Pa": 1729492.097511256,
+    "pressure_chain": {
+     "oxidizer": [
+      1519265.8671632751,
+      379825.45852216566,
+      54730.54931147675
+     ],
+     "fuel": [
+      1519265.8671632751,
+      209142.68424154262,
+      1083.5461064383176
+     ]
+    }
+   },
+   {
+    "design": "LOX/LH2, oxidizer 5 % down, fuel 5 % up",
+    "pair": "LOX/LH2",
+    "converged": true,
+    "message": "",
+    "throat_area_m2": 0.0019145927320187595,
+    "pc_Pa": 1468944.1941748068,
+    "pc_design_Pa": 1500000.0,
+    "of": 3.828867581388891,
+    "cstar_m_s": 2319.566896458901,
+    "mdot_oxidizer_kg_s": 0.9613905554048933,
+    "mdot_fuel_kg_s": 0.25109005077061364,
+    "oxidizer_tank_Pa": 1751066.7747613883,
+    "fuel_tank_Pa": 1891631.9816529364,
+    "pressure_chain": {
+     "oxidizer": [
+      1468944.1941748068,
+      246590.3970927888,
+      35532.183493792625
+     ],
+     "fuel": [
+      1468944.1941748068,
+      420509.173964474,
+      2178.6135136554476
+     ]
+    }
+   },
+   {
+    "design": "NTO/MMH, as designed",
+    "pair": "NTO/MMH",
+    "converged": true,
+    "message": "",
+    "throat_area_m2": 0.0035087636628582317,
+    "pc_Pa": 800000.0,
+    "pc_design_Pa": 800000.0,
+    "of": 1.65,
+    "cstar_m_s": 1670.008728825985,
+    "mdot_oxidizer_kg_s": 1.0465583158118852,
+    "mdot_fuel_kg_s": 0.6342777671587183,
+    "oxidizer_tank_Pa": 1022009.7995721402,
+    "fuel_tank_Pa": 997274.9822510389,
+    "pressure_chain": {
+     "oxidizer": [
+      800000.0,
+      160000.0,
+      62009.79957214022
+     ],
+     "fuel": [
+      800000.0,
+      160000.0,
+      37274.98225103893
+     ]
+    }
+   },
+   {
+    "design": "NTO/MMH, both tanks 8 % up",
+    "pair": "NTO/MMH",
+    "converged": true,
+    "message": "",
+    "throat_area_m2": 0.0035087636628582317,
+    "pc_Pa": 852427.6297895268,
+    "pc_design_Pa": 800000.0,
+    "of": 1.6452578983678223,
+    "cstar_m_s": 1670.5784763790284,
+    "mdot_oxidizer_kg_s": 1.1135525526011105,
+    "mdot_fuel_kg_s": 0.6768255321587029,
+    "oxidizer_tank_Pa": 1103770.5835379115,
+    "fuel_tank_Pa": 1077056.980831122,
+    "pressure_chain": {
+     "oxidizer": [
+      852427.6297895268,
+      181140.0788489702,
+      70202.87489941448
+     ],
+     "fuel": [
+      852427.6297895268,
+      182185.77822969732,
+      42443.57281189801
+     ]
+    }
+   },
+   {
+    "design": "NTO/MMH, oxidizer 6 % up, fuel 4 % down",
+    "pair": "NTO/MMH",
+    "converged": true,
+    "message": "",
+    "throat_area_m2": 0.0035087636628582317,
+    "pc_Pa": 807130.2226958027,
+    "pc_design_Pa": 800000.0,
+    "of": 2.1087892077126016,
+    "cstar_m_s": 1645.6985777124326,
+    "mdot_oxidizer_kg_s": 1.1673183893786114,
+    "mdot_fuel_kg_s": 0.5535491101288397,
+    "oxidizer_tank_Pa": 1083330.3875464688,
+    "fuel_tank_Pa": 957383.9829609973,
+    "pressure_chain": {
+     "oxidizer": [
+      807130.2226958027,
+      199054.39517207773,
+      77145.76967858835
+     ],
+     "fuel": [
+      807130.2226958027,
+      121863.40796036,
+      28390.352304834592
+     ]
+    }
+   },
+   {
+    "design": "NTO/MMH, oxidizer 5 % down, fuel 5 % up",
+    "pair": "NTO/MMH",
+    "converged": true,
+    "message": "",
+    "throat_area_m2": 0.0035087636628582317,
+    "pc_Pa": 787354.9370832217,
+    "pc_design_Pa": 800000.0,
+    "of": 1.3074052294133807,
+    "cstar_m_s": 1644.9446507728414,
+    "mdot_oxidizer_kg_s": 0.9516116007841583,
+    "mdot_fuel_kg_s": 0.7278627768768653,
+    "oxidizer_tank_Pa": 970909.3095935332,
+    "fuel_tank_Pa": 1047138.7313635909,
+    "pressure_chain": {
+     "oxidizer": [
+      787354.9370832217,
+      132285.60026741843,
+      51268.77224289298
+     ],
+     "fuel": [
+      787354.9370832217,
+      210697.81180852282,
+      49085.98247184642
+     ]
+    }
+   },
+   {
+    "design": "NTO/Aerozine-50, as designed",
+    "pair": "NTO/Aerozine-50",
+    "converged": true,
+    "message": "",
+    "throat_area_m2": 0.003284332425728606,
+    "pc_Pa": 850000.0,
+    "pc_design_Pa": 850000.0,
+    "of": 1.6,
+    "cstar_m_s": 1674.3201339840414,
+    "mdot_oxidizer_kg_s": 1.0260633344496715,
+    "mdot_fuel_kg_s": 0.6412895840310446,
+    "oxidizer_tank_Pa": 1082626.0412486333,
+    "fuel_tank_Pa": 1058949.085079055,
+    "pressure_chain": {
+     "oxidizer": [
+      850000.0,
+      170000.0,
+      62626.04124863324
+     ],
+     "fuel": [
+      850000.0,
+      170000.0,
+      38949.085079054996
+     ]
+    }
+   },
+   {
+    "design": "NTO/Aerozine-50, both tanks 8 % up",
+    "pair": "NTO/Aerozine-50",
+    "converged": true,
+    "message": "",
+    "throat_area_m2": 0.003284332425728606,
+    "pc_Pa": 905830.6341841647,
+    "pc_design_Pa": 850000.0,
+    "of": 1.5958282585031942,
+    "cstar_m_s": 1675.1237345643815,
+    "mdot_oxidizer_kg_s": 1.0918360137191223,
+    "mdot_fuel_kg_s": 0.6841814010382351,
+    "oxidizer_tank_Pa": 1169236.124548524,
+    "fuel_tank_Pa": 1143665.0118853794,
+    "pressure_chain": {
+     "oxidizer": [
+      905830.6341841647,
+      192493.2097953765,
+      70912.28056898271
+     ],
+     "fuel": [
+      905830.6341841647,
+      193500.93920683727,
+      44333.43849437738
+     ]
+    }
+   },
+   {
+    "design": "NTO/Aerozine-50, oxidizer 6 % up, fuel 4 % down",
+    "pair": "NTO/Aerozine-50",
+    "converged": true,
+    "message": "",
+    "throat_area_m2": 0.003284332425728606,
+    "pc_Pa": 855422.9460426734,
+    "pc_design_Pa": 850000.0,
+    "of": 2.041654622610709,
+    "cstar_m_s": 1640.0025045298637,
+    "mdot_oxidizer_kg_s": 1.1498888701578256,
+    "mdot_fuel_kg_s": 0.5632141976528025,
+    "oxidizer_tank_Pa": 1147583.6037235514,
+    "fuel_tank_Pa": 1016591.1216758928,
+    "pressure_chain": {
+     "oxidizer": [
+      855422.9460426734,
+      213507.10152293,
+      78653.55615794788
+     ],
+     "fuel": [
+      855422.9460426734,
+      131125.67517240456,
+      30042.500460814794
+     ]
+    }
+   },
+   {
+    "design": "NTO/Aerozine-50, oxidizer 5 % down, fuel 5 % up",
+    "pair": "NTO/Aerozine-50",
+    "converged": true,
+    "message": "",
+    "throat_area_m2": 0.003284332425728606,
+    "pc_Pa": 838731.4909593457,
+    "pc_design_Pa": 850000.0,
+    "of": 1.2638762188416417,
+    "cstar_m_s": 1659.4755790604795,
+    "mdot_oxidizer_kg_s": 0.9267253787744792,
+    "mdot_fuel_kg_s": 0.733240617205247,
+    "oxidizer_tank_Pa": 1028494.7391862016,
+    "fuel_tank_Pa": 1111896.5393330078,
+    "pressure_chain": {
+     "oxidizer": [
+      838731.4909593457,
+      138676.4440705326,
+      51086.80415632327
+     ],
+     "fuel": [
+      838731.4909593457,
+      222245.80790077586,
+      50919.24047288607
+     ]
+    }
+   },
+   {
+    "design": "N2O/ethanol, as designed",
+    "pair": "N2O/ethanol",
+    "converged": true,
+    "message": "",
+    "throat_area_m2": 0.0016088392639049107,
+    "pc_Pa": 2000000.0,
+    "pc_design_Pa": 2000000.0,
+    "of": 4.0,
+    "cstar_m_s": 1513.6517777974327,
+    "mdot_oxidizer_kg_s": 1.7006175792913094,
+    "mdot_fuel_kg_s": 0.42515439482282735,
+    "oxidizer_tank_Pa": 2419381.0574617484,
+    "fuel_tank_Pa": 2438917.8728017346,
+    "pressure_chain": {
+     "oxidizer": [
+      2000000.0,
+      400000.0,
+      19381.057461748544
+     ],
+     "fuel": [
+      2000000.0,
+      400000.0,
+      38917.87280173462
+     ]
+    }
+   },
+   {
+    "design": "N2O/ethanol, both tanks 8 % up",
+    "pair": "N2O/ethanol",
+    "converged": true,
+    "message": "",
+    "throat_area_m2": 0.0016088392639049107,
+    "pc_Pa": 2135082.2742842454,
+    "pc_design_Pa": 2000000.0,
+    "of": 4.0046502339618275,
+    "cstar_m_s": 1514.1552636668227,
+    "mdot_oxidizer_kg_s": 1.8152971310658446,
+    "mdot_fuel_kg_s": 0.4532972981438029,
+    "oxidizer_tank_Pa": 2612931.5420586886,
+    "fuel_tank_Pa": 2634031.3026258736,
+    "pressure_chain": {
+     "oxidizer": [
+      2135082.2742842454,
+      455766.19093534304,
+      22083.076839100355
+     ],
+     "fuel": [
+      2135082.2742842454,
+      454708.32632692583,
+      44240.70201470235
+     ]
+    }
+   },
+   {
+    "design": "N2O/ethanol, oxidizer 6 % up, fuel 4 % down",
+    "pair": "N2O/ethanol",
+    "converged": true,
+    "message": "",
+    "throat_area_m2": 0.0016088392639049107,
+    "pc_Pa": 2060442.0732192902,
+    "pc_design_Pa": 2000000.0,
+    "of": 5.481706024553213,
+    "cstar_m_s": 1503.6199321348709,
+    "mdot_oxidizer_kg_s": 1.8644957746227078,
+    "mdot_fuel_kg_s": 0.34013056633672245,
+    "oxidizer_tank_Pa": 2564543.920909453,
+    "fuel_tank_Pa": 2341361.157889665,
+    "pressure_chain": {
+     "oxidizer": [
+      2060442.0732192902,
+      480805.54781484575,
+      23296.29987531753
+     ],
+     "fuel": [
+      2060442.0732192902,
+      256010.61344546333,
+      24908.471224911485
+     ]
+    }
+   },
+   {
+    "design": "N2O/ethanol, oxidizer 5 % down, fuel 5 % up",
+    "pair": "N2O/ethanol",
+    "converged": true,
+    "message": "",
+    "throat_area_m2": 0.0016088392639049107,
+    "pc_Pa": 1925957.5591754678,
+    "pc_design_Pa": 2000000.0,
+    "of": 3.134216650972414,
+    "cstar_m_s": 1465.7378792034667,
+    "mdot_oxidizer_kg_s": 1.6026505610932409,
+    "mdot_fuel_kg_s": 0.5113400698053233,
+    "oxidizer_tank_Pa": 2298412.004588661,
+    "fuel_tank_Pa": 2560863.7664418216,
+    "pressure_chain": {
+     "oxidizer": [
+      1925957.5591754678,
+      355242.029926127,
+      17212.41548706616
+     ],
+     "fuel": [
+      1925957.5591754678,
+      578610.4842015853,
+      56295.723064768434
+     ]
+    }
+   },
+   {
+    "design": "H2O2/RP-1, as designed",
+    "pair": "H2O2/RP-1",
+    "converged": true,
+    "message": "",
+    "throat_area_m2": 0.0015088128411562918,
+    "pc_Pa": 2000000.0,
+    "pc_design_Pa": 2000000.0,
+    "of": 6.5,
+    "cstar_m_s": 1596.0176711927832,
+    "mdot_oxidizer_kg_s": 1.6386257110693814,
+    "mdot_fuel_kg_s": 0.2520962632414433,
+    "oxidizer_tank_Pa": 2446512.7865554625,
+    "fuel_tank_Pa": 2452647.149283475,
+    "pressure_chain": {
+     "oxidizer": [
+      2000000.0,
+      400000.0,
+      46512.78655546233
+     ],
+     "fuel": [
+      2000000.0,
+      400000.0,
+      52647.14928347476
+     ]
+    }
+   },
+   {
+    "design": "H2O2/RP-1, both tanks 8 % up",
+    "pair": "H2O2/RP-1",
+    "converged": true,
+    "message": "",
+    "throat_area_m2": 0.0015088128411562918,
+    "pc_Pa": 2134179.914503207,
+    "pc_design_Pa": 2000000.0,
+    "of": 6.502239573518631,
+    "cstar_m_s": 1596.690461318939,
+    "mdot_oxidizer_kg_s": 1.7479045283386405,
+    "mdot_fuel_kg_s": 0.26881576856338085,
+    "oxidizer_tank_Pa": 2642233.8094798997,
+    "fuel_tank_Pa": 2648858.921226153,
+    "pressure_chain": {
+     "oxidizer": [
+      2134179.914503207,
+      455130.4332366178,
+      52923.46174007475
+     ],
+     "fuel": [
+      2134179.914503207,
+      454816.96507990017,
+      59862.04164304608
+     ]
+    }
+   },
+   {
+    "design": "H2O2/RP-1, oxidizer 6 % up, fuel 4 % down",
+    "pair": "H2O2/RP-1",
+    "converged": true,
+    "message": "",
+    "throat_area_m2": 0.0015088128411562918,
+    "pc_Pa": 2051931.491447418,
+    "pc_design_Pa": 2000000.0,
+    "of": 8.753520383371512,
+    "cstar_m_s": 1539.95788957694,
+    "mdot_oxidizer_kg_s": 1.8043082502153083,
+    "mdot_fuel_kg_s": 0.20612372750543131,
+    "oxidizer_tank_Pa": 2593303.55374879,
+    "fuel_tank_Pa": 2354541.263312136,
+    "pressure_chain": {
+     "oxidizer": [
+      2051931.491447418,
+      484977.88068080513,
+      56394.18162056692
+     ],
+     "fuel": [
+      2051931.491447418,
+      267413.3901815035,
+      35196.38168321425
+     ]
+    }
+   },
+   {
+    "design": "H2O2/RP-1, oxidizer 5 % down, fuel 5 % up",
+    "pair": "H2O2/RP-1",
+    "converged": true,
+    "message": "",
+    "throat_area_m2": 0.0015088128411562918,
+    "pc_Pa": 1934742.877501198,
+    "pc_design_Pa": 2000000.0,
+    "of": 5.103016533164815,
+    "cstar_m_s": 1594.981254193253,
+    "mdot_oxidizer_kg_s": 1.5303313454689038,
+    "mdot_fuel_kg_s": 0.29988759305857376,
+    "oxidizer_tank_Pa": 2324187.147227689,
+    "fuel_tank_Pa": 2575279.5067476486,
+    "pressure_chain": {
+     "oxidizer": [
+      1934742.877501198,
+      348876.25300120463,
+      40568.01672528627
+     ],
+     "fuel": [
+      1934742.877501198,
+      566036.154439853,
+      74500.4748065973
+     ]
+    }
+   }
+  ],
+  "refused": [
+   {
+    "case": "tank_below_chamber",
+    "code": "TANK_BELOW_CHAMBER",
+    "message": "a tank at 19 bar cannot feed a chamber at 20 bar",
+    "why": "the chamber and the injector alone take 24 bar",
+    "fix": "raise the tank pressure, or lower the chamber pressure or the injector's drop",
+    "field": "target.value"
+   },
+   {
+    "case": "no_flow_split",
+    "status": "not_converged",
+    "message": "No chamber pressure lets both propellants flow: the oxidizer alone (4.92 kg/s) holds the chamber at the pressure of the other tank.",
+    "numbers_given": false
+   }
+  ]
+ },
+ "cooling_numerics": {
+  "rows": [
+   {
+    "case": "RL10A-3-3A tubes, 120 stations",
+    "heat_from_flux_W": 7770900.363246892,
+    "wall_max_K": 1143.6058085311752,
+    "coolant_rise_K": 187.27740978137564,
+    "heat_into_coolant_W": 7770900.363246888,
+    "doubled": {
+     "wall_max_K": 1146.4185713121308,
+     "coolant_rise_K": 187.20721664554765,
+     "heat_into_coolant_W": 7767977.292264949
+    }
+   },
+   {
+    "case": "RP-1 with film, gas generator, 80 stations",
+    "heat_from_flux_W": 2250314.6018024497,
+    "wall_max_K": 854.5397291093876,
+    "coolant_rise_K": 174.50153390326238,
+    "heat_into_coolant_W": 2250314.6018024497,
+    "doubled": {
+     "wall_max_K": 854.4636481729572,
+     "coolant_rise_K": 174.56034435242174,
+     "heat_into_coolant_W": 2251171.589083544
+    }
+   },
+   {
+    "case": "hydrogen, expander, 80 stations",
+    "heat_from_flux_W": 4825863.791643618,
+    "wall_max_K": 451.4088825612507,
+    "coolant_rise_K": 101.4531782461723,
+    "heat_into_coolant_W": 4825863.791643617,
+    "doubled": {
+     "wall_max_K": 451.4352622367234,
+     "coolant_rise_K": 101.45906216328785,
+     "heat_into_coolant_W": 4826300.687706934
+    }
+   },
+   {
+    "case": "methane, gas generator, 80 stations",
+    "heat_from_flux_W": 2053947.824661551,
+    "wall_max_K": 542.9065354487919,
+    "coolant_rise_K": 81.93287788030081,
+    "heat_into_coolant_W": 2053947.824661551,
+    "doubled": {
+     "wall_max_K": 542.0144552867989,
+     "coolant_rise_K": 81.97432702027643,
+     "heat_into_coolant_W": 2055350.4253659642
+    }
+   }
+  ]
+ },
+ "separation": {
+  "rows": [
+   {
+    "altitude_m": 0.0,
+    "pe_Pa": 7898.817559798284,
+    "pa_Pa": 101325.0,
+    "mach_exit": 3.943164917324534,
+    "expansion": "overexpanded",
+    "summerfield": true,
+    "schmucker": true
+   },
+   {
+    "altitude_m": 4000.0,
+    "pe_Pa": 7898.817559798284,
+    "pa_Pa": 61660.44389407612,
+    "mach_exit": 3.943164917324534,
+    "expansion": "overexpanded",
+    "summerfield": true,
+    "schmucker": true
+   },
+   {
+    "altitude_m": 8000.0,
+    "pe_Pa": 7898.817559798284,
+    "pa_Pa": 35651.628048390856,
+    "mach_exit": 3.943164917324534,
+    "expansion": "overexpanded",
+    "summerfield": true,
+    "schmucker": true
+   },
+   {
+    "altitude_m": 12000.0,
+    "pe_Pa": 7898.817559798284,
+    "pa_Pa": 19399.448234711614,
+    "mach_exit": 3.943164917324534,
+    "expansion": "overexpanded",
+    "summerfield": false,
+    "schmucker": false
+   },
+   {
+    "altitude_m": 16000.0,
+    "pe_Pa": 7898.817559798284,
+    "pa_Pa": 10352.831616845298,
+    "mach_exit": 3.943164917324534,
+    "expansion": "overexpanded",
+    "summerfield": false,
+    "schmucker": false
+   },
+   {
+    "altitude_m": 25000.0,
+    "pe_Pa": 7898.817559798284,
+    "pa_Pa": 2549.222919917237,
+    "mach_exit": 3.943164917324534,
+    "expansion": "underexpanded",
+    "summerfield": false,
+    "schmucker": false
+   }
+  ]
+ },
+ "cycles": {
+  "rows": [
+   {
+    "cycle": "expander",
+    "case": "hydrogen, closed expander",
+    "pumps": [
+     {
+      "name": "Oxidizer pump",
+      "density_kg_m3": 1141.7070237047544,
+      "head_m": 295.1028697076241,
+      "volume_flow_m3_s": 0.014498571998882678,
+      "efficiency": 0.65,
+      "power_W": 73698.84031862658
+     },
+     {
+      "name": "Fuel pump",
+      "density_kg_m3": 71.10380039446677,
+      "head_m": 8682.431068801592,
+      "volume_flow_m3_s": 0.04232767355735418,
+      "efficiency": 0.65,
+      "power_W": 394244.7111292307
+     }
+    ],
+    "turbines": [
+     {
+      "mdot_kg_s": 3.009658451784261,
+      "work_J_kg": 158653.6902756242
+     }
+    ],
+    "mechanical_efficiency": 0.98,
+    "isp_loss_s": 0.0
+   },
+   {
+    "cycle": "expander_bleed",
+    "case": "hydrogen, bleed expander",
+    "pumps": [
+     {
+      "name": "Oxidizer pump",
+      "density_kg_m3": 1141.7070237047544,
+      "head_m": 295.1028697076241,
+      "volume_flow_m3_s": 0.014498571998882678,
+      "efficiency": 0.65,
+      "power_W": 73698.84031862658
+     },
+     {
+      "name": "Fuel pump",
+      "density_kg_m3": 71.10380039446677,
+      "head_m": 4893.216394363658,
+      "volume_flow_m3_s": 0.05548116055998915,
+      "efficiency": 0.65,
+      "power_W": 291232.67008326144
+     }
+    ],
+    "turbines": [
+     {
+      "mdot_kg_s": 0.9352629143265698,
+      "work_J_kg": 398154.4510561703
+     }
+    ],
+    "mechanical_efficiency": 0.98,
+    "isp_loss_s": 14.420201460466908
+   },
+   {
+    "cycle": "staged_combustion",
+    "case": "hydrogen, staged combustion, 100 bar",
+    "pumps": [
+     {
+      "name": "Oxidizer pump",
+      "density_kg_m3": 1141.7070237047544,
+      "head_m": 1039.5681218707384,
+      "volume_flow_m3_s": 0.01446838324004498,
+      "efficiency": 0.65,
+      "power_W": 259080.63278502112
+     },
+     {
+      "name": "Fuel pump",
+      "density_kg_m3": 71.10380039446677,
+      "head_m": 23785.289876999515,
+      "volume_flow_m3_s": 0.04223953936529152,
+      "efficiency": 0.65,
+      "power_W": 1077774.129583894
+     },
+     {
+      "name": "Preburner oxidizer pump",
+      "density_kg_m3": 1165.6775542527932,
+      "head_m": 435.48515451624843,
+      "volume_flow_m3_s": 0.002416840283394786,
+      "efficiency": 0.65,
+      "power_W": 18510.027273839936
+     }
+    ],
+    "turbines": [
+     {
+      "mdot_kg_s": 5.820648246351172,
+      "work_J_kg": 237606.7470528369
+     }
+    ],
+    "mechanical_efficiency": 0.98,
+    "isp_loss_s": 0.0
+   },
+   {
+    "cycle": "gas_generator",
+    "case": "kerosene, gas generator",
+    "pumps": [
+     {
+      "name": "Oxidizer pump",
+      "density_kg_m3": 1141.7070237047544,
+      "head_m": 508.61309138898395,
+      "volume_flow_m3_s": 0.010857551702676474,
+      "efficiency": 0.65,
+      "power_W": 95122.10059739121
+     },
+     {
+      "name": "Fuel pump",
+      "density_kg_m3": 808.932,
+      "head_m": 809.535414399003,
+      "volume_flow_m3_s": 0.006744424504468804,
+      "efficiency": 0.65,
+      "power_W": 66634.64444198516
+     }
+    ],
+    "turbines": [
+     {
+      "mdot_kg_s": 0.4884116220299778,
+      "work_J_kg": 337948.35269352654
+     }
+    ],
+    "mechanical_efficiency": 0.98,
+    "isp_loss_s": 4.917773435236628
+   },
+   {
+    "cycle": "gas_generator",
+    "case": "kerosene, gas generator, turbines in series",
+    "pumps": [
+     {
+      "name": "Oxidizer pump",
+      "density_kg_m3": 1141.7070237047544,
+      "head_m": 508.61309138898395,
+      "volume_flow_m3_s": 0.0108545181896009,
+      "efficiency": 0.65,
+      "power_W": 95095.52424354643
+     },
+     {
+      "name": "Fuel pump",
+      "density_kg_m3": 808.932,
+      "head_m": 809.535414399003,
+      "volume_flow_m3_s": 0.006733720937343006,
+      "efficiency": 0.65,
+      "power_W": 66528.89362674275
+     }
+    ],
+    "turbines": [
+     {
+      "mdot_kg_s": 0.47628978088288887,
+      "work_J_kg": 142532.19127208114
+     },
+     {
+      "mdot_kg_s": 0.47628978088288887,
+      "work_J_kg": 203733.63679614215
+     }
+    ],
+    "mechanical_efficiency": 0.98,
+    "isp_loss_s": 4.804914900146387
+   },
+   {
+    "cycle": "staged_combustion",
+    "case": "kerosene, staged combustion, oxidizer-rich",
+    "pumps": [
+     {
+      "name": "Oxidizer pump",
+      "density_kg_m3": 1141.7070237047544,
+      "head_m": 677.955406401389,
+      "volume_flow_m3_s": 0.010735325794605913,
+      "efficiency": 0.65,
+      "power_W": 125365.59003913659
+     },
+     {
+      "name": "Fuel pump",
+      "density_kg_m3": 808.932,
+      "head_m": 870.5546569841242,
+      "volume_flow_m3_s": 0.0063131577919303865,
+      "efficiency": 0.65,
+      "power_W": 67075.20706354364
+     },
+     {
+      "name": "Preburner fuel pump",
+      "density_kg_m3": 808.932,
+      "head_m": 101.24352697365897,
+      "volume_flow_m3_s": 0.00030456028044154943,
+      "efficiency": 0.65,
+      "power_W": 376.3222220544081
+     }
+    ],
+    "turbines": [
+     {
+      "mdot_kg_s": 12.502965418238539,
+      "work_J_kg": 15736.439796018953
+     }
+    ],
+    "mechanical_efficiency": 0.98,
+    "isp_loss_s": 0.0
+   },
+   {
+    "cycle": "electric_pump",
+    "case": "kerosene, electric pumps",
+    "pumps": [
+     {
+      "name": "Oxidizer pump",
+      "density_kg_m3": 1141.7070237047544,
+      "head_m": 508.61309138898395,
+      "volume_flow_m3_s": 0.010735325794605913,
+      "efficiency": 0.65,
+      "power_W": 94051.28965939407
+     },
+     {
+      "name": "Fuel pump",
+      "density_kg_m3": 808.932,
+      "head_m": 809.535414399003,
+      "volume_flow_m3_s": 0.0063131577919303865,
+      "efficiency": 0.65,
+      "power_W": 62373.74656543244
+     }
+    ],
+    "turbines": [],
+    "mechanical_efficiency": 1.0,
+    "isp_loss_s": 0.0,
+    "battery_mass_kg": 57.93519860178759,
+    "battery_power_W": 173805.59580536277,
+    "electric_efficiency": 0.9
+   },
+   {
+    "cycle": "gas_generator",
+    "case": "hydrogen, 0.4 of the pressures",
+    "pumps": [
+     {
+      "name": "Oxidizer pump",
+      "density_kg_m3": 1141.7070237047544,
+      "head_m": 102.04837902033981,
+      "volume_flow_m3_s": 0.014519972300292379,
+      "efficiency": 0.65,
+      "power_W": 25523.127512594907
+     },
+     {
+      "name": "Fuel pump",
+      "density_kg_m3": 71.10380039446677,
+      "head_m": 1889.2163195461546,
+      "volume_flow_m3_s": 0.04269399922632566,
+      "efficiency": 0.65,
+      "power_W": 86526.40480579526
+     }
+    ],
+    "turbines": [
+     {
+      "mdot_kg_s": 0.05048002167477135,
+      "work_J_kg": 2264980.356077625
+     }
+    ],
+    "mechanical_efficiency": 0.98,
+    "isp_loss_s": 0.4030368815369994
+   },
+   {
+    "cycle": "gas_generator",
+    "case": "hydrogen, 0.55 of the pressures",
+    "pumps": [
+     {
+      "name": "Oxidizer pump",
+      "density_kg_m3": 1141.7070237047544,
+      "head_m": 150.35323639121302,
+      "volume_flow_m3_s": 0.01452990936452669,
+      "efficiency": 0.65,
+      "power_W": 37630.29975425574
+     },
+     {
+      "name": "Fuel pump",
+      "density_kg_m3": 71.10380039446677,
+      "head_m": 2749.9200434395475,
+      "volume_flow_m3_s": 0.042864099713863506,
+      "efficiency": 0.65,
+      "power_W": 126448.56517754911
+     }
+    ],
+    "turbines": [
+     {
+      "mdot_kg_s": 0.07392002881898313,
+      "work_J_kg": 2264980.356077628
+     }
+    ],
+    "mechanical_efficiency": 0.98,
+    "isp_loss_s": 0.5894794434367678
+   },
+   {
+    "cycle": "gas_generator",
+    "case": "hydrogen, 0.7 of the pressures",
+    "pumps": [
+     {
+      "name": "Oxidizer pump",
+      "density_kg_m3": 1141.7070237047544,
+      "head_m": 198.6304965016244,
+      "volume_flow_m3_s": 0.014539863696961823,
+      "efficiency": 0.65,
+      "power_W": 49747.155728617094
+     },
+     {
+      "name": "Fuel pump",
+      "density_kg_m3": 71.10380039446677,
+      "head_m": 3605.543562281114,
+      "volume_flow_m3_s": 0.04303449579467813,
+      "efficiency": 0.65,
+      "power_W": 166451.45614244338
+     }
+    ],
+    "turbines": [
+     {
+      "mdot_kg_s": 0.0974007689947082,
+      "work_J_kg": 2264980.3560776273
+     }
+    ],
+    "mechanical_efficiency": 0.98,
+    "isp_loss_s": 0.7758002623863082
+   },
+   {
+    "cycle": "gas_generator",
+    "case": "hydrogen, 0.85 of the pressures",
+    "pumps": [
+     {
+      "name": "Oxidizer pump",
+      "density_kg_m3": 1141.7070237047544,
+      "head_m": 246.88033497611949,
+      "volume_flow_m3_s": 0.014549836962397027,
+      "efficiency": 0.65,
+      "power_W": 61873.77541464875
+     },
+     {
+      "name": "Fuel pump",
+      "density_kg_m3": 71.10380039446677,
+      "head_m": 4456.312825233829,
+      "volume_flow_m3_s": 0.043205215966438164,
+      "efficiency": 0.65,
+      "power_W": 206543.71442027003
+     }
+    ],
+    "turbines": [
+     {
+      "mdot_kg_s": 0.12092616920748503,
+      "work_J_kg": 2264980.356077627
+     }
+    ],
+    "mechanical_efficiency": 0.98,
+    "isp_loss_s": 0.962029666781425
+   },
+   {
+    "cycle": "gas_generator",
+    "case": "hydrogen, 1 of the pressures",
+    "pumps": [
+     {
+      "name": "Oxidizer pump",
+      "density_kg_m3": 1141.7070237047544,
+      "head_m": 295.1028697076241,
+      "volume_flow_m3_s": 0.014559830693519646,
+      "efficiency": 0.65,
+      "power_W": 74010.22924399974
+     },
+     {
+      "name": "Fuel pump",
+      "density_kg_m3": 71.10380039446677,
+      "head_m": 5302.433818951279,
+      "volume_flow_m3_s": 0.04337628646534969,
+      "efficiency": 0.65,
+      "power_W": 246733.2945547945
+     }
+    ],
+    "turbines": [
+     {
+      "mdot_kg_s": 0.1444998448311826,
+      "work_J_kg": 2264980.3560776273
+     }
+    ],
+    "mechanical_efficiency": 0.98,
+    "isp_loss_s": 1.1481952350277684
+   },
+   {
+    "cycle": "expander",
+    "case": "hydrogen, 0.4 of the pressures",
+    "pumps": [
+     {
+      "name": "Oxidizer pump",
+      "density_kg_m3": 1141.7070237047544,
+      "head_m": 102.04837902033981,
+      "volume_flow_m3_s": 0.014498571998882678,
+      "efficiency": 0.65,
+      "power_W": 25485.510180385758
+     },
+     {
+      "name": "Fuel pump",
+      "density_kg_m3": 71.10380039446677,
+      "head_m": 2180.431369254314,
+      "volume_flow_m3_s": 0.04232767355735418,
+      "efficiency": 0.65,
+      "power_W": 99007.23984986742
+     }
+    ],
+    "turbines": [
+     {
+      "mdot_kg_s": 3.009658451784261,
+      "work_J_kg": 42208.58294494324
+     }
+    ],
+    "mechanical_efficiency": 0.98,
+    "isp_loss_s": 0.0
+   },
+   {
+    "cycle": "expander",
+    "case": "hydrogen, 0.55 of the pressures",
+    "pumps": [
+     {
+      "name": "Oxidizer pump",
+      "density_kg_m3": 1141.7070237047544,
+      "head_m": 150.35323639121302,
+      "volume_flow_m3_s": 0.014498571998882678,
+      "efficiency": 0.65,
+      "power_W": 37549.14064767715
+     },
+     {
+      "name": "Fuel pump",
+      "density_kg_m3": 71.10380039446677,
+      "head_m": 3389.403622207246,
+      "volume_flow_m3_s": 0.04232767355735418,
+      "efficiency": 0.65,
+      "power_W": 153903.26065921795
+     }
+    ],
+    "turbines": [
+     {
+      "mdot_kg_s": 3.009658451784261,
+      "work_J_kg": 64910.88483966314
+     }
+    ],
+    "mechanical_efficiency": 0.98,
+    "isp_loss_s": 0.0
+   },
+   {
+    "cycle": "expander",
+    "case": "hydrogen, 0.7 of the pressures",
+    "pumps": [
+     {
+      "name": "Oxidizer pump",
+      "density_kg_m3": 1141.7070237047544,
+      "head_m": 198.6304965016244,
+      "volume_flow_m3_s": 0.014498571998882678,
+      "efficiency": 0.65,
+      "power_W": 49605.8789892023
+     },
+     {
+      "name": "Fuel pump",
+      "density_kg_m3": 71.10380039446677,
+      "head_m": 4793.826385971039,
+      "volume_flow_m3_s": 0.04232767355735418,
+      "efficiency": 0.65,
+      "power_W": 217674.13801094517
+     }
+    ],
+    "turbines": [
+     {
+      "mdot_kg_s": 3.009658451784261,
+      "work_J_kg": 90619.82134983991
+     }
+    ],
+    "mechanical_efficiency": 0.98,
+    "isp_loss_s": 0.0
+   },
+   {
+    "cycle": "expander",
+    "case": "hydrogen, 0.85 of the pressures",
+    "pumps": [
+     {
+      "name": "Oxidizer pump",
+      "density_kg_m3": 1141.7070237047544,
+      "head_m": 246.88033497611949,
+      "volume_flow_m3_s": 0.014498571998882678,
+      "efficiency": 0.65,
+      "power_W": 61655.76906534569
+     },
+     {
+      "name": "Fuel pump",
+      "density_kg_m3": 71.10380039446677,
+      "head_m": 6489.170058576609,
+      "volume_flow_m3_s": 0.04232767355735418,
+      "efficiency": 0.65,
+      "power_W": 294654.91346136364
+     }
+    ],
+    "turbines": [
+     {
+      "mdot_kg_s": 3.009658451784261,
+      "work_J_kg": 120805.17936948467
+     }
+    ],
+    "mechanical_efficiency": 0.98,
+    "isp_loss_s": 0.0
+   },
+   {
+    "cycle": "expander",
+    "case": "hydrogen, 1 of the pressures",
+    "pumps": [
+     {
+      "name": "Oxidizer pump",
+      "density_kg_m3": 1141.7070237047544,
+      "head_m": 295.1028697076241,
+      "volume_flow_m3_s": 0.014498571998882678,
+      "efficiency": 0.65,
+      "power_W": 73698.84031862658
+     },
+     {
+      "name": "Fuel pump",
+      "density_kg_m3": 71.10380039446677,
+      "head_m": 8682.431068801592,
+      "volume_flow_m3_s": 0.04232767355735418,
+      "efficiency": 0.65,
+      "power_W": 394244.7111292307
+     }
+    ],
+    "turbines": [
+     {
+      "mdot_kg_s": 3.009658451784261,
+      "work_J_kg": 158653.6902756242
+     }
+    ],
+    "mechanical_efficiency": 0.98,
+    "isp_loss_s": 0.0
+   },
+   {
+    "cycle": "expander_bleed",
+    "case": "hydrogen, 0.4 of the pressures",
+    "pumps": [
+     {
+      "name": "Oxidizer pump",
+      "density_kg_m3": 1141.7070237047544,
+      "head_m": 102.04837902033981,
+      "volume_flow_m3_s": 0.014498571998882678,
+      "efficiency": 0.65,
+      "power_W": 25485.510180385758
+     },
+     {
+      "name": "Fuel pump",
+      "density_kg_m3": 71.10380039446677,
+      "head_m": 1889.2163195461546,
+      "volume_flow_m3_s": 0.04520335454024574,
+      "efficiency": 0.65,
+      "power_W": 91612.02568058882
+     }
+    ],
+    "turbines": [
+     {
+      "mdot_kg_s": 0.20447184660568546,
+      "work_J_kg": 584370.3349595219
+     }
+    ],
+    "mechanical_efficiency": 0.98,
+    "isp_loss_s": 2.998358813178219
+   },
+   {
+    "cycle": "expander_bleed",
+    "case": "hydrogen, 0.55 of the pressures",
+    "pumps": [
+     {
+      "name": "Oxidizer pump",
+      "density_kg_m3": 1141.7070237047544,
+      "head_m": 150.35323639121302,
+      "volume_flow_m3_s": 0.014498571998882678,
+      "efficiency": 0.65,
+      "power_W": 37549.14064767715
+     },
+     {
+      "name": "Fuel pump",
+      "density_kg_m3": 71.10380039446677,
+      "head_m": 2749.9200434395475,
+      "volume_flow_m3_s": 0.046634153897642215,
+      "efficiency": 0.65,
+      "power_W": 137570.17849411783
+     }
+    ],
+    "turbines": [
+     {
+      "mdot_kg_s": 0.3062071185185356,
+      "work_J_kg": 583569.655931723
+     }
+    ],
+    "mechanical_efficiency": 0.98,
+    "isp_loss_s": 4.4701439215534915
+   },
+   {
+    "cycle": "expander_bleed",
+    "case": "hydrogen, 0.7 of the pressures",
+    "pumps": [
+     {
+      "name": "Oxidizer pump",
+      "density_kg_m3": 1141.7070237047544,
+      "head_m": 198.6304965016244,
+      "volume_flow_m3_s": 0.014498571998882678,
+      "efficiency": 0.65,
+      "power_W": 49605.8789892023
+     },
+     {
+      "name": "Fuel pump",
+      "density_kg_m3": 71.10380039446677,
+      "head_m": 3605.543562281114,
+      "volume_flow_m3_s": 0.048133071556419736,
+      "efficiency": 0.65,
+      "power_W": 186172.03945875607
+     }
+    ],
+    "turbines": [
+     {
+      "mdot_kg_s": 0.4127858605359941,
+      "work_J_kg": 582843.8803346105
+     }
+    ],
+    "mechanical_efficiency": 0.98,
+    "isp_loss_s": 5.9976538233647565
+   },
+   {
+    "cycle": "expander_bleed",
+    "case": "hydrogen, 0.85 of the pressures",
+    "pumps": [
+     {
+      "name": "Oxidizer pump",
+      "density_kg_m3": 1141.7070237047544,
+      "head_m": 246.88033497611949,
+      "volume_flow_m3_s": 0.014498571998882678,
+      "efficiency": 0.65,
+      "power_W": 61655.76906534569
+     },
+     {
+      "name": "Fuel pump",
+      "density_kg_m3": 71.10380039446677,
+      "head_m": 4456.312825233829,
+      "volume_flow_m3_s": 0.04970458612740535,
+      "efficiency": 0.65,
+      "power_W": 237614.13090612236
+     }
+    ],
+    "turbines": [
+     {
+      "mdot_kg_s": 0.5245265189083513,
+      "work_J_kg": 582196.396068002
+     }
+    ],
+    "mechanical_efficiency": 0.98,
+    "isp_loss_s": 7.583379534892472
+   },
+   {
+    "cycle": "expander_bleed",
+    "case": "hydrogen, 1 of the pressures",
+    "pumps": [
+     {
+      "name": "Oxidizer pump",
+      "density_kg_m3": 1141.7070237047544,
+      "head_m": 295.1028697076241,
+      "volume_flow_m3_s": 0.014498571998882678,
+      "efficiency": 0.65,
+      "power_W": 73698.84031862658
+     },
+     {
+      "name": "Fuel pump",
+      "density_kg_m3": 71.10380039446677,
+      "head_m": 5302.433818951279,
+      "volume_flow_m3_s": 0.0513535229473571,
+      "efficiency": 0.65,
+      "power_W": 292109.466630306
+     }
+    ],
+    "turbines": [
+     {
+      "mdot_kg_s": 0.6417721934172875,
+      "work_J_kg": 581629.7222435472
+     }
+    ],
+    "mechanical_efficiency": 0.98,
+    "isp_loss_s": 9.229908429196184
+   },
+   {
+    "cycle": "staged_combustion",
+    "case": "hydrogen, 0.4 of the pressures",
+    "pumps": [
+     {
+      "name": "Oxidizer pump",
+      "density_kg_m3": 1141.7070237047544,
+      "head_m": 102.04837902033981,
+      "volume_flow_m3_s": 0.014498571998882678,
+      "efficiency": 0.65,
+      "power_W": 25485.510180385758
+     },
+     {
+      "name": "Fuel pump",
+      "density_kg_m3": 71.10380039446677,
+      "head_m": 2239.430484413234,
+      "volume_flow_m3_s": 0.04232767355735418,
+      "efficiency": 0.65,
+      "power_W": 101686.22329682947
+     },
+     {
+      "name": "Preburner oxidizer pump",
+      "density_kg_m3": 1148.8745829655159,
+      "head_m": 21.619238771189355,
+      "volume_flow_m3_s": 0.0024573045752538493,
+      "efficiency": 0.65,
+      "power_W": 920.82971984592
+     }
+    ],
+    "turbines": [
+     {
+      "mdot_kg_s": 5.832793220898282,
+      "work_J_kg": 22408.937225986017
+     }
+    ],
+    "mechanical_efficiency": 0.98,
+    "isp_loss_s": 0.0
+   },
+   {
+    "cycle": "staged_combustion",
+    "case": "hydrogen, 0.55 of the pressures",
+    "pumps": [
+     {
+      "name": "Oxidizer pump",
+      "density_kg_m3": 1141.7070237047544,
+      "head_m": 150.35323639121302,
+      "volume_flow_m3_s": 0.014498571998882678,
+      "efficiency": 0.65,
+      "power_W": 37549.14064767715
+     },
+     {
+      "name": "Fuel pump",
+      "density_kg_m3": 71.10380039446677,
+      "head_m": 3257.099157447422,
+      "volume_flow_m3_s": 0.04232767355735418,
+      "efficiency": 0.65,
+      "power_W": 147895.6880016277
+     },
+     {
+      "name": "Preburner oxidizer pump",
+      "density_kg_m3": 1148.8745829655159,
+      "head_m": 31.54644415423855,
+      "volume_flow_m3_s": 0.0024573045752538493,
+      "efficiency": 0.65,
+      "power_W": 1343.6598596336405
+     }
+    ],
+    "turbines": [
+     {
+      "mdot_kg_s": 5.832793220898282,
+      "work_J_kg": 32677.39679066273
+     }
+    ],
+    "mechanical_efficiency": 0.98,
+    "isp_loss_s": 0.0
+   },
+   {
+    "cycle": "staged_combustion",
+    "case": "hydrogen, 0.7 of the pressures",
+    "pumps": [
+     {
+      "name": "Oxidizer pump",
+      "density_kg_m3": 1141.7070237047544,
+      "head_m": 198.6304965016244,
+      "volume_flow_m3_s": 0.014498571998882678,
+      "efficiency": 0.65,
+      "power_W": 49605.8789892023
+     },
+     {
+      "name": "Fuel pump",
+      "density_kg_m3": 71.10380039446677,
+      "head_m": 4284.07129471456,
+      "volume_flow_m3_s": 0.04232767355735418,
+      "efficiency": 0.65,
+      "power_W": 194527.59678227935
+     },
+     {
+      "name": "Preburner oxidizer pump",
+      "density_kg_m3": 1148.8745829655159,
+      "head_m": 42.51080912058044,
+      "volume_flow_m3_s": 0.0024573045752538493,
+      "efficiency": 0.65,
+      "power_W": 1810.6658086913733
+     }
+    ],
+    "turbines": [
+     {
+      "mdot_kg_s": 5.832793220898282,
+      "work_J_kg": 43026.28265231713
+     }
+    ],
+    "mechanical_efficiency": 0.98,
+    "isp_loss_s": 0.0
+   },
+   {
+    "cycle": "staged_combustion",
+    "case": "hydrogen, 0.85 of the pressures",
+    "pumps": [
+     {
+      "name": "Oxidizer pump",
+      "density_kg_m3": 1141.7070237047544,
+      "head_m": 246.88033497611949,
+      "volume_flow_m3_s": 0.014498571998882678,
+      "efficiency": 0.65,
+      "power_W": 61655.76906534569
+     },
+     {
+      "name": "Fuel pump",
+      "density_kg_m3": 71.10380039446677,
+      "head_m": 5320.866801607758,
+      "volume_flow_m3_s": 0.04232767355735418,
+      "efficiency": 0.65,
+      "power_W": 241605.55707659724
+     },
+     {
+      "name": "Preburner oxidizer pump",
+      "density_kg_m3": 1148.8745829655159,
+      "head_m": 54.54332369581274,
+      "volume_flow_m3_s": 0.0024573045752538493,
+      "efficiency": 0.65,
+      "power_W": 2323.1675273050096
+     }
+    ],
+    "turbines": [
+     {
+      "mdot_kg_s": 5.832793220898282,
+      "work_J_kg": 53459.96336526348
+     }
+    ],
+    "mechanical_efficiency": 0.98,
+    "isp_loss_s": 0.0
+   },
+   {
+    "cycle": "staged_combustion",
+    "case": "hydrogen, 1 of the pressures",
+    "pumps": [
+     {
+      "name": "Oxidizer pump",
+      "density_kg_m3": 1141.7070237047544,
+      "head_m": 295.1028697076241,
+      "volume_flow_m3_s": 0.014498571998882678,
+      "efficiency": 0.65,
+      "power_W": 73698.84031862658
+     },
+     {
+      "name": "Fuel pump",
+      "density_kg_m3": 71.10380039446677,
+      "head_m": 6368.0119057540505,
+      "volume_flow_m3_s": 0.04232767355735418,
+      "efficiency": 0.65,
+      "power_W": 289153.46339720854
+     },
+     {
+      "name": "Preburner oxidizer pump",
+      "density_kg_m3": 1148.8745829655159,
+      "head_m": 67.67681587224504,
+      "volume_flow_m3_s": 0.0024573045752538493,
+      "efficiency": 0.65,
+      "power_W": 2882.563260402666
+     }
+    ],
+    "turbines": [
+     {
+      "mdot_kg_s": 5.832793220898282,
+      "work_J_kg": 63982.868879554146
+     }
+    ],
+    "mechanical_efficiency": 0.98,
+    "isp_loss_s": 0.0
+   },
+   {
+    "cycle": "electric_pump",
+    "case": "hydrogen, 0.4 of the pressures",
+    "pumps": [
+     {
+      "name": "Oxidizer pump",
+      "density_kg_m3": 1141.7070237047544,
+      "head_m": 102.04837902033981,
+      "volume_flow_m3_s": 0.014498571998882678,
+      "efficiency": 0.65,
+      "power_W": 25485.510180385758
+     },
+     {
+      "name": "Fuel pump",
+      "density_kg_m3": 71.10380039446677,
+      "head_m": 1889.2163195461546,
+      "volume_flow_m3_s": 0.04232767355735418,
+      "efficiency": 0.65,
+      "power_W": 85783.9856438856
+     }
+    ],
+    "turbines": [],
+    "mechanical_efficiency": 1.0,
+    "isp_loss_s": 0.0,
+    "battery_mass_kg": 57.237394971332996,
+    "battery_power_W": 123632.77313807927,
+    "electric_efficiency": 0.9
+   },
+   {
+    "cycle": "electric_pump",
+    "case": "hydrogen, 0.55 of the pressures",
+    "pumps": [
+     {
+      "name": "Oxidizer pump",
+      "density_kg_m3": 1141.7070237047544,
+      "head_m": 150.35323639121302,
+      "volume_flow_m3_s": 0.014498571998882678,
+      "efficiency": 0.65,
+      "power_W": 37549.14064767715
+     },
+     {
+      "name": "Fuel pump",
+      "density_kg_m3": 71.10380039446677,
+      "head_m": 2749.9200434395475,
+      "volume_flow_m3_s": 0.04232767355735418,
+      "efficiency": 0.65,
+      "power_W": 124866.11463578788
+     }
+    ],
+    "turbines": [],
+    "mechanical_efficiency": 1.0,
+    "isp_loss_s": 0.0,
+    "battery_mass_kg": 83.54694201824333,
+    "battery_power_W": 180461.39475940558,
+    "electric_efficiency": 0.9
+   },
+   {
+    "cycle": "electric_pump",
+    "case": "hydrogen, 0.7 of the pressures",
+    "pumps": [
+     {
+      "name": "Oxidizer pump",
+      "density_kg_m3": 1141.7070237047544,
+      "head_m": 198.6304965016244,
+      "volume_flow_m3_s": 0.014498571998882678,
+      "efficiency": 0.65,
+      "power_W": 49605.8789892023
+     },
+     {
+      "name": "Fuel pump",
+      "density_kg_m3": 71.10380039446677,
+      "head_m": 3605.543562281114,
+      "volume_flow_m3_s": 0.04232767355735418,
+      "efficiency": 0.65,
+      "power_W": 163717.56584202583
+     }
+    ],
+    "turbines": [],
+    "mechanical_efficiency": 1.0,
+    "isp_loss_s": 0.0,
+    "battery_mass_kg": 109.7342823205906,
+    "battery_power_W": 237026.04981247569,
+    "electric_efficiency": 0.9
+   },
+   {
+    "cycle": "electric_pump",
+    "case": "hydrogen, 0.85 of the pressures",
+    "pumps": [
+     {
+      "name": "Oxidizer pump",
+      "density_kg_m3": 1141.7070237047544,
+      "head_m": 246.88033497611949,
+      "volume_flow_m3_s": 0.014498571998882678,
+      "efficiency": 0.65,
+      "power_W": 61655.76906534569
+     },
+     {
+      "name": "Fuel pump",
+      "density_kg_m3": 71.10380039446677,
+      "head_m": 4456.312825233829,
+      "volume_flow_m3_s": 0.04232767355735418,
+      "efficiency": 0.65,
+      "power_W": 202348.59897693296
+     }
+    ],
+    "turbines": [],
+    "mechanical_efficiency": 1.0,
+    "isp_loss_s": 0.0,
+    "battery_mass_kg": 135.804716071131,
+    "battery_power_W": 293338.1867136429,
+    "electric_efficiency": 0.9
+   },
+   {
+    "cycle": "electric_pump",
+    "case": "hydrogen, 1 of the pressures",
+    "pumps": [
+     {
+      "name": "Oxidizer pump",
+      "density_kg_m3": 1141.7070237047544,
+      "head_m": 295.1028697076241,
+      "volume_flow_m3_s": 0.014498571998882678,
+      "efficiency": 0.65,
+      "power_W": 73698.84031862658
+     },
+     {
+      "name": "Fuel pump",
+      "density_kg_m3": 71.10380039446677,
+      "head_m": 5302.433818951279,
+      "volume_flow_m3_s": 0.04232767355735418,
+      "efficiency": 0.65,
+      "power_W": 240768.56731358412
+     }
+    ],
+    "turbines": [],
+    "mechanical_efficiency": 1.0,
+    "isp_loss_s": 0.0,
+    "battery_mass_kg": 161.76306976965571,
+    "battery_power_W": 349408.2307024563,
+    "electric_efficiency": 0.9
+   },
+   {
+    "cycle": "gas_generator",
+    "case": "kerosene, 0.4 of the pressures",
+    "pumps": [
+     {
+      "name": "Oxidizer pump",
+      "density_kg_m3": 1141.7070237047544,
+      "head_m": 187.70979204669632,
+      "volume_flow_m3_s": 0.01078274076156239,
+      "efficiency": 0.65,
+      "power_W": 34864.06995756686
+     },
+     {
+      "name": "Fuel pump",
+      "density_kg_m3": 808.932,
+      "head_m": 308.68596166050776,
+      "volume_flow_m3_s": 0.006480458630576093,
+      "efficiency": 0.65,
+      "power_W": 24414.169555438664
+     }
+    ],
+    "turbines": [
+     {
+      "mdot_kg_s": 0.18946900281028772,
+      "work_J_kg": 319250.10743651254
+     }
+    ],
+    "mechanical_efficiency": 0.98,
+    "isp_loss_s": 1.934858495268254
+   },
+   {
+    "cycle": "gas_generator",
+    "case": "kerosene, 0.55 of the pressures",
+    "pumps": [
+     {
+      "name": "Oxidizer pump",
+      "density_kg_m3": 1141.7070237047544,
+      "head_m": 268.0483427208748,
+      "volume_flow_m3_s": 0.010799164472967278,
+      "efficiency": 0.65,
+      "power_W": 49861.492466767115
+     },
+     {
+      "name": "Fuel pump",
+      "density_kg_m3": 808.932,
+      "head_m": 433.8983248451315,
+      "volume_flow_m3_s": 0.006538408701367768,
+      "efficiency": 0.65,
+      "power_W": 34624.170044201586
+     }
+    ],
+    "turbines": [
+     {
+      "mdot_kg_s": 0.25509773614219955,
+      "work_J_kg": 337948.35269352654
+     }
+    ],
+    "mechanical_efficiency": 0.98,
+    "isp_loss_s": 2.602570577594387
+   },
+   {
+    "cycle": "gas_generator",
+    "case": "kerosene, 0.7 of the pressures",
+    "pumps": [
+     {
+      "name": "Oxidizer pump",
+      "density_kg_m3": 1141.7070237047544,
+      "head_m": 348.3113460911623,
+      "volume_flow_m3_s": 0.010818433805077738,
+      "efficiency": 0.65,
+      "power_W": 64907.36899876327
+     },
+     {
+      "name": "Fuel pump",
+      "density_kg_m3": 808.932,
+      "head_m": 559.1106880297552,
+      "volume_flow_m3_s": 0.00660639937243966,
+      "efficiency": 0.65,
+      "power_W": 45079.79716619386
+     }
+    ],
+    "turbines": [
+     {
+      "mdot_kg_s": 0.3320974974863371,
+      "work_J_kg": 337948.35269352654
+     }
+    ],
+    "mechanical_efficiency": 0.98,
+    "isp_loss_s": 3.373398319014137
+   },
+   {
+    "cycle": "gas_generator",
+    "case": "kerosene, 0.85 of the pressures",
+    "pumps": [
+     {
+      "name": "Oxidizer pump",
+      "density_kg_m3": 1141.7070237047544,
+      "head_m": 428.49939988953383,
+      "volume_flow_m3_s": 0.010837895189585894,
+      "efficiency": 0.65,
+      "power_W": 79993.95263409766
+     },
+     {
+      "name": "Fuel pump",
+      "density_kg_m3": 808.932,
+      "head_m": 684.3230512143792,
+      "volume_flow_m3_s": 0.00667506768876285,
+      "efficiency": 0.65,
+      "power_W": 55748.88400773135
+     }
+    ],
+    "turbines": [
+     {
+      "mdot_kg_s": 0.4098646953302697,
+      "work_J_kg": 337948.35269352654
+     }
+    ],
+    "mechanical_efficiency": 0.98,
+    "isp_loss_s": 4.145129588704421
+   },
+   {
+    "cycle": "gas_generator",
+    "case": "kerosene, 1 of the pressures",
+    "pumps": [
+     {
+      "name": "Oxidizer pump",
+      "density_kg_m3": 1141.7070237047544,
+      "head_m": 508.61309138898395,
+      "volume_flow_m3_s": 0.010857551702676474,
+      "efficiency": 0.65,
+      "power_W": 95122.10059739121
+     },
+     {
+      "name": "Fuel pump",
+      "density_kg_m3": 808.932,
+      "head_m": 809.535414399003,
+      "volume_flow_m3_s": 0.006744424504468804,
+      "efficiency": 0.65,
+      "power_W": 66634.64444198516
+     }
+    ],
+    "turbines": [
+     {
+      "mdot_kg_s": 0.4884116220299778,
+      "work_J_kg": 337948.35269352654
+     }
+    ],
+    "mechanical_efficiency": 0.98,
+    "isp_loss_s": 4.917773435236628
+   },
+   {
+    "cycle": "staged_combustion",
+    "case": "kerosene, 0.4 of the pressures",
+    "pumps": [
+     {
+      "name": "Oxidizer pump",
+      "density_kg_m3": 1141.7070237047544,
+      "head_m": 187.70979204669632,
+      "volume_flow_m3_s": 0.010735325794605913,
+      "efficiency": 0.65,
+      "power_W": 34710.7621148244
+     },
+     {
+      "name": "Fuel pump",
+      "density_kg_m3": 808.932,
+      "head_m": 377.8061274121072,
+      "volume_flow_m3_s": 0.0063131577919303865,
+      "efficiency": 0.65,
+      "power_W": 29109.51543678293
+     },
+     {
+      "name": "Preburner oxidizer pump",
+      "density_kg_m3": 1153.873016639516,
+      "head_m": 48.002552206907794,
+      "volume_flow_m3_s": 0.001770356108617555,
+      "efficiency": 0.65,
+      "power_W": 1479.4159576430231
+     }
+    ],
+    "turbines": [
+     {
+      "mdot_kg_s": 7.149681502518565,
+      "work_J_kg": 9319.62357934181
+     }
+    ],
+    "mechanical_efficiency": 0.98,
+    "isp_loss_s": 0.0
+   },
+   {
+    "cycle": "staged_combustion",
+    "case": "kerosene, 0.55 of the pressures",
+    "pumps": [
+     {
+      "name": "Oxidizer pump",
+      "density_kg_m3": 1141.7070237047544,
+      "head_m": 268.0483427208748,
+      "volume_flow_m3_s": 0.010735325794605913,
+      "efficiency": 0.65,
+      "power_W": 49566.73894318003
+     },
+     {
+      "name": "Fuel pump",
+      "density_kg_m3": 808.932,
+      "head_m": 543.9636305829597,
+      "volume_flow_m3_s": 0.0063131577919303865,
+      "efficiency": 0.65,
+      "power_W": 41911.75460802154
+     },
+     {
+      "name": "Preburner oxidizer pump",
+      "density_kg_m3": 1153.873016639516,
+      "head_m": 76.53696147846026,
+      "volume_flow_m3_s": 0.001770356108617555,
+      "efficiency": 0.65,
+      "power_W": 2358.832956895344
+     }
+    ],
+    "turbines": [
+     {
+      "mdot_kg_s": 7.149681502518565,
+      "work_J_kg": 13392.536989800055
+     }
+    ],
+    "mechanical_efficiency": 0.98,
+    "isp_loss_s": 0.0
+   },
+   {
+    "cycle": "staged_combustion",
+    "case": "kerosene, 0.7 of the pressures",
+    "pumps": [
+     {
+      "name": "Oxidizer pump",
+      "density_kg_m3": 1141.7070237047544,
+      "head_m": 348.3113460911623,
+      "volume_flow_m3_s": 0.010735325794605913,
+      "efficiency": 0.65,
+      "power_W": 64408.74577846719
+     },
+     {
+      "name": "Fuel pump",
+      "density_kg_m3": 808.932,
+      "head_m": 719.5807432532761,
+      "volume_flow_m3_s": 0.0063131577919303865,
+      "efficiency": 0.65,
+      "power_W": 55442.84550709413
+     },
+     {
+      "name": "Preburner oxidizer pump",
+      "density_kg_m3": 1153.873016639516,
+      "head_m": 111.70310641006492,
+      "volume_flow_m3_s": 0.001770356108617555,
+      "efficiency": 0.65,
+      "power_W": 3442.6369129090945
+     }
+    ],
+    "turbines": [
+     {
+      "mdot_kg_s": 7.149681502518565,
+      "work_J_kg": 17596.649150401085
+     }
+    ],
+    "mechanical_efficiency": 0.98,
+    "isp_loss_s": 0.0
+   },
+   {
+    "cycle": "staged_combustion",
+    "case": "kerosene, 0.85 of the pressures",
+    "pumps": [
+     {
+      "name": "Oxidizer pump",
+      "density_kg_m3": 1141.7070237047544,
+      "head_m": 428.49939988953383,
+      "volume_flow_m3_s": 0.010735325794605913,
+      "efficiency": 0.65,
+      "power_W": 79236.89315158663
+     },
+     {
+      "name": "Fuel pump",
+      "density_kg_m3": 808.932,
+      "head_m": 905.6632195448981,
+      "volume_flow_m3_s": 0.0063131577919303865,
+      "efficiency": 0.65,
+      "power_W": 69780.28029998516
+     },
+     {
+      "name": "Preburner oxidizer pump",
+      "density_kg_m3": 1153.873016639516,
+      "head_m": 154.20607905392984,
+      "volume_flow_m3_s": 0.001770356108617555,
+      "efficiency": 0.65,
+      "power_W": 4752.558429281093
+     }
+    ],
+    "turbines": [
+     {
+      "mdot_kg_s": 7.149681502518565,
+      "work_J_kg": 21946.136987891765
+     }
+    ],
+    "mechanical_efficiency": 0.98,
+    "isp_loss_s": 0.0
+   },
+   {
+    "cycle": "staged_combustion",
+    "case": "kerosene, 1 of the pressures",
+    "pumps": [
+     {
+      "name": "Oxidizer pump",
+      "density_kg_m3": 1141.7070237047544,
+      "head_m": 508.61309138898395,
+      "volume_flow_m3_s": 0.010735325794605913,
+      "efficiency": 0.65,
+      "power_W": 94051.28965939407
+     },
+     {
+      "name": "Fuel pump",
+      "density_kg_m3": 808.932,
+      "head_m": 1103.3982856472655,
+      "volume_flow_m3_s": 0.0063131577919303865,
+      "efficiency": 0.65,
+      "power_W": 85015.53336093301
+     },
+     {
+      "name": "Preburner oxidizer pump",
+      "density_kg_m3": 1153.873016639516,
+      "head_m": 204.8781939212934,
+      "volume_flow_m3_s": 0.001770356108617555,
+      "efficiency": 0.65,
+      "power_W": 6314.2490456294045
+     }
+    ],
+    "turbines": [
+     {
+      "mdot_kg_s": 7.149681502518565,
+      "work_J_kg": 26457.732303759843
+     }
+    ],
+    "mechanical_efficiency": 0.98,
+    "isp_loss_s": 0.0
+   },
+   {
+    "cycle": "electric_pump",
+    "case": "kerosene, 0.4 of the pressures",
+    "pumps": [
+     {
+      "name": "Oxidizer pump",
+      "density_kg_m3": 1141.7070237047544,
+      "head_m": 187.70979204669632,
+      "volume_flow_m3_s": 0.010735325794605913,
+      "efficiency": 0.65,
+      "power_W": 34710.7621148244
+     },
+     {
+      "name": "Fuel pump",
+      "density_kg_m3": 808.932,
+      "head_m": 308.68596166050776,
+      "volume_flow_m3_s": 0.0063131577919303865,
+      "efficiency": 0.65,
+      "power_W": 23783.88838641896
+     }
+    ],
+    "turbines": [],
+    "mechanical_efficiency": 1.0,
+    "isp_loss_s": 0.0,
+    "battery_mass_kg": 21.664685370830874,
+    "battery_power_W": 64994.056112492624,
+    "electric_efficiency": 0.9
+   },
+   {
+    "cycle": "electric_pump",
+    "case": "kerosene, 0.55 of the pressures",
+    "pumps": [
+     {
+      "name": "Oxidizer pump",
+      "density_kg_m3": 1141.7070237047544,
+      "head_m": 268.0483427208748,
+      "volume_flow_m3_s": 0.010735325794605913,
+      "efficiency": 0.65,
+      "power_W": 49566.73894318003
+     },
+     {
+      "name": "Fuel pump",
+      "density_kg_m3": 808.932,
+      "head_m": 433.8983248451315,
+      "volume_flow_m3_s": 0.0063131577919303865,
+      "efficiency": 0.65,
+      "power_W": 33431.352931172325
+     }
+    ],
+    "turbines": [],
+    "mechanical_efficiency": 1.0,
+    "isp_loss_s": 0.0,
+    "battery_mass_kg": 30.740034027537913,
+    "battery_power_W": 92220.10208261374,
+    "electric_efficiency": 0.9
+   },
+   {
+    "cycle": "electric_pump",
+    "case": "kerosene, 0.7 of the pressures",
+    "pumps": [
+     {
+      "name": "Oxidizer pump",
+      "density_kg_m3": 1141.7070237047544,
+      "head_m": 348.3113460911623,
+      "volume_flow_m3_s": 0.010735325794605913,
+      "efficiency": 0.65,
+      "power_W": 64408.74577846719
+     },
+     {
+      "name": "Fuel pump",
+      "density_kg_m3": 808.932,
+      "head_m": 559.1106880297552,
+      "volume_flow_m3_s": 0.0063131577919303865,
+      "efficiency": 0.65,
+      "power_W": 43078.81747592569
+     }
+    ],
+    "turbines": [],
+    "mechanical_efficiency": 1.0,
+    "isp_loss_s": 0.0,
+    "battery_mass_kg": 39.8102086127381,
+    "battery_power_W": 119430.62583821431,
+    "electric_efficiency": 0.9
+   },
+   {
+    "cycle": "electric_pump",
+    "case": "kerosene, 0.85 of the pressures",
+    "pumps": [
+     {
+      "name": "Oxidizer pump",
+      "density_kg_m3": 1141.7070237047544,
+      "head_m": 428.49939988953383,
+      "volume_flow_m3_s": 0.010735325794605913,
+      "efficiency": 0.65,
+      "power_W": 79236.89315158663
+     },
+     {
+      "name": "Fuel pump",
+      "density_kg_m3": 808.932,
+      "head_m": 684.3230512143792,
+      "volume_flow_m3_s": 0.0063131577919303865,
+      "efficiency": 0.65,
+      "power_W": 52726.28202067907
+     }
+    ],
+    "turbines": [],
+    "mechanical_efficiency": 1.0,
+    "isp_loss_s": 0.0,
+    "battery_mass_kg": 48.87525006380211,
+    "battery_power_W": 146625.75019140635,
+    "electric_efficiency": 0.9
+   },
+   {
+    "cycle": "electric_pump",
+    "case": "kerosene, 1 of the pressures",
+    "pumps": [
+     {
+      "name": "Oxidizer pump",
+      "density_kg_m3": 1141.7070237047544,
+      "head_m": 508.61309138898395,
+      "volume_flow_m3_s": 0.010735325794605913,
+      "efficiency": 0.65,
+      "power_W": 94051.28965939407
+     },
+     {
+      "name": "Fuel pump",
+      "density_kg_m3": 808.932,
+      "head_m": 809.535414399003,
+      "volume_flow_m3_s": 0.0063131577919303865,
+      "efficiency": 0.65,
+      "power_W": 62373.74656543244
+     }
+    ],
+    "turbines": [],
+    "mechanical_efficiency": 1.0,
+    "isp_loss_s": 0.0,
+    "battery_mass_kg": 57.93519860178759,
+    "battery_power_W": 173805.59580536277,
+    "electric_efficiency": 0.9
+   }
+  ]
+ },
+ "cycle_limits": {
+  "refused": {
+   "expander_too_much_pressure": {
+    "code": "NO_BALANCE",
+    "message": "the heated fuel does not carry enough energy to drive the pumps at this chamber pressure",
+    "why": "even at the best turbine pressure ratio (2.07) the turbine gives 604.5 kW less than the pumps need",
+    "fix": "a chamber pressure below about 47 bar, or a hotter jacket (longer chamber), or another cycle",
+    "field": "cycle"
+   },
+   "gas_generator_no_drop": {
+    "code": "NO_TURBINE_DROP",
+    "message": "the generator at 48.1 bar cannot drive a turbine that exhausts at 90 bar",
+    "why": "a turbine lives on the pressure it takes away",
+    "fix": "a higher chamber pressure, a higher generator pressure or a lower exhaust pressure",
+    "field": "cycle.exhaust_Pa"
+   },
+   "staged_too_much_pressure": {
+    "code": "FLUID_STATE",
+    "message": "ParaHydrogen would freeze: no liquid at 20.27 K and 480 bar",
+    "why": "at a high pressure it melts at a higher temperature",
+    "fix": "a lower chamber pressure, or a propellant stored warmer",
+    "field": "operating.pc_Pa"
+   }
+  },
+  "labels": {
+   "gas_generator": "screening: not turbomachinery design",
+   "expander": "screening: not turbomachinery design",
+   "expander_bleed": "screening: not turbomachinery design",
+   "staged_combustion": "screening: not turbomachinery design",
+   "electric_pump": "screening: not turbomachinery design"
+  },
+  "keys": [
+   "1L",
+   "1R",
+   "1T",
+   "T_K",
+   "accessories_share",
+   "adiabatic_kg",
+   "adiabatic_wall_K",
+   "ambient_p_Pa",
+   "annulus_gap_m",
+   "area_m2",
+   "arrangement",
+   "badge",
+   "balance_rel",
+   "battery_energy_J",
+   "battery_mass_kg",
+   "battery_power_W",
+   "battery_set_by",
+   "best_pressure_ratio",
+   "boiling",
+   "bottle",
+   "bottle_end_Pa",
+   "burn_time_s",
+   "case",
+   "cd",
+   "cd_default",
+   "cf",
+   "cf_ideal",
+   "cf_vac",
+   "cf_vac_ideal",
+   "chamber",
+   "chamber_area_m2",
+   "chamber_diameter_m",
+   "channels",
+   "chugging",
+   "compressibility",
+   "contour",
+   "contraction_ratio",
+   "contraction_source",
+   "converged",
+   "convergent_half_angle_rad",
+   "convergent_length_m",
+   "convergent_volume_m3",
+   "coolant_K",
+   "coolant_Pa",
+   "coolant_rise_K",
+   "coolant_velocity_m_s",
+   "cooling",
+   "coupled",
+   "cp_J_kgK",
+   "criteria",
+   "criterion",
+   "cstar_efficiency",
+   "cstar_ideal_m_s",
+   "cstar_m_s",
+   "curves",
+   "cycle",
+   "cylinder_length_m",
+   "dead_time_s",
+   "density",
+   "density_kg_m3",
+   "detail",
+   "diameter_m",
+   "direction",
+   "discharge_Pa",
+   "displaced_m3",
+   "downstream_radius_m",
+   "dp",
+   "dp_Pa",
+   "dp_over_pc",
+   "drag_W",
+   "dry_mass",
+   "effects_left_out",
+   "efficiency",
+   "efficiency_source",
+   "electric_efficiency",
+   "element",
+   "element_diameter_m",
+   "elements",
+   "engine",
+   "eps",
+   "exhaust_Pa",
+   "exhaust_isp_vac_s",
+   "exit_K",
+   "exit_area_m2",
+   "exit_diameter_m",
+   "expansion",
+   "face_open_fraction",
+   "feed",
+   "film",
+   "film_effectiveness",
+   "fittings_k",
+   "flux",
+   "flux_max_W_m2",
+   "flux_max_x_m",
+   "frequency_Hz",
+   "friction_factor",
+   "fuel",
+   "fuel_T_K",
+   "gain",
+   "gamma",
+   "gamma_exit",
+   "gap_m",
+   "gas",
+   "gas_T_K",
+   "gas_kg",
+   "gas_p_Pa",
+   "generator",
+   "geometry",
+   "given",
+   "growth_per_s",
+   "h0_J_kg",
+   "h_coolant_W_m2K",
+   "head_m",
+   "heat_from_flux_W",
+   "heat_into_coolant_W",
+   "heat_load_W",
+   "height_from",
+   "height_m",
+   "held",
+   "history",
+   "id",
+   "impingement",
+   "injector",
+   "injector_plate_m",
+   "inlet",
+   "inlet_K",
+   "inlet_Pa",
+   "isothermal_kg",
+   "isp_ideal_s",
+   "isp_loss_s",
+   "isp_s",
+   "isp_vac_ideal_s",
+   "isp_vac_s",
+   "items",
+   "jacket",
+   "kind",
+   "label",
+   "length_m",
+   "length_to_throat_m",
+   "ligament_m",
+   "limit_s",
+   "line_diameter_m",
+   "line_length_m",
+   "lines_not_checked",
+   "liquid_m3",
+   "loaded_kg",
+   "losses_Pa",
+   "low",
+   "lstar_m",
+   "lstar_note",
+   "lstar_range_m",
+   "lstar_source",
+   "mach_exit",
+   "mass_kg",
+   "material",
+   "mdot_fuel_kg_s",
+   "mdot_kg_s",
+   "mdot_oxidizer_kg_s",
+   "mechanical_efficiency",
+   "meop_Pa",
+   "message",
+   "mode",
+   "model",
+   "modes_Hz",
+   "molar_mass_kg_mol",
+   "momentum_ratio_ox_fuel",
+   "motor_mass_kg",
+   "name",
+   "needed_m",
+   "nozzle_angles_from",
+   "nozzle_efficiency",
+   "nozzle_length_m",
+   "nozzle_type",
+   "npsh_m",
+   "of",
+   "of_design",
+   "on_ring",
+   "operating",
+   "orifices",
+   "outlet",
+   "outlet_K",
+   "outlet_Pa",
+   "outside_properties",
+   "overboard_kg_s",
+   "overboard_share",
+   "oxidizer",
+   "p_Pa",
+   "p_sep_over_pa",
+   "packing",
+   "parts",
+   "passes",
+   "pc_Pa",
+   "pc_design_Pa",
+   "pe_Pa",
+   "pe_over_pa",
+   "performance",
+   "phase",
+   "post_diameter_m",
+   "post_wall_m",
+   "power_W",
+   "pressurant",
+   "pressure_Pa",
+   "pressure_chain",
+   "pressure_drop_Pa",
+   "pressure_ratio",
+   "propellant",
+   "pump_power_W",
+   "pumps",
+   "q_W_m2",
+   "r_m",
+   "radius_m",
+   "residence_s",
+   "residual_fraction",
+   "residual_kg",
+   "residual_rel",
+   "resistance",
+   "returned_J_kg",
+   "rho_kg_m3",
+   "rib_m",
+   "ring_radius_m",
+   "rings",
+   "safety_factor",
+   "safety_factor_reached",
+   "seconds",
+   "separates",
+   "separation",
+   "service_K",
+   "settled",
+   "shape",
+   "shell_material",
+   "shell_max_m",
+   "side",
+   "solver",
+   "sound_speed_m_s",
+   "source",
+   "sources",
+   "specific_energy_J_kg",
+   "specific_power_W_kg",
+   "speed_from",
+   "speed_rad_s",
+   "stability",
+   "stable",
+   "state",
+   "stations",
+   "status",
+   "steps",
+   "stream",
+   "streams",
+   "strength",
+   "strength_Pa",
+   "stress_Pa",
+   "supply_Pa",
+   "tank_Pa",
+   "tanks",
+   "target",
+   "tc_K",
+   "te_K",
+   "temperature_K",
+   "thermo",
+   "thermo_kind",
+   "thin_wall",
+   "throat_area_m2",
+   "throat_diameter_m",
+   "thrust_N",
+   "thrust_vac_N",
+   "title",
+   "to_area_ratio",
+   "torque_Nm",
+   "total_area_m2",
+   "total_kg",
+   "total_length_m",
+   "turbine_inlet_Pa",
+   "turbines",
+   "turbopump_source",
+   "turbopumps",
+   "ullage_fraction",
+   "ullage_m3",
+   "upstream_radius_m",
+   "used_kg",
+   "value",
+   "vapor_pressure_Pa",
+   "velocity_m_s",
+   "velocity_ratio_ox_fuel",
+   "volume_flow_m3_s",
+   "volume_m3",
+   "wall_K",
+   "wall_cold_K",
+   "wall_from",
+   "wall_hot_K",
+   "wall_m",
+   "wall_max_K",
+   "wall_max_x_m",
+   "wall_required_m",
+   "warned",
+   "warnings",
+   "width_throat_m",
+   "work_J_kg",
+   "x_from_m",
+   "x_m",
+   "x_to_m"
+  ]
+ },
+ "golden": {
+  "rows": [
+   {
+    "case": "V-LIQ-01",
+    "status": "pass",
+    "summary": "8 values, worst mdot_fuel_kg_s 2.3299% of 3.000% allowed; golden values: pass"
+   },
+   {
+    "case": "V-LIQ-02",
+    "status": "pass",
+    "summary": "18 values, worst mach_exit 0.7231% of 1.000% allowed; golden values: pass"
+   },
+   {
+    "case": "V-LIQ-03",
+    "status": "pass",
+    "summary": "3 values, worst coolant_rise_K 11.5967% of 15.000% allowed; golden values: pass"
+   },
+   {
+    "case": "V-LIQ-04",
+    "status": "pass",
+    "summary": "2 values, worst flux_W_m2 10.3142% of 20.000% allowed; golden values: pass"
+   },
+   {
+    "case": "V-LIQ-05",
+    "status": "pass",
+    "summary": "10 values, worst RL10 fuel_pump_2_W 4.7654% of 5.000% allowed; golden values: pass"
+   },
+   {
+    "case": "V-LIQ-06",
+    "status": "pass",
+    "summary": "21 values, worst J-2 oxidizer_pump_W 3.8860% of 5.000% allowed; golden values: pass"
+   },
+   {
+    "case": "V-LIQ-07",
+    "status": "pass",
+    "summary": "12 values, worst chug 1.5 0.0000% of 0.100% allowed; golden values: pass"
+   }
+  ]
+ },
+ "dry_mass": {
+  "engines": {
+   "LM ascent": 141.74547848814976,
+   "RL10A-3-3A": 161.91765790514066,
+   "J-2": 1955.2591739999577
+  },
+  "parts_kg": [
+   15.100051798001033,
+   58.047937816436125,
+   4.812023554045206,
+   63.78546531966739
+  ],
+  "total_kg": 141.74547848814976,
+  "budget": {
+   "row_kg": 141.74547848814976,
+   "mass_before_kg": 2.1833200389964236,
+   "mass_after_kg": 143.92879852714617,
+   "label": "rough estimate",
+   "off_when_not_chosen": true
+  }
+ },
+ "speed": {
+  "full_solve_s": 2.1522015000000465,
+  "all_s": [
+   2.1522015000000465,
+   2.1809690000000046,
+   2.0463801000000785
+  ],
+  "switched_on": [
+   "regenerative",
+   "film",
+   "cycle",
+   "tanks",
+   "stability",
+   "coupled"
+  ]
+ },
+ "stability": {
+  "modes": [
+   {
+    "case": "LOX/ethanol",
+    "motor": "liquid",
+    "sound_speed_m_s": 1124.4826105570546,
+    "diameter_m": 0.09636415410343213,
+    "length_m": 0.24979454197475007,
+    "modes_Hz": {
+     "1L": 2250.815013145324,
+     "1T": 6838.872359957398,
+     "1R": 14232.445623681871
+    }
+   },
+   {
+    "case": "LOX/LH2",
+    "motor": "liquid",
+    "sound_speed_m_s": 1540.4743846239128,
+    "diameter_m": 0.10260855491762214,
+    "length_m": 0.23307825825207573,
+    "modes_Hz": {
+     "1L": 3304.629089337623,
+     "1T": 8798.693264088979,
+     "1R": 18311.048495922274
+    }
+   },
+   {
+    "case": "NTO/MMH",
+    "motor": "liquid",
+    "sound_speed_m_s": 1147.9187925653162,
+    "diameter_m": 0.13044801845918239,
+    "length_m": 0.24887138831303351,
+    "modes_Hz": {
+     "1L": 2306.2490235346977,
+     "1T": 5157.282807461083,
+     "1R": 10732.872798286366
+    }
+   },
+   {
+    "case": "n2o_blowdown, start",
+    "motor": "hybrid",
+    "sound_speed_m_s": 1079.4371254593245,
+    "diameter_m": 0.03,
+    "length_m": 0.5,
+    "modes_Hz": {
+     "1L": 1079.4371254593245,
+     "1T": 21087.4159226394,
+     "1R": 43885.23204793342
+    }
+   },
+   {
+    "case": "n2o_blowdown, peak pressure",
+    "motor": "hybrid",
+    "sound_speed_m_s": 1079.4374540509448,
+    "diameter_m": 0.030005367543921725,
+    "length_m": 0.5,
+    "modes_Hz": {
+     "1L": 1079.4374540509448,
+     "1T": 21083.650094599132,
+     "1R": 43877.3949455589
+    }
+   },
+   {
+    "case": "n2o_blowdown, end of the liquid",
+    "motor": "hybrid",
+    "sound_speed_m_s": 1063.3078478947314,
+    "diameter_m": 0.055346114048597204,
+    "length_m": 0.5,
+    "modes_Hz": {
+     "1L": 1063.3078478947314,
+     "1T": 11259.501250972322,
+     "1R": 23432.260593505187
+    }
+   },
+   {
+    "case": "gox_regulated, start",
+    "motor": "hybrid",
+    "sound_speed_m_s": 1018.7004858282215,
+    "diameter_m": 0.03,
+    "length_m": 0.5,
+    "modes_Hz": {
+     "1L": 1018.7004858282215,
+     "1T": 19900.8912502556,
+     "1R": 41415.943692774745
+    }
+   },
+   {
+    "case": "gox_regulated, peak pressure",
+    "motor": "hybrid",
+    "sound_speed_m_s": 987.8818787364723,
+    "diameter_m": 0.04418474591285732,
+    "length_m": 0.5,
+    "modes_Hz": {
+     "1L": 987.8818787364723,
+     "1T": 13103.27709139076,
+     "1R": 27269.360923767417
+    }
+   },
+   {
+    "case": "gox_regulated, end",
+    "motor": "hybrid",
+    "sound_speed_m_s": 1070.0430739983728,
+    "diameter_m": 0.05513408700900706,
+    "length_m": 0.5,
+    "modes_Hz": {
+     "1L": 1070.0430739983728,
+     "1T": 11374.395916273632,
+     "1R": 23671.36902985012
+    }
+   }
+  ],
+  "chug": [
+   {
+    "gain": 1.05,
+    "dead_over_residence": 8.844894800862676
+   },
+   {
+    "gain": 1.2,
+    "dead_over_residence": 3.85317494696028
+   },
+   {
+    "gain": 1.5,
+    "dead_over_residence": 2.057651203961541
+   },
+   {
+    "gain": 2.0,
+    "dead_over_residence": 1.209199576156152
+   },
+   {
+    "gain": 2.5,
+    "dead_over_residence": 0.8651523967381216
+   },
+   {
+    "gain": 3.5,
+    "dead_over_residence": 0.5547082488702348
+   },
+   {
+    "gain": 6.0,
+    "dead_over_residence": 0.2938169311003328
+   }
+  ],
+  "hybrid_result_unchanged": true,
+  "labelled": true,
+  "stable_when_gain_below_one": true,
+  "low_injector_drop_flagged": true,
+  "coupling_flagged": true
+ },
+ "api": {
+  "options": true,
+  "defaults_solve": true,
+  "undo_restores": true,
+  "solve_stores_result": true,
+  "evaluate_changes_nothing": true,
+  "contour_drawn": true,
+  "heat_table": true,
+  "cycle_compare": true,
+  "stability_liquid": true,
+  "stability_hybrid": true,
+  "budget_row": true,
+  "bad_input_refused": true,
+  "missing_propellant_property_refused": true,
+  "no_convergence_named": true,
+  "screening_labels": true,
+  "nozzle_reads_liquid": true,
+  "report_section": true,
+  "agent_reads_result": true,
+  "cli_solve": true
+ },
+ "unchanged": {
+  "before_commit": "9873d6a5cd7ab0ec473ce019ce3f29dba376d935",
+  "system": "Windows AMD64",
+  "rows": [
+   {
+    "case": "solid: BATES x3",
+    "what": "result",
+    "before": "5a0fb1c64e60aa7530761862890c6d670980150094d6f054e1abff6fbbb7ffc2",
+    "now": "4b3cc0bdc2711e1f469961a1f52772a0407c03c8c7238ce5581b25d0d22487b2"
+   },
+   {
+    "case": "solid: Finocyl",
+    "what": "result",
+    "before": "33c96f288fb6b324cf909682a5b407e792c4a9aa4918e13629d5ae368e156135",
+    "now": "f1d980d962ebc359e6dd619c4165662f651a0dc3b2fa852797d7d9e05cc5ea6e"
+   },
+   {
+    "case": "solid: Moon",
+    "what": "result",
+    "before": "7b891dd5db4f0a7e005b1ad2415a3ae5cac9fc5a37a43dae7b4369d0f4fa0755",
+    "now": "a5d4daed081784345b4b764d3237768b67c048c15b9f1f57dde07601dee324ee"
+   },
+   {
+    "case": "solid: Star",
+    "what": "result",
+    "before": "a8f2ca2531689066aeeb7e624a0fe7f48a84acfa2451dbbcfa8724cfc78a2fb3",
+    "now": "1f2c0baf764b75a1e9ea086fd0e3d96c5bc1257397b8985bda71a1a684e3dfa2"
+   },
+   {
+    "case": "solid: Rod and tube",
+    "what": "result",
+    "before": "1e808b90a02c8dd2066f22df91a96a686ccb22ee2340ede2578f6a014f6a60e6",
+    "now": "a8dc4cce35a5c6efbfc97019e6128399d5a4a2b2cec847c2684e833f2462a987"
+   },
+   {
+    "case": "solid: Tubular",
+    "what": "result",
+    "before": "492fb31c4c7a65c09280ff47a03322071ee7f7d9f5b6348c400e2a079557441c",
+    "now": "52034de61e768e37d911f9668bc539c096ce715e7ce81941715b64ab71b2ff89"
+   },
+   {
+    "case": "solid: End burner",
+    "what": "result",
+    "before": "c0d9ac40ddb5ba4561048238a0fc0fd11cbb1bdbfb038c43f65f0c6e22098763",
+    "now": "8cc88466121fa684f67d3a6a9eff2814142bfb0d4c2bacaab2962bb6085f01bd"
+   },
+   {
+    "case": "hybrid: constant",
+    "what": "result",
+    "before": "d9da61ce52807e64e1c3bff749ea727a798c818503b1edd40a7c14bd537169ec",
+    "now": "d9da61ce52807e64e1c3bff749ea727a798c818503b1edd40a7c14bd537169ec"
+   },
+   {
+    "case": "hybrid: n2o_blowdown",
+    "what": "result",
+    "before": "110f0c73808f52df1cac8ef91dd1bb3e7aa1c4fc131c6e0397ca09147f84e0b3",
+    "now": "110f0c73808f52df1cac8ef91dd1bb3e7aa1c4fc131c6e0397ca09147f84e0b3"
+   },
+   {
+    "case": "hybrid: gox_regulated",
+    "what": "result",
+    "before": "f3077bc6698e583c324cbc5c0921c40cf495133c061c8b667112471bbaddc4eb",
+    "now": "f3077bc6698e583c324cbc5c0921c40cf495133c061c8b667112471bbaddc4eb"
+   },
+   {
+    "case": "hybrid: n2o_pressurant",
+    "what": "result",
+    "before": "53516a98ee334cd9757976e00a15a0148720d66dcb770603e8a15e72f1d6d175",
+    "now": "53516a98ee334cd9757976e00a15a0148720d66dcb770603e8a15e72f1d6d175"
+   },
+   {
+    "case": "nozzle: conical, solid motor",
+    "what": "result",
+    "before": "b6fc21f07fed34b4048a17f34a771de713f27304ed25408601471c2af361e519",
+    "now": "b6fc21f07fed34b4048a17f34a771de713f27304ed25408601471c2af361e519"
+   },
+   {
+    "case": "nozzle: conical, own geometry",
+    "what": "result",
+    "before": "dc3b52f077b53fabe512e5a73e5d1e5a40fc99aeb2252a4d16903c5e324efa4c",
+    "now": "dc3b52f077b53fabe512e5a73e5d1e5a40fc99aeb2252a4d16903c5e324efa4c"
+   },
+   {
+    "case": "nozzle: bell, solid motor",
+    "what": "result",
+    "before": "dea1563fe3a182ae2677e494509277a72afc8977153240e0316dd8f5de39ac51",
+    "now": "dea1563fe3a182ae2677e494509277a72afc8977153240e0316dd8f5de39ac51"
+   },
+   {
+    "case": "nozzle: bell, own geometry",
+    "what": "result",
+    "before": "aeab119a742b4152e1304ca762d5f625c6dc6e242dd5f1d0a69f42233340c58d",
+    "now": "aeab119a742b4152e1304ca762d5f625c6dc6e242dd5f1d0a69f42233340c58d"
+   },
+   {
+    "case": "knsb-dual-deploy",
+    "what": "file",
+    "before": "221e6aea5819b97e552bac1caa4d4afdd498e30b96aec3f23c0e24f2427b9485",
+    "now": "221e6aea5819b97e552bac1caa4d4afdd498e30b96aec3f23c0e24f2427b9485"
+   },
+   {
+    "case": "knsb-dual-deploy",
+    "what": "input_hash",
+    "before": "d6778f8752f5a4ec04c7bf2169426e856f0ff006c4994407555d6dd0800bd2c1",
+    "now": "d6778f8752f5a4ec04c7bf2169426e856f0ff006c4994407555d6dd0800bd2c1"
+   },
+   {
+    "case": "knsb-dual-deploy",
+    "what": "budget",
+    "before": "f2f9ae4b2940335a927ef06f57e270f3ced06fd8da3ae9942bce6bb9b5f92618",
+    "now": "f2f9ae4b2940335a927ef06f57e270f3ced06fd8da3ae9942bce6bb9b5f92618"
+   },
+   {
+    "case": "l1-generic-h",
+    "what": "file",
+    "before": "94cc91af86cbc5efca49b6e01eee74d7f59516f66abdba16f7502a1d0c07abaf",
+    "now": "94cc91af86cbc5efca49b6e01eee74d7f59516f66abdba16f7502a1d0c07abaf"
+   },
+   {
+    "case": "l1-generic-h",
+    "what": "input_hash",
+    "before": "d0a72db707a4ebe9df6b803d842e25d39ed655e7aec8fa25fc1847234ff510a5",
+    "now": "d0a72db707a4ebe9df6b803d842e25d39ed655e7aec8fa25fc1847234ff510a5"
+   },
+   {
+    "case": "l1-generic-h",
+    "what": "budget",
+    "before": "5ba64d0274502416114db6d81e8fe77d057307e26ef4ba905869cc18a751a1d0",
+    "now": "5ba64d0274502416114db6d81e8fe77d057307e26ef4ba905869cc18a751a1d0"
+   },
+   {
+    "case": "l2-generic-j",
+    "what": "file",
+    "before": "735227983de04173d4c44735a0d81b4903bdb3e44a3b9d52f169b1e4081bc01d",
+    "now": "735227983de04173d4c44735a0d81b4903bdb3e44a3b9d52f169b1e4081bc01d"
+   },
+   {
+    "case": "l2-generic-j",
+    "what": "input_hash",
+    "before": "56b3c517fd5d34f2b3a08f1d9a060f07bc32b2d15db540977a5cfb6c4d6a98ac",
+    "now": "56b3c517fd5d34f2b3a08f1d9a060f07bc32b2d15db540977a5cfb6c4d6a98ac"
+   },
+   {
+    "case": "l2-generic-j",
+    "what": "budget",
+    "before": "bdeda85ad9a07f859a98d562248ff3640235b5ac425b4e9477bf2139024e2092",
+    "now": "bdeda85ad9a07f859a98d562248ff3640235b5ac425b4e9477bf2139024e2092"
+   },
+   {
+    "case": "l3-generic-m",
+    "what": "file",
+    "before": "4181821ad04bb77c59f7ffbbc68f9cbf00f51c0cb40daf9a50b6b0b5390bbdb6",
+    "now": "4181821ad04bb77c59f7ffbbc68f9cbf00f51c0cb40daf9a50b6b0b5390bbdb6"
+   },
+   {
+    "case": "l3-generic-m",
+    "what": "input_hash",
+    "before": "de164b44a6ea9179af3caf8c5b6ca26f3ea133f2b11d65c169a3e8d7948546b5",
+    "now": "de164b44a6ea9179af3caf8c5b6ca26f3ea133f2b11d65c169a3e8d7948546b5"
+   },
+   {
+    "case": "l3-generic-m",
+    "what": "budget",
+    "before": "8753360a15081e7927fe8bfac23191773e404cefc29a0ca1316d6e459d44a628",
+    "now": "8753360a15081e7927fe8bfac23191773e404cefc29a0ca1316d6e459d44a628"
+   },
+   {
+    "case": "rocketpy-valetudo",
+    "what": "file",
+    "before": "7580faac02921c858b933fe23a0c8fbc2f96a50e40e495d937aa7aee20efd5b9",
+    "now": "7580faac02921c858b933fe23a0c8fbc2f96a50e40e495d937aa7aee20efd5b9"
+   },
+   {
+    "case": "rocketpy-valetudo",
+    "what": "input_hash",
+    "before": "caa1b90bb168d49c1ca62a02d1e8133a5d9d8d34082a1a06a0f8c56ccd14f4fb",
+    "now": "caa1b90bb168d49c1ca62a02d1e8133a5d9d8d34082a1a06a0f8c56ccd14f4fb"
+   },
+   {
+    "case": "rocketpy-valetudo",
+    "what": "budget",
+    "before": "70efe710ace137c67e9b2e67533ad7057bc51f2faeb427c35e1c2c2591290f59",
+    "now": "70efe710ace137c67e9b2e67533ad7057bc51f2faeb427c35e1c2c2591290f59"
+   },
+   {
+    "case": "three-stage-model",
+    "what": "file",
+    "before": "a4f6713243a11fe9e38b32b5b98cca085f56c0db1368d3f5eab2c312657999d5",
+    "now": "a4f6713243a11fe9e38b32b5b98cca085f56c0db1368d3f5eab2c312657999d5"
+   },
+   {
+    "case": "three-stage-model",
+    "what": "input_hash",
+    "before": "47005d4ad162e1b545feeb1a37271093cf6731e65b057fe644ca183cdc5f01ff",
+    "now": "47005d4ad162e1b545feeb1a37271093cf6731e65b057fe644ca183cdc5f01ff"
+   },
+   {
+    "case": "three-stage-model",
+    "what": "budget",
+    "before": "3180178bfd7d7d5025a7beae0db9088cdd0ea9a8bcc70b41406f554ba2578896",
+    "now": "3180178bfd7d7d5025a7beae0db9088cdd0ea9a8bcc70b41406f554ba2578896"
+   }
+  ]
+ },
+ "ci": {
+  "run_id": "53172552629",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "6ced9145195da19935679e92798870565379719f",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "Intel64 Family 6 Model 207 Stepping 2, GenuineIntel",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}

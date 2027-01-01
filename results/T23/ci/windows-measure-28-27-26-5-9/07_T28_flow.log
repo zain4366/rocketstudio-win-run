@@ -1,0 +1,51 @@
+sod: 800 cells, 600 iterations, ended, 1.6 s, 1.743 ms per iteration
+-- sod: 5.0 s
+nozzle_q1d: 1600 cells, 9200 iterations, floor 2.82 orders, 17.7 s, 1.861 ms per iteration
+-- nozzle_q1d: 18.7 s
+wedge: 4608 cells, 800 iterations, converged 4.28 orders, 4.1 s, 4.618 ms per iteration
+-- wedge: 4.9 s
+normal_shock: 2400 cells, 21300 iterations, converged 4.01 orders, 59.0 s, 2.753 ms per iteration
+-- normal_shock: 59.8 s
+nozzle_q1d: 1152 cells, 200 iterations, not_converged, 0.7 s, 3.413 ms per iteration
+wedge: 1800 cells, 200 iterations, not_converged, 0.5 s, 2.327 ms per iteration
+conical15: 1600 cells, 200 iterations, not_converged, 0.4 s, 2.149 ms per iteration
+-- as_t4: 6.4 s
+nozzle: 3000 cells, 200 iterations, not_converged, 1.3 s, 6.284 ms per iteration
+nozzle: 2000 cells, 200 iterations, not_converged, 1.4 s, 7.018 ms per iteration
+nozzle: 3000 cells, 200 iterations, not_converged, 1.5 s, 7.256 ms per iteration
+nozzle: 3000 cells, 200 iterations, not_ended, 1.1 s, 5.643 ms per iteration
+-- f32_f64: 21.0 s
+couette: 32 cells, 30000 iterations, not_converged 1.49 orders, 14.8 s, 0.471 ms per iteration
+couette: 32 cells, 30000 iterations, not_converged 1.53 orders, 11.6 s, 0.386 ms per iteration
+-- couette: 27.7 s
+conical15: 6400 cells, 30000 iterations, not_converged 3.73 orders, 175.8 s, 5.842 ms per iteration
+-- conical15: 176.6 s
+pipe: 1600 cells, 29200 iterations, converged 4.01 orders, 108.4 s, 3.691 ms per iteration
+-- pipe: 109.3 s
+flat_plate: 2976 cells, 80000 iterations, not_converged 3.48 orders, 470.4 s, 5.872 ms per iteration
+-- flat_plate: 471.3 s
+Nozzle alone: 2987 cells, 7500 iterations, ended, 27.9 s, 3.648 ms per iteration
+Nozzle alone: 2987 cells, 5900 iterations, converged 4.00 orders, 20.2 s, 3.426 ms per iteration
+-- sudden_start: 49.5 s
+nozzle: 24969 cells, 10 iterations, not_converged, 0.7 s, 65.507 ms per iteration
+nozzle: 99988 cells, 10 iterations, not_converged, 0.8 s, 82.149 ms per iteration
+nozzle: 24987 cells, 10 iterations, not_converged, 1.0 s, 97.316 ms per iteration
+nozzle: 199915 cells, 10 iterations, not_converged, 1.8 s, 183.999 ms per iteration
+sod: 800 cells, 5 iterations, not_ended, 0.4 s, 83.767 ms per iteration
+-- memory: 8.0 s
+jet, Mach 2.5, pe/pa 1: 16019 cells, 30000 iterations, not_converged 0.00 orders, 535.7 s, 17.846 ms per iteration
+jet, Mach 2.5, pe/pa 1.1: 16019 cells, 30000 iterations, not_converged 3.49 orders, 520.9 s, 17.356 ms per iteration
+disk: 16028 cells, 15100 iterations, converged 4.01 orders, 263.9 s, 17.471 ms per iteration
+-- plumes: 1322.7 s
+Nozzle and plume: 6016 cells, 13300 iterations, converged 4.02 orders, 98.4 s, 7.364 ms per iteration
+Nozzle and plume: 6004 cells, 110300 iterations, floor 3.97 orders, 796.8 s, 7.222 ms per iteration
+Nozzle alone: 6006 cells, 16800 iterations, floor 3.84 orders, 91.8 s, 5.428 ms per iteration
+-- engines: 993.0 s
+Nozzle and plume: 5998 cells, 2.515 ms per iteration in a short measurement
+Nozzle alone: 6006 cells, 2.303 ms per iteration in a short measurement
+Nozzle alone: 11977 cells, 4.098 ms per iteration in a short measurement
+Nozzle and plume: 5998 cells, 20800 iterations, converged 4.00 orders, 57.3 s, 2.730 ms per iteration
+Nozzle alone: 6006 cells, 16800 iterations, floor 3.84 orders, 40.7 s, 2.421 ms per iteration
+Nozzle alone: 11977 cells, 29000 iterations, floor 3.66 orders, 127.4 s, 4.393 ms per iteration
+-- time_estimate: 230.0 s
+flow.json: 15 parts measured
