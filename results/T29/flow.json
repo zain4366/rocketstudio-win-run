@@ -1,0 +1,348 @@
+{
+ "source": "github-windows",
+ "code_hash": "8a9785fd89c4f07194b33df742c9cb189c11717eec0c491b550fad814ca12abc",
+ "date": "2027-01-01T17:33:17",
+ "ports": {
+  "solver": "webgpu",
+  "adapter": "microsoft microsoft-basic-render-driver D3D12 driver version 10.0.26100.33648",
+  "rows": [
+   {
+    "motor": "bates",
+    "instant": "start",
+    "t_s": 0.004642987101881266,
+    "status": "solved",
+    "verdict": "converged",
+    "iterations": 20000,
+    "cells": 5937,
+    "mass_balance": -3.545415218009218e-05,
+    "force_balance": 0.00011527613319173291,
+    "mass_flow_kg_s": 0.5719128019135119,
+    "motor_mass_flow_kg_s": 0.5719330582939186,
+    "gamma": 1.136,
+    "throat_curvature": 1.5,
+    "nozzle_total_pressure_Pa": 3386388.194312209,
+    "motor_pressure_Pa": 3375879.1002080734,
+    "head_pressure_Pa": 3483010.0177274034,
+    "core": [
+     {
+      "segment": 1,
+      "mach": 0.056967383420866526,
+      "mach_1d": 0.058575229676554014,
+      "mach_sol15": 0.080287
+     },
+     {
+      "segment": 2,
+      "mach": 0.1378865086726971,
+      "mach_1d": 0.13992983059816386,
+      "mach_sol15": 0.162287
+     },
+     {
+      "segment": 3,
+      "mach": 0.22600565042413803,
+      "mach_1d": 0.224457677409962,
+      "mach_sol15": 0.248033
+     }
+    ]
+   },
+   {
+    "motor": "bates",
+    "instant": "peak",
+    "t_s": 1.0767649193692492,
+    "status": "solved",
+    "verdict": "floor",
+    "iterations": 59100,
+    "cells": 6006,
+    "mass_balance": 1.7866302770785936e-05,
+    "force_balance": 1.1523576575189765e-06,
+    "mass_flow_kg_s": 0.8361975661168467,
+    "motor_mass_flow_kg_s": 0.8361826147862004,
+    "gamma": 1.136,
+    "throat_curvature": 1.5,
+    "nozzle_total_pressure_Pa": 4962960.427100153,
+    "motor_pressure_Pa": 4935632.539994563,
+    "head_pressure_Pa": 4975407.748344829,
+    "core": [
+     {
+      "segment": 1,
+      "mach": 0.018745486257048215,
+      "mach_1d": 0.018890549437610454,
+      "mach_sol15": 0.023220599163578375
+     },
+     {
+      "segment": 2,
+      "mach": 0.04186420364213249,
+      "mach_1d": 0.04214095434468254,
+      "mach_sol15": 0.04648139781605345
+     },
+     {
+      "segment": 3,
+      "mach": 0.06516126723464982,
+      "mach_1d": 0.06546503861410682,
+      "mach_sol15": 0.06982319542502595
+     }
+    ]
+   },
+   {
+    "motor": "bates",
+    "instant": "end",
+    "t_s": 3.0187749999999998,
+    "status": "solved",
+    "verdict": "converged",
+    "iterations": 26700,
+    "cells": 5796,
+    "mass_balance": 0.00010078788731915367,
+    "force_balance": -0.0016974964533595926,
+    "mass_flow_kg_s": 0.4966466064072046,
+    "motor_mass_flow_kg_s": 0.4965965704533,
+    "gamma": 1.136,
+    "throat_curvature": 1.5,
+    "nozzle_total_pressure_Pa": 2949066.559874894,
+    "motor_pressure_Pa": 2931199.655479204,
+    "head_pressure_Pa": 2949766.7675547167,
+    "core": [
+     {
+      "segment": 1,
+      "mach": 0.007069017585835647,
+      "mach_1d": 0.007113900961522285,
+      "mach_sol15": 0.0072322950000000006
+     },
+     {
+      "segment": 2,
+      "mach": 0.014258278214922981,
+      "mach_1d": 0.014347616960080273,
+      "mach_sol15": 0.014465800000000001
+     },
+     {
+      "segment": 3,
+      "mach": 0.02145545364922497,
+      "mach_1d": 0.021585988321840915,
+      "mach_sol15": 0.021701750000000002
+     }
+    ]
+   },
+   {
+    "motor": "tubular",
+    "instant": "start",
+    "t_s": 0.01033260355564583,
+    "status": "solved",
+    "verdict": "floor",
+    "iterations": 61900,
+    "cells": 6056,
+    "mass_balance": 1.9781033065546794e-05,
+    "force_balance": -2.8103711414706467e-06,
+    "mass_flow_kg_s": 0.24208629966102657,
+    "motor_mass_flow_kg_s": 0.24208151296402955,
+    "gamma": 1.136,
+    "throat_curvature": 1.5,
+    "nozzle_total_pressure_Pa": 2553215.7794762356,
+    "motor_pressure_Pa": 2540275.286683515,
+    "head_pressure_Pa": 2561256.7789064385,
+    "core": [
+     {
+      "segment": 1,
+      "mach": 0.07222501909482783,
+      "mach_1d": 0.07252802757234464,
+      "mach_sol15": 0.07252749973616518
+     }
+    ]
+   },
+   {
+    "motor": "tubular",
+    "instant": "peak",
+    "t_s": 2.27087,
+    "status": "solved",
+    "verdict": "converged",
+    "iterations": 35300,
+    "cells": 6011,
+    "mass_balance": -1.1545757958031366e-05,
+    "force_balance": 0.0006607025442397774,
+    "mass_flow_kg_s": 0.9288458560843772,
+    "motor_mass_flow_kg_s": 0.9288566073941864,
+    "gamma": 1.136,
+    "throat_curvature": 1.5,
+    "nozzle_total_pressure_Pa": 9803982.6700123,
+    "motor_pressure_Pa": 9746929.683914961,
+    "head_pressure_Pa": 9805343.117466684,
+    "core": [
+     {
+      "segment": 1,
+      "mach": 0.012056808229500933,
+      "mach_1d": 0.012127292464228306,
+      "mach_sol15": 0.012125700000000001
+     }
+    ]
+   },
+   {
+    "motor": "tubular",
+    "instant": "end",
+    "t_s": 2.27087,
+    "status": "solved",
+    "verdict": "converged",
+    "iterations": 35300,
+    "cells": 6011,
+    "mass_balance": -1.1545757958031366e-05,
+    "force_balance": 0.0006607025442397774,
+    "mass_flow_kg_s": 0.9288458560843772,
+    "motor_mass_flow_kg_s": 0.9288566073941864,
+    "gamma": 1.136,
+    "throat_curvature": 1.5,
+    "nozzle_total_pressure_Pa": 9803982.6700123,
+    "motor_pressure_Pa": 9746929.683914961,
+    "head_pressure_Pa": 9805343.117466684,
+    "core": [
+     {
+      "segment": 1,
+      "mach": 0.012056808229500933,
+      "mach_1d": 0.012127292464228306,
+      "mach_sol15": 0.012125700000000001
+     }
+    ]
+   },
+   {
+    "motor": "star",
+    "instant": "start",
+    "t_s": 0.014603926703240249,
+    "status": "solved",
+    "verdict": "floor",
+    "iterations": 62500,
+    "cells": 5875,
+    "mass_balance": 2.718387215772111e-06,
+    "force_balance": 3.940295023596718e-07,
+    "mass_flow_kg_s": 1.116607824194303,
+    "motor_mass_flow_kg_s": 1.1166047789689968,
+    "gamma": 1.136,
+    "throat_curvature": 1.5,
+    "nozzle_total_pressure_Pa": 10731164.413586887,
+    "motor_pressure_Pa": 10676081.200407313,
+    "head_pressure_Pa": 10779720.006797213,
+    "core": [
+     {
+      "segment": 1,
+      "mach": 0.08577496939919059,
+      "mach_1d": 0.0861056230094954,
+      "mach_sol15": 0.09189709233834893
+     }
+    ]
+   },
+   {
+    "motor": "star",
+    "instant": "peak",
+    "t_s": 1.3818805256436335,
+    "status": "solved",
+    "verdict": "converged",
+    "iterations": 46600,
+    "cells": 5923,
+    "mass_balance": 6.969727124706004e-05,
+    "force_balance": -0.0011105244860776242,
+    "mass_flow_kg_s": 1.3564337641770945,
+    "motor_mass_flow_kg_s": 1.356339204208717,
+    "gamma": 1.136,
+    "throat_curvature": 1.5,
+    "nozzle_total_pressure_Pa": 13046471.045376474,
+    "motor_pressure_Pa": 12968229.898494957,
+    "head_pressure_Pa": 13047995.427897766,
+    "core": [
+     {
+      "segment": 1,
+      "mach": 0.014418549227990194,
+      "mach_1d": 0.014505371940097128,
+      "mach_sol15": 0.014624794632609864
+     }
+    ]
+   },
+   {
+    "motor": "star",
+    "instant": "end",
+    "t_s": 1.9494820480178752,
+    "status": "solved",
+    "verdict": "floor",
+    "iterations": 63500,
+    "cells": 6107,
+    "mass_balance": 3.997731315874553e-05,
+    "force_balance": -3.187817692518191e-05,
+    "mass_flow_kg_s": 0.09349298383443502,
+    "motor_mass_flow_kg_s": 0.09348924775573231,
+    "gamma": 1.136,
+    "throat_curvature": 1.5,
+    "nozzle_total_pressure_Pa": 899239.832173491,
+    "motor_pressure_Pa": 893869.3611241549,
+    "head_pressure_Pa": 899361.2297396603,
+    "core": [
+     {
+      "segment": 1,
+      "mach": 0.01275316674681595,
+      "mach_1d": 0.012829981693105091,
+      "mach_sol15": 0.012863599238694925
+     }
+    ]
+   }
+  ]
+ },
+ "adapter": "microsoft microsoft-basic-render-driver D3D12 driver version 10.0.26100.33648",
+ "time_estimate": {
+  "solver": "webgpu",
+  "adapter": "microsoft microsoft-basic-render-driver D3D12 driver version 10.0.26100.33648",
+  "rows": [
+   {
+    "case": "port of a BATES motor, draft",
+    "source": "solid",
+    "cells": 6006,
+    "verdict": "floor",
+    "estimated_ms_per_iteration": 1.480130909090909,
+    "ms_per_iteration": 1.4660748231292515,
+    "estimated_iterations": 37199,
+    "iterations": 59100,
+    "estimated_s": 55.05938968727272,
+    "seconds": 86.8931121
+   },
+   {
+    "case": "port of a tubular grain, draft",
+    "source": "solid",
+    "cells": 6056,
+    "verdict": "floor",
+    "estimated_ms_per_iteration": 1.492453011231193,
+    "ms_per_iteration": 1.5080596298701296,
+    "estimated_iterations": 37353,
+    "iterations": 61900,
+    "estimated_s": 55.74759732851875,
+    "seconds": 93.40508429999998
+   },
+   {
+    "case": "rocket at Mach 1.5, draft",
+    "source": "design",
+    "cells": 5994,
+    "verdict": "floor",
+    "estimated_ms_per_iteration": 1.3912894736842103,
+    "ms_per_iteration": 1.35910897014925,
+    "estimated_iterations": 7122,
+    "iterations": 7000,
+    "estimated_s": 9.908763631578946,
+    "seconds": 9.538016099999979
+   },
+   {
+    "case": "rocket at Mach 0.7, 12,000 cells",
+    "source": "design",
+    "cells": 11997,
+    "verdict": "floor",
+    "estimated_ms_per_iteration": 2.3546749999999967,
+    "ms_per_iteration": 2.555539382445142,
+    "estimated_iterations": 29573,
+    "iterations": 32200,
+    "estimated_s": 69.63480377499991,
+    "seconds": 82.27245320000002
+   }
+  ]
+ },
+ "ci": {
+  "run_id": "53172552629",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "6ced9145195da19935679e92798870565379719f",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 26 Model 2 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
