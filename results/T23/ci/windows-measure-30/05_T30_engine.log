@@ -1,0 +1,114 @@
+WARNING: Singular update matrix encountered at iteration 4
+WARNING: Singular update matrix encountered at iteration 4
+WARNING: Singular update matrix encountered at iteration 4
+WARNING: Singular update matrix encountered at iteration 4
+-- coupled_grid:liquid 2: 15.3 s
+-- coupled_grid:liquid 0: 15.8 s
+-- coupled_grid:liquid 1: 16.0 s
+-- coupled_grid:liquid 3: 16.1 s
+-- coupled_grid:hybrid 0: 27.7 s
+-- coupled_grid:hybrid 1: 28.4 s
+-- coupled_grid:hybrid 2: 28.6 s
+-- coupled_grid:hybrid 3: 28.6 s
+WARNING: Singular update matrix encountered at iteration 7
+-- coupled:liquid: 15.6 s
+-- optimisers:apogee of an L1 rocket, four numbers of fins and nose: 53.8 s
+-- coupled:hybrid: 73.1 s
+-- optimisers:apogee of the KNSB rocket, two of its fins and its throat: 82.7 s
+-- optimisers:mass of an L3 rocket, four numbers of fins and booster: 88.6 s
+-- gradients:l1-generic-h 0: 65.4 s
+-- gradients:knsb-dual-deploy 0: 54.1 s
+-- gradients:l1-generic-h 1: 65.3 s
+-- gradients:knsb-dual-deploy 1: 54.6 s
+-- gradients:knsb-dual-deploy 2: 53.9 s
+  ok   said    no_rocket_said (0.7 s)
+  ok   said    no_motor_said (0.8 s)
+  ok   said    quick_mode_said (0.0 s)
+  ok   said    variables_listed (0.1 s)
+  ok   said    bad_bounds_refused (0.1 s)
+  ok   said    unknown_variable_refused (0.0 s)
+  ok   said    no_variable_refused (0.1 s)
+  ok   said    engine_no_engine_said (0.0 s)
+  ok   said    engine_solid (0.1 s)
+  ok   said    engine_without_rocket_apogee_refused (0.1 s)
+  ok   said    old_project_without_opt (0.1 s)
+-- api:said: 3.0 s
+-- gradients:knsb-dual-deploy 3: 55.7 s
+  ok   rocket  run_derivative_free (18.9 s)
+  ok   rocket  result_before_after (0.0 s)
+  ok   rocket  six_dof_check (0.0 s)
+  ok   rocket  active_limits_named (0.0 s)
+  ok   rocket  apply_gives_the_shown_numbers (5.7 s)
+  ok   rocket  apply_one_undo (0.0 s)
+  ok   rocket  undo_apply_exact (0.0 s)
+  ok   rocket  csv_files (0.0 s)
+  ok   rocket  save_and_open (0.2 s)
+  ok   rocket  stale_after_edit (0.1 s)
+  ok   rocket  apply_after_change_refused (0.0 s)
+  ok   goals   solid_motor_variables (26.9 s)
+  ok   goals   chamber_pressure_constraint (0.0 s)
+  ok   goals   impossible_constraint_said (11.7 s)
+-- gradients:l3-generic-m 0: 94.6 s
+  ok   more    target_goal (14.2 s)
+  ok   more    ballast_made_when_missing (0.1 s)
+  ok   goals   failed_points_survived (19.9 s)
+-- api:goals: 59.1 s
+-- gradients:l3-generic-m 1: 96.7 s
+  ok   rocket  run_gradient (53.0 s)
+  ok   engine  engine_liquid (8.0 s)
+  ok   engine  engine_goal_isp (2.1 s)
+  ok   engine  engine_limits_named (2.1 s)
+  ok   rocket  live_history (15.1 s)
+  ok   rocket  cancel_keeps_best (2.0 s)
+  ok   more    run_motor_choice (27.0 s)
+  ok   engine  engine_goal_apogee (13.1 s)
+  ok   rocket  max_evaluations_held (10.1 s)
+-- api:rocket: 105.8 s
+  ok   engine  engine_apply_undo (5.0 s)
+  ok   engine  engine_calc_steps (0.1 s)
+-- api:engine: 30.9 s
+  ok   hybrid  engine_hybrid (39.6 s)
+-- api:hybrid: 40.2 s
+  ok   sens    sensitivity_table (13.3 s)
+  ok   sens    sensitivity_ranked (0.1 s)
+  ok   sens    sensitivity_units (0.0 s)
+  ok   sens    sensitivity_not_worked_out_said (0.0 s)
+  ok   sens    sensitivity_csv (0.0 s)
+  ok   more    multi_stage_rocket (22.6 s)
+  ok   more    deployment_altitude_variable (19.7 s)
+-- api:more: 84.1 s
+  ok   each0   goal_each (56.8 s)
+  ok   each1   goal_each (52.1 s)
+  ok   sens    sensitivity_beside_mc (61.9 s)
+  ok   sens    sensitivity_outdated_said (0.2 s)
+  ok   sens    search_finds (0.0 s)
+  ok   sens    calc_steps (13.2 s)
+  ok   sens    report_section (2.0 s)
+-- api:sens: 91.6 s
+  ok   each2   goal_each (58.1 s)
+  ok   each0   constraint_each (45.3 s)
+-- api:each0: 102.9 s
+  ok   each1   constraint_each (44.1 s)
+-- api:each1: 96.8 s
+-- free_solver: 17.8 s
+  ok   each2   constraint_each (41.3 s)
+-- api:each2: 100.1 s
+  ok   each3   goal_each (50.5 s)
+-- ranges: 15.6 s
+-- ballast: 30.3 s
+-- motor_choice: 25.3 s
+-- same_values: 67.9 s
+-- golden: 2.4 s
+-- best_of: 11.2 s
+  ok   each3   constraint_each (38.8 s)
+-- api:each3: 89.9 s
+-- best_expansion: 23.5 s
+D:\a\_temp\w\venv\Lib\site-packages\rocketpy\mathutils\_calc\polation_1d.py:119: RuntimeWarning: invalid value encountered in divide
+  self._slopes = np.diff(self._y) / np.diff(self._x)
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+-- unchanged: 38.2 s
+-- table_time: 25.0 s
+engine.json: 42 of 42 shares measured in 568 s; 0 not measured yet

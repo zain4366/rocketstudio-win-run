@@ -1,0 +1,4618 @@
+{
+ "source": "github-windows",
+ "code_hash": "b06d0ba51d7207eab6aaddebed229d9212a4b7ff4d4548249421758845a9e2ba",
+ "shares": {
+  "coupled_grid:liquid 2": {
+   "grid": [
+    {
+     "engine": "liquid",
+     "apogee_m": 2589.1613670952506,
+     "x": {
+      "of": 1.725,
+      "eps": 4.75,
+      "pc_Pa": 1200000.0
+     },
+     "points": 8,
+     "lost": []
+    }
+   ]
+  },
+  "coupled_grid:liquid 0": {
+   "grid": [
+    {
+     "engine": "liquid",
+     "apogee_m": 2793.1281580005248,
+     "x": {
+      "of": 1.725,
+      "eps": 2.6500000000000004,
+      "pc_Pa": 1200000.0
+     },
+     "points": 8,
+     "lost": []
+    }
+   ]
+  },
+  "coupled_grid:liquid 1": {
+   "grid": [
+    {
+     "engine": "liquid",
+     "apogee_m": 3433.0688693696356,
+     "x": {
+      "of": 1.725,
+      "eps": 6.85,
+      "pc_Pa": 4800000.0
+     },
+     "points": 8,
+     "lost": []
+    }
+   ]
+  },
+  "coupled_grid:liquid 3": {
+   "grid": [
+    {
+     "engine": "liquid",
+     "apogee_m": 3419.932294873575,
+     "x": {
+      "of": 1.725,
+      "eps": 8.950000000000001,
+      "pc_Pa": 4800000.0
+     },
+     "points": 8,
+     "lost": []
+    }
+   ]
+  },
+  "coupled_grid:hybrid 0": {
+   "grid": [
+    {
+     "engine": "hybrid",
+     "apogee_m": 3377.4648500405747,
+     "x": {
+      "of": 2.375,
+      "eps": 3.42375,
+      "pc_Pa": 5000000.0
+     },
+     "points": 4,
+     "lost": []
+    }
+   ]
+  },
+  "coupled_grid:hybrid 1": {
+   "grid": [
+    {
+     "engine": "hybrid",
+     "apogee_m": 3535.7563550188115,
+     "x": {
+      "of": 2.375,
+      "eps": 6.13125,
+      "pc_Pa": 5000000.0
+     },
+     "points": 4,
+     "lost": []
+    }
+   ]
+  },
+  "coupled_grid:hybrid 2": {
+   "grid": [
+    {
+     "engine": "hybrid",
+     "apogee_m": 3547.27674639584,
+     "x": {
+      "of": 2.375,
+      "eps": 8.83875,
+      "pc_Pa": 5000000.0
+     },
+     "points": 4,
+     "lost": []
+    }
+   ]
+  },
+  "coupled_grid:hybrid 3": {
+   "grid": [
+    {
+     "engine": "hybrid",
+     "apogee_m": 3501.7236558882096,
+     "x": {
+      "of": 2.375,
+      "eps": 11.54625,
+      "pc_Pa": 5000000.0
+     },
+     "points": 4,
+     "lost": []
+    }
+   ]
+  },
+  "coupled:liquid": {
+   "rows": [
+    {
+     "engine": "liquid",
+     "apogee_m": 3433.128956555127,
+     "x": {
+      "of": 1.74,
+      "eps": 7.05,
+      "pc_Pa": 4800000.0
+     },
+     "points": 8,
+     "seconds": 15.062074900000198,
+     "before_m": 3059.463172741176
+    }
+   ]
+  },
+  "optimisers:apogee of an L1 rocket, four numbers of fins and nose": {
+   "cases": [
+    {
+     "case": "apogee of an L1 rocket, four numbers of fins and nose",
+     "goal": "max",
+     "before": 754.922036722437,
+     "gradient": {
+      "value": 919.3947226369994,
+      "rockets": 9,
+      "seconds": 43.0767186999999,
+      "status": "done",
+      "constraints": [
+       {
+        "min": 1.5,
+        "max": null,
+        "key": "stability_cal",
+        "value": 1.4998080868664962
+       }
+      ],
+      "variables": [
+       {
+        "id": "Fins|Span",
+        "value": 0.06118,
+        "min": 0.05,
+        "max": 0.14
+       },
+       {
+        "id": "Fins|Root chord",
+        "value": 0.08,
+        "min": 0.08,
+        "max": 0.22
+       },
+       {
+        "id": "Fins|Sweep",
+        "value": 0.15,
+        "min": 0.0,
+        "max": 0.15
+       },
+       {
+        "id": "Nose cone|Length",
+        "value": 0.13,
+        "min": 0.13,
+        "max": 0.39
+       }
+      ]
+     },
+     "derivative_free": {
+      "value": 919.2066245031851,
+      "rockets": 47,
+      "seconds": 9.86038480000002,
+      "status": "done",
+      "constraints": [
+       {
+        "min": 1.5,
+        "max": null,
+        "key": "stability_cal",
+        "value": 1.50776954013689
+       }
+      ],
+      "variables": [
+       {
+        "id": "Fins|Span",
+        "value": 0.06126,
+        "min": 0.05,
+        "max": 0.14
+       },
+       {
+        "id": "Fins|Root chord",
+        "value": 0.08,
+        "min": 0.08,
+        "max": 0.22
+       },
+       {
+        "id": "Fins|Sweep",
+        "value": 0.15,
+        "min": 0.0,
+        "max": 0.15
+       },
+       {
+        "id": "Nose cone|Length",
+        "value": 0.13,
+        "min": 0.13,
+        "max": 0.39
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "coupled:hybrid": {
+   "rows": [
+    {
+     "engine": "hybrid",
+     "apogee_m": 3581.250211752117,
+     "x": {
+      "of": 2.14,
+      "eps": 7.6,
+      "pc_Pa": 5000000.0
+     },
+     "points": 8,
+     "seconds": 64.45321020000006,
+     "before_m": 2942.180463503055
+    }
+   ]
+  },
+  "optimisers:apogee of the KNSB rocket, two of its fins and its throat": {
+   "cases": [
+    {
+     "case": "apogee of the KNSB rocket, two of its fins and its throat",
+     "goal": "max",
+     "before": 1612.8083058883599,
+     "gradient": {
+      "value": 1844.1536346822754,
+      "rockets": 10,
+      "seconds": 73.48350830000004,
+      "status": "done",
+      "constraints": [
+       {
+        "min": 1.5,
+        "max": 3.0,
+        "key": "stability_cal",
+        "value": 1.5000274664927447
+       },
+       {
+        "min": null,
+        "max": 7000000.0,
+        "key": "max_pressure_Pa",
+        "value": 6849270.287991065
+       }
+      ],
+      "variables": [
+       {
+        "id": "Fins|Span",
+        "value": 0.07472,
+        "min": 0.06,
+        "max": 0.16
+       },
+       {
+        "id": "Fins|Tip chord",
+        "value": 0.03,
+        "min": 0.03,
+        "max": 0.15
+       },
+       {
+        "id": "Solid motor|Nozzle, throat diameter",
+        "value": 0.0105,
+        "min": 0.0105,
+        "max": 0.0135
+       }
+      ]
+     },
+     "derivative_free": {
+      "value": 1844.1536346822754,
+      "rockets": 24,
+      "seconds": 8.060718299999962,
+      "status": "done",
+      "constraints": [
+       {
+        "min": 1.5,
+        "max": 3.0,
+        "key": "stability_cal",
+        "value": 1.5000274664927447
+       },
+       {
+        "min": null,
+        "max": 7000000.0,
+        "key": "max_pressure_Pa",
+        "value": 6849270.287991065
+       }
+      ],
+      "variables": [
+       {
+        "id": "Fins|Span",
+        "value": 0.07472,
+        "min": 0.06,
+        "max": 0.16
+       },
+       {
+        "id": "Fins|Tip chord",
+        "value": 0.03,
+        "min": 0.03,
+        "max": 0.15
+       },
+       {
+        "id": "Solid motor|Nozzle, throat diameter",
+        "value": 0.0105,
+        "min": 0.0105,
+        "max": 0.0135
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "optimisers:mass of an L3 rocket, four numbers of fins and booster": {
+   "cases": [
+    {
+     "case": "mass of an L3 rocket, four numbers of fins and booster",
+     "goal": "min",
+     "before": 20.86719605982443,
+     "gradient": {
+      "value": 19.522440930258703,
+      "rockets": 11,
+      "seconds": 79.6525729,
+      "status": "done",
+      "constraints": [
+       {
+        "min": 1.5,
+        "max": null,
+        "key": "stability_cal",
+        "value": 1.4999243001037919
+       },
+       {
+        "min": null,
+        "max": 8.0,
+        "key": "landing_speed_m_s",
+        "value": 6.085158715645044
+       }
+      ],
+      "variables": [
+       {
+        "id": "Fins|Span",
+        "value": 0.17637,
+        "min": 0.12,
+        "max": 0.35
+       },
+       {
+        "id": "Fins|Root chord",
+        "value": 0.2,
+        "min": 0.2,
+        "max": 0.5
+       },
+       {
+        "id": "Fins|Thickness",
+        "value": 0.003,
+        "min": 0.003,
+        "max": 0.008
+       },
+       {
+        "id": "Booster|Length",
+        "value": 1.2,
+        "min": 1.2,
+        "max": 1.8
+       }
+      ]
+     },
+     "derivative_free": {
+      "value": 19.522869509358703,
+      "rockets": 31,
+      "seconds": 8.003392400000166,
+      "status": "done",
+      "constraints": [
+       {
+        "min": 1.5,
+        "max": null,
+        "key": "stability_cal",
+        "value": 1.5001185368909642
+       },
+       {
+        "min": null,
+        "max": 8.0,
+        "key": "landing_speed_m_s",
+        "value": 6.085253821856417
+       }
+      ],
+      "variables": [
+       {
+        "id": "Fins|Span",
+        "value": 0.17637,
+        "min": 0.12,
+        "max": 0.35
+       },
+       {
+        "id": "Fins|Root chord",
+        "value": 0.2003,
+        "min": 0.2,
+        "max": 0.5
+       },
+       {
+        "id": "Fins|Thickness",
+        "value": 0.003,
+        "min": 0.003,
+        "max": 0.008
+       },
+       {
+        "id": "Booster|Length",
+        "value": 1.2,
+        "min": 1.2,
+        "max": 1.8
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "gradients:l1-generic-h 0": {
+   "rows": [
+    {
+     "project": "l1-generic-h",
+     "input": "Nose cone|length_m",
+     "size": 0.26,
+     "outputs": {
+      "apogee_m": {
+       "value": 754.922036722437,
+       "gradient": -117.41055142711821,
+       "central": -117.41055098424951,
+       "uncertainty": 3.078289694258274e-07,
+       "complex_step": -117.41055142711969
+      },
+      "max_mach": {
+       "value": 0.5501276079168351,
+       "gradient": -0.11135868264910617,
+       "central": -0.11135868263068004,
+       "uncertainty": 1.3664278042391231e-11,
+       "complex_step": -0.11135868264910694
+      },
+      "rail_exit_speed_m_s": {
+       "value": 22.046014996391918,
+       "gradient": -2.290319819004713,
+       "central": -2.2903198164123326,
+       "uncertainty": 8.79296635503124e-09,
+       "complex_step": -2.29031981900473
+      },
+      "stability_cal": {
+       "value": 3.0580262758865806,
+       "gradient": 1.907255487711042,
+       "central": 1.9072554872186978,
+       "uncertainty": 3.142783810972105e-10,
+       "complex_step": 1.907255487711054
+      },
+      "landing_distance_m": {
+       "value": 689.4369074105782,
+       "gradient": -229.16330929273138,
+       "central": -229.16330947807108,
+       "uncertainty": 4.1277067452938354e-07,
+       "complex_step": -229.16330929284698
+      },
+      "total_impulse_Ns": {
+       "value": 193.58215705,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      }
+     }
+    },
+    {
+     "project": "l1-generic-h",
+     "input": "Airframe|length_m",
+     "size": 0.95,
+     "outputs": {
+      "apogee_m": {
+       "value": 754.922036722437,
+       "gradient": -198.9955761031529,
+       "central": -198.995576172724,
+       "uncertainty": 9.190685545945598e-08,
+       "complex_step": -198.9955761031528
+      },
+      "max_mach": {
+       "value": 0.5501276079168351,
+       "gradient": -0.17314049461147818,
+       "central": -0.17314049488815822,
+       "uncertainty": 0.0,
+       "complex_step": -0.17314049461147826
+      },
+      "rail_exit_speed_m_s": {
+       "value": 22.046014996391918,
+       "gradient": -3.5063694829976755,
+       "central": -3.5063694899930087,
+       "uncertainty": 1.3014149757850646e-09,
+       "complex_step": -3.5063694829976746
+      },
+      "stability_cal": {
+       "value": 3.0580262758865806,
+       "gradient": 4.745414600692894,
+       "central": 4.745414600357004,
+       "uncertainty": 2.5429969241486106e-10,
+       "complex_step": 4.745414600692894
+      },
+      "landing_distance_m": {
+       "value": 689.4369074105782,
+       "gradient": -366.3861943822673,
+       "central": -366.3861941650363,
+       "uncertainty": 5.399526230576157e-07,
+       "complex_step": -366.38619438301976
+      },
+      "total_impulse_Ns": {
+       "value": 193.58215705,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      }
+     }
+    },
+    {
+     "project": "l1-generic-h",
+     "input": "Nose cone + Airframe|outer_radius_m",
+     "size": 0.0275,
+     "outputs": {
+      "apogee_m": {
+       "value": 754.922036722437,
+       "gradient": -15000.829808964365,
+       "central": -15000.829820267178,
+       "uncertainty": 5.291605702950619e-06,
+       "complex_step": -15000.829808964327
+      },
+      "max_mach": {
+       "value": 0.5501276079168351,
+       "gradient": -8.205381024626787,
+       "central": -8.205381023820088,
+       "uncertainty": 1.1627072638020763e-09,
+       "complex_step": -8.205381024626773
+      },
+      "rail_exit_speed_m_s": {
+       "value": 22.046014996391918,
+       "gradient": -148.03634467939384,
+       "central": -148.03634431411245,
+       "uncertainty": 1.0291242631410569e-06,
+       "complex_step": -148.03634467939364
+      },
+      "stability_cal": {
+       "value": 3.0580262758865806,
+       "gradient": -170.71868030237556,
+       "central": -170.71868030598125,
+       "uncertainty": 2.0670341882578214e-08,
+       "complex_step": -170.71868030237565
+      },
+      "landing_distance_m": {
+       "value": 689.4369074105782,
+       "gradient": -23150.554469250983,
+       "central": -23150.55455546826,
+       "uncertainty": 7.196583464974537e-05,
+       "complex_step": -23150.55446927259
+      },
+      "total_impulse_Ns": {
+       "value": 193.58215705,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      }
+     }
+    },
+    {
+     "project": "l1-generic-h",
+     "input": "Fins|thickness_m",
+     "size": 0.003,
+     "outputs": {
+      "apogee_m": {
+       "value": 754.922036722437,
+       "gradient": -38955.443503574876,
+       "central": -38955.44349992027,
+       "uncertainty": 0.0,
+       "complex_step": -38955.44350357488
+      },
+      "max_mach": {
+       "value": 0.5501276079168351,
+       "gradient": -10.363291406080672,
+       "central": -10.363291400731592,
+       "uncertainty": 5.625130583553073e-09,
+       "complex_step": -10.363291406080673
+      },
+      "rail_exit_speed_m_s": {
+       "value": 22.046014996391918,
+       "gradient": -122.744264386948,
+       "central": -122.74426431702068,
+       "uncertainty": 1.2256862191861728e-07,
+       "complex_step": -122.74426438694795
+      },
+      "stability_cal": {
+       "value": 3.0580262758865806,
+       "gradient": -55.951725012884005,
+       "central": -55.95172501671186,
+       "uncertainty": 4.7369468347824295e-09,
+       "complex_step": -55.951725012884
+      },
+      "landing_distance_m": {
+       "value": 689.4369074105782,
+       "gradient": -49778.38140181727,
+       "central": -49778.38149352465,
+       "uncertainty": 0.00014915713109076023,
+       "complex_step": -49778.381401683895
+      },
+      "total_impulse_Ns": {
+       "value": 193.58215705,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      }
+     }
+    },
+    {
+     "project": "l1-generic-h",
+     "input": "Fins|root_chord_m",
+     "size": 0.15,
+     "outputs": {
+      "apogee_m": {
+       "value": 754.922036722437,
+       "gradient": -287.60507458744,
+       "central": -287.6050746999681,
+       "uncertainty": 9.701273029349977e-08,
+       "complex_step": -287.60507458744013
+      },
+      "max_mach": {
+       "value": 0.5501276079168351,
+       "gradient": -0.11139995877828987,
+       "central": -0.11139995877466428,
+       "uncertainty": 1.4802978287598023e-11,
+       "complex_step": -0.11139995877828979
+      },
+      "rail_exit_speed_m_s": {
+       "value": 22.046014996391918,
+       "gradient": -1.7390912414324957,
+       "central": -1.7390912455539367,
+       "uncertainty": 5.589602780631253e-09,
+       "complex_step": -1.739091241432497
+      },
+      "stability_cal": {
+       "value": 3.0580262758865806,
+       "gradient": -11.896630031100544,
+       "central": -11.896630031742463,
+       "uncertainty": 1.894781220812547e-09,
+       "complex_step": -11.896630031100548
+      },
+      "landing_distance_m": {
+       "value": 689.4369074105782,
+       "gradient": -364.35049919617416,
+       "central": -364.35049793605384,
+       "uncertainty": 1.752293144363648e-06,
+       "complex_step": -364.3504992006564
+      },
+      "total_impulse_Ns": {
+       "value": 193.58215705,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      }
+     }
+    },
+    {
+     "project": "l1-generic-h",
+     "input": "Fins|sweep_m",
+     "size": 0.09,
+     "outputs": {
+      "apogee_m": {
+       "value": 754.922036722437,
+       "gradient": 849.7074737280182,
+       "central": 849.7074730661957,
+       "uncertainty": 2.021099589910591e-07,
+       "complex_step": 849.7074737280178
+      },
+      "max_mach": {
+       "value": 0.5501276079168351,
+       "gradient": 0.115626321462283,
+       "central": 0.11562632155441104,
+       "uncertainty": 1.3816107979902625e-10,
+       "complex_step": 0.11562632146228298
+      },
+      "rail_exit_speed_m_s": {
+       "value": 22.046014996391918,
+       "gradient": 0.05097974098843887,
+       "central": 0.05097974577792128,
+       "uncertainty": 8.901521492132858e-09,
+       "complex_step": 0.050979740988438896
+      },
+      "stability_cal": {
+       "value": 3.0580262758865806,
+       "gradient": 4.96141381978491,
+       "central": 4.9614138197916375,
+       "uncertainty": 9.473897222278538e-10,
+       "complex_step": 4.961413819784902
+      },
+      "landing_distance_m": {
+       "value": 689.4369074105782,
+       "gradient": 967.4241304417706,
+       "central": 967.4241294608995,
+       "uncertainty": 5.962243676549406e-07,
+       "complex_step": 967.4241304491082
+      },
+      "total_impulse_Ns": {
+       "value": 193.58215705,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      }
+     }
+    },
+    {
+     "project": "l1-generic-h",
+     "input": "Main parachute|diameter_m",
+     "size": 0.9,
+     "outputs": {
+      "apogee_m": {
+       "value": 754.922036722437,
+       "gradient": -28.26943418244979,
+       "central": -28.269434147255698,
+       "uncertainty": 4.446418699899368e-08,
+       "complex_step": -28.269434182449842
+      },
+      "max_mach": {
+       "value": 0.5501276079168351,
+       "gradient": -0.05098308799061041,
+       "central": -0.05098308798541969,
+       "uncertainty": 7.894920828199758e-12,
+       "complex_step": -0.050983087990610416
+      },
+      "rail_exit_speed_m_s": {
+       "value": 22.046014996391918,
+       "gradient": -1.1313490463673543,
+       "central": -1.1313490540171893,
+       "uncertainty": 1.2102911117750637e-08,
+       "complex_step": -1.131349046367355
+      },
+      "stability_cal": {
+       "value": 3.0580262758865806,
+       "gradient": 0.8791598563356472,
+       "central": 0.8791598563896563,
+       "uncertainty": 3.2763913804245703e-10,
+       "complex_step": 0.8791598563356471
+      },
+      "landing_distance_m": {
+       "value": 689.4369074105782,
+       "gradient": 724.516444516187,
+       "central": 724.5164441054739,
+       "uncertainty": 1.9806770978902932e-07,
+       "complex_step": 724.5164445174166
+      },
+      "total_impulse_Ns": {
+       "value": 193.58215705,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      }
+     }
+    },
+    {
+     "project": "l1-generic-h",
+     "input": "GEN-H|propellant_mass_kg",
+     "size": 0.1527,
+     "outputs": {
+      "apogee_m": {
+       "value": 754.922036722437,
+       "gradient": -67.87188687118842,
+       "central": -67.87188709815678,
+       "uncertainty": 1.0720958698584582e-07,
+       "complex_step": -67.87188687118841
+      },
+      "max_mach": {
+       "value": 0.5501276079168351,
+       "gradient": 0.2849210522520458,
+       "central": 0.2849210521187322,
+       "uncertainty": 1.4541229331754835e-10,
+       "complex_step": 0.2849210522520458
+      },
+      "rail_exit_speed_m_s": {
+       "value": 22.046014996391918,
+       "gradient": 0.9609070498582453,
+       "central": 0.9609070516360192,
+       "uncertainty": 4.2925716314812234e-09,
+       "complex_step": 0.9609070498582455
+      },
+      "stability_cal": {
+       "value": 3.0580262758865806,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": -4.1168535603188074e-16
+      },
+      "landing_distance_m": {
+       "value": 689.4369074105782,
+       "gradient": 387.4717874450527,
+       "central": 387.4717866223883,
+       "uncertainty": 4.2883834794338327e-07,
+       "complex_step": 387.4717874427941
+      },
+      "total_impulse_Ns": {
+       "value": 193.58215705,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      }
+     }
+    },
+    {
+     "project": "l1-generic-h",
+     "input": "Rail|rail.length_m",
+     "size": 1.83,
+     "outputs": {
+      "apogee_m": {
+       "value": 754.922036722437,
+       "gradient": 0.8365333691694836,
+       "central": 0.8365333669047925,
+       "uncertainty": 7.20637871598484e-09,
+       "complex_step": 0.8365333691694795
+      },
+      "max_mach": {
+       "value": 0.5501276079168351,
+       "gradient": -5.177375426250257e-05,
+       "central": -5.1773753226337355e-05,
+       "uncertainty": 1.941373589122407e-12,
+       "complex_step": -5.177375426250485e-05
+      },
+      "rail_exit_speed_m_s": {
+       "value": 22.046014996391918,
+       "gradient": 6.219200324717675,
+       "central": 6.219200324634922,
+       "uncertainty": 2.4849633462054044e-10,
+       "complex_step": 6.219200324717676
+      },
+      "stability_cal": {
+       "value": 3.0580262758865806,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      },
+      "landing_distance_m": {
+       "value": 689.4369074105782,
+       "gradient": 9.651039465283494,
+       "central": 9.651039462632632,
+       "uncertainty": 1.242479186203127e-08,
+       "complex_step": 9.651039464813126
+      },
+      "total_impulse_Ns": {
+       "value": 193.58215705,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      }
+     }
+    },
+    {
+     "project": "l1-generic-h",
+     "input": "Wind level 2|wind.levels.1.speed_m_s",
+     "size": 6.0,
+     "outputs": {
+      "apogee_m": {
+       "value": 754.922036722437,
+       "gradient": -0.30306032035539654,
+       "central": -0.3030603193868349,
+       "uncertainty": 7.579122884848744e-10,
+       "complex_step": -0.3030603203553965
+      },
+      "max_mach": {
+       "value": 0.5501276079168351,
+       "gradient": 4.8785122162746995e-05,
+       "central": 4.878512212721139e-05,
+       "uncertainty": 3.700743189541736e-14,
+       "complex_step": 4.8785122162746954e-05
+      },
+      "rail_exit_speed_m_s": {
+       "value": 22.046014996391918,
+       "gradient": -9.519561320827626e-07,
+       "central": -9.519194321683244e-07,
+       "uncertainty": 2.324066864878465e-11,
+       "complex_step": -9.519561320827626e-07
+      },
+      "stability_cal": {
+       "value": 3.0580262758865806,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      },
+      "landing_distance_m": {
+       "value": 689.4369074105782,
+       "gradient": 93.99625275958363,
+       "central": 93.99625275424721,
+       "uncertainty": 3.1074449680090765e-09,
+       "complex_step": 93.99625275975849
+      },
+      "total_impulse_Ns": {
+       "value": 193.58215705,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      }
+     }
+    }
+   ]
+  },
+  "gradients:knsb-dual-deploy 0": {
+   "rows": [
+    {
+     "project": "knsb-dual-deploy",
+     "input": "Main parachute|deploy.altitude_m",
+     "size": 200.0,
+     "outputs": {
+      "apogee_m": {
+       "value": 1664.605197369507,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      },
+      "max_mach": {
+       "value": 0.8893440580750693,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      },
+      "rail_exit_speed_m_s": {
+       "value": 40.23718587192165,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      },
+      "stability_cal": {
+       "value": 3.1383419688973224,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      },
+      "landing_distance_m": {
+       "value": 626.5409740967261,
+       "gradient": 0.48696321145379484,
+       "central": 0.48696321153329336,
+       "uncertainty": 1.2505552149377763e-10,
+       "complex_step": 0.4869632114690828
+      },
+      "total_impulse_Ns": {
+       "value": 1066.2323573931478,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      }
+     }
+    },
+    {
+     "project": "knsb-dual-deploy",
+     "input": "Booster|length_m",
+     "size": 0.8,
+     "outputs": {
+      "apogee_m": {
+       "value": 1664.605197369507,
+       "gradient": -286.903693633007,
+       "central": -286.90369275864214,
+       "uncertainty": 0.0,
+       "complex_step": -286.9036936330071
+      },
+      "max_mach": {
+       "value": 0.8893440580750693,
+       "gradient": -0.18264600793160285,
+       "central": -0.18264600793571617,
+       "uncertainty": 3.552713678800501e-11,
+       "complex_step": -0.18264600793160282
+      },
+      "rail_exit_speed_m_s": {
+       "value": 40.23718587192165,
+       "gradient": -3.807727535845042,
+       "central": -3.8077275144132727,
+       "uncertainty": 2.3856472353145364e-08,
+       "complex_step": -3.8077275358450415
+      },
+      "stability_cal": {
+       "value": 3.1383419688973224,
+       "gradient": 3.2108697052512793,
+       "central": 3.2108697054233915,
+       "uncertainty": 3.2862601528904634e-10,
+       "complex_step": 3.2108697052512793
+      },
+      "landing_distance_m": {
+       "value": 626.5409740967261,
+       "gradient": -186.9096671712963,
+       "central": -186.90966730446235,
+       "uncertainty": 1.2960299500264227e-07,
+       "complex_step": -186.90966717339242
+      },
+      "total_impulse_Ns": {
+       "value": 1066.2323573931478,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      }
+     }
+    },
+    {
+     "project": "knsb-dual-deploy",
+     "input": "Solid motor|propellant.density_kg_m3",
+     "size": 1841.0,
+     "outputs": {
+      "apogee_m": {
+       "value": 1664.605197369507,
+       "gradient": 0.7402624127169549,
+       "central": 0.7402623173489733,
+       "uncertainty": 5.113128820344315e-08,
+       "complex_step": 0.7402624127170297
+      },
+      "max_mach": {
+       "value": 0.8893440580750693,
+       "gradient": 0.0004749535695351856,
+       "central": 0.00047495351061456264,
+       "uncertainty": 2.871292434500003e-11,
+       "complex_step": 0.00047495356953502316
+      },
+      "rail_exit_speed_m_s": {
+       "value": 40.23718587192165,
+       "gradient": 0.01513437785131736,
+       "central": 0.015134376458800064,
+       "uncertainty": 1.206108667800576e-10,
+       "complex_step": 0.015134377851318572
+      },
+      "stability_cal": {
+       "value": 3.1383419688973224,
+       "gradient": -0.0004644997793936663,
+       "central": -0.0004644997795175556,
+       "uncertainty": 0.0,
+       "complex_step": -0.0004644997793936661
+      },
+      "landing_distance_m": {
+       "value": 626.5409740967261,
+       "gradient": 0.3691295128492392,
+       "central": 0.3691294669191732,
+       "uncertainty": 2.1466804389635996e-08,
+       "complex_step": 0.36912951285304757
+      },
+      "total_impulse_Ns": {
+       "value": 1066.2323573931478,
+       "gradient": 0.626089770986228,
+       "central": 0.6260897115784803,
+       "uncertainty": 1.7290773257627734e-09,
+       "complex_step": 0.6260897709859502
+      }
+     }
+    },
+    {
+     "project": "knsb-dual-deploy",
+     "input": "Grain segments 1, 2, 3, 4|segments.0.length_m",
+     "size": 0.08,
+     "outputs": {
+      "apogee_m": {
+       "value": 1664.605197369507,
+       "gradient": 16886.749723313642,
+       "central": 16886.752407430093,
+       "uncertainty": 0.006902922676090384,
+       "complex_step": 16886.749723319204
+      },
+      "max_mach": {
+       "value": 0.8893440580750693,
+       "gradient": 10.970736999168178,
+       "central": 10.970733147451506,
+       "uncertainty": 4.529362994887265e-06,
+       "complex_step": 10.970736999166586
+      },
+      "rail_exit_speed_m_s": {
+       "value": 40.23718587192165,
+       "gradient": 231.38159206982354,
+       "central": 231.3816354071463,
+       "uncertainty": 3.913536161803677e-05,
+       "complex_step": 231.38159207006294
+      },
+      "stability_cal": {
+       "value": 3.1383419688973224,
+       "gradient": -10.689301173296744,
+       "central": -10.689301176147747,
+       "uncertainty": 0.0,
+       "complex_step": -10.689301173296748
+      },
+      "landing_distance_m": {
+       "value": 626.5409740967261,
+       "gradient": 8182.19642349789,
+       "central": 8182.197709949434,
+       "uncertainty": 0.0031127100892263115,
+       "complex_step": 8182.196423606271
+      },
+      "total_impulse_Ns": {
+       "value": 1066.2323573931478,
+       "gradient": 14358.026375663205,
+       "central": 14358.02926508245,
+       "uncertainty": 0.0011311840353300795,
+       "complex_step": 14358.026375659772
+      }
+     }
+    },
+    {
+     "project": "knsb-dual-deploy",
+     "input": "Solid motor|nozzle.half_angle_rad",
+     "size": 0.2617993877991494,
+     "outputs": {
+      "apogee_m": {
+       "value": 1664.605197369507,
+       "gradient": -174.7209860125214,
+       "central": -174.7209869905191,
+       "uncertainty": 0.0,
+       "complex_step": -174.72098601255658
+      },
+      "max_mach": {
+       "value": 0.8893440580750693,
+       "gradient": -0.10729534236803615,
+       "central": -0.10729534277842978,
+       "uncertainty": 1.5902772154685607e-10,
+       "complex_step": -0.10729534236801583
+      },
+      "rail_exit_speed_m_s": {
+       "value": 40.23718587192165,
+       "gradient": -2.47792204109354,
+       "central": -2.4779215839860185,
+       "uncertainty": 3.3925919851185427e-09,
+       "complex_step": -2.47792204109363
+      },
+      "stability_cal": {
+       "value": 3.1383419688973224,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      },
+      "landing_distance_m": {
+       "value": 626.5409740967261,
+       "gradient": -82.9574990557112,
+       "central": -82.95750547650533,
+       "uncertainty": 5.428147176189668e-08,
+       "complex_step": -82.95749905671428
+      },
+      "total_impulse_Ns": {
+       "value": 1066.2323573931478,
+       "gradient": -132.39405992018945,
+       "central": -132.39405982071307,
+       "uncertainty": 2.171258586258773e-07,
+       "complex_step": -132.39405992014974
+      }
+     }
+    }
+   ]
+  },
+  "gradients:l1-generic-h 1": {
+   "rows": [
+    {
+     "project": "l1-generic-h",
+     "input": "Nose cone|thickness_m",
+     "size": 0.0015,
+     "outputs": {
+      "apogee_m": {
+       "value": 754.922036722437,
+       "gradient": -9576.207214483818,
+       "central": -9576.20723056607,
+       "uncertainty": 1.0913936421275139e-05,
+       "complex_step": -9576.207214483815
+      },
+      "max_mach": {
+       "value": 0.5501276079168351,
+       "gradient": -17.327857052351696,
+       "central": -17.32785705380972,
+       "uncertainty": 5.921165779909643e-10,
+       "complex_step": -17.32785705235171
+      },
+      "rail_exit_speed_m_s": {
+       "value": 22.046014996391918,
+       "gradient": -384.43831112571524,
+       "central": -384.43831272161333,
+       "uncertainty": 6.086982580200129e-07,
+       "complex_step": -384.4383111257157
+      },
+      "stability_cal": {
+       "value": 3.0580262758865806,
+       "gradient": 420.48904673061384,
+       "central": 420.4890466705061,
+       "uncertainty": 7.34227683096833e-08,
+       "complex_step": 420.4890467306143
+      },
+      "landing_distance_m": {
+       "value": 689.4369074105782,
+       "gradient": -29045.35605892349,
+       "central": -29045.356066490058,
+       "uncertainty": 1.758356302161701e-05,
+       "complex_step": -29045.35605878246
+      },
+      "total_impulse_Ns": {
+       "value": 193.58215705,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      }
+     }
+    },
+    {
+     "project": "l1-generic-h",
+     "input": "Airframe|material.density",
+     "size": 1162.0,
+     "outputs": {
+      "apogee_m": {
+       "value": 754.922036722437,
+       "gradient": -0.07077257074663565,
+       "central": -0.07077257055047861,
+       "uncertainty": 2.0663218358585311e-10,
+       "complex_step": -0.0707725707466358
+      },
+      "max_mach": {
+       "value": 0.5501276079168351,
+       "gradient": -0.00012894190614834048,
+       "central": -0.00012894190607798004,
+       "uncertainty": 6.114824358666171e-14,
+       "complex_step": -0.00012894190614834056
+      },
+      "rail_exit_speed_m_s": {
+       "value": 22.046014996391918,
+       "gradient": -0.002860737078687603,
+       "central": -0.002860737077966282,
+       "uncertainty": 9.178353389815985e-12,
+       "complex_step": -0.0028607370786876032
+      },
+      "stability_cal": {
+       "value": 3.0580262758865806,
+       "gradient": 0.0005613229053234551,
+       "central": 0.000561322905448883,
+       "uncertainty": 2.0790411493082361e-13,
+       "complex_step": 0.0005613229053234556
+      },
+      "landing_distance_m": {
+       "value": 689.4369074105782,
+       "gradient": -0.21169700052333482,
+       "central": -0.21169700037109748,
+       "uncertainty": 2.2541693511790584e-10,
+       "complex_step": -0.21169700052201687
+      },
+      "total_impulse_Ns": {
+       "value": 193.58215705,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      }
+     }
+    },
+    {
+     "project": "l1-generic-h",
+     "input": "Motor mount|length_m",
+     "size": 0.25,
+     "outputs": {
+      "apogee_m": {
+       "value": 754.922036722437,
+       "gradient": -98.80005587743258,
+       "central": -98.80005591548979,
+       "uncertainty": 0.0,
+       "complex_step": -98.80005587743295
+      },
+      "max_mach": {
+       "value": 0.5501276079168351,
+       "gradient": -0.18126181661308233,
+       "central": -0.18126181662125873,
+       "uncertainty": 3.552713678800501e-12,
+       "complex_step": -0.18126181661308238
+      },
+      "rail_exit_speed_m_s": {
+       "value": 22.046014996391918,
+       "gradient": -4.020932711436216,
+       "central": -4.020932713729053,
+       "uncertainty": 2.0179413695586845e-09,
+       "complex_step": -4.020932711436218
+      },
+      "stability_cal": {
+       "value": 3.0580262758865806,
+       "gradient": -0.6352071575418102,
+       "central": -0.6352071576998242,
+       "uncertainty": 8.526512829121202e-11,
+       "complex_step": -0.6352071575418113
+      },
+      "landing_distance_m": {
+       "value": 689.4369074105782,
+       "gradient": -290.60274717885676,
+       "central": -290.60274636140093,
+       "uncertainty": 7.494236342608929e-07,
+       "complex_step": -290.602747177446
+      },
+      "total_impulse_Ns": {
+       "value": 193.58215705,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      }
+     }
+    },
+    {
+     "project": "l1-generic-h",
+     "input": "Fins|tip_chord_m",
+     "size": 0.06,
+     "outputs": {
+      "apogee_m": {
+       "value": 754.922036722437,
+       "gradient": -302.65488168881706,
+       "central": -302.65488176155486,
+       "uncertainty": 1.7431983678761753e-07,
+       "complex_step": -302.654881688817
+      },
+      "max_mach": {
+       "value": 0.5501276079168351,
+       "gradient": -0.11187248724978521,
+       "central": -0.11187248745159195,
+       "uncertainty": 5.921189927260428e-11,
+       "complex_step": -0.11187248724978525
+      },
+      "rail_exit_speed_m_s": {
+       "value": 22.046014996391918,
+       "gradient": -1.7395519396638515,
+       "central": -1.7395519405087136,
+       "uncertainty": 2.708944180085382e-09,
+       "complex_step": -1.7395519396638526
+      },
+      "stability_cal": {
+       "value": 3.0580262758865806,
+       "gradient": 3.2815381696350334,
+       "central": 3.2815381691383054,
+       "uncertainty": 2.0132047140464238e-09,
+       "complex_step": 3.281538169635033
+      },
+      "landing_distance_m": {
+       "value": 689.4369074105782,
+       "gradient": -456.75035099638785,
+       "central": -456.75035138022696,
+       "uncertainty": 2.7284841053187847e-07,
+       "complex_step": -456.75035099588393
+      },
+      "total_impulse_Ns": {
+       "value": 193.58215705,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      }
+     }
+    },
+    {
+     "project": "l1-generic-h",
+     "input": "Fins|span_m",
+     "size": 0.095,
+     "outputs": {
+      "apogee_m": {
+       "value": 754.922036722437,
+       "gradient": -2636.445754071792,
+       "central": -2636.4457554576034,
+       "uncertainty": 8.424790394201409e-07,
+       "complex_step": -2636.4457540717885
+      },
+      "max_mach": {
+       "value": 0.5501276079168351,
+       "gradient": -0.5092781148933837,
+       "central": -0.5092781149591318,
+       "uncertainty": 3.3657288067701074e-10,
+       "complex_step": -0.5092781148933837
+      },
+      "rail_exit_speed_m_s": {
+       "value": 22.046014996391918,
+       "gradient": -3.9595552029183927,
+       "central": -3.95955527270225,
+       "uncertainty": 3.919204161206835e-08,
+       "complex_step": -3.959555202918393
+      },
+      "stability_cal": {
+       "value": 3.0580262758865806,
+       "gradient": 26.00358848351721,
+       "central": 26.003588480331302,
+       "uncertainty": 1.0620745172218449e-08,
+       "complex_step": 26.003588483517174
+      },
+      "landing_distance_m": {
+       "value": 689.4369074105782,
+       "gradient": -3636.2493061271202,
+       "central": -3636.2493064524115,
+       "uncertainty": 3.063560143345967e-07,
+       "complex_step": -3636.2493061212526
+      },
+      "total_impulse_Ns": {
+       "value": 193.58215705,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      }
+     }
+    },
+    {
+     "project": "l1-generic-h",
+     "input": "Shock cord and nomex|mass_kg",
+     "size": 0.06,
+     "outputs": {
+      "apogee_m": {
+       "value": 754.922036722437,
+       "gradient": -298.4079616547242,
+       "central": -298.4079635401334,
+       "uncertainty": 1.758356404479855e-06,
+       "complex_step": -298.4079616547227
+      },
+      "max_mach": {
+       "value": 0.5501276079168351,
+       "gradient": -0.5382664677229778,
+       "central": -0.5382664663026541,
+       "uncertainty": 0.0,
+       "complex_step": -0.5382664677229774
+      },
+      "rail_exit_speed_m_s": {
+       "value": 22.046014996391918,
+       "gradient": -11.944264881702583,
+       "central": -11.944264853506562,
+       "uncertainty": 4.3876013933186186e-08,
+       "complex_step": -11.944264881702582
+      },
+      "stability_cal": {
+       "value": 3.0580262758865806,
+       "gradient": 9.845840854327939,
+       "central": 9.845840856570476,
+       "uncertainty": 1.7763568394002505e-09,
+       "complex_step": 9.845840854327932
+      },
+      "landing_distance_m": {
+       "value": 689.4369074105782,
+       "gradient": -913.3999701704711,
+       "central": -913.3999699164026,
+       "uncertainty": 1.515825260867132e-07,
+       "complex_step": -913.3999701630295
+      },
+      "total_impulse_Ns": {
+       "value": 193.58215705,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      }
+     }
+    },
+    {
+     "project": "l1-generic-h",
+     "input": "GEN-H|total_mass_kg",
+     "size": 0.4027,
+     "outputs": {
+      "apogee_m": {
+       "value": 754.922036722437,
+       "gradient": -290.17095189749136,
+       "central": -290.1709523132459,
+       "uncertainty": 5.059022214481956e-07,
+       "complex_step": -290.17095189749205
+      },
+      "max_mach": {
+       "value": 0.5501276079168351,
+       "gradient": -0.5386230951004358,
+       "central": -0.5386230950281858,
+       "uncertainty": 9.704448356018247e-11,
+       "complex_step": -0.538623095100436
+      },
+      "rail_exit_speed_m_s": {
+       "value": 22.046014996391918,
+       "gradient": -11.944264881702583,
+       "central": -11.944264909372242,
+       "uncertainty": 3.345391164089051e-08,
+       "complex_step": -11.944264881702582
+      },
+      "stability_cal": {
+       "value": 3.0580262758865806,
+       "gradient": -4.89529028236293,
+       "central": -4.895290282581751,
+       "uncertainty": 1.411564198861015e-10,
+       "complex_step": -4.895290282362929
+      },
+      "landing_distance_m": {
+       "value": 689.4369074105782,
+       "gradient": -827.590960168477,
+       "central": -827.5909599671633,
+       "uncertainty": 9.034010872710496e-09,
+       "complex_step": -827.5909601665023
+      },
+      "total_impulse_Ns": {
+       "value": 193.58215705,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      }
+     }
+    },
+    {
+     "project": "l1-generic-h",
+     "input": "Launch site|site.elevation_m",
+     "size": 400.0,
+     "outputs": {
+      "apogee_m": {
+       "value": 754.922036722437,
+       "gradient": 0.0387348129112548,
+       "central": 0.038734812924303696,
+       "uncertainty": 3.410605131648481e-12,
+       "complex_step": 0.03873481291125536
+      },
+      "max_mach": {
+       "value": 0.5501276079168351,
+       "gradient": 1.1112987042822113e-05,
+       "central": 1.1112987044481493e-05,
+       "uncertainty": 1.2490009027033011e-15,
+       "complex_step": 1.1112987042822116e-05
+      },
+      "rail_exit_speed_m_s": {
+       "value": 22.046014996391918,
+       "gradient": 2.192915488248598e-06,
+       "central": 2.1929165994194477e-06,
+       "uncertainty": 1.7541523789077473e-12,
+       "complex_step": 2.1929154883777746e-06
+      },
+      "stability_cal": {
+       "value": 3.0580262758865806,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      },
+      "landing_distance_m": {
+       "value": 689.4369074105782,
+       "gradient": 0.01007321718661475,
+       "central": 0.01007321714041609,
+       "uncertainty": 7.219114195322618e-11,
+       "complex_step": 0.010073217186849136
+      },
+      "total_impulse_Ns": {
+       "value": 193.58215705,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      }
+     }
+    },
+    {
+     "project": "l1-generic-h",
+     "input": "Rail|rail.inclination_deg",
+     "size": 88.0,
+     "outputs": {
+      "apogee_m": {
+       "value": 754.922036722437,
+       "gradient": 0.8240149995349202,
+       "central": 0.8240150008615191,
+       "uncertainty": 1.6536266800315502e-09,
+       "complex_step": 0.8240149995349196
+      },
+      "max_mach": {
+       "value": 0.5501276079168351,
+       "gradient": -8.939046493401011e-06,
+       "central": -8.939046674589173e-06,
+       "uncertainty": 1.715799218335182e-13,
+       "complex_step": -8.939046493400998e-06
+      },
+      "rail_exit_speed_m_s": {
+       "value": 22.046014996391918,
+       "gradient": -0.0004767822960627401,
+       "central": -0.00047678232174451875,
+       "uncertainty": 2.2608177916577654e-11,
+       "complex_step": -0.00047678229606274293
+      },
+      "stability_cal": {
+       "value": 3.0580262758865806,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      },
+      "landing_distance_m": {
+       "value": 689.4369074105782,
+       "gradient": -4.2550517287474126,
+       "central": -4.255051732715484,
+       "uncertainty": 1.413850814202533e-08,
+       "complex_step": -4.255051728461933
+      },
+      "total_impulse_Ns": {
+       "value": 193.58215705,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      }
+     }
+    },
+    {
+     "project": "l1-generic-h",
+     "input": "|thrust_scale",
+     "size": 1.0,
+     "outputs": {
+      "apogee_m": {
+       "value": 754.922036722437,
+       "gradient": 693.5979990573964,
+       "central": 693.5979987028986,
+       "uncertainty": 2.0372681319713593e-07,
+       "complex_step": 693.5979990573961
+      },
+      "max_mach": {
+       "value": 0.5501276079168351,
+       "gradient": 0.5273723983544092,
+       "central": 0.5273723982099909,
+       "uncertainty": 1.1368683772161603e-10,
+       "complex_step": 0.5273723983544086
+      },
+      "rail_exit_speed_m_s": {
+       "value": 22.046014996391918,
+       "gradient": 11.425910208223208,
+       "central": 11.42591022551187,
+       "uncertainty": 2.8990143619012088e-09,
+       "complex_step": 11.425910208223208
+      },
+      "stability_cal": {
+       "value": 3.0580262758865806,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      },
+      "landing_distance_m": {
+       "value": 689.4369074105782,
+       "gradient": 878.856225417412,
+       "central": 878.8562253466807,
+       "uncertainty": 1.0186340659856796e-07,
+       "complex_step": 878.8562254162958
+      },
+      "total_impulse_Ns": {
+       "value": 193.58215705,
+       "gradient": 193.58215705,
+       "central": 193.58215704998827,
+       "uncertainty": 1.4210854715202004e-11,
+       "complex_step": 193.58215705
+      }
+     }
+    }
+   ]
+  },
+  "gradients:knsb-dual-deploy 1": {
+   "rows": [
+    {
+     "project": "knsb-dual-deploy",
+     "input": "Fins|root_chord_m",
+     "size": 0.2,
+     "outputs": {
+      "apogee_m": {
+       "value": 1664.605197369507,
+       "gradient": -477.04699066484363,
+       "central": -477.0469901995966,
+       "uncertainty": 4.3655745685100555e-07,
+       "complex_step": -477.0469906648441
+      },
+      "max_mach": {
+       "value": 0.8893440580750693,
+       "gradient": -0.25535486392051554,
+       "central": -0.2553548634409708,
+       "uncertainty": 0.0,
+       "complex_step": -0.25535486392051515
+      },
+      "rail_exit_speed_m_s": {
+       "value": 40.23718587192165,
+       "gradient": -5.24876322554604,
+       "central": -5.248763219753982,
+       "uncertainty": 1.1652900866465643e-08,
+       "complex_step": -5.248763225546037
+      },
+      "stability_cal": {
+       "value": 3.1383419688973224,
+       "gradient": -7.962410645657958,
+       "central": -7.962410644211104,
+       "uncertainty": 9.947598300641403e-10,
+       "complex_step": -7.962410645657964
+      },
+      "landing_distance_m": {
+       "value": 626.5409740967261,
+       "gradient": -290.1288347225184,
+       "central": -290.1288336215657,
+       "uncertainty": 1.446096575818956e-06,
+       "complex_step": -290.12883472610355
+      },
+      "total_impulse_Ns": {
+       "value": 1066.2323573931478,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      }
+     }
+    },
+    {
+     "project": "knsb-dual-deploy",
+     "input": "Drogue|diameter_m",
+     "size": 0.45,
+     "outputs": {
+      "apogee_m": {
+       "value": 1664.605197369507,
+       "gradient": -5.499436203950197,
+       "central": -5.499436220917333,
+       "uncertainty": 6.416990405710976e-08,
+       "complex_step": -5.499436203950185
+      },
+      "max_mach": {
+       "value": 0.8893440580750693,
+       "gradient": -0.011900215814213726,
+       "central": -0.011900215799443002,
+       "uncertainty": 1.0362082719650445e-11,
+       "complex_step": -0.011900215814213735
+      },
+      "rail_exit_speed_m_s": {
+       "value": 40.23718587192165,
+       "gradient": -0.26101741352524044,
+       "central": -0.26101740903388615,
+       "uncertainty": 4.405364961712621e-09,
+       "complex_step": -0.26101741352524055
+      },
+      "stability_cal": {
+       "value": 3.1383419688973224,
+       "gradient": 0.025150117542792255,
+       "central": 0.025150117571747108,
+       "uncertainty": 3.552713678800501e-11,
+       "complex_step": 0.025150117542792203
+      },
+      "landing_distance_m": {
+       "value": 626.5409740967261,
+       "gradient": 1108.2714580954878,
+       "central": 1108.2714591369343,
+       "uncertainty": 1.5198668279481353e-06,
+       "complex_step": 1108.2714580800125
+      },
+      "total_impulse_Ns": {
+       "value": 1066.2323573931478,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      }
+     }
+    },
+    {
+     "project": "knsb-dual-deploy",
+     "input": "Solid motor|propellant.burn_rate.ranges.0.a_m_s_Pa_n",
+     "size": 0.00010068854087119397,
+     "outputs": {
+      "apogee_m": {
+       "value": 1664.605197369507,
+       "gradient": 603026.4527771375,
+       "central": 603023.0878524189,
+       "uncertainty": 5.758944471483119,
+       "complex_step": 603026.4527722069
+      },
+      "max_mach": {
+       "value": 0.8893440580750693,
+       "gradient": 1456.9210289055834,
+       "central": 1456.9190407758847,
+       "uncertainty": 0.003247661663181134,
+       "complex_step": 1456.9210289008543
+      },
+      "rail_exit_speed_m_s": {
+       "value": 40.23718587192165,
+       "gradient": 323734.4052847807,
+       "central": 323734.3794039368,
+       "uncertainty": 0.006307049130555242,
+       "complex_step": 323734.40528482595
+      },
+      "stability_cal": {
+       "value": 3.1383419688973224,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      },
+      "landing_distance_m": {
+       "value": 626.5409740967261,
+       "gradient": 1203841.5733765673,
+       "central": 1203840.040713206,
+       "uncertainty": 2.4861240775790066,
+       "complex_step": 1203841.5733646955
+      },
+      "total_impulse_Ns": {
+       "value": 1066.2323573931478,
+       "gradient": 821209.5648397227,
+       "central": 821208.5373285422,
+       "uncertainty": 0.22638336766976863,
+       "complex_step": 821209.5648347168
+      }
+     }
+    },
+    {
+     "project": "knsb-dual-deploy",
+     "input": "Grain segments 1, 2, 3, 4|segments.0.core_diameter_m",
+     "size": 0.019,
+     "outputs": {
+      "apogee_m": {
+       "value": 1664.605197369507,
+       "gradient": -30320.237548480563,
+       "central": -30320.232901048214,
+       "uncertainty": 0.0007539232392446138,
+       "complex_step": -30320.237548502875
+      },
+      "max_mach": {
+       "value": 0.8893440580750693,
+       "gradient": -15.284548661256606,
+       "central": -15.284545716806452,
+       "uncertainty": 4.689231456467269e-07,
+       "complex_step": -15.28454866126787
+      },
+      "rail_exit_speed_m_s": {
+       "value": 40.23718587192165,
+       "gradient": 825.3262287536312,
+       "central": 825.3262977837339,
+       "uncertainty": 1.8978970388161542e-05,
+       "complex_step": 825.3262287535806
+      },
+      "stability_cal": {
+       "value": 3.1383419688973224,
+       "gradient": 20.63204797893468,
+       "central": 20.632047999893494,
+       "uncertainty": 0.0,
+       "complex_step": 20.632047978934665
+      },
+      "landing_distance_m": {
+       "value": 626.5409740967261,
+       "gradient": -11258.821895807901,
+       "central": -11258.819896690848,
+       "uncertainty": 5.7591358199715614e-05,
+       "complex_step": -11258.821896007175
+      },
+      "total_impulse_Ns": {
+       "value": 1066.2323573931478,
+       "gradient": -24501.589664927247,
+       "central": -24501.585887480218,
+       "uncertainty": 1.1967036698479205e-05,
+       "complex_step": -24501.589664934414
+      }
+     }
+    },
+    {
+     "project": "knsb-dual-deploy",
+     "input": "Solid motor|nozzle.efficiency",
+     "size": 1.0,
+     "outputs": {
+      "apogee_m": {
+       "value": 1664.605197369507,
+       "gradient": 1485.575178421206,
+       "central": 1485.575176502607,
+       "uncertainty": 2.2737367544323206e-07,
+       "complex_step": 1485.5751784215026
+      },
+      "max_mach": {
+       "value": 0.8893440580750693,
+       "gradient": 0.9122847862748247,
+       "central": 0.9122847862558237,
+       "uncertainty": 0.0,
+       "complex_step": 0.912284786274651
+      },
+      "rail_exit_speed_m_s": {
+       "value": 40.23718587192165,
+       "gradient": 21.0686739030168,
+       "central": 21.068673710544772,
+       "uncertainty": 0.0,
+       "complex_step": 21.068673903017554
+      },
+      "stability_cal": {
+       "value": 3.1383419688973224,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      },
+      "landing_distance_m": {
+       "value": 626.5409740967261,
+       "gradient": 705.3508812744019,
+       "central": 705.3508797412178,
+       "uncertainty": 6.252776074688882e-07,
+       "complex_step": 705.3508812829177
+      },
+      "total_impulse_Ns": {
+       "value": 1066.2323573931478,
+       "gradient": 1125.6880680249146,
+       "central": 1125.68806798663,
+       "uncertainty": 5.6843418860808015e-08,
+       "complex_step": 1125.6880680245758
+      }
+     }
+    }
+   ]
+  },
+  "gradients:knsb-dual-deploy 2": {
+   "rows": [
+    {
+     "project": "knsb-dual-deploy",
+     "input": "Fins|span_m",
+     "size": 0.11,
+     "outputs": {
+      "apogee_m": {
+       "value": 1664.605197369507,
+       "gradient": -4030.767772737674,
+       "central": -4030.76777160591,
+       "uncertainty": 1.6536264411115553e-06,
+       "complex_step": -4030.7677727376713
+      },
+      "max_mach": {
+       "value": 0.8893440580750693,
+       "gradient": -0.7811489394031019,
+       "central": -0.7811489392459883,
+       "uncertainty": 8.074430013493838e-12,
+       "complex_step": -0.7811489394031017
+      },
+      "rail_exit_speed_m_s": {
+       "value": 40.23718587192165,
+       "gradient": -13.429727174833916,
+       "central": -13.429727116364244,
+       "uncertainty": 8.37471496595299e-08,
+       "complex_step": -13.429727174833912
+      },
+      "stability_cal": {
+       "value": 3.1383419688973224,
+       "gradient": 27.47787436610153,
+       "central": 27.477874367708534,
+       "uncertainty": 7.492996445535027e-09,
+       "complex_step": 27.4778743661015
+      },
+      "landing_distance_m": {
+       "value": 626.5409740967261,
+       "gradient": -2423.72073528998,
+       "central": -2423.720735268117,
+       "uncertainty": 2.0174243218207266e-06,
+       "complex_step": -2423.720735300321
+      },
+      "total_impulse_Ns": {
+       "value": 1066.2323573931478,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      }
+     }
+    },
+    {
+     "project": "knsb-dual-deploy",
+     "input": "Solid motor|propellant.burn_rate.ranges.0.n",
+     "size": 0.319,
+     "outputs": {
+      "apogee_m": {
+       "value": 1664.605197369507,
+       "gradient": 958.6886189957579,
+       "central": 958.7012696771742,
+       "uncertainty": 0.03739904937458505,
+       "complex_step": 958.6886189904544
+      },
+      "max_mach": {
+       "value": 0.8893440580750693,
+       "gradient": 2.323469606147085,
+       "central": 2.323478068599859,
+       "uncertainty": 2.5032570930783038e-05,
+       "complex_step": 2.3234696061410705
+      },
+      "rail_exit_speed_m_s": {
+       "value": 40.23718587192165,
+       "gradient": 513.8519252884556,
+       "central": 513.8522861439241,
+       "uncertainty": 0.0010686122833476475,
+       "complex_step": 513.8519252885476
+      },
+      "stability_cal": {
+       "value": 3.1383419688973224,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      },
+      "landing_distance_m": {
+       "value": 626.5409740967261,
+       "gradient": 1916.0088140141115,
+       "central": 1916.015363744163,
+       "uncertainty": 0.019377903670374508,
+       "complex_step": 1916.0088139740144
+      },
+      "total_impulse_Ns": {
+       "value": 1066.2323573931478,
+       "gradient": 1309.1424388294574,
+       "central": 1309.1432901858989,
+       "uncertainty": 0.002113363472517449,
+       "complex_step": 1309.1424388234109
+      }
+     }
+    },
+    {
+     "project": "knsb-dual-deploy",
+     "input": "Solid motor|nozzle.throat_diameter_m",
+     "size": 0.0118,
+     "outputs": {
+      "apogee_m": {
+       "value": 1664.605197369507,
+       "gradient": -29039.006826616573,
+       "central": -29038.975695022014,
+       "uncertainty": 0.04806159236977692,
+       "complex_step": -29039.006826606783
+      },
+      "max_mach": {
+       "value": 0.8893440580750693,
+       "gradient": -22.97375534451784,
+       "central": -22.97373580920881,
+       "uncertainty": 2.9707874578122073e-05,
+       "complex_step": -22.973755344496556
+      },
+      "rail_exit_speed_m_s": {
+       "value": 40.23718587192165,
+       "gradient": -2065.995101743698,
+       "central": -2065.9945899445484,
+       "uncertainty": 0.0007368117417172471,
+       "complex_step": -2065.9951017449857
+      },
+      "stability_cal": {
+       "value": 3.1383419688973224,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      },
+      "landing_distance_m": {
+       "value": 626.5409740967261,
+       "gradient": -18604.098251603704,
+       "central": -18604.08327339405,
+       "uncertainty": 0.02284936834621476,
+       "complex_step": -18604.09825159415
+      },
+      "total_impulse_Ns": {
+       "value": 1066.2323573931478,
+       "gradient": -23832.238059164763,
+       "central": -23832.23156869971,
+       "uncertainty": 0.010068029274407309,
+       "complex_step": -23832.238059140665
+      }
+     }
+    },
+    {
+     "project": "knsb-dual-deploy",
+     "input": "Solid motor|hardware.dry_mass_kg",
+     "size": 0.65,
+     "outputs": {
+      "apogee_m": {
+       "value": 1664.605197369507,
+       "gradient": -115.18088045770567,
+       "central": -115.18088084672993,
+       "uncertainty": 0.0,
+       "complex_step": -115.18088045770557
+      },
+      "max_mach": {
+       "value": 0.8893440580750693,
+       "gradient": -0.2513094282551388,
+       "central": -0.2513094282461039,
+       "uncertainty": 0.0,
+       "complex_step": -0.2513094282551388
+      },
+      "rail_exit_speed_m_s": {
+       "value": 40.23718587192165,
+       "gradient": -5.511404523463136,
+       "central": -5.5114041890975,
+       "uncertainty": 0.0,
+       "complex_step": -5.51140452346313
+      },
+      "stability_cal": {
+       "value": 3.1383419688973224,
+       "gradient": -1.1734513643745537,
+       "central": -1.1734513649663825,
+       "uncertainty": 0.0,
+       "complex_step": -1.173451364374554
+      },
+      "landing_distance_m": {
+       "value": 626.5409740967261,
+       "gradient": -164.81336935758932,
+       "central": -164.81336875638308,
+       "uncertainty": 0.0,
+       "complex_step": -164.81336935836296
+      },
+      "total_impulse_Ns": {
+       "value": 1066.2323573931478,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      }
+     }
+    },
+    {
+     "project": "knsb-dual-deploy",
+     "input": "Rail|rail.inclination_deg",
+     "size": 88.0,
+     "outputs": {
+      "apogee_m": {
+       "value": 1664.605197369507,
+       "gradient": 1.6601599478645108,
+       "central": 1.6601599510812033,
+       "uncertainty": 2.149714850574469e-09,
+       "complex_step": 1.6601599478645106
+      },
+      "max_mach": {
+       "value": 0.8893440580750693,
+       "gradient": -9.092123511937157e-07,
+       "central": -9.09212422522449e-07,
+       "uncertainty": 1.4634758049951989e-13,
+       "complex_step": -9.092123511935696e-07
+      },
+      "rail_exit_speed_m_s": {
+       "value": 40.23718587192165,
+       "gradient": -0.00034569161362472397,
+       "central": -0.00034569158929348924,
+       "uncertainty": 1.3266155849626232e-10,
+       "complex_step": -0.0003456916136247188
+      },
+      "stability_cal": {
+       "value": 3.1383419688973224,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      },
+      "landing_distance_m": {
+       "value": 626.5409740967261,
+       "gradient": -20.280540893390445,
+       "central": -20.280540898966137,
+       "uncertainty": 2.5961938376894977e-08,
+       "complex_step": -20.280540893141232
+      },
+      "total_impulse_Ns": {
+       "value": 1066.2323573931478,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      }
+     }
+    }
+   ]
+  },
+  "api:said": {
+   "features": {
+    "no_rocket_said": true,
+    "no_motor_said": true,
+    "quick_mode_said": true,
+    "variables_listed": true,
+    "bad_bounds_refused": true,
+    "unknown_variable_refused": true,
+    "no_variable_refused": true,
+    "engine_no_engine_said": true,
+    "engine_solid": true,
+    "engine_without_rocket_apogee_refused": true,
+    "old_project_without_opt": true
+   },
+   "apply": [],
+   "wrong": {}
+  },
+  "gradients:knsb-dual-deploy 3": {
+   "rows": [
+    {
+     "project": "knsb-dual-deploy",
+     "input": "Nose cone|length_m",
+     "size": 0.38,
+     "outputs": {
+      "apogee_m": {
+       "value": 1664.605197369507,
+       "gradient": -146.43219224542614,
+       "central": -146.43219244470328,
+       "uncertainty": 1.531780640107172e-07,
+       "complex_step": -146.432192245425
+      },
+      "max_mach": {
+       "value": 0.8893440580750693,
+       "gradient": -0.11675245266168686,
+       "central": -0.11675245416068049,
+       "uncertainty": 1.4958793925767822e-10,
+       "complex_step": -0.11675245266168655
+      },
+      "rail_exit_speed_m_s": {
+       "value": 40.23718587192165,
+       "gradient": -2.4967046824641104,
+       "central": -2.496704690158642,
+       "uncertainty": 2.223250783472963e-08,
+       "complex_step": -2.4967046824641006
+      },
+      "stability_cal": {
+       "value": 3.1383419688973224,
+       "gradient": 0.7686440424916489,
+       "central": 0.7686440427864669,
+       "uncertainty": 2.8982660715826114e-10,
+       "complex_step": 0.7686440424916502
+      },
+      "landing_distance_m": {
+       "value": 626.5409740967261,
+       "gradient": -108.19231544257123,
+       "central": -108.19231619710702,
+       "uncertainty": 9.74116687757487e-07,
+       "complex_step": -108.19231544365098
+      },
+      "total_impulse_Ns": {
+       "value": 1066.2323573931478,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      }
+     }
+    },
+    {
+     "project": "knsb-dual-deploy",
+     "input": "Shock cords|mass_kg",
+     "size": 0.15,
+     "outputs": {
+      "apogee_m": {
+       "value": 1664.605197369507,
+       "gradient": -116.15531167351254,
+       "central": -116.15531150406848,
+       "uncertainty": 7.275957614183426e-08,
+       "complex_step": -116.15531167351213
+      },
+      "max_mach": {
+       "value": 0.8893440580750693,
+       "gradient": -0.25127304462018996,
+       "central": -0.2512730446054453,
+       "uncertainty": 3.108624468950438e-11,
+       "complex_step": -0.25127304462018996
+      },
+      "rail_exit_speed_m_s": {
+       "value": 40.23718587192165,
+       "gradient": -5.511404523463136,
+       "central": -5.511404526146181,
+       "uncertainty": 2.6053292856431653e-10,
+       "complex_step": -5.51140452346313
+      },
+      "stability_cal": {
+       "value": 3.1383419688973224,
+       "gradient": 0.6368943748248931,
+       "central": 0.6368943745845476,
+       "uncertainty": 4.7369552724774167e-11,
+       "complex_step": 0.6368943748248924
+      },
+      "landing_distance_m": {
+       "value": 626.5409740967261,
+       "gradient": -183.2928282443932,
+       "central": -183.29282833292385,
+       "uncertainty": 1.1975015468124184e-07,
+       "complex_step": -183.2928282445829
+      },
+      "total_impulse_Ns": {
+       "value": 1066.2323573931478,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      }
+     }
+    },
+    {
+     "project": "knsb-dual-deploy",
+     "input": "Grain segments 1, 2, 3, 4|segments.0.outer_diameter_m",
+     "size": 0.044,
+     "outputs": {
+      "apogee_m": {
+       "value": 1664.605197369507,
+       "gradient": 73679.16783019375,
+       "central": 73679.17009498178,
+       "uncertainty": 0.000702791367075406,
+       "complex_step": 73679.16783021968
+      },
+      "max_mach": {
+       "value": 0.8893440580750693,
+       "gradient": 42.46849837072835,
+       "central": 42.468499711850235,
+       "uncertainty": 1.0055088068838813e-06,
+       "complex_step": 42.46849837073023
+      },
+      "rail_exit_speed_m_s": {
+       "value": 40.23718587192165,
+       "gradient": 352.6718574057228,
+       "central": 352.67187982089933,
+       "uncertainty": 1.0415910594474553e-05,
+       "complex_step": 352.67185740574655
+      },
+      "stability_cal": {
+       "value": 3.1383419688973224,
+       "gradient": -47.77947953016448,
+       "central": -47.77947953065793,
+       "uncertainty": 0.0,
+       "complex_step": -47.77947953016449
+      },
+      "landing_distance_m": {
+       "value": 626.5409740967261,
+       "gradient": 33371.47548738429,
+       "central": 33371.4765203426,
+       "uncertainty": 0.00029971984622534364,
+       "complex_step": 33371.475487706084
+      },
+      "total_impulse_Ns": {
+       "value": 1066.2323573931478,
+       "gradient": 60931.09748325493,
+       "central": 60931.09781927938,
+       "uncertainty": 0.0008448999069514684,
+       "complex_step": 60931.0974832454
+      }
+     }
+    },
+    {
+     "project": "knsb-dual-deploy",
+     "input": "Solid motor|nozzle.exit_diameter_m",
+     "size": 0.03,
+     "outputs": {
+      "apogee_m": {
+       "value": 1664.605197369507,
+       "gradient": 5070.01900996622,
+       "central": 5070.014420501442,
+       "uncertainty": 0.0014722445484949276,
+       "complex_step": 5070.019009965604
+      },
+      "max_mach": {
+       "value": 0.8893440580750693,
+       "gradient": 3.1855797811946887,
+       "central": 3.1855769684156305,
+       "uncertainty": 9.071447295561086e-07,
+       "complex_step": 3.185579781193182
+      },
+      "rail_exit_speed_m_s": {
+       "value": 40.23718587192165,
+       "gradient": 69.76709512874244,
+       "central": 69.76702853952096,
+       "uncertainty": 3.564556057256141e-05,
+       "complex_step": 69.76709512881312
+      },
+      "stability_cal": {
+       "value": 3.1383419688973224,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      },
+      "landing_distance_m": {
+       "value": 626.5409740967261,
+       "gradient": 2411.659692007005,
+       "central": 2411.6575085978793,
+       "uncertainty": 0.0007209640289147501,
+       "complex_step": 2411.6596920361926
+      },
+      "total_impulse_Ns": {
+       "value": 1066.2323573931478,
+       "gradient": 3861.357719490116,
+       "central": 3861.3542528764815,
+       "uncertainty": 0.0011273944737695274,
+       "complex_step": 3861.35771948777
+      }
+     }
+    },
+    {
+     "project": "knsb-dual-deploy",
+     "input": "Wind level 1|wind.levels.0.speed_m_s",
+     "size": 3.0,
+     "outputs": {
+      "apogee_m": {
+       "value": 1664.605197369507,
+       "gradient": -1.289102357504727,
+       "central": -1.2891023595026734,
+       "uncertainty": 8.337033285954476e-10,
+       "complex_step": -1.2891023575047251
+      },
+      "max_mach": {
+       "value": 0.8893440580750693,
+       "gradient": 7.081524106237584e-05,
+       "central": 7.081524096748855e-05,
+       "uncertainty": 8.789265159864917e-14,
+       "complex_step": 7.081524106237642e-05
+      },
+      "rail_exit_speed_m_s": {
+       "value": 40.23718587192165,
+       "gradient": -0.00015729921491234672,
+       "central": -0.00015729911121790488,
+       "uncertainty": 1.3174646559788693e-10,
+       "complex_step": -0.00015729921491234664
+      },
+      "stability_cal": {
+       "value": 3.1383419688973224,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      },
+      "landing_distance_m": {
+       "value": 626.5409740967261,
+       "gradient": 4.750245500837449,
+       "central": 4.750245501933629,
+       "uncertainty": 1.2012908889857954e-08,
+       "complex_step": 4.750245502900257
+      },
+      "total_impulse_Ns": {
+       "value": 1066.2323573931478,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      }
+     }
+    }
+   ]
+  },
+  "gradients:l3-generic-m 0": {
+   "rows": [
+    {
+     "project": "l3-generic-m",
+     "input": "Nose cone|length_m",
+     "size": 0.76,
+     "outputs": {
+      "apogee_m": {
+       "value": 2741.780552300372,
+       "gradient": -78.9607849702313,
+       "central": -78.96078733258611,
+       "uncertainty": 2.2498026908124302e-07,
+       "complex_step": -78.96078497023352
+      },
+      "max_mach": {
+       "value": 0.987191247364058,
+       "gradient": -0.057190090827191196,
+       "central": -0.0571900909600225,
+       "uncertainty": 1.1686557971346545e-10,
+       "complex_step": -0.05719009082719209
+      },
+      "rail_exit_speed_m_s": {
+       "value": 22.896926200917072,
+       "gradient": -0.8879147283948682,
+       "central": -0.8879147243608767,
+       "uncertainty": 6.100383531659759e-10,
+       "complex_step": -0.8879147283948794
+      },
+      "stability_cal": {
+       "value": 1.955006900061299,
+       "gradient": 0.42592774385633786,
+       "central": 0.42592774418069795,
+       "uncertainty": 9.349243601519674e-12,
+       "complex_step": 0.42592774385633947
+      },
+      "landing_distance_m": {
+       "value": 873.0471861021966,
+       "gradient": -74.0809662101968,
+       "central": -74.0809667724151,
+       "uncertainty": 1.0530990834922704e-07,
+       "complex_step": -74.08096621113047
+      },
+      "total_impulse_Ns": {
+       "value": 7547.9568268,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      }
+     }
+    },
+    {
+     "project": "l3-generic-m",
+     "input": "Main parachute|diameter_m",
+     "size": 3.0,
+     "outputs": {
+      "apogee_m": {
+       "value": 2741.780552300372,
+       "gradient": -11.972673519732991,
+       "central": -11.972674207451442,
+       "uncertainty": 4.1230425296134854e-08,
+       "complex_step": -11.972673519733013
+      },
+      "max_mach": {
+       "value": 0.987191247364058,
+       "gradient": -0.013059637546984344,
+       "central": -0.013059637543240873,
+       "uncertainty": 4.736950415251684e-12,
+       "complex_step": -0.013059637546984363
+      },
+      "rail_exit_speed_m_s": {
+       "value": 22.896926200917072,
+       "gradient": -0.19292785238857357,
+       "central": -0.19292785211177943,
+       "uncertainty": 7.200166296517096e-10,
+       "complex_step": -0.1929278523885733
+      },
+      "stability_cal": {
+       "value": 1.955006900061299,
+       "gradient": 0.11695318142487551,
+       "central": 0.11695318140662417,
+       "uncertainty": 0.0,
+       "complex_step": 0.11695318142487543
+      },
+      "landing_distance_m": {
+       "value": 873.0471861021966,
+       "gradient": 26.97334919428389,
+       "central": 26.973349110145744,
+       "uncertainty": 5.94203228843071e-08,
+       "complex_step": 26.97334919891956
+      },
+      "total_impulse_Ns": {
+       "value": 7547.9568268,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      }
+     }
+    },
+    {
+     "project": "l3-generic-m",
+     "input": "Booster|thickness_m",
+     "size": 0.0025,
+     "outputs": {
+      "apogee_m": {
+       "value": 2741.780552300372,
+       "gradient": -41336.5667661262,
+       "central": -41336.56923077069,
+       "uncertainty": 0.00033032847568392754,
+       "complex_step": -41336.566766126365
+      },
+      "max_mach": {
+       "value": 0.987191247364058,
+       "gradient": -46.770103418111546,
+       "central": -46.77010350633281,
+       "uncertainty": 1.1510792319313623e-07,
+       "complex_step": -46.770103418111596
+      },
+      "rail_exit_speed_m_s": {
+       "value": 22.896926200917072,
+       "gradient": -690.3784020916155,
+       "central": -690.3781555593014,
+       "uncertainty": 1.4551915228366852e-06,
+       "complex_step": -690.378402091617
+      },
+      "stability_cal": {
+       "value": 1.955006900061299,
+       "gradient": -62.2281194312282,
+       "central": -62.22811942677708,
+       "uncertainty": 1.7763568394002505e-08,
+       "complex_step": -62.22811943122838
+      },
+      "landing_distance_m": {
+       "value": 873.0471861021966,
+       "gradient": -63604.67154825875,
+       "central": -63604.67229242203,
+       "uncertainty": 4.9476511776447296e-05,
+       "complex_step": -63604.671548634535
+      },
+      "total_impulse_Ns": {
+       "value": 7547.9568268,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      }
+     }
+    },
+    {
+     "project": "l3-generic-m",
+     "input": "Motor mount|material.density",
+     "size": 1905.0,
+     "outputs": {
+      "apogee_m": {
+       "value": 2741.780552300372,
+       "gradient": -0.014140341833695879,
+       "central": -0.014140342690005992,
+       "uncertainty": 1.0551093505839493e-10,
+       "complex_step": -0.014140341833695854
+      },
+      "max_mach": {
+       "value": 0.987191247364058,
+       "gradient": -1.6170936960679764e-05,
+       "central": -1.617093695531629e-05,
+       "uncertainty": 9.324707889515893e-15,
+       "complex_step": -1.617093696067976e-05
+      },
+      "rail_exit_speed_m_s": {
+       "value": 22.896926200917072,
+       "gradient": -0.00023864023532392582,
+       "central": -0.00023864023647375112,
+       "uncertainty": 1.0033385526488775e-12,
+       "complex_step": -0.00023864023532392577
+      },
+      "stability_cal": {
+       "value": 1.955006900061299,
+       "gradient": -4.8331659104549823e-05,
+       "central": -4.833165909671482e-05,
+       "uncertainty": 9.557824909127433e-15,
+       "complex_step": -4.8331659104549864e-05
+      },
+      "landing_distance_m": {
+       "value": 873.0471861021966,
+       "gradient": -0.020697344692370806,
+       "central": -0.020697344938182184,
+       "uncertainty": 3.4613319155329947e-12,
+       "complex_step": -0.020697344692457532
+      },
+      "total_impulse_Ns": {
+       "value": 7547.9568268,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      }
+     }
+    },
+    {
+     "project": "l3-generic-m",
+     "input": "Fins|material.density",
+     "size": 1800.0,
+     "outputs": {
+      "apogee_m": {
+       "value": 2741.780552300372,
+       "gradient": -0.03183798153549673,
+       "central": -0.03183798360017439,
+       "uncertainty": 2.0210993989522308e-10,
+       "complex_step": -0.031837981535496704
+      },
+      "max_mach": {
+       "value": 0.987191247364058,
+       "gradient": -3.70429553639506e-05,
+       "central": -3.7042955367796696e-05,
+       "uncertainty": 7.894923050814212e-15,
+       "complex_step": -3.704295536395061e-05
+      },
+      "rail_exit_speed_m_s": {
+       "value": 22.896926200917072,
+       "gradient": -0.0005464281791819351,
+       "central": -0.0005464281808700535,
+       "uncertainty": 2.2500512737722023e-13,
+       "complex_step": -0.0005464281791819362
+      },
+      "stability_cal": {
+       "value": 1.955006900061299,
+       "gradient": -0.00018697709239319852,
+       "central": -0.00018697709238482376,
+       "uncertainty": 9.868679224506183e-16,
+       "complex_step": -0.00018697709239319833
+      },
+      "landing_distance_m": {
+       "value": 873.0471861021966,
+       "gradient": -0.04267362110283263,
+       "central": -0.042673620951568916,
+       "uncertainty": 8.08439426513985e-12,
+       "complex_step": -0.042673621103165575
+      },
+      "total_impulse_Ns": {
+       "value": 7547.9568268,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      }
+     }
+    },
+    {
+     "project": "l3-generic-m",
+     "input": "Fins|sweep_m",
+     "size": 0.26,
+     "outputs": {
+      "apogee_m": {
+       "value": 2741.780552300372,
+       "gradient": 713.4147091243559,
+       "central": 713.414710312813,
+       "uncertainty": 1.3292615221871529e-06,
+       "complex_step": 713.4147091243558
+      },
+      "max_mach": {
+       "value": 0.987191247364058,
+       "gradient": 0.07079026820595619,
+       "central": 0.07079026818410318,
+       "uncertainty": 1.708035102243599e-11,
+       "complex_step": 0.07079026820595621
+      },
+      "rail_exit_speed_m_s": {
+       "value": 22.896926200917072,
+       "gradient": 0.006504394007257518,
+       "central": 0.006504394670733185,
+       "uncertainty": 3.0061423489380346e-10,
+       "complex_step": 0.006504394007257518
+      },
+      "stability_cal": {
+       "value": 1.955006900061299,
+       "gradient": 1.275740135408325,
+       "central": 1.2757401355346385,
+       "uncertainty": 6.080604908476062e-10,
+       "complex_step": 1.275740135408326
+      },
+      "landing_distance_m": {
+       "value": 873.0471861021966,
+       "gradient": 211.33383120186375,
+       "central": 211.3338316541138,
+       "uncertainty": 2.3786785163792956e-07,
+       "complex_step": 211.33383120755272
+      },
+      "total_impulse_Ns": {
+       "value": 7547.9568268,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      }
+     }
+    },
+    {
+     "project": "l3-generic-m",
+     "input": "GEN-M|total_mass_kg",
+     "size": 9.8091,
+     "outputs": {
+      "apogee_m": {
+       "value": 2741.780552300372,
+       "gradient": -36.09002145813664,
+       "central": -36.09002221592671,
+       "uncertainty": 2.3736184573408536e-08,
+       "complex_step": -36.09002145813687
+      },
+      "max_mach": {
+       "value": 0.987191247364058,
+       "gradient": -0.041410001497798436,
+       "central": -0.041410001545911304,
+       "uncertainty": 1.738489907587848e-11,
+       "complex_step": -0.04141000149779852
+      },
+      "rail_exit_speed_m_s": {
+       "value": 22.896926200917072,
+       "gradient": -0.6110531615471633,
+       "central": -0.6110531626733089,
+       "uncertainty": 5.679068326713832e-10,
+       "complex_step": -0.611053161547164
+      },
+      "stability_cal": {
+       "value": 1.955006900061299,
+       "gradient": -0.14207039944645708,
+       "central": -0.14207039946993583,
+       "uncertainty": 1.8833629100711846e-11,
+       "complex_step": -0.1420703994464571
+      },
+      "landing_distance_m": {
+       "value": 873.0471861021966,
+       "gradient": -51.97486367896655,
+       "central": -51.9748643423797,
+       "uncertainty": 1.9656532401768345e-08,
+       "complex_step": -51.9748636792183
+      },
+      "total_impulse_Ns": {
+       "value": 7547.9568268,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      }
+     }
+    },
+    {
+     "project": "l3-generic-m",
+     "input": "Wind level 2|wind.levels.1.from_deg",
+     "size": 260.0,
+     "outputs": {
+      "apogee_m": {
+       "value": 2741.780552300372,
+       "gradient": -0.09664968421124637,
+       "central": -0.0966496838373132,
+       "uncertainty": 8.255413436186743e-10,
+       "complex_step": -0.0966496842112465
+      },
+      "max_mach": {
+       "value": 0.987191247364058,
+       "gradient": 1.0225092373539388e-05,
+       "central": 1.0225092622179614e-05,
+       "uncertainty": 1.912999669290887e-13,
+       "complex_step": 1.0225092373539408e-05
+      },
+      "rail_exit_speed_m_s": {
+       "value": 22.896926200917072,
+       "gradient": -3.8149285974245234e-08,
+       "central": -3.8147563740354734e-08,
+       "uncertainty": 3.4673119076703985e-13,
+       "complex_step": -3.814928597424525e-08
+      },
+      "stability_cal": {
+       "value": 1.955006900061299,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      },
+      "landing_distance_m": {
+       "value": 873.0471861021966,
+       "gradient": -1.6968836109475318,
+       "central": -1.6968836111258356,
+       "uncertainty": 8.53525694566315e-10,
+       "complex_step": -1.696883611011483
+      },
+      "total_impulse_Ns": {
+       "value": 7547.9568268,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      }
+     }
+    },
+    {
+     "project": "l3-generic-m",
+     "input": "|drag_scale",
+     "size": 1.0,
+     "outputs": {
+      "apogee_m": {
+       "value": 2741.780552300372,
+       "gradient": -1372.0021124328657,
+       "central": -1372.0021174522117,
+       "uncertainty": 3.5070115700364113e-06,
+       "complex_step": -1372.002112432865
+      },
+      "max_mach": {
+       "value": 0.987191247364058,
+       "gradient": -0.12396840134287335,
+       "central": -0.12396840136119636,
+       "uncertainty": 8.881784197001252e-13,
+       "complex_step": -0.12396840134287333
+      },
+      "rail_exit_speed_m_s": {
+       "value": 22.896926200917072,
+       "gradient": -0.011615557293852594,
+       "central": -0.011615558392463754,
+       "uncertainty": 5.506706202140776e-10,
+       "complex_step": -0.011615557293852595
+      },
+      "stability_cal": {
+       "value": 1.955006900061299,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      },
+      "landing_distance_m": {
+       "value": 873.0471861021966,
+       "gradient": -419.993587526551,
+       "central": -419.99358747852966,
+       "uncertainty": 1.2514647096395493e-06,
+       "complex_step": -419.99358753704956
+      },
+      "total_impulse_Ns": {
+       "value": 7547.9568268,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      }
+     }
+    },
+    {
+     "project": "l3-generic-m",
+     "input": "|chute_cd",
+     "size": 1.0,
+     "outputs": {
+      "apogee_m": {
+       "value": 2741.780552300372,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      },
+      "max_mach": {
+       "value": 0.987191247364058,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      },
+      "rail_exit_speed_m_s": {
+       "value": 22.896926200917072,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      },
+      "stability_cal": {
+       "value": 1.955006900061299,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      },
+      "landing_distance_m": {
+       "value": 873.0471861021966,
+       "gradient": 496.28960159649984,
+       "central": 496.2896016877494,
+       "uncertainty": 8.003553375601768e-08,
+       "complex_step": 496.2896016021197
+      },
+      "total_impulse_Ns": {
+       "value": 7547.9568268,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      }
+     }
+    }
+   ]
+  },
+  "api:goals": {
+   "features": {
+    "solid_motor_variables": true,
+    "chamber_pressure_constraint": true,
+    "impossible_constraint_said": true,
+    "failed_points_survived": true
+   },
+   "apply": [],
+   "wrong": {}
+  },
+  "gradients:l3-generic-m 1": {
+   "rows": [
+    {
+     "project": "l3-generic-m",
+     "input": "Payload / main bay|length_m",
+     "size": 0.9,
+     "outputs": {
+      "apogee_m": {
+       "value": 2741.780552300372,
+       "gradient": -233.09777043037516,
+       "central": -233.09777586190546,
+       "uncertainty": 8.811993268409424e-07,
+       "complex_step": -233.09777043037508
+      },
+      "max_mach": {
+       "value": 0.987191247364058,
+       "gradient": -0.1060648201127603,
+       "central": -0.10606482021557893,
+       "uncertainty": 8.684410135462173e-11,
+       "complex_step": -0.10606482011276032
+      },
+      "rail_exit_speed_m_s": {
+       "value": 22.896926200917072,
+       "gradient": -1.351173442003955,
+       "central": -1.351173439761371,
+       "uncertainty": 1.6816177339507021e-09,
+       "complex_step": -1.3511734420039547
+      },
+      "stability_cal": {
+       "value": 1.955006900061299,
+       "gradient": 1.0866370609675233,
+       "central": 1.086637060881104,
+       "uncertainty": 1.57898139008239e-11,
+       "complex_step": 1.0866370609675227
+      },
+      "landing_distance_m": {
+       "value": 873.0471861021966,
+       "gradient": -140.07152795488074,
+       "central": -140.07152974954806,
+       "uncertainty": 4.052304234392068e-07,
+       "complex_step": -140.07152795725463
+      },
+      "total_impulse_Ns": {
+       "value": 7547.9568268,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      }
+     }
+    },
+    {
+     "project": "l3-generic-m",
+     "input": "Nose cone + Payload / main bay + Booster|outer_radius_m",
+     "size": 0.0785,
+     "outputs": {
+      "apogee_m": {
+       "value": 2741.780552300372,
+       "gradient": -21981.329965867037,
+       "central": -21981.330188050582,
+       "uncertainty": 2.187421705457382e-05,
+       "complex_step": -21981.329965866953
+      },
+      "max_mach": {
+       "value": 0.987191247364058,
+       "gradient": -5.276021552841702,
+       "central": -5.2760215508813095,
+       "uncertainty": 1.8103030186011893e-10,
+       "complex_step": -5.276021552841705
+      },
+      "rail_exit_speed_m_s": {
+       "value": 22.896926200917072,
+       "gradient": -47.59820688342778,
+       "central": -47.598207025646175,
+       "uncertainty": 2.416750533029699e-08,
+       "complex_step": -47.598206883427835
+      },
+      "stability_cal": {
+       "value": 1.955006900061299,
+       "gradient": -52.24084374238923,
+       "central": -52.24084371391678,
+       "uncertainty": 7.241197863550042e-09,
+       "complex_step": -52.24084374238925
+      },
+      "landing_distance_m": {
+       "value": 873.0471861021966,
+       "gradient": -9016.553005568516,
+       "central": -9016.552999330934,
+       "uncertainty": 1.4829984138486907e-06,
+       "complex_step": -9016.55300577918
+      },
+      "total_impulse_Ns": {
+       "value": 7547.9568268,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      }
+     }
+    },
+    {
+     "project": "l3-generic-m",
+     "input": "Avionics bay|mass_kg",
+     "size": 1.2,
+     "outputs": {
+      "apogee_m": {
+       "value": 2741.780552300372,
+       "gradient": -37.9202808953376,
+       "central": -37.92028330887358,
+       "uncertainty": 1.9402553164127312e-07,
+       "complex_step": -37.9202808953376
+      },
+      "max_mach": {
+       "value": 0.987191247364058,
+       "gradient": -0.04136351433692297,
+       "central": -0.041363514367750064,
+       "uncertainty": 2.146430949645506e-11,
+       "complex_step": -0.04136351433692297
+      },
+      "rail_exit_speed_m_s": {
+       "value": 22.896926200917072,
+       "gradient": -0.6110531615471633,
+       "central": -0.611053161131044,
+       "uncertainty": 1.7082631975640084e-09,
+       "complex_step": -0.611053161547164
+      },
+      "stability_cal": {
+       "value": 1.955006900061299,
+       "gradient": 0.37957852201208436,
+       "central": 0.3795785220243412,
+       "uncertainty": 2.960631739767905e-12,
+       "complex_step": 0.37957852201208414
+      },
+      "landing_distance_m": {
+       "value": 873.0471861021966,
+       "gradient": -67.64412201301512,
+       "central": -67.64412270968023,
+       "uncertainty": 4.168516909430764e-08,
+       "complex_step": -67.64412201281029
+      },
+      "total_impulse_Ns": {
+       "value": 7547.9568268,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      }
+     }
+    },
+    {
+     "project": "l3-generic-m",
+     "input": "Main parachute|deploy.altitude_m",
+     "size": 300.0,
+     "outputs": {
+      "apogee_m": {
+       "value": 2741.780552300372,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      },
+      "max_mach": {
+       "value": 0.987191247364058,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      },
+      "rail_exit_speed_m_s": {
+       "value": 22.896926200917072,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      },
+      "stability_cal": {
+       "value": 1.955006900061299,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      },
+      "landing_distance_m": {
+       "value": 873.0471861021966,
+       "gradient": 0.4622552794088337,
+       "central": 0.4622552794353396,
+       "uncertainty": 1.8947787783218928e-11,
+       "complex_step": 0.4622552794237878
+      },
+      "total_impulse_Ns": {
+       "value": 7547.9568268,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      }
+     }
+    },
+    {
+     "project": "l3-generic-m",
+     "input": "Fins|tip_chord_m",
+     "size": 0.14,
+     "outputs": {
+      "apogee_m": {
+       "value": 2741.780552300372,
+       "gradient": -403.6793189775616,
+       "central": -403.67932518685325,
+       "uncertainty": 5.245835836831247e-07,
+       "complex_step": -403.6793189775612
+      },
+      "max_mach": {
+       "value": 0.987191247364058,
+       "gradient": -0.15036869049224488,
+       "central": -0.15036869047690968,
+       "uncertainty": 1.1419437617732342e-10,
+       "complex_step": -0.1503686904922447
+      },
+      "rail_exit_speed_m_s": {
+       "value": 22.896926200917072,
+       "gradient": -1.8245700586358229,
+       "central": -1.82457005547373,
+       "uncertainty": 4.352074256530614e-09,
+       "complex_step": -1.8245700586358247
+      },
+      "stability_cal": {
+       "value": 1.955006900061299,
+       "gradient": 0.7427295670725681,
+       "central": 0.742729567854943,
+       "uncertainty": 5.202187569608441e-10,
+       "complex_step": 0.7427295670725699
+      },
+      "landing_distance_m": {
+       "value": 873.0471861021966,
+       "gradient": -294.65711895740003,
+       "central": -294.65712186720333,
+       "uncertainty": 8.575235597163555e-07,
+       "complex_step": -294.6571189591133
+      },
+      "total_impulse_Ns": {
+       "value": 7547.9568268,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      }
+     }
+    },
+    {
+     "project": "l3-generic-m",
+     "input": "Fins|span_m",
+     "size": 0.23,
+     "outputs": {
+      "apogee_m": {
+       "value": 2741.780552300372,
+       "gradient": -2880.783617550762,
+       "central": -2880.783648604689,
+       "uncertainty": 1.2274223990971223e-05,
+       "complex_step": -2880.7836175507614
+      },
+      "max_mach": {
+       "value": 0.987191247364058,
+       "gradient": -0.5364837760621386,
+       "central": -0.5364837760354297,
+       "uncertainty": 1.0812606365817601e-10,
+       "complex_step": -0.5364837760621388
+      },
+      "rail_exit_speed_m_s": {
+       "value": 22.896926200917072,
+       "gradient": -4.29992717907263,
+       "central": -4.299927175195436,
+       "uncertainty": 1.2604410848382486e-08,
+       "complex_step": -4.299927179072627
+      },
+      "stability_cal": {
+       "value": 1.955006900061299,
+       "gradient": 10.66832895114347,
+       "central": 10.668328951376916,
+       "uncertainty": 1.2357226353287842e-10,
+       "complex_step": 10.668328951143494
+      },
+      "landing_distance_m": {
+       "value": 873.0471861021966,
+       "gradient": -1993.2928860367074,
+       "central": -1993.292891268578,
+       "uncertainty": 2.8471140467445366e-07,
+       "complex_step": -1993.2928860355682
+      },
+      "total_impulse_Ns": {
+       "value": 7547.9568268,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      }
+     }
+    },
+    {
+     "project": "l3-generic-m",
+     "input": "Launch site|site.elevation_m",
+     "size": 400.0,
+     "outputs": {
+      "apogee_m": {
+       "value": 2741.780552300372,
+       "gradient": 0.1302978364598546,
+       "central": 0.13029783665842842,
+       "uncertainty": 1.77351466845721e-10,
+       "complex_step": 0.13029783645985094
+      },
+      "max_mach": {
+       "value": 0.987191247364058,
+       "gradient": 2.249203789086333e-05,
+       "central": 2.24920378938398e-05,
+       "uncertainty": 3.191891195797325e-15,
+       "complex_step": 2.2492037890863272e-05
+      },
+      "rail_exit_speed_m_s": {
+       "value": 22.896926200917072,
+       "gradient": 1.1250534466041299e-06,
+       "central": 1.125056119377632e-06,
+       "uncertainty": 1.1457501614131615e-12,
+       "complex_step": 1.1250534497515614e-06
+      },
+      "stability_cal": {
+       "value": 1.955006900061299,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      },
+      "landing_distance_m": {
+       "value": 873.0471861021966,
+       "gradient": -0.0056708671279649,
+       "central": -0.005670867071785324,
+       "uncertainty": 5.4001247917767614e-11,
+       "complex_step": -0.005670867127609293
+      },
+      "total_impulse_Ns": {
+       "value": 7547.9568268,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      }
+     }
+    },
+    {
+     "project": "l3-generic-m",
+     "input": "Wind level 3|wind.levels.2.speed_m_s",
+     "size": 10.0,
+     "outputs": {
+      "apogee_m": {
+       "value": 2741.780552300372,
+       "gradient": -0.3737831990614768,
+       "central": -0.37378320048446767,
+       "uncertainty": 1.8189894035458565e-10,
+       "complex_step": -0.37378319906147667
+      },
+      "max_mach": {
+       "value": 0.987191247364058,
+       "gradient": 1.793988028894773e-05,
+       "central": 1.7939880314621348e-05,
+       "uncertainty": 5.551115123125783e-15,
+       "complex_step": 1.7939880288947725e-05
+      },
+      "rail_exit_speed_m_s": {
+       "value": 22.896926200917072,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      },
+      "stability_cal": {
+       "value": 1.955006900061299,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      },
+      "landing_distance_m": {
+       "value": 873.0471861021966,
+       "gradient": 67.04497563351114,
+       "central": 67.04497562568577,
+       "uncertainty": 1.7280399333685637e-09,
+       "complex_step": 67.04497563386961
+      },
+      "total_impulse_Ns": {
+       "value": 7547.9568268,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      }
+     }
+    },
+    {
+     "project": "l3-generic-m",
+     "input": "|wind_speed",
+     "size": 1.0,
+     "outputs": {
+      "apogee_m": {
+       "value": 2741.780552300372,
+       "gradient": -36.714454216429374,
+       "central": -36.71445445434074,
+       "uncertainty": 5.4569682106375694e-09,
+       "complex_step": -36.71445421642927
+      },
+      "max_mach": {
+       "value": 0.987191247364058,
+       "gradient": 0.0016745860597053004,
+       "central": 0.0016745860607070284,
+       "uncertainty": 6.994405055138486e-12,
+       "complex_step": 0.0016745860597053009
+      },
+      "rail_exit_speed_m_s": {
+       "value": 22.896926200917072,
+       "gradient": -0.0007627261511992389,
+       "central": -0.0007627263514109472,
+       "uncertainty": 1.354472090042691e-10,
+       "complex_step": -0.0007627261511992391
+      },
+      "stability_cal": {
+       "value": 1.955006900061299,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      },
+      "landing_distance_m": {
+       "value": 873.0471861021966,
+       "gradient": 758.2037578455967,
+       "central": 758.2037576175935,
+       "uncertainty": 1.0368239600211382e-07,
+       "complex_step": 758.2037578663785
+      },
+      "total_impulse_Ns": {
+       "value": 7547.9568268,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      }
+     }
+    },
+    {
+     "project": "l3-generic-m",
+     "input": "|structure_mass",
+     "size": 0.1,
+     "outputs": {
+      "apogee_m": {
+       "value": 2741.780552300372,
+       "gradient": -37.60065984934423,
+       "central": -37.60066212635138,
+       "uncertainty": 1.77351466845721e-07,
+       "complex_step": -37.60065984934421
+      },
+      "max_mach": {
+       "value": 0.987191247364058,
+       "gradient": -0.041367837030283384,
+       "central": -0.041367837029238075,
+       "uncertainty": 1.1102230246251565e-12,
+       "complex_step": -0.04136783703028334
+      },
+      "rail_exit_speed_m_s": {
+       "value": 22.896926200917072,
+       "gradient": -0.6110531615471633,
+       "central": -0.611053159786934,
+       "uncertainty": 1.5631940186722204e-09,
+       "complex_step": -0.611053161547164
+      },
+      "stability_cal": {
+       "value": 1.955006900061299,
+       "gradient": 0.12602375197963048,
+       "central": 0.12602375199843863,
+       "uncertainty": 2.6645352591003757e-11,
+       "complex_step": 0.1260237519796304
+      },
+      "landing_distance_m": {
+       "value": 873.0471861021966,
+       "gradient": -65.13693522705148,
+       "central": -65.13693586157387,
+       "uncertainty": 4.433786671143025e-08,
+       "complex_step": -65.13693522692776
+      },
+      "total_impulse_Ns": {
+       "value": 7547.9568268,
+       "gradient": 0.0,
+       "central": 0.0,
+       "uncertainty": 0.0,
+       "complex_step": 0.0
+      }
+     }
+    }
+   ]
+  },
+  "api:rocket": {
+   "features": {
+    "run_derivative_free": true,
+    "result_before_after": true,
+    "six_dof_check": true,
+    "active_limits_named": true,
+    "apply_gives_the_shown_numbers": true,
+    "apply_one_undo": true,
+    "undo_apply_exact": true,
+    "csv": true,
+    "save_and_open": true,
+    "stale_after_edit": true,
+    "apply_after_change_refused": true,
+    "run_gradient": true,
+    "live_history": true,
+    "cancel_keeps_best": true,
+    "max_evaluations_held": true
+   },
+   "apply": [
+    {
+     "what": "rocket",
+     "case": "l1-generic-h",
+     "changed": true,
+     "undone_bytes_equal": true,
+     "redone_bytes_equal": true,
+     "undo_steps": 1,
+     "numbers": {
+      "apogee_m": [
+       894.6442018574612,
+       894.6442018574612
+      ],
+      "max_mach": [
+       0.5764364735238011,
+       0.5764364735238011
+      ],
+      "rail_exit_speed_m_s": [
+       22.27892469392265,
+       22.27892469392265
+      ]
+     }
+    }
+   ],
+   "wrong": {}
+  },
+  "api:engine": {
+   "features": {
+    "engine_liquid": true,
+    "engine_goal_isp": true,
+    "engine_limits_named": true,
+    "engine_goal_apogee": true,
+    "engine_apply_undo": true,
+    "engine_calc_steps": true
+   },
+   "apply": [
+    {
+     "what": "engine",
+     "case": "liquid",
+     "changed": true,
+     "undone_bytes_equal": true,
+     "redone_bytes_equal": true,
+     "undo_steps": 1,
+     "numbers": {
+      "of": [
+       1.74,
+       1.74
+      ],
+      "eps": [
+       7.05,
+       7.05
+      ],
+      "isp_s": [
+       252.88890372074474,
+       252.88890372074474
+      ]
+     }
+    }
+   ],
+   "wrong": {}
+  },
+  "api:hybrid": {
+   "features": {
+    "engine_hybrid": true
+   },
+   "apply": [],
+   "wrong": {}
+  },
+  "api:more": {
+   "features": {
+    "target_goal": true,
+    "ballast_made_when_missing": true,
+    "run_motor_choice": true,
+    "multi_stage_rocket": true,
+    "deployment_altitude_variable": true
+   },
+   "apply": [],
+   "wrong": {}
+  },
+  "api:sens": {
+   "features": {
+    "sensitivity_table": true,
+    "sensitivity_ranked": true,
+    "sensitivity_units": true,
+    "sensitivity_not_worked_out_said": true,
+    "sensitivity_csv": true,
+    "sensitivity_beside_mc": true,
+    "sensitivity_outdated_said": true,
+    "search_finds": true,
+    "calc_steps": true,
+    "report_section": true
+   },
+   "apply": [],
+   "wrong": {}
+  },
+  "api:each0": {
+   "features": {
+    "goal_each": true,
+    "constraint_each": true
+   },
+   "apply": [],
+   "wrong": {}
+  },
+  "api:each1": {
+   "features": {
+    "goal_each": true,
+    "constraint_each": true
+   },
+   "apply": [],
+   "wrong": {}
+  },
+  "free_solver": {
+   "step": 0.001,
+   "tries": [
+    {
+     "input": "Solid motor|propellant.density_kg_m3",
+     "step": 0.001,
+     "points": [
+      502,
+      600
+     ],
+     "points_up": [
+      502,
+      600
+     ],
+     "points_down": [
+      502,
+      600
+     ]
+    },
+    {
+     "input": "Solid motor|propellant.burn_rate.ranges.0.a_m_s_Pa_n",
+     "step": 0.001,
+     "points": [
+      502,
+      600
+     ],
+     "points_up": [
+      502,
+      600
+     ],
+     "points_down": [
+      502,
+      600
+     ]
+    },
+    {
+     "input": "Solid motor|propellant.burn_rate.ranges.0.n",
+     "step": 0.001,
+     "points": [
+      502,
+      600
+     ],
+     "points_up": [
+      502,
+      601
+     ],
+     "points_down": [
+      502,
+      600
+     ]
+    },
+    {
+     "input": "Solid motor|propellant.burn_rate.ranges.0.n",
+     "step": 0.0005,
+     "points": [
+      502,
+      600
+     ],
+     "points_up": [
+      502,
+      600
+     ],
+     "points_down": [
+      502,
+      600
+     ]
+    },
+    {
+     "input": "Grain segments 1, 2, 3, 4|segments.0.outer_diameter_m",
+     "step": 0.001,
+     "points": [
+      502,
+      600
+     ],
+     "points_up": [
+      502,
+      600
+     ],
+     "points_down": [
+      502,
+      600
+     ]
+    },
+    {
+     "input": "Grain segments 1, 2, 3, 4|segments.0.length_m",
+     "step": 0.001,
+     "points": [
+      502,
+      600
+     ],
+     "points_up": [
+      502,
+      600
+     ],
+     "points_down": [
+      502,
+      600
+     ]
+    },
+    {
+     "input": "Grain segments 1, 2, 3, 4|segments.0.core_diameter_m",
+     "step": 0.001,
+     "points": [
+      502,
+      600
+     ],
+     "points_up": [
+      502,
+      600
+     ],
+     "points_down": [
+      502,
+      600
+     ]
+    },
+    {
+     "input": "Solid motor|nozzle.throat_diameter_m",
+     "step": 0.001,
+     "points": [
+      502,
+      600
+     ],
+     "points_up": [
+      502,
+      600
+     ],
+     "points_down": [
+      502,
+      600
+     ]
+    },
+    {
+     "input": "Solid motor|nozzle.exit_diameter_m",
+     "step": 0.001,
+     "points": [
+      502,
+      600
+     ],
+     "points_up": [
+      502,
+      600
+     ],
+     "points_down": [
+      502,
+      600
+     ]
+    },
+    {
+     "input": "Solid motor|nozzle.half_angle_rad",
+     "step": 0.001,
+     "points": [
+      502,
+      600
+     ],
+     "points_up": [
+      502,
+      600
+     ],
+     "points_down": [
+      502,
+      600
+     ]
+    },
+    {
+     "input": "Solid motor|nozzle.efficiency",
+     "step": 0.001,
+     "points": [
+      502,
+      600
+     ],
+     "points_up": [
+      502,
+      600
+     ],
+     "points_down": [
+      502,
+      600
+     ]
+    },
+    {
+     "input": "Solid motor|hardware.dry_mass_kg",
+     "step": 0.001,
+     "points": [
+      502,
+      600
+     ],
+     "points_up": [
+      502,
+      600
+     ],
+     "points_down": [
+      502,
+      600
+     ]
+    }
+   ],
+   "rows": [
+    {
+     "input": "Solid motor|propellant.density_kg_m3",
+     "output": "apogee_m",
+     "step": 0.001,
+     "size": 1841.0,
+     "value": 1664.605197369507,
+     "gradient": 0.7402624127169547,
+     "quotient": 0.7403318661627949
+    },
+    {
+     "input": "Solid motor|propellant.density_kg_m3",
+     "output": "total_impulse_Ns",
+     "step": 0.001,
+     "size": 1841.0,
+     "value": 1066.2323573931478,
+     "gradient": 0.626089770986228,
+     "quotient": 0.626088029232566
+    },
+    {
+     "input": "Solid motor|propellant.burn_rate.ranges.0.a_m_s_Pa_n",
+     "output": "apogee_m",
+     "step": 0.001,
+     "size": 0.00010068854087119397,
+     "value": 1664.605197369507,
+     "gradient": 603026.4527771386,
+     "quotient": 603179.2007952542
+    },
+    {
+     "input": "Solid motor|propellant.burn_rate.ranges.0.a_m_s_Pa_n",
+     "output": "total_impulse_Ns",
+     "step": 0.001,
+     "size": 0.00010068854087119397,
+     "value": 1066.2323573931478,
+     "gradient": 821209.5648397227,
+     "quotient": 821221.9521125145
+    },
+    {
+     "input": "Solid motor|propellant.burn_rate.ranges.0.n",
+     "output": "apogee_m",
+     "step": 0.0005,
+     "size": 0.319,
+     "value": 1664.605197369507,
+     "gradient": 958.68861899576,
+     "quotient": 959.0621366584619
+    },
+    {
+     "input": "Solid motor|propellant.burn_rate.ranges.0.n",
+     "output": "total_impulse_Ns",
+     "step": 0.0005,
+     "size": 0.319,
+     "value": 1066.2323573931478,
+     "gradient": 1309.1424388294574,
+     "quotient": 1309.1771919608564
+    },
+    {
+     "input": "Grain segments 1, 2, 3, 4|segments.0.outer_diameter_m",
+     "output": "apogee_m",
+     "step": 0.001,
+     "size": 0.044,
+     "value": 1664.605197369507,
+     "gradient": 73679.16783019375,
+     "quotient": 73685.44384159101
+    },
+    {
+     "input": "Grain segments 1, 2, 3, 4|segments.0.outer_diameter_m",
+     "output": "total_impulse_Ns",
+     "step": 0.001,
+     "size": 0.044,
+     "value": 1066.2323573931478,
+     "gradient": 60931.09748325493,
+     "quotient": 60930.96548109274
+    },
+    {
+     "input": "Grain segments 1, 2, 3, 4|segments.0.length_m",
+     "output": "apogee_m",
+     "step": 0.001,
+     "size": 0.08,
+     "value": 1664.605197369507,
+     "gradient": 16886.74972331364,
+     "quotient": 16888.262763387727
+    },
+    {
+     "input": "Grain segments 1, 2, 3, 4|segments.0.length_m",
+     "output": "total_impulse_Ns",
+     "step": 0.001,
+     "size": 0.08,
+     "value": 1066.2323573931478,
+     "gradient": 14358.026375663205,
+     "quotient": 14357.983683100882
+    },
+    {
+     "input": "Grain segments 1, 2, 3, 4|segments.0.core_diameter_m",
+     "output": "apogee_m",
+     "step": 0.001,
+     "size": 0.019,
+     "value": 1664.605197369507,
+     "gradient": -30320.237548480578,
+     "quotient": -30321.381188358777
+    },
+    {
+     "input": "Grain segments 1, 2, 3, 4|segments.0.core_diameter_m",
+     "output": "total_impulse_Ns",
+     "step": 0.001,
+     "size": 0.019,
+     "value": 1066.2323573931478,
+     "gradient": -24501.589664927247,
+     "quotient": -24501.48058274312
+    },
+    {
+     "input": "Solid motor|nozzle.throat_diameter_m",
+     "output": "apogee_m",
+     "step": 0.001,
+     "size": 0.0118,
+     "value": 1664.605197369507,
+     "gradient": -29039.006826616547,
+     "quotient": -29041.1739931218
+    },
+    {
+     "input": "Solid motor|nozzle.throat_diameter_m",
+     "output": "total_impulse_Ns",
+     "step": 0.001,
+     "size": 0.0118,
+     "value": 1066.2323573931478,
+     "gradient": -23832.238059164763,
+     "quotient": -23831.86407626654
+    },
+    {
+     "input": "Solid motor|nozzle.exit_diameter_m",
+     "output": "apogee_m",
+     "step": 0.001,
+     "size": 0.03,
+     "value": 1664.605197369507,
+     "gradient": 5070.01900996622,
+     "quotient": 5069.965327766113
+    },
+    {
+     "input": "Solid motor|nozzle.exit_diameter_m",
+     "output": "total_impulse_Ns",
+     "step": 0.001,
+     "size": 0.03,
+     "value": 1066.2323573931478,
+     "gradient": 3861.357719490116,
+     "quotient": 3861.360440756319
+    },
+    {
+     "input": "Solid motor|nozzle.half_angle_rad",
+     "output": "apogee_m",
+     "step": 0.001,
+     "size": 0.2617993877991494,
+     "value": 1664.605197369507,
+     "gradient": -174.72098601252128,
+     "quotient": -174.72156691199527
+    },
+    {
+     "input": "Solid motor|nozzle.half_angle_rad",
+     "output": "total_impulse_Ns",
+     "step": 0.001,
+     "size": 0.2617993877991494,
+     "value": 1066.2323573931478,
+     "gradient": -132.39405992018945,
+     "quotient": -132.3939353841421
+    },
+    {
+     "input": "Solid motor|nozzle.efficiency",
+     "output": "apogee_m",
+     "step": 0.001,
+     "size": 1.0,
+     "value": 1664.605197369507,
+     "gradient": 1485.5751784212064,
+     "quotient": 1485.7034567949086
+    },
+    {
+     "input": "Solid motor|nozzle.efficiency",
+     "output": "total_impulse_Ns",
+     "step": 0.001,
+     "size": 1.0,
+     "value": 1066.2323573931478,
+     "gradient": 1125.6880680249146,
+     "quotient": 1125.6879506906898
+    },
+    {
+     "input": "Solid motor|hardware.dry_mass_kg",
+     "output": "apogee_m",
+     "step": 0.001,
+     "size": 0.65,
+     "value": 1664.605197369507,
+     "gradient": -115.18088045770564,
+     "quotient": -115.18732878917383
+    },
+    {
+     "input": "Solid motor|hardware.dry_mass_kg",
+     "output": "total_impulse_Ns",
+     "step": 0.001,
+     "size": 0.65,
+     "value": 1066.2323573931478,
+     "gradient": 0.0,
+     "quotient": 0.0
+    }
+   ]
+  },
+  "api:each2": {
+   "features": {
+    "goal_each": true,
+    "constraint_each": true
+   },
+   "apply": [],
+   "wrong": {}
+  },
+  "ranges": {
+   "step": 0.005,
+   "rows": [
+    {
+     "input": "Solid motor|propellant.density_kg_m3",
+     "output": "apogee_m",
+     "size": 1841.0,
+     "value": 1612.8083058883599,
+     "gradient": 0.8734084347577267,
+     "quotient": 0.8823802158245264
+    },
+    {
+     "input": "Solid motor|propellant.density_kg_m3",
+     "output": "total_impulse_Ns",
+     "size": 1841.0,
+     "value": 1011.9863683055522,
+     "gradient": 0.6678724916937406,
+     "quotient": 0.6788443649964241
+    },
+    {
+     "input": "Grain segments 1, 2, 3, 4|segments.0.outer_diameter_m",
+     "output": "apogee_m",
+     "size": 0.044,
+     "value": 1612.8083058883599,
+     "gradient": 82122.8767293008,
+     "quotient": 81900.76333094526
+    },
+    {
+     "input": "Grain segments 1, 2, 3, 4|segments.0.outer_diameter_m",
+     "output": "total_impulse_Ns",
+     "size": 0.044,
+     "value": 1011.9863683055522,
+     "gradient": 60366.89571049871,
+     "quotient": 60319.669505072045
+    },
+    {
+     "input": "Grain segments 1, 2, 3, 4|segments.0.length_m",
+     "output": "apogee_m",
+     "size": 0.08,
+     "value": 1612.8083058883599,
+     "gradient": 19613.561132144612,
+     "quotient": 20237.206627990927
+    },
+    {
+     "input": "Grain segments 1, 2, 3, 4|segments.0.length_m",
+     "output": "total_impulse_Ns",
+     "size": 0.08,
+     "value": 1011.9863683055522,
+     "gradient": 15164.67489834491,
+     "quotient": 15721.827019991251
+    },
+    {
+     "input": "Grain segments 1, 2, 3, 4|segments.0.core_diameter_m",
+     "output": "apogee_m",
+     "size": 0.019,
+     "value": 1612.8083058883599,
+     "gradient": -30433.180303995607,
+     "quotient": -30052.58338129184
+    },
+    {
+     "input": "Grain segments 1, 2, 3, 4|segments.0.core_diameter_m",
+     "output": "total_impulse_Ns",
+     "size": 0.019,
+     "value": 1011.9863683055522,
+     "gradient": -21297.016971850124,
+     "quotient": -20912.306494507877
+    },
+    {
+     "input": "Solid motor|nozzle.throat_diameter_m",
+     "output": "apogee_m",
+     "size": 0.0118,
+     "value": 1612.8083058883599,
+     "gradient": -43156.64539591085,
+     "quotient": -47530.19248245036
+    },
+    {
+     "input": "Solid motor|nozzle.throat_diameter_m",
+     "output": "total_impulse_Ns",
+     "size": 0.0118,
+     "value": 1011.9863683055522,
+     "gradient": -37065.23170831648,
+     "quotient": -41542.955804914076
+    },
+    {
+     "input": "Solid motor|nozzle.exit_diameter_m",
+     "output": "apogee_m",
+     "size": 0.03,
+     "value": 1612.8083058883599,
+     "gradient": 384.78874453077975,
+     "quotient": 385.0087653086121
+    },
+    {
+     "input": "Solid motor|nozzle.exit_diameter_m",
+     "output": "total_impulse_Ns",
+     "size": 0.03,
+     "value": 1011.9863683055522,
+     "gradient": 288.4998160427304,
+     "quotient": 288.6466817987336
+    }
+   ]
+  },
+  "ballast": {
+   "target_m": 600.0,
+   "apogee_before_m": 754.922036722437,
+   "rows": [
+    {
+     "method": "gradient",
+     "ballast_kg": 0.396,
+     "apogee_flown_m": 600.0211714808909,
+     "rockets": 7,
+     "status": "target_met"
+    },
+    {
+     "method": "derivative_free",
+     "ballast_kg": 0.396,
+     "apogee_flown_m": 600.0211714808909,
+     "rockets": 18,
+     "status": "target_met"
+    }
+   ]
+  },
+  "motor_choice": {
+   "chosen": "strong",
+   "rows": [
+    {
+     "motor": "default",
+     "best_alone": 873.1503184797284
+    },
+    {
+     "motor": "weak",
+     "best_alone": 692.0677099338907
+    },
+    {
+     "motor": "strong",
+     "best_alone": 1030.6029714839824
+    }
+   ]
+  },
+  "same_values": {
+   "rows": [
+    {
+     "project": "l1-generic-h",
+     "output": "apogee_m",
+     "run": 754.922036722437,
+     "flight": 754.922036722437
+    },
+    {
+     "project": "l1-generic-h",
+     "output": "max_mach",
+     "run": 0.5501276079168351,
+     "flight": 0.5501276079168351
+    },
+    {
+     "project": "l1-generic-h",
+     "output": "rail_exit_speed_m_s",
+     "run": 22.046014996391918,
+     "flight": 22.046014996391918
+    },
+    {
+     "project": "l1-generic-h",
+     "output": "stability_cal",
+     "run": 3.0580262758865806,
+     "flight": 3.0580262758865806
+    },
+    {
+     "project": "l1-generic-h",
+     "output": "landing_distance_m",
+     "run": 689.4369074105782,
+     "flight": 689.4369074105782
+    },
+    {
+     "project": "l1-generic-h",
+     "output": "total_impulse_Ns",
+     "run": 193.58215705,
+     "flight": 193.58215705
+    },
+    {
+     "project": "l2-generic-j",
+     "output": "apogee_m",
+     "run": 1734.3038863955003,
+     "flight": 1734.3038863955003
+    },
+    {
+     "project": "l2-generic-j",
+     "output": "max_mach",
+     "run": 0.8227023463795684,
+     "flight": 0.8227023463795684
+    },
+    {
+     "project": "l2-generic-j",
+     "output": "rail_exit_speed_m_s",
+     "run": 24.425445123127997,
+     "flight": 24.425445123127997
+    },
+    {
+     "project": "l2-generic-j",
+     "output": "stability_cal",
+     "run": 2.6663311729890866,
+     "flight": 2.6663311729890866
+    },
+    {
+     "project": "l2-generic-j",
+     "output": "landing_distance_m",
+     "run": 580.2817833654191,
+     "flight": 580.2817833654191
+    },
+    {
+     "project": "l2-generic-j",
+     "output": "total_impulse_Ns",
+     "run": 1070.09627295,
+     "flight": 1070.09627295
+    },
+    {
+     "project": "l3-generic-m",
+     "output": "apogee_m",
+     "run": 2741.780552300372,
+     "flight": 2741.780552300372
+    },
+    {
+     "project": "l3-generic-m",
+     "output": "max_mach",
+     "run": 0.987191247364058,
+     "flight": 0.987191247364058
+    },
+    {
+     "project": "l3-generic-m",
+     "output": "rail_exit_speed_m_s",
+     "run": 22.896926200917072,
+     "flight": 22.896926200917072
+    },
+    {
+     "project": "l3-generic-m",
+     "output": "stability_cal",
+     "run": 1.955006900061299,
+     "flight": 1.955006900061299
+    },
+    {
+     "project": "l3-generic-m",
+     "output": "landing_distance_m",
+     "run": 873.0471861021966,
+     "flight": 873.0471861021967
+    },
+    {
+     "project": "l3-generic-m",
+     "output": "total_impulse_Ns",
+     "run": 7547.9568268,
+     "flight": 7547.9568268
+    },
+    {
+     "project": "knsb-dual-deploy",
+     "output": "apogee_m",
+     "run": 1612.8083058883599,
+     "flight": 1612.8083058883599
+    },
+    {
+     "project": "knsb-dual-deploy",
+     "output": "max_mach",
+     "run": 0.7995091201017339,
+     "flight": 0.7995091201017339
+    },
+    {
+     "project": "knsb-dual-deploy",
+     "output": "rail_exit_speed_m_s",
+     "run": 27.0885330167446,
+     "flight": 27.0885330167446
+    },
+    {
+     "project": "knsb-dual-deploy",
+     "output": "stability_cal",
+     "run": 3.1383419688973224,
+     "flight": 3.1383419688973224
+    },
+    {
+     "project": "knsb-dual-deploy",
+     "output": "landing_distance_m",
+     "run": 545.4573532664182,
+     "flight": 545.4573532664182
+    },
+    {
+     "project": "knsb-dual-deploy",
+     "output": "total_impulse_Ns",
+     "run": 1011.9863683055522,
+     "flight": 1011.9863683055522
+    },
+    {
+     "project": "rocketpy-valetudo",
+     "output": "apogee_m",
+     "run": 811.1480326063186,
+     "flight": 811.1480326063186
+    },
+    {
+     "project": "rocketpy-valetudo",
+     "output": "max_mach",
+     "run": 0.3675019082803114,
+     "flight": 0.3675019082803114
+    },
+    {
+     "project": "rocketpy-valetudo",
+     "output": "rail_exit_speed_m_s",
+     "run": 22.59981349203842,
+     "flight": 22.59981349203842
+    },
+    {
+     "project": "rocketpy-valetudo",
+     "output": "stability_cal",
+     "run": 3.0866304976524424,
+     "flight": 3.0866304976524424
+    },
+    {
+     "project": "rocketpy-valetudo",
+     "output": "landing_distance_m",
+     "run": 198.85578855980552,
+     "flight": 198.85578855980552
+    },
+    {
+     "project": "rocketpy-valetudo",
+     "output": "total_impulse_Ns",
+     "run": 1415.1541,
+     "flight": 1415.1541
+    }
+   ]
+  },
+  "golden": {
+   "cases": [
+    {
+     "id": "V-OPT-01",
+     "status": "pass",
+     "summary": "6 optima, worst HS35 gradient 2.3e-08 of 1e-05 allowed; golden values: pass"
+    },
+    {
+     "id": "V-OPT-02",
+     "status": "pass",
+     "summary": "12 values, worst H2(L) vacuum of 2.129% of 3.0% allowed; golden values: pass"
+    }
+   ]
+  },
+  "best_of": {
+   "rows": [
+    {
+     "pair": "LOX/RP-1",
+     "of": 2.76,
+     "engines": 8,
+     "sweep_of": 2.7561159960145103,
+     "sweep_at_edge": false
+    },
+    {
+     "pair": "LOX/LH2",
+     "of": 4.73,
+     "engines": 9,
+     "sweep_of": 4.730397375102747,
+     "sweep_at_edge": false
+    },
+    {
+     "pair": "NTO/MMH",
+     "of": 2.26,
+     "engines": 10,
+     "sweep_of": 2.2575234283200256,
+     "sweep_at_edge": false
+    },
+    {
+     "pair": "LOX/ethanol",
+     "of": 1.63,
+     "engines": 9,
+     "sweep_of": 1.6254925004290737,
+     "sweep_at_edge": false
+    }
+   ]
+  },
+  "api:each3": {
+   "features": {
+    "goal_each": true,
+    "constraint_each": true
+   },
+   "apply": [],
+   "wrong": {}
+  },
+  "best_expansion": {
+   "rows": [
+    {
+     "case": "LOX/RP-1 at sea level",
+     "eps": 4.96,
+     "exit_pressure_Pa": 101406.98626526959,
+     "ambient_pressure_Pa": 101325.0
+    },
+    {
+     "case": "LOX/ethanol at 3 km",
+     "eps": 6.37,
+     "exit_pressure_Pa": 70083.21058599176,
+     "ambient_pressure_Pa": 70109.0
+    },
+    {
+     "case": "GOX/HTPB hybrid at sea level",
+     "eps": 5.37,
+     "exit_pressure_Pa": 101239.5788672872,
+     "ambient_pressure_Pa": 101325.0
+    }
+   ]
+  },
+  "unchanged": {
+   "before_commit": "07c689169a6829a3bc5e6b4fec2164327ef44ffc",
+   "system": "Windows AMD64",
+   "rows": [
+    {
+     "case": "solid: BATES x3",
+     "what": "result",
+     "before": "5a0fb1c64e60aa7530761862890c6d670980150094d6f054e1abff6fbbb7ffc2",
+     "now": "4b3cc0bdc2711e1f469961a1f52772a0407c03c8c7238ce5581b25d0d22487b2"
+    },
+    {
+     "case": "solid: Finocyl",
+     "what": "result",
+     "before": "33c96f288fb6b324cf909682a5b407e792c4a9aa4918e13629d5ae368e156135",
+     "now": "f1d980d962ebc359e6dd619c4165662f651a0dc3b2fa852797d7d9e05cc5ea6e"
+    },
+    {
+     "case": "solid: Moon",
+     "what": "result",
+     "before": "7b891dd5db4f0a7e005b1ad2415a3ae5cac9fc5a37a43dae7b4369d0f4fa0755",
+     "now": "a5d4daed081784345b4b764d3237768b67c048c15b9f1f57dde07601dee324ee"
+    },
+    {
+     "case": "solid: Star",
+     "what": "result",
+     "before": "a8f2ca2531689066aeeb7e624a0fe7f48a84acfa2451dbbcfa8724cfc78a2fb3",
+     "now": "1f2c0baf764b75a1e9ea086fd0e3d96c5bc1257397b8985bda71a1a684e3dfa2"
+    },
+    {
+     "case": "solid: Rod and tube",
+     "what": "result",
+     "before": "1e808b90a02c8dd2066f22df91a96a686ccb22ee2340ede2578f6a014f6a60e6",
+     "now": "a8dc4cce35a5c6efbfc97019e6128399d5a4a2b2cec847c2684e833f2462a987"
+    },
+    {
+     "case": "solid: Tubular",
+     "what": "result",
+     "before": "492fb31c4c7a65c09280ff47a03322071ee7f7d9f5b6348c400e2a079557441c",
+     "now": "52034de61e768e37d911f9668bc539c096ce715e7ce81941715b64ab71b2ff89"
+    },
+    {
+     "case": "solid: End burner",
+     "what": "result",
+     "before": "c0d9ac40ddb5ba4561048238a0fc0fd11cbb1bdbfb038c43f65f0c6e22098763",
+     "now": "8cc88466121fa684f67d3a6a9eff2814142bfb0d4c2bacaab2962bb6085f01bd"
+    },
+    {
+     "case": "liquid: liquid-lox-rp1-pressure-fed",
+     "what": "result",
+     "before": "20452c8b946bd86e95987a033fb28245c56a1d4f5c3ef050a7202c6d62260e4b",
+     "now": "20452c8b946bd86e95987a033fb28245c56a1d4f5c3ef050a7202c6d62260e4b"
+    },
+    {
+     "case": "liquid: liquid-lm-ascent-class",
+     "what": "result",
+     "before": "2d1fc7b367549373b203253c517b9e18af1e7e9eca1741ad7863ebd96f37e9ab",
+     "now": "2d1fc7b367549373b203253c517b9e18af1e7e9eca1741ad7863ebd96f37e9ab"
+    },
+    {
+     "case": "aero: l1-generic-h",
+     "what": "result",
+     "before": "0e0c8664524f4ab8fcc022f5657ae0c76e774e9a1f726fa9b74791385b3c5b2f",
+     "now": "0e0c8664524f4ab8fcc022f5657ae0c76e774e9a1f726fa9b74791385b3c5b2f"
+    },
+    {
+     "case": "flight: l1-generic-h",
+     "what": "result",
+     "before": "7137980826e918b2fce2959bd101bb44ae328b9558fd2bef11a9b9224b0117bd",
+     "now": "c4b972a69ed60697a0e71318d7265439a7851f29e0c358384625dc557628fae6"
+    },
+    {
+     "case": "aero: l2-generic-j",
+     "what": "result",
+     "before": "41302b02b70c527e7642abd800db97d8e8788f0905573c9cb15a70933a84e7dd",
+     "now": "41302b02b70c527e7642abd800db97d8e8788f0905573c9cb15a70933a84e7dd"
+    },
+    {
+     "case": "flight: l2-generic-j",
+     "what": "result",
+     "before": "9812778a8353a5fbf2085dfd643f8db74f76bbc048419d2eb50e02428ab47506",
+     "now": "ed9066032fd92734d692aaf4de602168dd54e37e45b5eb771b429992973a32c7"
+    },
+    {
+     "case": "aero: l3-generic-m",
+     "what": "result",
+     "before": "160c05e2fbacf615435b28fcbed15ad42cc36154af2cbb3ea3bb4ad48325281e",
+     "now": "160c05e2fbacf615435b28fcbed15ad42cc36154af2cbb3ea3bb4ad48325281e"
+    },
+    {
+     "case": "flight: l3-generic-m",
+     "what": "result",
+     "before": "70ac0d18560d0fcb6991f4c4d32ee896f6b6050c24a7a72071c83874cb6a744a",
+     "now": "dc3dbac7849f52a34bd0fbdea6ff560802bf4818b86848648ff9991cb760f880"
+    },
+    {
+     "case": "knsb-dual-deploy",
+     "what": "file",
+     "before": "221e6aea5819b97e552bac1caa4d4afdd498e30b96aec3f23c0e24f2427b9485",
+     "now": "221e6aea5819b97e552bac1caa4d4afdd498e30b96aec3f23c0e24f2427b9485"
+    },
+    {
+     "case": "knsb-dual-deploy",
+     "what": "input_hash",
+     "before": "d6778f8752f5a4ec04c7bf2169426e856f0ff006c4994407555d6dd0800bd2c1",
+     "now": "d6778f8752f5a4ec04c7bf2169426e856f0ff006c4994407555d6dd0800bd2c1"
+    },
+    {
+     "case": "l1-generic-h",
+     "what": "file",
+     "before": "94cc91af86cbc5efca49b6e01eee74d7f59516f66abdba16f7502a1d0c07abaf",
+     "now": "94cc91af86cbc5efca49b6e01eee74d7f59516f66abdba16f7502a1d0c07abaf"
+    },
+    {
+     "case": "l1-generic-h",
+     "what": "input_hash",
+     "before": "d0a72db707a4ebe9df6b803d842e25d39ed655e7aec8fa25fc1847234ff510a5",
+     "now": "d0a72db707a4ebe9df6b803d842e25d39ed655e7aec8fa25fc1847234ff510a5"
+    },
+    {
+     "case": "l2-generic-j",
+     "what": "file",
+     "before": "735227983de04173d4c44735a0d81b4903bdb3e44a3b9d52f169b1e4081bc01d",
+     "now": "735227983de04173d4c44735a0d81b4903bdb3e44a3b9d52f169b1e4081bc01d"
+    },
+    {
+     "case": "l2-generic-j",
+     "what": "input_hash",
+     "before": "56b3c517fd5d34f2b3a08f1d9a060f07bc32b2d15db540977a5cfb6c4d6a98ac",
+     "now": "56b3c517fd5d34f2b3a08f1d9a060f07bc32b2d15db540977a5cfb6c4d6a98ac"
+    },
+    {
+     "case": "l3-generic-m",
+     "what": "file",
+     "before": "4181821ad04bb77c59f7ffbbc68f9cbf00f51c0cb40daf9a50b6b0b5390bbdb6",
+     "now": "4181821ad04bb77c59f7ffbbc68f9cbf00f51c0cb40daf9a50b6b0b5390bbdb6"
+    },
+    {
+     "case": "l3-generic-m",
+     "what": "input_hash",
+     "before": "de164b44a6ea9179af3caf8c5b6ca26f3ea133f2b11d65c169a3e8d7948546b5",
+     "now": "de164b44a6ea9179af3caf8c5b6ca26f3ea133f2b11d65c169a3e8d7948546b5"
+    },
+    {
+     "case": "rocketpy-valetudo",
+     "what": "file",
+     "before": "7580faac02921c858b933fe23a0c8fbc2f96a50e40e495d937aa7aee20efd5b9",
+     "now": "7580faac02921c858b933fe23a0c8fbc2f96a50e40e495d937aa7aee20efd5b9"
+    },
+    {
+     "case": "rocketpy-valetudo",
+     "what": "input_hash",
+     "before": "caa1b90bb168d49c1ca62a02d1e8133a5d9d8d34082a1a06a0f8c56ccd14f4fb",
+     "now": "caa1b90bb168d49c1ca62a02d1e8133a5d9d8d34082a1a06a0f8c56ccd14f4fb"
+    },
+    {
+     "case": "three-stage-model",
+     "what": "file",
+     "before": "a4f6713243a11fe9e38b32b5b98cca085f56c0db1368d3f5eab2c312657999d5",
+     "now": "a4f6713243a11fe9e38b32b5b98cca085f56c0db1368d3f5eab2c312657999d5"
+    },
+    {
+     "case": "three-stage-model",
+     "what": "input_hash",
+     "before": "47005d4ad162e1b545feeb1a37271093cf6731e65b057fe644ca183cdc5f01ff",
+     "now": "47005d4ad162e1b545feeb1a37271093cf6731e65b057fe644ca183cdc5f01ff"
+    },
+    {
+     "case": "hybrid-n2o-htpb-blowdown",
+     "what": "file",
+     "before": "e385b06754104c5f6c09cd54d3ca0555018b4d2b9d588a690d800a3c817990db",
+     "now": "e385b06754104c5f6c09cd54d3ca0555018b4d2b9d588a690d800a3c817990db"
+    },
+    {
+     "case": "hybrid-n2o-htpb-blowdown",
+     "what": "input_hash",
+     "before": "180d9145037c49c6489470192416fd05eede56a0dc31c40c0a75c6d492f0242a",
+     "now": "180d9145037c49c6489470192416fd05eede56a0dc31c40c0a75c6d492f0242a"
+    },
+    {
+     "case": "hybrid-gox-htpb-regulated",
+     "what": "file",
+     "before": "8142950e99e0034a4be8d049efd9e2e21fd277d2b1696e7d547dc6e2b185882b",
+     "now": "8142950e99e0034a4be8d049efd9e2e21fd277d2b1696e7d547dc6e2b185882b"
+    },
+    {
+     "case": "hybrid-gox-htpb-regulated",
+     "what": "input_hash",
+     "before": "7dc2eca7dc144cce11267eb503050b4acfcbfa90ce9b9afe72a2da2935157e29",
+     "now": "7dc2eca7dc144cce11267eb503050b4acfcbfa90ce9b9afe72a2da2935157e29"
+    },
+    {
+     "case": "liquid-lox-rp1-pressure-fed",
+     "what": "file",
+     "before": "6f294d09c4560c6f59a873439ed7d4bbbb62ddf976e56fb9563287d8616097e2",
+     "now": "6f294d09c4560c6f59a873439ed7d4bbbb62ddf976e56fb9563287d8616097e2"
+    },
+    {
+     "case": "liquid-lox-rp1-pressure-fed",
+     "what": "input_hash",
+     "before": "d199591271749cf6dd8b8ca06be4c1653d542ad57d6064f3827789d7e6fee277",
+     "now": "d199591271749cf6dd8b8ca06be4c1653d542ad57d6064f3827789d7e6fee277"
+    },
+    {
+     "case": "liquid-lm-ascent-class",
+     "what": "file",
+     "before": "e3037dd010b1106b6398261251a80d5733f5671f0b99e6df7cc8be845caf909b",
+     "now": "e3037dd010b1106b6398261251a80d5733f5671f0b99e6df7cc8be845caf909b"
+    },
+    {
+     "case": "liquid-lm-ascent-class",
+     "what": "input_hash",
+     "before": "7b2208cc1ece844244dbd64c9ae4e77a8ae591a3b33b1a66a553cfae3082a4a4",
+     "now": "7b2208cc1ece844244dbd64c9ae4e77a8ae591a3b33b1a66a553cfae3082a4a4"
+    }
+   ]
+  },
+  "table_time": {
+   "rows": [
+    {
+     "project": "l1-generic-h",
+     "inputs": 79,
+     "left_out": 2,
+     "seconds": 6.487075000000004
+    },
+    {
+     "project": "knsb-dual-deploy",
+     "inputs": 111,
+     "left_out": 3,
+     "seconds": 9.839845399999831
+    },
+    {
+     "project": "l3-generic-m",
+     "inputs": 98,
+     "left_out": 3,
+     "seconds": 8.591257300000052
+    }
+   ]
+  }
+ },
+ "ci": {
+  "run_id": "53172552629",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "6ced9145195da19935679e92798870565379719f",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
