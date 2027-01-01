@@ -1,0 +1,27 @@
+node: C:\Program Files\nodejs\node.exe; playwright-core: D:\a\_temp\node\node_modules\playwright-core
+== e2e_e2e_T29 ==  (powershell -NoProfile -ExecutionPolicy Bypass -File D:\a\rocketstudio-win-run\rocketstudio-win-run\tools\t6\launch_T6.ps1 -Mode e2e -Port 9333 -Script D:\a\rocketstudio-win-run\rocketstudio-win-run\tools\t29\e2e_T29.cjs -OutDir D:\a\rocketstudio-win-run\rocketstudio-win-run\results\T29 -ExtraArgs --enable-unsafe-webgpu --ignore-gpu-blocklist)
+launch_T6 e2e: app pid 4504, CDP port 9333
+18:18:42 -- switch
+18:19:35 page switch: flowfield/Field, port 49 then 47 ms, solid/Port flow 10 then 33 ms, flowfield/Field, body 46 then 41 ms, flowfield/Drag table 27 then 30 ms, aero/Sweeps 24 then 42 ms
+18:19:35 -- cases
+18:19:46 -- port
+18:20:07 -- body
+18:20:19 -- port_run
+18:20:39 -- body_run
+18:20:45   sweep: "Mach 1.5 (1 of 3)" at the first picture, read in 914 ms
+18:21:20 -- port_field
+18:21:44 -- body_field
+18:21:53 -- table
+18:22:06 -- aero
+18:22:20 -- port_tab
+18:22:43 -- files
+18:22:57 -- windows
+18:23:39 -- contrast
+18:23:54 contrast dark: 547 texts, worst text 5.21 (flowfield/Field, port: button.seg "Full"), worst line 3.41 (flowfield/Field, port: button.btn.small "Guide")
+18:24:15 contrast light: 547 texts, worst text 5.17 (flowfield/Field, port: button.seg "Full"), worst line 3.33 (aero/Sweeps: input#aero-sweep-start.num-field "")
+18:24:34 contrast hc-dark: 547 texts, worst text 8.00 (flowfield/Field, port: button.seg "Full"), worst line 19.80 (flowfield/Field, port: button.btn.small "Guide")
+18:24:49 contrast hc-light: 547 texts, worst text 8.23 (flowfield/Field, port: button.seg "Full"), worst line 21.00 (flowfield/Field, port: button.btn.small "Guide")
+18:24:50 -- keyboard
+18:25:11 e2e_T29: 115 assertions, 0 failed; features failed: none; 0 console errors, 0 stray words, 0 external requests
+launch_T6 e2e: node exit 0, 14 app processes seen
+run_T6 e2e: done
