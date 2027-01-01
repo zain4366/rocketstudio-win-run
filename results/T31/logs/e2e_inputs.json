@@ -1,0 +1,15 @@
+{
+ "code_hash": "d7bc8004d281132eefb27d9b3c92feabaef5d995020d61d1e7f748c1de85882b",
+ "ci": {
+  "run_id": "53085901597",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "b93a7658573ec27739778f8efbcb8402508b5e49",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 26 Model 2 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}

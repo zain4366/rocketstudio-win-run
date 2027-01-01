@@ -1,0 +1,9 @@
+04:30:38 -- windows
+04:31:09 history: 68 runs
+04:31:34 -- contrast
+04:31:41 contrast dark: 525 texts, worst text 5.21 (explorer/Runs: button.seg "Full"), worst line 3.41 (explorer/Runs: input#ex-q.text-field "")
+04:31:54 contrast light: 525 texts, worst text 5.17 (explorer/Runs: button.seg "Full"), worst line 3.33 (flight/Replay: button#rpl-cut.btn.small "Motor cut open")
+04:32:06 contrast hc-dark: 525 texts, worst text 8.00 (explorer/Runs: button.seg "Full"), worst line 8.00 (flight/Replay: button#rpl-hud.btn.small "Numbers")
+04:32:13 contrast hc-light: 525 texts, worst text 6.63 (flight/Replay: span "Solved"), worst line 8.23 (flight/Replay: button#rpl-hud.btn.small "Numbers")
+04:32:13 -- keyboard
+04:32:24 e2e_T31: 3 assertions, 0 failed; features failed: none; 0 console errors, 0 stray words, 0 external requests
