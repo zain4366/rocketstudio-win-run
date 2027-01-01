@@ -1,0 +1,18 @@
+04:12:00 -- switch
+04:12:19 page switch: bench/Test 24 then 27 ms, bench/Format 29 then 28 ms
+04:12:19 -- empty
+04:12:28 -- connect
+04:13:00 -- format
+04:13:23 -- rules
+04:13:40 -- run
+04:14:16 -- verdicts
+04:15:05 -- cancel
+04:15:10 -- kept
+04:15:16 -- windows
+04:15:31 -- contrast
+04:15:36 contrast dark: 287 texts, worst text 5.21 (bench/Test: button.seg "Full"), worst line 3.41 (bench/Test: button.btn.small "Guide")
+04:15:41 contrast light: 287 texts, worst text 5.17 (bench/Test: button.seg "Full"), worst line 3.33 (bench/Format: select#hb-col-8-unit.text-field "°10⁻⁷ °")
+04:15:46 contrast hc-dark: 285 texts, worst text 8.00 (bench/Test: button.seg "Full"), worst line 19.80 (bench/Test: button.btn.small "Guide")
+04:15:51 contrast hc-light: 285 texts, worst text 8.23 (bench/Test: button.seg "Full"), worst line 21.00 (bench/Test: button.btn.small "Guide")
+04:15:52 -- keyboard
+04:15:59 e2e_T30a: 78 assertions, 0 failed; features failed: none; 0 console errors, 0 stray words, 0 external requests
