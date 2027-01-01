@@ -1,0 +1,14 @@
+launch_T6 e2e: app pid 8740, CDP port 9333
+18:17:58 a -- tour
+18:18:37 a    tour: 39 s
+18:18:37 a -- tour_steps
+18:19:13 a    tour_steps: 36 s
+18:19:13 a -- evaluate
+18:22:31 a   evaluate: waited 154 s in 10 steps
+18:22:31 a    evaluate: 198.2 s
+18:22:31 a -- layout
+18:22:45 a    layout: 14.7 s
+18:22:45 a -- windows_contrast
+18:23:45 a    windows_contrast: 59.6 s
+18:23:45 a e2e_T32 a: 39 assertions, 0 failed; features failed: none; 0 console errors, 0 stray words, 0 external requests; 348 s
+launch_T6 e2e: node exit 0, 14 app processes seen

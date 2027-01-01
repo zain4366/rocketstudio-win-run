@@ -1,0 +1,1689 @@
+{
+ "source": "github-windows-webview2",
+ "code_hash": "c5f86d51714d28246d3da823d21fcd7b588d22d28f884879ce19279be53b402a",
+ "date": "2027-01-01T18:17:50.912Z",
+ "ids": {
+  "SH-11": [
+   {
+    "name": "the first start offers the tour on Home, without opening anything",
+    "ok": true
+   },
+   {
+    "name": "the app is usable while the offer stands",
+    "ok": true
+   },
+   {
+    "name": "after \"No, thank you\" it is not offered again",
+    "ok": true
+   },
+   {
+    "name": "nor by a later version",
+    "ok": true
+   },
+   {
+    "name": "the tour starts again from Help",
+    "ok": true
+   },
+   {
+    "name": "Esc ends it",
+    "ok": true
+   },
+   {
+    "name": "and from the search (Ctrl+K)",
+    "ok": true
+   },
+   {
+    "name": "the focus goes back to where it was",
+    "ok": true
+   },
+   {
+    "name": "all its steps with Enter only, Done with one more key",
+    "ok": true
+   },
+   {
+    "name": "its last step offers the evaluation",
+    "ok": true
+   },
+   {
+    "name": "a finished tour is remembered after a restart",
+    "ok": true
+   },
+   {
+    "name": "every step shows its target with the card beside it, in four themes and three window sizes",
+    "ok": true
+   },
+   {
+    "name": "the offer opens \"Evaluate in 15 minutes\"",
+    "ok": true
+   },
+   {
+    "name": "after a restart it goes on with the next step",
+    "ok": true
+   },
+   {
+    "name": "it can be closed, and Help brings it back with what was done",
+    "ok": true
+   },
+   {
+    "name": "each step ticks itself off when it is done",
+    "ok": true
+   },
+   {
+    "name": "after the last step it can be finished",
+    "ok": true
+   }
+  ],
+  "UI-01": [
+   {
+    "name": "an ordinary first start is dark",
+    "ok": true
+   },
+   {
+    "name": "every step shows its target with the card beside it, in four themes and three window sizes",
+    "ok": true
+   },
+   {
+    "name": "with a Windows contrast theme the app starts in high contrast, dark or light as Windows is",
+    "ok": true
+   },
+   {
+    "name": "a theme the user picks stays, also under a contrast theme and after a restart",
+    "ok": true
+   },
+   {
+    "name": "under a Windows contrast theme every edge is seen and nothing is cut",
+    "ok": true
+   },
+   {
+    "name": "what is selected and how a page stands is told by a mark, a word and a picture",
+    "ok": true
+   }
+  ],
+  "SH-09": [
+   {
+    "name": "Home shows ten examples, each with how hard it is",
+    "ok": true
+   }
+  ],
+  "HLP-01": [
+   {
+    "name": "the tour starts again from Help",
+    "ok": true
+   },
+   {
+    "name": "it can be closed, and Help brings it back with what was done",
+    "ok": true
+   }
+  ],
+  "UX-A2": [
+   {
+    "name": "Esc ends it",
+    "ok": true
+   },
+   {
+    "name": "the focus goes back to where it was",
+    "ok": true
+   },
+   {
+    "name": "all its steps with Enter only, Done with one more key",
+    "ok": true
+   },
+   {
+    "name": "the splitter moves with the arrow keys",
+    "ok": true
+   },
+   {
+    "name": "a layout is chosen from its menu with the keyboard",
+    "ok": true
+   }
+  ],
+  "UI-08": [
+   {
+    "name": "the splitter moves with the arrow keys",
+    "ok": true
+   },
+   {
+    "name": "a layout is chosen from its menu with the keyboard",
+    "ok": true
+   },
+   {
+    "name": "width and layout come back after a restart, each page its own",
+    "ok": true
+   },
+   {
+    "name": "\"Reset layout\" brings back the usual one",
+    "ok": true
+   }
+  ],
+  "UX-A1": [
+   {
+    "name": "with a Windows contrast theme the app starts in high contrast, dark or light as Windows is",
+    "ok": true
+   },
+   {
+    "name": "under a Windows contrast theme every edge is seen and nothing is cut",
+    "ok": true
+   },
+   {
+    "name": "what is selected and how a page stands is told by a mark, a word and a picture",
+    "ok": true
+   }
+  ],
+  "UX-T1": [
+   {
+    "name": "a theme the user picks stays, also under a contrast theme and after a restart",
+    "ok": true
+   }
+  ]
+ },
+ "features": {
+  "tour_offered": true,
+  "example_badges": true,
+  "tour_declined_stays_away": true,
+  "tour_from_help": true,
+  "tour_escape": true,
+  "tour_from_palette": true,
+  "tour_focus_back": true,
+  "tour_by_keyboard": true,
+  "tour_ends_offers_evaluate": true,
+  "evaluate_opens": true,
+  "evaluate_goes_on_after_restart": true,
+  "evaluate_close_and_resume": true,
+  "evaluate_step_done_by_itself": true,
+  "evaluate_finished": true,
+  "splitter_keys": true,
+  "layout_after_restart": true,
+  "layout_reset": true,
+  "contrast_theme_first_start": true,
+  "contrast_theme_choice_kept": true
+ },
+ "console_errors": [],
+ "stray_words": [],
+ "external_requests": 0,
+ "external_urls": [],
+ "screenshots": [
+  "T32_first_start.png",
+  "T32_tour_dark_pages.png",
+  "T32_tour_dark_examples.png",
+  "T32_tour_dark_mode.png",
+  "T32_tour_dark_run.png",
+  "T32_tour_dark_field.png",
+  "T32_tour_dark_guide.png",
+  "T32_tour_dark_status.png",
+  "T32_tour_dark_search.png",
+  "T32_tour_hc-light_pages.png",
+  "T32_tour_hc-light_examples.png",
+  "T32_tour_hc-light_mode.png",
+  "T32_tour_hc-light_run.png",
+  "T32_tour_hc-light_field.png",
+  "T32_tour_hc-light_guide.png",
+  "T32_tour_hc-light_status.png",
+  "T32_tour_hc-light_search.png",
+  "T32_evaluated.png",
+  "T32_windows_contrast_dark.png"
+ ],
+ "notes": [],
+ "seconds": {
+  "tour": 39,
+  "tour_steps": 36,
+  "evaluate": 198.2,
+  "layout": 14.7,
+  "windows_contrast": 59.6
+ },
+ "tour": {
+  "offered_on_first_start": true,
+  "app_usable_while_offered": true,
+  "not_offered_again": true,
+  "not_on_a_later_version_start": true,
+  "from_help": true,
+  "escape_ends": true,
+  "from_palette": true,
+  "focus_back": true,
+  "by_keyboard": true,
+  "remembered_when_done": true
+ },
+ "tour_steps": {
+  "dark|1920x1080": {
+   "pages": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 12,
+    "part": 100,
+    "worst": 5.2
+   },
+   "examples": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 12,
+    "part": 100,
+    "worst": 5.2
+   },
+   "mode": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 13,
+    "part": 100,
+    "worst": 5.2
+   },
+   "run": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 13,
+    "part": 100,
+    "worst": 5.2
+   },
+   "field": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 12,
+    "part": 100,
+    "worst": 5.2
+   },
+   "guide": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 12,
+    "part": 100,
+    "worst": 5.2
+   },
+   "status": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 12,
+    "part": 100,
+    "worst": 5.2
+   },
+   "search": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 13,
+    "part": 100,
+    "worst": 5.2
+   }
+  },
+  "dark|1536x864": {
+   "pages": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 12,
+    "part": 100,
+    "worst": 5.2
+   },
+   "examples": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 12,
+    "part": 100,
+    "worst": 5.2
+   },
+   "mode": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 13,
+    "part": 100,
+    "worst": 5.2
+   },
+   "run": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 13,
+    "part": 100,
+    "worst": 5.2
+   },
+   "field": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 12,
+    "part": 100,
+    "worst": 5.2
+   },
+   "guide": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 12,
+    "part": 100,
+    "worst": 5.2
+   },
+   "status": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 12,
+    "part": 100,
+    "worst": 5.2
+   },
+   "search": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 13,
+    "part": 100,
+    "worst": 5.2
+   }
+  },
+  "dark|1280x720": {
+   "pages": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 12,
+    "part": 100,
+    "worst": 5.2
+   },
+   "examples": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 13,
+    "part": 100,
+    "worst": 5.2
+   },
+   "mode": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 13,
+    "part": 100,
+    "worst": 5.2
+   },
+   "run": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 13,
+    "part": 100,
+    "worst": 5.2
+   },
+   "field": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 12,
+    "part": 100,
+    "worst": 5.2
+   },
+   "guide": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 12,
+    "part": 100,
+    "worst": 5.2
+   },
+   "status": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 12,
+    "part": 100,
+    "worst": 5.2
+   },
+   "search": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 13,
+    "part": 100,
+    "worst": 5.2
+   }
+  },
+  "light|1920x1080": {
+   "pages": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 12,
+    "part": 100,
+    "worst": 5.2
+   },
+   "examples": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 12,
+    "part": 100,
+    "worst": 5.2
+   },
+   "mode": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 13,
+    "part": 100,
+    "worst": 5.2
+   },
+   "run": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 13,
+    "part": 100,
+    "worst": 5.2
+   },
+   "field": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 12,
+    "part": 100,
+    "worst": 5.2
+   },
+   "guide": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 12,
+    "part": 100,
+    "worst": 5.2
+   },
+   "status": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 12,
+    "part": 100,
+    "worst": 5.2
+   },
+   "search": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 13,
+    "part": 100,
+    "worst": 5.2
+   }
+  },
+  "light|1536x864": {
+   "pages": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 12,
+    "part": 100,
+    "worst": 5.2
+   },
+   "examples": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 12,
+    "part": 100,
+    "worst": 5.2
+   },
+   "mode": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 13,
+    "part": 100,
+    "worst": 5.2
+   },
+   "run": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 13,
+    "part": 100,
+    "worst": 5.2
+   },
+   "field": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 12,
+    "part": 100,
+    "worst": 5.2
+   },
+   "guide": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 12,
+    "part": 100,
+    "worst": 5.2
+   },
+   "status": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 12,
+    "part": 100,
+    "worst": 5.2
+   },
+   "search": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 13,
+    "part": 100,
+    "worst": 5.2
+   }
+  },
+  "light|1280x720": {
+   "pages": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 12,
+    "part": 100,
+    "worst": 5.2
+   },
+   "examples": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 13,
+    "part": 100,
+    "worst": 5.2
+   },
+   "mode": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 13,
+    "part": 100,
+    "worst": 5.2
+   },
+   "run": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 13,
+    "part": 100,
+    "worst": 5.2
+   },
+   "field": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 12,
+    "part": 100,
+    "worst": 5.2
+   },
+   "guide": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 12,
+    "part": 100,
+    "worst": 5.2
+   },
+   "status": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 12,
+    "part": 100,
+    "worst": 5.2
+   },
+   "search": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 13,
+    "part": 100,
+    "worst": 5.2
+   }
+  },
+  "hc-dark|1920x1080": {
+   "pages": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 12,
+    "part": 100,
+    "worst": 8
+   },
+   "examples": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 12,
+    "part": 100,
+    "worst": 8
+   },
+   "mode": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 13,
+    "part": 100,
+    "worst": 8
+   },
+   "run": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 13,
+    "part": 100,
+    "worst": 8
+   },
+   "field": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 12,
+    "part": 100,
+    "worst": 8
+   },
+   "guide": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 12,
+    "part": 100,
+    "worst": 8
+   },
+   "status": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 12,
+    "part": 100,
+    "worst": 8
+   },
+   "search": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 13,
+    "part": 100,
+    "worst": 8
+   }
+  },
+  "hc-dark|1536x864": {
+   "pages": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 12,
+    "part": 100,
+    "worst": 8
+   },
+   "examples": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 12,
+    "part": 100,
+    "worst": 8
+   },
+   "mode": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 13,
+    "part": 100,
+    "worst": 8
+   },
+   "run": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 13,
+    "part": 100,
+    "worst": 8
+   },
+   "field": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 12,
+    "part": 100,
+    "worst": 8
+   },
+   "guide": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 12,
+    "part": 100,
+    "worst": 8
+   },
+   "status": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 12,
+    "part": 100,
+    "worst": 8
+   },
+   "search": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 13,
+    "part": 100,
+    "worst": 8
+   }
+  },
+  "hc-dark|1280x720": {
+   "pages": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 12,
+    "part": 100,
+    "worst": 8
+   },
+   "examples": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 13,
+    "part": 100,
+    "worst": 8
+   },
+   "mode": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 13,
+    "part": 100,
+    "worst": 8
+   },
+   "run": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 13,
+    "part": 100,
+    "worst": 8
+   },
+   "field": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 12,
+    "part": 100,
+    "worst": 8
+   },
+   "guide": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 12,
+    "part": 100,
+    "worst": 8
+   },
+   "status": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 12,
+    "part": 100,
+    "worst": 8
+   },
+   "search": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 13,
+    "part": 100,
+    "worst": 8
+   }
+  },
+  "hc-light|1920x1080": {
+   "pages": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 12,
+    "part": 100,
+    "worst": 8.2
+   },
+   "examples": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 12,
+    "part": 100,
+    "worst": 8.2
+   },
+   "mode": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 13,
+    "part": 100,
+    "worst": 8.2
+   },
+   "run": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 13,
+    "part": 100,
+    "worst": 8.2
+   },
+   "field": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 12,
+    "part": 100,
+    "worst": 8.2
+   },
+   "guide": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 12,
+    "part": 100,
+    "worst": 8.2
+   },
+   "status": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 12,
+    "part": 100,
+    "worst": 8.2
+   },
+   "search": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 13,
+    "part": 100,
+    "worst": 8.2
+   }
+  },
+  "hc-light|1536x864": {
+   "pages": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 12,
+    "part": 100,
+    "worst": 8.2
+   },
+   "examples": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 12,
+    "part": 100,
+    "worst": 8.2
+   },
+   "mode": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 13,
+    "part": 100,
+    "worst": 8.2
+   },
+   "run": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 13,
+    "part": 100,
+    "worst": 8.2
+   },
+   "field": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 12,
+    "part": 100,
+    "worst": 8.2
+   },
+   "guide": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 12,
+    "part": 100,
+    "worst": 8.2
+   },
+   "status": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 12,
+    "part": 100,
+    "worst": 8.2
+   },
+   "search": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 13,
+    "part": 100,
+    "worst": 8.2
+   }
+  },
+  "hc-light|1280x720": {
+   "pages": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 12,
+    "part": 100,
+    "worst": 8.2
+   },
+   "examples": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 13,
+    "part": 100,
+    "worst": 8.2
+   },
+   "mode": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 13,
+    "part": 100,
+    "worst": 8.2
+   },
+   "run": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 13,
+    "part": 100,
+    "worst": 8.2
+   },
+   "field": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 12,
+    "part": 100,
+    "worst": 8.2
+   },
+   "guide": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 12,
+    "part": 100,
+    "worst": 8.2
+   },
+   "status": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 12,
+    "part": 100,
+    "worst": 8.2
+   },
+   "search": {
+    "target_shown": true,
+    "card_beside": true,
+    "card_whole": true,
+    "card_readable": true,
+    "gap": 13,
+    "part": 100,
+    "worst": 8.2
+   }
+  }
+ },
+ "evaluate": {
+  "steps": [
+   {
+    "id": "open",
+    "open_before": true,
+    "done_by_itself": true,
+    "waited_s": 0.109,
+    "says": "The rocket is open as a new project. Its inputs are set and nothing is solved yet."
+   },
+   {
+    "id": "fly",
+    "open_before": true,
+    "done_by_itself": true,
+    "waited_s": 3.631,
+    "says": "Apogee 755 m (2,478 ft), and it leaves the rail at 22 m/s (72 ft/s). Every number has a badge that says how far to trust it, and Show calculation behind it."
+   },
+   {
+    "id": "watch",
+    "open_before": true,
+    "done_by_itself": true,
+    "waited_s": 0.344,
+    "says": "The curves below run with the picture. Record makes a video of it."
+   },
+   {
+    "id": "change",
+    "open_before": true,
+    "done_by_itself": true,
+    "waited_s": 0.125,
+    "says": "The margin fell from 3.06 to 2.35 calibers: less stable, but also less turned by the wind. Flight has a yellow dot now, because its result belongs to the old fins."
+   },
+   {
+    "id": "again",
+    "open_before": true,
+    "done_by_itself": true,
+    "waited_s": 3.09,
+    "says": "Apogee 811 m (2,660 ft): smaller fins, less drag, 56 m higher. Explorer & Provenance keeps both flights and can bring the old fins back."
+   },
+   {
+    "id": "motor",
+    "open_before": true,
+    "done_by_itself": true,
+    "waited_s": 0.26,
+    "says": "194 N s of total impulse, class H. This motor was solved by the app itself; the same page reads .eng and .rse files."
+   },
+   {
+    "id": "safe",
+    "open_before": true,
+    "done_by_itself": true,
+    "waited_s": 0.003,
+    "says": "Each check shows the value, the limit and the reason. The limits are common guidance; your club's safety code decides."
+   },
+   {
+    "id": "spread",
+    "open_before": true,
+    "done_by_itself": true,
+    "waited_s": 145.757,
+    "says": "The mean apogee is 812 m and the standard deviation 25 m. The landing ellipses say where to look for the rocket and how far people must stand away."
+   },
+   {
+    "id": "report",
+    "open_before": true,
+    "done_by_itself": true,
+    "waited_s": 0.22,
+    "says": "The PDF is in your reports folder; the message names the file."
+   },
+   {
+    "id": "trust",
+    "open_before": true,
+    "done_by_itself": true,
+    "waited_s": 0.003,
+    "says": "The known failures are on it too. That was the evaluation: an example, a change, a flight, a safety check, a spread and a report, all on this computer."
+   }
+  ]
+ },
+ "layout": {
+  "keyboard": true,
+  "width_after_restart": true,
+  "preset_after_restart": true,
+  "each_page_its_own": true,
+  "reset": true
+ },
+ "windows_contrast": {
+  "tabs": {
+   "home/": {
+    "weak": [],
+    "cut": []
+   },
+   "propellants/Point": {
+    "weak": [],
+    "cut": []
+   },
+   "propellants/Sweeps": {
+    "weak": [],
+    "cut": []
+   },
+   "propellants/Library": {
+    "weak": [],
+    "cut": []
+   },
+   "liquid/Define": {
+    "weak": [],
+    "cut": []
+   },
+   "liquid/Injector": {
+    "weak": [],
+    "cut": []
+   },
+   "liquid/Feed": {
+    "weak": [],
+    "cut": []
+   },
+   "liquid/Thermal": {
+    "weak": [],
+    "cut": []
+   },
+   "liquid/Cycle": {
+    "weak": [],
+    "cut": []
+   },
+   "liquid/Stability": {
+    "weak": [],
+    "cut": []
+   },
+   "solid/Define": {
+    "weak": [],
+    "cut": []
+   },
+   "solid/Review": {
+    "weak": [],
+    "cut": []
+   },
+   "solid/Burnback": {
+    "weak": [],
+    "cut": []
+   },
+   "solid/Port flow": {
+    "weak": [],
+    "cut": []
+   },
+   "solid/Drawings": {
+    "weak": [],
+    "cut": []
+   },
+   "hybrid/Define": {
+    "weak": [],
+    "cut": []
+   },
+   "hybrid/Review": {
+    "weak": [],
+    "cut": []
+   },
+   "hybrid/Tank": {
+    "weak": [],
+    "cut": []
+   },
+   "hybrid/Drawings": {
+    "weak": [],
+    "cut": []
+   },
+   "nozzle/Contour": {
+    "weak": [],
+    "cut": []
+   },
+   "nozzle/3-D": {
+    "weak": [],
+    "cut": []
+   },
+   "nozzle/Export": {
+    "weak": [],
+    "cut": []
+   },
+   "test-data/Import": {
+    "weak": [],
+    "cut": []
+   },
+   "test-data/Results": {
+    "weak": [],
+    "cut": []
+   },
+   "test-data/Calibration": {
+    "weak": [],
+    "cut": []
+   },
+   "test-data/Erosion": {
+    "weak": [],
+    "cut": []
+   },
+   "motor-library/Browse": {
+    "weak": [],
+    "cut": []
+   },
+   "motor-library/Finder": {
+    "weak": [],
+    "cut": []
+   },
+   "motor-library/Compare": {
+    "weak": [],
+    "cut": []
+   },
+   "motor-library/Configurations": {
+    "weak": [],
+    "cut": []
+   },
+   "designer/Side view": {
+    "weak": [],
+    "cut": []
+   },
+   "designer/3D view": {
+    "weak": [],
+    "cut": []
+   },
+   "designer/Design aids": {
+    "weak": [],
+    "cut": []
+   },
+   "designer/Budgets": {
+    "weak": [],
+    "cut": []
+   },
+   "designer/Parts & build": {
+    "weak": [],
+    "cut": []
+   },
+   "designer/Export": {
+    "weak": [],
+    "cut": []
+   },
+   "aero/Components": {
+    "weak": [],
+    "cut": []
+   },
+   "aero/Sweep": {
+    "weak": [],
+    "cut": []
+   },
+   "aero/Drag breakdown": {
+    "weak": [],
+    "cut": []
+   },
+   "aero/High angle": {
+    "weak": [],
+    "cut": []
+   },
+   "aero/Roll and wind": {
+    "weak": [],
+    "cut": []
+   },
+   "structures/Loads": {
+    "weak": [],
+    "cut": []
+   },
+   "structures/Fin flutter": {
+    "weak": [],
+    "cut": []
+   },
+   "structures/Recovery": {
+    "weak": [],
+    "cut": []
+   },
+   "structures/Safety checks": {
+    "weak": [],
+    "cut": []
+   },
+   "structures/Heating": {
+    "weak": [],
+    "cut": []
+   },
+   "structures/Charge & vents": {
+    "weak": [],
+    "cut": []
+   },
+   "flight/Summary": {
+    "weak": [],
+    "cut": []
+   },
+   "flight/Trajectory": {
+    "weak": [],
+    "cut": []
+   },
+   "flight/Plots": {
+    "weak": [],
+    "cut": []
+   },
+   "flight/Replay": {
+    "weak": [],
+    "cut": []
+   },
+   "flight/Simulations": {
+    "weak": [],
+    "cut": []
+   },
+   "flight/Compare": {
+    "weak": [],
+    "cut": []
+   },
+   "monte-carlo/Landing": {
+    "weak": [],
+    "cut": []
+   },
+   "monte-carlo/Distributions": {
+    "weak": [],
+    "cut": []
+   },
+   "monte-carlo/Convergence": {
+    "weak": [],
+    "cut": []
+   },
+   "monte-carlo/Runs": {
+    "weak": [],
+    "cut": []
+   },
+   "monte-carlo/Sensitivity": {
+    "weak": [],
+    "cut": []
+   },
+   "optimize/Rocket": {
+    "weak": [],
+    "cut": []
+   },
+   "optimize/Engine": {
+    "weak": [],
+    "cut": []
+   },
+   "optimize/Sensitivity": {
+    "weak": [],
+    "cut": []
+   },
+   "bench/Test": {
+    "weak": [],
+    "cut": []
+   },
+   "bench/Format": {
+    "weak": [],
+    "cut": []
+   },
+   "simple/": {
+    "weak": [],
+    "cut": []
+   },
+   "certification/Level": {
+    "weak": [],
+    "cut": []
+   },
+   "certification/Checklist": {
+    "weak": [],
+    "cut": []
+   },
+   "certification/Documents": {
+    "weak": [],
+    "cut": []
+   },
+   "certification/IREC checks": {
+    "weak": [],
+    "cut": []
+   },
+   "certification/Rocketry Challenge": {
+    "weak": [],
+    "cut": []
+   },
+   "certification/FMEA": {
+    "weak": [],
+    "cut": []
+   },
+   "certification/Document packs": {
+    "weak": [],
+    "cut": []
+   },
+   "go-no-go/": {
+    "weak": [],
+    "cut": []
+   },
+   "flight-card/Card": {
+    "weak": [],
+    "cut": []
+   },
+   "flight-card/Print preview": {
+    "weak": [],
+    "cut": []
+   },
+   "logbook/Flights": {
+    "weak": [],
+    "cut": []
+   },
+   "logbook/Predicted and measured": {
+    "weak": [],
+    "cut": []
+   },
+   "logbook/Drag correction": {
+    "weak": [],
+    "cut": []
+   },
+   "flowfield/Field": {
+    "weak": [],
+    "cut": []
+   },
+   "flowfield/Residuals": {
+    "weak": [],
+    "cut": []
+   },
+   "flowfield/Drag table": {
+    "weak": [],
+    "cut": []
+   },
+   "flowfield/Export": {
+    "weak": [],
+    "cut": []
+   },
+   "reports/Builder": {
+    "weak": [],
+    "cut": []
+   },
+   "reports/Preview": {
+    "weak": [],
+    "cut": []
+   },
+   "explorer/Runs": {
+    "weak": [],
+    "cut": []
+   },
+   "explorer/Correlogram": {
+    "weak": [],
+    "cut": []
+   },
+   "explorer/Design diff": {
+    "weak": [],
+    "cut": []
+   },
+   "settings/Appearance": {
+    "weak": [],
+    "cut": []
+   },
+   "settings/Units": {
+    "weak": [],
+    "cut": []
+   },
+   "settings/Solvers": {
+    "weak": [],
+    "cut": []
+   },
+   "settings/Launch site defaults": {
+    "weak": [],
+    "cut": []
+   },
+   "settings/Libraries & data folder": {
+    "weak": [],
+    "cut": []
+   },
+   "settings/Online data": {
+    "weak": [],
+    "cut": []
+   },
+   "settings/GPU": {
+    "weak": [],
+    "cut": []
+   },
+   "settings/Reports": {
+    "weak": [],
+    "cut": []
+   },
+   "settings/Safety checks": {
+    "weak": [],
+    "cut": []
+   },
+   "settings/Plugins": {
+    "weak": [],
+    "cut": []
+   },
+   "settings/AI agents": {
+    "weak": [],
+    "cut": []
+   },
+   "settings/Shortcuts": {
+    "weak": [],
+    "cut": []
+   },
+   "settings/Advanced": {
+    "weak": [],
+    "cut": []
+   },
+   "help/Docs": {
+    "weak": [],
+    "cut": []
+   },
+   "help/Glossary": {
+    "weak": [],
+    "cut": []
+   },
+   "help/Validation": {
+    "weak": [],
+    "cut": []
+   },
+   "help/About": {
+    "weak": [],
+    "cut": []
+   },
+   "help/Tutorials": {
+    "weak": [],
+    "cut": []
+   },
+   "help/Guide": {
+    "weak": [],
+    "cut": []
+   }
+  },
+  "starts_dark": true,
+  "starts_light": true,
+  "more_contrast_starts": true,
+  "choice_kept": true,
+  "selected": {
+   "table_row": true,
+   "sidebar": true,
+   "tab": true,
+   "segment": true,
+   "menu_item": true,
+   "settings_section": true
+  },
+  "selected_ratios": {
+   "table_row": {
+    "ratio": 14.37
+   },
+   "sidebar": {
+    "ratio": 14.37
+   },
+   "tab": {
+    "ratio": 14.37
+   },
+   "segment": {
+    "ratio": 14.37
+   },
+   "menu_item": {
+    "ratio": 14.37
+   },
+   "settings_section": {
+    "ratio": 14.37
+   }
+  },
+  "states": {
+   "solved": true,
+   "stale": true,
+   "failed": true
+  }
+ },
+ "ci": {
+  "run_id": "53172552629",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "6ced9145195da19935679e92798870565379719f",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
