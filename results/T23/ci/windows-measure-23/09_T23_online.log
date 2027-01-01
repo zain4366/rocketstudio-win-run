@@ -1,0 +1,6 @@
+01:33:01 engines: {'thermo': 'ready', 'flight': 'ready'}
+hrrr: ok
+gfs: ok
+era5: ok
+sounding: RuntimeError: /v1/online/download: failed {'code': 'REDIRECT_REFUSED', 'message': 'the server redirected to https://iem.weather.im/geojson/network/RAOB.geojson; redirects are not followed', 'why': 'a Download button may reach only the hosts named in its ADR', 'fix': '', 'field': ''}
+terrain: ok
