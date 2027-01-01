@@ -1,0 +1,68 @@
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+-- flight:l2-generic-j mavlink: 152.8 s
+-- flight:l2-generic-j text: 155.8 s
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+-- flight:l1-generic-h text: 179.9 s
+-- flight:l1-generic-h mavlink: 180.5 s
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+-- flight:knsb-dual-deploy text: 137.9 s
+-- flight:knsb-dual-deploy mavlink: 138.1 s
+-- injected:text 0: 20.4 s
+-- injected:text 1: 20.1 s
+-- injected:text with the board's time 0: 20.1 s
+-- injected:text with the board's time 1: 20.0 s
+-- injected:status text 0: 20.1 s
+-- injected:status text 1: 20.0 s
+-- flight:l3-generic-m text: 191.4 s
+-- flight:l3-generic-m mavlink: 191.8 s
+-- injected:pin 0: 20.1 s
+-- injected:pin 1: 20.1 s
+-- injected:pin 2: 21.6 s
+-- injected:pin 3: 21.6 s
+-- injected:pin 4: 21.6 s
+-- injected:actuator 0: 20.9 s
+-- injected:actuator 1: 23.3 s
+-- injected:actuator 2: 23.5 s
+-- sockets: 24.8 s
+-- refusals: 5.4 s
+  ok   settings no_flight_said (0.7 s)
+  ok   settings needs_6dof_said (3.5 s)
+  ok   settings state (7.9 s)
+  ok   settings inputs_one_undo_step (0.0 s)
+-- verdicts: 43.7 s
+  ok   settings bad_inputs_refused (5.1 s)
+  ok   settings preview (0.1 s)
+  ok   settings example_receiver (0.2 s)
+  ok   settings port_list (0.0 s)
+-- unchanged: 22.4 s
+  ok   runs     practice_run (22.6 s)
+  ok   settings port_names_refused (5.9 s)
+  ok   settings real_port_needs_the_word (1.5 s)
+  ok   settings overfull_refused (1.4 s)
+-- api:settings: 26.8 s
+  ok   runs     live_since (17.6 s)
+  ok   more     keep_and_undo (25.9 s)
+  ok   files    csv_ (24.8 s)
+  ok   files    log_file (0.0 s)
+  ok   files    agent_cannot_reach_it (0.1 s)
+-- api:files: 25.2 s
+  ok   more     cancel (22.2 s)
+  ok   more     one_at_a_time (1.7 s)
+  ok   runs     perfect_run (31.5 s)
+  ok   more     kept_test_outdated (17.9 s)
+  ok   more     saved_and_opened_again (15.1 s)
+-- api:more: 83.3 s
+  ok   runs     wire_run (30.4 s)
+-- api:runs: 102.5 s
+-- serial: 51.3 s
+-- timing: 106.7 s
+engine.json: 32 of 32 shares measured in 684 s; 0 not measured yet
