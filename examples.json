@@ -1,0 +1,110 @@
+{
+ "machine": "arm64",
+ "system": "macOS-15.8.3-arm64-arm-64bit",
+ "limit_rel": 0.001,
+ "not_the_same": [
+  "rocketpy-valetudo"
+ ],
+ "rows": [
+  {
+   "example": "hybrid-gox-htpb-regulated",
+   "values": 192,
+   "worst_rel": 3.3848773719217407e-13,
+   "worst": "thermo.stations.exit.mole_fractions.O2",
+   "time_of_a_maximum_rel": 0.0,
+   "time_of_a_maximum": null,
+   "wrong": [],
+   "seconds": 10.3
+  },
+  {
+   "example": "hybrid-n2o-htpb-blowdown",
+   "values": 199,
+   "worst_rel": 5.879066528476449e-06,
+   "worst": "hybrid.mass_balance.fuel_rel",
+   "time_of_a_maximum_rel": 0.0,
+   "time_of_a_maximum": null,
+   "wrong": [],
+   "seconds": 20.45
+  },
+  {
+   "example": "knsb-dual-deploy",
+   "values": 325,
+   "worst_rel": 9.986299159602052e-05,
+   "worst": "flight.summary.main_deploy_altitude_m",
+   "time_of_a_maximum_rel": 0.007905009761703857,
+   "time_of_a_maximum": "flight.summary.max_acceleration_t_s",
+   "wrong": [],
+   "seconds": 9.96
+  },
+  {
+   "example": "l1-generic-h",
+   "values": 214,
+   "worst_rel": 1.6294255396640258e-05,
+   "worst": "flight.landing.y_m",
+   "time_of_a_maximum_rel": 4.291521720969253e-05,
+   "time_of_a_maximum": "flight.summary.max_mach_t_s",
+   "wrong": [],
+   "seconds": 4.25
+  },
+  {
+   "example": "l2-generic-j",
+   "values": 218,
+   "worst_rel": 6.56564689397942e-05,
+   "worst": "flight.measures.max_q_Pa",
+   "time_of_a_maximum_rel": 0.0008869679860555074,
+   "time_of_a_maximum": "flight.summary.max_q_t_s",
+   "wrong": [],
+   "seconds": 6.08
+  },
+  {
+   "example": "l3-generic-m",
+   "values": 218,
+   "worst_rel": 0.00010729004515363411,
+   "worst": "flight.summary.max_acceleration_m_s2",
+   "time_of_a_maximum_rel": 0.0029240115826055595,
+   "time_of_a_maximum": "flight.summary.max_acceleration_t_s",
+   "wrong": [],
+   "seconds": 7.26
+  },
+  {
+   "example": "liquid-lm-ascent-class",
+   "values": 236,
+   "worst_rel": 7.58285237084964e-13,
+   "worst": "liquid.cooling.flux.flux_max_x_m",
+   "time_of_a_maximum_rel": 0.0,
+   "time_of_a_maximum": null,
+   "wrong": [],
+   "seconds": 0.7
+  },
+  {
+   "example": "liquid-lox-rp1-pressure-fed",
+   "values": 237,
+   "worst_rel": 1.5781194251639308e-12,
+   "worst": "liquid.cooling.flux.flux_max_x_m",
+   "time_of_a_maximum_rel": 0.0,
+   "time_of_a_maximum": null,
+   "wrong": [],
+   "seconds": 0.61
+  },
+  {
+   "example": "rocketpy-valetudo",
+   "values": 214,
+   "worst_rel": 0.001883496817546197,
+   "worst": "flight.summary.max_acceleration_m_s2",
+   "time_of_a_maximum_rel": 0.0033819451945562152,
+   "time_of_a_maximum": "flight.summary.max_acceleration_t_s",
+   "wrong": [],
+   "seconds": 5.62
+  },
+  {
+   "example": "three-stage-model",
+   "values": 224,
+   "worst_rel": 0.00028439449180115334,
+   "worst": "flight.measures.main_deploy_m_s",
+   "time_of_a_maximum_rel": 0.003371914865579916,
+   "time_of_a_maximum": "flight.summary.max_q_t_s",
+   "wrong": [],
+   "seconds": 6.68
+  }
+ ]
+}
