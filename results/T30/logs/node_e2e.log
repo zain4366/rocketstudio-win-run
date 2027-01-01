@@ -1,0 +1,21 @@
+18:16:54 -- switch
+18:17:30 page switch: optimize/Rocket 17 then 43 ms, optimize/Engine 15 then 16 ms, optimize/Sensitivity 18 then 14 ms, mc/Sensitivity 19 then 16 ms
+18:17:30 -- empty
+18:17:33 -- inputs
+18:17:43 -- goal
+18:17:51 -- run
+18:18:01 -- apply
+18:18:09 -- cancel
+18:18:19 -- motors
+18:18:29 -- keyboard_run
+18:18:35 -- engine
+18:18:46 -- sens
+18:18:59 -- beside
+18:19:05 -- windows
+18:19:22 -- contrast
+18:19:28 contrast dark: 642 texts, worst text 5.21 (optimize/Rocket: button.seg "Full"), worst line 3.17 (mc/Sensitivity: select#mc-p-thrust_scale-dist.text-field.mc-dist "NormalUniformCustom")
+18:19:35 contrast light: 642 texts, worst text 5.17 (optimize/Rocket: button.seg "Full"), worst line 3.18 (mc/Sensitivity: select#mc-p-thrust_scale-dist.text-field.mc-dist "NormalUniformCustom")
+18:19:42 contrast hc-dark: 638 texts, worst text 8.00 (optimize/Rocket: button.seg "Full"), worst line 18.42 (mc/Sensitivity: select#mc-p-thrust_scale-dist.text-field.mc-dist "NormalUniformCustom")
+18:19:48 contrast hc-light: 638 texts, worst text 8.23 (optimize/Rocket: button.seg "Full"), worst line 18.76 (mc/Sensitivity: select#mc-p-thrust_scale-dist.text-field.mc-dist "NormalUniformCustom")
+18:19:48 -- keyboard
+18:19:55 e2e_T30: 73 assertions, 0 failed; features failed: none; 0 console errors, 0 stray words, 0 external requests
