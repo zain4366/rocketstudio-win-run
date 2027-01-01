@@ -1,0 +1,9 @@
+18:17:49 e -- switch
+18:19:58 e   slowest: propellants/Point 74 ms, monte-carlo/Distributions 53.4 ms, flowfield/Field 50.3 ms, certification/FMEA 49.5 ms, flight/Plots 44.3 ms
+18:19:58 e    switch: 129.1 s
+18:19:58 e -- typing
+18:20:04 e    typing: 5.7 s
+18:20:04 e -- drawing
+18:20:36 e   side view 566.2, 3-D 19.2 (on the screen 18.1), plot 64.1, landing points 64.3, flow 51.6 a second; ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11)
+18:20:37 e    drawing: 32.7 s
+18:20:37 e e2e_T32 e: 5 assertions, 0 failed; features failed: none; 0 console errors, 0 stray words, 0 external requests; 168 s
