@@ -1,0 +1,369 @@
+{
+ "source": "github-windows-webview2",
+ "code_hash": "d7bc8004d281132eefb27d9b3c92feabaef5d995020d61d1e7f748c1de85882b",
+ "date": "2027-01-01T04:29:40.220Z",
+ "ids": {
+  "UX-EX1": [
+   {
+    "name": "an empty history says what will be here, with a way to the first run",
+    "ok": true,
+    "detail": {
+     "a": "No runs yet. Every solve, flight, Monte Carlo and flow is kept here with its inputs and versions.\n\nRun a flight",
+     "at": "#/flight",
+     "b": "No runs to compare yet. Run a few flights with different designs, then see what goes with what.\n\nRun a flight"
+    }
+   },
+   {
+    "name": "50 newest runs with date, type, key inputs and results, project and versions",
+    "ok": true,
+    "detail": {
+     "rows": 50,
+     "numbers": 184,
+     "wrong": [],
+     "count": "68 runs"
+    }
+   },
+   {
+    "name": "the next runs come under the first 50",
+    "ok": true,
+    "detail": {
+     "shown": 68,
+     "of": 68
+    }
+   },
+   {
+    "name": "one type of run",
+    "ok": true,
+    "detail": 15
+   },
+   {
+    "name": "ordered by a result both ways, and by a column's heading",
+    "ok": true,
+    "detail": {
+     "apogee": "flight.summary.apogee_agl_m",
+     "shown": [
+      1612.3485027851293,
+      884.2342454342088,
+      875.2272250178839,
+      866.3116352338357
+     ],
+     "byDate": "descending"
+    }
+   },
+   {
+    "name": "the failed ones, with what went wrong",
+    "ok": true,
+    "detail": [
+     {
+      "id": 68,
+      "module": "recovery",
+      "status": "failed",
+      "text": " 1 Jan 2027, 04:30 #68 Recovery failed Motor Default Wind at the ground 3.000 m/s L1 certification rocket (H motor), App 0.0.0 rocket did not leave the rail (thrust-to-weight too low)"
+     }
+    ]
+   },
+   {
+    "name": "found by number and by words",
+    "ok": true,
+    "detail": {
+     "one": 1,
+     "words": 7
+    }
+   },
+   {
+    "name": "no match says so",
+    "ok": true
+   },
+   {
+    "name": "the runs on show as CSV with units in the header",
+    "ok": true,
+    "detail": {
+     "lines": 69,
+     "of": 68,
+     "head": "run,date_utc,type,kind,status,project,tags,duration [s],versions,\"design.Generic L1 rocket (54 mm, H).reference.type\",\"d"
+    }
+   },
+   {
+    "name": "the table and the correlogram follow the unit system",
+    "ok": true,
+    "detail": {
+     "axis": [
+      "in",
+      "",
+      "ft",
+      "ft/s"
+     ]
+    }
+   },
+   {
+    "name": "one run: inputs, results, the versions it was made with",
+    "ok": true,
+    "detail": "Flight, run 49\n\n1 Jan 2027, 04:30 · L1 certification rocket (H motor) · took 1.51 s\n\nRestore this design\nRun again\nDiffers from the project now (1)\nInput\tThis run\tNow\nRocket › Fins › span\t77.00 mm\t91."
+   },
+   {
+    "name": "how the run differs from the project now, this run beside now",
+    "ok": true,
+    "detail": {
+     "span": {
+      "column": "design.Fins.span_m",
+      "label": "Rocket › Fins › span",
+      "value": 0.077,
+      "kind": "length",
+      "now": 0.091
+     },
+     "said": [
+      0.077,
+      0.091
+     ]
+    }
+   },
+   {
+    "name": "a tag on the run, in the table too",
+    "ok": true,
+    "detail": {
+     "tagged": [
+      "best so far"
+     ],
+     "inRow": "best so far"
+    }
+   },
+   {
+    "name": "a click on the tag shows the runs that have it",
+    "ok": true,
+    "detail": {
+     "only": 1,
+     "choice": "best so far"
+    }
+   },
+   {
+    "name": "and it can be taken off",
+    "ok": true
+   },
+   {
+    "name": "the run's design is the project's, and its results came back with it",
+    "ok": true,
+    "detail": {
+     "span": 0.077,
+     "told": "6 results came back from the history. Undo takes it all back.\nUndo",
+     "flight": "solved"
+    }
+   },
+   {
+    "name": "one Undo gives back the design from before, letter for letter",
+    "ok": true
+   },
+   {
+    "name": "a run from another project asks first, and opens as a project of its own",
+    "ok": true,
+    "detail": {
+     "name": "KNSB motor with dual deployment",
+     "kept": true,
+     "project": "KNSB motor with dual deployment"
+    }
+   },
+   {
+    "name": "the stored inputs once more through today's engines: the same numbers, kept as a run of its own",
+    "ok": true,
+    "detail": "The same numbers again. Kept as run 69.\nOpen run 69"
+   },
+   {
+    "name": "deleting asks first, and Cancel leaves every run",
+    "ok": true,
+    "detail": "Delete 2 runs?\n\nThe runs leave the history for good, with the design, the results and the pictures of a sudden start kept there. The project itself does not change.\n\nCancel\nDelete"
+   },
+   {
+    "name": "the chosen runs are gone, the others are there",
+    "ok": true,
+    "detail": {
+     "left": 67,
+     "was": 69
+    }
+   },
+   {
+    "name": "F1 leads to the help of the Explorer",
+    "ok": true,
+    "detail": "Help\n\nMethods, glossary, validation and licences\n\nDocs\nGlossary\nValidation\nAbout\nTutorials\nSearch\nMethods and assumptions\nPropellants: equilibrium thermochemist"
+   }
+  ],
+  "EXP-01": [
+   {
+    "name": "an empty history says what will be here, with a way to the first run",
+    "ok": true,
+    "detail": {
+     "a": "No runs yet. Every solve, flight, Monte Carlo and flow is kept here with its inputs and versions.\n\nRun a flight",
+     "at": "#/flight",
+     "b": "No runs to compare yet. Run a few flights with different designs, then see what goes with what.\n\nRun a flight"
+    }
+   },
+   {
+    "name": "50 newest runs with date, type, key inputs and results, project and versions",
+    "ok": true,
+    "detail": {
+     "rows": 50,
+     "numbers": 184,
+     "wrong": [],
+     "count": "68 runs"
+    }
+   },
+   {
+    "name": "the failed ones, with what went wrong",
+    "ok": true,
+    "detail": [
+     {
+      "id": 68,
+      "module": "recovery",
+      "status": "failed",
+      "text": " 1 Jan 2027, 04:30 #68 Recovery failed Motor Default Wind at the ground 3.000 m/s L1 certification rocket (H motor), App 0.0.0 rocket did not leave the rail (thrust-to-weight too low)"
+     }
+    ]
+   },
+   {
+    "name": "the runs on show as CSV with units in the header",
+    "ok": true,
+    "detail": {
+     "lines": 69,
+     "of": 68,
+     "head": "run,date_utc,type,kind,status,project,tags,duration [s],versions,\"design.Generic L1 rocket (54 mm, H).reference.type\",\"d"
+    }
+   },
+   {
+    "name": "one run: inputs, results, the versions it was made with",
+    "ok": true,
+    "detail": "Flight, run 49\n\n1 Jan 2027, 04:30 · L1 certification rocket (H motor) · took 1.51 s\n\nRestore this design\nRun again\nDiffers from the project now (1)\nInput\tThis run\tNow\nRocket › Fins › span\t77.00 mm\t91."
+   },
+   {
+    "name": "a tag on the run, in the table too",
+    "ok": true,
+    "detail": {
+     "tagged": [
+      "best so far"
+     ],
+     "inRow": "best so far"
+    }
+   },
+   {
+    "name": "the chosen runs are gone, the others are there",
+    "ok": true,
+    "detail": {
+     "left": 67,
+     "was": 69
+    }
+   }
+  ],
+  "UX-EX2": [
+   {
+    "name": "the table and the correlogram follow the unit system",
+    "ok": true,
+    "detail": {
+     "axis": [
+      "in",
+      "",
+      "ft",
+      "ft/s"
+     ]
+    }
+   }
+  ],
+  "EXP-02": [
+   {
+    "name": "the run's design is the project's, and its results came back with it",
+    "ok": true,
+    "detail": {
+     "span": 0.077,
+     "told": "6 results came back from the history. Undo takes it all back.\nUndo",
+     "flight": "solved"
+    }
+   },
+   {
+    "name": "one Undo gives back the design from before, letter for letter",
+    "ok": true
+   },
+   {
+    "name": "a run from another project asks first, and opens as a project of its own",
+    "ok": true,
+    "detail": {
+     "name": "KNSB motor with dual deployment",
+     "kept": true,
+     "project": "KNSB motor with dual deployment"
+    }
+   }
+  ],
+  "EXP-03": [
+   {
+    "name": "the stored inputs once more through today's engines: the same numbers, kept as a run of its own",
+    "ok": true,
+    "detail": "The same numbers again. Kept as run 69.\nOpen run 69"
+   }
+  ],
+  "UX-F5": [
+   {
+    "name": "F1 leads to the help of the Explorer",
+    "ok": true,
+    "detail": "Help\n\nMethods, glossary, validation and licences\n\nDocs\nGlossary\nValidation\nAbout\nTutorials\nSearch\nMethods and assumptions\nPropellants: equilibrium thermochemist"
+   },
+   {
+    "name": "no page shows a bare 'null', 'undefined' or 'NaN'",
+    "ok": true,
+    "detail": []
+   }
+  ]
+ },
+ "features": {
+  "empty_history": true,
+  "runs_table": true,
+  "runs_more": true,
+  "runs_filter_module": true,
+  "runs_sort": true,
+  "runs_filter_status": true,
+  "runs_search": true,
+  "csv": true,
+  "units": true,
+  "run_inspector": true,
+  "inspector_differences": true,
+  "tag_add": true,
+  "tag_filter": true,
+  "tag_remove": true,
+  "restore": true,
+  "restore_undo": true,
+  "restore_other_project": true,
+  "rerun": true,
+  "delete_confirm": true,
+  "delete": true,
+  "help_opens": true
+ },
+ "page_switch": {},
+ "contrast": {},
+ "keyboard": {
+  "tabs": {}
+ },
+ "screenshots": [
+  "T31_runs_empty.png",
+  "T31_runs.png",
+  "T31_inspector.png",
+  "T31_restored.png",
+  "T31_restore_other.png",
+  "T31_again.png"
+ ],
+ "notes": [],
+ "webview": "Microsoft Edge 158.0.4370.61, Chromium 158.0.8127.108, Microsoft Edge WebView2 158.0.4370.61",
+ "videos": [],
+ "sequences": [],
+ "stray_words": 0,
+ "strays": [],
+ "all_console_errors": [],
+ "console_errors": 0,
+ "external_requests": 0,
+ "external_urls": [],
+ "ci": {
+  "run_id": "53085901597",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "b93a7658573ec27739778f8efbcb8402508b5e49",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}

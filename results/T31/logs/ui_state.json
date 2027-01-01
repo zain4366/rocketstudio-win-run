@@ -1,0 +1,1435 @@
+{
+ "source": "github-windows-webview2",
+ "code_hash": "d7bc8004d281132eefb27d9b3c92feabaef5d995020d61d1e7f748c1de85882b",
+ "date": "2027-01-01T04:32:40.259Z",
+ "ids": {
+  "FLT-12": [
+   {
+    "name": "the replay stands at the flight's stored numbers (L1)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "the rocket is drawn at the flight's attitude (L1)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "rocket, rail and path to scale (L3)",
+    "ok": true,
+    "detail": [
+     {
+      "what": "rocket",
+      "camera": "follow, burning",
+      "drawn_px": 569.8380066867816,
+      "should_px": 566.7652138331171,
+      "from": 0.4572792962094817,
+      "to": 570.3434953288684,
+      "pixels": 5732,
+      "inside": true
+     },
+     {
+      "what": "rocket",
+      "camera": "follow, coasting",
+      "drawn_px": 924.989885915031,
+      "should_px": 918.4712476950614,
+      "from": 0.4798818131989197,
+      "to": 925.4841590646437,
+      "pixels": 15045,
+      "inside": true
+     },
+     {
+      "what": "rocket",
+      "camera": "ground",
+      "drawn_px": 289.20643941420394,
+      "should_px": 288.2350684691911,
+      "from": 0.3078896859332403,
+      "to": 289.5469816991656,
+      "pixels": 1484,
+      "inside": true
+     },
+     {
+      "what": "rail",
+      "camera": "follow",
+      "drawn_px": 515.1837099079183,
+      "should_px": 514.597990509033,
+      "from": -0.004265316983213682,
+      "to": 515.2012438078028,
+      "pixels": 1370,
+      "inside": true
+     },
+     {
+      "what": "rail",
+      "camera": "ground",
+      "drawn_px": 310.10054896356667,
+      "should_px": 308.7274372240201,
+      "from": -0.8287130769147805,
+      "to": 309.2930866063027,
+      "pixels": 587,
+      "inside": true
+     },
+     {
+      "what": "path",
+      "camera": "cinematic, whole path",
+      "drawn_px": 731.8,
+      "should_px": 732.2626212227397,
+      "from": -0.713839351706099,
+      "to": 733.2861606482938,
+      "pixels": 3119,
+      "inside": true
+     }
+    ]
+   },
+   {
+    "name": "the project's own motor: its grain as in the motor's result",
+    "ok": true,
+    "detail": "The attitude is from the same flight, flown again: every number of it equals the stored flight.\nUnder a parachute the attitude is not simulated: the rocket is drawn hanging from its lines.\nThe grain is the project's own: it burns back as in the motor's result. Ports that are not round are drawn round, with the same area."
+   },
+   {
+    "name": "a motor from the library: its inside is a drawing, and that is said",
+    "ok": true,
+    "detail": "The attitude is from the same flight, flown again: every number of it equals the stored flight.\nUnder a parachute the attitude is not simulated: the rocket is drawn hanging from its lines.\nThe inside of this motor is a drawing: nobody publishes its grain. The volume drawn is the propellant that is left."
+   }
+  ],
+  "UX-F5": [
+   {
+    "name": "the replay stands at the flight's stored numbers (L1)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "the rocket is drawn at the flight's attitude (L1)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "rocket, rail and path to scale (L3)",
+    "ok": true,
+    "detail": [
+     {
+      "what": "rocket",
+      "camera": "follow, burning",
+      "drawn_px": 569.8380066867816,
+      "should_px": 566.7652138331171,
+      "from": 0.4572792962094817,
+      "to": 570.3434953288684,
+      "pixels": 5732,
+      "inside": true
+     },
+     {
+      "what": "rocket",
+      "camera": "follow, coasting",
+      "drawn_px": 924.989885915031,
+      "should_px": 918.4712476950614,
+      "from": 0.4798818131989197,
+      "to": 925.4841590646437,
+      "pixels": 15045,
+      "inside": true
+     },
+     {
+      "what": "rocket",
+      "camera": "ground",
+      "drawn_px": 289.20643941420394,
+      "should_px": 288.2350684691911,
+      "from": 0.3078896859332403,
+      "to": 289.5469816991656,
+      "pixels": 1484,
+      "inside": true
+     },
+     {
+      "what": "rail",
+      "camera": "follow",
+      "drawn_px": 515.1837099079183,
+      "should_px": 514.597990509033,
+      "from": -0.004265316983213682,
+      "to": 515.2012438078028,
+      "pixels": 1370,
+      "inside": true
+     },
+     {
+      "what": "rail",
+      "camera": "ground",
+      "drawn_px": 310.10054896356667,
+      "should_px": 308.7274372240201,
+      "from": -0.8287130769147805,
+      "to": 309.2930866063027,
+      "pixels": 587,
+      "inside": true
+     },
+     {
+      "what": "path",
+      "camera": "cinematic, whole path",
+      "drawn_px": 731.8,
+      "should_px": 732.2626212227397,
+      "from": -0.713839351706099,
+      "to": 733.2861606482938,
+      "pixels": 3119,
+      "inside": true
+     }
+    ]
+   },
+   {
+    "name": "the project's own motor: its grain as in the motor's result",
+    "ok": true,
+    "detail": "The attitude is from the same flight, flown again: every number of it equals the stored flight.\nUnder a parachute the attitude is not simulated: the rocket is drawn hanging from its lines.\nThe grain is the project's own: it burns back as in the motor's result. Ports that are not round are drawn round, with the same area."
+   },
+   {
+    "name": "a motor from the library: its inside is a drawing, and that is said",
+    "ok": true,
+    "detail": "The attitude is from the same flight, flown again: every number of it equals the stored flight.\nUnder a parachute the attitude is not simulated: the rocket is drawn hanging from its lines.\nThe inside of this motor is a drawing: nobody publishes its grain. The volume drawn is the propellant that is left."
+   },
+   {
+    "name": "a changed design: the replay says that it shows the flight from before",
+    "ok": true,
+    "detail": "Something in the project has changed since this flight. The replay shows the stored flight; run it again for the present design.\nRun again"
+   },
+   {
+    "name": "without a flight it says what appears here",
+    "ok": true,
+    "detail": "The launch replay appears here after a flight: the whole flight to scale, with cameras, a HUD and video.\n\nRun flight"
+   },
+   {
+    "name": "no page shows a bare 'null', 'undefined' or 'NaN'",
+    "ok": true,
+    "detail": []
+   }
+  ]
+ },
+ "features": {
+  "own_grain_said": true,
+  "drawn_grain_said": true,
+  "stale_said": true,
+  "no_flight_said": true
+ },
+ "page_switch": {},
+ "contrast": {},
+ "keyboard": {
+  "tabs": {}
+ },
+ "screenshots": [
+  "T31_replay_own_motor.png",
+  "T31_replay_stale.png",
+  "T31_replay_none.png"
+ ],
+ "notes": [],
+ "webview": "Microsoft Edge 158.0.4370.61, Chromium 158.0.8127.108, Microsoft Edge WebView2 158.0.4370.61",
+ "replay_state": {
+  "rows": [
+   {
+    "project": "l1-generic-h",
+    "t": 0.03628391658165102,
+    "under_parachute": false,
+    "shown_t": 0.03628391658165102,
+    "axis_drawn": 1.5358897417550101,
+    "shown": {
+     "altitude": 0.07665762877206816,
+     "x_east": 0,
+     "y_north": 0.0026769433841402545,
+     "speed": 4.381739842211267,
+     "mach": 0.015681529527187085,
+     "acceleration": 126.35040177103905,
+     "vz": 4.379070604690041,
+     "propellant_mass": 0.14909154920999484,
+     "attitude": 1.5358897417550097
+    },
+    "flight": {
+     "altitude": 0.07665762877206816,
+     "x_east": 0,
+     "y_north": 0.0026769433841402545,
+     "speed": 4.381739842211267,
+     "mach": 0.015681529527187085,
+     "acceleration": 126.35040177103905,
+     "vz": 4.379070604690041,
+     "propellant_mass": 0.14909154920999484,
+     "attitude": 1.5358897417550097
+    }
+   },
+   {
+    "project": "l1-generic-h",
+    "t": 0.47803070406368003,
+    "under_parachute": false,
+    "shown_t": 0.47803070406368003,
+    "axis_drawn": 1.4506104130133173,
+    "shown": {
+     "altitude": 15.401149801421298,
+     "x_east": -0.179344354921694,
+     "y_north": 0.5547749484708779,
+     "speed": 66.96798074549093,
+     "mach": 0.19836207949480106,
+     "acceleration": 153.2147514239859,
+     "vz": 66.86755252279866,
+     "propellant_mass": 0.09893437097559932,
+     "attitude": 1.4506104130133173
+    },
+    "flight": {
+     "altitude": 15.401149801421298,
+     "x_east": -0.179344354921694,
+     "y_north": 0.5547749484708779,
+     "speed": 66.96798074549093,
+     "mach": 0.19836207949480106,
+     "acceleration": 153.2147514239859,
+     "vz": 66.86755252279866,
+     "propellant_mass": 0.09893437097559932,
+     "attitude": 1.4506104130133173
+    }
+   },
+   {
+    "project": "l1-generic-h",
+    "t": 0.9591487152961966,
+    "under_parachute": false,
+    "shown_t": 0.9591487152961966,
+    "axis_drawn": 1.4672255627762711,
+    "shown": {
+     "altitude": 65.37418019770007,
+     "x_east": -3.238913396767026,
+     "y_north": 2.437207826984289,
+     "speed": 140.93157583398624,
+     "mach": 0.41729054953618444,
+     "acceleration": 148.0648111877856,
+     "vz": 140.4806794775904,
+     "propellant_mass": 0.039459250961379276,
+     "attitude": 1.4672255627762711
+    },
+    "flight": {
+     "altitude": 65.37418019770007,
+     "x_east": -3.238913396767026,
+     "y_north": 2.437207826984289,
+     "speed": 140.93157583398624,
+     "mach": 0.41729054953618444,
+     "acceleration": 148.0648111877856,
+     "vz": 140.4806794775904,
+     "propellant_mass": 0.039459250961379276,
+     "attitude": 1.4672255627762711
+    }
+   },
+   {
+    "project": "l1-generic-h",
+    "t": 1.2963915665390047,
+    "under_parachute": false,
+    "shown_t": 1.2963915665390047,
+    "axis_drawn": 1.4657813901059706,
+    "shown": {
+     "altitude": 120.69394099159626,
+     "x_east": -7.398697885570776,
+     "y_north": 4.560045518317262,
+     "speed": 185.63100077528213,
+     "mach": 0.5498860013411331,
+     "acceleration": 60.386289678431936,
+     "vz": 184.9245235995149,
+     "propellant_mass": 2.7755575615628914e-17,
+     "attitude": 1.465781390105971
+    },
+    "flight": {
+     "altitude": 120.69394099159626,
+     "x_east": -7.398697885570776,
+     "y_north": 4.560045518317262,
+     "speed": 185.63100077528213,
+     "mach": 0.5498860013411331,
+     "acceleration": 60.386289678431936,
+     "vz": 184.9245235995149,
+     "propellant_mass": 2.7755575615628914e-17,
+     "attitude": 1.465781390105971
+    }
+   },
+   {
+    "project": "l1-generic-h",
+    "t": 1.6977248738055086,
+    "under_parachute": false,
+    "shown_t": 1.6977248738055086,
+    "axis_drawn": 1.4616597503768471,
+    "shown": {
+     "altitude": 190.41393361306302,
+     "x_east": -12.85241594896327,
+     "y_north": 7.286028854340612,
+     "speed": 163.93185614608515,
+     "mach": 0.48624106230553604,
+     "acceleration": 48.491114694614915,
+     "vz": 163.30858043488763,
+     "propellant_mass": 2.7755575615628914e-17,
+     "attitude": 1.461659750376847
+    },
+    "flight": {
+     "altitude": 190.41393361306302,
+     "x_east": -12.85241594896327,
+     "y_north": 7.286028854340612,
+     "speed": 163.93185614608515,
+     "mach": 0.48624106230553604,
+     "acceleration": 48.491114694614915,
+     "vz": 163.30858043488763,
+     "propellant_mass": 2.7755575615628914e-17,
+     "attitude": 1.461659750376847
+    }
+   },
+   {
+    "project": "l1-generic-h",
+    "t": 2.6872126623921546,
+    "under_parachute": false,
+    "shown_t": 2.6872126623921546,
+    "axis_drawn": 1.4492999903985793,
+    "shown": {
+     "altitude": 331.61286553268735,
+     "x_east": -23.769547747458052,
+     "y_north": 13.116438672103053,
+     "speed": 125.29642762574649,
+     "mach": 0.3727974177990527,
+     "acceleration": 31.691566724967206,
+     "vz": 124.81318623391351,
+     "propellant_mass": 2.7755575615628914e-17,
+     "attitude": 1.4492999903985795
+    },
+    "flight": {
+     "altitude": 331.61286553268735,
+     "x_east": -23.769547747458052,
+     "y_north": 13.116438672103053,
+     "speed": 125.29642762574649,
+     "mach": 0.3727974177990527,
+     "acceleration": 31.691566724967206,
+     "vz": 124.81318623391351,
+     "propellant_mass": 2.7755575615628914e-17,
+     "attitude": 1.4492999903985795
+    }
+   },
+   {
+    "project": "l1-generic-h",
+    "t": 3.8368324427357767,
+    "under_parachute": false,
+    "shown_t": 3.8368324427357767,
+    "axis_drawn": 1.4305311351705985,
+    "shown": {
+     "altitude": 456.698585783864,
+     "x_east": -33.30920893920241,
+     "y_north": 18.875876236164515,
+     "speed": 94.99612515500367,
+     "mach": 0.28371472004820086,
+     "acceleration": 22.109419693147853,
+     "vz": 94.6082020821189,
+     "propellant_mass": 2.7755575615628914e-17,
+     "attitude": 1.4305311351705987
+    },
+    "flight": {
+     "altitude": 456.698585783864,
+     "x_east": -33.30920893920241,
+     "y_north": 18.875876236164515,
+     "speed": 94.99612515500367,
+     "mach": 0.28371472004820086,
+     "acceleration": 22.109419693147853,
+     "vz": 94.6082020821189,
+     "propellant_mass": 2.7755575615628914e-17,
+     "attitude": 1.4305311351705987
+    }
+   },
+   {
+    "project": "l1-generic-h",
+    "t": 5.36927251105057,
+    "under_parachute": false,
+    "shown_t": 5.36927251105057,
+    "axis_drawn": 1.3973299651987232,
+    "shown": {
+     "altitude": 578.7392859328635,
+     "x_east": -42.63998523282581,
+     "y_north": 25.580467112370325,
+     "speed": 66.59349758471843,
+     "mach": 0.20006836623134674,
+     "acceleration": 15.746749980168394,
+     "vz": 66.26518289128606,
+     "propellant_mass": 2.7755575615628914e-17,
+     "attitude": 1.3973299651987232
+    },
+    "flight": {
+     "altitude": 578.7392859328635,
+     "x_east": -42.63998523282581,
+     "y_north": 25.580467112370325,
+     "speed": 66.59349758471843,
+     "mach": 0.20006836623134674,
+     "acceleration": 15.746749980168394,
+     "vz": 66.26518289128606,
+     "propellant_mass": 2.7755575615628914e-17,
+     "attitude": 1.3973299651987232
+    }
+   },
+   {
+    "project": "l1-generic-h",
+    "t": 8.442569632037781,
+    "under_parachute": false,
+    "shown_t": 8.442569632037781,
+    "axis_drawn": 1.2292146458787132,
+    "shown": {
+     "altitude": 718.4385588739694,
+     "x_east": -54.8370259095363,
+     "y_north": 37.34290957271815,
+     "speed": 27.516240186234143,
+     "mach": 0.08580695771289555,
+     "acceleration": 10.79560117872133,
+     "vz": 27.10316094567695,
+     "propellant_mass": 2.7755575615628914e-17,
+     "attitude": 1.2292146458787132
+    },
+    "flight": {
+     "altitude": 718.4385588739694,
+     "x_east": -54.8370259095363,
+     "y_north": 37.34290957271815,
+     "speed": 27.516240186234143,
+     "mach": 0.08580695771289555,
+     "acceleration": 10.79560117872133,
+     "vz": 27.10316094567695,
+     "propellant_mass": 2.7755575615628914e-17,
+     "attitude": 1.2292146458787132
+    }
+   },
+   {
+    "project": "l1-generic-h",
+    "t": 11.414967475141868,
+    "under_parachute": true,
+    "shown_t": 11.414967475141868,
+    "axis_drawn": 0.23691627337935142,
+    "shown": {
+     "altitude": 754.1226643715972,
+     "x_east": -61.90084348668609,
+     "y_north": 47.60832433843535,
+     "speed": 3.3220784795341167,
+     "mach": 0.016962237121574367,
+     "acceleration": 9.97073001336894,
+     "vz": -1.6214202206119892,
+     "propellant_mass": 2.7755575615628914e-17,
+     "attitude": 0.23691627337935145
+    },
+    "flight": {
+     "altitude": 754.1226643715972,
+     "x_east": -61.90084348668609,
+     "y_north": 47.60832433843535,
+     "speed": 3.3220784795341167,
+     "mach": 0.016962237121574367,
+     "acceleration": 9.97073001336894,
+     "vz": -1.6214202206119892,
+     "propellant_mass": 2.7755575615628914e-17,
+     "attitude": 0.23691627337935145
+    }
+   },
+   {
+    "project": "l1-generic-h",
+    "t": 14.179759807628997,
+    "under_parachute": true,
+    "shown_t": 14.179759807628997,
+    "axis_drawn": 0.23691627337935142,
+    "shown": {
+     "altitude": 741.3821492398781,
+     "x_east": -47.803355588445655,
+     "y_north": 52.45959697420375,
+     "speed": 8.436254741065145,
+     "mach": 0.015919667218908324,
+     "acceleration": 0.16074630355325978,
+     "vz": -5.3416750890196445,
+     "propellant_mass": 2.7755575615628914e-17,
+     "attitude": 0.23691627337935145
+    },
+    "flight": {
+     "altitude": 741.3821492398781,
+     "x_east": -47.803355588445655,
+     "y_north": 52.45959697420375,
+     "speed": 8.436254741065145,
+     "mach": 0.015919667218908324,
+     "acceleration": 0.16074630355325978,
+     "vz": -5.3416750890196445,
+     "propellant_mass": 2.7755575615628914e-17,
+     "attitude": 0.23691627337935145
+    }
+   },
+   {
+    "project": "l1-generic-h",
+    "t": 26.01424784977121,
+    "under_parachute": true,
+    "shown_t": 26.01424784977121,
+    "axis_drawn": 0.23691627337935142,
+    "shown": {
+     "altitude": 678.1876695571184,
+     "x_east": 27.92624146812951,
+     "y_north": 68.80735347806143,
+     "speed": 8.384095344833783,
+     "mach": 0.015874652919886913,
+     "acceleration": 0.015079662034147918,
+     "vz": -5.331791289402374,
+     "propellant_mass": 2.7755575615628914e-17,
+     "attitude": 0.23691627337935145
+    },
+    "flight": {
+     "altitude": 678.1876695571184,
+     "x_east": 27.92624146812951,
+     "y_north": 68.80735347806143,
+     "speed": 8.384095344833783,
+     "mach": 0.015874652919886913,
+     "acceleration": 0.015079662034147918,
+     "vz": -5.331791289402374,
+     "propellant_mass": 2.7755575615628914e-17,
+     "attitude": 0.23691627337935145
+    }
+   },
+   {
+    "project": "l1-generic-h",
+    "t": 75.02049739540153,
+    "under_parachute": true,
+    "shown_t": 75.02049739540153,
+    "axis_drawn": 0.23691627337935142,
+    "shown": {
+     "altitude": 418.5576763595004,
+     "x_east": 321.4021297448156,
+     "y_north": 123.57949842500712,
+     "speed": 7.632634956849966,
+     "mach": 0.015624154905035326,
+     "acceleration": 0.032570968388948324,
+     "vz": -5.264268086413498,
+     "propellant_mass": 2.7755575615628914e-17,
+     "attitude": 0.23691627337935145
+    },
+    "flight": {
+     "altitude": 418.5576763595004,
+     "x_east": 321.4021297448156,
+     "y_north": 123.57949842500712,
+     "speed": 7.632634956849966,
+     "mach": 0.015624154905035326,
+     "acceleration": 0.032570968388948324,
+     "vz": -5.264268086413498,
+     "propellant_mass": 2.7755575615628914e-17,
+     "attitude": 0.23691627337935145
+    }
+   },
+   {
+    "project": "knsb-dual-deploy",
+    "t": 0.05383118396268977,
+    "under_parachute": false,
+    "shown_t": 0.05383118396268977,
+    "axis_drawn": 1.5358897417550101,
+    "shown": {
+     "altitude": 0.18780065223143083,
+     "x_east": -3.308722450212111e-24,
+     "y_north": 0.0065581432869688564,
+     "speed": 7.378195894086591,
+     "mach": 0.0235202907073039,
+     "acceleration": 146.23542634604075,
+     "vz": 7.373701296500094,
+     "propellant_mass": 0.7078718835832355,
+     "attitude": 1.53588974175501
+    },
+    "flight": {
+     "altitude": 0.18780065223143083,
+     "x_east": -3.308722450212111e-24,
+     "y_north": 0.0065581432869688564,
+     "speed": 7.378195894086591,
+     "mach": 0.0235202907073039,
+     "acceleration": 146.23542634604075,
+     "vz": 7.373701296500094,
+     "propellant_mass": 0.7078718835832355,
+     "attitude": 1.53588974175501
+    }
+   },
+   {
+    "project": "knsb-dual-deploy",
+    "t": 0.6348869871675226,
+    "under_parachute": false,
+    "shown_t": 0.6348869871675226,
+    "axis_drawn": 1.4815841386755,
+    "shown": {
+     "altitude": 30.918334546289657,
+     "x_east": -0.4618684395981115,
+     "y_north": 1.1179653521829302,
+     "speed": 102.02521005211958,
+     "mach": 0.30188607194075545,
+     "acceleration": 187.03461210851265,
+     "vz": 101.87857385565081,
+     "propellant_mass": 0.4501358959979735,
+     "attitude": 1.4815841386755
+    },
+    "flight": {
+     "altitude": 30.918334546289657,
+     "x_east": -0.4618684395981115,
+     "y_north": 1.1179653521829302,
+     "speed": 102.02521005211958,
+     "mach": 0.30188607194075545,
+     "acceleration": 187.03461210851265,
+     "vz": 101.87857385565081,
+     "propellant_mass": 0.4501358959979735,
+     "attitude": 1.4815841386755
+    }
+   },
+   {
+    "project": "knsb-dual-deploy",
+    "t": 1.2479844942359568,
+    "under_parachute": false,
+    "shown_t": 1.2479844942359568,
+    "axis_drawn": 1.4895342056408942,
+    "shown": {
+     "altitude": 129.20826371893577,
+     "x_east": -5.435070965612213,
+     "y_north": 4.796950726544632,
+     "speed": 218.67942993471874,
+     "mach": 0.6474469241086602,
+     "acceleration": 181.15268106841748,
+     "vz": 218.16670982859975,
+     "propellant_mass": 0.1431307155745399,
+     "attitude": 1.4895342056408944
+    },
+    "flight": {
+     "altitude": 129.20826371893577,
+     "x_east": -5.435070965612213,
+     "y_north": 4.796950726544632,
+     "speed": 218.67942993471874,
+     "mach": 0.6474469241086602,
+     "acceleration": 181.15268106841748,
+     "vz": 218.16670982859975,
+     "propellant_mass": 0.1431307155745399,
+     "attitude": 1.4895342056408944
+    }
+   },
+   {
+    "project": "knsb-dual-deploy",
+    "t": 1.5772956198474932,
+    "under_parachute": false,
+    "shown_t": 1.5772956198474932,
+    "axis_drawn": 1.4857835661965249,
+    "shown": {
+     "altitude": 210.22716078201063,
+     "x_east": -10.273435032895211,
+     "y_north": 7.858680830244954,
+     "speed": 269.7266523670011,
+     "mach": 0.7993231292139095,
+     "acceleration": 43.27056050851765,
+     "vz": 269.02359652472904,
+     "propellant_mass": 1.423936400335175e-05,
+     "attitude": 1.485783566196525
+    },
+    "flight": {
+     "altitude": 210.22716078201063,
+     "x_east": -10.273435032895211,
+     "y_north": 7.858680830244954,
+     "speed": 269.7266523670011,
+     "mach": 0.7993231292139095,
+     "acceleration": 43.27056050851765,
+     "vz": 269.02359652472904,
+     "propellant_mass": 1.423936400335175e-05,
+     "attitude": 1.485783566196525
+    }
+   },
+   {
+    "project": "knsb-dual-deploy",
+    "t": 2.122294862853182,
+    "under_parachute": false,
+    "shown_t": 2.122294862853182,
+    "axis_drawn": 1.4814981783044434,
+    "shown": {
+     "altitude": 348.7063044500161,
+     "x_east": -18.776846101995478,
+     "y_north": 13.173754105694846,
+     "speed": 240.81871782476983,
+     "mach": 0.7151117412967317,
+     "acceleration": 47.664004816488294,
+     "vz": 240.1878719413077,
+     "propellant_mass": 1.1102230246251565e-16,
+     "attitude": 1.4814981783044432
+    },
+    "flight": {
+     "altitude": 348.7063044500161,
+     "x_east": -18.776846101995478,
+     "y_north": 13.173754105694846,
+     "speed": 240.81871782476983,
+     "mach": 0.7151117412967317,
+     "acceleration": 47.664004816488294,
+     "vz": 240.1878719413077,
+     "propellant_mass": 1.1102230246251565e-16,
+     "attitude": 1.4814981783044432
+    }
+   },
+   {
+    "project": "knsb-dual-deploy",
+    "t": 3.121877958104465,
+    "under_parachute": false,
+    "shown_t": 3.121877958104465,
+    "axis_drawn": 1.4736940991246312,
+    "shown": {
+     "altitude": 567.5212423592409,
+     "x_east": -32.07497503002875,
+     "y_north": 21.93713259731952,
+     "speed": 200.29807481050835,
+     "mach": 0.5967786881875538,
+     "acceleration": 34.677408005945686,
+     "vz": 199.76431223176067,
+     "propellant_mass": 1.1102230246251565e-16,
+     "attitude": 1.4736940991246312
+    },
+    "flight": {
+     "altitude": 567.5212423592409,
+     "x_east": -32.07497503002875,
+     "y_north": 21.93713259731952,
+     "speed": 200.29807481050835,
+     "mach": 0.5967786881875538,
+     "acceleration": 34.677408005945686,
+     "vz": 199.76431223176067,
+     "propellant_mass": 1.1102230246251565e-16,
+     "attitude": 1.4736940991246312
+    }
+   },
+   {
+    "project": "knsb-dual-deploy",
+    "t": 4.809356927826872,
+    "under_parachute": false,
+    "shown_t": 4.809356927826872,
+    "axis_drawn": 1.4611903358798783,
+    "shown": {
+     "altitude": 861.7315574737399,
+     "x_east": -49.68793517551489,
+     "y_north": 34.847528891139234,
+     "speed": 152.4878863899676,
+     "mach": 0.4564699033185932,
+     "acceleration": 23.411295663315933,
+     "vz": 152.05094401358764,
+     "propellant_mass": 1.1102230246251565e-16,
+     "attitude": 1.4611903358798783
+    },
+    "flight": {
+     "altitude": 861.7315574737399,
+     "x_east": -49.68793517551489,
+     "y_north": 34.847528891139234,
+     "speed": 152.4878863899676,
+     "mach": 0.4564699033185932,
+     "acceleration": 23.411295663315933,
+     "vz": 152.05094401358764,
+     "propellant_mass": 1.1102230246251565e-16,
+     "attitude": 1.4611903358798783
+    }
+   },
+   {
+    "project": "knsb-dual-deploy",
+    "t": 7.078946480888578,
+    "under_parachute": false,
+    "shown_t": 7.078946480888578,
+    "axis_drawn": 1.4363889773351417,
+    "shown": {
+     "altitude": 1153.8963470774559,
+     "x_east": -67.17184260460625,
+     "y_north": 50.04526384837529,
+     "speed": 108.41802446525473,
+     "mach": 0.32648608215782654,
+     "acceleration": 16.356933957721054,
+     "vz": 108.03383849450002,
+     "propellant_mass": 1.1102230246251565e-16,
+     "attitude": 1.4363889773351417
+    },
+    "flight": {
+     "altitude": 1153.8963470774559,
+     "x_east": -67.17184260460625,
+     "y_north": 50.04526384837529,
+     "speed": 108.41802446525473,
+     "mach": 0.32648608215782654,
+     "acceleration": 16.356933957721054,
+     "vz": 108.03383849450002,
+     "propellant_mass": 1.1102230246251565e-16,
+     "attitude": 1.4363889773351417
+    }
+   },
+   {
+    "project": "knsb-dual-deploy",
+    "t": 11.86112733636335,
+    "under_parachute": false,
+    "shown_t": 11.86112733636335,
+    "axis_drawn": 1.3044134471157822,
+    "shown": {
+     "altitude": 1511.4002320639283,
+     "x_east": -91.28896607444186,
+     "y_north": 78.28557851899214,
+     "speed": 46.172276515503754,
+     "mach": 0.14243744462453634,
+     "acceleration": 10.929417245144968,
+     "vz": 45.66083601728561,
+     "propellant_mass": 1.1102230246251565e-16,
+     "attitude": 1.3044134471157824
+    },
+    "flight": {
+     "altitude": 1511.4002320639283,
+     "x_east": -91.28896607444186,
+     "y_north": 78.28557851899214,
+     "speed": 46.172276515503754,
+     "mach": 0.14243744462453634,
+     "acceleration": 10.929417245144968,
+     "vz": 45.66083601728561,
+     "propellant_mass": 1.1102230246251565e-16,
+     "attitude": 1.3044134471157824
+    }
+   },
+   {
+    "project": "knsb-dual-deploy",
+    "t": 19.542672901452264,
+    "under_parachute": true,
+    "shown_t": 19.542672901452264,
+    "axis_drawn": 0.2526008636005678,
+    "shown": {
+     "altitude": 1576.6128188283637,
+     "x_east": -103.31444081388315,
+     "y_north": 117.2681740335373,
+     "speed": 19.31463842821779,
+     "mach": 0.05701522589125625,
+     "acceleration": 2.7823395420877675,
+     "vz": -18.458981478445708,
+     "propellant_mass": 1.1102230246251565e-16,
+     "attitude": 0.25260086360056805
+    },
+    "flight": {
+     "altitude": 1576.6128188283637,
+     "x_east": -103.31444081388315,
+     "y_north": 117.2681740335373,
+     "speed": 19.31463842821779,
+     "mach": 0.05701522589125625,
+     "acceleration": 2.7823395420877675,
+     "vz": -18.458981478445708,
+     "propellant_mass": 1.1102230246251565e-16,
+     "attitude": 0.25260086360056805
+    }
+   },
+   {
+    "project": "knsb-dual-deploy",
+    "t": 57.683840874153226,
+    "under_parachute": true,
+    "shown_t": 57.683840874153226,
+    "axis_drawn": 0.2526008636005681,
+    "shown": {
+     "altitude": 785.3347534318455,
+     "x_east": 176.94155724955496,
+     "y_north": 202.84373276241465,
+     "speed": 21.550966329253328,
+     "mach": 0.06091039125917735,
+     "acceleration": 0.06129590844533462,
+     "vz": -20.430736739598338,
+     "propellant_mass": 1.1102230246251565e-16,
+     "attitude": 0.25260086360056805
+    },
+    "flight": {
+     "altitude": 785.3347534318455,
+     "x_east": 176.94155724955496,
+     "y_north": 202.84373276241465,
+     "speed": 21.550966329253328,
+     "mach": 0.06091039125917735,
+     "acceleration": 0.06129590844533462,
+     "vz": -20.430736739598338,
+     "propellant_mass": 1.1102230246251565e-16,
+     "attitude": 0.25260086360056805
+    }
+   },
+   {
+    "project": "knsb-dual-deploy",
+    "t": 86.8602928381573,
+    "under_parachute": true,
+    "shown_t": 86.8602928381573,
+    "axis_drawn": 0.2526008636005681,
+    "shown": {
+     "altitude": 198.10806132964763,
+     "x_east": 345.53164648173805,
+     "y_north": 233.81601570670117,
+     "speed": 15.256001583873214,
+     "mach": 0.043280413351459934,
+     "acceleration": 36.698836368676204,
+     "vz": -14.620599145526203,
+     "propellant_mass": 1.1102230246251565e-16,
+     "attitude": 0.25260086360056805
+    },
+    "flight": {
+     "altitude": 198.10806132964763,
+     "x_east": 345.53164648173805,
+     "y_north": 233.81601570670117,
+     "speed": 15.256001583873214,
+     "mach": 0.043280413351459934,
+     "acceleration": 36.698836368676204,
+     "vz": -14.620599145526203,
+     "propellant_mass": 1.1102230246251565e-16,
+     "attitude": 0.25260086360056805
+    }
+   },
+   {
+    "project": "knsb-dual-deploy",
+    "t": 90.54942261853569,
+    "under_parachute": true,
+    "shown_t": 90.54942261853569,
+    "axis_drawn": 0.2526008636005681,
+    "shown": {
+     "altitude": 173.51343017645502,
+     "x_east": 360.7537938214245,
+     "y_north": 235.3016096140753,
+     "speed": 7.195269508630948,
+     "mach": 0.017586025554573514,
+     "acceleration": 0.03809630212498868,
+     "vz": -5.942941109939293,
+     "propellant_mass": 1.1102230246251565e-16,
+     "attitude": 0.25260086360056805
+    },
+    "flight": {
+     "altitude": 173.51343017645502,
+     "x_east": 360.7537938214245,
+     "y_north": 235.3016096140753,
+     "speed": 7.195269508630948,
+     "mach": 0.017586025554573514,
+     "acceleration": 0.03809630212498868,
+     "vz": -5.942941109939293,
+     "propellant_mass": 1.1102230246251565e-16,
+     "attitude": 0.25260086360056805
+    }
+   },
+   {
+    "project": "three-stage-model",
+    "t": 0.13098807296464107,
+    "under_parachute": false,
+    "shown_t": 0.13098807296464107,
+    "axis_drawn": 1.5358897417550101,
+    "shown": {
+     "altitude": 1.0162001155667895,
+     "x_east": -0.035486489993194315,
+     "y_north": -3.52780123544678e-18,
+     "speed": 18.50890776548193,
+     "mach": 0.05499000857278132,
+     "acceleration": 158.1928470173617,
+     "vz": 18.49763263896515,
+     "propellant_mass": 0.011911144553558224,
+     "attitude": 1.53588974175501
+    },
+    "flight": {
+     "altitude": 1.0162001155667895,
+     "x_east": -0.035486489993194315,
+     "y_north": -3.52780123544678e-18,
+     "speed": 18.50890776548193,
+     "mach": 0.05499000857278132,
+     "acceleration": 158.1928470173617,
+     "vz": 18.49763263896515,
+     "propellant_mass": 0.011911144553558224,
+     "attitude": 1.53588974175501
+    }
+   },
+   {
+    "project": "three-stage-model",
+    "t": 0.3572557922287717,
+    "under_parachute": false,
+    "shown_t": 0.3572557922287717,
+    "axis_drawn": 1.4633752274959695,
+    "shown": {
+     "altitude": 8.650173839763227,
+     "x_east": -0.45897523562586,
+     "y_north": -0.00031416781428192576,
+     "speed": 47.642749893968315,
+     "mach": 0.1411008356286528,
+     "acceleration": 113.86965914448977,
+     "vz": 47.51779643425997,
+     "propellant_mass": 0.008439197975803068,
+     "attitude": 1.46337522749597
+    },
+    "flight": {
+     "altitude": 8.650173839763227,
+     "x_east": -0.45897523562586,
+     "y_north": -0.00031416781428192576,
+     "speed": 47.642749893968315,
+     "mach": 0.1411008356286528,
+     "acceleration": 113.86965914448977,
+     "vz": 47.51779643425997,
+     "propellant_mass": 0.008439197975803068,
+     "attitude": 1.46337522749597
+    }
+   },
+   {
+    "project": "three-stage-model",
+    "t": 0.6764128052209235,
+    "under_parachute": false,
+    "shown_t": 0.6764128052209235,
+    "axis_drawn": 1.4599856969786287,
+    "shown": {
+     "altitude": 28.86921130988327,
+     "x_east": -2.1448645858552506,
+     "y_north": -0.0047706225930733565,
+     "speed": 77.1705552488989,
+     "mach": 0.22844042534490083,
+     "acceleration": 70.44581837284234,
+     "vz": 76.86003303224008,
+     "propellant_mass": 0.003932023747607685,
+     "attitude": 1.4599856969786287
+    },
+    "flight": {
+     "altitude": 28.86921130988327,
+     "x_east": -2.1448645858552506,
+     "y_north": -0.0047706225930733565,
+     "speed": 77.1705552488989,
+     "mach": 0.22844042534490083,
+     "acceleration": 70.44581837284234,
+     "vz": 76.86003303224008,
+     "propellant_mass": 0.003932023747607685,
+     "attitude": 1.4599856969786287
+    }
+   },
+   {
+    "project": "three-stage-model",
+    "t": 1.0520735892182735,
+    "under_parachute": false,
+    "shown_t": 1.0520735892182735,
+    "axis_drawn": 1.453591852664642,
+    "shown": {
+     "altitude": 61.321688314392816,
+     "x_east": -5.221231881782335,
+     "y_north": -0.017753246766035177,
+     "speed": 91.52769262537986,
+     "mach": 0.27104149453418896,
+     "acceleration": 124.06586385661575,
+     "vz": 91.09096191758589,
+     "propellant_mass": 0.009115880524510974,
+     "attitude": 1.453591852664642
+    },
+    "flight": {
+     "altitude": 61.321688314392816,
+     "x_east": -5.221231881782335,
+     "y_north": -0.017753246766035177,
+     "speed": 91.52769262537986,
+     "mach": 0.27104149453418896,
+     "acceleration": 124.06586385661575,
+     "vz": 91.09096191758589,
+     "propellant_mass": 0.009115880524510974,
+     "attitude": 1.453591852664642
+    }
+   },
+   {
+    "project": "three-stage-model",
+    "t": 1.9443689798083765,
+    "under_parachute": false,
+    "shown_t": 1.9443689798083765,
+    "axis_drawn": 1.440038225090637,
+    "shown": {
+     "altitude": 160.6333989416679,
+     "x_east": -15.821876100668934,
+     "y_north": -0.09294007308857073,
+     "speed": 119.56489558745315,
+     "mach": 0.35456712470050644,
+     "acceleration": 3.0714334995178367,
+     "vz": 118.81774250555935,
+     "propellant_mass": 0.0002720317226315063,
+     "attitude": 1.4400382250906372
+    },
+    "flight": {
+     "altitude": 160.6333989416679,
+     "x_east": -15.821876100668934,
+     "y_north": -0.09294007308857073,
+     "speed": 119.56489558745315,
+     "mach": 0.35456712470050644,
+     "acceleration": 3.0714334995178367,
+     "vz": 118.81774250555935,
+     "propellant_mass": 0.0002720317226315063,
+     "attitude": 1.4400382250906372
+    }
+   },
+   {
+    "project": "three-stage-model",
+    "t": 2.220333692822888,
+    "under_parachute": false,
+    "shown_t": 2.220333692822888,
+    "axis_drawn": 1.4358778100032592,
+    "shown": {
+     "altitude": 194.25291589301423,
+     "x_east": -19.665059516354987,
+     "y_north": -0.12664172023430048,
+     "speed": 130.94691862067987,
+     "mach": 0.38849136864730366,
+     "acceleration": 32.4405220836118,
+     "vz": 130.06054869488722,
+     "propellant_mass": 0.0063057374317336224,
+     "attitude": 1.4358778100032592
+    },
+    "flight": {
+     "altitude": 194.25291589301423,
+     "x_east": -19.665059516354987,
+     "y_north": -0.12664172023430048,
+     "speed": 130.94691862067987,
+     "mach": 0.38849136864730366,
+     "acceleration": 32.4405220836118,
+     "vz": 130.06054869488722,
+     "propellant_mass": 0.0063057374317336224,
+     "attitude": 1.4358778100032592
+    }
+   },
+   {
+    "project": "three-stage-model",
+    "t": 3.1504825320323886,
+    "under_parachute": false,
+    "shown_t": 3.1504825320323886,
+    "axis_drawn": 1.4228544286333262,
+    "shown": {
+     "altitude": 321.91366156289837,
+     "x_east": -35.309250010238195,
+     "y_north": -0.3110545430466832,
+     "speed": 140.58095403445427,
+     "mach": 0.41797133089105776,
+     "acceleration": 3.233465440340023,
+     "vz": 139.45416032168072,
+     "propellant_mass": 0.00015572764874998769,
+     "attitude": 1.4228544286333267
+    },
+    "flight": {
+     "altitude": 321.91366156289837,
+     "x_east": -35.309250010238195,
+     "y_north": -0.3110545430466832,
+     "speed": 140.58095403445427,
+     "mach": 0.41797133089105776,
+     "acceleration": 3.233465440340023,
+     "vz": 139.45416032168072,
+     "propellant_mass": 0.00015572764874998769,
+     "attitude": 1.4228544286333267
+    }
+   },
+   {
+    "project": "three-stage-model",
+    "t": 3.770043539665995,
+    "under_parachute": false,
+    "shown_t": 3.770043539665995,
+    "axis_drawn": 1.412091562940449,
+    "shown": {
+     "altitude": 383.4358141561953,
+     "x_east": -42.81772247270879,
+     "y_north": -0.30898113594352816,
+     "speed": 70.68442636586688,
+     "mach": 0.21097880262316393,
+     "acceleration": 62.835795386130904,
+     "vz": 70.22184365386109,
+     "propellant_mass": 0,
+     "attitude": 1.412091562940449
+    },
+    "flight": {
+     "altitude": 383.4358141561953,
+     "x_east": -42.81772247270879,
+     "y_north": -0.30898113594352816,
+     "speed": 70.68442636586688,
+     "mach": 0.21097880262316393,
+     "acceleration": 62.835795386130904,
+     "vz": 70.22184365386109,
+     "propellant_mass": 0,
+     "attitude": 1.412091562940449
+    }
+   },
+   {
+    "project": "three-stage-model",
+    "t": 5.539796625758287,
+    "under_parachute": false,
+    "shown_t": 5.539796625758287,
+    "axis_drawn": 1.3134731839254365,
+    "shown": {
+     "altitude": 452.9425128146894,
+     "x_east": -50.180345950260495,
+     "y_north": 0.33245955464639376,
+     "speed": 20.567381762647994,
+     "mach": 0.06283238274203666,
+     "acceleration": 14.305174733625963,
+     "vz": 20.45763918845788,
+     "propellant_mass": 0,
+     "attitude": 1.3134731839254365
+    },
+    "flight": {
+     "altitude": 452.9425128146894,
+     "x_east": -50.180345950260495,
+     "y_north": 0.33245955464639376,
+     "speed": 20.567381762647994,
+     "mach": 0.06283238274203666,
+     "acceleration": 14.305174733625963,
+     "vz": 20.45763918845788,
+     "propellant_mass": 0,
+     "attitude": 1.3134731839254365
+    }
+   },
+   {
+    "project": "three-stage-model",
+    "t": 7.660342555987621,
+    "under_parachute": true,
+    "shown_t": 7.660342555987621,
+    "axis_drawn": -0.32090184845699227,
+    "shown": {
+     "altitude": 470.3179745990801,
+     "x_east": -52.663919084633186,
+     "y_north": 1.4527048398981484,
+     "speed": 2.4186031316809222,
+     "mach": 0.01364145144714887,
+     "acceleration": 8.941509350861935,
+     "vz": -2.2728796765597785,
+     "propellant_mass": 0,
+     "attitude": -0.3209018484569924
+    },
+    "flight": {
+     "altitude": 470.3179745990801,
+     "x_east": -52.663919084633186,
+     "y_north": 1.4527048398981484,
+     "speed": 2.4186031316809222,
+     "mach": 0.01364145144714887,
+     "acceleration": 8.941509350861935,
+     "vz": -2.2728796765597785,
+     "propellant_mass": 0,
+     "attitude": -0.3209018484569924
+    }
+   },
+   {
+    "project": "three-stage-model",
+    "t": 8.32512082789671,
+    "under_parachute": true,
+    "shown_t": 8.32512082789671,
+    "axis_drawn": -0.9579252162873844,
+    "shown": {
+     "altitude": 468.23669802973313,
+     "x_east": -52.138235161961575,
+     "y_north": 1.8841748974346486,
+     "speed": 3.6403908713244677,
+     "mach": 0.007660515331184757,
+     "acceleration": 2.323300950951126,
+     "vz": -2.4538843108407953,
+     "propellant_mass": 0,
+     "attitude": -0.9579252162873843
+    },
+    "flight": {
+     "altitude": 468.23669802973313,
+     "x_east": -52.138235161961575,
+     "y_north": 1.8841748974346486,
+     "speed": 3.6403908713244677,
+     "mach": 0.007660515331184757,
+     "acceleration": 2.323300950951126,
+     "vz": -2.4538843108407953,
+     "propellant_mass": 0,
+     "attitude": -0.9579252162873843
+    }
+   },
+   {
+    "project": "three-stage-model",
+    "t": 12.018528695160425,
+    "under_parachute": true,
+    "shown_t": 12.018528695160425,
+    "axis_drawn": -0.9579252162873844,
+    "shown": {
+     "altitude": 459.24142770959713,
+     "x_east": -40.00032031235022,
+     "y_north": 4.822831647394704,
+     "speed": 4.220772032152333,
+     "mach": 0.007237285976307338,
+     "acceleration": 0.0072610550800991614,
+     "vz": -2.437280944009235,
+     "propellant_mass": 0,
+     "attitude": -0.9579252162873843
+    },
+    "flight": {
+     "altitude": 459.24142770959713,
+     "x_east": -40.00032031235022,
+     "y_north": 4.822831647394704,
+     "speed": 4.220772032152333,
+     "mach": 0.007237285976307338,
+     "acceleration": 0.0072610550800991614,
+     "vz": -2.437280944009235,
+     "propellant_mass": 0,
+     "attitude": -0.9579252162873843
+    }
+   },
+   {
+    "project": "three-stage-model",
+    "t": 94.55848752366546,
+    "under_parachute": true,
+    "shown_t": 94.55848752366546,
+    "axis_drawn": -0.9579252162873844,
+    "shown": {
+     "altitude": 259.05556800299667,
+     "x_east": 215.39885932145458,
+     "y_north": 56.197109951035216,
+     "speed": 3.6942898477726738,
+     "mach": 0.007149051120696103,
+     "acceleration": 0.012432578182807541,
+     "vz": -2.4134370864072174,
+     "propellant_mass": 0,
+     "attitude": -0.9579252162873843
+    },
+    "flight": {
+     "altitude": 259.05556800299667,
+     "x_east": 215.39885932145458,
+     "y_north": 56.197109951035216,
+     "speed": 3.6942898477726738,
+     "mach": 0.007149051120696103,
+     "acceleration": 0.012432578182807541,
+     "vz": -2.4134370864072174,
+     "propellant_mass": 0,
+     "attitude": -0.9579252162873843
+    }
+   }
+  ]
+ },
+ "replay_scale": {
+  "rows": [
+   {
+    "what": "rocket",
+    "camera": "follow, burning",
+    "drawn_px": 569.8380066867816,
+    "should_px": 566.7652138331171,
+    "from": 0.4572792962094817,
+    "to": 570.3434953288684,
+    "pixels": 5732,
+    "inside": true
+   },
+   {
+    "what": "rocket",
+    "camera": "follow, coasting",
+    "drawn_px": 924.989885915031,
+    "should_px": 918.4712476950614,
+    "from": 0.4798818131989197,
+    "to": 925.4841590646437,
+    "pixels": 15045,
+    "inside": true
+   },
+   {
+    "what": "rocket",
+    "camera": "ground",
+    "drawn_px": 289.20643941420394,
+    "should_px": 288.2350684691911,
+    "from": 0.3078896859332403,
+    "to": 289.5469816991656,
+    "pixels": 1484,
+    "inside": true
+   },
+   {
+    "what": "rail",
+    "camera": "follow",
+    "drawn_px": 515.1837099079183,
+    "should_px": 514.597990509033,
+    "from": -0.004265316983213682,
+    "to": 515.2012438078028,
+    "pixels": 1370,
+    "inside": true
+   },
+   {
+    "what": "rail",
+    "camera": "ground",
+    "drawn_px": 310.10054896356667,
+    "should_px": 308.7274372240201,
+    "from": -0.8287130769147805,
+    "to": 309.2930866063027,
+    "pixels": 587,
+    "inside": true
+   },
+   {
+    "what": "path",
+    "camera": "cinematic, whole path",
+    "drawn_px": 731.8,
+    "should_px": 732.2626212227397,
+    "from": -0.713839351706099,
+    "to": 733.2861606482938,
+    "pixels": 3119,
+    "inside": true
+   }
+  ]
+ },
+ "videos": [],
+ "sequences": [],
+ "stray_words": 0,
+ "strays": [],
+ "all_console_errors": [],
+ "console_errors": 0,
+ "external_requests": 0,
+ "external_urls": [],
+ "ci": {
+  "run_id": "53085901597",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "b93a7658573ec27739778f8efbcb8402508b5e49",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
