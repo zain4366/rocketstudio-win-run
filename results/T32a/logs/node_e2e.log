@@ -1,0 +1,17 @@
+16:37:44 -- igniter
+16:37:52 -- ork
+16:37:57 -- fins
+16:38:05 -- hybrid
+16:38:27 -- liquid
+16:38:52 -- bench
+16:40:00 -- plugins
+16:40:16 -- tank
+16:40:52 -- flow
+16:41:15 -- contrast
+16:41:41 contrast dark: 908 texts, worst text 4.82 (fins: span.rd-motor-tag "H 149"), worst line 3.17 (plugins: select#mc-p-wind_speed-dist.text-field.mc-dist "NormalUniformCustom")
+16:42:16 contrast light: 908 texts, worst text 5.17 (igniter: button.seg "Full"), worst line 3.18 (plugins: select#mc-p-wind_speed-dist.text-field.mc-dist "NormalUniformCustom")
+16:42:50 contrast hc-dark: 908 texts, worst text 7.54 (fins: span.rd-motor-tag "H 149"), worst line 18.42 (plugins: select#mc-p-wind_speed-dist.text-field.mc-dist "NormalUniformCustom")
+16:43:15 contrast hc-light: 908 texts, worst text 8.23 (igniter: button.seg "Full"), worst line 18.76 (plugins: select#mc-p-wind_speed-dist.text-field.mc-dist "NormalUniformCustom")
+16:43:16 -- flow_gone
+16:43:25 -- no_graphics
+16:43:36 e2e_T32a: 33 assertions, 0 failed; features failed: none; 0 console errors, 0 stray words, 0 external requests

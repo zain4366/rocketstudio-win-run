@@ -1,0 +1,510 @@
+{
+ "source": "github-windows-webview2",
+ "date": "2027-01-01T16:37:44.035Z",
+ "ids": {
+  "T32a": [
+   {
+    "name": "the igniter card shows the charge, the volume, the pressure and the rule",
+    "ok": true,
+    "detail": {
+     "first": "1.30 g",
+     "kg": 0.0012971325620311314
+    }
+   },
+   {
+    "name": "the rocket is saved as an .ork file",
+    "ok": true,
+    "detail": {
+     "bytes": 1922
+    }
+   },
+   {
+    "name": "the page says what the file does not hold",
+    "ok": true,
+    "detail": [
+     "A material without a name is called Custom (Main parachute, Drogue)",
+     "A motor of your own, or one of this app's, is written by its name only: export its .eng file and add that to OpenRocket's motors",
+     "Simulations, the launch site and every result stay in the project"
+    ]
+   },
+   {
+    "name": "the fins can have sharp ground edges",
+    "ok": true,
+    "detail": {
+     "before": false,
+     "drag0": 1.21
+    }
+   },
+   {
+    "name": "how far the edges are ground is a field of its own, only for this section",
+    "ok": true,
+    "detail": 0.004
+   },
+   {
+    "name": "one press puts the project's own engine into the motor configuration",
+    "ok": true,
+    "detail": {
+     "conf": "project:hybrid",
+     "told": "This project's hybrid motor is in the motor configuration | Solve the configurations to update the flight; Configurations shows stages, clusters and delays",
+     "listed": true
+    }
+   },
+   {
+    "name": "the flight is flown with it",
+    "ok": true,
+    "detail": {
+     "status": "solved",
+     "apogee": 4412.99317496392
+    }
+   },
+   {
+    "name": "a change of the engine makes the flight outdated",
+    "ok": true,
+    "detail": {
+     "badge": "Flight\n\nSix-degree-of-freedom flight from rail to landing\n\nStale\nEstimate\n6 warnings\nGuide",
+     "status": "stale"
+    }
+   },
+   {
+    "name": "one press puts the project's own engine into the motor configuration",
+    "ok": true,
+    "detail": {
+     "conf": "project:liquid",
+     "told": "This project's liquid engine is in the motor configuration | Solve the configurations to update the flight; Configurations shows stages, clusters and delays",
+     "listed": true
+    }
+   },
+   {
+    "name": "the flight is flown with it",
+    "ok": true,
+    "detail": {
+     "status": "solved",
+     "apogee": 7243.059065555949
+    }
+   },
+   {
+    "name": "the liquid engine is saved as a motor file",
+    "ok": true,
+    "detail": {
+     "t2": "RASP (.eng) saved | C:\\Users\\runneradmin\\Downloads\\own engine_liquid.eng",
+     "head": [
+      "; <APP_NAME> 1.0.0 liquid engine, ESTIMATE (predicted, not a certified motor)",
+      "; thermo source: NASA CEA 3.3.4",
+      "; total impulse 44504.5 N s, burn time 10.050 s, class P 4428",
+      "; dry mass: tanks, pressurant, engine and what stays in the tanks (rough estimates)"
+     ]
+    }
+   },
+   {
+    "name": "a change of the engine makes the flight outdated",
+    "ok": true,
+    "detail": {
+     "badge": "Flight\n\nSix-degree-of-freedom flight from rail to landing\n\nStale\nEstimate\n6 warnings\nGuide",
+     "status": "stale"
+    }
+   },
+   {
+    "name": "the board can fly the rocket, and the page says what that means",
+    "ok": true,
+    "detail": {
+     "off": "Off: the flight goes as planned, whatever the flight computer says.",
+     "on": true
+    }
+   },
+   {
+    "name": "the landing that the board made stands beside the planned one",
+    "ok": true,
+    "detail": {
+     "ballistic": "0",
+     "time": "155.46976371384156",
+     "speed": "5.977775026712989",
+     "distance": "689.0610160372087",
+     "text": "Landing With this flight computer As planned Time 155.5 s 155.5 s Speed 5.978 m/s 5.978 m/s Distance from the pad 689.1 m 690.8 m",
+     "opened": [
+      "Main parachute: signal at 11.18 s, open at 11.43 s in 754.8 m at 4.415 m/s"
+     ],
+     "banner": "As planned: all 2 events came inside the time allowed."
+    }
+   },
+   {
+    "name": "a board that opens nothing: the page says that the rocket came down ballistic",
+    "ok": true,
+    "detail": {
+     "ballistic": "1",
+     "time": "25.794474015272367",
+     "speed": "78.89181082415996",
+     "distance": "93.41483946825832",
+     "text": "Landing With this flight computer As planned Time 25.8 s 155.5 s Speed 78.89 m/s 5.978 m/s Distance from the pad 93.41 m 690.8 m",
+     "opened": [],
+     "banner": "2,680 of 2,680 lines came back from the wire, half of them within 0.09 ms. A wire reports no event. No parachute opened. The rocket came down ballistic and hit the ground at 78.89 m/s."
+    }
+   },
+   {
+    "name": "a Monte Carlo that flew with a plugin says which one",
+    "ok": true,
+    "detail": {
+     "st": "solved",
+     "m": "Monte Carlo Dispersion of apogee and landing point Solved 1 warning Guide modified by plugin sea_breeze.py ee4b39c59703 Landing Distributions Convergence Runs Sensitivity Runs How many flights Quick 100 Default 500 Full 1000 Custom Runs Seed (master) run i's seed = hash(seed, i): the same seed gives the same runs Cores (workers) blank = the physical cores; the runs are the same for any number Pool"
+    }
+   },
+   {
+    "name": "the tank can have its liquid and its vapour apart, and shows both temperatures",
+    "ok": true,
+    "detail": {
+     "own_": true,
+     "first": "equilibrium",
+     "note": "Evaporation takes time, so the pressure first drops and the liquid stays warmer than the vapour. Within 10 % of a publis"
+    }
+   },
+   {
+    "name": "a nozzle can be solved with turbulence, and its eddy viscosity shown",
+    "ok": true,
+    "detail": {
+     "model": "turbulent",
+     "card": "Solver\nModel\nInviscid\nLaminar\nTurbulent\n\nWith friction, heat conduction and turbulence (Spalart-Allmaras, with a wall law). For the steady flow only. Takes more time and memory for every cell.\n\nMost i",
+     "status": "solved",
+     "err": null,
+     "fields": [
+      "Mach number",
+      "Static pressure",
+      "Density",
+      "Temperature",
+      "Speed",
+      "Axial velocity",
+      "Radial velocity",
+      "Pressure coefficient",
+      "Density gradient (schlieren)",
+      "Eddy viscosity over the gas's own"
+     ]
+    }
+   },
+   {
+    "name": "another project can be opened while a flow's picture is loading",
+    "ok": true,
+    "detail": {
+     "held": 1,
+     "there": true,
+     "said": [],
+     "errors": []
+    }
+   },
+   {
+    "name": "without working graphics the 3-D view and the replay say so, and the view comes back with the graphics",
+    "ok": true,
+    "detail": {
+     "view": true,
+     "back": true,
+     "replay": true
+    }
+   },
+   {
+    "name": "no page shows a bare 'null', 'undefined' or 'NaN'",
+    "ok": true,
+    "detail": []
+   }
+  ],
+  "DES-13": [
+   {
+    "name": "the rocket is saved as an .ork file",
+    "ok": true,
+    "detail": {
+     "bytes": 1922
+    }
+   },
+   {
+    "name": "the page says what the file does not hold",
+    "ok": true,
+    "detail": [
+     "A material without a name is called Custom (Main parachute, Drogue)",
+     "A motor of your own, or one of this app's, is written by its name only: export its .eng file and add that to OpenRocket's motors",
+     "Simulations, the launch site and every result stay in the project"
+    ]
+   }
+  ],
+  "DES-03": [
+   {
+    "name": "the fins can have sharp ground edges",
+    "ok": true,
+    "detail": {
+     "before": false,
+     "drag0": 1.21
+    }
+   },
+   {
+    "name": "how far the edges are ground is a field of its own, only for this section",
+    "ok": true,
+    "detail": 0.004
+   }
+  ],
+  "FLT-25": [
+   {
+    "name": "the board can fly the rocket, and the page says what that means",
+    "ok": true,
+    "detail": {
+     "off": "Off: the flight goes as planned, whatever the flight computer says.",
+     "on": true
+    }
+   },
+   {
+    "name": "the landing that the board made stands beside the planned one",
+    "ok": true,
+    "detail": {
+     "ballistic": "0",
+     "time": "155.46976371384156",
+     "speed": "5.977775026712989",
+     "distance": "689.0610160372087",
+     "text": "Landing With this flight computer As planned Time 155.5 s 155.5 s Speed 5.978 m/s 5.978 m/s Distance from the pad 689.1 m 690.8 m",
+     "opened": [
+      "Main parachute: signal at 11.18 s, open at 11.43 s in 754.8 m at 4.415 m/s"
+     ],
+     "banner": "As planned: all 2 events came inside the time allowed."
+    }
+   },
+   {
+    "name": "a board that opens nothing: the page says that the rocket came down ballistic",
+    "ok": true,
+    "detail": {
+     "ballistic": "1",
+     "time": "25.794474015272367",
+     "speed": "78.89181082415996",
+     "distance": "93.41483946825832",
+     "text": "Landing With this flight computer As planned Time 25.8 s 155.5 s Speed 78.89 m/s 5.978 m/s Distance from the pad 93.41 m 690.8 m",
+     "opened": [],
+     "banner": "2,680 of 2,680 lines came back from the wire, half of them within 0.09 ms. A wire reports no event. No parachute opened. The rocket came down ballistic and hit the ground at 78.89 m/s."
+    }
+   }
+  ],
+  "FLT-16": [
+   {
+    "name": "a Monte Carlo that flew with a plugin says which one",
+    "ok": true,
+    "detail": {
+     "st": "solved",
+     "m": "Monte Carlo Dispersion of apogee and landing point Solved 1 warning Guide modified by plugin sea_breeze.py ee4b39c59703 Landing Distributions Convergence Runs Sensitivity Runs How many flights Quick 100 Default 500 Full 1000 Custom Runs Seed (master) run i's seed = hash(seed, i): the same seed gives the same runs Cores (workers) blank = the physical cores; the runs are the same for any number Pool"
+    }
+   }
+  ],
+  "HYB-02": [
+   {
+    "name": "the tank can have its liquid and its vapour apart, and shows both temperatures",
+    "ok": true,
+    "detail": {
+     "own_": true,
+     "first": "equilibrium",
+     "note": "Evaporation takes time, so the pressure first drops and the liquid stays warmer than the vapour. Within 10 % of a publis"
+    }
+   }
+  ],
+  "CFD-02": [
+   {
+    "name": "a nozzle can be solved with turbulence, and its eddy viscosity shown",
+    "ok": true,
+    "detail": {
+     "model": "turbulent",
+     "card": "Solver\nModel\nInviscid\nLaminar\nTurbulent\n\nWith friction, heat conduction and turbulence (Spalart-Allmaras, with a wall law). For the steady flow only. Takes more time and memory for every cell.\n\nMost i",
+     "status": "solved",
+     "err": null,
+     "fields": [
+      "Mach number",
+      "Static pressure",
+      "Density",
+      "Temperature",
+      "Speed",
+      "Axial velocity",
+      "Radial velocity",
+      "Pressure coefficient",
+      "Density gradient (schlieren)",
+      "Eddy viscosity over the gas's own"
+     ]
+    }
+   },
+   {
+    "name": "another project can be opened while a flow's picture is loading",
+    "ok": true,
+    "detail": {
+     "held": 1,
+     "there": true,
+     "said": [],
+     "errors": []
+    }
+   }
+  ],
+  "UX-F5": [
+   {
+    "name": "without working graphics the 3-D view and the replay say so, and the view comes back with the graphics",
+    "ok": true,
+    "detail": {
+     "view": true,
+     "back": true,
+     "replay": true
+    }
+   }
+  ]
+ },
+ "features": {
+  "igniter_card": true,
+  "igniter_warning": true,
+  "ork_export": true,
+  "ork_export_report": true,
+  "bevelled_fin": true,
+  "bevel_length": true,
+  "own_hybrid_chosen": true,
+  "own_hybrid_flies": true,
+  "engine_changed_flight_outdated": true,
+  "own_liquid_chosen": true,
+  "own_liquid_flies": true,
+  "liquid_eng_file": true,
+  "bench_loop_choice": true,
+  "bench_loop_result": true,
+  "bench_ballistic_named": true,
+  "mc_plugin_marked": true,
+  "tank_model_choice": true,
+  "flow_turbulent_choice": true
+ },
+ "page_switch": {},
+ "contrast": {
+  "dark": {
+   "samples": 908,
+   "lines": 37,
+   "worst_text": 4.823326202181828,
+   "worst_line": 3.1737362257104644,
+   "worst_text_where": "fins: span.rd-motor-tag \"H 149\"",
+   "worst_line_where": "plugins: select#mc-p-wind_speed-dist.text-field.mc-dist \"NormalUniformCustom\"",
+   "tabs": [
+    "igniter",
+    "fins",
+    "hybrid",
+    "liquid",
+    "bench",
+    "plugins",
+    "tank",
+    "flow"
+   ],
+   "fails": []
+  },
+  "light": {
+   "samples": 908,
+   "lines": 37,
+   "worst_text": 5.168555560022562,
+   "worst_line": 3.179905398260312,
+   "worst_text_where": "igniter: button.seg \"Full\"",
+   "worst_line_where": "plugins: select#mc-p-wind_speed-dist.text-field.mc-dist \"NormalUniformCustom\"",
+   "tabs": [
+    "igniter",
+    "fins",
+    "hybrid",
+    "liquid",
+    "bench",
+    "plugins",
+    "tank",
+    "flow"
+   ],
+   "fails": []
+  },
+  "hc-dark": {
+   "samples": 908,
+   "lines": 35,
+   "worst_text": 7.5406736356850494,
+   "worst_line": 18.422536070011546,
+   "worst_text_where": "fins: span.rd-motor-tag \"H 149\"",
+   "worst_line_where": "plugins: select#mc-p-wind_speed-dist.text-field.mc-dist \"NormalUniformCustom\"",
+   "tabs": [
+    "igniter",
+    "fins",
+    "hybrid",
+    "liquid",
+    "bench",
+    "plugins",
+    "tank",
+    "flow"
+   ],
+   "fails": []
+  },
+  "hc-light": {
+   "samples": 908,
+   "lines": 35,
+   "worst_text": 8.228098684296217,
+   "worst_line": 18.758462357639324,
+   "worst_text_where": "igniter: button.seg \"Full\"",
+   "worst_line_where": "plugins: select#mc-p-wind_speed-dist.text-field.mc-dist \"NormalUniformCustom\"",
+   "tabs": [
+    "igniter",
+    "fins",
+    "hybrid",
+    "liquid",
+    "bench",
+    "plugins",
+    "tank",
+    "flow"
+   ],
+   "fails": []
+  }
+ },
+ "keyboard": {
+  "tabs": {}
+ },
+ "screenshots": [
+  "T32a_igniter.png",
+  "T32a_igniter_own.png",
+  "T32a_ork.png",
+  "T32a_bevelled_fins.png",
+  "T32a_hybrid_use.png",
+  "T32a_hybrid_configuration.png",
+  "T32a_hybrid_flight.png",
+  "T32a_hybrid_outdated.png",
+  "T32a_liquid_use.png",
+  "T32a_liquid_configuration.png",
+  "T32a_liquid_flight.png",
+  "T32a_liquid_export.png",
+  "T32a_liquid_outdated.png",
+  "T32a_bench_choice.png",
+  "T32a_bench_running.png",
+  "T32a_bench_result.png",
+  "T32a_bench_running.png",
+  "T32a_bench_ballistic.png",
+  "T32a_mc_plugin.png",
+  "T32a_tank_model.png",
+  "T32a_tank_two_temperatures.png",
+  "T32a_flow_turbulent.png",
+  "T32a_flow_result.png",
+  "T32a_flow_eddy.png",
+  "T32a_light_igniter.png",
+  "T32a_light_fins.png",
+  "T32a_light_hybrid.png",
+  "T32a_light_liquid.png",
+  "T32a_light_bench.png",
+  "T32a_light_plugins.png",
+  "T32a_light_tank.png",
+  "T32a_light_flow.png",
+  "T32a_hc-dark_igniter.png",
+  "T32a_hc-dark_fins.png",
+  "T32a_hc-dark_hybrid.png",
+  "T32a_hc-dark_liquid.png",
+  "T32a_hc-dark_bench.png",
+  "T32a_hc-dark_plugins.png",
+  "T32a_hc-dark_tank.png",
+  "T32a_hc-dark_flow.png"
+ ],
+ "notes": [
+  "plugins on before: false"
+ ],
+ "inputs": {},
+ "stray_words": 0,
+ "strays": [],
+ "all_console_errors": [],
+ "console_errors": 0,
+ "external_requests": 0,
+ "external_urls": [],
+ "ci": {
+  "run_id": "53165459915",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "617470e12595f76226e9b30c2469d0afce540a7c",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
