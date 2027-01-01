@@ -1,0 +1,74 @@
+........................................................................ [  3%]
+........................................................................ [  7%]
+........................................................................ [ 10%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 21%]
+........................................................................ [ 25%]
+........................................................................ [ 28%]
+........................................................................ [ 32%]
+........................................................................ [ 35%]
+........................................................................ [ 39%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 50%]
+...........................................s............................ [ 53%]
+........................................................................ [ 57%]
+........................................................................ [ 61%]
+........................................................................ [ 64%]
+........................................................................ [ 68%]
+........................................................................ [ 71%]
+........................................................................ [ 75%]
+........................................................................ [ 79%]
+........................................................................ [ 82%]
+........................................................................ [ 86%]
+........................................................................ [ 89%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+.............................................................            [100%]
+============================== warnings summary ===============================
+engine/tests/unit/test_flight_rocketpy_adapter.py::test_nose_tip_axis_reproduces_notebook_mass_and_margin
+  D:\a\_temp\w\venv\Lib\site-packages\rocketpy\environment\environment.py:760: UserWarning: Provided weather mapping does not match dataset variables. Falling back to built-in mapping 'ECMWF_v0'.
+    warnings.warn(
+
+engine/tests/unit/test_mc_crosscheck.py::test_zero_dispersion_and_a_short_rocketpy_mc
+  D:\a\_temp\w\venv\Lib\site-packages\rocketpy\simulation\monte_carlo.py:330: UserWarning: This class is still under testing and some attributes may be changed in next versions
+    warnings.warn(
+
+engine/tests/unit/test_t25_mcp.py::test_no_answer_holds_a_formulation[knsb-dual-deploy]
+engine/tests/unit/test_t25_mcp.py::test_no_answer_holds_a_formulation[l3-generic-m]
+engine/tests/unit/test_t30a_api.py::test_a_test_from_start_to_verdict
+engine/tests/unit/test_t30a_api.py::test_a_new_flight_makes_the_test_an_older_ones
+  D:\a\_temp\w\venv\Lib\site-packages\rocketpy\mathutils\_calc\polation_1d.py:119: RuntimeWarning: invalid value encountered in divide
+    self._slopes = np.diff(self._y) / np.diff(self._x)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================ slowest 25 durations =============================
+23.80s call     engine/tests/unit/test_mc_runner.py::test_watchdog_stops_a_hung_run
+23.49s setup    engine/tests/unit/test_t30a_api.py::test_a_test_from_start_to_verdict
+15.15s call     engine/tests/unit/test_api_t10_routes.py::test_download_refused_while_off_then_runs_from_the_button
+11.77s call     engine/tests/unit/test_mc_crosscheck.py::test_zero_dispersion_and_a_short_rocketpy_mc
+10.94s call     engine/tests/unit/test_hybrid_motor.py::test_time_step_convergence_constant_and_gox
+9.88s setup    engine/tests/unit/test_t29_port.py::test_a_short_flow_is_near_the_one_dimensional_one
+9.34s setup    engine/tests/unit/test_t32a_own_engines.py::test_the_record_holds_the_engines_numbers_and_its_parts_balance[hybrid]
+6.39s call     engine/tests/unit/test_t32a_own_engines.py::test_the_engine_is_in_the_library_and_goes_into_the_flight[hybrid]
+6.03s call     engine/tests/unit/test_hybrid_motor.py::test_HYB_02_every_feed_runs_and_conserves_mass[n2o_blowdown]
+5.89s setup    engine/tests/unit/test_t32a_own_engines.py::test_a_hybrid_too_short_for_its_tank_balances_in_the_middle_and_says_so[hybrid]
+4.94s call     engine/tests/unit/test_t23a_api.py::test_a_flight_from_entry_to_correction
+4.91s call     tools/t18/test_verify_T18.py::test_e1_positive_and_negatives
+4.74s call     engine/tests/unit/test_t24_aids.py::test_motor_and_vehicle_for_an_apogee[2500.0]
+4.68s call     engine/tests/unit/test_mc_runner.py::test_pool_equals_serial[1]
+4.25s call     engine/tests/unit/test_t18_packaging.py::test_runtime_imports_scan_and_check
+4.13s setup    engine/tests/unit/test_t17_diff.py::test_changed_equals_independent_comparison
+4.10s call     engine/tests/unit/test_t24_aids.py::test_motor_and_vehicle_for_an_apogee[250.0]
+3.89s call     engine/tests/unit/test_hybrid_motor.py::test_HYB_05_outputs_and_peak_instant_and_export
+3.85s call     engine/tests/unit/test_hybrid_motor.py::test_HYB_02_blowdown_vapour_phase_after_runout
+3.84s setup    engine/tests/unit/test_mc_runner.py::test_pool_equals_serial[1]
+3.80s call     engine/tests/unit/test_mc_runner.py::test_cancel_keeps_finished_runs
+3.61s call     engine/tests/unit/test_solid_project.py::test_cli_commands
+3.51s call     tools/t29/test_verify_T29.py::test_the_second_method_for_noses_is_tested_itself
+3.47s call     engine/tests/unit/test_t32a_turbulence.py::test_a_result_keeps_its_turbulence_and_opens_with_it
+3.45s call     engine/tests/unit/test_t25_search.py::test_solve_everything_solves_what_needs_it_and_only_that
+=========================== short test summary info ===========================
+SKIPPED [1] engine\tests\unit\test_t32a_signing.py:183: Windows ends the engine with a Job Object (verify_T2 K7)
+2004 passed, 1 skipped, 2 deselected, 6 warnings in 435.83s (0:07:15)
