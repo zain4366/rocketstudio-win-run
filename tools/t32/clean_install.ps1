@@ -1,7 +1,8 @@
 # clean_install.ps1 - version 1.0 on a computer that never had the app (verify_T32 I1): installed without a question into the folder that the installer itself chooses, started, the ten example
 # projects solved in the installed app and compared with their stored results, started again, removed, and looked for what is left. On GitHub's Windows machines (tools\ci\win_check.py clean32),
 # or in a new Windows account of your own: it stops when the app or its data are already there.
-# The settings, the motor library and the log folder of a user stay when the app is removed; that is what an update relies on, and the record names them (kept).
+# What the user made stays when the app is removed; that is what an update relies on. The folder of the program and the folder of the user's settings and runs are one and the same on Windows, whose names know no
+# capitals: whatever lies there afterwards counts as left behind, but for the two files the app writes for the user ($own). The record names them (kept_files).
 # Usage: powershell -ExecutionPolicy Bypass -File tools\t32\clean_install.ps1 [-Setup <installer>] [-Out <json>] [-Port 9336]
 # Then:  python tools\run_T32.py clean <json>
 param([string]$Setup = '', [string]$Out = '', [int]$Port = 9336)
@@ -14,6 +15,7 @@ $name = (Get-Content (Join-Path $repo 'shared\constants.json') -Raw | ConvertFro
 $want = (Get-Content (Join-Path $repo 'shared\constants.json') -Raw | ConvertFrom-Json).APP_VERSION
 $key = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\$name"
 $data = @((Join-Path $env:LOCALAPPDATA 'dev.rocketstudio.desktop'), (Join-Path $env:LOCALAPPDATA 'rocketstudio'))
+$own = @('runs.sqlite', 'ui_prefs.json')
 $script:log = @()
 function Say([string]$m) { $m = Plain $m; Write-Host $m; $script:log += $m }
 function Plain([string]$s) { $s.Replace($env:LOCALAPPDATA, '%LOCALAPPDATA%').Replace($env:USERPROFILE, '%USERPROFILE%').Replace($name, '<APP_NAME>') }
@@ -90,15 +92,20 @@ $shortcuts = { @(Get-ChildItem (Join-Path $env:APPDATA 'Microsoft\Windows\Start 
 $s.shortcuts_before = @(& $shortcuts).Count
 Start-Process -FilePath $u -ArgumentList '/S' -Wait
 for ($k = 0; $k -lt 120 -and ((Test-Path $key) -or (Test-Path $dest)); $k++) { Start-Sleep -Milliseconds 500 }
-$left = @()
-if (Test-Path $dest) { $left += @(Get-ChildItem $dest -Recurse -File -Force -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName }); if (-not $left) { $left += $dest } }
+$left = @(); $mine = @($own | ForEach-Object { Join-Path $dest $_ }); $stay = @()
+if (Test-Path $dest) {
+    $there = @(Get-ChildItem $dest -Recurse -File -Force -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName })
+    $stay = @($there | Where-Object { $mine -contains $_ }); $left += @($there | Where-Object { $mine -notcontains $_ })
+    if (-not $there) { $left += $dest }
+}
 $left += @(& $shortcuts)
 if (Test-Path $key) { $left += "Windows' list of apps" }
 $s.removed = -not (Test-Path $key) -and -not (Test-Path $exe)
 $s.files_left = @($left | Select-Object -First 40 | ForEach-Object { Plain $_ })
 $s.processes_left = (App-Processes $dest).Count
+$s.kept_files = @($stay | ForEach-Object { Plain $_ })
 $s.kept = @($data | Where-Object { Test-Path $_ } | ForEach-Object { Plain $_ })
-Say "removed: $($s.removed); left $($left.Count) files and $($s.processes_left) processes; kept for the user: $($s.kept -join ', ')"
+Say "removed: $($s.removed); left $($left.Count) files and $($s.processes_left) processes; kept for the user: $(($s.kept + $s.kept_files) -join ', ')"
 $os = Get-CimInstance Win32_OperatingSystem
 $doc = [ordered]@{ date = (Get-Date -Format s); windows = "$($os.Caption) $($os.Version)"; installer = (Plain (Split-Path -Leaf $Setup)); installer_sha256 = (Get-FileHash $Setup -Algorithm SHA256).Hash.ToLower(); steps = $s; log = $script:log }
 [IO.File]::WriteAllText($Out, ($doc | ConvertTo-Json -Depth 8), (New-Object System.Text.UTF8Encoding($false)))

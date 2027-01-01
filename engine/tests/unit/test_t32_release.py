@@ -75,3 +75,23 @@ def test_our_motors_say_the_same_in_eng_and_rse():
         impulse = [sum((q[0] - p[0]) * (p[1] + q[1]) / 2 for p, q in zip(x["points"], x["points"][1:])) for x in (m, n)]
         assert impulse[0] == pytest.approx(impulse[1], rel=0.02) and m["propellant_mass_kg"] == pytest.approx(n["propellant_mass_kg"], rel=0.01), a.name
         assert eng.read(eng.write({**m, "points": [p for p in m["points"] if p[0] > 0]}))[0]["points"][-1][1] == 0.0
+
+
+def test_lock_files_of_earlier_runs_go_when_the_app_starts(tmp_path):
+    from rocketstudio.api.session import ProjectSession
+    from rocketstudio.core import autosave as A
+    d = tmp_path / A.FOLDER
+    d.mkdir()
+    (d / "20270101-000000-aaaaaaaa.lock").touch()                                        # a run that left no copy
+    (d / "20270101-000001-bbbbbbbb.lock").touch()                                        # one that did: its copy is offered, and the lock stays with it
+    (d / ("20270101-000001-bbbbbbbb" + A.EXT)).write_bytes(A.pack({"name": "x", "path": None, "saved_utc": "2027-01-01T00:00:01Z"}, "{}"))
+    held = open(d / "20270101-000002-cccccccc.lock", "a+b")                              # another window of the app, still open
+    assert A._lock(held)
+    a = A.Autosave(ProjectSession(), tmp_path)
+    a.start()
+    try:
+        assert sorted(p.name[:15] for p in d.glob("*.lock")) == ["20270101-000001", "20270101-000002"]
+        assert [o["id"][:15] for o in a.offers()] == ["20270101-000001"]
+    finally:
+        a.close()
+        held.close()

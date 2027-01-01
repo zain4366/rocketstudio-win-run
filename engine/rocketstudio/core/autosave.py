@@ -87,6 +87,7 @@ class Autosave:
     def start(self) -> None:
         if self.folder is None or self._thread is not None:
             return
+        self.tidy()
         self._thread = threading.Thread(target=self._run, daemon=True, name="autosave")
         self._thread.start()
 
@@ -207,6 +208,13 @@ class Autosave:
         for ext in (EXT, ".lock", ".tmp"):
             with contextlib.suppress(OSError):
                 (self.folder / (cid + ext)).unlink()
+
+    def tidy(self) -> None:
+        """Lock files of earlier runs that left no copy (T32): Windows ends the engine together with the window, so a run cannot always take its own away."""
+        for p in self.folder.glob("*.lock"):
+            cid = p.name[:-len(".lock")]
+            if cid != self.id and not (self.folder / (cid + EXT)).exists() and not self._running(cid):
+                self._remove(cid)
 
     def _known(self, cid: str) -> None:
         if cid not in {o["id"] for o in self.offers()}:

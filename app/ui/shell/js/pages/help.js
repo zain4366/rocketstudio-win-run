@@ -136,10 +136,10 @@ export function helpPage(id, p) {
             h("td.mono.right.val-err", r.error_text), h("td.mono.right", r.tolerance_text),
             h("td", h(`span.badge.${STATUS_TONE[r.status] || "neutral"}`, r.status))))))))));
   }
-  async function loadValidation() {
-    if (V.page) return V.page;
-    try { V.page = await api.get("/v1/help/validation"); renderValidation(); } catch (e) { put(valHost, banner("error", errText(e))); }
-    return V.page;
+  // asked for twice at once (the tab opens and a link wants one case): one answer, one drawing, so the case keeps the focus
+  function loadValidation() {
+    if (!V.loading) V.loading = (async () => { try { V.page = await api.get("/v1/help/validation"); renderValidation(); } catch (e) { V.loading = null; put(valHost, banner("error", errText(e))); } return V.page; })();
+    return V.loading;
   }
   async function focusCase(cid) {
     frame.setTab(2);

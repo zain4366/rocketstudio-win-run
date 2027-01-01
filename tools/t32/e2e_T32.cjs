@@ -179,7 +179,7 @@ const section = async (name, ids, fn) => {
   if (ONLY && !ONLY.includes(name)) return;
   const t0 = Date.now();
   log(`-- ${name}`);
-  try { await fn(); } catch (e) { log(`  section ${name} stopped: ${homeOut(String(e.stack || e)).slice(0, 600)}`); R.notes.push(`${name}: ${homeOut(String(e.message)).slice(0, 300)}`); cov(ids, `${name} ran to its end`, false, homeOut(String(e.message)).slice(0, 300)); }
+  try { await fn(); } catch (e) { log(`  section ${name} stopped: ${homeOut(String(e.stack || e)).slice(0, 600)}`); R.notes.push(`${name}: ${homeOut(String(e.message)).slice(0, 300)}`); cov(ids, `${name} ran to its end`, false, homeOut(String(e.message)).slice(-650)); }
   R.seconds[name] = Math.round((Date.now() - t0) / 100) / 10;
   log(`   ${name}: ${R.seconds[name]} s`);
   save();
@@ -685,7 +685,7 @@ async function shareWords() {
   await section("typed", "UX-A2", async () => {
     // [what is typed, metres or null when it must be refused]
     const CASES = [["6 in", 0.1524], ["75 mm", 0.075], ["0.25 ft", 0.0762], ["2 in + 5 mm", 0.0558], ["7.5 cm", 0.075], ["0.08 m", 0.08], ["3.5 in", 0.0889], ["90", 0.09], ["1e-1 m", 0.1], ["80mm", 0.08], ["3 1/2 in", null], ["5 kg", null], ["abc", null], ["", null]], wrong = [];
-    await example("l1-generic-h"); await open("designer", null, 900);
+    await example("l1-generic-h"); await open("designer", "Side view", 900);
     await page.click('[role="treeitem"][data-type="trapezoid_fins"]'); await waitFor(() => !!document.querySelector("#rd-f-span_m"));
     const span = async () => { const d = JSON.parse((await api("GET", "/v1/project/document")).body.text).modules.design.inputs; let v = null; (function walk(n) { if (n && typeof n === "object") { if (n.type === "trapezoid_fins") v = n.span_m; else for (const x of Object.values(n)) walk(x); } })(d); return v && typeof v === "object" ? v.value : v; };
     let now = await span();
@@ -704,9 +704,9 @@ async function shareWords() {
 
   await section("faults", "UI-01", async () => {
     const F = R.faults = {}, put = (k, gone, found) => { F[k] = { gone: !!gone, found }; cov(k === "offline_note_version" ? "HLP-01" : "UI-01", `fault of 0.5.0 gone: ${k.replace(/_/g, " ")}`, gone, found); };
-    await api("POST", "/v1/project/new", { name: "nothing yet" }); await refresh(); await open("designer", null, 700);
+    await api("POST", "/v1/project/new", { name: "nothing yet" }); await refresh(); await open("designer", "Side view", 700);
     const off = await ev(() => { const b = [...document.querySelectorAll(".rd-pbtn")].find((x) => /unavailable|:/.test(x.getAttribute("aria-label") || "")); if (!b) return ""; b.focus(); return document.querySelector("#rd-pal-why").textContent; });
-    await example("l1-generic-h"); await open("designer", null, 800);
+    await example("l1-generic-h"); await open("designer", "Side view", 800);
     const why = await ev(() => { document.getElementById("main").focus(); return document.querySelector("#rd-pal-why").textContent; });
     put("start_a_rocket_first", off.length > 5 && !/first/i.test(why), { before: off, after: why });
     await filled(); await setPrefs({ unit_system: "Imperial" }); await open("structures", "Safety checks", 1200);
@@ -851,7 +851,7 @@ async function shareSpeed() {
 
   await section("typing", "UX-PF1", async () => {
     const S = R.speed = R.speed || {};
-    await example("l1-generic-h"); await open("designer", null, 1200);
+    await example("l1-generic-h"); await open("designer", "Side view", 1200);
     await page.click('[role="treeitem"][data-type="trapezoid_fins"]'); await waitFor(() => !!document.querySelector("#rd-f-span_m")); await sleep(500);
     // from the key to the next picture on the screen with the letter in the field; the numbers in the strip under it follow
     await page.click("#rd-f-span_m"); await page.keyboard.press("Control+A"); await sleep(250);

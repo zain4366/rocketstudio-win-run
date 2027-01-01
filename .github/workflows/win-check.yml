@@ -68,7 +68,7 @@ jobs:
           own = os.environ["GITHUB_REF_NAME"].split("/")[0]
           everything = "[everything]" in os.environ["MSG"]
           if everything:
-              ids = ("t24-measure", "t25-measure", "t24a-measure", "t23a-measure", "page-t24", "page-t25", "capture-t25", "page-t21a", "page-t23a", "page-t24a", "t28-measure", "t29-measure", "t29-ports", "t26-packaged", "page-t27", "page-t28", "page-t29", "t30-measure", "page-t30", "t31-measure", "page-t31-a", "page-t31-b", "page-t31-c", "page-t31-d",
+              ids = ("t24-measure", "t25-measure", "t24a-measure", "t23a-measure", "page-t24", "page-t25", "capture-t25", "page-t21a", "page-t23a", "page-t24a", "t28-measure", "t28-nozzles", "t29-measure", "t29-ports", "t26-packaged", "page-t27", "page-t28", "page-t29", "t30-measure", "page-t30", "t31-measure", "page-t31-a", "page-t31-b", "page-t31-c", "page-t31-d",
                      "t30a-measure", "page-t30a", "capture-t30a", "t32-measure", *(f"page-t32-{k}" for k in "abcde"), "capture-t32", "clean-t32")
               for g in groups:
                   groups[g] = [j for j in groups[g] if j["id"] != "openmotor"] + [j for j in extra.get(g, []) if j["id"] in ids]

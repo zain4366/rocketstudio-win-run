@@ -66,6 +66,8 @@ Four checks of the plan do not pass, and the owner accepted each of them. The th
 - [T32] The offline note in the help named one fixed version; it names the app's own.
 - [T32] The empty tab "Photo studio" is gone from the Rocket Designer.
 - [T32] "Reset layout" put the input column back only at the next start; it does so at once.
+- [T32] The app left an empty lock file in its autosave folder after every session with unsaved work; it clears them away at the next start.
+- [T32] Explorer: moving over the correlogram before its first picture raised an error, and the two long lists of Help open faster.
 - [T30] Open project: a project file with many results (over 1 MB, such as a flight, a Monte Carlo and a study together) was refused with "request body over 1048576 bytes". Files up to 64 MB open now.
 - [T30] Monte Carlo > Sensitivity: the ranked table, the row of outputs and the lines with the nominal values fit their boxes in small windows; the last output was cut off.
 - [T30] Hybrid motor: a regulated oxygen feed without a pressurant bottle stopped the calculation with an error.

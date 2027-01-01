@@ -347,7 +347,7 @@ async function run(page, IN) {
   await section("validation", "AER-04", async () => {
     await openTab("help", "Validation", 2000);
     await waitFor(() => !!document.querySelector("#help-validation .val-case"), null, 20000);
-    const c = await ev(() => { const s = document.getElementById("val-case-V-AERO-02"); return s && { rows: s.querySelectorAll("tbody tr").length, text: s.innerText.slice(0, 4000) }; });
+    const c = await ev(() => { const s = document.getElementById("val-case-V-AERO-02"); return s && { rows: s.querySelectorAll("tbody tr").length, text: s.textContent.slice(0, 4000) }; });          // not innerText: cases out of sight are not drawn (T32)
     feat("rasaero_on_validation_page", !!c && c.rows >= 30 && /RASAero II/.test(c.text) && /CD/.test(c.text) && /CP/.test(c.text), { rows: c && c.rows });
     await ev(() => { const s = document.getElementById("val-case-V-AERO-02"); if (s) s.scrollIntoView(); }); await settle(400);
     await shot("help_validation_rasaero", "AER-04");
