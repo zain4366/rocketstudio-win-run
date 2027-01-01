@@ -54,7 +54,7 @@ def _stored(names) -> str:
 def report() -> int:
     import verify_T32a as V
     eng, ui, ch = V.load("engine.json"), V.load("ui.json"), V.load("changes.json") or {}
-    lines = ["# T32a results", "", f"Source: engine {', '.join(sorted({str(v.get('source')) for v in (eng or {}).values()}))}, pages {(ui or {}).get('source')} · {(ui or {}).get('date', '')[:10]}", "", "| Check | Result |", "|---|---|"]
+    lines = ["# T32a results", "", f"Source: engine {', '.join(sorted({str(v['source']) for v in (eng or {}).values() if 'source' in v}))}, pages {(ui or {}).get('source')} · {(ui or {}).get('date', '')[:10]}", "", "| Check | Result |", "|---|---|"]
     for label, fn in V.checks(eng, ui):
         if label.startswith("U1"):
             continue                                         # the unit tests run in verify_T32a itself

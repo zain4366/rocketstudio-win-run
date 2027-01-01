@@ -37,4 +37,8 @@ and sends the app to Apple's check by itself when these are set: `APPLE_SIGNING_
 
 Tested in the cloud: the Windows program, its installer and its uninstaller, built on Linux by Tauri and signed through this step with a certificate made for the test; all four signatures hold, one changed byte is
 noticed, a wrong password stops the build, no password is printed. The Mac shell compiles for both processors, all libraries exist for both, and the engine ends with the app.
-Not tested: a bought certificate, signtool with a USB key, a signing service, a time stamp, and the app on a real Mac.
+
+Tested on GitHub's Windows machine: Windows' own signtool with a one-day certificate, from a file and from the certificate store; a wrong password stops, no password is printed, one changed byte is noticed.
+Tested on GitHub's Macs, Apple silicon and Intel: the app is built, its own signature holds, it starts, shows its pages and ends with its engines.
+
+Not tested: a bought certificate, signtool with a USB key, a signing service, a time stamp, and Apple's own check of the app (notarisation).

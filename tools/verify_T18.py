@@ -425,7 +425,7 @@ def e3(eng, ui, root: Path = ROOT):
         if not g:
             probs.append(f"{eid}: examples/goldens/{eid}.json missing ({RUN_HINT} seeds it once)")
             continue
-        if g.get("source") != SOURCE:
+        if not counts(g, SOURCE):          # the laptop, or a named run on GitHub's Windows machines, which gives the laptop's bits (ADR-018; ADR-037 decision 30)
             probs.append(f"{eid}: golden seeded in {g.get('source')!r}, needs {SOURCE!r}")
         if len(g.get("values") or {}) < GOLDEN_VALUES_MIN:
             probs.append(f"{eid}: golden holds {len(g.get('values') or {})} values (>= {GOLDEN_VALUES_MIN})")
@@ -1426,7 +1426,7 @@ def l1(eng, ui, first, inst, owner, walk, tcb=None):
             probs.append(f"{what} not measured")
     for eid in EXAMPLES:
         g = load(f"goldens/{eid}.json", ROOT / "examples")
-        if g and g.get("source") != SOURCE:
+        if g and not counts(g, SOURCE):
             probs.append(f"golden {eid} from {g.get('source')!r}")
     if probs:
         return _fail(probs)

@@ -12,7 +12,8 @@ Two checks of the plan do not pass, and the owner accepted both. Two more that w
 - **FR-T20-01:** the evaluation of a real static fire is not compared with published totals, because no source with a trace and its own totals was found that may be used. It is checked on synthetic and measured curves instead.
 - Closed: **FR-T15-01**, the impact point without a parachute. RocketPy 1.14.0 has the correction that we asked for, and our quick model got better in three places: 0.5 % (Calisto) and 2.2 % (Bella Lui) between the two now, limit 5 %.
 - Closed: **FR-T19-02**, the tank pressure of an emptying nitrous-oxide tank. The new tank model stays within 9.6 % of Zilliac and Karabeyoglu's published test 1 from the first instant to the last, limit 10 %. Projects made earlier keep the old model until you change it.
-- Not tried yet: signing with a real certificate, and a build on a real Mac.
+- Not tried yet: signing with a bought certificate, and the Mac app in a person's hands. GitHub's Macs built, started and walked through it; it is not signed by Apple, so another Mac asks before the first start (docs/signing.md).
+- The highest acceleration of a flight is read at the calculation's own time steps. Behind a sharp corner of the thrust curve it can differ by 0.2 to 0.3 % between two computers; the flight itself is the same.
 - Two steps by hand are still open: a printed fin template has not been measured with a ruler, and the installer has not been run in a second Windows account.
 
 ### Added
@@ -25,7 +26,7 @@ Two checks of the plan do not pass, and the owner accepted both. Two more that w
 - [T32a] Fins with sharp edges: the section "Bevelled (sharp edges)" with its bevel length (AER-02).
 - [T32a] .ork export (DES-13): the rocket as an OpenRocket file, with a list of what the format cannot hold. OpenRocket 24.12 opens all 23 test rockets without a warning.
 - [T32a] Signing (docs/signing.md): the build signs the program, the engine and the installer when a certificate is named, checks what it signed, and says "not signed" when there is none.
-- [T32a] Mac: the program, its folders and its packaging are ready for Apple silicon and Intel (`tools/packaging/build_mac.py`). The first build on a real Mac is still to come.
+- [T32a] Mac: the app for Apple silicon and for Intel, macOS 15 or newer (`tools/packaging/build_mac.py`). Built and tested on GitHub's Macs: it starts in 1 to 5 seconds, all 105 tabs show, and the ten examples give the results of Windows within 0.1 %, but for one peak (0.19 %, see Known issues). Flowfield Studio's graphics-card solver was not tested there.
 - [T32a] The comparison (`docs/competitive_v1.0.md`) covers OpenRocket's 26.11 beta too: 31 jobs, 19 faster, 11 equal, 1 slower.
 - [T32a] `tools/run_T32a.py`, `tools/run_T32a.ps1`, `tools/verify_T32a.py`, `tools/t32a/`, `docs/adr/ADR-037-improvements-before-T33.md`, and help texts for all of the above. Validation case V-HYB-05 names its tank model.
 - [T32] A tour for the first start (SH-11): eight short steps beside the things they speak of. It is offered on Home and never in the way; Help and the search (Ctrl+K) start it again.
@@ -83,6 +84,7 @@ Two checks of the plan do not pass, and the owner accepted both. Two more that w
 - [T32a] .ork import: a solid body tube (wall "filled") weighed nothing.
 - [T32a] A flight with sensor noise gave another result each time under RocketPy 1.14; the same seed gives the same flight again.
 - [T32a] Flowfield Studio showed "could not update" when another project was opened while the picture of a flow was still loading.
+- [T32a] On a computer whose graphics do not work, the launch replay left out the rocket and the 3D view stayed empty, without a word. Both say so now.
 - [T32] Numbers of the plan ("MC-02", "ADR-019") are gone from the app's words, reports and help.
 - [T32] Rocket Designer: the line "start a rocket first" stayed under "Add component" after a rocket was there.
 - [T32] Safety checks were shown in SI units with US units switched on, and the header of the page did not count the checks outside their limit.

@@ -516,10 +516,10 @@ MACS = ("arm64", "x86_64")
 
 
 def w1():
-    """Every measured check again, on what a Windows machine measured; "as before" there compares with the code before T32a on that same machine."""
-    win, sign, ui = load("windows/engine.json"), load("windows/signing.json"), load("windows/ui.json")
+    """Every measured part is a Windows machine's (engine.json; signing and mac use Linux tools), where "as before" compares with the code before T32a on that same machine; signtool; the pages in the installed app."""
+    win, sign, ui = load("engine.json"), load("windows/signing.json"), load("windows/ui.json")
     if not win or not sign or not ui:
-        return False, "results/T32a/windows: engine.json, signing.json or ui.json is missing"
+        return False, "results/T32a: engine.json, windows/signing.json or windows/ui.json is missing"
     bad = []
     for fn in ON_WINDOWS:
         try:
