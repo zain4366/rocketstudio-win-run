@@ -1,0 +1,23 @@
+launch_T6 e2e: app pid 7776, CDP port 9333
+04:12:55 -- switch
+04:13:31 page switch: optimize/Rocket 26 then 31 ms, optimize/Engine 22 then 19 ms, optimize/Sensitivity 24 then 17 ms, mc/Sensitivity 29 then 24 ms
+04:13:31 -- empty
+04:13:35 -- inputs
+04:13:45 -- goal
+04:13:53 -- run
+04:14:07 -- apply
+04:14:15 -- cancel
+04:14:25 -- motors
+04:14:39 -- keyboard_run
+04:14:48 -- engine
+04:15:00 -- sens
+04:15:15 -- beside
+04:15:22 -- windows
+04:15:39 -- contrast
+04:15:45 contrast dark: 642 texts, worst text 5.21 (optimize/Rocket: button.seg "Full"), worst line 3.17 (mc/Sensitivity: select#mc-p-thrust_scale-dist.text-field.mc-dist "NormalUniformCustom")
+04:15:52 contrast light: 642 texts, worst text 5.17 (optimize/Rocket: button.seg "Full"), worst line 3.18 (mc/Sensitivity: select#mc-p-thrust_scale-dist.text-field.mc-dist "NormalUniformCustom")
+04:15:59 contrast hc-dark: 638 texts, worst text 8.00 (optimize/Rocket: button.seg "Full"), worst line 18.42 (mc/Sensitivity: select#mc-p-thrust_scale-dist.text-field.mc-dist "NormalUniformCustom")
+04:16:06 contrast hc-light: 638 texts, worst text 8.23 (optimize/Rocket: button.seg "Full"), worst line 18.76 (mc/Sensitivity: select#mc-p-thrust_scale-dist.text-field.mc-dist "NormalUniformCustom")
+04:16:06 -- keyboard
+04:16:14 e2e_T30: 73 assertions, 0 failed; features failed: none; 0 console errors, 0 stray words, 0 external requests
+launch_T6 e2e: node exit 0, 20 app processes seen
