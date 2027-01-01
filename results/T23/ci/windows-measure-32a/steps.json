@@ -1,0 +1,73 @@
+{
+ "source": "github-actions",
+ "run": "53172552629",
+ "commit": "6ced9145195da19935679e92798870565379719f",
+ "job": "measure-32a",
+ "system": "Windows-2025Server-10.0.26100-SP0",
+ "cpu": "AMD64 Family 26 Model 2 Stepping 1, AuthenticAMD",
+ "logical_cpus": 4,
+ "steps": [
+  {
+   "name": "venv",
+   "exit": 0,
+   "seconds": 3.2
+  },
+  {
+   "name": "pip",
+   "exit": 0,
+   "seconds": 16.7
+  },
+  {
+   "name": "pip_freeze",
+   "exit": 0,
+   "seconds": 0.2
+  },
+  {
+   "name": "T32a_old",
+   "exit": 0,
+   "seconds": 0.4
+  },
+  {
+   "name": "T32a_old_tree",
+   "exit": 0,
+   "seconds": 0.7
+  },
+  {
+   "name": "dawn",
+   "exit": 0,
+   "seconds": 1.8
+  },
+  {
+   "name": "T32a_before",
+   "exit": 0,
+   "seconds": 34.2
+  },
+  {
+   "name": "openrocket",
+   "exit": 0,
+   "seconds": 1.2
+  },
+  {
+   "name": "T32a_engine",
+   "exit": 0,
+   "seconds": 571.2
+  },
+  {
+   "name": "T32a_signing",
+   "exit": 0,
+   "seconds": 4.9
+  }
+ ],
+ "ci": {
+  "run_id": "53172552629",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "6ced9145195da19935679e92798870565379719f",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 26 Model 2 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
