@@ -1,0 +1,1668 @@
+{
+ "source": "github-windows-webview2",
+ "code_hash": "c5f86d51714d28246d3da823d21fcd7b588d22d28f884879ce19279be53b402a",
+ "date": "2027-01-01T18:17:16.991Z",
+ "ids": {
+  "HLP-01": [
+   {
+    "name": "no tab speaks in the plan's numbers",
+    "ok": true
+   },
+   {
+    "name": "F1 in a field says what it is",
+    "ok": true
+   },
+   {
+    "name": "and leads on to the methods of the page",
+    "ok": true
+   },
+   {
+    "name": "the guide of the page opens from there",
+    "ok": true
+   },
+   {
+    "name": "every guide opens and each of its links leads somewhere",
+    "ok": true
+   },
+   {
+    "name": "each page has its guide in its header",
+    "ok": true
+   },
+   {
+    "name": "and in the menu of its name in the side bar",
+    "ok": true
+   },
+   {
+    "name": "the search finds the guide of a page",
+    "ok": true
+   },
+   {
+    "name": "the methods page of hybrid is there with its equations",
+    "ok": true
+   },
+   {
+    "name": "the methods page of test-data is there with its equations",
+    "ok": true
+   },
+   {
+    "name": "every equation is drawn",
+    "ok": true
+   },
+   {
+    "name": "fault of 0.5.0 gone: offline note version",
+    "ok": true
+   }
+  ],
+  "UX-HE1": [
+   {
+    "name": "F1 explains every field of every tab",
+    "ok": true
+   },
+   {
+    "name": "F1 in a field says what it is",
+    "ok": true
+   },
+   {
+    "name": "and leads on to the methods of the page",
+    "ok": true
+   },
+   {
+    "name": "without a field it says how to ask, and offers the guide of the page",
+    "ok": true
+   }
+  ],
+  "HLP-03": [
+   {
+    "name": "each tutorial opens its example",
+    "ok": true
+   },
+   {
+    "name": "each step leads to the page it speaks of, and what it names is there",
+    "ok": true
+   }
+  ],
+  "SH-09": [
+   {
+    "name": "each tutorial opens its example",
+    "ok": true
+   }
+  ],
+  "UX-A2": [
+   {
+    "name": "values with any unit typed into a field arrive in SI, and what cannot be read is refused",
+    "ok": true
+   },
+   {
+    "name": "every control of every tab is reached with Tab",
+    "ok": true
+   },
+   {
+    "name": "dark: example, motor, design, flight and PDF with the keyboard only",
+    "ok": true
+   },
+   {
+    "name": "light: example, motor, design, flight and PDF with the keyboard only",
+    "ok": true
+   },
+   {
+    "name": "hc-dark: example, motor, design, flight and PDF with the keyboard only",
+    "ok": true
+   },
+   {
+    "name": "hc-light: example, motor, design, flight and PDF with the keyboard only",
+    "ok": true
+   }
+  ],
+  "UI-01": [
+   {
+    "name": "fault of 0.5.0 gone: start a rocket first",
+    "ok": true
+   },
+   {
+    "name": "fault of 0.5.0 gone: us units on checks",
+    "ok": true
+   },
+   {
+    "name": "fault of 0.5.0 gone: header counts checks",
+    "ok": true
+   },
+   {
+    "name": "fault of 0.5.0 gone: largest text",
+    "ok": true
+   },
+   {
+    "name": "dark: example, motor, design, flight and PDF with the keyboard only",
+    "ok": true
+   },
+   {
+    "name": "light: example, motor, design, flight and PDF with the keyboard only",
+    "ok": true
+   },
+   {
+    "name": "hc-dark: example, motor, design, flight and PDF with the keyboard only",
+    "ok": true
+   },
+   {
+    "name": "hc-light: example, motor, design, flight and PDF with the keyboard only",
+    "ok": true
+   },
+   {
+    "name": "dark: a changed throat makes flight, Monte Carlo and structures stale, in words; solved again they are not",
+    "ok": true
+   },
+   {
+    "name": "light: a changed throat makes flight, Monte Carlo and structures stale, in words; solved again they are not",
+    "ok": true
+   },
+   {
+    "name": "hc-dark: a changed throat makes flight, Monte Carlo and structures stale, in words; solved again they are not",
+    "ok": true
+   },
+   {
+    "name": "hc-light: a changed throat makes flight, Monte Carlo and structures stale, in words; solved again they are not",
+    "ok": true
+   }
+  ]
+ },
+ "features": {
+  "f1_field": true,
+  "f1_to_methods": true,
+  "f1_no_field": true,
+  "guide_opens": true,
+  "guide_links": true,
+  "guide_from_header": true,
+  "guide_of_the_page": true,
+  "guide_search": true,
+  "methods_hybrid": true,
+  "methods_test_data": true,
+  "tutorial_opens_example": true,
+  "tutorial_step_goes_to_page": true
+ },
+ "console_errors": [],
+ "stray_words": [],
+ "external_requests": 0,
+ "external_urls": [],
+ "screenshots": [
+  "T32_f1.png",
+  "T32_methods_hybrid.png",
+  "T32_methods_test-data.png",
+  "T32_stale_hc-dark.png"
+ ],
+ "notes": [],
+ "seconds": {
+  "words": 44.4,
+  "f1": 1.3,
+  "guide": 36.2,
+  "methods": 8.8,
+  "tutorials": 42.6,
+  "typed": 10.6,
+  "faults": 9.1,
+  "keyboard": 172,
+  "walk": 45.7,
+  "stale": 115.6
+ },
+ "numbers": {
+  "home/": [],
+  "propellants/Point": [],
+  "propellants/Sweeps": [],
+  "propellants/Library": [],
+  "liquid/Define": [],
+  "liquid/Injector": [],
+  "liquid/Feed": [],
+  "liquid/Thermal": [],
+  "liquid/Cycle": [],
+  "liquid/Stability": [],
+  "solid/Define": [],
+  "solid/Review": [],
+  "solid/Burnback": [],
+  "solid/Port flow": [],
+  "solid/Drawings": [],
+  "hybrid/Define": [],
+  "hybrid/Review": [],
+  "hybrid/Tank": [],
+  "hybrid/Drawings": [],
+  "nozzle/Contour": [],
+  "nozzle/3-D": [],
+  "nozzle/Export": [],
+  "test-data/Import": [],
+  "test-data/Results": [],
+  "test-data/Calibration": [],
+  "test-data/Erosion": [],
+  "motor-library/Browse": [],
+  "motor-library/Finder": [],
+  "motor-library/Compare": [],
+  "motor-library/Configurations": [],
+  "designer/Side view": [],
+  "designer/3D view": [],
+  "designer/Design aids": [],
+  "designer/Budgets": [],
+  "designer/Parts & build": [],
+  "designer/Export": [],
+  "aero/Components": [],
+  "aero/Sweep": [],
+  "aero/Drag breakdown": [],
+  "aero/High angle": [],
+  "aero/Roll and wind": [],
+  "structures/Loads": [],
+  "structures/Fin flutter": [],
+  "structures/Recovery": [],
+  "structures/Safety checks": [],
+  "structures/Heating": [],
+  "structures/Charge & vents": [],
+  "flight/Summary": [],
+  "flight/Trajectory": [],
+  "flight/Plots": [],
+  "flight/Replay": [],
+  "flight/Simulations": [],
+  "flight/Compare": [],
+  "monte-carlo/Landing": [],
+  "monte-carlo/Distributions": [],
+  "monte-carlo/Convergence": [],
+  "monte-carlo/Runs": [],
+  "monte-carlo/Sensitivity": [],
+  "optimize/Rocket": [],
+  "optimize/Engine": [],
+  "optimize/Sensitivity": [],
+  "bench/Test": [],
+  "bench/Format": [],
+  "simple/": [],
+  "certification/Level": [],
+  "certification/Checklist": [],
+  "certification/Documents": [],
+  "certification/IREC checks": [],
+  "certification/Rocketry Challenge": [],
+  "certification/FMEA": [],
+  "certification/Document packs": [],
+  "go-no-go/": [],
+  "flight-card/Card": [],
+  "flight-card/Print preview": [],
+  "logbook/Flights": [],
+  "logbook/Predicted and measured": [],
+  "logbook/Drag correction": [],
+  "flowfield/Field": [],
+  "flowfield/Residuals": [],
+  "flowfield/Drag table": [],
+  "flowfield/Export": [],
+  "reports/Builder": [],
+  "reports/Preview": [],
+  "explorer/Runs": [],
+  "explorer/Correlogram": [],
+  "explorer/Design diff": [],
+  "settings/Appearance": [],
+  "settings/Units": [],
+  "settings/Solvers": [],
+  "settings/Launch site defaults": [],
+  "settings/Libraries & data folder": [],
+  "settings/Online data": [],
+  "settings/GPU": [],
+  "settings/Reports": [],
+  "settings/Safety checks": [],
+  "settings/Plugins": [],
+  "settings/AI agents": [],
+  "settings/Shortcuts": [],
+  "settings/Advanced": [],
+  "help/Docs": [],
+  "help/Glossary": [],
+  "help/Validation": [],
+  "help/About": [],
+  "help/Tutorials": [],
+  "help/Guide": []
+ },
+ "f1": {
+  "home/": {
+   "fields": 0,
+   "without": []
+  },
+  "propellants/Point": {
+   "fields": 9,
+   "without": []
+  },
+  "propellants/Sweeps": {
+   "fields": 17,
+   "without": []
+  },
+  "propellants/Library": {
+   "fields": 8,
+   "without": []
+  },
+  "liquid/Define": {
+   "fields": 34,
+   "without": []
+  },
+  "liquid/Injector": {
+   "fields": 9,
+   "without": []
+  },
+  "liquid/Feed": {
+   "fields": 30,
+   "without": []
+  },
+  "liquid/Thermal": {
+   "fields": 7,
+   "without": []
+  },
+  "liquid/Cycle": {
+   "fields": 0,
+   "without": []
+  },
+  "liquid/Stability": {
+   "fields": 6,
+   "without": []
+  },
+  "solid/Define": {
+   "fields": 37,
+   "without": []
+  },
+  "solid/Review": {
+   "fields": 40,
+   "without": []
+  },
+  "solid/Burnback": {
+   "fields": 39,
+   "without": []
+  },
+  "solid/Port flow": {
+   "fields": 38,
+   "without": []
+  },
+  "solid/Drawings": {
+   "fields": 37,
+   "without": []
+  },
+  "hybrid/Define": {
+   "fields": 17,
+   "without": []
+  },
+  "hybrid/Review": {
+   "fields": 17,
+   "without": []
+  },
+  "hybrid/Tank": {
+   "fields": 18,
+   "without": []
+  },
+  "hybrid/Drawings": {
+   "fields": 17,
+   "without": []
+  },
+  "nozzle/Contour": {
+   "fields": 13,
+   "without": []
+  },
+  "nozzle/3-D": {
+   "fields": 15,
+   "without": []
+  },
+  "nozzle/Export": {
+   "fields": 13,
+   "without": []
+  },
+  "test-data/Import": {
+   "fields": 0,
+   "without": []
+  },
+  "test-data/Results": {
+   "fields": 0,
+   "without": []
+  },
+  "test-data/Calibration": {
+   "fields": 0,
+   "without": []
+  },
+  "test-data/Erosion": {
+   "fields": 0,
+   "without": []
+  },
+  "motor-library/Browse": {
+   "fields": 9,
+   "without": []
+  },
+  "motor-library/Finder": {
+   "fields": 11,
+   "without": []
+  },
+  "motor-library/Compare": {
+   "fields": 9,
+   "without": []
+  },
+  "motor-library/Configurations": {
+   "fields": 11,
+   "without": []
+  },
+  "designer/Side view": {
+   "fields": 3,
+   "without": []
+  },
+  "designer/3D view": {
+   "fields": 6,
+   "without": []
+  },
+  "designer/Design aids": {
+   "fields": 15,
+   "without": []
+  },
+  "designer/Budgets": {
+   "fields": 29,
+   "without": []
+  },
+  "designer/Parts & build": {
+   "fields": 61,
+   "without": []
+  },
+  "designer/Export": {
+   "fields": 6,
+   "without": []
+  },
+  "aero/Components": {
+   "fields": 16,
+   "without": []
+  },
+  "aero/Sweep": {
+   "fields": 21,
+   "without": []
+  },
+  "aero/Drag breakdown": {
+   "fields": 17,
+   "without": []
+  },
+  "aero/High angle": {
+   "fields": 17,
+   "without": []
+  },
+  "aero/Roll and wind": {
+   "fields": 17,
+   "without": []
+  },
+  "structures/Loads": {
+   "fields": 15,
+   "without": []
+  },
+  "structures/Fin flutter": {
+   "fields": 13,
+   "without": []
+  },
+  "structures/Recovery": {
+   "fields": 34,
+   "without": []
+  },
+  "structures/Safety checks": {
+   "fields": 30,
+   "without": []
+  },
+  "structures/Heating": {
+   "fields": 13,
+   "without": []
+  },
+  "structures/Charge & vents": {
+   "fields": 16,
+   "without": []
+  },
+  "flight/Summary": {
+   "fields": 22,
+   "without": []
+  },
+  "flight/Trajectory": {
+   "fields": 22,
+   "without": []
+  },
+  "flight/Plots": {
+   "fields": 32,
+   "without": []
+  },
+  "flight/Replay": {
+   "fields": 25,
+   "without": []
+  },
+  "flight/Simulations": {
+   "fields": 21,
+   "without": []
+  },
+  "flight/Compare": {
+   "fields": 24,
+   "without": []
+  },
+  "monte-carlo/Landing": {
+   "fields": 36,
+   "without": []
+  },
+  "monte-carlo/Distributions": {
+   "fields": 35,
+   "without": []
+  },
+  "monte-carlo/Convergence": {
+   "fields": 35,
+   "without": []
+  },
+  "monte-carlo/Runs": {
+   "fields": 35,
+   "without": []
+  },
+  "monte-carlo/Sensitivity": {
+   "fields": 37,
+   "without": []
+  },
+  "optimize/Rocket": {
+   "fields": 48,
+   "without": []
+  },
+  "optimize/Engine": {
+   "fields": 11,
+   "without": []
+  },
+  "optimize/Sensitivity": {
+   "fields": 2,
+   "without": []
+  },
+  "bench/Test": {
+   "fields": 26,
+   "without": []
+  },
+  "bench/Format": {
+   "fields": 33,
+   "without": []
+  },
+  "simple/": {
+   "fields": 0,
+   "without": []
+  },
+  "certification/Level": {
+   "fields": 1,
+   "without": []
+  },
+  "certification/Checklist": {
+   "fields": 1,
+   "without": []
+  },
+  "certification/Documents": {
+   "fields": 1,
+   "without": []
+  },
+  "certification/IREC checks": {
+   "fields": 12,
+   "without": []
+  },
+  "certification/Rocketry Challenge": {
+   "fields": 27,
+   "without": []
+  },
+  "certification/FMEA": {
+   "fields": 2,
+   "without": []
+  },
+  "certification/Document packs": {
+   "fields": 10,
+   "without": []
+  },
+  "go-no-go/": {
+   "fields": 8,
+   "without": []
+  },
+  "flight-card/Card": {
+   "fields": 5,
+   "without": []
+  },
+  "flight-card/Print preview": {
+   "fields": 5,
+   "without": []
+  },
+  "logbook/Flights": {
+   "fields": 0,
+   "without": []
+  },
+  "logbook/Predicted and measured": {
+   "fields": 0,
+   "without": []
+  },
+  "logbook/Drag correction": {
+   "fields": 0,
+   "without": []
+  },
+  "flowfield/Field": {
+   "fields": 13,
+   "without": []
+  },
+  "flowfield/Residuals": {
+   "fields": 13,
+   "without": []
+  },
+  "flowfield/Drag table": {
+   "fields": 13,
+   "without": []
+  },
+  "flowfield/Export": {
+   "fields": 13,
+   "without": []
+  },
+  "reports/Builder": {
+   "fields": 11,
+   "without": []
+  },
+  "reports/Preview": {
+   "fields": 11,
+   "without": []
+  },
+  "explorer/Runs": {
+   "fields": 6,
+   "without": []
+  },
+  "explorer/Correlogram": {
+   "fields": 7,
+   "without": []
+  },
+  "explorer/Design diff": {
+   "fields": 0,
+   "without": []
+  },
+  "settings/Appearance": {
+   "fields": 13,
+   "without": []
+  },
+  "settings/Units": {
+   "fields": 4,
+   "without": []
+  },
+  "settings/Solvers": {
+   "fields": 12,
+   "without": []
+  },
+  "settings/Launch site defaults": {
+   "fields": 7,
+   "without": []
+  },
+  "settings/Libraries & data folder": {
+   "fields": 2,
+   "without": []
+  },
+  "settings/Online data": {
+   "fields": 2,
+   "without": []
+  },
+  "settings/GPU": {
+   "fields": 3,
+   "without": []
+  },
+  "settings/Reports": {
+   "fields": 52,
+   "without": []
+  },
+  "settings/Safety checks": {
+   "fields": 31,
+   "without": []
+  },
+  "settings/Plugins": {
+   "fields": 3,
+   "without": []
+  },
+  "settings/AI agents": {
+   "fields": 2,
+   "without": []
+  },
+  "settings/Shortcuts": {
+   "fields": 1,
+   "without": []
+  },
+  "settings/Advanced": {
+   "fields": 1,
+   "without": []
+  },
+  "help/Docs": {
+   "fields": 1,
+   "without": []
+  },
+  "help/Glossary": {
+   "fields": 1,
+   "without": []
+  },
+  "help/Validation": {
+   "fields": 2,
+   "without": []
+  },
+  "help/About": {
+   "fields": 1,
+   "without": []
+  },
+  "help/Tutorials": {
+   "fields": 1,
+   "without": []
+  },
+  "help/Guide": {
+   "fields": 1,
+   "without": []
+  }
+ },
+ "f1_text_min": 30,
+ "guide": {
+  "home": {
+   "shown": true,
+   "dead_links": [],
+   "from_header": false
+  },
+  "propellants": {
+   "shown": true,
+   "dead_links": [],
+   "from_header": true
+  },
+  "liquid": {
+   "shown": true,
+   "dead_links": [],
+   "from_header": true
+  },
+  "solid": {
+   "shown": true,
+   "dead_links": [],
+   "from_header": true
+  },
+  "hybrid": {
+   "shown": true,
+   "dead_links": [],
+   "from_header": true
+  },
+  "nozzle": {
+   "shown": true,
+   "dead_links": [],
+   "from_header": true
+  },
+  "test-data": {
+   "shown": true,
+   "dead_links": [],
+   "from_header": true
+  },
+  "motor-library": {
+   "shown": true,
+   "dead_links": [],
+   "from_header": true
+  },
+  "designer": {
+   "shown": true,
+   "dead_links": [],
+   "from_header": true
+  },
+  "aero": {
+   "shown": true,
+   "dead_links": [],
+   "from_header": true
+  },
+  "structures": {
+   "shown": true,
+   "dead_links": [],
+   "from_header": true
+  },
+  "flight": {
+   "shown": true,
+   "dead_links": [],
+   "from_header": true
+  },
+  "monte-carlo": {
+   "shown": true,
+   "dead_links": [],
+   "from_header": true
+  },
+  "optimize": {
+   "shown": true,
+   "dead_links": [],
+   "from_header": true
+  },
+  "bench": {
+   "shown": true,
+   "dead_links": [],
+   "from_header": true
+  },
+  "simple": {
+   "shown": true,
+   "dead_links": [],
+   "from_header": true
+  },
+  "certification": {
+   "shown": true,
+   "dead_links": [],
+   "from_header": true
+  },
+  "go-no-go": {
+   "shown": true,
+   "dead_links": [],
+   "from_header": true
+  },
+  "flight-card": {
+   "shown": true,
+   "dead_links": [],
+   "from_header": true
+  },
+  "logbook": {
+   "shown": true,
+   "dead_links": [],
+   "from_header": true
+  },
+  "flowfield": {
+   "shown": true,
+   "dead_links": [],
+   "from_header": true
+  },
+  "reports": {
+   "shown": true,
+   "dead_links": [],
+   "from_header": true
+  },
+  "explorer": {
+   "shown": true,
+   "dead_links": [],
+   "from_header": true
+  },
+  "settings": {
+   "shown": true,
+   "dead_links": [],
+   "from_header": false
+  },
+  "help": {
+   "shown": true,
+   "dead_links": [],
+   "from_header": true
+  }
+ },
+ "methods": {
+  "propellants": {
+   "drawn": 3,
+   "errors": 0
+  },
+  "solid": {
+   "drawn": 6,
+   "errors": 0
+  },
+  "liquid": {
+   "drawn": 6,
+   "errors": 0
+  },
+  "hybrid": {
+   "drawn": 7,
+   "errors": 0
+  },
+  "nozzle": {
+   "drawn": 3,
+   "errors": 0
+  },
+  "flowfield": {
+   "drawn": 6,
+   "errors": 0
+  },
+  "test-data": {
+   "drawn": 6,
+   "errors": 0
+  },
+  "motor-library": {
+   "drawn": 3,
+   "errors": 0
+  },
+  "designer": {
+   "drawn": 2,
+   "errors": 0
+  },
+  "aero": {
+   "drawn": 9,
+   "errors": 0
+  },
+  "structures": {
+   "drawn": 11,
+   "errors": 0
+  },
+  "flight": {
+   "drawn": 4,
+   "errors": 0
+  },
+  "logbook": {
+   "drawn": 1,
+   "errors": 0
+  },
+  "go-no-go": {
+   "drawn": 1,
+   "errors": 0
+  },
+  "monte-carlo": {
+   "drawn": 2,
+   "errors": 0
+  },
+  "optimize": {
+   "drawn": 5,
+   "errors": 0
+  },
+  "explorer": {
+   "drawn": 1,
+   "errors": 0
+  },
+  "bench": {
+   "drawn": 3,
+   "errors": 0
+  },
+  "certification": {
+   "drawn": 4,
+   "errors": 0
+  }
+ },
+ "tutorials": {
+  "tut-l1": {
+   "steps": 6,
+   "wrong": []
+  },
+  "tut-l2": {
+   "steps": 5,
+   "wrong": []
+  },
+  "tut-l3": {
+   "steps": 6,
+   "wrong": []
+  },
+  "tut-knsb": {
+   "steps": 5,
+   "wrong": []
+  },
+  "tut-valetudo": {
+   "steps": 5,
+   "wrong": []
+  },
+  "tut-liquid-lox-rp1": {
+   "steps": 7,
+   "wrong": []
+  },
+  "tut-liquid-lm": {
+   "steps": 7,
+   "wrong": []
+  },
+  "tut-hybrid-blowdown": {
+   "steps": 6,
+   "wrong": []
+  },
+  "tut-hybrid-gox": {
+   "steps": 6,
+   "wrong": []
+  },
+  "tut-three-stage": {
+   "steps": 6,
+   "wrong": []
+  }
+ },
+ "typed": {
+  "cases": 14,
+  "wrong": []
+ },
+ "faults": {
+  "start_a_rocket_first": {
+   "gone": true,
+   "found": {
+    "before": "Nose cone is unavailable: start a rocket first (New project)",
+    "after": "Nose cone is unavailable: select a stage or a body part to add a nose cone next to it"
+   }
+  },
+  "us_units_on_checks": {
+   "gone": true,
+   "found": {
+    "si": [],
+    "us": 17
+   }
+  },
+  "header_counts_checks": {
+   "gone": true,
+   "found": {
+    "n": 1,
+    "missed": 1
+   }
+  },
+  "largest_text": {
+   "gone": true,
+   "found": []
+  },
+  "offline_note_version": {
+   "gone": true,
+   "found": {
+    "named": [],
+    "app": "1.0.0"
+   }
+  }
+ },
+ "keyboard": {
+  "tabs": {
+   "home/": {
+    "focusable": 37,
+    "reached": 37,
+    "missed": []
+   },
+   "propellants/Point": {
+    "focusable": 31,
+    "reached": 31,
+    "missed": []
+   },
+   "propellants/Sweeps": {
+    "focusable": 40,
+    "reached": 40,
+    "missed": []
+   },
+   "propellants/Library": {
+    "focusable": 39,
+    "reached": 39,
+    "missed": []
+   },
+   "liquid/Define": {
+    "focusable": 81,
+    "reached": 81,
+    "missed": []
+   },
+   "liquid/Injector": {
+    "focusable": 16,
+    "reached": 16,
+    "missed": []
+   },
+   "liquid/Feed": {
+    "focusable": 48,
+    "reached": 48,
+    "missed": []
+   },
+   "liquid/Thermal": {
+    "focusable": 23,
+    "reached": 23,
+    "missed": []
+   },
+   "liquid/Cycle": {
+    "focusable": 8,
+    "reached": 8,
+    "missed": []
+   },
+   "liquid/Stability": {
+    "focusable": 15,
+    "reached": 15,
+    "missed": []
+   },
+   "solid/Define": {
+    "focusable": 80,
+    "reached": 80,
+    "missed": []
+   },
+   "solid/Review": {
+    "focusable": 105,
+    "reached": 105,
+    "missed": []
+   },
+   "solid/Burnback": {
+    "focusable": 87,
+    "reached": 87,
+    "missed": []
+   },
+   "solid/Port flow": {
+    "focusable": 98,
+    "reached": 98,
+    "missed": []
+   },
+   "solid/Drawings": {
+    "focusable": 80,
+    "reached": 80,
+    "missed": []
+   },
+   "hybrid/Define": {
+    "focusable": 45,
+    "reached": 45,
+    "missed": []
+   },
+   "hybrid/Review": {
+    "focusable": 75,
+    "reached": 75,
+    "missed": []
+   },
+   "hybrid/Tank": {
+    "focusable": 44,
+    "reached": 44,
+    "missed": []
+   },
+   "hybrid/Drawings": {
+    "focusable": 48,
+    "reached": 48,
+    "missed": []
+   },
+   "nozzle/Contour": {
+    "focusable": 46,
+    "reached": 46,
+    "missed": []
+   },
+   "nozzle/3-D": {
+    "focusable": 43,
+    "reached": 43,
+    "missed": []
+   },
+   "nozzle/Export": {
+    "focusable": 41,
+    "reached": 41,
+    "missed": []
+   },
+   "test-data/Import": {
+    "focusable": 9,
+    "reached": 9,
+    "missed": []
+   },
+   "test-data/Results": {
+    "focusable": 19,
+    "reached": 19,
+    "missed": []
+   },
+   "test-data/Calibration": {
+    "focusable": 8,
+    "reached": 8,
+    "missed": []
+   },
+   "test-data/Erosion": {
+    "focusable": 8,
+    "reached": 8,
+    "missed": []
+   },
+   "motor-library/Browse": {
+    "focusable": 56,
+    "reached": 56,
+    "missed": []
+   },
+   "motor-library/Finder": {
+    "focusable": 21,
+    "reached": 21,
+    "missed": []
+   },
+   "motor-library/Compare": {
+    "focusable": 28,
+    "reached": 28,
+    "missed": []
+   },
+   "motor-library/Configurations": {
+    "focusable": 32,
+    "reached": 32,
+    "missed": []
+   },
+   "designer/Side view": {
+    "focusable": 48,
+    "reached": 48,
+    "missed": []
+   },
+   "designer/3D view": {
+    "focusable": 54,
+    "reached": 54,
+    "missed": []
+   },
+   "designer/Design aids": {
+    "focusable": 64,
+    "reached": 64,
+    "missed": []
+   },
+   "designer/Budgets": {
+    "focusable": 86,
+    "reached": 86,
+    "missed": []
+   },
+   "designer/Parts & build": {
+    "focusable": 132,
+    "reached": 132,
+    "missed": []
+   },
+   "designer/Export": {
+    "focusable": 61,
+    "reached": 61,
+    "missed": []
+   },
+   "aero/Components": {
+    "focusable": 52,
+    "reached": 52,
+    "missed": []
+   },
+   "aero/Sweep": {
+    "focusable": 26,
+    "reached": 26,
+    "missed": []
+   },
+   "aero/Drag breakdown": {
+    "focusable": 23,
+    "reached": 23,
+    "missed": []
+   },
+   "aero/High angle": {
+    "focusable": 32,
+    "reached": 32,
+    "missed": []
+   },
+   "aero/Roll and wind": {
+    "focusable": 31,
+    "reached": 31,
+    "missed": []
+   },
+   "structures/Loads": {
+    "focusable": 122,
+    "reached": 122,
+    "missed": []
+   },
+   "structures/Fin flutter": {
+    "focusable": 33,
+    "reached": 33,
+    "missed": []
+   },
+   "structures/Recovery": {
+    "focusable": 95,
+    "reached": 95,
+    "missed": []
+   },
+   "structures/Safety checks": {
+    "focusable": 54,
+    "reached": 54,
+    "missed": []
+   },
+   "structures/Heating": {
+    "focusable": 52,
+    "reached": 52,
+    "missed": []
+   },
+   "structures/Charge & vents": {
+    "focusable": 33,
+    "reached": 33,
+    "missed": []
+   },
+   "flight/Summary": {
+    "focusable": 106,
+    "reached": 106,
+    "missed": []
+   },
+   "flight/Trajectory": {
+    "focusable": 55,
+    "reached": 55,
+    "missed": []
+   },
+   "flight/Plots": {
+    "focusable": 74,
+    "reached": 74,
+    "missed": []
+   },
+   "flight/Replay": {
+    "focusable": 70,
+    "reached": 70,
+    "missed": []
+   },
+   "flight/Simulations": {
+    "focusable": 56,
+    "reached": 56,
+    "missed": []
+   },
+   "flight/Compare": {
+    "focusable": 55,
+    "reached": 55,
+    "missed": []
+   },
+   "monte-carlo/Landing": {
+    "focusable": 69,
+    "reached": 69,
+    "missed": []
+   },
+   "monte-carlo/Distributions": {
+    "focusable": 73,
+    "reached": 73,
+    "missed": []
+   },
+   "monte-carlo/Convergence": {
+    "focusable": 55,
+    "reached": 55,
+    "missed": []
+   },
+   "monte-carlo/Runs": {
+    "focusable": 75,
+    "reached": 75,
+    "missed": []
+   },
+   "monte-carlo/Sensitivity": {
+    "focusable": 68,
+    "reached": 68,
+    "missed": []
+   },
+   "optimize/Rocket": {
+    "focusable": 79,
+    "reached": 79,
+    "missed": []
+   },
+   "optimize/Engine": {
+    "focusable": 32,
+    "reached": 32,
+    "missed": []
+   },
+   "optimize/Sensitivity": {
+    "focusable": 16,
+    "reached": 16,
+    "missed": []
+   },
+   "bench/Test": {
+    "focusable": 39,
+    "reached": 39,
+    "missed": []
+   },
+   "bench/Format": {
+    "focusable": 78,
+    "reached": 78,
+    "missed": []
+   },
+   "simple/": {
+    "focusable": 26,
+    "reached": 26,
+    "missed": []
+   },
+   "certification/Level": {
+    "focusable": 12,
+    "reached": 12,
+    "missed": []
+   },
+   "certification/Checklist": {
+    "focusable": 9,
+    "reached": 9,
+    "missed": []
+   },
+   "certification/Documents": {
+    "focusable": 16,
+    "reached": 16,
+    "missed": []
+   },
+   "certification/IREC checks": {
+    "focusable": 50,
+    "reached": 50,
+    "missed": []
+   },
+   "certification/Rocketry Challenge": {
+    "focusable": 72,
+    "reached": 72,
+    "missed": []
+   },
+   "certification/FMEA": {
+    "focusable": 150,
+    "reached": 150,
+    "missed": []
+   },
+   "certification/Document packs": {
+    "focusable": 27,
+    "reached": 27,
+    "missed": []
+   },
+   "go-no-go/": {
+    "focusable": 18,
+    "reached": 18,
+    "missed": []
+   },
+   "flight-card/Card": {
+    "focusable": 20,
+    "reached": 20,
+    "missed": []
+   },
+   "flight-card/Print preview": {
+    "focusable": 16,
+    "reached": 16,
+    "missed": []
+   },
+   "logbook/Flights": {
+    "focusable": 6,
+    "reached": 6,
+    "missed": []
+   },
+   "logbook/Predicted and measured": {
+    "focusable": 6,
+    "reached": 6,
+    "missed": []
+   },
+   "logbook/Drag correction": {
+    "focusable": 6,
+    "reached": 6,
+    "missed": []
+   },
+   "flowfield/Field": {
+    "focusable": 29,
+    "reached": 29,
+    "missed": []
+   },
+   "flowfield/Residuals": {
+    "focusable": 29,
+    "reached": 29,
+    "missed": []
+   },
+   "flowfield/Drag table": {
+    "focusable": 29,
+    "reached": 29,
+    "missed": []
+   },
+   "flowfield/Export": {
+    "focusable": 29,
+    "reached": 29,
+    "missed": []
+   },
+   "reports/Builder": {
+    "focusable": 38,
+    "reached": 38,
+    "missed": []
+   },
+   "reports/Preview": {
+    "focusable": 38,
+    "reached": 38,
+    "missed": []
+   },
+   "explorer/Runs": {
+    "focusable": 18,
+    "reached": 18,
+    "missed": []
+   },
+   "explorer/Correlogram": {
+    "focusable": 12,
+    "reached": 12,
+    "missed": []
+   },
+   "explorer/Design diff": {
+    "focusable": 9,
+    "reached": 9,
+    "missed": []
+   },
+   "settings/Appearance": {
+    "focusable": 28,
+    "reached": 28,
+    "missed": []
+   },
+   "settings/Units": {
+    "focusable": 29,
+    "reached": 29,
+    "missed": []
+   },
+   "settings/Solvers": {
+    "focusable": 28,
+    "reached": 28,
+    "missed": []
+   },
+   "settings/Launch site defaults": {
+    "focusable": 24,
+    "reached": 24,
+    "missed": []
+   },
+   "settings/Libraries & data folder": {
+    "focusable": 28,
+    "reached": 28,
+    "missed": []
+   },
+   "settings/Online data": {
+    "focusable": 19,
+    "reached": 19,
+    "missed": []
+   },
+   "settings/GPU": {
+    "focusable": 19,
+    "reached": 19,
+    "missed": []
+   },
+   "settings/Reports": {
+    "focusable": 74,
+    "reached": 74,
+    "missed": []
+   },
+   "settings/Safety checks": {
+    "focusable": 47,
+    "reached": 47,
+    "missed": []
+   },
+   "settings/Plugins": {
+    "focusable": 23,
+    "reached": 23,
+    "missed": []
+   },
+   "settings/AI agents": {
+    "focusable": 18,
+    "reached": 18,
+    "missed": []
+   },
+   "settings/Shortcuts": {
+    "focusable": 54,
+    "reached": 54,
+    "missed": []
+   },
+   "settings/Advanced": {
+    "focusable": 19,
+    "reached": 19,
+    "missed": []
+   },
+   "help/Docs": {
+    "focusable": 26,
+    "reached": 26,
+    "missed": []
+   },
+   "help/Glossary": {
+    "focusable": 24,
+    "reached": 24,
+    "missed": []
+   },
+   "help/Validation": {
+    "focusable": 25,
+    "reached": 25,
+    "missed": []
+   },
+   "help/About": {
+    "focusable": 795,
+    "reached": 795,
+    "missed": []
+   },
+   "help/Tutorials": {
+    "focusable": 93,
+    "reached": 93,
+    "missed": []
+   },
+   "help/Guide": {
+    "focusable": 34,
+    "reached": 34,
+    "missed": []
+   }
+  }
+ },
+ "walk": {
+  "dark": {
+   "pointer_events": 0,
+   "key_events": 63,
+   "steps_done": [
+    "open_example",
+    "solve_motor",
+    "design",
+    "flight",
+    "pdf"
+   ],
+   "pdf_exported": true
+  },
+  "light": {
+   "pointer_events": 0,
+   "key_events": 63,
+   "steps_done": [
+    "open_example",
+    "solve_motor",
+    "design",
+    "flight",
+    "pdf"
+   ],
+   "pdf_exported": true
+  },
+  "hc-dark": {
+   "pointer_events": 0,
+   "key_events": 63,
+   "steps_done": [
+    "open_example",
+    "solve_motor",
+    "design",
+    "flight",
+    "pdf"
+   ],
+   "pdf_exported": true
+  },
+  "hc-light": {
+   "pointer_events": 0,
+   "key_events": 63,
+   "steps_done": [
+    "open_example",
+    "solve_motor",
+    "design",
+    "flight",
+    "pdf"
+   ],
+   "pdf_exported": true
+  }
+ },
+ "stale": {
+  "dark": {
+   "after_change": {
+    "flight": "stale",
+    "mc": "stale",
+    "structures": "stale"
+   },
+   "words": "Stale Verified 1 warning / Flight — stale",
+   "words_shown": true,
+   "after_solve": {
+    "flight": "solved",
+    "mc": "solved",
+    "structures": "solved"
+   }
+  },
+  "light": {
+   "after_change": {
+    "flight": "stale",
+    "mc": "stale",
+    "structures": "stale"
+   },
+   "words": "Stale Verified 1 warning / Flight — stale",
+   "words_shown": true,
+   "after_solve": {
+    "flight": "solved",
+    "mc": "solved",
+    "structures": "solved"
+   }
+  },
+  "hc-dark": {
+   "after_change": {
+    "flight": "stale",
+    "mc": "stale",
+    "structures": "stale"
+   },
+   "words": "Stale Verified 1 warning / Flight — stale",
+   "words_shown": true,
+   "after_solve": {
+    "flight": "solved",
+    "mc": "solved",
+    "structures": "solved"
+   }
+  },
+  "hc-light": {
+   "after_change": {
+    "flight": "stale",
+    "mc": "stale",
+    "structures": "stale"
+   },
+   "words": "Stale Verified 1 warning / Flight — stale",
+   "words_shown": true,
+   "after_solve": {
+    "flight": "solved",
+    "mc": "solved",
+    "structures": "solved"
+   }
+  }
+ },
+ "ci": {
+  "run_id": "53172552629",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "6ced9145195da19935679e92798870565379719f",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 26 Model 2 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}

@@ -1,0 +1,27 @@
+node: C:\Program Files\nodejs\node.exe; playwright-core: D:\a\_temp\node\node_modules\playwright-core
+== e2e_e2e_T32 ==  (powershell -NoProfile -ExecutionPolicy Bypass -File D:\a\rocketstudio-win-run\rocketstudio-win-run\tools\t6\launch_T6.ps1 -Mode e2e -Port 9333 -Script D:\a\rocketstudio-win-run\rocketstudio-win-run\tools\t32\e2e_T32.cjs -OutDir D:\a\rocketstudio-win-run\rocketstudio-win-run\results\T32)
+launch_T6 e2e: app pid 2244, CDP port 9333
+18:17:25 d -- words
+18:18:09 d   1533 fields asked
+18:18:09 d    words: 44.4 s
+18:18:09 d -- f1
+18:18:11 d    f1: 1.3 s
+18:18:11 d -- guide
+18:18:47 d    guide: 36.2 s
+18:18:47 d -- methods
+18:18:56 d    methods: 8.8 s
+18:18:56 d -- tutorials
+18:19:38 d    tutorials: 42.6 s
+18:19:38 d -- typed
+18:19:49 d    typed: 10.6 s
+18:19:49 d -- faults
+18:19:58 d    faults: 9.1 s
+18:19:58 d -- keyboard
+18:22:50 d    keyboard: 172 s
+18:22:50 d -- walk
+18:23:36 d    walk: 45.7 s
+18:23:36 d -- stale
+18:25:31 d    stale: 115.6 s
+18:25:31 d e2e_T32 d: 37 assertions, 0 failed; features failed: none; 0 console errors, 0 stray words, 0 external requests; 486 s
+launch_T6 e2e: node exit 0, 18 app processes seen
+run_T6 e2e: done
