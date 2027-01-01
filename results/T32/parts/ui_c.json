@@ -1,0 +1,3577 @@
+{
+ "source": "github-windows-webview2",
+ "code_hash": "c5f86d51714d28246d3da823d21fcd7b588d22d28f884879ce19279be53b402a",
+ "date": "2027-01-01T18:16:49.571Z",
+ "ids": {
+  "UX-T1": [
+   {
+    "name": "every theme is put on while the app runs, without loading the page again",
+    "ok": true
+   }
+  ],
+  "UI-01": [
+   {
+    "name": "no tab has anything cut off in any of its windows",
+    "ok": true
+   },
+   {
+    "name": "the words and lines of every tab have the contrast of their theme",
+    "ok": true
+   },
+   {
+    "name": "hc-dark: what is selected is told by a mark",
+    "ok": true
+   },
+   {
+    "name": "hc-dark: the grid of a plot is behind its curves",
+    "ok": true
+   },
+   {
+    "name": "hc-light: what is selected is told by a mark",
+    "ok": true
+   },
+   {
+    "name": "hc-light: the grid of a plot is behind its curves",
+    "ok": true
+   }
+  ],
+  "UX-A1": [
+   {
+    "name": "the words and lines of every tab have the contrast of their theme",
+    "ok": true
+   },
+   {
+    "name": "every control has an edge that is seen",
+    "ok": true
+   },
+   {
+    "name": "hc-dark: what is selected is told by a mark",
+    "ok": true
+   },
+   {
+    "name": "hc-light: what is selected is told by a mark",
+    "ok": true
+   }
+  ],
+  "UX-A2": [
+   {
+    "name": "hc-dark: the focus ring is seen on every kind of control",
+    "ok": true
+   },
+   {
+    "name": "hc-light: the focus ring is seen on every kind of control",
+    "ok": true
+   }
+  ],
+  "UX-T5": [
+   {
+    "name": "hc-dark: the colour scales of a field can be chosen and seen",
+    "ok": true
+   },
+   {
+    "name": "hc-light: the colour scales of a field can be chosen and seen",
+    "ok": true
+   }
+  ]
+ },
+ "features": {
+  "plot_grid_soft": true
+ },
+ "console_errors": [],
+ "stray_words": [],
+ "external_requests": 0,
+ "external_urls": [],
+ "screenshots": [
+  "T32_gallery_hc-dark_1920x1080.png",
+  "T32_gallery_hc-dark_1536x864.png",
+  "T32_gallery_hc-dark_1280x720.png",
+  "T32_gallery_hc-light_1920x1080.png",
+  "T32_gallery_hc-light_1536x864.png",
+  "T32_gallery_hc-light_1280x720.png"
+ ],
+ "notes": [],
+ "seconds": {
+  "views": 292.5,
+  "marks": 14
+ },
+ "tabs": {
+  "hc-dark|1920x1080": {
+   "home/": {
+    "cut": []
+   },
+   "propellants/Point": {
+    "cut": []
+   },
+   "propellants/Sweeps": {
+    "cut": []
+   },
+   "propellants/Library": {
+    "cut": []
+   },
+   "liquid/Define": {
+    "cut": []
+   },
+   "liquid/Injector": {
+    "cut": []
+   },
+   "liquid/Feed": {
+    "cut": []
+   },
+   "liquid/Thermal": {
+    "cut": []
+   },
+   "liquid/Cycle": {
+    "cut": []
+   },
+   "liquid/Stability": {
+    "cut": []
+   },
+   "solid/Define": {
+    "cut": []
+   },
+   "solid/Review": {
+    "cut": []
+   },
+   "solid/Burnback": {
+    "cut": []
+   },
+   "solid/Port flow": {
+    "cut": []
+   },
+   "solid/Drawings": {
+    "cut": []
+   },
+   "hybrid/Define": {
+    "cut": []
+   },
+   "hybrid/Review": {
+    "cut": []
+   },
+   "hybrid/Tank": {
+    "cut": []
+   },
+   "hybrid/Drawings": {
+    "cut": []
+   },
+   "nozzle/Contour": {
+    "cut": []
+   },
+   "nozzle/3-D": {
+    "cut": []
+   },
+   "nozzle/Export": {
+    "cut": []
+   },
+   "test-data/Import": {
+    "cut": []
+   },
+   "test-data/Results": {
+    "cut": []
+   },
+   "test-data/Calibration": {
+    "cut": []
+   },
+   "test-data/Erosion": {
+    "cut": []
+   },
+   "motor-library/Browse": {
+    "cut": []
+   },
+   "motor-library/Finder": {
+    "cut": []
+   },
+   "motor-library/Compare": {
+    "cut": []
+   },
+   "motor-library/Configurations": {
+    "cut": []
+   },
+   "designer/Side view": {
+    "cut": []
+   },
+   "designer/3D view": {
+    "cut": []
+   },
+   "designer/Design aids": {
+    "cut": []
+   },
+   "designer/Budgets": {
+    "cut": []
+   },
+   "designer/Parts & build": {
+    "cut": []
+   },
+   "designer/Export": {
+    "cut": []
+   },
+   "aero/Components": {
+    "cut": []
+   },
+   "aero/Sweep": {
+    "cut": []
+   },
+   "aero/Drag breakdown": {
+    "cut": []
+   },
+   "aero/High angle": {
+    "cut": []
+   },
+   "aero/Roll and wind": {
+    "cut": []
+   },
+   "structures/Loads": {
+    "cut": []
+   },
+   "structures/Fin flutter": {
+    "cut": []
+   },
+   "structures/Recovery": {
+    "cut": []
+   },
+   "structures/Safety checks": {
+    "cut": []
+   },
+   "structures/Heating": {
+    "cut": []
+   },
+   "structures/Charge & vents": {
+    "cut": []
+   },
+   "flight/Summary": {
+    "cut": []
+   },
+   "flight/Trajectory": {
+    "cut": []
+   },
+   "flight/Plots": {
+    "cut": []
+   },
+   "flight/Replay": {
+    "cut": []
+   },
+   "flight/Simulations": {
+    "cut": []
+   },
+   "flight/Compare": {
+    "cut": []
+   },
+   "monte-carlo/Landing": {
+    "cut": []
+   },
+   "monte-carlo/Distributions": {
+    "cut": []
+   },
+   "monte-carlo/Convergence": {
+    "cut": []
+   },
+   "monte-carlo/Runs": {
+    "cut": []
+   },
+   "monte-carlo/Sensitivity": {
+    "cut": []
+   },
+   "optimize/Rocket": {
+    "cut": []
+   },
+   "optimize/Engine": {
+    "cut": []
+   },
+   "optimize/Sensitivity": {
+    "cut": []
+   },
+   "bench/Test": {
+    "cut": []
+   },
+   "bench/Format": {
+    "cut": []
+   },
+   "simple/": {
+    "cut": []
+   },
+   "certification/Level": {
+    "cut": []
+   },
+   "certification/Checklist": {
+    "cut": []
+   },
+   "certification/Documents": {
+    "cut": []
+   },
+   "certification/IREC checks": {
+    "cut": []
+   },
+   "certification/Rocketry Challenge": {
+    "cut": []
+   },
+   "certification/FMEA": {
+    "cut": []
+   },
+   "certification/Document packs": {
+    "cut": []
+   },
+   "go-no-go/": {
+    "cut": []
+   },
+   "flight-card/Card": {
+    "cut": []
+   },
+   "flight-card/Print preview": {
+    "cut": []
+   },
+   "logbook/Flights": {
+    "cut": []
+   },
+   "logbook/Predicted and measured": {
+    "cut": []
+   },
+   "logbook/Drag correction": {
+    "cut": []
+   },
+   "flowfield/Field": {
+    "cut": []
+   },
+   "flowfield/Residuals": {
+    "cut": []
+   },
+   "flowfield/Drag table": {
+    "cut": []
+   },
+   "flowfield/Export": {
+    "cut": []
+   },
+   "reports/Builder": {
+    "cut": []
+   },
+   "reports/Preview": {
+    "cut": []
+   },
+   "explorer/Runs": {
+    "cut": []
+   },
+   "explorer/Correlogram": {
+    "cut": []
+   },
+   "explorer/Design diff": {
+    "cut": []
+   },
+   "settings/Appearance": {
+    "cut": []
+   },
+   "settings/Units": {
+    "cut": []
+   },
+   "settings/Solvers": {
+    "cut": []
+   },
+   "settings/Launch site defaults": {
+    "cut": []
+   },
+   "settings/Libraries & data folder": {
+    "cut": []
+   },
+   "settings/Online data": {
+    "cut": []
+   },
+   "settings/GPU": {
+    "cut": []
+   },
+   "settings/Reports": {
+    "cut": []
+   },
+   "settings/Safety checks": {
+    "cut": []
+   },
+   "settings/Plugins": {
+    "cut": []
+   },
+   "settings/AI agents": {
+    "cut": []
+   },
+   "settings/Shortcuts": {
+    "cut": []
+   },
+   "settings/Advanced": {
+    "cut": []
+   },
+   "help/Docs": {
+    "cut": []
+   },
+   "help/Glossary": {
+    "cut": []
+   },
+   "help/Validation": {
+    "cut": []
+   },
+   "help/About": {
+    "cut": []
+   },
+   "help/Tutorials": {
+    "cut": []
+   },
+   "help/Guide": {
+    "cut": []
+   }
+  },
+  "hc-dark|1536x864": {
+   "home/": {
+    "cut": []
+   },
+   "propellants/Point": {
+    "cut": []
+   },
+   "propellants/Sweeps": {
+    "cut": []
+   },
+   "propellants/Library": {
+    "cut": []
+   },
+   "liquid/Define": {
+    "cut": []
+   },
+   "liquid/Injector": {
+    "cut": []
+   },
+   "liquid/Feed": {
+    "cut": []
+   },
+   "liquid/Thermal": {
+    "cut": []
+   },
+   "liquid/Cycle": {
+    "cut": []
+   },
+   "liquid/Stability": {
+    "cut": []
+   },
+   "solid/Define": {
+    "cut": []
+   },
+   "solid/Review": {
+    "cut": []
+   },
+   "solid/Burnback": {
+    "cut": []
+   },
+   "solid/Port flow": {
+    "cut": []
+   },
+   "solid/Drawings": {
+    "cut": []
+   },
+   "hybrid/Define": {
+    "cut": []
+   },
+   "hybrid/Review": {
+    "cut": []
+   },
+   "hybrid/Tank": {
+    "cut": []
+   },
+   "hybrid/Drawings": {
+    "cut": []
+   },
+   "nozzle/Contour": {
+    "cut": []
+   },
+   "nozzle/3-D": {
+    "cut": []
+   },
+   "nozzle/Export": {
+    "cut": []
+   },
+   "test-data/Import": {
+    "cut": []
+   },
+   "test-data/Results": {
+    "cut": []
+   },
+   "test-data/Calibration": {
+    "cut": []
+   },
+   "test-data/Erosion": {
+    "cut": []
+   },
+   "motor-library/Browse": {
+    "cut": []
+   },
+   "motor-library/Finder": {
+    "cut": []
+   },
+   "motor-library/Compare": {
+    "cut": []
+   },
+   "motor-library/Configurations": {
+    "cut": []
+   },
+   "designer/Side view": {
+    "cut": []
+   },
+   "designer/3D view": {
+    "cut": []
+   },
+   "designer/Design aids": {
+    "cut": []
+   },
+   "designer/Budgets": {
+    "cut": []
+   },
+   "designer/Parts & build": {
+    "cut": []
+   },
+   "designer/Export": {
+    "cut": []
+   },
+   "aero/Components": {
+    "cut": []
+   },
+   "aero/Sweep": {
+    "cut": []
+   },
+   "aero/Drag breakdown": {
+    "cut": []
+   },
+   "aero/High angle": {
+    "cut": []
+   },
+   "aero/Roll and wind": {
+    "cut": []
+   },
+   "structures/Loads": {
+    "cut": []
+   },
+   "structures/Fin flutter": {
+    "cut": []
+   },
+   "structures/Recovery": {
+    "cut": []
+   },
+   "structures/Safety checks": {
+    "cut": []
+   },
+   "structures/Heating": {
+    "cut": []
+   },
+   "structures/Charge & vents": {
+    "cut": []
+   },
+   "flight/Summary": {
+    "cut": []
+   },
+   "flight/Trajectory": {
+    "cut": []
+   },
+   "flight/Plots": {
+    "cut": []
+   },
+   "flight/Replay": {
+    "cut": []
+   },
+   "flight/Simulations": {
+    "cut": []
+   },
+   "flight/Compare": {
+    "cut": []
+   },
+   "monte-carlo/Landing": {
+    "cut": []
+   },
+   "monte-carlo/Distributions": {
+    "cut": []
+   },
+   "monte-carlo/Convergence": {
+    "cut": []
+   },
+   "monte-carlo/Runs": {
+    "cut": []
+   },
+   "monte-carlo/Sensitivity": {
+    "cut": []
+   },
+   "optimize/Rocket": {
+    "cut": []
+   },
+   "optimize/Engine": {
+    "cut": []
+   },
+   "optimize/Sensitivity": {
+    "cut": []
+   },
+   "bench/Test": {
+    "cut": []
+   },
+   "bench/Format": {
+    "cut": []
+   },
+   "simple/": {
+    "cut": []
+   },
+   "certification/Level": {
+    "cut": []
+   },
+   "certification/Checklist": {
+    "cut": []
+   },
+   "certification/Documents": {
+    "cut": []
+   },
+   "certification/IREC checks": {
+    "cut": []
+   },
+   "certification/Rocketry Challenge": {
+    "cut": []
+   },
+   "certification/FMEA": {
+    "cut": []
+   },
+   "certification/Document packs": {
+    "cut": []
+   },
+   "go-no-go/": {
+    "cut": []
+   },
+   "flight-card/Card": {
+    "cut": []
+   },
+   "flight-card/Print preview": {
+    "cut": []
+   },
+   "logbook/Flights": {
+    "cut": []
+   },
+   "logbook/Predicted and measured": {
+    "cut": []
+   },
+   "logbook/Drag correction": {
+    "cut": []
+   },
+   "flowfield/Field": {
+    "cut": []
+   },
+   "flowfield/Residuals": {
+    "cut": []
+   },
+   "flowfield/Drag table": {
+    "cut": []
+   },
+   "flowfield/Export": {
+    "cut": []
+   },
+   "reports/Builder": {
+    "cut": []
+   },
+   "reports/Preview": {
+    "cut": []
+   },
+   "explorer/Runs": {
+    "cut": []
+   },
+   "explorer/Correlogram": {
+    "cut": []
+   },
+   "explorer/Design diff": {
+    "cut": []
+   },
+   "settings/Appearance": {
+    "cut": []
+   },
+   "settings/Units": {
+    "cut": []
+   },
+   "settings/Solvers": {
+    "cut": []
+   },
+   "settings/Launch site defaults": {
+    "cut": []
+   },
+   "settings/Libraries & data folder": {
+    "cut": []
+   },
+   "settings/Online data": {
+    "cut": []
+   },
+   "settings/GPU": {
+    "cut": []
+   },
+   "settings/Reports": {
+    "cut": []
+   },
+   "settings/Safety checks": {
+    "cut": []
+   },
+   "settings/Plugins": {
+    "cut": []
+   },
+   "settings/AI agents": {
+    "cut": []
+   },
+   "settings/Shortcuts": {
+    "cut": []
+   },
+   "settings/Advanced": {
+    "cut": []
+   },
+   "help/Docs": {
+    "cut": []
+   },
+   "help/Glossary": {
+    "cut": []
+   },
+   "help/Validation": {
+    "cut": []
+   },
+   "help/About": {
+    "cut": []
+   },
+   "help/Tutorials": {
+    "cut": []
+   },
+   "help/Guide": {
+    "cut": []
+   }
+  },
+  "hc-dark|1280x720": {
+   "home/": {
+    "cut": []
+   },
+   "propellants/Point": {
+    "cut": []
+   },
+   "propellants/Sweeps": {
+    "cut": []
+   },
+   "propellants/Library": {
+    "cut": []
+   },
+   "liquid/Define": {
+    "cut": []
+   },
+   "liquid/Injector": {
+    "cut": []
+   },
+   "liquid/Feed": {
+    "cut": []
+   },
+   "liquid/Thermal": {
+    "cut": []
+   },
+   "liquid/Cycle": {
+    "cut": []
+   },
+   "liquid/Stability": {
+    "cut": []
+   },
+   "solid/Define": {
+    "cut": []
+   },
+   "solid/Review": {
+    "cut": []
+   },
+   "solid/Burnback": {
+    "cut": []
+   },
+   "solid/Port flow": {
+    "cut": []
+   },
+   "solid/Drawings": {
+    "cut": []
+   },
+   "hybrid/Define": {
+    "cut": []
+   },
+   "hybrid/Review": {
+    "cut": []
+   },
+   "hybrid/Tank": {
+    "cut": []
+   },
+   "hybrid/Drawings": {
+    "cut": []
+   },
+   "nozzle/Contour": {
+    "cut": []
+   },
+   "nozzle/3-D": {
+    "cut": []
+   },
+   "nozzle/Export": {
+    "cut": []
+   },
+   "test-data/Import": {
+    "cut": []
+   },
+   "test-data/Results": {
+    "cut": []
+   },
+   "test-data/Calibration": {
+    "cut": []
+   },
+   "test-data/Erosion": {
+    "cut": []
+   },
+   "motor-library/Browse": {
+    "cut": []
+   },
+   "motor-library/Finder": {
+    "cut": []
+   },
+   "motor-library/Compare": {
+    "cut": []
+   },
+   "motor-library/Configurations": {
+    "cut": []
+   },
+   "designer/Side view": {
+    "cut": []
+   },
+   "designer/3D view": {
+    "cut": []
+   },
+   "designer/Design aids": {
+    "cut": []
+   },
+   "designer/Budgets": {
+    "cut": []
+   },
+   "designer/Parts & build": {
+    "cut": []
+   },
+   "designer/Export": {
+    "cut": []
+   },
+   "aero/Components": {
+    "cut": []
+   },
+   "aero/Sweep": {
+    "cut": []
+   },
+   "aero/Drag breakdown": {
+    "cut": []
+   },
+   "aero/High angle": {
+    "cut": []
+   },
+   "aero/Roll and wind": {
+    "cut": []
+   },
+   "structures/Loads": {
+    "cut": []
+   },
+   "structures/Fin flutter": {
+    "cut": []
+   },
+   "structures/Recovery": {
+    "cut": []
+   },
+   "structures/Safety checks": {
+    "cut": []
+   },
+   "structures/Heating": {
+    "cut": []
+   },
+   "structures/Charge & vents": {
+    "cut": []
+   },
+   "flight/Summary": {
+    "cut": []
+   },
+   "flight/Trajectory": {
+    "cut": []
+   },
+   "flight/Plots": {
+    "cut": []
+   },
+   "flight/Replay": {
+    "cut": []
+   },
+   "flight/Simulations": {
+    "cut": []
+   },
+   "flight/Compare": {
+    "cut": []
+   },
+   "monte-carlo/Landing": {
+    "cut": []
+   },
+   "monte-carlo/Distributions": {
+    "cut": []
+   },
+   "monte-carlo/Convergence": {
+    "cut": []
+   },
+   "monte-carlo/Runs": {
+    "cut": []
+   },
+   "monte-carlo/Sensitivity": {
+    "cut": []
+   },
+   "optimize/Rocket": {
+    "cut": []
+   },
+   "optimize/Engine": {
+    "cut": []
+   },
+   "optimize/Sensitivity": {
+    "cut": []
+   },
+   "bench/Test": {
+    "cut": []
+   },
+   "bench/Format": {
+    "cut": []
+   },
+   "simple/": {
+    "cut": []
+   },
+   "certification/Level": {
+    "cut": []
+   },
+   "certification/Checklist": {
+    "cut": []
+   },
+   "certification/Documents": {
+    "cut": []
+   },
+   "certification/IREC checks": {
+    "cut": []
+   },
+   "certification/Rocketry Challenge": {
+    "cut": []
+   },
+   "certification/FMEA": {
+    "cut": []
+   },
+   "certification/Document packs": {
+    "cut": []
+   },
+   "go-no-go/": {
+    "cut": []
+   },
+   "flight-card/Card": {
+    "cut": []
+   },
+   "flight-card/Print preview": {
+    "cut": []
+   },
+   "logbook/Flights": {
+    "cut": []
+   },
+   "logbook/Predicted and measured": {
+    "cut": []
+   },
+   "logbook/Drag correction": {
+    "cut": []
+   },
+   "flowfield/Field": {
+    "cut": []
+   },
+   "flowfield/Residuals": {
+    "cut": []
+   },
+   "flowfield/Drag table": {
+    "cut": []
+   },
+   "flowfield/Export": {
+    "cut": []
+   },
+   "reports/Builder": {
+    "cut": []
+   },
+   "reports/Preview": {
+    "cut": []
+   },
+   "explorer/Runs": {
+    "cut": []
+   },
+   "explorer/Correlogram": {
+    "cut": []
+   },
+   "explorer/Design diff": {
+    "cut": []
+   },
+   "settings/Appearance": {
+    "cut": []
+   },
+   "settings/Units": {
+    "cut": []
+   },
+   "settings/Solvers": {
+    "cut": []
+   },
+   "settings/Launch site defaults": {
+    "cut": []
+   },
+   "settings/Libraries & data folder": {
+    "cut": []
+   },
+   "settings/Online data": {
+    "cut": []
+   },
+   "settings/GPU": {
+    "cut": []
+   },
+   "settings/Reports": {
+    "cut": []
+   },
+   "settings/Safety checks": {
+    "cut": []
+   },
+   "settings/Plugins": {
+    "cut": []
+   },
+   "settings/AI agents": {
+    "cut": []
+   },
+   "settings/Shortcuts": {
+    "cut": []
+   },
+   "settings/Advanced": {
+    "cut": []
+   },
+   "help/Docs": {
+    "cut": []
+   },
+   "help/Glossary": {
+    "cut": []
+   },
+   "help/Validation": {
+    "cut": []
+   },
+   "help/About": {
+    "cut": []
+   },
+   "help/Tutorials": {
+    "cut": []
+   },
+   "help/Guide": {
+    "cut": []
+   }
+  },
+  "hc-light|1920x1080": {
+   "home/": {
+    "cut": []
+   },
+   "propellants/Point": {
+    "cut": []
+   },
+   "propellants/Sweeps": {
+    "cut": []
+   },
+   "propellants/Library": {
+    "cut": []
+   },
+   "liquid/Define": {
+    "cut": []
+   },
+   "liquid/Injector": {
+    "cut": []
+   },
+   "liquid/Feed": {
+    "cut": []
+   },
+   "liquid/Thermal": {
+    "cut": []
+   },
+   "liquid/Cycle": {
+    "cut": []
+   },
+   "liquid/Stability": {
+    "cut": []
+   },
+   "solid/Define": {
+    "cut": []
+   },
+   "solid/Review": {
+    "cut": []
+   },
+   "solid/Burnback": {
+    "cut": []
+   },
+   "solid/Port flow": {
+    "cut": []
+   },
+   "solid/Drawings": {
+    "cut": []
+   },
+   "hybrid/Define": {
+    "cut": []
+   },
+   "hybrid/Review": {
+    "cut": []
+   },
+   "hybrid/Tank": {
+    "cut": []
+   },
+   "hybrid/Drawings": {
+    "cut": []
+   },
+   "nozzle/Contour": {
+    "cut": []
+   },
+   "nozzle/3-D": {
+    "cut": []
+   },
+   "nozzle/Export": {
+    "cut": []
+   },
+   "test-data/Import": {
+    "cut": []
+   },
+   "test-data/Results": {
+    "cut": []
+   },
+   "test-data/Calibration": {
+    "cut": []
+   },
+   "test-data/Erosion": {
+    "cut": []
+   },
+   "motor-library/Browse": {
+    "cut": []
+   },
+   "motor-library/Finder": {
+    "cut": []
+   },
+   "motor-library/Compare": {
+    "cut": []
+   },
+   "motor-library/Configurations": {
+    "cut": []
+   },
+   "designer/Side view": {
+    "cut": []
+   },
+   "designer/3D view": {
+    "cut": []
+   },
+   "designer/Design aids": {
+    "cut": []
+   },
+   "designer/Budgets": {
+    "cut": []
+   },
+   "designer/Parts & build": {
+    "cut": []
+   },
+   "designer/Export": {
+    "cut": []
+   },
+   "aero/Components": {
+    "cut": []
+   },
+   "aero/Sweep": {
+    "cut": []
+   },
+   "aero/Drag breakdown": {
+    "cut": []
+   },
+   "aero/High angle": {
+    "cut": []
+   },
+   "aero/Roll and wind": {
+    "cut": []
+   },
+   "structures/Loads": {
+    "cut": []
+   },
+   "structures/Fin flutter": {
+    "cut": []
+   },
+   "structures/Recovery": {
+    "cut": []
+   },
+   "structures/Safety checks": {
+    "cut": []
+   },
+   "structures/Heating": {
+    "cut": []
+   },
+   "structures/Charge & vents": {
+    "cut": []
+   },
+   "flight/Summary": {
+    "cut": []
+   },
+   "flight/Trajectory": {
+    "cut": []
+   },
+   "flight/Plots": {
+    "cut": []
+   },
+   "flight/Replay": {
+    "cut": []
+   },
+   "flight/Simulations": {
+    "cut": []
+   },
+   "flight/Compare": {
+    "cut": []
+   },
+   "monte-carlo/Landing": {
+    "cut": []
+   },
+   "monte-carlo/Distributions": {
+    "cut": []
+   },
+   "monte-carlo/Convergence": {
+    "cut": []
+   },
+   "monte-carlo/Runs": {
+    "cut": []
+   },
+   "monte-carlo/Sensitivity": {
+    "cut": []
+   },
+   "optimize/Rocket": {
+    "cut": []
+   },
+   "optimize/Engine": {
+    "cut": []
+   },
+   "optimize/Sensitivity": {
+    "cut": []
+   },
+   "bench/Test": {
+    "cut": []
+   },
+   "bench/Format": {
+    "cut": []
+   },
+   "simple/": {
+    "cut": []
+   },
+   "certification/Level": {
+    "cut": []
+   },
+   "certification/Checklist": {
+    "cut": []
+   },
+   "certification/Documents": {
+    "cut": []
+   },
+   "certification/IREC checks": {
+    "cut": []
+   },
+   "certification/Rocketry Challenge": {
+    "cut": []
+   },
+   "certification/FMEA": {
+    "cut": []
+   },
+   "certification/Document packs": {
+    "cut": []
+   },
+   "go-no-go/": {
+    "cut": []
+   },
+   "flight-card/Card": {
+    "cut": []
+   },
+   "flight-card/Print preview": {
+    "cut": []
+   },
+   "logbook/Flights": {
+    "cut": []
+   },
+   "logbook/Predicted and measured": {
+    "cut": []
+   },
+   "logbook/Drag correction": {
+    "cut": []
+   },
+   "flowfield/Field": {
+    "cut": []
+   },
+   "flowfield/Residuals": {
+    "cut": []
+   },
+   "flowfield/Drag table": {
+    "cut": []
+   },
+   "flowfield/Export": {
+    "cut": []
+   },
+   "reports/Builder": {
+    "cut": []
+   },
+   "reports/Preview": {
+    "cut": []
+   },
+   "explorer/Runs": {
+    "cut": []
+   },
+   "explorer/Correlogram": {
+    "cut": []
+   },
+   "explorer/Design diff": {
+    "cut": []
+   },
+   "settings/Appearance": {
+    "cut": []
+   },
+   "settings/Units": {
+    "cut": []
+   },
+   "settings/Solvers": {
+    "cut": []
+   },
+   "settings/Launch site defaults": {
+    "cut": []
+   },
+   "settings/Libraries & data folder": {
+    "cut": []
+   },
+   "settings/Online data": {
+    "cut": []
+   },
+   "settings/GPU": {
+    "cut": []
+   },
+   "settings/Reports": {
+    "cut": []
+   },
+   "settings/Safety checks": {
+    "cut": []
+   },
+   "settings/Plugins": {
+    "cut": []
+   },
+   "settings/AI agents": {
+    "cut": []
+   },
+   "settings/Shortcuts": {
+    "cut": []
+   },
+   "settings/Advanced": {
+    "cut": []
+   },
+   "help/Docs": {
+    "cut": []
+   },
+   "help/Glossary": {
+    "cut": []
+   },
+   "help/Validation": {
+    "cut": []
+   },
+   "help/About": {
+    "cut": []
+   },
+   "help/Tutorials": {
+    "cut": []
+   },
+   "help/Guide": {
+    "cut": []
+   }
+  },
+  "hc-light|1536x864": {
+   "home/": {
+    "cut": []
+   },
+   "propellants/Point": {
+    "cut": []
+   },
+   "propellants/Sweeps": {
+    "cut": []
+   },
+   "propellants/Library": {
+    "cut": []
+   },
+   "liquid/Define": {
+    "cut": []
+   },
+   "liquid/Injector": {
+    "cut": []
+   },
+   "liquid/Feed": {
+    "cut": []
+   },
+   "liquid/Thermal": {
+    "cut": []
+   },
+   "liquid/Cycle": {
+    "cut": []
+   },
+   "liquid/Stability": {
+    "cut": []
+   },
+   "solid/Define": {
+    "cut": []
+   },
+   "solid/Review": {
+    "cut": []
+   },
+   "solid/Burnback": {
+    "cut": []
+   },
+   "solid/Port flow": {
+    "cut": []
+   },
+   "solid/Drawings": {
+    "cut": []
+   },
+   "hybrid/Define": {
+    "cut": []
+   },
+   "hybrid/Review": {
+    "cut": []
+   },
+   "hybrid/Tank": {
+    "cut": []
+   },
+   "hybrid/Drawings": {
+    "cut": []
+   },
+   "nozzle/Contour": {
+    "cut": []
+   },
+   "nozzle/3-D": {
+    "cut": []
+   },
+   "nozzle/Export": {
+    "cut": []
+   },
+   "test-data/Import": {
+    "cut": []
+   },
+   "test-data/Results": {
+    "cut": []
+   },
+   "test-data/Calibration": {
+    "cut": []
+   },
+   "test-data/Erosion": {
+    "cut": []
+   },
+   "motor-library/Browse": {
+    "cut": []
+   },
+   "motor-library/Finder": {
+    "cut": []
+   },
+   "motor-library/Compare": {
+    "cut": []
+   },
+   "motor-library/Configurations": {
+    "cut": []
+   },
+   "designer/Side view": {
+    "cut": []
+   },
+   "designer/3D view": {
+    "cut": []
+   },
+   "designer/Design aids": {
+    "cut": []
+   },
+   "designer/Budgets": {
+    "cut": []
+   },
+   "designer/Parts & build": {
+    "cut": []
+   },
+   "designer/Export": {
+    "cut": []
+   },
+   "aero/Components": {
+    "cut": []
+   },
+   "aero/Sweep": {
+    "cut": []
+   },
+   "aero/Drag breakdown": {
+    "cut": []
+   },
+   "aero/High angle": {
+    "cut": []
+   },
+   "aero/Roll and wind": {
+    "cut": []
+   },
+   "structures/Loads": {
+    "cut": []
+   },
+   "structures/Fin flutter": {
+    "cut": []
+   },
+   "structures/Recovery": {
+    "cut": []
+   },
+   "structures/Safety checks": {
+    "cut": []
+   },
+   "structures/Heating": {
+    "cut": []
+   },
+   "structures/Charge & vents": {
+    "cut": []
+   },
+   "flight/Summary": {
+    "cut": []
+   },
+   "flight/Trajectory": {
+    "cut": []
+   },
+   "flight/Plots": {
+    "cut": []
+   },
+   "flight/Replay": {
+    "cut": []
+   },
+   "flight/Simulations": {
+    "cut": []
+   },
+   "flight/Compare": {
+    "cut": []
+   },
+   "monte-carlo/Landing": {
+    "cut": []
+   },
+   "monte-carlo/Distributions": {
+    "cut": []
+   },
+   "monte-carlo/Convergence": {
+    "cut": []
+   },
+   "monte-carlo/Runs": {
+    "cut": []
+   },
+   "monte-carlo/Sensitivity": {
+    "cut": []
+   },
+   "optimize/Rocket": {
+    "cut": []
+   },
+   "optimize/Engine": {
+    "cut": []
+   },
+   "optimize/Sensitivity": {
+    "cut": []
+   },
+   "bench/Test": {
+    "cut": []
+   },
+   "bench/Format": {
+    "cut": []
+   },
+   "simple/": {
+    "cut": []
+   },
+   "certification/Level": {
+    "cut": []
+   },
+   "certification/Checklist": {
+    "cut": []
+   },
+   "certification/Documents": {
+    "cut": []
+   },
+   "certification/IREC checks": {
+    "cut": []
+   },
+   "certification/Rocketry Challenge": {
+    "cut": []
+   },
+   "certification/FMEA": {
+    "cut": []
+   },
+   "certification/Document packs": {
+    "cut": []
+   },
+   "go-no-go/": {
+    "cut": []
+   },
+   "flight-card/Card": {
+    "cut": []
+   },
+   "flight-card/Print preview": {
+    "cut": []
+   },
+   "logbook/Flights": {
+    "cut": []
+   },
+   "logbook/Predicted and measured": {
+    "cut": []
+   },
+   "logbook/Drag correction": {
+    "cut": []
+   },
+   "flowfield/Field": {
+    "cut": []
+   },
+   "flowfield/Residuals": {
+    "cut": []
+   },
+   "flowfield/Drag table": {
+    "cut": []
+   },
+   "flowfield/Export": {
+    "cut": []
+   },
+   "reports/Builder": {
+    "cut": []
+   },
+   "reports/Preview": {
+    "cut": []
+   },
+   "explorer/Runs": {
+    "cut": []
+   },
+   "explorer/Correlogram": {
+    "cut": []
+   },
+   "explorer/Design diff": {
+    "cut": []
+   },
+   "settings/Appearance": {
+    "cut": []
+   },
+   "settings/Units": {
+    "cut": []
+   },
+   "settings/Solvers": {
+    "cut": []
+   },
+   "settings/Launch site defaults": {
+    "cut": []
+   },
+   "settings/Libraries & data folder": {
+    "cut": []
+   },
+   "settings/Online data": {
+    "cut": []
+   },
+   "settings/GPU": {
+    "cut": []
+   },
+   "settings/Reports": {
+    "cut": []
+   },
+   "settings/Safety checks": {
+    "cut": []
+   },
+   "settings/Plugins": {
+    "cut": []
+   },
+   "settings/AI agents": {
+    "cut": []
+   },
+   "settings/Shortcuts": {
+    "cut": []
+   },
+   "settings/Advanced": {
+    "cut": []
+   },
+   "help/Docs": {
+    "cut": []
+   },
+   "help/Glossary": {
+    "cut": []
+   },
+   "help/Validation": {
+    "cut": []
+   },
+   "help/About": {
+    "cut": []
+   },
+   "help/Tutorials": {
+    "cut": []
+   },
+   "help/Guide": {
+    "cut": []
+   }
+  },
+  "hc-light|1280x720": {
+   "home/": {
+    "cut": []
+   },
+   "propellants/Point": {
+    "cut": []
+   },
+   "propellants/Sweeps": {
+    "cut": []
+   },
+   "propellants/Library": {
+    "cut": []
+   },
+   "liquid/Define": {
+    "cut": []
+   },
+   "liquid/Injector": {
+    "cut": []
+   },
+   "liquid/Feed": {
+    "cut": []
+   },
+   "liquid/Thermal": {
+    "cut": []
+   },
+   "liquid/Cycle": {
+    "cut": []
+   },
+   "liquid/Stability": {
+    "cut": []
+   },
+   "solid/Define": {
+    "cut": []
+   },
+   "solid/Review": {
+    "cut": []
+   },
+   "solid/Burnback": {
+    "cut": []
+   },
+   "solid/Port flow": {
+    "cut": []
+   },
+   "solid/Drawings": {
+    "cut": []
+   },
+   "hybrid/Define": {
+    "cut": []
+   },
+   "hybrid/Review": {
+    "cut": []
+   },
+   "hybrid/Tank": {
+    "cut": []
+   },
+   "hybrid/Drawings": {
+    "cut": []
+   },
+   "nozzle/Contour": {
+    "cut": []
+   },
+   "nozzle/3-D": {
+    "cut": []
+   },
+   "nozzle/Export": {
+    "cut": []
+   },
+   "test-data/Import": {
+    "cut": []
+   },
+   "test-data/Results": {
+    "cut": []
+   },
+   "test-data/Calibration": {
+    "cut": []
+   },
+   "test-data/Erosion": {
+    "cut": []
+   },
+   "motor-library/Browse": {
+    "cut": []
+   },
+   "motor-library/Finder": {
+    "cut": []
+   },
+   "motor-library/Compare": {
+    "cut": []
+   },
+   "motor-library/Configurations": {
+    "cut": []
+   },
+   "designer/Side view": {
+    "cut": []
+   },
+   "designer/3D view": {
+    "cut": []
+   },
+   "designer/Design aids": {
+    "cut": []
+   },
+   "designer/Budgets": {
+    "cut": []
+   },
+   "designer/Parts & build": {
+    "cut": []
+   },
+   "designer/Export": {
+    "cut": []
+   },
+   "aero/Components": {
+    "cut": []
+   },
+   "aero/Sweep": {
+    "cut": []
+   },
+   "aero/Drag breakdown": {
+    "cut": []
+   },
+   "aero/High angle": {
+    "cut": []
+   },
+   "aero/Roll and wind": {
+    "cut": []
+   },
+   "structures/Loads": {
+    "cut": []
+   },
+   "structures/Fin flutter": {
+    "cut": []
+   },
+   "structures/Recovery": {
+    "cut": []
+   },
+   "structures/Safety checks": {
+    "cut": []
+   },
+   "structures/Heating": {
+    "cut": []
+   },
+   "structures/Charge & vents": {
+    "cut": []
+   },
+   "flight/Summary": {
+    "cut": []
+   },
+   "flight/Trajectory": {
+    "cut": []
+   },
+   "flight/Plots": {
+    "cut": []
+   },
+   "flight/Replay": {
+    "cut": []
+   },
+   "flight/Simulations": {
+    "cut": []
+   },
+   "flight/Compare": {
+    "cut": []
+   },
+   "monte-carlo/Landing": {
+    "cut": []
+   },
+   "monte-carlo/Distributions": {
+    "cut": []
+   },
+   "monte-carlo/Convergence": {
+    "cut": []
+   },
+   "monte-carlo/Runs": {
+    "cut": []
+   },
+   "monte-carlo/Sensitivity": {
+    "cut": []
+   },
+   "optimize/Rocket": {
+    "cut": []
+   },
+   "optimize/Engine": {
+    "cut": []
+   },
+   "optimize/Sensitivity": {
+    "cut": []
+   },
+   "bench/Test": {
+    "cut": []
+   },
+   "bench/Format": {
+    "cut": []
+   },
+   "simple/": {
+    "cut": []
+   },
+   "certification/Level": {
+    "cut": []
+   },
+   "certification/Checklist": {
+    "cut": []
+   },
+   "certification/Documents": {
+    "cut": []
+   },
+   "certification/IREC checks": {
+    "cut": []
+   },
+   "certification/Rocketry Challenge": {
+    "cut": []
+   },
+   "certification/FMEA": {
+    "cut": []
+   },
+   "certification/Document packs": {
+    "cut": []
+   },
+   "go-no-go/": {
+    "cut": []
+   },
+   "flight-card/Card": {
+    "cut": []
+   },
+   "flight-card/Print preview": {
+    "cut": []
+   },
+   "logbook/Flights": {
+    "cut": []
+   },
+   "logbook/Predicted and measured": {
+    "cut": []
+   },
+   "logbook/Drag correction": {
+    "cut": []
+   },
+   "flowfield/Field": {
+    "cut": []
+   },
+   "flowfield/Residuals": {
+    "cut": []
+   },
+   "flowfield/Drag table": {
+    "cut": []
+   },
+   "flowfield/Export": {
+    "cut": []
+   },
+   "reports/Builder": {
+    "cut": []
+   },
+   "reports/Preview": {
+    "cut": []
+   },
+   "explorer/Runs": {
+    "cut": []
+   },
+   "explorer/Correlogram": {
+    "cut": []
+   },
+   "explorer/Design diff": {
+    "cut": []
+   },
+   "settings/Appearance": {
+    "cut": []
+   },
+   "settings/Units": {
+    "cut": []
+   },
+   "settings/Solvers": {
+    "cut": []
+   },
+   "settings/Launch site defaults": {
+    "cut": []
+   },
+   "settings/Libraries & data folder": {
+    "cut": []
+   },
+   "settings/Online data": {
+    "cut": []
+   },
+   "settings/GPU": {
+    "cut": []
+   },
+   "settings/Reports": {
+    "cut": []
+   },
+   "settings/Safety checks": {
+    "cut": []
+   },
+   "settings/Plugins": {
+    "cut": []
+   },
+   "settings/AI agents": {
+    "cut": []
+   },
+   "settings/Shortcuts": {
+    "cut": []
+   },
+   "settings/Advanced": {
+    "cut": []
+   },
+   "help/Docs": {
+    "cut": []
+   },
+   "help/Glossary": {
+    "cut": []
+   },
+   "help/Validation": {
+    "cut": []
+   },
+   "help/About": {
+    "cut": []
+   },
+   "help/Tutorials": {
+    "cut": []
+   },
+   "help/Guide": {
+    "cut": []
+   }
+  }
+ },
+ "contrast": {
+  "hc-dark": {
+   "home/": {
+    "samples": 206,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button#welcome-evaluate.btn \"Evaluate in 15 minutes\""
+   },
+   "propellants/Point": {
+    "samples": 113,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "propellants/Sweeps": {
+    "samples": 119,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "propellants/Library": {
+    "samples": 264,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 18.423,
+    "worst_line_where": "input.filter-input \"\""
+   },
+   "liquid/Define": {
+    "samples": 252,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 7.017,
+    "worst_line_where": "button.seg \"Unlike doublet\""
+   },
+   "liquid/Injector": {
+    "samples": 171,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 7.017,
+    "worst_line_where": "button.seg \"Unlike doublet\""
+   },
+   "liquid/Feed": {
+    "samples": 241,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "liquid/Thermal": {
+    "samples": 99,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "liquid/Cycle": {
+    "samples": 68,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "liquid/Stability": {
+    "samples": 127,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "solid/Define": {
+    "samples": 149,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "solid/Review": {
+    "samples": 247,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "solid/Burnback": {
+    "samples": 160,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "solid/Port flow": {
+    "samples": 241,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "solid/Drawings": {
+    "samples": 174,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "hybrid/Define": {
+    "samples": 125,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "hybrid/Review": {
+    "samples": 221,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "hybrid/Tank": {
+    "samples": 119,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "hybrid/Drawings": {
+    "samples": 148,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "nozzle/Contour": {
+    "samples": 123,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "nozzle/3-D": {
+    "samples": 95,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "nozzle/Export": {
+    "samples": 89,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "test-data/Import": {
+    "samples": 66,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "test-data/Results": {
+    "samples": 88,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "test-data/Calibration": {
+    "samples": 68,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "test-data/Erosion": {
+    "samples": 66,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "motor-library/Browse": {
+    "samples": 240,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 18.423,
+    "worst_line_where": "input.filter-input \"\""
+   },
+   "motor-library/Finder": {
+    "samples": 83,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "motor-library/Compare": {
+    "samples": 92,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "motor-library/Configurations": {
+    "samples": 105,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 18.423,
+    "worst_line_where": "select#ml-delay-0-0-0.text-field \"not setplugged (no ejection ch\""
+   },
+   "designer/Side view": {
+    "samples": 112,
+    "worst_text": 7.541,
+    "worst_text_where": "span.rd-motor-tag \"J 641\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "designer/3D view": {
+    "samples": 119,
+    "worst_text": 7.541,
+    "worst_text_where": "span.rd-motor-tag \"J 641\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "designer/Design aids": {
+    "samples": 133,
+    "worst_text": 7.541,
+    "worst_text_where": "span.rd-motor-tag \"J 641\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "designer/Budgets": {
+    "samples": 252,
+    "worst_text": 7.541,
+    "worst_text_where": "span.rd-motor-tag \"J 641\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "designer/Parts & build": {
+    "samples": 180,
+    "worst_text": 7.541,
+    "worst_text_where": "span.rd-motor-tag \"J 641\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "designer/Export": {
+    "samples": 149,
+    "worst_text": 7.541,
+    "worst_text_where": "span.rd-motor-tag \"J 641\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "aero/Components": {
+    "samples": 160,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 18.423,
+    "worst_line_where": "input.filter-input \"\""
+   },
+   "aero/Sweep": {
+    "samples": 93,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "aero/Drag breakdown": {
+    "samples": 95,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "aero/High angle": {
+    "samples": 114,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "aero/Roll and wind": {
+    "samples": 117,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "structures/Loads": {
+    "samples": 226,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 18.423,
+    "worst_line_where": "input.filter-input \"\""
+   },
+   "structures/Fin flutter": {
+    "samples": 119,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "structures/Recovery": {
+    "samples": 287,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 18.423,
+    "worst_line_where": "input.filter-input \"\""
+   },
+   "structures/Safety checks": {
+    "samples": 212,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "structures/Heating": {
+    "samples": 139,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 18.423,
+    "worst_line_where": "input.filter-input \"\""
+   },
+   "structures/Charge & vents": {
+    "samples": 148,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "flight/Summary": {
+    "samples": 315,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 18.423,
+    "worst_line_where": "input.filter-input \"\""
+   },
+   "flight/Trajectory": {
+    "samples": 135,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "flight/Plots": {
+    "samples": 152,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "flight/Replay": {
+    "samples": 159,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 7.998,
+    "worst_line_where": "button#rpl-hud.btn.small \"Numbers\""
+   },
+   "flight/Simulations": {
+    "samples": 134,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "flight/Compare": {
+    "samples": 145,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "monte-carlo/Landing": {
+    "samples": 200,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 18.423,
+    "worst_line_where": "select#mc-p-thrust_scale-dist.text-field.mc-dist \"NormalUniformCustom\""
+   },
+   "monte-carlo/Distributions": {
+    "samples": 265,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 18.423,
+    "worst_line_where": "select#mc-p-thrust_scale-dist.text-field.mc-dist \"NormalUniformCustom\""
+   },
+   "monte-carlo/Convergence": {
+    "samples": 135,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 18.423,
+    "worst_line_where": "select#mc-p-thrust_scale-dist.text-field.mc-dist \"NormalUniformCustom\""
+   },
+   "monte-carlo/Runs": {
+    "samples": 192,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 18.423,
+    "worst_line_where": "select#mc-p-thrust_scale-dist.text-field.mc-dist \"NormalUniformCustom\""
+   },
+   "monte-carlo/Sensitivity": {
+    "samples": 265,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 18.423,
+    "worst_line_where": "select#mc-p-thrust_scale-dist.text-field.mc-dist \"NormalUniformCustom\""
+   },
+   "optimize/Rocket": {
+    "samples": 294,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "optimize/Engine": {
+    "samples": 175,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "optimize/Sensitivity": {
+    "samples": 276,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "bench/Test": {
+    "samples": 115,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "bench/Format": {
+    "samples": 167,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "simple/": {
+    "samples": 84,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "certification/Level": {
+    "samples": 86,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "certification/Checklist": {
+    "samples": 78,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "certification/Documents": {
+    "samples": 98,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 18.423,
+    "worst_line_where": "button.btn.small \"Open\""
+   },
+   "certification/IREC checks": {
+    "samples": 202,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "certification/Rocketry Challenge": {
+    "samples": 263,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "certification/FMEA": {
+    "samples": 194,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "certification/Document packs": {
+    "samples": 120,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "go-no-go/": {
+    "samples": 76,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "flight-card/Card": {
+    "samples": 129,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "flight-card/Print preview": {
+    "samples": 240,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "logbook/Flights": {
+    "samples": 62,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "logbook/Predicted and measured": {
+    "samples": 62,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "logbook/Drag correction": {
+    "samples": 62,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "flowfield/Field": {
+    "samples": 124,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "flowfield/Residuals": {
+    "samples": 124,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "flowfield/Drag table": {
+    "samples": 124,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "flowfield/Export": {
+    "samples": 124,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "reports/Builder": {
+    "samples": 485,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "reports/Preview": {
+    "samples": 493,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "explorer/Runs": {
+    "samples": 69,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "explorer/Correlogram": {
+    "samples": 68,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "explorer/Design diff": {
+    "samples": 69,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "settings/Appearance": {
+    "samples": 117,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "select#set-zoom.text-field.set-select \"90 %100 %110 %120 %130 %140 %1\""
+   },
+   "settings/Units": {
+    "samples": 92,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "select.unit-select \"system default (mm)mmmcmkmµmin\""
+   },
+   "settings/Solvers": {
+    "samples": 109,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "input#set-search.text-field \"\""
+   },
+   "settings/Launch site defaults": {
+    "samples": 93,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "input#set-search.text-field \"\""
+   },
+   "settings/Libraries & data folder": {
+    "samples": 112,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "input#set-folder-to.text-field \"\""
+   },
+   "settings/Online data": {
+    "samples": 131,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "input#set-search.text-field \"\""
+   },
+   "settings/GPU": {
+    "samples": 85,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "input#set-search.text-field \"\""
+   },
+   "settings/Reports": {
+    "samples": 143,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "input#set-report-author.text-field \"\""
+   },
+   "settings/Safety checks": {
+    "samples": 101,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "input#set-lim-stability-min_cal.num-field \"\""
+   },
+   "settings/Plugins": {
+    "samples": 109,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button#set-plugins-examples.btn \"Copy the examples into the fol\""
+   },
+   "settings/AI agents": {
+    "samples": 101,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "input#set-search.text-field \"\""
+   },
+   "settings/Shortcuts": {
+    "samples": 160,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Change\""
+   },
+   "settings/Advanced": {
+    "samples": 87,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 9.348,
+    "worst_line_where": "button#set-reset-all.btn.danger \"Reset all settings\""
+   },
+   "help/Docs": {
+    "samples": 102,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "help/Glossary": {
+    "samples": 169,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "help/Validation": {
+    "samples": 276,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "help/About": {
+    "samples": 356,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "help/Tutorials": {
+    "samples": 211,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "help/Guide": {
+    "samples": 141,
+    "worst_text": 7.998,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 19.798,
+    "worst_line_where": "button.btn.small \"Guide\""
+   }
+  },
+  "hc-light": {
+   "home/": {
+    "samples": 206,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button#welcome-evaluate.btn \"Evaluate in 15 minutes\""
+   },
+   "propellants/Point": {
+    "samples": 113,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "propellants/Sweeps": {
+    "samples": 119,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "propellants/Library": {
+    "samples": 264,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 18.758,
+    "worst_line_where": "input.filter-input \"\""
+   },
+   "liquid/Define": {
+    "samples": 252,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 7.35,
+    "worst_line_where": "button.seg \"Unlike doublet\""
+   },
+   "liquid/Injector": {
+    "samples": 171,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 7.35,
+    "worst_line_where": "button.seg \"Unlike doublet\""
+   },
+   "liquid/Feed": {
+    "samples": 241,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "liquid/Thermal": {
+    "samples": 99,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "liquid/Cycle": {
+    "samples": 68,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "liquid/Stability": {
+    "samples": 127,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "solid/Define": {
+    "samples": 149,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "solid/Review": {
+    "samples": 247,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "solid/Burnback": {
+    "samples": 160,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "solid/Port flow": {
+    "samples": 241,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "solid/Drawings": {
+    "samples": 174,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "hybrid/Define": {
+    "samples": 125,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "hybrid/Review": {
+    "samples": 221,
+    "worst_text": 7.276,
+    "worst_text_where": "span \"Outside validated range\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "hybrid/Tank": {
+    "samples": 119,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "hybrid/Drawings": {
+    "samples": 148,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "nozzle/Contour": {
+    "samples": 123,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "nozzle/3-D": {
+    "samples": 95,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "nozzle/Export": {
+    "samples": 89,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "test-data/Import": {
+    "samples": 66,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "test-data/Results": {
+    "samples": 88,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "test-data/Calibration": {
+    "samples": 68,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "test-data/Erosion": {
+    "samples": 66,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "motor-library/Browse": {
+    "samples": 240,
+    "worst_text": 7.158,
+    "worst_text_where": "span \"Estimate\"",
+    "worst_line": 18.758,
+    "worst_line_where": "input.filter-input \"\""
+   },
+   "motor-library/Finder": {
+    "samples": 83,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "motor-library/Compare": {
+    "samples": 92,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "motor-library/Configurations": {
+    "samples": 105,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 18.758,
+    "worst_line_where": "select#ml-delay-0-0-0.text-field \"not setplugged (no ejection ch\""
+   },
+   "designer/Side view": {
+    "samples": 112,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "designer/3D view": {
+    "samples": 119,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "designer/Design aids": {
+    "samples": 133,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "designer/Budgets": {
+    "samples": 252,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "designer/Parts & build": {
+    "samples": 180,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "designer/Export": {
+    "samples": 149,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "aero/Components": {
+    "samples": 160,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 18.758,
+    "worst_line_where": "input.filter-input \"\""
+   },
+   "aero/Sweep": {
+    "samples": 93,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "aero/Drag breakdown": {
+    "samples": 95,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "aero/High angle": {
+    "samples": 114,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "aero/Roll and wind": {
+    "samples": 117,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "structures/Loads": {
+    "samples": 226,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 18.758,
+    "worst_line_where": "input.filter-input \"\""
+   },
+   "structures/Fin flutter": {
+    "samples": 119,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "structures/Recovery": {
+    "samples": 287,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 18.758,
+    "worst_line_where": "input.filter-input \"\""
+   },
+   "structures/Safety checks": {
+    "samples": 212,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "structures/Heating": {
+    "samples": 139,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 18.758,
+    "worst_line_where": "input.filter-input \"\""
+   },
+   "structures/Charge & vents": {
+    "samples": 148,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "flight/Summary": {
+    "samples": 315,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 18.758,
+    "worst_line_where": "input.filter-input \"\""
+   },
+   "flight/Trajectory": {
+    "samples": 135,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "flight/Plots": {
+    "samples": 152,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "flight/Replay": {
+    "samples": 159,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 8.228,
+    "worst_line_where": "button#rpl-hud.btn.small \"Numbers\""
+   },
+   "flight/Simulations": {
+    "samples": 134,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "flight/Compare": {
+    "samples": 145,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "monte-carlo/Landing": {
+    "samples": 200,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 18.758,
+    "worst_line_where": "select#mc-p-thrust_scale-dist.text-field.mc-dist \"NormalUniformCustom\""
+   },
+   "monte-carlo/Distributions": {
+    "samples": 265,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 18.758,
+    "worst_line_where": "select#mc-p-thrust_scale-dist.text-field.mc-dist \"NormalUniformCustom\""
+   },
+   "monte-carlo/Convergence": {
+    "samples": 135,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 18.758,
+    "worst_line_where": "select#mc-p-thrust_scale-dist.text-field.mc-dist \"NormalUniformCustom\""
+   },
+   "monte-carlo/Runs": {
+    "samples": 192,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 18.758,
+    "worst_line_where": "select#mc-p-thrust_scale-dist.text-field.mc-dist \"NormalUniformCustom\""
+   },
+   "monte-carlo/Sensitivity": {
+    "samples": 265,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 18.758,
+    "worst_line_where": "select#mc-p-thrust_scale-dist.text-field.mc-dist \"NormalUniformCustom\""
+   },
+   "optimize/Rocket": {
+    "samples": 294,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "optimize/Engine": {
+    "samples": 175,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "optimize/Sensitivity": {
+    "samples": 276,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "bench/Test": {
+    "samples": 115,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "bench/Format": {
+    "samples": 167,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "simple/": {
+    "samples": 84,
+    "worst_text": 7.177,
+    "worst_text_where": "span.sw-n \"1\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "certification/Level": {
+    "samples": 86,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "certification/Checklist": {
+    "samples": 78,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "certification/Documents": {
+    "samples": 98,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 18.758,
+    "worst_line_where": "button.btn.small \"Open\""
+   },
+   "certification/IREC checks": {
+    "samples": 202,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "certification/Rocketry Challenge": {
+    "samples": 263,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "certification/FMEA": {
+    "samples": 194,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "certification/Document packs": {
+    "samples": 120,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "go-no-go/": {
+    "samples": 76,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "flight-card/Card": {
+    "samples": 129,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "flight-card/Print preview": {
+    "samples": 240,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "logbook/Flights": {
+    "samples": 62,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "logbook/Predicted and measured": {
+    "samples": 62,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "logbook/Drag correction": {
+    "samples": 62,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "flowfield/Field": {
+    "samples": 124,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "flowfield/Residuals": {
+    "samples": 124,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "flowfield/Drag table": {
+    "samples": 124,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "flowfield/Export": {
+    "samples": 124,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "reports/Builder": {
+    "samples": 485,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "reports/Preview": {
+    "samples": 493,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "explorer/Runs": {
+    "samples": 69,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "explorer/Correlogram": {
+    "samples": 68,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "explorer/Design diff": {
+    "samples": 69,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "settings/Appearance": {
+    "samples": 117,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "input#set-search.text-field \"\""
+   },
+   "settings/Units": {
+    "samples": 92,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "input#set-search.text-field \"\""
+   },
+   "settings/Solvers": {
+    "samples": 109,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "input#set-search.text-field \"\""
+   },
+   "settings/Launch site defaults": {
+    "samples": 93,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "input#set-search.text-field \"\""
+   },
+   "settings/Libraries & data folder": {
+    "samples": 112,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "input#set-search.text-field \"\""
+   },
+   "settings/Online data": {
+    "samples": 131,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "input#set-search.text-field \"\""
+   },
+   "settings/GPU": {
+    "samples": 85,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "input#set-search.text-field \"\""
+   },
+   "settings/Reports": {
+    "samples": 143,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "input#set-search.text-field \"\""
+   },
+   "settings/Safety checks": {
+    "samples": 101,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "input#set-search.text-field \"\""
+   },
+   "settings/Plugins": {
+    "samples": 109,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "input#set-search.text-field \"\""
+   },
+   "settings/AI agents": {
+    "samples": 101,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "input#set-search.text-field \"\""
+   },
+   "settings/Shortcuts": {
+    "samples": 160,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "input#set-search.text-field \"\""
+   },
+   "settings/Advanced": {
+    "samples": 87,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 9.528,
+    "worst_line_where": "button#set-reset-all.btn.danger \"Reset all settings\""
+   },
+   "help/Docs": {
+    "samples": 102,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "help/Glossary": {
+    "samples": 169,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "help/Validation": {
+    "samples": 276,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "help/About": {
+    "samples": 356,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "help/Tutorials": {
+    "samples": 211,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   },
+   "help/Guide": {
+    "samples": 141,
+    "worst_text": 8.228,
+    "worst_text_where": "button.seg \"Full\"",
+    "worst_line": 21,
+    "worst_line_where": "button.btn.small \"Guide\""
+   }
+  }
+ },
+ "controls": {
+  "hc-dark": {
+   "edges": 2266,
+   "weak": [],
+   "selected": {
+    "table_row": {
+     "ratio": 7.54
+    },
+    "sidebar": {
+     "ratio": 7.54
+    },
+    "tab": {
+     "ratio": 7.54
+    },
+    "segment": {
+     "ratio": 7.02
+    },
+    "menu_item": {
+     "ratio": 7.54
+    },
+    "settings_section": {
+     "ratio": 8
+    }
+   },
+   "focus": {
+    "kinds": 10,
+    "thinnest_px": 3,
+    "thinnest": "primary button",
+    "weakest": 7.02,
+    "weakest_where": "segment"
+   }
+  },
+  "hc-light": {
+   "edges": 2266,
+   "weak": [],
+   "selected": {
+    "table_row": {
+     "ratio": 8.23
+    },
+    "sidebar": {
+     "ratio": 8.23
+    },
+    "tab": {
+     "ratio": 8.23
+    },
+    "segment": {
+     "ratio": 7.35
+    },
+    "menu_item": {
+     "ratio": 8.23
+    },
+    "settings_section": {
+     "ratio": 8.23
+    }
+   },
+   "focus": {
+    "kinds": 10,
+    "thinnest_px": 3,
+    "thinnest": "primary button",
+    "weakest": 7.35,
+    "weakest_where": "segment"
+   }
+  }
+ },
+ "grids": {
+  "hc-dark": {
+   "behind_words": 1.3065040664125696,
+   "plot_grid": 2.165,
+   "weakest_curve": 8.442,
+   "weakest_curve_name": "--plot-4",
+   "curves": 7
+  },
+  "hc-light": {
+   "behind_words": 1.2538626591661473,
+   "plot_grid": 1.984,
+   "weakest_curve": 6.53,
+   "weakest_curve_name": "--plot-3",
+   "curves": 7
+  }
+ },
+ "gallery_shots": [
+  "T32_gallery_hc-dark_1920x1080.png",
+  "T32_gallery_hc-dark_1536x864.png",
+  "T32_gallery_hc-dark_1280x720.png",
+  "T32_gallery_hc-light_1920x1080.png",
+  "T32_gallery_hc-light_1536x864.png",
+  "T32_gallery_hc-light_1280x720.png"
+ ],
+ "ci": {
+  "run_id": "53172552629",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "6ced9145195da19935679e92798870565379719f",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 26 Model 2 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
