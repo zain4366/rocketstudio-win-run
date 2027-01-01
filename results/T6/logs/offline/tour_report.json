@@ -1,0 +1,237 @@
+{
+ "written_ms": 1798776886609.3723,
+ "app": {
+  "name_status": "codename; product name chosen at G1 (ADR-005)",
+  "version": "1.0.0"
+ },
+ "sidecar": {
+  "pid": 7012,
+  "started_ms": 1798776775104.3188,
+  "frozen": true,
+  "executable": "D:\\a\\_temp\\w\\install\\sidecar\\rocketstudio-sidecar.exe",
+  "parent_pid": 696,
+  "in_job": true,
+  "shell_t0_ms": 1798776774669.0,
+  "log_dir": "C:\\Users\\runneradmin\\AppData\\Local\\dev.rocketstudio.desktop\\logs"
+ },
+ "tour": {
+  "pages_visited": 27,
+  "pages": [
+   "home",
+   "propellants",
+   "liquid",
+   "solid",
+   "hybrid",
+   "nozzle",
+   "test-data",
+   "motor-library",
+   "designer",
+   "aero",
+   "structures",
+   "flight",
+   "monte-carlo",
+   "optimize",
+   "bench",
+   "simple",
+   "certification",
+   "go-no-go",
+   "flight-card",
+   "logbook",
+   "flowfield",
+   "reports",
+   "explorer",
+   "settings",
+   "help",
+   "diagnostics",
+   "gallery"
+  ],
+  "rounds": 7,
+  "duration_s": 110.91059999999997,
+  "errors": [],
+  "actions": [
+   "propellant solve done",
+   "propellant sweep done",
+   "solid edit + undo",
+   "motor library: download attempt ONLINE_OFF",
+   "demo job cancelled"
+  ],
+  "resources": 250,
+  "external": [],
+  "timeline_epoch_ms": [
+   [
+    1798776775697,
+    "tour start"
+   ],
+   [
+    1798776779224,
+    "home"
+   ],
+   [
+    1798776780163,
+    "propellants"
+   ],
+   [
+    1798776785718,
+    "propellant actions done"
+   ],
+   [
+    1798776785755,
+    "liquid"
+   ],
+   [
+    1798776786676,
+    "solid"
+   ],
+   [
+    1798776787661,
+    "hybrid"
+   ],
+   [
+    1798776788596,
+    "nozzle"
+   ],
+   [
+    1798776789529,
+    "test-data"
+   ],
+   [
+    1798776790458,
+    "motor-library"
+   ],
+   [
+    1798776793385,
+    "motor library actions done"
+   ],
+   [
+    1798776793432,
+    "designer"
+   ],
+   [
+    1798776794366,
+    "aero"
+   ],
+   [
+    1798776795301,
+    "structures"
+   ],
+   [
+    1798776796239,
+    "flight"
+   ],
+   [
+    1798776797161,
+    "monte-carlo"
+   ],
+   [
+    1798776798084,
+    "optimize"
+   ],
+   [
+    1798776799021,
+    "bench"
+   ],
+   [
+    1798776799957,
+    "simple"
+   ],
+   [
+    1798776800883,
+    "certification"
+   ],
+   [
+    1798776801823,
+    "go-no-go"
+   ],
+   [
+    1798776802754,
+    "flight-card"
+   ],
+   [
+    1798776803678,
+    "logbook"
+   ],
+   [
+    1798776804616,
+    "flowfield"
+   ],
+   [
+    1798776805551,
+    "reports"
+   ],
+   [
+    1798776806474,
+    "explorer"
+   ],
+   [
+    1798776807401,
+    "settings"
+   ],
+   [
+    1798776808340,
+    "help"
+   ],
+   [
+    1798776809273,
+    "settings"
+   ],
+   [
+    1798776810207,
+    "diagnostics"
+   ],
+   [
+    1798776811217,
+    "gallery"
+   ],
+   [
+    1798776813667,
+    "gallery actions done"
+   ],
+   [
+    1798776813667,
+    "round 1 done"
+   ],
+   [
+    1798776825805,
+    "round 2 done"
+   ],
+   [
+    1798776837967,
+    "round 3 done"
+   ],
+   [
+    1798776850146,
+    "round 4 done"
+   ],
+   [
+    1798776862332,
+    "round 5 done"
+   ],
+   [
+    1798776874463,
+    "round 6 done"
+   ],
+   [
+    1798776886603,
+    "round 7 done"
+   ]
+  ],
+  "online_enabled_at_start": false,
+  "download_attempt": {
+   "status": 409,
+   "code": "ONLINE_OFF"
+  },
+  "net_requests": 0
+ },
+ "ci": {
+  "run_id": "53081598753",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "334ec61f51f48486eac8bd38af8db26787cb9d6c",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
