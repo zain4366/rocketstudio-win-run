@@ -1,0 +1,132 @@
+Matplotlib is building the font cache; this may take a moment.
+Matplotlib is building the font cache; this may take a moment.
+D:\a\_temp\w\venv\Lib\site-packages\rocketpy\mathutils\_calc\polation_1d.py:119: RuntimeWarning: invalid value encountered in divide
+  self._slopes = np.diff(self._y) / np.diff(self._x)
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+D:\a\_temp\w\venv\Lib\site-packages\rocketpy\mathutils\_calc\polation_1d.py:119: RuntimeWarning: invalid value encountered in divide
+  self._slopes = np.diff(self._y) / np.diff(self._x)
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+-- grain: 33.0 s
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+D:\a\_temp\w\venv\Lib\site-packages\rocketpy\mathutils\_calc\polation_1d.py:119: RuntimeWarning: divide by zero encountered in divide
+  self._slopes = np.diff(self._y) / np.diff(self._x)
+D:\a\_temp\w\venv\Lib\site-packages\rocketpy\mathutils\_calc\polation_1d.py:119: RuntimeWarning: invalid value encountered in divide
+  self._slopes = np.diff(self._y) / np.diff(self._x)
+-- rerun:structures: 11.2 s
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+-- unchanged: 55.0 s
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+-- recorded: 68.5 s
+-- rerun:flight: 14.0 s
+-- values: 72.8 s
+-- rerun:solid: 5.3 s
+-- rerun:liquid: 9.1 s
+-- rerun:cached: 6.8 s
+-- between:l1-generic-h: 7.8 s
+D:\a\_temp\w\venv\Lib\site-packages\rocketpy\mathutils\_calc\polation_1d.py:119: RuntimeWarning: divide by zero encountered in divide
+  self._slopes = np.diff(self._y) / np.diff(self._x)
+D:\a\_temp\w\venv\Lib\site-packages\rocketpy\mathutils\_calc\polation_1d.py:119: RuntimeWarning: invalid value encountered in divide
+  self._slopes = np.diff(self._y) / np.diff(self._x)
+D:\a\_temp\w\venv\Lib\site-packages\rocketpy\mathutils\_calc\polation_1d.py:119: RuntimeWarning: invalid value encountered in divide
+  self._slopes = np.diff(self._y) / np.diff(self._x)
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+-- rerun:hybrid: 26.4 s
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+-- between:l2-generic-j: 11.2 s
+-- between:l3-generic-m: 11.6 s
+D:\a\_temp\w\venv\Lib\site-packages\rocketpy\mathutils\_calc\polation_1d.py:119: RuntimeWarning: invalid value encountered in divide
+  self._slopes = np.diff(self._y) / np.diff(self._x)
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+Trying to add flight phase starting *together* with the one *preceding* it.  This may be caused by multiple parachutes being triggered simultaneously.
+-- between:rocketpy-valetudo: 7.9 s
+-- between:knsb-dual-deploy: 11.7 s
+-- between:three-stage-model: 7.9 s
+-- restore:l1-generic-h: 0.8 s
+-- restore:l2-generic-j: 0.8 s
+-- restore:knsb-dual-deploy: 2.5 s
+-- restore:l3-generic-m: 0.8 s
+-- restore:rocketpy-valetudo: 1.2 s
+-- restore:three-stage-model: 1.7 s
+-- restore:liquid-lox-rp1-pressure-fed: 4.3 s
+-- restore:liquid-lm-ascent-class: 4.5 s
+  ok   runs     empty_history_said (0.4 s)
+-- rerun:mc: 78.8 s
+-- restore:hybrid-gox-htpb-regulated: 16.2 s
+  ok   old      old_history_opens (0.6 s)
+  ok   old      restore_old_run_inputs_only (0.5 s)
+-- api:old: 1.6 s
+  ok   restore  restore_design (7.8 s)
+  ok   restore  restore_brings_results_back (0.1 s)
+  ok   restore  restore_one_undo (0.1 s)
+  ok   restore  restore_same_design_said (0.1 s)
+  ok   restore  restore_as_new_project (1.7 s)
+  ok   runs     runs_listed (12.1 s)
+  ok   runs     runs_filtered (0.1 s)
+  ok   restore  rerun_same (0.3 s)
+  ok   runs     runs_searched (0.1 s)
+  ok   runs     runs_sorted_and_paged (0.1 s)
+  ok   runs     run_details (0.1 s)
+  ok   runs     run_details_name_the_differences (0.1 s)
+  ok   restore  rerun_says_new_versions (0.3 s)
+  ok   runs     unknown_run_refused (0.1 s)
+  ok   runs     tag_added (0.1 s)
+  ok   runs     tag_filter (0.1 s)
+  ok   runs     tag_removed (0.1 s)
+  ok   runs     bad_tag_refused (0.1 s)
+  ok   runs     columns_listed (0.0 s)
+  ok   runs     correlogram_points (0.0 s)
+  ok   runs     unknown_column_refused (0.0 s)
+  ok   runs     too_many_columns_refused (0.0 s)
+  ok   runs     csv_ (0.0 s)
+  ok   runs     search_finds (0.0 s)
+  ok   restore  failed_run_recorded (0.6 s)
+-- api:restore: 11.5 s
+  ok   runs     delete_runs (0.3 s)
+  ok   runs     delete_keeps_the_others (0.6 s)
+-- api:runs: 15.0 s
+-- restore:hybrid-n2o-htpb-blowdown: 27.5 s
+  ok   replay   replay_no_flight_said (0.7 s)
+  ok   video    video_saved (0.6 s)
+  ok   video    video_too_large_refused (0.1 s)
+  ok   video    video_wrong_type_refused (0.1 s)
+  ok   video    sequence_saved (0.2 s)
+  ok   video    sequence_wrong_name_refused (0.3 s)
+-- api:video: 2.0 s
+  ok   frames   frames_kept (5.2 s)
+  ok   frames   rerun_cfd_said (0.1 s)
+  ok   frames   frames_of_another_result_refused (1.5 s)
+  ok   frames   frames_deleted_with_the_result (0.1 s)
+-- api:frames: 7.3 s
+  ok   replay   replay_six_dof (7.6 s)
+  ok   replay   replay_parachutes (0.0 s)
+  ok   replay   replay_grain_library_motor (0.0 s)
+  ok   replay   replay_stale_said (0.2 s)
+  ok   replay   replay_three_dof (2.1 s)
+  ok   replay   replay_grain_own_motor (6.1 s)
+  ok   replay   replay_stages (3.8 s)
+  ok   studies  monte_carlo_recorded (36.0 s)
+  ok   studies  rerun_monte_carlo (24.2 s)
+  ok   studies  optimiser_recorded (6.1 s)
+-- api:studies: 67.1 s
+  ok   replay   replay_air_brakes (55.1 s)
+-- api:replay: 76.0 s
+-- many: 128.1 s
+engine.json: 35 of 35 shares measured in 343 s; 0 not measured yet
