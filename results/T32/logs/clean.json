@@ -1,0 +1,208 @@
+{
+ "date": "2027-01-01T04:50:34",
+ "windows": "Microsoft Windows Server 2025 Datacenter 10.0.26100",
+ "installer": "<APP_NAME>_1.0.0_x64-setup.exe",
+ "installer_sha256": "e1d0f06e2f40e88bb4faf77a6a09968eeb88cde448f9e901d85dc5224ec7ddf7",
+ "steps": {
+  "installed_silently": true,
+  "started": true,
+  "version_shown": true,
+  "tour_offered": true,
+  "removed": true,
+  "shell_visible_s": 7.723,
+  "shell_visible_again_s": 1.113,
+  "examples": [
+   {
+    "example": "l1-generic-h",
+    "jobs": [
+     "done",
+     "done"
+    ],
+    "seconds": 5.038,
+    "values": 214,
+    "difference": 0,
+    "at": null,
+    "bad": [],
+    "missing": [],
+    "extra": [],
+    "equal_to_golden": true
+   },
+   {
+    "example": "l2-generic-j",
+    "jobs": [
+     "done",
+     "done"
+    ],
+    "seconds": 5.604,
+    "values": 218,
+    "difference": 0,
+    "at": null,
+    "bad": [],
+    "missing": [],
+    "extra": [],
+    "equal_to_golden": true
+   },
+   {
+    "example": "l3-generic-m",
+    "jobs": [
+     "done",
+     "done"
+    ],
+    "seconds": 5.576,
+    "values": 218,
+    "difference": 0,
+    "at": null,
+    "bad": [],
+    "missing": [],
+    "extra": [],
+    "equal_to_golden": true
+   },
+   {
+    "example": "knsb-dual-deploy",
+    "jobs": [
+     "done",
+     "done",
+     "done"
+    ],
+    "seconds": 6.927,
+    "values": 325,
+    "difference": 0,
+    "at": null,
+    "bad": [],
+    "missing": [],
+    "extra": [],
+    "equal_to_golden": true
+   },
+   {
+    "example": "rocketpy-valetudo",
+    "jobs": [
+     "done",
+     "done"
+    ],
+    "seconds": 3.758,
+    "values": 214,
+    "difference": 0,
+    "at": null,
+    "bad": [],
+    "missing": [],
+    "extra": [],
+    "equal_to_golden": true
+   },
+   {
+    "example": "hybrid-n2o-htpb-blowdown",
+    "jobs": [
+     "done"
+    ],
+    "seconds": 17.405,
+    "values": 199,
+    "difference": 0,
+    "at": null,
+    "bad": [],
+    "missing": [],
+    "extra": [],
+    "equal_to_golden": true
+   },
+   {
+    "example": "hybrid-gox-htpb-regulated",
+    "jobs": [
+     "done"
+    ],
+    "seconds": 3.735,
+    "values": 192,
+    "difference": 0,
+    "at": null,
+    "bad": [],
+    "missing": [],
+    "extra": [],
+    "equal_to_golden": true
+   },
+   {
+    "example": "three-stage-model",
+    "jobs": [
+     "done",
+     "done"
+    ],
+    "seconds": 3.27,
+    "values": 224,
+    "difference": 0,
+    "at": null,
+    "bad": [],
+    "missing": [],
+    "extra": [],
+    "equal_to_golden": true
+   },
+   {
+    "example": "liquid-lox-rp1-pressure-fed",
+    "jobs": [
+     "done"
+    ],
+    "seconds": 0.81,
+    "values": 237,
+    "difference": 0,
+    "at": null,
+    "bad": [],
+    "missing": [],
+    "extra": [],
+    "equal_to_golden": true
+   },
+   {
+    "example": "liquid-lm-ascent-class",
+    "jobs": [
+     "done"
+    ],
+    "seconds": 0.814,
+    "values": 236,
+    "difference": 0,
+    "at": null,
+    "bad": [],
+    "missing": [],
+    "extra": [],
+    "equal_to_golden": true
+   }
+  ],
+  "processes_left": 0,
+  "files_left": [],
+  "install_seconds": 21.9,
+  "version_in_windows": "1.0.0",
+  "errors": [],
+  "closed_by_its_window": true,
+  "processes_after_closing": 0,
+  "shortcuts_before": 2,
+  "kept_files": [
+   "%LOCALAPPDATA%\\<APP_NAME>\\runs.sqlite",
+   "%LOCALAPPDATA%\\<APP_NAME>\\ui_prefs.json"
+  ],
+  "kept": [
+   "%LOCALAPPDATA%\\dev.rocketstudio.desktop",
+   "%LOCALAPPDATA%\\rocketstudio"
+  ]
+ },
+ "log": [
+  "installed into %LOCALAPPDATA%\\<APP_NAME> in 21.9 s, exit 0, windows shown 0, version in Windows' list 1.0.0",
+  "  l1-generic-h: done, done; 214 values, largest difference 0.0e+0; equal (5.0 s)",
+  "  l2-generic-j: done, done; 218 values, largest difference 0.0e+0; equal (5.6 s)",
+  "  l3-generic-m: done, done; 218 values, largest difference 0.0e+0; equal (5.6 s)",
+  "  knsb-dual-deploy: done, done, done; 325 values, largest difference 0.0e+0; equal (6.9 s)",
+  "  rocketpy-valetudo: done, done; 214 values, largest difference 0.0e+0; equal (3.8 s)",
+  "  hybrid-n2o-htpb-blowdown: done; 199 values, largest difference 0.0e+0; equal (17.4 s)",
+  "  hybrid-gox-htpb-regulated: done; 192 values, largest difference 0.0e+0; equal (3.7 s)",
+  "  three-stage-model: done, done; 224 values, largest difference 0.0e+0; equal (3.3 s)",
+  "  liquid-lox-rp1-pressure-fed: done; 237 values, largest difference 0.0e+0; equal (0.8 s)",
+  "  liquid-lm-ascent-class: done; 236 values, largest difference 0.0e+0; equal (0.8 s)",
+  "first: window asked to close: True, ended by itself: True",
+  "again: window asked to close: True, ended by itself: True",
+  "removed: True; left 0 files and 0 processes; kept for the user: %LOCALAPPDATA%\\dev.rocketstudio.desktop, %LOCALAPPDATA%\\rocketstudio, %LOCALAPPDATA%\\<APP_NAME>\\runs.sqlite, %LOCALAPPDATA%\\<APP_NAME>\\ui_prefs.json"
+ ],
+ "ci": {
+  "run_id": "53089092555",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "d8e93e928bf3e4dceefcff7f239dede9b85fa675",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "Intel64 Family 6 Model 106 Stepping 6, GenuineIntel",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}

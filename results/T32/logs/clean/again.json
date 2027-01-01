@@ -1,0 +1,18 @@
+{
+ "mode": "again",
+ "errors": [],
+ "shell_visible_s": 1.113,
+ "version": "v1.0.0",
+ "ci": {
+  "run_id": "53089092555",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "d8e93e928bf3e4dceefcff7f239dede9b85fa675",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "Intel64 Family 6 Model 106 Stepping 6, GenuineIntel",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}

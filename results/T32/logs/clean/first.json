@@ -1,0 +1,173 @@
+{
+ "mode": "first",
+ "errors": [],
+ "shell_visible_s": 7.723,
+ "version": "v1.0.0",
+ "tour_offered": true,
+ "engines": {
+  "thermo": "ready",
+  "flight": "ready"
+ },
+ "runs_from_the_install_folder": true,
+ "examples": [
+  {
+   "example": "l1-generic-h",
+   "jobs": [
+    "done",
+    "done"
+   ],
+   "seconds": 5.038,
+   "values": 214,
+   "difference": 0,
+   "at": null,
+   "bad": [],
+   "missing": [],
+   "extra": [],
+   "equal_to_golden": true
+  },
+  {
+   "example": "l2-generic-j",
+   "jobs": [
+    "done",
+    "done"
+   ],
+   "seconds": 5.604,
+   "values": 218,
+   "difference": 0,
+   "at": null,
+   "bad": [],
+   "missing": [],
+   "extra": [],
+   "equal_to_golden": true
+  },
+  {
+   "example": "l3-generic-m",
+   "jobs": [
+    "done",
+    "done"
+   ],
+   "seconds": 5.576,
+   "values": 218,
+   "difference": 0,
+   "at": null,
+   "bad": [],
+   "missing": [],
+   "extra": [],
+   "equal_to_golden": true
+  },
+  {
+   "example": "knsb-dual-deploy",
+   "jobs": [
+    "done",
+    "done",
+    "done"
+   ],
+   "seconds": 6.927,
+   "values": 325,
+   "difference": 0,
+   "at": null,
+   "bad": [],
+   "missing": [],
+   "extra": [],
+   "equal_to_golden": true
+  },
+  {
+   "example": "rocketpy-valetudo",
+   "jobs": [
+    "done",
+    "done"
+   ],
+   "seconds": 3.758,
+   "values": 214,
+   "difference": 0,
+   "at": null,
+   "bad": [],
+   "missing": [],
+   "extra": [],
+   "equal_to_golden": true
+  },
+  {
+   "example": "hybrid-n2o-htpb-blowdown",
+   "jobs": [
+    "done"
+   ],
+   "seconds": 17.405,
+   "values": 199,
+   "difference": 0,
+   "at": null,
+   "bad": [],
+   "missing": [],
+   "extra": [],
+   "equal_to_golden": true
+  },
+  {
+   "example": "hybrid-gox-htpb-regulated",
+   "jobs": [
+    "done"
+   ],
+   "seconds": 3.735,
+   "values": 192,
+   "difference": 0,
+   "at": null,
+   "bad": [],
+   "missing": [],
+   "extra": [],
+   "equal_to_golden": true
+  },
+  {
+   "example": "three-stage-model",
+   "jobs": [
+    "done",
+    "done"
+   ],
+   "seconds": 3.27,
+   "values": 224,
+   "difference": 0,
+   "at": null,
+   "bad": [],
+   "missing": [],
+   "extra": [],
+   "equal_to_golden": true
+  },
+  {
+   "example": "liquid-lox-rp1-pressure-fed",
+   "jobs": [
+    "done"
+   ],
+   "seconds": 0.81,
+   "values": 237,
+   "difference": 0,
+   "at": null,
+   "bad": [],
+   "missing": [],
+   "extra": [],
+   "equal_to_golden": true
+  },
+  {
+   "example": "liquid-lm-ascent-class",
+   "jobs": [
+    "done"
+   ],
+   "seconds": 0.814,
+   "values": 236,
+   "difference": 0,
+   "at": null,
+   "bad": [],
+   "missing": [],
+   "extra": [],
+   "equal_to_golden": true
+  }
+ ],
+ "ci": {
+  "run_id": "53089092555",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "d8e93e928bf3e4dceefcff7f239dede9b85fa675",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "Intel64 Family 6 Model 106 Stepping 6, GenuineIntel",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
