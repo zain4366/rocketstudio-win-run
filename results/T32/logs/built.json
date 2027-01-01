@@ -1,0 +1,66 @@
+{
+ "sidecar_bytes": 270376616,
+ "installer_bytes": 86147425,
+ "help_in_build": true,
+ "examples_in_build": true,
+ "version_in_build": "1.0.0",
+ "packages_as_before": true,
+ "added": [],
+ "gone": [],
+ "left_out": [],
+ "says": {
+  "version": "1.0.0",
+  "examples": [
+   "l1-generic-h",
+   "l2-generic-j",
+   "l3-generic-m",
+   "knsb-dual-deploy",
+   "rocketpy-valetudo",
+   "hybrid-n2o-htpb-blowdown",
+   "hybrid-gox-htpb-regulated",
+   "three-stage-model",
+   "liquid-lox-rp1-pressure-fed",
+   "liquid-lm-ascent-class"
+  ],
+  "guide": {
+   "status": 200,
+   "bytes": 7191
+  },
+  "fields": {
+   "status": 200,
+   "bytes": 55368
+  },
+  "evaluate": {
+   "status": 200,
+   "bytes": 6450
+  },
+  "index": {
+   "status": 200,
+   "bytes": 102810
+  },
+  "glossary": {
+   "status": 200,
+   "bytes": 60647
+  },
+  "tutorials": {
+   "status": 200,
+   "bytes": 19086
+  },
+  "validation": {
+   "status": 200,
+   "bytes": 258991
+  }
+ },
+ "ci": {
+  "run_id": "53165459915",
+  "run_attempt": "1",
+  "job": "build",
+  "commit": "617470e12595f76226e9b30c2469d0afce540a7c",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "Intel64 Family 6 Model 207 Stepping 2, GenuineIntel",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
