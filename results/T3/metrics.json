@@ -1,0 +1,806 @@
+{
+ "task": "T3",
+ "date": "2027-01-01T17:28:14",
+ "code_hash": "61720ea847a60b562c3c6300dcac1cc36471247ed5da77dd9a7d5a04aafb6623",
+ "rocketpy_version": "1.14.0",
+ "source_tag": "RocketPy 1.14.0",
+ "thresholds": {
+  "analytic_rel": 0.001,
+  "wrapper_rel": 0.005,
+  "bella_lui_measured_rel": 0.02,
+  "set_rel": 0.05,
+  "fast3dof_ms": 100.0
+ },
+ "analytic": [
+  {
+   "id": "V-FLT-10",
+   "engine": "rocketpy",
+   "quantity": "burnout_altitude_m",
+   "value": 798.0574495382812,
+   "reference": 798.0510089258078,
+   "rel_err": 8.070427079676232e-06
+  },
+  {
+   "id": "V-FLT-10",
+   "engine": "fast3dof",
+   "quantity": "burnout_altitude_m",
+   "value": 798.0510089258048,
+   "reference": 798.0510089258078,
+   "rel_err": -3.7038456786623944e-15
+  },
+  {
+   "id": "V-FLT-10",
+   "engine": "rocketpy",
+   "quantity": "burnout_speed_m_s",
+   "value": 421.0645928887156,
+   "reference": 421.06471592284936,
+   "rel_err": -2.9219768152485157e-07
+  },
+  {
+   "id": "V-FLT-10",
+   "engine": "fast3dof",
+   "quantity": "burnout_speed_m_s",
+   "value": 421.0647159228495,
+   "reference": 421.06471592284936,
+   "rel_err": 2.699984905466327e-16
+  },
+  {
+   "id": "V-FLT-11",
+   "engine": "rocketpy",
+   "quantity": "apogee_altitude_m",
+   "value": 9837.679537191847,
+   "reference": 9837.60554565292,
+   "rel_err": 7.5212955616372735e-06
+  },
+  {
+   "id": "V-FLT-11",
+   "engine": "fast3dof",
+   "quantity": "apogee_altitude_m",
+   "value": 9837.605545653443,
+   "reference": 9837.60554565292,
+   "rel_err": 5.3251672451198855e-14
+  },
+  {
+   "id": "V-FLT-11",
+   "engine": "rocketpy",
+   "quantity": "apogee_time_s",
+   "value": 46.9364243815395,
+   "reference": 46.936651753947515,
+   "rel_err": -4.84424004516906e-06
+  },
+  {
+   "id": "V-FLT-11",
+   "engine": "fast3dof",
+   "quantity": "apogee_time_s",
+   "value": 46.93665175394651,
+   "reference": 46.936651753947515,
+   "rel_err": -2.1496435026268886e-14
+  }
+ ],
+ "wrapper": [
+  {
+   "id": "V-FLT-01",
+   "name": "Bella Lui (EPFL Rocket Team, 2020)",
+   "quantity": "apogee_agl_m",
+   "ours": 460.35082841083215,
+   "notebook_rerun": 460.3783559773317,
+   "published": 460.54,
+   "rel_vs_rerun": -5.97933550570713e-05,
+   "rel_vs_published": -0.0004107603881701264
+  },
+  {
+   "id": "V-FLT-01",
+   "name": "Bella Lui (EPFL Rocket Team, 2020)",
+   "quantity": "max_speed_m_s",
+   "ours": 86.18480155474782,
+   "notebook_rerun": 86.19073464657421,
+   "published": 86.219,
+   "rel_vs_rerun": -6.883677057309171e-05,
+   "rel_vs_published": -0.00039664627578808455
+  },
+  {
+   "id": "V-FLT-01",
+   "name": "Bella Lui (EPFL Rocket Team, 2020)",
+   "quantity": "apogee_time_s",
+   "ours": 10.604667593043454,
+   "notebook_rerun": 10.605000685949003,
+   "published": 10.608,
+   "rel_vs_rerun": -3.140904139598226e-05,
+   "rel_vs_published": -0.0003141409272763026
+  },
+  {
+   "id": "V-FLT-02",
+   "name": "NDRT 2020 (Notre Dame Rocketry Team)",
+   "quantity": "apogee_agl_m",
+   "ours": 1297.4799156742724,
+   "notebook_rerun": 1297.4799156742724,
+   "published": 1293.43,
+   "rel_vs_rerun": 0.0,
+   "rel_vs_published": 0.0031311440698548586
+  },
+  {
+   "id": "V-FLT-02",
+   "name": "NDRT 2020 (Notre Dame Rocketry Team)",
+   "quantity": "max_speed_m_s",
+   "ours": 173.0996620939035,
+   "notebook_rerun": 173.0996620939035,
+   "published": 173.142,
+   "rel_vs_rerun": 0.0,
+   "rel_vs_published": -0.0002445270708233237
+  },
+  {
+   "id": "V-FLT-02",
+   "name": "NDRT 2020 (Notre Dame Rocketry Team)",
+   "quantity": "apogee_time_s",
+   "ours": 16.677800132743958,
+   "notebook_rerun": 16.677800132743958,
+   "published": 16.65,
+   "rel_vs_rerun": 0.0,
+   "rel_vs_published": 0.001669677642279819
+  },
+  {
+   "id": "V-FLT-03",
+   "name": "Valetudo (Projeto Jupiter, LASC 2019)",
+   "quantity": "apogee_agl_m",
+   "ours": 812.4191908532321,
+   "notebook_rerun": 812.6077970153726,
+   "published": 815.26,
+   "rel_vs_rerun": -0.00023209986765237845,
+   "rel_vs_published": -0.003484543761214734
+  },
+  {
+   "id": "V-FLT-03",
+   "name": "Valetudo (Projeto Jupiter, LASC 2019)",
+   "quantity": "max_speed_m_s",
+   "ours": 123.90942425283022,
+   "notebook_rerun": 123.93609929147271,
+   "published": 124.036,
+   "rel_vs_rerun": -0.00021523219461474442,
+   "rel_vs_published": -0.0010204758874018916
+  },
+  {
+   "id": "V-FLT-03",
+   "name": "Valetudo (Projeto Jupiter, LASC 2019)",
+   "quantity": "apogee_time_s",
+   "ours": 13.958111859157297,
+   "notebook_rerun": 13.959438955652889,
+   "published": 13.978,
+   "rel_vs_rerun": -9.506803961160691e-05,
+   "rel_vs_published": -0.001422817344591697
+  }
+ ],
+ "measured": [
+  {
+   "id": "V-FLT-01",
+   "name": "Bella Lui (EPFL Rocket Team, 2020)",
+   "quantity": "apogee_agl_m",
+   "ours": 460.35082841083215,
+   "measured": 458.97,
+   "rel_err": 0.0030085374007715604,
+   "notebook_measured": 458.971,
+   "method": "max of the filtered altimeter altitude (bella_lui_flight_data_filtered.csv, first 573 rows), as in the notebook"
+  },
+  {
+   "id": "V-FLT-01",
+   "name": "Bella Lui (EPFL Rocket Team, 2020)",
+   "quantity": "max_vz_m_s",
+   "ours": null,
+   "measured": 90.0,
+   "notebook_measured": 90.0
+  },
+  {
+   "id": "V-FLT-02",
+   "name": "NDRT 2020 (Notre Dame Rocketry Team)",
+   "quantity": "apogee_agl_m",
+   "ours": 1297.4799156742724,
+   "measured": 1320.29,
+   "rel_err": -0.01727657130306791,
+   "notebook_measured": 1320.2925937214263,
+   "method": "max of altimeter altitude (ndrt_2020_flight_data.csv, ft / 3.281) and of its Savitzky-Golay (51, 3) derivative, as in the notebook; the notebook's notes also give 4,320 ft (1316.74 m) as the reported altitude"
+  },
+  {
+   "id": "V-FLT-02",
+   "name": "NDRT 2020 (Notre Dame Rocketry Team)",
+   "quantity": "max_vz_m_s",
+   "ours": null,
+   "measured": 164.21,
+   "notebook_measured": 164.21334105574078
+  },
+  {
+   "id": "V-FLT-03",
+   "name": "Valetudo (Projeto Jupiter, LASC 2019)",
+   "quantity": "apogee_agl_m",
+   "ours": 812.4191908532321,
+   "measured": 860.0,
+   "rel_err": -0.05532652226368364,
+   "notebook_measured": 860.0,
+   "method": "flight recordings were lost; the team recovered the apogee (860 m AGL) only, as stated in the notebook"
+  }
+ ],
+ "set": [
+  {
+   "id": "V-FLT-01",
+   "name": "Bella Lui (EPFL Rocket Team, 2020)",
+   "apogee_rocketpy_m": 460.35082841083215,
+   "apogee_3dof_m": 460.4305014139094,
+   "attitude": "pitch",
+   "rel_err": 0.00017307018508529664,
+   "apogee_3dof_velocity_m": 460.7827760113606,
+   "rel_err_velocity_attitude": 0.0009383009085040463,
+   "rel_err_airflow_attitude": -0.004232289332401603,
+   "margin_ours_cal": 2.7769662337785923,
+   "cna_ours": 11.779072763613135,
+   "cp_ours_m": 2.0113826773367873,
+   "max_aoa_burn_deg": 4.439610173342211,
+   "t3dof_pitch_ms": 29.148300000031213,
+   "t3dof_pitch_worst_ms": 30.136700000014116,
+   "apogee_time_rocketpy_s": 10.604667593043454,
+   "apogee_time_3dof_s": 10.606136731603153,
+   "max_speed_rocketpy_m_s": 86.18480155474782,
+   "max_speed_3dof_m_s": 86.20489785457755,
+   "max_mach": 0.2543239675554102,
+   "burn_time_s": 2.43,
+   "static_margin_t0_cal": 2.7769661655845366,
+   "atmosphere": "reanalysis",
+   "t3dof_ms": 8.318299999984902,
+   "t3dof_input_ms": 27.365599999995993,
+   "t_rocketpy_s": 0.23896700000000237
+  },
+  {
+   "id": "V-FLT-02",
+   "name": "NDRT 2020 (Notre Dame Rocketry Team)",
+   "apogee_rocketpy_m": 1297.4799156742724,
+   "apogee_3dof_m": 1297.1948048329118,
+   "attitude": "pitch",
+   "rel_err": -0.00021974200749955643,
+   "apogee_3dof_velocity_m": 1318.6736137706848,
+   "rel_err_velocity_attitude": 0.016334509567647898,
+   "rel_err_airflow_attitude": -0.2663326475866223,
+   "margin_ours_cal": 4.016381662964266,
+   "cna_ours": 6.2232168310688145,
+   "cp_ours_m": 2.438053554429306,
+   "max_aoa_burn_deg": 23.395156225504465,
+   "t3dof_pitch_ms": 40.410800000017844,
+   "t3dof_pitch_worst_ms": 40.61419999999316,
+   "apogee_time_rocketpy_s": 16.677800132743958,
+   "apogee_time_3dof_s": 16.675645410446723,
+   "max_speed_rocketpy_m_s": 173.0996620939035,
+   "max_speed_3dof_m_s": 173.12847464621248,
+   "max_mach": 0.5240170991811399,
+   "burn_time_s": 3.433,
+   "static_margin_t0_cal": 4.016381564609376,
+   "atmosphere": "reanalysis",
+   "t3dof_ms": 12.563100000022587,
+   "t3dof_input_ms": 27.331699999990633,
+   "t_rocketpy_s": 0.30297869999998284
+  },
+  {
+   "id": "V-FLT-03",
+   "name": "Valetudo (Projeto Jupiter, LASC 2019)",
+   "apogee_rocketpy_m": 812.4191908532321,
+   "apogee_3dof_m": 814.3435935169127,
+   "attitude": "pitch",
+   "rel_err": 0.002368731173939391,
+   "apogee_3dof_velocity_m": 812.7899474127364,
+   "rel_err_velocity_attitude": 0.00045636115404285493,
+   "rel_err_airflow_attitude": 0.00045636115404285493,
+   "margin_ours_cal": 2.951130458424489,
+   "cna_ours": 6.4019061498049945,
+   "cp_ours_m": 1.4608275493095055,
+   "max_aoa_burn_deg": 0.32954503079078046,
+   "t3dof_pitch_ms": 51.536300000009305,
+   "t3dof_pitch_worst_ms": 51.877600000011626,
+   "apogee_time_rocketpy_s": 13.958111859157297,
+   "apogee_time_3dof_s": 13.971284225049256,
+   "max_speed_rocketpy_m_s": 123.90942425283022,
+   "max_speed_3dof_m_s": 123.95653815169759,
+   "max_mach": 0.36767470383827827,
+   "burn_time_s": 5.274,
+   "static_margin_t0_cal": 2.9511303332774985,
+   "atmosphere": "standard",
+   "t3dof_ms": 16.036799999994855,
+   "t3dof_input_ms": 2.114500000004682,
+   "t_rocketpy_s": 0.2134093999999891
+  },
+  {
+   "id": "V-FLT-21",
+   "name": "Calisto (RocketPy example rocket)",
+   "apogee_rocketpy_m": 3313.7832229153773,
+   "apogee_3dof_m": 3316.7106025990206,
+   "attitude": "pitch",
+   "rel_err": 0.0008833950463023459,
+   "apogee_3dof_velocity_m": 3301.817356650912,
+   "rel_err_velocity_attitude": -0.003610938151210115,
+   "rel_err_airflow_attitude": -0.004579725762224223,
+   "margin_ours_cal": 2.1939236938148685,
+   "cna_ours": 7.211108369321966,
+   "cp_ours_m": 1.7774264495340997,
+   "max_aoa_burn_deg": 6.5355368615116705,
+   "t3dof_pitch_ms": 55.02660000001924,
+   "t3dof_pitch_worst_ms": 55.6430999999975,
+   "apogee_time_rocketpy_s": 25.91674400805696,
+   "apogee_time_3dof_s": 25.92849846718184,
+   "max_speed_rocketpy_m_s": 285.7923526684214,
+   "max_speed_3dof_m_s": 285.8192967147839,
+   "max_mach": 0.8595230359802444,
+   "burn_time_s": 3.9,
+   "static_margin_t0_cal": 2.19392359405544,
+   "atmosphere": "layered",
+   "t3dof_ms": 17.872699999998076,
+   "t3dof_input_ms": 4.7990999999569794,
+   "t_rocketpy_s": 0.7928781999999615
+  },
+  {
+   "id": "V-FLT-22",
+   "name": "Dart-98 (short burn, supersonic)",
+   "apogee_rocketpy_m": 5294.0019142180345,
+   "apogee_3dof_m": 5276.0795203971475,
+   "attitude": "pitch",
+   "rel_err": -0.0033854150624224484,
+   "apogee_3dof_velocity_m": 5268.57037330062,
+   "rel_err_velocity_attitude": -0.00480384052168795,
+   "rel_err_airflow_attitude": -0.003792218942619375,
+   "margin_ours_cal": 3.1427250623556637,
+   "cna_ours": 13.428771627282162,
+   "cp_ours_m": 1.9764482836925799,
+   "max_aoa_burn_deg": 3.6445162946013374,
+   "t3dof_pitch_ms": 47.90850000000546,
+   "t3dof_pitch_worst_ms": 49.23230000002832,
+   "apogee_time_rocketpy_s": 28.791256896087134,
+   "apogee_time_3dof_s": 28.719102077620878,
+   "max_speed_rocketpy_m_s": 580.2716930557731,
+   "max_speed_3dof_m_s": 580.2063424869822,
+   "max_mach": 1.7129822594813726,
+   "burn_time_s": 1.383,
+   "static_margin_t0_cal": 3.142724962180904,
+   "atmosphere": "layered",
+   "t3dof_ms": 15.185499999972762,
+   "t3dof_input_ms": 4.16250000000673,
+   "t_rocketpy_s": 0.5695996999999693
+  },
+  {
+   "id": "V-FLT-23",
+   "name": "Lazy-75 (long burn, low thrust)",
+   "apogee_rocketpy_m": 6115.049102491037,
+   "apogee_3dof_m": 6127.372281817626,
+   "attitude": "pitch",
+   "rel_err": 0.0020152216474547398,
+   "apogee_3dof_velocity_m": 6125.1552267179,
+   "rel_err_velocity_attitude": 0.0016526644443045453,
+   "rel_err_airflow_attitude": 0.001652664444304694,
+   "margin_ours_cal": 2.2198690116858204,
+   "cna_ours": 11.41808150767728,
+   "cp_ours_m": 1.603150210026466,
+   "max_aoa_burn_deg": 0.1281521423823502,
+   "t3dof_pitch_ms": 118.95889999999554,
+   "t3dof_pitch_worst_ms": 122.36359999997148,
+   "apogee_time_rocketpy_s": 35.59666499726772,
+   "apogee_time_3dof_s": 35.60416990529244,
+   "max_speed_rocketpy_m_s": 365.6372792165935,
+   "max_speed_3dof_m_s": 366.677626084346,
+   "max_mach": 1.1066725428654618,
+   "burn_time_s": 12.501,
+   "static_margin_t0_cal": 2.2198689125137463,
+   "atmosphere": "standard",
+   "t3dof_ms": 36.55250000002752,
+   "t3dof_input_ms": 1.5546000000199456,
+   "t_rocketpy_s": 0.5105490000000259
+  },
+  {
+   "id": "V-FLT-24",
+   "name": "Sustainer-75 (long burn, supersonic)",
+   "apogee_rocketpy_m": 7474.285793339424,
+   "apogee_3dof_m": 7439.9957286147655,
+   "attitude": "pitch",
+   "rel_err": -0.0045877379689194895,
+   "apogee_3dof_velocity_m": 7506.328450398549,
+   "rel_err_velocity_attitude": 0.004287052695747684,
+   "rel_err_airflow_attitude": -0.01810450018268516,
+   "margin_ours_cal": 2.5568047388861386,
+   "cna_ours": 10.009499075837542,
+   "cp_ours_m": 1.7218155228352388,
+   "max_aoa_burn_deg": 3.4287217276739295,
+   "t3dof_pitch_ms": 114.33049999999412,
+   "t3dof_pitch_worst_ms": 122.38680000001523,
+   "apogee_time_rocketpy_s": 35.792957044755646,
+   "apogee_time_3dof_s": 35.693300943263004,
+   "max_speed_rocketpy_m_s": 486.1421195230372,
+   "max_speed_3dof_m_s": 485.0698097903492,
+   "max_mach": 1.4949511949871825,
+   "burn_time_s": 11.5,
+   "static_margin_t0_cal": 2.556804617378646,
+   "atmosphere": "layered",
+   "t3dof_ms": 35.316000000022996,
+   "t3dof_input_ms": 4.46199999998953,
+   "t_rocketpy_s": 0.6823418000000174
+  },
+  {
+   "id": "V-FLT-25",
+   "name": "Sport-102 (subsonic, 2.5 s burn)",
+   "apogee_rocketpy_m": 1631.9313320319663,
+   "apogee_3dof_m": 1629.2805217227296,
+   "attitude": "pitch",
+   "rel_err": -0.0016243393684562087,
+   "apogee_3dof_velocity_m": 1673.3535031663214,
+   "rel_err_velocity_attitude": 0.02538230029739,
+   "rel_err_airflow_attitude": -0.1505483932913523,
+   "margin_ours_cal": 2.696044887686939,
+   "cna_ours": 8.116625692025139,
+   "cp_ours_m": 1.5471909629933118,
+   "max_aoa_burn_deg": 17.01998305568971,
+   "t3dof_pitch_ms": 37.611500000025444,
+   "t3dof_pitch_worst_ms": 37.981999999999516,
+   "apogee_time_rocketpy_s": 18.376279469835623,
+   "apogee_time_3dof_s": 18.358411684679428,
+   "max_speed_rocketpy_m_s": 196.12413726041737,
+   "max_speed_3dof_m_s": 196.08306448293717,
+   "max_mach": 0.5825987869388761,
+   "burn_time_s": 2.5,
+   "static_margin_t0_cal": 2.6960447866728683,
+   "atmosphere": "layered",
+   "t3dof_ms": 12.561799999957657,
+   "t3dof_input_ms": 4.65550000001258,
+   "t_rocketpy_s": 0.2622564000000125
+  },
+  {
+   "id": "V-FLT-26",
+   "name": "Punch-82 (short burn, transonic)",
+   "apogee_rocketpy_m": 3098.814457174357,
+   "apogee_3dof_m": 3083.7281748979813,
+   "attitude": "pitch",
+   "rel_err": -0.004868404509165746,
+   "apogee_3dof_velocity_m": 3083.7281748979813,
+   "rel_err_velocity_attitude": -0.004868404509165746,
+   "rel_err_airflow_attitude": -0.004868404509165746,
+   "margin_ours_cal": 2.3852712469895496,
+   "cna_ours": 7.489722928173775,
+   "cp_ours_m": 1.6654568381115267,
+   "max_aoa_burn_deg": 0.0,
+   "t3dof_pitch_ms": 39.45600000002969,
+   "t3dof_pitch_worst_ms": 42.03090000004295,
+   "apogee_time_rocketpy_s": 23.979311418863244,
+   "apogee_time_3dof_s": 23.911794287492498,
+   "max_speed_rocketpy_m_s": 305.4309087657113,
+   "max_speed_3dof_m_s": 305.3753794811976,
+   "max_mach": 0.8994194664613756,
+   "burn_time_s": 1.18944,
+   "static_margin_t0_cal": 2.385271119352887,
+   "atmosphere": "standard",
+   "t3dof_ms": 13.921700000025794,
+   "t3dof_input_ms": 1.501500000017586,
+   "t_rocketpy_s": 0.31259620000002997
+  },
+  {
+   "id": "V-FLT-27",
+   "name": "Dart-75 MD (high altitude, Mach > 2)",
+   "apogee_rocketpy_m": 11408.451169158381,
+   "apogee_3dof_m": 11347.413215702376,
+   "attitude": "pitch",
+   "rel_err": -0.005350240146621766,
+   "apogee_3dof_velocity_m": 11349.413278262771,
+   "rel_err_velocity_attitude": -0.005174926028102137,
+   "rel_err_airflow_attitude": -0.01246318979390091,
+   "margin_ours_cal": 2.806678455865026,
+   "cna_ours": 11.840353523566467,
+   "cp_ours_m": 1.943270573955652,
+   "max_aoa_burn_deg": 5.832166945644808,
+   "t3dof_pitch_ms": 84.21779999997625,
+   "t3dof_pitch_worst_ms": 87.99940000000106,
+   "apogee_time_rocketpy_s": 40.53133163406608,
+   "apogee_time_3dof_s": 40.38466107450308,
+   "max_speed_rocketpy_m_s": 934.4644721570206,
+   "max_speed_3dof_m_s": 933.6920677330862,
+   "max_mach": 2.8600654368747795,
+   "burn_time_s": 4.371,
+   "static_margin_t0_cal": 2.8066783153091737,
+   "atmosphere": "layered",
+   "t3dof_ms": 25.55419999998776,
+   "t3dof_input_ms": 4.152799999985746,
+   "t_rocketpy_s": 0.6680006999999932
+  }
+ ],
+ "timing": {
+  "case": "V-FLT-21",
+  "n_flights": 100,
+  "one_flight_s": 0.8039648999999827,
+  "one_flight_first_s": 2.1932235999999534,
+  "serial_s": 80.57771250000002,
+  "pools": {
+   "2": {
+    "workers": 2,
+    "workers_started_before_batch": 2,
+    "s": 44.56239470000003,
+    "startup_s": 1.604900100000009,
+    "run_s": 42.76930980000003,
+    "identical": true,
+    "errors": [],
+    "extrapolated_1000_s": 429.2979981000003,
+    "timeout_s": 300.0,
+    "attempt": 1,
+    "speedup": 1.8081997846493643
+   },
+   "4": {
+    "workers": 4,
+    "workers_started_before_batch": 4,
+    "s": 36.50270410000002,
+    "startup_s": 2.349694800000009,
+    "run_s": 33.87255319999997,
+    "identical": true,
+    "errors": [],
+    "extrapolated_1000_s": 341.0752267999997,
+    "timeout_s": 300.0,
+    "attempt": 1,
+    "speedup": 2.207445023230484
+   },
+   "6": {
+    "workers": 6,
+    "workers_started_before_batch": 6,
+    "s": 38.105991500000016,
+    "startup_s": 3.676730500000019,
+    "run_s": 33.99856599999998,
+    "identical": true,
+    "errors": [],
+    "extrapolated_1000_s": 343.66239049999984,
+    "timeout_s": 300.0,
+    "attempt": 1,
+    "speedup": 2.1145680594612
+   },
+   "8": {
+    "workers": 8,
+    "workers_started_before_batch": 8,
+    "s": 39.33796429999995,
+    "startup_s": 4.8567480999999475,
+    "run_s": 33.91601829999996,
+    "identical": true,
+    "errors": [],
+    "extrapolated_1000_s": 344.01693109999957,
+    "timeout_s": 300.0,
+    "attempt": 1,
+    "speedup": 2.0483447461972535
+   }
+  },
+  "extrapolated_1000_s": {
+   "serial": 805.7771250000002,
+   "pool_2": 429.2979981000003,
+   "pool_4": 341.0752267999997,
+   "pool_6": 343.66239049999984,
+   "pool_8": 344.01693109999957
+  },
+  "machine_load": [
+   {
+    "label": "before single flights",
+    "time": "17:23:52",
+    "total_mb": 16379,
+    "free_mb": 13480,
+    "battery_status": null,
+    "top": [
+     {
+      "name": "windowsterminal",
+      "cpu_pct": 1.6
+     },
+     {
+      "name": "windowsazureguestagent",
+      "cpu_pct": 0.4
+     },
+     {
+      "name": "fontdrvhost",
+      "cpu_pct": 0
+     },
+     {
+      "name": "defendersessionhelper",
+      "cpu_pct": 0
+     },
+     {
+      "name": "dwm",
+      "cpu_pct": 0
+     },
+     {
+      "name": "winlogon",
+      "cpu_pct": 0
+     }
+    ],
+    "cpu_load_pct": 0
+   },
+   {
+    "label": "before pool 2",
+    "time": "17:25:20",
+    "total_mb": 16379,
+    "free_mb": 13456,
+    "battery_status": null,
+    "top": [
+     {
+      "name": "windowsterminal",
+      "cpu_pct": 1.6
+     },
+     {
+      "name": "explorer",
+      "cpu_pct": 1.2
+     },
+     {
+      "name": "system",
+      "cpu_pct": 0.4
+     },
+     {
+      "name": "svchost",
+      "cpu_pct": 0.4
+     },
+     {
+      "name": "ctfmon",
+      "cpu_pct": 0.4
+     },
+     {
+      "name": "svchost",
+      "cpu_pct": 0
+     }
+    ],
+    "cpu_load_pct": 4
+   },
+   {
+    "label": "before pool 4",
+    "time": "17:26:08",
+    "total_mb": 16379,
+    "free_mb": 13502,
+    "battery_status": null,
+    "top": [
+     {
+      "name": "windowsterminal",
+      "cpu_pct": 1.9
+     },
+     {
+      "name": "fontdrvhost",
+      "cpu_pct": 0
+     },
+     {
+      "name": "csrss",
+      "cpu_pct": 0
+     },
+     {
+      "name": "winlogon",
+      "cpu_pct": 0
+     },
+     {
+      "name": "svchost",
+      "cpu_pct": 0
+     },
+     {
+      "name": "svchost",
+      "cpu_pct": 0
+     }
+    ],
+    "cpu_load_pct": 3
+   },
+   {
+    "label": "before pool 6",
+    "time": "17:26:47",
+    "total_mb": 16379,
+    "free_mb": 13544,
+    "battery_status": null,
+    "top": [
+     {
+      "name": "windowsterminal",
+      "cpu_pct": 1.9
+     },
+     {
+      "name": "dwm",
+      "cpu_pct": 0
+     },
+     {
+      "name": "winlogon",
+      "cpu_pct": 0
+     },
+     {
+      "name": "fontdrvhost",
+      "cpu_pct": 0
+     },
+     {
+      "name": "svchost",
+      "cpu_pct": 0
+     },
+     {
+      "name": "conhost",
+      "cpu_pct": 0
+     }
+    ],
+    "cpu_load_pct": 4
+   },
+   {
+    "label": "before pool 8",
+    "time": "17:27:28",
+    "total_mb": 16379,
+    "free_mb": 13551,
+    "battery_status": null,
+    "top": [
+     {
+      "name": "windowsterminal",
+      "cpu_pct": 2.3
+     },
+     {
+      "name": "dwm",
+      "cpu_pct": 0
+     },
+     {
+      "name": "winlogon",
+      "cpu_pct": 0
+     },
+     {
+      "name": "fontdrvhost",
+      "cpu_pct": 0
+     },
+     {
+      "name": "svchost",
+      "cpu_pct": 0
+     },
+     {
+      "name": "conhost",
+      "cpu_pct": 0
+     }
+    ],
+    "cpu_load_pct": 1
+   },
+   {
+    "label": "after timing",
+    "time": "17:28:11",
+    "total_mb": 16379,
+    "free_mb": 13573,
+    "battery_status": null,
+    "top": [
+     {
+      "name": "windowsterminal",
+      "cpu_pct": 1.2
+     },
+     {
+      "name": "dwm",
+      "cpu_pct": 0
+     },
+     {
+      "name": "winlogon",
+      "cpu_pct": 0
+     },
+     {
+      "name": "fontdrvhost",
+      "cpu_pct": 0
+     },
+     {
+      "name": "svchost",
+      "cpu_pct": 0
+     },
+     {
+      "name": "conhost",
+      "cpu_pct": 0
+     }
+    ],
+    "cpu_load_pct": 8
+   }
+  ],
+  "dispersions": "mass x N(1, 0.5 %), inclination +N(0, 1 deg), heading +N(0, 3 deg), wind speeds x N(1, 15 %); per-run seed SeedSequence([42, i])",
+  "flight": "full flight to landing, two parachutes, LSODA rtol 1e-6",
+  "pool": "ProcessPoolExecutor, spawn context, workers warmed (RocketPy imported) before timing the batch, one flight per task, watchdog 3 x serial (min 300 s)"
+ },
+ "offline": {
+  "guard_flights": 522,
+  "guard_attempts": 0,
+  "guard_examples": []
+ },
+ "cpu": {
+  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "logical_cpus": 4,
+  "win32_processor": {
+   "Name": "AMD EPYC 7763 64-Core Processor                ",
+   "NumberOfCores": 2,
+   "NumberOfLogicalProcessors": 4,
+   "MaxClockSpeed": 2445
+  }
+ },
+ "ci": {
+  "run_id": "53172552629",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "6ced9145195da19935679e92798870565379719f",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}

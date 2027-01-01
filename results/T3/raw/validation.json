@@ -1,0 +1,284 @@
+{
+ "rows": [
+  {
+   "id": "V-FLT-01",
+   "name": "Bella Lui (EPFL Rocket Team, 2020)",
+   "quantity": "apogee_agl_m",
+   "ours": 460.35082841083215,
+   "notebook_rerun": 460.3783559773317,
+   "published": 460.54,
+   "rel_vs_rerun": -5.97933550570713e-05,
+   "rel_vs_published": -0.0004107603881701264
+  },
+  {
+   "id": "V-FLT-01",
+   "name": "Bella Lui (EPFL Rocket Team, 2020)",
+   "quantity": "max_speed_m_s",
+   "ours": 86.18480155474782,
+   "notebook_rerun": 86.19073464657421,
+   "published": 86.219,
+   "rel_vs_rerun": -6.883677057309171e-05,
+   "rel_vs_published": -0.00039664627578808455
+  },
+  {
+   "id": "V-FLT-01",
+   "name": "Bella Lui (EPFL Rocket Team, 2020)",
+   "quantity": "apogee_time_s",
+   "ours": 10.604667593043454,
+   "notebook_rerun": 10.605000685949003,
+   "published": 10.608,
+   "rel_vs_rerun": -3.140904139598226e-05,
+   "rel_vs_published": -0.0003141409272763026
+  },
+  {
+   "id": "V-FLT-02",
+   "name": "NDRT 2020 (Notre Dame Rocketry Team)",
+   "quantity": "apogee_agl_m",
+   "ours": 1297.4799156742724,
+   "notebook_rerun": 1297.4799156742724,
+   "published": 1293.43,
+   "rel_vs_rerun": 0.0,
+   "rel_vs_published": 0.0031311440698548586
+  },
+  {
+   "id": "V-FLT-02",
+   "name": "NDRT 2020 (Notre Dame Rocketry Team)",
+   "quantity": "max_speed_m_s",
+   "ours": 173.0996620939035,
+   "notebook_rerun": 173.0996620939035,
+   "published": 173.142,
+   "rel_vs_rerun": 0.0,
+   "rel_vs_published": -0.0002445270708233237
+  },
+  {
+   "id": "V-FLT-02",
+   "name": "NDRT 2020 (Notre Dame Rocketry Team)",
+   "quantity": "apogee_time_s",
+   "ours": 16.677800132743958,
+   "notebook_rerun": 16.677800132743958,
+   "published": 16.65,
+   "rel_vs_rerun": 0.0,
+   "rel_vs_published": 0.001669677642279819
+  },
+  {
+   "id": "V-FLT-03",
+   "name": "Valetudo (Projeto Jupiter, LASC 2019)",
+   "quantity": "apogee_agl_m",
+   "ours": 812.4191908532321,
+   "notebook_rerun": 812.6077970153726,
+   "published": 815.26,
+   "rel_vs_rerun": -0.00023209986765237845,
+   "rel_vs_published": -0.003484543761214734
+  },
+  {
+   "id": "V-FLT-03",
+   "name": "Valetudo (Projeto Jupiter, LASC 2019)",
+   "quantity": "max_speed_m_s",
+   "ours": 123.90942425283022,
+   "notebook_rerun": 123.93609929147271,
+   "published": 124.036,
+   "rel_vs_rerun": -0.00021523219461474442,
+   "rel_vs_published": -0.0010204758874018916
+  },
+  {
+   "id": "V-FLT-03",
+   "name": "Valetudo (Projeto Jupiter, LASC 2019)",
+   "quantity": "apogee_time_s",
+   "ours": 13.958111859157297,
+   "notebook_rerun": 13.959438955652889,
+   "published": 13.978,
+   "rel_vs_rerun": -9.506803961160691e-05,
+   "rel_vs_published": -0.001422817344591697
+  }
+ ],
+ "measured": [
+  {
+   "id": "V-FLT-01",
+   "name": "Bella Lui (EPFL Rocket Team, 2020)",
+   "quantity": "apogee_agl_m",
+   "ours": 460.35082841083215,
+   "measured": 458.97,
+   "rel_err": 0.0030085374007715604,
+   "notebook_measured": 458.971,
+   "method": "max of the filtered altimeter altitude (bella_lui_flight_data_filtered.csv, first 573 rows), as in the notebook"
+  },
+  {
+   "id": "V-FLT-01",
+   "name": "Bella Lui (EPFL Rocket Team, 2020)",
+   "quantity": "max_vz_m_s",
+   "ours": null,
+   "measured": 90.0,
+   "notebook_measured": 90.0
+  },
+  {
+   "id": "V-FLT-02",
+   "name": "NDRT 2020 (Notre Dame Rocketry Team)",
+   "quantity": "apogee_agl_m",
+   "ours": 1297.4799156742724,
+   "measured": 1320.29,
+   "rel_err": -0.01727657130306791,
+   "notebook_measured": 1320.2925937214263,
+   "method": "max of altimeter altitude (ndrt_2020_flight_data.csv, ft / 3.281) and of its Savitzky-Golay (51, 3) derivative, as in the notebook; the notebook's notes also give 4,320 ft (1316.74 m) as the reported altitude"
+  },
+  {
+   "id": "V-FLT-02",
+   "name": "NDRT 2020 (Notre Dame Rocketry Team)",
+   "quantity": "max_vz_m_s",
+   "ours": null,
+   "measured": 164.21,
+   "notebook_measured": 164.21334105574078
+  },
+  {
+   "id": "V-FLT-03",
+   "name": "Valetudo (Projeto Jupiter, LASC 2019)",
+   "quantity": "apogee_agl_m",
+   "ours": 812.4191908532321,
+   "measured": 860.0,
+   "rel_err": -0.05532652226368364,
+   "notebook_measured": 860.0,
+   "method": "flight recordings were lost; the team recovered the apogee (860 m AGL) only, as stated in the notebook"
+  }
+ ],
+ "details": [
+  {
+   "id": "V-FLT-01",
+   "ours": {
+    "apogee_asl_m": 867.3508284108322,
+    "apogee_agl_m": 460.35082841083215,
+    "apogee_time_s": 10.604667593043454,
+    "apogee_x_m": -6.721841922902884,
+    "apogee_y_m": -17.0359186388921,
+    "max_speed_m_s": 86.18480155474782,
+    "max_mach": 0.2543239675554102,
+    "rail_exit_time_s": 0.3586591373404578,
+    "rail_exit_speed_m_s": 16.184337737077957,
+    "burnout_time_s": 2.43,
+    "burn_start_time_s": 0.0,
+    "thrust_at_10ms_N": 1112.06,
+    "static_margin_t0_cal": 2.7769661655845366,
+    "total_impulse_Ns": 2070.992004545454,
+    "propellant_mass_kg": 0.8237722431150504,
+    "source_tag": "RocketPy 1.14.0"
+   },
+   "notebook": {
+    "apogee_agl_m": 460.3783559773317,
+    "apogee_time_s": 10.605000685949003,
+    "max_speed_m_s": 86.19073464657421,
+    "max_mach": 0.2543415607868589,
+    "rail_exit_speed_m_s": 16.184337917752984,
+    "static_margin_t0_cal": 2.776966165584537,
+    "measured_apogee_agl_m": 458.971,
+    "measured_max_vz_m_s": 90.0
+   },
+   "published": {
+    "apogee_agl_m": 460.54,
+    "apogee_time_s": 10.608,
+    "max_speed_m_s": 86.219,
+    "max_mach": 0.254,
+    "rail_exit_speed_m_s": 16.184,
+    "static_margin_t0_cal": 2.777
+   },
+   "flight_s": 0.24598960000000147,
+   "notebook_wall_s": 2.142878599999989
+  },
+  {
+   "id": "V-FLT-02",
+   "ours": {
+    "apogee_asl_m": 1503.4799156742724,
+    "apogee_agl_m": 1297.4799156742724,
+    "apogee_time_s": 16.677800132743958,
+    "apogee_x_m": -74.26188238032373,
+    "apogee_y_m": -175.92241742582593,
+    "max_speed_m_s": 173.0996620939035,
+    "max_mach": 0.5240170991811399,
+    "rail_exit_time_s": 0.25332881444435074,
+    "rail_exit_speed_m_s": 13.04389348859387,
+    "burnout_time_s": 3.433,
+    "burn_start_time_s": 0.0,
+    "thrust_at_10ms_N": 50.0,
+    "static_margin_t0_cal": 4.016381564609376,
+    "total_impulse_Ns": 4894.905500000001,
+    "propellant_mass_kg": 2.474998928387409,
+    "source_tag": "RocketPy 1.14.0"
+   },
+   "notebook": {
+    "apogee_agl_m": 1297.4799156742724,
+    "apogee_time_s": 16.677800132743958,
+    "max_speed_m_s": 173.0996620939035,
+    "max_mach": 0.5240170991811399,
+    "rail_exit_speed_m_s": 13.04389348859387,
+    "static_margin_t0_cal": 4.016381564609376,
+    "measured_apogee_agl_m": 1320.2925937214263,
+    "measured_max_vz_m_s": 164.21334105574078
+   },
+   "published": {
+    "apogee_agl_m": 1293.43,
+    "apogee_time_s": 16.65,
+    "max_speed_m_s": 173.142,
+    "max_mach": 0.525,
+    "rail_exit_speed_m_s": 13.044,
+    "static_margin_t0_cal": 4.017
+   },
+   "flight_s": 0.3026931999999931,
+   "notebook_wall_s": 2.2139484999999866
+  },
+  {
+   "id": "V-FLT-03",
+   "ours": {
+    "apogee_asl_m": 1480.419190853232,
+    "apogee_agl_m": 812.4191908532321,
+    "apogee_time_s": 13.958111859157297,
+    "apogee_x_m": 128.67937587543776,
+    "apogee_y_m": 97.71681182980973,
+    "max_speed_m_s": 123.90942425283022,
+    "max_mach": 0.36767470383827827,
+    "rail_exit_time_s": 1.0842960239850403,
+    "rail_exit_speed_m_s": 22.596509819552196,
+    "burnout_time_s": 5.274,
+    "burn_start_time_s": 0.0,
+    "thrust_at_10ms_N": 4.0,
+    "static_margin_t0_cal": 2.9511303332774985,
+    "total_impulse_Ns": 1415.1541000000004,
+    "propellant_mass_kg": 1.408689772020137,
+    "source_tag": "RocketPy 1.14.0"
+   },
+   "notebook": {
+    "apogee_agl_m": 812.6077970153726,
+    "apogee_time_s": 13.959438955652889,
+    "max_speed_m_s": 123.93609929147271,
+    "max_mach": 0.3677557206229293,
+    "rail_exit_speed_m_s": 22.596509819552196,
+    "static_margin_t0_cal": 2.951130333277495,
+    "measured_apogee_agl_m": 860.0,
+    "measured_max_vz_m_s": null
+   },
+   "published": {
+    "apogee_agl_m": 815.26,
+    "apogee_time_s": 13.978,
+    "max_speed_m_s": 124.036,
+    "max_mach": 0.368,
+    "rail_exit_speed_m_s": 22.603,
+    "static_margin_t0_cal": 2.951
+   },
+   "flight_s": 0.21667129999997314,
+   "notebook_wall_s": 2.090344200000004
+  }
+ ],
+ "guard": {
+  "flights": 6,
+  "attempts": 0,
+  "examples": []
+ },
+ "ci": {
+  "run_id": "53172552629",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "6ced9145195da19935679e92798870565379719f",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}

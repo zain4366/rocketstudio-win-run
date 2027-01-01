@@ -1,0 +1,4 @@
+T3_RESULT {"apogee_agl_m": 460.3783559773317, "apogee_time_s": 10.605000685949003, "max_speed_m_s": 86.19073464657421, "max_mach": 0.2543415607868589, "rail_exit_speed_m_s": 16.184337917752984, "static_margin_t0_cal": 2.776966165584537, "measured_apogee_agl_m": 458.971, "measured_max_vz_m_s": 90.0}
+T3_GUARD {"attempts": 0, "examples": []}
+D:\a\_temp\w\venv\Lib\site-packages\rocketpy\environment\environment.py:760: UserWarning: Provided weather mapping does not match dataset variables. Falling back to built-in mapping 'ECMWF_v0'.
+  warnings.warn(
