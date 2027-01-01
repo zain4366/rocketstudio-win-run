@@ -1,0 +1,21 @@
+node: C:\Program Files\nodejs\node.exe; playwright-core: D:\a\_temp\node\node_modules\playwright-core
+== e2e_e2e_T28 ==  (powershell -NoProfile -ExecutionPolicy Bypass -File D:\a\rocketstudio-win-run\rocketstudio-win-run\tools\t6\launch_T6.ps1 -Mode e2e -Port 9333 -Script D:\a\rocketstudio-win-run\rocketstudio-win-run\tools\t28\e2e_T28.cjs -OutDir D:\a\rocketstudio-win-run\rocketstudio-win-run\results\T28 -ExtraArgs --enable-unsafe-webgpu --ignore-gpu-blocklist)
+launch_T6 e2e: app pid 9640, CDP port 9333
+16:37:40 -- switch
+16:37:59 page switch: flowfield/Field 40 then 37 ms, flowfield/Residuals 18 then 61 ms, flowfield/Export 22 then 41 ms
+16:37:59 -- inputs
+16:38:26 -- run
+16:38:57 -- field
+16:39:43 -- residuals
+16:39:49 -- export
+16:39:56 -- processor
+16:40:05 -- windows
+16:40:18 -- contrast
+16:40:24 contrast dark: 330 texts, worst text 5.21 (flowfield/Field: button.seg "Full"), worst line 3.41 (flowfield/Field: button.btn.small "Guide")
+16:40:31 contrast light: 330 texts, worst text 5.17 (flowfield/Field: button.seg "Full"), worst line 3.47 (flowfield/Field: select#cfd-field.text-field "Mach numberStatic pressureDens")
+16:40:37 contrast hc-dark: 330 texts, worst text 8.00 (flowfield/Field: button.seg "Full"), worst line 19.80 (flowfield/Field: button.btn.small "Guide")
+16:40:41 contrast hc-light: 330 texts, worst text 8.23 (flowfield/Field: button.seg "Full"), worst line 21.00 (flowfield/Field: button.btn.small "Guide")
+16:40:41 -- keyboard
+16:40:48 e2e_T28: 106 assertions, 0 failed; features failed: none; 0 console errors, 0 stray words, 0 external requests
+launch_T6 e2e: node exit 0, 13 app processes seen
+run_T6 e2e: done
