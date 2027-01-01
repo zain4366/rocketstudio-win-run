@@ -1,0 +1,12 @@
+== validation ==
+D:\a\_temp\w\venv\Lib\site-packages\rocketpy\environment\environment.py:687: UserWarning: Provided weather mapping does not match dataset variables. Falling back to built-in mapping 'ECMWF_v0'.
+  warnings.warn(
+V-FLT-01 apogee_agl_m    ours   460.5674  rerun   460.5372 (+0.0066 %)  published 460.54 (+0.0059 %)
+V-FLT-01 max_speed_m_s   ours    86.2212  rerun    86.2181 (+0.0036 %)  published 86.219 (+0.0026 %)
+V-FLT-01 apogee_time_s   ours    10.6080  rerun    10.6076 (+0.0035 %)  published 10.608 (-0.0002 %)
+V-FLT-02 apogee_agl_m    ours  1293.3376  rerun  1293.3376 (+0.0000 %)  published 1293.43 (-0.0071 %)
+V-FLT-02 max_speed_m_s   ours   173.1341  rerun   173.1341 (+0.0000 %)  published 173.142 (-0.0046 %)
+V-FLT-02 apogee_time_s   ours    16.6484  rerun    16.6484 (+0.0000 %)  published 16.65 (-0.0094 %)
+V-FLT-03 apogee_agl_m    ours   815.1016  rerun   814.9774 (+0.0152 %)  published 815.26 (-0.0194 %)
+V-FLT-03 max_speed_m_s   ours   124.0248  rerun   124.0205 (+0.0034 %)  published 124.036 (-0.0090 %)
+V-FLT-03 apogee_time_s   ours    13.9777  rerun    13.9769 (+0.0063 %)  published 13.978 (-0.0018 %)
