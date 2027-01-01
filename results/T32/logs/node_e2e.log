@@ -1,0 +1,12 @@
+04:49:19 a -- tour
+04:49:57 a    tour: 37.3 s
+04:49:57 a -- tour_steps
+04:50:31 a    tour_steps: 34.7 s
+04:50:31 a -- evaluate
+04:52:32 a   evaluate: waited 79 s in 10 steps
+04:52:32 a    evaluate: 120.9 s
+04:52:32 a -- layout
+04:52:46 a    layout: 14 s
+04:52:46 a -- windows_contrast
+04:53:39 a    windows_contrast: 53.3 s
+04:53:39 a e2e_T32 a: 39 assertions, 0 failed; features failed: none; 0 console errors, 0 stray words, 0 external requests; 260 s
