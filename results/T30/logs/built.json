@@ -1,0 +1,46 @@
+{
+ "sidecar_bytes": 269103679,
+ "installer_bytes": 85704399,
+ "optimiser_in_build": true,
+ "packages_as_before": true,
+ "added": [],
+ "gone": [],
+ "studies": {
+  "by trying": {
+   "numbers": 31,
+   "difference": 0.0,
+   "at": "",
+   "equal": true
+  },
+  "with gradients": {
+   "numbers": 31,
+   "difference": 0.0,
+   "at": "",
+   "equal": true
+  },
+  "sensitivity": {
+   "numbers": 480,
+   "difference": 0.0,
+   "at": "",
+   "equal": true
+  },
+  "engine": {
+   "numbers": 29,
+   "difference": 0.0,
+   "at": "",
+   "equal": true
+  }
+ },
+ "ci": {
+  "run_id": "53085901597",
+  "run_attempt": "1",
+  "job": "build",
+  "commit": "b93a7658573ec27739778f8efbcb8402508b5e49",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}

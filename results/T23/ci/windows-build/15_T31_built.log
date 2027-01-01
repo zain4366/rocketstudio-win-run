@@ -1,0 +1,6 @@
+replay l1-generic-h {'numbers': 11545, 'difference': 0.0, 'at': '', 'equal': True}
+replay knsb-dual-deploy {'numbers': 17794, 'difference': 0.0, 'at': '', 'equal': True}
+restored {'numbers': 71, 'difference': 0.0, 'at': '', 'equal': True}
+run again {'numbers': 1, 'difference': 0.0, 'at': '', 'equal': True}
+15 page files served, not the repository's: none
+built: sidecar 269 MB, installer 86 MB; replay and Explorer as the source; video writer in the build; packages as before
