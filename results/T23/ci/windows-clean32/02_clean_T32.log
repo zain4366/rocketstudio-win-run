@@ -1,0 +1,15 @@
+installed into %LOCALAPPDATA%\<APP_NAME> in 22.4 s, exit 0, windows shown 0, version in Windows' list 1.0.0
+  l1-generic-h: done, done; 214 values, largest difference 0.0e+0; equal (5.1 s)
+  l2-generic-j: done, done; 218 values, largest difference 0.0e+0; equal (5.3 s)
+  l3-generic-m: done, done; 218 values, largest difference 0.0e+0; equal (5.9 s)
+  knsb-dual-deploy: done, done, done; 325 values, largest difference 0.0e+0; equal (7.3 s)
+  rocketpy-valetudo: done, done; 214 values, largest difference 0.0e+0; equal (4.1 s)
+  hybrid-n2o-htpb-blowdown: done; 199 values, largest difference 0.0e+0; equal (19.8 s)
+  hybrid-gox-htpb-regulated: done; 192 values, largest difference 0.0e+0; equal (4.0 s)
+  three-stage-model: done, done; 224 values, largest difference 0.0e+0; equal (3.8 s)
+  liquid-lox-rp1-pressure-fed: done; 237 values, largest difference 0.0e+0; equal (0.8 s)
+  liquid-lm-ascent-class: done; 236 values, largest difference 0.0e+0; equal (0.8 s)
+first: window asked to close: True, ended by itself: True
+again: window asked to close: True, ended by itself: True
+removed: True; left 0 files and 0 processes; kept for the user: %LOCALAPPDATA%\dev.rocketstudio.desktop, %LOCALAPPDATA%\rocketstudio, %LOCALAPPDATA%\<APP_NAME>\runs.sqlite, %LOCALAPPDATA%\<APP_NAME>\ui_prefs.json
+clean_install: PASS
