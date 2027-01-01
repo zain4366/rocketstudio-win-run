@@ -1,0 +1,323 @@
+{
+ "source": "github-windows-webview2",
+ "code_hash": "d7bc8004d281132eefb27d9b3c92feabaef5d995020d61d1e7f748c1de85882b",
+ "date": "2027-01-01T04:30:34.286Z",
+ "ids": {
+  "UX-F5": [
+   {
+    "name": "the new tabs open within the time (P2 has the numbers)",
+    "ok": true
+   },
+   {
+    "name": "a second of the replay lasts a second at every speed (L5)",
+    "ok": true,
+    "detail": [
+     {
+      "speed": 0.25,
+      "replay_s": 0.4992000000000007,
+      "clock_s": 2.0412999999999886,
+      "frames": 21
+     },
+     {
+      "speed": 0.5,
+      "replay_s": 1.0013499999999984,
+      "clock_s": 2.0207999999999884,
+      "frames": 23
+     },
+     {
+      "speed": 1,
+      "replay_s": 2.0060000000000002,
+      "clock_s": 2.007899999999965,
+      "frames": 23
+     },
+     {
+      "speed": 2,
+      "replay_s": 4.042,
+      "clock_s": 2.0369000000000232,
+      "frames": 24
+     },
+     {
+      "speed": 4,
+      "replay_s": 8.296000000000001,
+      "clock_s": 2.0632000000000117,
+      "frames": 25
+     },
+     {
+      "speed": 8,
+      "replay_s": 16.604,
+      "clock_s": 2.084,
+      "frames": 25
+     }
+    ]
+   },
+   {
+    "name": "30 pictures a second and more (C2)",
+    "ok": false,
+    "detail": {
+     "flow": {
+      "fps": 9.569377990430622,
+      "frames": 25,
+      "seconds": 2.6125,
+      "width": 1634,
+      "height": 671
+     },
+     "replay": {
+      "fps": 6.269592476489028,
+      "frames": 20,
+      "seconds": 3.19,
+      "width": 1666,
+      "height": 937
+     },
+     "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    }
+   },
+   {
+    "name": "a canvas that nobody sees draws nothing, a resting one hardly anything (C3)",
+    "ok": true,
+    "detail": {
+     "replay": {
+      "playing_frames": 12,
+      "hidden_frames": 0,
+      "scrolled_away_frames": 0,
+      "out_of_sight": true,
+      "idle_fps": 0
+     },
+     "burnback": {
+      "playing_frames": 17,
+      "hidden_frames": 0,
+      "scrolled_away_frames": 0,
+      "out_of_sight": true,
+      "idle_fps": 0
+     },
+     "flow": {
+      "playing_frames": 8,
+      "hidden_frames": 0,
+      "scrolled_away_frames": 0,
+      "out_of_sight": true,
+      "idle_fps": 0
+     }
+    }
+   },
+   {
+    "name": "no page shows a bare 'null', 'undefined' or 'NaN'",
+    "ok": true,
+    "detail": []
+   }
+  ],
+  "UX-CF5": [
+   {
+    "name": "30 pictures a second and more (C2)",
+    "ok": false,
+    "detail": {
+     "flow": {
+      "fps": 9.569377990430622,
+      "frames": 25,
+      "seconds": 2.6125,
+      "width": 1634,
+      "height": 671
+     },
+     "replay": {
+      "fps": 6.269592476489028,
+      "frames": 20,
+      "seconds": 3.19,
+      "width": 1666,
+      "height": 937
+     },
+     "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    }
+   },
+   {
+    "name": "a canvas that nobody sees draws nothing, a resting one hardly anything (C3)",
+    "ok": true,
+    "detail": {
+     "replay": {
+      "playing_frames": 12,
+      "hidden_frames": 0,
+      "scrolled_away_frames": 0,
+      "out_of_sight": true,
+      "idle_fps": 0
+     },
+     "burnback": {
+      "playing_frames": 17,
+      "hidden_frames": 0,
+      "scrolled_away_frames": 0,
+      "out_of_sight": true,
+      "idle_fps": 0
+     },
+     "flow": {
+      "playing_frames": 8,
+      "hidden_frames": 0,
+      "scrolled_away_frames": 0,
+      "out_of_sight": true,
+      "idle_fps": 0
+     }
+    }
+   }
+  ]
+ },
+ "features": {},
+ "page_switch": {
+  "explorer/Runs": {
+   "first_ms": 35.59999999997672,
+   "later_ms": [
+    36.5,
+    36.399999999965075,
+    36.699999999953434,
+    36.800000000046566,
+    36,
+    36.5
+   ]
+  },
+  "explorer/Correlogram": {
+   "first_ms": 26.399999999965075,
+   "later_ms": [
+    19.099999999976717,
+    20.599999999976717,
+    52.5,
+    21.899999999965075,
+    18.79999999998836,
+    21.400000000023283
+   ]
+  },
+  "flight/Replay": {
+   "first_ms": 103.70000000001164,
+   "later_ms": [
+    15.299999999988358,
+    29.20000000001164,
+    15.200000000011642,
+    84.39999999996508,
+    17.79999999998836,
+    15.5
+   ]
+  },
+  "solid/Burnback": {
+   "first_ms": 71.40000000002328,
+   "later_ms": [
+    17.099999999976717,
+    15.799999999988358,
+    18.29999999998836,
+    29.899999999965075,
+    18.100000000034925,
+    18.5
+   ]
+  },
+  "flowfield/Field": {
+   "first_ms": 34.40000000002328,
+   "later_ms": [
+    35,
+    36.800000000046566,
+    35.70000000001164,
+    33.70000000001164,
+    34.20000000001164,
+    35.70000000001164
+   ]
+  }
+ },
+ "contrast": {},
+ "keyboard": {
+  "tabs": {}
+ },
+ "screenshots": [],
+ "notes": [],
+ "webview": "Microsoft Edge 158.0.4370.61, Chromium 158.0.8127.108, Microsoft Edge WebView2 158.0.4370.61",
+ "videos": [],
+ "sequences": [],
+ "clock": {
+  "rows": [
+   {
+    "speed": 0.25,
+    "replay_s": 0.4992000000000007,
+    "clock_s": 2.0412999999999886,
+    "frames": 21
+   },
+   {
+    "speed": 0.5,
+    "replay_s": 1.0013499999999984,
+    "clock_s": 2.0207999999999884,
+    "frames": 23
+   },
+   {
+    "speed": 1,
+    "replay_s": 2.0060000000000002,
+    "clock_s": 2.007899999999965,
+    "frames": 23
+   },
+   {
+    "speed": 2,
+    "replay_s": 4.042,
+    "clock_s": 2.0369000000000232,
+    "frames": 24
+   },
+   {
+    "speed": 4,
+    "replay_s": 8.296000000000001,
+    "clock_s": 2.0632000000000117,
+    "frames": 25
+   },
+   {
+    "speed": 8,
+    "replay_s": 16.604,
+    "clock_s": 2.084,
+    "frames": 25
+   }
+  ]
+ },
+ "playback": {
+  "flow": {
+   "fps": 9.569377990430622,
+   "frames": 25,
+   "seconds": 2.6125,
+   "width": 1634,
+   "height": 671
+  },
+  "replay": {
+   "fps": 6.269592476489028,
+   "frames": 20,
+   "seconds": 3.19,
+   "width": 1666,
+   "height": 937
+  },
+  "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+ },
+ "canvases": {
+  "replay": {
+   "playing_frames": 12,
+   "hidden_frames": 0,
+   "scrolled_away_frames": 0,
+   "out_of_sight": true,
+   "idle_fps": 0
+  },
+  "burnback": {
+   "playing_frames": 17,
+   "hidden_frames": 0,
+   "scrolled_away_frames": 0,
+   "out_of_sight": true,
+   "idle_fps": 0
+  },
+  "flow": {
+   "playing_frames": 8,
+   "hidden_frames": 0,
+   "scrolled_away_frames": 0,
+   "out_of_sight": true,
+   "idle_fps": 0
+  }
+ },
+ "stray_words": 0,
+ "strays": [],
+ "all_console_errors": [],
+ "console_errors": 0,
+ "external_requests": 0,
+ "external_urls": [],
+ "ci": {
+  "run_id": "53085901597",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "b93a7658573ec27739778f8efbcb8402508b5e49",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "Intel64 Family 6 Model 207 Stepping 2, GenuineIntel",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}

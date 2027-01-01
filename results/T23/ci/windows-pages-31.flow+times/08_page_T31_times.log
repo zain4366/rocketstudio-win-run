@@ -1,0 +1,18 @@
+node: C:\Program Files\nodejs\node.exe; playwright-core: D:\a\_temp\node\node_modules\playwright-core
+== e2e_e2e_T31 ==  (powershell -NoProfile -ExecutionPolicy Bypass -File D:\a\rocketstudio-win-run\rocketstudio-win-run\tools\t6\launch_T6.ps1 -Mode e2e -Port 9333 -Script D:\a\rocketstudio-win-run\rocketstudio-win-run\tools\t31\e2e_T31.cjs -OutDir D:\a\rocketstudio-win-run\rocketstudio-win-run\results\T31 -ExtraArgs --enable-unsafe-webgpu --ignore-gpu-blocklist)
+launch_T6 e2e: app pid 8832, CDP port 9333
+04:30:35 -- switch
+04:31:21 history: 68 runs
+04:32:25 page switch: explorer/Runs 36 then 37 ms, explorer/Correlogram 26 then 53 ms, flight/Replay 104 then 84 ms, solid/Burnback 71 then 30 ms, flowfield/Field 34 then 37 ms
+04:32:25 -- clock
+04:32:45 clock: 0.25x -2.2 %, 0.5x -0.9 %, 1x -0.1 %, 2x -0.8 %, 4x 0.5 %, 8x -0.4 %
+04:32:45 -- playback
+04:32:58 playback: replay 6 at 1666 x 937, flow 10 at 1634 x 671 (ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C))
+04:32:58   FAILED UX-CF5 UX-F5: 30 pictures a second and more (C2) {"flow":{"fps":9.569377990430622,"frames":25,"seconds":2.6125,"width":1634,"height":671},"replay":{"fps":6.269592476489028,"frames":20,"seconds":3.19,"width":1666,"height":937},"renderer":"ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11)"}
+04:32:58 -- canvases
+04:33:36 canvases: {"replay":{"playing_frames":12,"hidden_frames":0,"scrolled_away_frames":0,"out_of_sight":true,"idle_fps":0},"burnback":{"playing_frames":17,"hidden_frames":0,"scrolled_away_frames":0,"out_of_sight":true,"idle_fps":0},"flow":{"playing_frames":8,"hidden_frames":0,"scrolled_away_frames":0,"out_of_sight":true,"idle_fps":0}}
+04:33:36 e2e_T31: 7 assertions, 2 failed; features failed: none; 0 console errors, 0 stray words, 0 external requests
+04:33:36   failed: UX-F5: 30 pictures a second and more (C2)
+04:33:36   failed: UX-CF5: 30 pictures a second and more (C2)
+launch_T6 e2e: node exit 0, 14 app processes seen
+run_T6 e2e: done
