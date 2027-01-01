@@ -1,0 +1,13 @@
+18:17:14 -- switch
+18:18:10 history: 68 runs
+18:19:14 page switch: explorer/Runs 50 then 61 ms, explorer/Correlogram 21 then 21 ms, flight/Replay 166 then 62 ms, solid/Burnback 82 then 30 ms, flowfield/Field 38 then 36 ms
+18:19:14 -- clock
+18:19:35 clock: 0.25x -2.0 %, 0.5x -1.0 %, 1x 0.1 %, 2x -0.3 %, 4x -0.5 %, 8x -0.4 %
+18:19:35 -- playback
+18:19:47 playback: replay 7 at 1666 x 937, flow 10 at 1634 x 671 (ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C))
+18:19:48   FAILED UX-CF5 UX-F5: 30 pictures a second and more (C2) {"flow":{"fps":10.15113918339707,"frames":27,"seconds":2.6598000000000463,"width":1634,"height":671},"replay":{"fps":6.557991380925709,"frames":21,"seconds":3.2021999999999533,"width":1666,"height":937},"renderer":"ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11)"}
+18:19:48 -- canvases
+18:20:25 canvases: {"replay":{"playing_frames":12,"hidden_frames":0,"scrolled_away_frames":0,"out_of_sight":true,"idle_fps":0},"burnback":{"playing_frames":17,"hidden_frames":0,"scrolled_away_frames":0,"out_of_sight":true,"idle_fps":0},"flow":{"playing_frames":7,"hidden_frames":0,"scrolled_away_frames":0,"out_of_sight":true,"idle_fps":0}}
+18:20:26 e2e_T31: 7 assertions, 2 failed; features failed: none; 0 console errors, 0 stray words, 0 external requests
+18:20:26   failed: UX-F5: 30 pictures a second and more (C2)
+18:20:26   failed: UX-CF5: 30 pictures a second and more (C2)
