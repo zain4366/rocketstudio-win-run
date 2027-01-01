@@ -1,0 +1,165 @@
+{
+ "sidecar_bytes": 269943119,
+ "installer_bytes": 85827846,
+ "added": [
+  "pyserial"
+ ],
+ "gone": [],
+ "serial_network_modules": [],
+ "bench_in_build": true,
+ "ports_listed_in_build": true,
+ "tests": {
+  "packaged": {
+   "text": {
+    "state": "finished",
+    "lines": 1317,
+    "lines_of_the_trace": 1317,
+    "samples": {
+     "accelerometer": 1317,
+     "gyroscope": 1317,
+     "barometer": 659,
+     "gnss": 66
+    },
+    "bytes": 118626,
+    "from_s": -1.0,
+    "until_s": 12.16,
+    "rate_hz": 100.0,
+    "events": [
+     [
+      "apogee",
+      11.156936747,
+      "on_time"
+     ],
+     [
+      "main",
+      11.16,
+      "on_time"
+     ]
+    ]
+   },
+   "mavlink": {
+    "state": "finished",
+    "lines": 1317,
+    "lines_of_the_trace": 1317,
+    "samples": {
+     "accelerometer": 1317,
+     "gyroscope": 1317,
+     "barometer": 659,
+     "gnss": 66
+    },
+    "bytes": 100262,
+    "from_s": -1.0,
+    "until_s": 12.16,
+    "rate_hz": 100.0,
+    "events": [
+     [
+      "apogee",
+      11.156936747,
+      "on_time"
+     ],
+     [
+      "main",
+      11.16,
+      "on_time"
+     ]
+    ]
+   },
+   "ports": {
+    "error": null,
+    "names": [
+     "COM2"
+    ]
+   }
+  },
+  "source": {
+   "text": {
+    "state": "finished",
+    "lines": 1317,
+    "lines_of_the_trace": 1317,
+    "samples": {
+     "accelerometer": 1317,
+     "gyroscope": 1317,
+     "barometer": 659,
+     "gnss": 66
+    },
+    "bytes": 118626,
+    "from_s": -1.0,
+    "until_s": 12.16,
+    "rate_hz": 100.0,
+    "events": [
+     [
+      "apogee",
+      11.156936747,
+      "on_time"
+     ],
+     [
+      "main",
+      11.16,
+      "on_time"
+     ]
+    ]
+   },
+   "mavlink": {
+    "state": "finished",
+    "lines": 1317,
+    "lines_of_the_trace": 1317,
+    "samples": {
+     "accelerometer": 1317,
+     "gyroscope": 1317,
+     "barometer": 659,
+     "gnss": 66
+    },
+    "bytes": 100262,
+    "from_s": -1.0,
+    "until_s": 12.16,
+    "rate_hz": 100.0,
+    "events": [
+     [
+      "apogee",
+      11.156936747,
+      "on_time"
+     ],
+     [
+      "main",
+      11.16,
+      "on_time"
+     ]
+    ]
+   },
+   "ports": {
+    "error": null,
+    "names": [
+     "COM2"
+    ]
+   }
+  }
+ },
+ "serial_modules": [
+  "serial",
+  "serial.serialcli",
+  "serial.serialjava",
+  "serial.serialposix",
+  "serial.serialutil",
+  "serial.serialwin32",
+  "serial.tools",
+  "serial.tools.list_ports",
+  "serial.tools.list_ports_common",
+  "serial.tools.list_ports_linux",
+  "serial.tools.list_ports_osx",
+  "serial.tools.list_ports_posix",
+  "serial.tools.list_ports_windows",
+  "serial.win32"
+ ],
+ "ci": {
+  "run_id": "53089092555",
+  "run_attempt": "1",
+  "job": "build",
+  "commit": "d8e93e928bf3e4dceefcff7f239dede9b85fa675",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 26 Model 2 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}

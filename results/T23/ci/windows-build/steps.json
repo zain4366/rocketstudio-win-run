@@ -1,0 +1,113 @@
+{
+ "source": "github-actions",
+ "run": "53089092555",
+ "commit": "d8e93e928bf3e4dceefcff7f239dede9b85fa675",
+ "job": "build",
+ "system": "Windows-2025Server-10.0.26100-SP0",
+ "cpu": "AMD64 Family 26 Model 2 Stepping 1, AuthenticAMD",
+ "logical_cpus": 4,
+ "steps": [
+  {
+   "name": "venv",
+   "exit": 0,
+   "seconds": 4.1
+  },
+  {
+   "name": "cargo_fetch",
+   "exit": 0,
+   "seconds": 28.9
+  },
+  {
+   "name": "pip",
+   "exit": 0,
+   "seconds": 22.3
+  },
+  {
+   "name": "pip_freeze",
+   "exit": 0,
+   "seconds": 0.3
+  },
+  {
+   "name": "t2_venv",
+   "exit": 0,
+   "seconds": 12.2
+  },
+  {
+   "name": "t2_sidecar",
+   "exit": 0,
+   "seconds": 53.2
+  },
+  {
+   "name": "t2_tauri",
+   "exit": 0,
+   "seconds": 156.2
+  },
+  {
+   "name": "t2_installer",
+   "exit": 0,
+   "seconds": 135.2
+  },
+  {
+   "name": "T18_installer",
+   "exit": 0,
+   "seconds": 0.4
+  },
+  {
+   "name": "T13_bundle",
+   "exit": 0,
+   "seconds": 0.1
+  },
+  {
+   "name": "T30_built",
+   "exit": 0,
+   "seconds": 32.0
+  },
+  {
+   "name": "T30_sizes",
+   "exit": 0,
+   "seconds": 0.2
+  },
+  {
+   "name": "T31_built",
+   "exit": 0,
+   "seconds": 10.2
+  },
+  {
+   "name": "T31_sizes",
+   "exit": 0,
+   "seconds": 0.1
+  },
+  {
+   "name": "T30a_built",
+   "exit": 0,
+   "seconds": 68.5
+  },
+  {
+   "name": "T30a_sizes",
+   "exit": 0,
+   "seconds": 0.1
+  },
+  {
+   "name": "T32_built",
+   "exit": 0,
+   "seconds": 0.8
+  },
+  {
+   "name": "T32_sizes",
+   "exit": 0,
+   "seconds": 0.2
+  }
+ ],
+ "ci": {
+  "run_id": "53089092555",
+  "run_attempt": "1",
+  "job": "build",
+  "commit": "d8e93e928bf3e4dceefcff7f239dede9b85fa675",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 26 Model 2 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
