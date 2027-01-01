@@ -1,59 +1,59 @@
 {
  "source": "github-windows",
- "date": "2026-12-25T04:01:59",
- "code_hash": "24cfae92d5887a4304fe8e30428793700b80408908397f4897870826adffea41",
+ "date": "2027-01-01T15:48:45",
+ "code_hash": "e8dba79c1a7d8698cb03a2e242aae371738f7561e2d547d12e7771bb6e53c61e",
  "rebuilt": {
-  "rocketpy_version": "1.13.0",
+  "rocketpy_version": "1.14.0",
   "rows": [
    {
     "case": "V-FLT-21",
     "name": "Calisto (RocketPy example rocket)",
-    "run_s": 1.1425310000000195,
+    "run_s": 1.5482719999999972,
     "ours": {
-     "apogee_agl_m": 3316.3580099973033,
-     "max_speed_m_s": 285.80752363318567,
-     "apogee_t_s": 25.92489516634631,
+     "apogee_agl_m": 3314.2000528928065,
+     "max_speed_m_s": 285.81585845084476,
+     "apogee_t_s": 25.917449363866524,
      "liftoff_mass_kg": 19.196911961392022,
      "static_margin_t0_cal": 2.193923594055438
     },
     "rocketpy_own": {
-     "apogee_agl_m": 3316.9093146954183,
-     "max_speed_m_s": 285.8414302230007,
-     "apogee_time_s": 25.92774685046612,
+     "apogee_agl_m": 3313.7832229153773,
+     "max_speed_m_s": 285.7923526684214,
+     "apogee_time_s": 25.91674400805696,
      "static_margin_t0_cal": 2.19392359405544
     },
-    "apogee_rel": -0.00016621036205977102,
-    "max_speed_rel": -0.00011862027764342198,
+    "apogee_rel": 0.00012578673660579298,
+    "max_speed_rel": 8.224776556775559e-05,
     "warnings": []
    },
    {
     "case": "V-FLT-01",
     "name": "Bella Lui (EPFL Rocket Team, 2020)",
-    "run_s": 0.45884669999998096,
+    "run_s": 0.58929550000002,
     "ours": {
-     "apogee_agl_m": 460.4745588832194,
-     "max_speed_m_s": 86.21052535557317,
-     "apogee_t_s": 10.606882666515075,
+     "apogee_agl_m": 460.4803789412433,
+     "max_speed_m_s": 86.1994759955371,
+     "apogee_t_s": 10.606087365405978,
      "liftoff_mass_kg": 19.05077224311505,
      "static_margin_t0_cal": 2.7769661655845366
     },
     "rocketpy_own": {
-     "apogee_agl_m": 460.56739512043646,
-     "max_speed_m_s": 86.22122052748217,
-     "apogee_time_s": 10.607982248522193,
+     "apogee_agl_m": 460.35082841083215,
+     "max_speed_m_s": 86.18480155474782,
+     "apogee_time_s": 10.604667593043454,
      "static_margin_t0_cal": 2.7769661655845366
     },
-    "apogee_rel": -0.00020156927780956568,
-    "max_speed_rel": -0.00012404338332927534,
+    "apogee_rel": 0.0002814169594489435,
+    "max_speed_rel": 0.00017026715296153405,
     "warnings": []
    }
   ],
   "measured": {
    "case": "V-FLT-01",
    "measured_m": 458.97,
-   "ours_m": 460.4745588832194,
-   "rocketpy_own_m": 460.56739512043646,
-   "rel": 0.003278120319888833
+   "ours_m": 460.4803789412433,
+   "rocketpy_own_m": 460.35082841083215,
+   "rel": 0.0032908010136682986
   }
  },
  "adapter": {
@@ -137,52 +137,41 @@
    {
     "case": "V-FLT-21",
     "impact_6dof_m": [
-     -281.0713148913376,
-     745.6818626651648
+     -205.56179725754646,
+     844.3661673053651
     ],
     "impact_3dof_m": [
-     -217.0580021256069,
-     799.085412706294
+     -202.7185789972326,
+     840.5543965918597
     ],
-    "distance_6dof_m": 796.8955542368994,
-    "point_error_m": 83.36452104006031,
-    "rel": 0.10461160260818557,
-    "apogee_6dof_m": 3316.3580099973033,
-    "apogee_3dof_m": 3311.6301400298335,
-    "impact_speed_6dof": 204.16359354171365,
-    "impact_speed_3dof": 204.2534538396901,
-    "impact_3dof_ref_m": [
-     -277.792336396857,
-     749.5631336573412
-    ],
-    "rel_ref": 0.0063759187409166895
+    "distance_6dof_m": 869.0281220890981,
+    "point_error_m": 4.755363923835889,
+    "rel": 0.005472048375608655,
+    "apogee_6dof_m": 3314.2000528928065,
+    "apogee_3dof_m": 3309.8728313488373,
+    "impact_speed_6dof": 204.17302762036792,
+    "impact_speed_3dof": 204.20459176073697
    },
    {
     "case": "V-FLT-01",
     "impact_6dof_m": [
-     -18.184984692191897,
-     -40.061765823682826
+     -12.358251873210067,
+     -31.493817307814755
     ],
     "impact_3dof_m": [
-     -16.361706095747433,
-     -38.451184998292035
+     -12.192404671510058,
+     -32.237081861088306
     ],
-    "distance_6dof_m": 43.995894685377806,
-    "point_error_m": 2.432758811590038,
-    "rel": 0.05529513217056077,
-    "apogee_6dof_m": 460.4745588832194,
-    "apogee_3dof_m": 460.4329065476559,
-    "impact_speed_6dof": 89.51268107267377,
-    "impact_speed_3dof": 89.56743354123907,
-    "impact_3dof_ref_m": [
-     -17.686556660023868,
-     -40.50393300166479
-    ],
-    "rel_ref": 0.015144366743105398
+    "distance_6dof_m": 33.83174423495946,
+    "point_error_m": 0.7615428356072003,
+    "rel": 0.0225097124853608,
+    "apogee_6dof_m": 460.4803789412433,
+    "apogee_3dof_m": 460.52551352782143,
+    "impact_speed_6dof": 89.49882760879707,
+    "impact_speed_3dof": 89.53221946325705
    }
   ],
-  "definition": "distance between the impact points / the 6-DOF impact distance from the pad",
-  "diagnostic": "impact_3dof_ref_m: FR-T15-01, our 3-DOF with the burn-phase pitch moments about RocketPy 1.13.0's reference (the CG mirrored through the dry CG); not gated"
+  "definition": "distance between the impact points / the 6-DOF impact distance from the pad"
  },
  "events": {
   "rows": [
@@ -190,17 +179,17 @@
     "event": "apogee",
     "sampling_rate_hz": 100.0,
     "trigger_t_s": 10.21,
-    "expected_t_s": 10.201860389480771,
+    "expected_t_s": 10.202348835539931,
     "lag_s": 1.0,
     "inflated_t_s": 11.21
    },
    {
     "event": "altitude",
     "sampling_rate_hz": 100.0,
-    "deploy_altitude_agl_m": 149.94577306585904,
+    "deploy_altitude_agl_m": 149.94287497197774,
     "set_altitude_agl_m": 150.0,
-    "descent_speed_m_s": 12.146186078349338,
-    "trigger_t_s": 58.43
+    "descent_speed_m_s": 12.14798377988987,
+    "trigger_t_s": 58.54
    },
    {
     "event": "launch",
@@ -222,7 +211,7 @@
     "event": "accelerometer",
     "sampling_rate_hz": 100.0,
     "trigger_t_s": 10.200000000000001,
-    "expected_t_s": 10.196128030866541,
+    "expected_t_s": 10.19677255274272,
     "lag_s": 0.0,
     "inflated_t_s": 10.200000000000001,
     "inclination_flown_deg": 89.5
@@ -235,23 +224,23 @@
    "deploy_times": {
     "none": [
      9.9,
-     58.43
+     58.54
     ],
     "noise_200Pa": [
      9.9,
-     55.6
+     53.800000000000004
     ]
    }
   }
  },
  "failure": {
   "nominal": {
-   "impact_speed_m_s": 5.682246768751791,
-   "landing_t_s": 95.19211646021081,
-   "apogee_agl_m": 736.0454373720639,
+   "impact_speed_m_s": 5.682251174671281,
+   "landing_t_s": 95.2983476973869,
+   "apogee_agl_m": 737.7041542791251,
    "impact_m": [
-    431.8049828344097,
-    128.97895576958814
+    453.17861292437505,
+    129.3967438391531
    ]
   },
   "modes": [
@@ -262,36 +251,36 @@
     "what": "no device opens: the rocket falls ballistically",
     "6dof": {
      "impact_m": [
-      34.16086585643603,
-      83.54732933959059
+      66.97750462416883,
+      82.74706414660305
      ],
-     "distance_m": 90.26140368861672,
-     "bearing_deg": 22.23869099729279,
-     "impact_speed_m_s": 62.47015982250715,
-     "vertical_m_s": 62.267334749279684,
-     "landing_t_s": 26.130950509120424,
-     "apogee_agl_m": 736.0454373720639,
-     "apogee_t_s": 9.897036181009108,
+     "distance_m": 106.45685863561162,
+     "bearing_deg": 38.987557988350915,
+     "impact_speed_m_s": 62.50147653175717,
+     "vertical_m_s": 62.27680202190842,
+     "landing_t_s": 26.24121059837237,
+     "apogee_agl_m": 737.7041542791251,
+     "apogee_t_s": 9.894374370989155,
      "apogee_m": [
-      -36.369688751400865,
-      44.262170480816565
+      -17.43342611193879,
+      44.359674340918794
      ],
      "deployments": [],
-     "run_s": 0.29608840000000214,
+     "run_s": 0.34261710000001244,
      "sampling_rate_hz": 100.0,
      "max_deploy_speed_m_s": null
     },
     "3dof": {
      "impact_m": [
-      51.42680726351305,
-      84.15434601876156
+      68.32379906389033,
+      81.4929215921704
      ],
-     "distance_m": 98.6238838170753,
-     "bearing_deg": 31.429144931886793,
-     "impact_speed_m_s": 62.39012189612171,
-     "vertical_m_s": 62.36872323062454,
-     "landing_t_s": 25.8776343164975,
-     "apogee_agl_m": 737.0436924831904,
+     "distance_m": 106.34490015111442,
+     "bearing_deg": 39.97652367430258,
+     "impact_speed_m_s": 62.383220788851965,
+     "vertical_m_s": 62.356280870970124,
+     "landing_t_s": 26.14354593880785,
+     "apogee_agl_m": 736.9923013122253,
      "notes": []
     }
    },
@@ -302,45 +291,45 @@
     "what": "the main (Main) does not open",
     "6dof": {
      "impact_m": [
-      323.51181832023906,
-      123.07656003624999
+      344.8983229215885,
+      123.4960427662039
      ],
-     "distance_m": 346.1325414104025,
-     "bearing_deg": 69.1712257909441,
-     "impact_speed_m_s": 12.738655902874962,
-     "vertical_m_s": 12.060863297674327,
-     "landing_t_s": 70.8187951199879,
-     "apogee_agl_m": 736.0454373720639,
-     "apogee_t_s": 9.897036181009108,
+     "distance_m": 366.3415424614528,
+     "bearing_deg": 70.29932789172948,
+     "impact_speed_m_s": 12.738704188265213,
+     "vertical_m_s": 12.060979586534806,
+     "landing_t_s": 70.92746640779337,
+     "apogee_agl_m": 737.7041542791251,
+     "apogee_t_s": 9.894374370989155,
      "apogee_m": [
-      -36.369688751400865,
-      44.262170480816565
+      -17.43342611193879,
+      44.359674340918794
      ],
      "deployments": [
       {
-       "id": "583d4a9b-7dbb-4c84-b822-e0194bc47f8f",
+       "id": "b98ff4e1-4610-4c47-8e35-3e8d67e8a38b",
        "name": "Drogue",
        "trigger_t_s": 9.9,
        "inflated_t_s": 9.9,
-       "altitude_agl_m": 736.0453935614933,
-       "speed_m_s": 3.7800857937999877
+       "altitude_agl_m": 737.7040058504907,
+       "speed_m_s": 4.349688318095971
       }
      ],
-     "run_s": 0.1942310999999961,
+     "run_s": 0.2355963999999915,
      "sampling_rate_hz": 100.0,
-     "max_deploy_speed_m_s": 3.7800857937999877
+     "max_deploy_speed_m_s": 4.349688318095971
     },
     "3dof": {
      "impact_m": [
-      342.9498138283321,
-      122.31802161380996
+      342.3100186849323,
+      122.32686566897503
      ],
-     "distance_m": 364.1102487110245,
-     "bearing_deg": 70.37048736940709,
-     "impact_speed_m_s": 12.07801746227317,
-     "vertical_m_s": 12.077535487080558,
-     "landing_t_s": 70.75824878030714,
-     "apogee_agl_m": 737.0436924831904,
+     "distance_m": 363.51067516164386,
+     "bearing_deg": 70.33529747566139,
+     "impact_speed_m_s": 12.078017462273175,
+     "vertical_m_s": 12.077535487080564,
+     "landing_t_s": 70.7533364267103,
+     "apogee_agl_m": 736.9923013122253,
      "notes": []
     }
    },
@@ -351,53 +340,53 @@
     "what": "the main (Main) opens at apogee",
     "6dof": {
      "impact_m": [
-      1042.216638919116,
-      263.16118229138704
+      1064.2995957668315,
+      264.16727090919
      ],
-     "distance_m": 1074.9275930521364,
-     "bearing_deg": 75.82894590085712,
-     "impact_speed_m_s": 5.681497543808288,
-     "vertical_m_s": 4.01911175631915,
-     "landing_t_s": 190.36895826901596,
-     "apogee_agl_m": 736.0454373720639,
-     "apogee_t_s": 9.897036181009108,
+     "distance_m": 1096.5938065523853,
+     "bearing_deg": 76.06045203492916,
+     "impact_speed_m_s": 5.681888798819124,
+     "vertical_m_s": 4.019118971296529,
+     "landing_t_s": 190.72565459225171,
+     "apogee_agl_m": 737.7041542791251,
+     "apogee_t_s": 9.894374370989155,
      "apogee_m": [
-      -36.369688751400865,
-      44.262170480816565
+      -17.43342611193879,
+      44.359674340918794
      ],
      "deployments": [
       {
-       "id": "583d4a9b-7dbb-4c84-b822-e0194bc47f8f",
+       "id": "b98ff4e1-4610-4c47-8e35-3e8d67e8a38b",
        "name": "Drogue",
        "trigger_t_s": 9.9,
        "inflated_t_s": 9.9,
-       "altitude_agl_m": 736.0453935614935,
-       "speed_m_s": 3.7800857937999885
+       "altitude_agl_m": 737.7040058504907,
+       "speed_m_s": 4.3496883180959705
       },
       {
-       "id": "2b0c380c-03f3-471f-9758-acc87537e8de",
+       "id": "5a93eedf-ea31-4b6b-b492-ebaea8cbd282",
        "name": "Main",
        "trigger_t_s": 9.9,
        "inflated_t_s": 9.9,
-       "altitude_agl_m": 736.0453935614935,
-       "speed_m_s": 3.7800857937999885
+       "altitude_agl_m": 737.7040058504907,
+       "speed_m_s": 4.3496883180959705
       }
      ],
-     "run_s": 0.2704928999999936,
+     "run_s": 0.23985919999998373,
      "sampling_rate_hz": 100.0,
-     "max_deploy_speed_m_s": 3.7800857937999885
+     "max_deploy_speed_m_s": 4.3496883180959705
     },
     "3dof": {
      "impact_m": [
-      1118.0497499869666,
-      273.327732106022
+      1117.4324001980308,
+      273.30516025040214
      ],
-     "distance_m": 1150.9749313447883,
-     "bearing_deg": 76.26244144226096,
-     "impact_speed_m_s": 3.818108212306225,
-     "vertical_m_s": 3.818093004133943,
-     "landing_t_s": 199.86229887622557,
-     "apogee_agl_m": 737.0436924831904,
+     "distance_m": 1150.3698881802452,
+     "bearing_deg": 76.2562316323318,
+     "impact_speed_m_s": 3.818108212306244,
+     "vertical_m_s": 3.8180930041339622,
+     "landing_t_s": 199.84833324981201,
+     "apogee_agl_m": 736.9923013122253,
      "notes": []
     }
    },
@@ -409,53 +398,53 @@
     "set_t_s": 0.64805,
     "6dof": {
      "impact_m": [
-      260.27684417485466,
-      59.8327980054384
+      266.6627840535071,
+      59.82611658206427
      ],
-     "distance_m": 267.06553377547834,
-     "bearing_deg": 77.05369105426827,
-     "impact_speed_m_s": 5.895250763091199,
-     "vertical_m_s": 4.312925490845674,
-     "landing_t_s": 64.18250887637349,
-     "apogee_agl_m": 420.31020327326746,
-     "apogee_t_s": 8.362462861011444,
+     "distance_m": 273.2914280113046,
+     "bearing_deg": 77.35500349334721,
+     "impact_speed_m_s": 5.894313070980842,
+     "vertical_m_s": 4.312931361698102,
+     "landing_t_s": 64.1622624185922,
+     "apogee_agl_m": 420.41983303506953,
+     "apogee_t_s": 8.35792597392707,
      "apogee_m": [
-      -10.309933441095643,
-      26.014298651632068
+      -4.627183030753455,
+      25.996235727813385
      ],
      "deployments": [
       {
-       "id": "583d4a9b-7dbb-4c84-b822-e0194bc47f8f",
+       "id": "b98ff4e1-4610-4c47-8e35-3e8d67e8a38b",
        "name": "Drogue",
-       "trigger_t_s": 8.370000000000001,
-       "inflated_t_s": 8.370000000000001,
-       "altitude_agl_m": 420.30993975940703,
-       "speed_m_s": 2.92921088310667
+       "trigger_t_s": 8.36,
+       "inflated_t_s": 8.36,
+       "altitude_agl_m": 420.41981284874134,
+       "speed_m_s": 3.1831405604499783
       },
       {
-       "id": "2b0c380c-03f3-471f-9758-acc87537e8de",
+       "id": "5a93eedf-ea31-4b6b-b492-ebaea8cbd282",
        "name": "Main",
        "trigger_t_s": 29.96,
        "inflated_t_s": 29.96,
-       "altitude_agl_m": 149.96889270735053,
-       "speed_m_s": 13.997772835659475
+       "altitude_agl_m": 149.8933493741914,
+       "speed_m_s": 13.999364583956577
       }
      ],
-     "run_s": 0.16681669999999826,
+     "run_s": 0.24659669999999778,
      "sampling_rate_hz": 100.0,
-     "max_deploy_speed_m_s": 13.997772835659475
+     "max_deploy_speed_m_s": 13.999364583956577
     },
     "3dof": {
      "impact_m": [
-      271.9121113316293,
-      59.67390359643938
+      271.46698280484964,
+      59.69689232288786
      ],
-     "distance_m": 278.38313716757614,
-     "bearing_deg": 77.62208178240247,
+     "distance_m": 277.953308500149,
+     "bearing_deg": 77.59778436965584,
      "impact_speed_m_s": 4.097218979387477,
      "vertical_m_s": 4.097200185858705,
-     "landing_t_s": 66.0202455297083,
-     "apogee_agl_m": 419.8098148626632,
+     "landing_t_s": 66.01707813142878,
+     "apogee_agl_m": 419.7775018765959,
      "notes": []
     }
    },
@@ -467,55 +456,55 @@
     "set_t_s": 1.2961,
     "6dof": {
      "impact_m": [
-      201.8991655736305,
-      22.283339523535336
+      205.75959043191446,
+      22.339302199409705
      ],
-     "distance_m": 203.1251345344771,
-     "bearing_deg": 83.70183244842414,
-     "impact_speed_m_s": 5.681429956218347,
-     "vertical_m_s": 4.019111472682585,
-     "landing_t_s": 47.75722959658709,
-     "apogee_agl_m": 182.08701433472513,
-     "apogee_t_s": 2.2272547041413255,
+     "distance_m": 206.9687258439442,
+     "bearing_deg": 83.80367201877891,
+     "impact_speed_m_s": 5.682158617641391,
+     "vertical_m_s": 4.019119736641744,
+     "landing_t_s": 47.81904596294083,
+     "apogee_agl_m": 182.35076481574964,
+     "apogee_t_s": 2.2288496260166557,
      "apogee_m": [
-      -7.125179963656713,
-      7.282053733551956
+      -3.6503031196011886,
+      7.296515924472079
      ],
      "deployments": [
       {
-       "id": "583d4a9b-7dbb-4c84-b822-e0194bc47f8f",
+       "id": "b98ff4e1-4610-4c47-8e35-3e8d67e8a38b",
        "name": "Drogue",
        "trigger_t_s": 1.3,
        "inflated_t_s": 1.3,
-       "altitude_agl_m": 172.15343915805516,
-       "speed_m_s": 248.09465951453404
+       "altitude_agl_m": 172.3946259579349,
+       "speed_m_s": 248.10636550873195
       },
       {
-       "id": "2b0c380c-03f3-471f-9758-acc87537e8de",
+       "id": "5a93eedf-ea31-4b6b-b492-ebaea8cbd282",
        "name": "Main",
        "trigger_t_s": 1.3,
        "inflated_t_s": 1.3,
-       "altitude_agl_m": 172.15343915805516,
-       "speed_m_s": 248.09465951453404
+       "altitude_agl_m": 172.3946259579349,
+       "speed_m_s": 248.10636550873195
       }
      ],
-     "run_s": 0.14051249999999982,
+     "run_s": 0.1532871,
      "sampling_rate_hz": 100.0,
      "deploy_t_s": 1.3,
      "set_t_s": 1.2961,
-     "max_deploy_speed_m_s": 248.09465951453404
+     "max_deploy_speed_m_s": 248.10636550873195
     },
     "3dof": {
      "impact_m": [
-      1118.0497499869666,
-      273.327732106022
+      1117.4324001980308,
+      273.30516025040214
      ],
-     "distance_m": 1150.9749313447883,
-     "bearing_deg": 76.26244144226096,
-     "impact_speed_m_s": 3.818108212306225,
-     "vertical_m_s": 3.818093004133943,
-     "landing_t_s": 199.86229887622557,
-     "apogee_agl_m": 737.0436924831904,
+     "distance_m": 1150.3698881802452,
+     "bearing_deg": 76.2562316323318,
+     "impact_speed_m_s": 3.818108212306244,
+     "vertical_m_s": 3.8180930041339622,
+     "landing_t_s": 199.84833324981201,
+     "apogee_agl_m": 736.9923013122253,
      "notes": [
       "Drogue opens during the ascent (t = 1.30 s): the 3-DOF opens it at apogee",
       "Main opens during the ascent (t = 1.30 s): the 3-DOF opens it at apogee"
@@ -534,29 +523,29 @@
   "rows": [
    {
     "source": "site",
-    "ceiling_m": 686.0454373720639,
-    "apogee_m": 736.0454373720639,
+    "ceiling_m": 687.7041542791251,
+    "apogee_m": 737.7041542791251,
     "verdict": "warn",
     "flight_status": "solved"
    },
    {
     "source": "site",
-    "ceiling_m": 786.0454373720639,
-    "apogee_m": 736.0454373720639,
+    "ceiling_m": 787.7041542791251,
+    "apogee_m": 737.7041542791251,
     "verdict": "pass",
     "flight_status": "solved"
    },
    {
     "source": "limit",
-    "ceiling_m": 686.0454373720639,
-    "apogee_m": 736.0454373720639,
+    "ceiling_m": 687.7041542791251,
+    "apogee_m": 737.7041542791251,
     "verdict": "warn",
     "flight_status": "solved"
    },
    {
     "source": "limit",
-    "ceiling_m": 786.0454373720639,
-    "apogee_m": 736.0454373720639,
+    "ceiling_m": 787.7041542791251,
+    "apogee_m": 737.7041542791251,
     "verdict": "pass",
     "flight_status": "solved"
    }
@@ -568,57 +557,57 @@
   "kinds": {
    "mach": {
     "raised": true,
-    "t_s": 0.4952775712100715,
-    "flight_time_s": 95.19211646021081,
+    "t_s": 0.4983260785520769,
+    "flight_time_s": 95.2983476973869,
     "on_plot": true,
     "message": "above Mach 0.3 at t = 0.50 s (transonic: drag and stability are estimates)"
    },
    "deploy_under_thrust": {
     "raised": true,
     "t_s": 0.5,
-    "flight_time_s": 9.98955758663292,
+    "flight_time_s": 9.99834378571912,
     "on_plot": true,
     "message": "Main triggers at t = 0.50 s while the motor still burns (burnout 1.30 s)"
    },
    "high_alpha": {
     "raised": true,
-    "t_s": 2.627582555203837,
-    "flight_time_s": 94.21049621444439,
+    "t_s": 2.6269385892961457,
+    "flight_time_s": 94.26326499201201,
     "on_plot": true,
-    "message": "angle of attack 10.6 deg above 10 deg at t = 2.63 s (Barrowman assumes small angles)"
+    "message": "angle of attack 10.7 deg above 10 deg at t = 2.63 s (Barrowman assumes small angles)"
    },
    "recovery_speed": {
     "raised": true,
-    "t_s": 58.43,
-    "flight_time_s": 95.19211646021081,
+    "t_s": 58.54,
+    "flight_time_s": 95.2983476973869,
     "on_plot": true,
     "message": "Main opens at 13 m/s, above 5 m/s (zippering and opening-load risk)"
    },
    "rail_exit": {
     "raised": true,
-    "t_s": 0.14643245741234293,
-    "flight_time_s": 95.19211646021081,
+    "t_s": 0.14641732581463665,
+    "flight_time_s": 95.2983476973869,
     "on_plot": true,
     "message": "rail-exit speed 28.0 m/s below 80 m/s"
    },
    "stability": {
     "raised": true,
-    "t_s": 0.14643245741234293,
-    "flight_time_s": 95.19211646021081,
+    "t_s": 0.14641732581463665,
+    "flight_time_s": 95.2983476973869,
     "on_plot": true,
     "message": "stability margin 1.36 cal below 3.5 cal at t = 0.15 s"
    },
    "ceiling": {
     "raised": true,
-    "t_s": 9.897036181009108,
-    "flight_time_s": 95.19211646021081,
+    "t_s": 9.894374370989155,
+    "flight_time_s": 95.2983476973869,
     "on_plot": true,
-    "message": "apogee 736 m is above the site ceiling 50 m"
+    "message": "apogee 738 m is above the site ceiling 50 m"
    }
   },
   "benign_unearned": [],
   "benign_case": "T14 dual rocket, wind 2-3 m/s, rail 2 m at 88 deg",
-  "benign_max_alpha_deg": 149.36110975996928
+  "benign_max_alpha_deg": 153.18438292872995
  },
  "variables": {
   "categories": [
@@ -638,7 +627,7 @@
   "all_have_unit_and_category": true,
   "missing": [],
   "series_lengths_ok": true,
-  "points": 401,
+  "points": 428,
   "presets": {
    "altitude": {
     "unknown": []
@@ -806,7 +795,7 @@
    "motor_library",
    "recovery"
   ],
-  "pipeline_s": 0.4745709999999974
+  "pipeline_s": 0.6575569999999971
  },
  "byte_identity": {
   "files": 6,
@@ -815,30 +804,30 @@
   "flight_reset_identical": true
  },
  "network": {
-  "flights": 39,
+  "flights": 35,
   "attempts": 0,
   "examples": []
  },
  "errors": {},
  "timing_s": {
-  "rebuilt": 2.497,
-  "margin": 1.887,
-  "ballistic": 5.506,
-  "events": 2.96,
-  "failure": 2.325,
-  "ceiling": 0.485,
-  "warnings": 1.817,
-  "variables": 0.006,
-  "environment": 0.472,
-  "stale": 0.552,
-  "carry": 0.478,
-  "byte_identity": 0.011
+  "rebuilt": 3.234,
+  "margin": 2.34,
+  "ballistic": 3.398,
+  "events": 3.668,
+  "failure": 2.888,
+  "ceiling": 0.678,
+  "warnings": 2.269,
+  "variables": 0.007,
+  "environment": 0.61,
+  "stale": 0.63,
+  "carry": 0.662,
+  "byte_identity": 0.013
  },
  "ci": {
-  "run_id": "51721134318",
+  "run_id": "53161085753",
   "run_attempt": "1",
   "job": "measure",
-  "commit": "1794e1d097a6f49abc3966c1401af4e7e4af9e4e",
+  "commit": "f5bf85c6404e860f39c269ec3d35173d9b56880f",
   "image": "win25-vs2026",
   "image_version": "20261213.340.1",
   "os": "Windows-2025Server-10.0.26100-SP0",

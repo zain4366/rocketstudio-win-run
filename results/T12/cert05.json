@@ -1,7 +1,7 @@
 {
  "source": "github-windows",
- "date": "2026-12-25T04:05:05",
- "code_hash": "4c71782dc08bf335d407f76f4a8de5f63d1ec2b7a728f091041f7eab65d45f16",
+ "date": "2027-01-01T15:51:42",
+ "code_hash": "9dd921fcd3720ce2f539665129bd266e5f537f20e4f6c164c9d8d6d3be4413a5",
  "rows": [
   {
    "file": "3D printable nose cone and fins.ork",
@@ -871,10 +871,10 @@
    "or_cna": 26.296048465772333,
    "ours_ref_m": 0.034036000000000004,
    "or_ref_m": 0.034036000000000004,
-   "ours_margin_cal": 2.836431504656765,
+   "ours_margin_cal": 2.8280173160522084,
    "or_margin_cal": 2.8230133251838456,
-   "margin_diff_cal": 0.013418179472919345,
-   "ours_cg_m": 0.570509078057527,
+   "margin_diff_cal": 0.005003990868362784,
+   "ours_cg_m": 0.5707954633808717,
    "length_m": 0.8059549999999998
   },
   {
@@ -890,10 +890,10 @@
    "or_cna": 26.296048465772333,
    "ours_ref_m": 0.034036000000000004,
    "or_ref_m": 0.034036000000000004,
-   "ours_margin_cal": 3.656533413776771,
+   "ours_margin_cal": 3.645520158049031,
    "or_margin_cal": 3.640509529656837,
-   "margin_diff_cal": 0.016023884119934273,
-   "ours_cg_m": 0.5425960894787185,
+   "margin_diff_cal": 0.0050106283921942385,
+   "ours_cg_m": 0.5429709366506679,
    "length_m": 0.8059549999999998
   },
   {
@@ -909,10 +909,10 @@
    "or_cna": 26.296048465772333,
    "ours_ref_m": 0.034036000000000004,
    "or_ref_m": 0.034036000000000004,
-   "ours_margin_cal": 4.7758993019922125,
+   "ours_margin_cal": 4.760715726828176,
    "or_margin_cal": 4.755696489170565,
-   "margin_diff_cal": 0.020202812821647598,
-   "ours_cg_m": 0.5044973521074178,
+   "margin_diff_cal": 0.005019237657610809,
+   "ours_cg_m": 0.5050141402717009,
    "length_m": 0.8059549999999998
   },
   {
@@ -928,10 +928,10 @@
    "or_cna": 26.296048465772333,
    "ours_ref_m": 0.034036000000000004,
    "or_ref_m": 0.034036000000000004,
-   "ours_margin_cal": 3.8148574874117718,
+   "ours_margin_cal": 3.802347808595042,
    "or_margin_cal": 3.7973297177668077,
-   "margin_diff_cal": 0.017527769644964053,
-   "ours_cg_m": 0.5372073713084776,
+   "margin_diff_cal": 0.005018090828234456,
+   "ours_cg_m": 0.5376331507366838,
    "length_m": 0.8059549999999998
   },
   {
@@ -2073,12 +2073,12 @@
    "config": "487170d2-211b-49a5-b58b-9c222d926522",
    "config_name": "[2800CC172L-L540-P]",
    "mach": 0.3,
-   "ours_cd": 0.5672818733431845,
+   "ours_cd": 0.5645828530859834,
    "or_cd": 0.5651257462686278,
-   "cd_rel": 0.003815304980870231,
+   "cd_rel": -0.0009606590855732719,
    "ours": {
     "friction_cd": 0.3644977742885048,
-    "pressure_cd": 0.07108409905467963,
+    "pressure_cd": 0.06838507879747864,
     "base_cd": 0.13169999999999998,
     "reynolds": 18494736.152372923
    },
@@ -2093,12 +2093,12 @@
    "config": "487170d2-211b-49a5-b58b-9c222d926522",
    "config_name": "[2800CC172L-L540-P]",
    "mach": 0.3,
-   "ours_cd": 0.5672818733431845,
+   "ours_cd": 0.5645828530859834,
    "or_cd": 0.5651252862630655,
-   "cd_rel": 0.0038161220751235687,
+   "cd_rel": -0.0009598458789004218,
    "ours": {
     "friction_cd": 0.3644977742885048,
-    "pressure_cd": 0.07108409905467963,
+    "pressure_cd": 0.06838507879747864,
     "base_cd": 0.13169999999999998,
     "reynolds": 18494736.152372923
    },
@@ -2231,10 +2231,10 @@
  ],
  "conditions": "Mach 0.3, alpha 0 (OpenRocket's CP defaults); margin with OpenRocket's motor masses and CGs as data; Cd in OpenRocket's atmosphere",
  "ci": {
-  "run_id": "51721134318",
+  "run_id": "53161085753",
   "run_attempt": "1",
   "job": "measure",
-  "commit": "1794e1d097a6f49abc3966c1401af4e7e4af9e4e",
+  "commit": "f5bf85c6404e860f39c269ec3d35173d9b56880f",
   "image": "win25-vs2026",
   "image_version": "20261213.340.1",
   "os": "Windows-2025Server-10.0.26100-SP0",

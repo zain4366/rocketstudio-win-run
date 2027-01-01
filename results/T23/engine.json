@@ -1,13 +1,13 @@
 {
  "source": "github-windows",
- "code_hash": "1d1a6861be1f9a24d9993ec9329c7c3bbf63a492a1146713284364832ec23b8a",
- "date": "2026-12-25T04:04:22",
+ "code_hash": "df1685c8e59e19c98eee4a11335996e0cb5ccadba5fd54ed67fbaf7d0256d314",
+ "date": "2027-01-01T15:50:47",
  "airbrakes": {
   "case": "V-FLT-30",
-  "apogee_agl_m": 3013.4282127548704,
+  "apogee_agl_m": 3011.8466994069986,
   "published_m": 3013.504,
   "tolerance_rel": 0.01,
-  "apogee_shut_m": 3320.375005391258,
+  "apogee_shut_m": 3318.4955207536896,
   "max_deployment": 1.0,
   "burnout_time_s": 3.9
  },
@@ -24,7 +24,7 @@
     "max_deployment": 0.6,
     "max_step": 0.10000000000000003,
     "step_limit": 0.1,
-    "apogee_m": 604.9121150243311,
+    "apogee_m": 606.1776112059306,
     "target_m": null
    },
    {
@@ -37,7 +37,7 @@
     "max_deployment": 1.0,
     "max_step": 0.10000000000000003,
     "step_limit": 0.1,
-    "apogee_m": 600.1221243472595,
+    "apogee_m": 600.0832980991531,
     "target_m": 600.0
    },
    {
@@ -50,7 +50,7 @@
     "max_deployment": 0.30000000000000004,
     "max_step": 0.10000000000000003,
     "step_limit": 0.1,
-    "apogee_m": 624.5804881505583,
+    "apogee_m": 624.6693184763839,
     "target_m": null
    }
   ]
@@ -66,12 +66,12 @@
     "quantities": [
      {
       "name": "apogee",
-      "ours": 25827.129124436575,
+      "ours": 25830.034665729094,
       "exact": 25830.020028397736
      },
      {
       "name": "burnout_speed_last",
-      "ours": 704.9401718066937,
+      "ours": 704.9803137709843,
       "exact": 704.9603538486332
      }
     ]
@@ -104,12 +104,12 @@
     "quantities": [
      {
       "name": "apogee",
-      "ours": 40193.36157137516,
+      "ours": 40198.0197940615,
       "exact": 40198.47464027621
      },
      {
       "name": "burnout_speed_last",
-      "ours": 878.3356703609363,
+      "ours": 878.3917810561401,
       "exact": 878.3689252002499
      }
     ]
@@ -143,12 +143,12 @@
     "quantities": [
      {
       "name": "apogee",
-      "ours": 25407.54303248771,
+      "ours": 25411.088709642132,
       "exact": 25410.430320818723
      },
      {
       "name": "burnout_speed_last",
-      "ours": 695.1316208812159,
+      "ours": 695.1768947472237,
       "exact": 695.1537038486332
      }
     ]
@@ -182,12 +182,12 @@
     "quantities": [
      {
       "name": "apogee",
-      "ours": 35283.28344996779,
+      "ours": 35287.57369370717,
       "exact": 35287.91596433845
      },
      {
       "name": "burnout_speed_last",
-      "ours": 821.6429173835044,
+      "ours": 821.687884788689,
       "exact": 821.6686256353836
      }
     ]
@@ -219,8 +219,8 @@
     "id": "three_stage: First",
     "mass_before_kg": 0.35706647219643195,
     "mass_after_kg": 0.35706647219643195,
-    "position_jump_m": 0.0,
-    "velocity_jump_m_s": 0.0,
+    "position_jump_m": 1.1368683772161603e-13,
+    "velocity_jump_m_s": 1.7763568394002505e-15,
     "t_separation_s": 0.8,
     "t_upper_ignition_s": 0.8
    },
@@ -228,8 +228,8 @@
     "id": "three_stage: Middle",
     "mass_before_kg": 0.20855337630783163,
     "mass_after_kg": 0.20855337630783163,
-    "position_jump_m": 3.552713678800501e-15,
-    "velocity_jump_m_s": 5.684341886080802e-14,
+    "position_jump_m": 0.0,
+    "velocity_jump_m_s": 0.0,
     "t_separation_s": 1.6,
     "t_upper_ignition_s": 1.6
    },
@@ -237,8 +237,8 @@
     "id": "coast_then_air_start: Lower",
     "mass_before_kg": 0.23240910233568157,
     "mass_after_kg": 0.23240910233668155,
-    "position_jump_m": 0.0,
-    "velocity_jump_m_s": 8.881784197001252e-16,
+    "position_jump_m": 2.842170943040401e-14,
+    "velocity_jump_m_s": 0.0,
     "t_separation_s": 1.0,
     "t_upper_ignition_s": 1.7
    }
@@ -248,7 +248,7 @@
     "id": "two_boosters: Boosters",
     "mass_before_kg": 0.2872505484033221,
     "mass_after_kg": 0.2872505484033221,
-    "position_jump_m": 8.881784197001252e-16,
+    "position_jump_m": 0.0,
     "velocity_jump_m_s": 0.0,
     "t_separation_s": 0.8,
     "t_upper_ignition_s": null
@@ -264,19 +264,19 @@
    {
     "id": "three_stage: Middle",
     "end_height_m": 0.0,
-    "points": 300,
+    "points": 301,
     "how": "tumbling"
    },
    {
     "id": "coast_then_air_start: Lower",
-    "end_height_m": -3.885780586188048e-16,
+    "end_height_m": -1.27675647831893e-15,
     "points": 183,
     "how": "tumbling"
    },
    {
     "id": "two_boosters: Boosters",
-    "end_height_m": -1.9984014443252818e-15,
-    "points": 169,
+    "end_height_m": -5.551115123125783e-17,
+    "points": 170,
     "how": "tumbling"
    }
   ]
@@ -289,29 +289,29 @@
   "rows": [
    {
     "name": "[A8-5; B6-0; B6-0]",
-    "ours_m": 252.90756496445795,
+    "ours_m": 253.4102789853281,
     "openrocket_m": 268.8180143588435,
-    "ours_max_speed_m_s": 76.69668745040632,
+    "ours_max_speed_m_s": 76.68331294419362,
     "openrocket_max_speed_m_s": 78.26962913333327,
-    "ours_apogee_t_s": 7.5712932497359615,
+    "ours_apogee_t_s": 7.577336546807968,
     "openrocket_apogee_t_s": 7.642906714077862
    },
    {
     "name": "[C6-5; B6-0; B6-0]",
-    "ours_m": 458.71238599023883,
+    "ours_m": 460.27120511334533,
     "openrocket_m": 476.45702651268067,
-    "ours_max_speed_m_s": 120.23619316284736,
+    "ours_max_speed_m_s": 120.21518338420567,
     "openrocket_max_speed_m_s": 119.70696643513524,
-    "ours_apogee_t_s": 9.02701091173159,
+    "ours_apogee_t_s": 9.034593787797395,
     "openrocket_apogee_t_s": 8.981529932961145
    },
    {
     "name": "[C6-7; C6-0; C6-0]",
-    "ours_m": 609.1955423886008,
+    "ours_m": 615.5477845206877,
     "openrocket_m": 643.3081550942557,
-    "ours_max_speed_m_s": 131.50953667896047,
+    "ours_max_speed_m_s": 131.46589015171506,
     "openrocket_max_speed_m_s": 129.79724801683676,
-    "ours_apogee_t_s": 11.634281271145355,
+    "ours_apogee_t_s": 11.68806804808555,
     "openrocket_apogee_t_s": 11.943387331432177
    }
   ]
@@ -322,49 +322,49 @@
    {
     "id": "dual_deploy",
     "engine": "6dof",
-    "now": "1c9676b629c67f9f1af5485a17e64d19e83c06d16c5fb3415dfd882f4ce883bd",
-    "before": "1c9676b629c67f9f1af5485a17e64d19e83c06d16c5fb3415dfd882f4ce883bd"
+    "now": "adbe6aaf19a4f4d9422a11d8a14351d5f8a9a9df3eb60d4e15d33bdd77319d34",
+    "before": "af889428ebab346e598692d556b0cd1a87e51353a4064f444e6a4e0eff2b9ef8"
    },
    {
     "id": "constant_drag",
     "engine": "6dof",
-    "now": "3e5337c51067af0482bc64b71125396ba52911333df14bd9576a85a8c5357377",
-    "before": "3e5337c51067af0482bc64b71125396ba52911333df14bd9576a85a8c5357377"
+    "now": "69cb9ed538ead54826541bee1332668f640c1f3a30ef7632e5ec418332216611",
+    "before": "69cb9ed538ead54826541bee1332668f640c1f3a30ef7632e5ec418332216611"
    },
    {
     "id": "l1-generic-h",
     "engine": "6dof",
-    "now": "b573c56322f8e47367700822ee98ed14c05cd43b62e9dbb7b8f95c08ad59bbbb",
-    "before": "b573c56322f8e47367700822ee98ed14c05cd43b62e9dbb7b8f95c08ad59bbbb"
+    "now": "eb0bd8cdb5f95ad124def031dbba5fdd1b61de97e741d550ba2754466237c5ed",
+    "before": "eb0bd8cdb5f95ad124def031dbba5fdd1b61de97e741d550ba2754466237c5ed"
    },
    {
     "id": "l2-generic-j",
     "engine": "6dof",
-    "now": "b49f5b9bf7baaf759610349ca6b3c23d3adaea49a4b0df1ab454b8c45d27477d",
-    "before": "b49f5b9bf7baaf759610349ca6b3c23d3adaea49a4b0df1ab454b8c45d27477d"
+    "now": "080d665e782072844935eff04db1018df8d20c6a6b0946a27ca1f5a4c0359874",
+    "before": "080d665e782072844935eff04db1018df8d20c6a6b0946a27ca1f5a4c0359874"
    },
    {
     "id": "dual_deploy",
     "engine": "3dof",
-    "now": "548090cfa4a6bab00ef757b2dc2cb4de8ad66a379aaed0d5d6dc037d9ea0ec08",
+    "now": "4010b6e769c95816629d91dab1338b5789aa3d4c0196bbedb2b724d068fc419f",
     "before": "548090cfa4a6bab00ef757b2dc2cb4de8ad66a379aaed0d5d6dc037d9ea0ec08"
    },
    {
     "id": "constant_drag",
     "engine": "3dof",
-    "now": "2874750443db0b018c4a90c7b8ef9356764ccc9ecdf5722be6611537e091157f",
+    "now": "dedf9e90f099fa705a1c43b37dcea7f96233c1fcf8b8be696715278249af5140",
     "before": "2874750443db0b018c4a90c7b8ef9356764ccc9ecdf5722be6611537e091157f"
    },
    {
     "id": "l1-generic-h",
     "engine": "3dof",
-    "now": "031aee34fe1fe0731261888738bf60210327ffa3d859272025d23a01ae7242a5",
+    "now": "d38a93be54eca1a9bc18c9fec03b2389ce872958eed31feb94d8ecc6c507712c",
     "before": "031aee34fe1fe0731261888738bf60210327ffa3d859272025d23a01ae7242a5"
    },
    {
     "id": "l2-generic-j",
     "engine": "3dof",
-    "now": "ec3f81da936c13c84ea94a86137d431625540d5e27c6027c6170e8f00a1a6390",
+    "now": "36e32e627383068b2ca9ad07b75887163059be97a2a2c218377e7fad54e8bf0b",
     "before": "ec3f81da936c13c84ea94a86137d431625540d5e27c6027c6170e8f00a1a6390"
    }
   ]
@@ -397,22 +397,22 @@
     "id": "three_stage_kansas",
     "schema_errors": 0,
     "first_error": null,
-    "max_deg": 4.999805014449521e-10,
-    "max_alt_m": 0.0004999471949531653
+    "max_deg": 4.996323355044296e-10,
+    "max_alt_m": 0.0004955730539677461
    },
    {
     "id": "dual_deploy_chile",
     "schema_errors": 0,
     "first_error": null,
-    "max_deg": 4.998099711883697e-10,
-    "max_alt_m": 0.0004955710102763078
+    "max_deg": 4.994227253973804e-10,
+    "max_alt_m": 0.0004996773805032717
    },
    {
     "id": "date_line_fiji",
     "schema_errors": 0,
     "first_error": null,
-    "max_deg": 4.979767709301086e-10,
-    "max_alt_m": 0.0004995631271924594
+    "max_deg": 4.99625230077072e-10,
+    "max_alt_m": 0.000499320879384868
    }
   ]
  },
@@ -920,48 +920,48 @@
   ]
  },
  "avionics": {
-  "digest": "70a3adf6e13ec6c668b0d2e82cb758054041ba29359e2201071178265e9ea16b",
-  "repeat_digest": "70a3adf6e13ec6c668b0d2e82cb758054041ba29359e2201071178265e9ea16b",
-  "other_seed_digest": "6ad10c0404bcf55b8dd148927ab71df70509fbc01a59049ff2a8abe5b040feeb",
+  "digest": "30a114c754cc6391beb938745b21b75735c2beb89b1edd0a4d928c6c90f86ec1",
+  "repeat_digest": "30a114c754cc6391beb938745b21b75735c2beb89b1edd0a4d928c6c90f86ec1",
+  "other_seed_digest": "f7a2c5eb5ca73c296a555a40d1eb301f61cd010938c43e260e9c9ae8c24cb872",
   "rows": [
    {
     "sensor": "accelerometer",
-    "samples": 4744,
-    "rms_vs_rocketpy_rel": 6.057194810382068e-06,
-    "noise_sd": 0.29709386475858224,
+    "samples": 4749,
+    "rms_vs_rocketpy_rel": 4.330361387740661e-06,
+    "noise_sd": 0.29712503478841396,
     "noise_sd_set": 0.3
    },
    {
     "sensor": "gyroscope",
-    "samples": 4744,
-    "rms_vs_rocketpy_rel": 5.9376669447343225e-05,
-    "noise_sd": 0.004974022405661611,
+    "samples": 4749,
+    "rms_vs_rocketpy_rel": 9.90489160794889e-05,
+    "noise_sd": 0.0049732496081867274,
     "noise_sd_set": 0.005
    },
    {
     "sensor": "barometer",
-    "samples": 4744,
-    "rms_vs_rocketpy_rel": 1.4402304280308121e-06,
-    "noise_sd": 5.040144383325755,
+    "samples": 4749,
+    "rms_vs_rocketpy_rel": 6.088117571695882e-07,
+    "noise_sd": 5.041810792624549,
     "noise_sd_set": 5.0
    },
    {
     "sensor": "gnss",
-    "samples": 4744,
-    "rms_vs_rocketpy_rel": 1.2221220531613044e-05,
-    "noise_sd": 1.9595772751716245,
+    "samples": 4749,
+    "rms_vs_rocketpy_rel": 7.787985120788185e-06,
+    "noise_sd": 1.9595772724931828,
     "noise_sd_set": 2.0
    }
   ]
  },
  "compare": {
   "self_max_difference": 0.0,
-  "shift_found_s": -1.7300799999999998,
+  "shift_found_s": -1.73,
   "shift_true_s": -1.73,
   "step_s": 0.05,
   "curves": 3,
   "real_log": "altus-telemetrum",
-  "after_the_shift_max_m": 0.15436157908527548
+  "after_the_shift_max_m": 0.17522857953281346
  },
  "timeline": {
   "events": [
@@ -974,8 +974,8 @@
    {
     "kind": "rail_exit",
     "label": "Rail exit",
-    "t_s": 0.11911523310464038,
-    "flight_t_s": 0.11911523310464038
+    "t_s": 0.11911492949964146,
+    "flight_t_s": 0.11911492949964146
    },
    {
     "kind": "burnout",
@@ -1016,8 +1016,8 @@
    {
     "kind": "max_q",
     "label": "Max-Q",
-    "t_s": 2.3867829326787775,
-    "flight_t_s": 2.3867829326787775
+    "t_s": 2.386575237854027,
+    "flight_t_s": 2.386575237854027
    },
    {
     "kind": "burnout",
@@ -1028,20 +1028,20 @@
    {
     "kind": "apogee",
     "label": "Apogee",
-    "t_s": 9.170869089929793,
-    "flight_t_s": 9.170869089929793
+    "t_s": 9.168787704838712,
+    "flight_t_s": 9.168787704838712
    },
    {
     "kind": "deployment",
     "label": "Sustainer chute open",
-    "t_s": 9.18,
-    "flight_t_s": 9.18
+    "t_s": 9.17,
+    "flight_t_s": 9.17
    },
    {
     "kind": "landing",
     "label": "Landing",
-    "t_s": 284.15113234878487,
-    "flight_t_s": 284.15113234878487
+    "t_s": 284.6414594243516,
+    "flight_t_s": 284.6414594243516
    }
   ]
  },
@@ -1079,23 +1079,23 @@
   "rows": [
    {
     "id": "as_it_is",
-    "digest": "bdb654eb1974413f17b126d51fb83f2b12d4b1aed85cb8ff6672ec34d55c2990",
-    "single_digest": "bdb654eb1974413f17b126d51fb83f2b12d4b1aed85cb8ff6672ec34d55c2990"
+    "digest": "94c33629e7e48ac916aee6ae6157f33c7272dbf7e543255aa33f7470cb0d5ee2",
+    "single_digest": "94c33629e7e48ac916aee6ae6157f33c7272dbf7e543255aa33f7470cb0d5ee2"
    },
    {
     "id": "windy",
-    "digest": "cb46d431c61c48a9fdb3b8389b0d967b3ac446e8e72e8eb16f87897ee72f1203",
-    "single_digest": "cb46d431c61c48a9fdb3b8389b0d967b3ac446e8e72e8eb16f87897ee72f1203"
+    "digest": "f641429d210c0e3a700b0fd83aff5109a7871269d5f6cc4b2494fb12b49db73e",
+    "single_digest": "f641429d210c0e3a700b0fd83aff5109a7871269d5f6cc4b2494fb12b49db73e"
    },
    {
     "id": "long_rail",
-    "digest": "52b62021fa09b5c19101fd93925c13c1fc458d2947998114cde854934b593750",
-    "single_digest": "52b62021fa09b5c19101fd93925c13c1fc458d2947998114cde854934b593750"
+    "digest": "c15cf88c0484007b03b71f9e4743be6ac3fc61bb49370ce9a61f85bff28fb306",
+    "single_digest": "c15cf88c0484007b03b71f9e4743be6ac3fc61bb49370ce9a61f85bff28fb306"
    },
    {
     "id": "point_mass",
-    "digest": "40994b77298a892082880a9b03a0f3e5c58df1cadd5bdfe9c56a5a7c9219d4cb",
-    "single_digest": "40994b77298a892082880a9b03a0f3e5c58df1cadd5bdfe9c56a5a7c9219d4cb"
+    "digest": "715cd957c6aeee1fa5c97368aebfd611a50901858cacc44949b46b0f367d3405",
+    "single_digest": "715cd957c6aeee1fa5c97368aebfd611a50901858cacc44949b46b0f367d3405"
    }
   ],
   "states": {
@@ -1135,46 +1135,46 @@
   "golden": "pass",
   "golden_source": "github-windows",
   "summary": {
-   "apogee_agl_m": 470.6097999171652,
-   "apogee_t_s": 7.4039335584872195,
-   "max_speed_m_s": 140.67323419568686,
-   "max_speed_t_s": 3.0292512727678886,
-   "max_mach": 0.41814390435102167,
-   "max_mach_t_s": 3.0556210130067014,
-   "max_acceleration_m_s2": 210.33548693091652,
-   "max_acceleration_t_s": 3.2001210308746884,
-   "max_q_Pa": 11390.812591697246,
-   "max_q_t_s": 2.971705623454236,
-   "rail_exit_speed_m_s": 19.50014226097785,
-   "rail_exit_t_s": 0.13730413551448187,
+   "apogee_agl_m": 471.3771698390425,
+   "apogee_t_s": 7.408452564213924,
+   "max_speed_m_s": 140.7148202180114,
+   "max_speed_t_s": 3.0318832088563465,
+   "max_mach": 0.41816817779490567,
+   "max_mach_t_s": 3.052574475452787,
+   "max_acceleration_m_s2": 210.82302878661363,
+   "max_acceleration_t_s": 3.2,
+   "max_q_Pa": 11390.403877412304,
+   "max_q_t_s": 2.9765597444689433,
+   "rail_exit_speed_m_s": 19.500094655112466,
+   "rail_exit_t_s": 0.13730349508792414,
    "burnout_t_s": 3.2,
-   "min_stability_margin_cal": 1.3540866066081692,
-   "min_stability_margin_t_s": 1.0001057588446616,
+   "min_stability_margin_cal": 1.3540796460363125,
+   "min_stability_margin_t_s": 1.0001057410642138,
    "static_margin_t0_cal": 1.4385041338983084,
-   "landing_distance_m": 452.826156019586,
-   "landing_bearing_deg": 79.74710213659303,
-   "landing_x_m": 445.5952905235048,
-   "landing_y_m": 80.60002877634615,
-   "impact_speed_m_s": 2.8182466598565523,
-   "impact_vertical_m_s": 2.383107989749158,
-   "flight_time_s": 202.58022060250715,
+   "landing_distance_m": 459.84034073989267,
+   "landing_bearing_deg": 79.86261966476445,
+   "landing_x_m": 452.66157060646924,
+   "landing_y_m": 80.93603318587502,
+   "impact_speed_m_s": 2.8189404099325426,
+   "impact_vertical_m_s": 2.3835385741261685,
+   "flight_time_s": 202.89355840340127,
    "liftoff_mass_kg": 0.091401687521606,
    "burnout_mass_kg": 0.026295044248839182,
-   "main_descent_m_s": 2.383107989749158,
+   "main_descent_m_s": 2.3835385741261685,
    "drogue_descent_m_s": null,
-   "main_deploy_speed_m_s": 4.706811003539966,
-   "main_deploy_altitude_m": 469.46111687121584
+   "main_deploy_speed_m_s": 4.571535089779063,
+   "main_deploy_altitude_m": 470.26346532088974
   }
  },
  "ci": {
-  "run_id": "51721134318",
+  "run_id": "53161085753",
   "run_attempt": "1",
   "job": "measure",
-  "commit": "1794e1d097a6f49abc3966c1401af4e7e4af9e4e",
+  "commit": "f5bf85c6404e860f39c269ec3d35173d9b56880f",
   "image": "win25-vs2026",
   "image_version": "20261213.340.1",
   "os": "Windows-2025Server-10.0.26100-SP0",
-  "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+  "processor": "AMD64 Family 26 Model 2 Stepping 1, AuthenticAMD",
   "cpus": 4,
   "maths_code_path": "Haswell"
  }

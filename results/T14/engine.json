@@ -1,7 +1,7 @@
 {
  "source": "github-windows",
- "date": "2026-12-25T04:01:57",
- "code_hash": "3f0af39e84ba5bb9ea5fee7c0480a46b4729cab9173abe5a1ff318e98075bad7",
+ "date": "2027-01-01T15:48:42",
+ "code_hash": "5c2b9cc8f52ae8955e21faa9c78b07878ed977317195dde5a2d106135999df26",
  "worked": {
   "rows": [
    {
@@ -407,14 +407,14 @@
      "t_s": 9.86298421455001,
      "altitude_agl_m": 740.3662032241438,
      "label": "Drogue",
-     "id": "868c35da-5ac9-4cf4-aec6-75bcbbdd199a"
+     "id": "2bd90018-41f7-4239-a30d-165736ceae9a"
     },
     {
      "kind": "main",
      "t_s": 58.58941905147694,
      "altitude_agl_m": 150.0,
      "label": "Main",
-     "id": "d1215661-2ccf-4b6f-9dd2-6ddc8b7adf97"
+     "id": "935c5005-5a90-459d-b2c4-5104da87892d"
     },
     {
      "kind": "landing",
@@ -522,7 +522,7 @@
   "fill_time_rel": 0.0,
   "rows": [
    {
-    "id": "4e4a33fd-4caa-4f02-b32b-2d41f7560dc9",
+    "id": "329ebd0f-95e3-47cf-921d-bc036c7375c9",
     "name": "Drogue",
     "kind": "parachute",
     "role": "drogue",
@@ -542,7 +542,7 @@
     "decel_g": 2.0115516544691062e-17
    },
    {
-    "id": "90d45424-d926-42be-a832-c9b6313ef177",
+    "id": "8e3011dc-2c64-4e33-addb-a173e477cee1",
     "name": "Main",
     "kind": "parachute",
     "role": "main",
@@ -891,7 +891,7 @@
    "motor_library",
    "recovery"
   ],
-  "pipeline_ms": 73.1145999999967,
+  "pipeline_ms": 95.32509999999661,
   "ork_paths": {
    "deployevent": "used",
    "deployaltitude": "used",
@@ -920,21 +920,21 @@
  },
  "errors": {},
  "timing_s": {
-  "worked": 0.176,
-  "drift": 0.533,
-  "events": 0.771,
-  "opening": 0.168,
-  "pins": 0.135,
-  "limits": 0.096,
-  "byte_identity": 0.081,
-  "carry": 0.08,
-  "stale": 0.098
+  "worked": 0.222,
+  "drift": 0.679,
+  "events": 0.992,
+  "opening": 0.217,
+  "pins": 0.168,
+  "limits": 0.124,
+  "byte_identity": 0.15,
+  "carry": 0.105,
+  "stale": 0.127
  },
  "ci": {
-  "run_id": "51721134318",
+  "run_id": "53161085753",
   "run_attempt": "1",
   "job": "measure",
-  "commit": "1794e1d097a6f49abc3966c1401af4e7e4af9e4e",
+  "commit": "f5bf85c6404e860f39c269ec3d35173d9b56880f",
   "image": "win25-vs2026",
   "image_version": "20261213.340.1",
   "os": "Windows-2025Server-10.0.26100-SP0",

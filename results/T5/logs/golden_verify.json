@@ -1,9 +1,9 @@
 {
  "tool": "rocketstudio golden run",
- "date": "2027-01-01T00:02:38.140Z",
+ "date": "2027-01-01T15:52:34.228Z",
  "engines": {
   "rocketstudio": "0.0.0",
-  "python": "3.12.3",
+  "python": "3.12.10",
   "pydantic": "2.14.3"
  },
  "golden_rtol": 1e-09,
@@ -55,10 +55,10 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.964499521000107,
+   "seconds": 1.6733712999999852,
    "reference": {
     "status": "pass",
-    "worst_ratio": 0.47589070472266076,
+    "worst_ratio": 0.4758907047226606,
     "summary": "3 values, worst density at 0.48 of its tolerance"
    },
    "n_points": 1,
@@ -82,10 +82,10 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 3.7915294730000824,
+   "seconds": 7.653538799999978,
    "reference": {
     "status": "pass",
-    "worst_ratio": 0.08292560158200502,
+    "worst_ratio": 0.0829256015819766,
     "summary": "2 values, worst shock angle at 0.08 of its tolerance"
    },
    "n_points": 1,
@@ -94,7 +94,7 @@
     "status": "pass",
     "points": 1,
     "values": 2,
-    "max_rel": 0.0,
+    "max_rel": 3.842187636918571e-16,
     "worst": "shock:beta_deg",
     "failures": [],
     "n_failures": 0,
@@ -109,7 +109,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 9.921752520000155,
+   "seconds": 19.877760999999964,
    "reference": {
     "status": "pass",
     "worst_ratio": 0.01337102640227572,
@@ -121,8 +121,8 @@
     "status": "pass",
     "points": 2,
     "values": 4,
-    "max_rel": 0.0,
-    "worst": "exponent 0.7:speed_mid",
+    "max_rel": 9.117246960736392e-16,
+    "worst": "exponent 0.7:temperature_mid",
     "failures": [],
     "n_failures": 0,
     "new_points": [],
@@ -136,7 +136,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 21.953220779000276,
+   "seconds": 33.090981599999964,
    "reference": {
     "status": "pass",
     "worst_ratio": 0.11418192189367402,
@@ -148,8 +148,8 @@
     "status": "pass",
     "points": 1,
     "values": 3,
-    "max_rel": 0.0,
-    "worst": "shock:shock_x_m",
+    "max_rel": 3.442094956894111e-15,
+    "worst": "shock:cd",
     "failures": [],
     "n_failures": 0,
     "new_points": [],
@@ -163,10 +163,10 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 8.949039535000338,
+   "seconds": 14.902518899999905,
    "reference": {
     "status": "pass",
-    "worst_ratio": 0.2650432416617221,
+    "worst_ratio": 0.26504324166188864,
     "summary": "3 values, worst exit Mach number at 0.27 of its tolerance"
    },
    "n_points": 1,
@@ -175,7 +175,7 @@
     "status": "pass",
     "points": 1,
     "values": 2,
-    "max_rel": 0.0,
+    "max_rel": 1.688278950506614e-15,
     "worst": "exit:exit_mach",
     "failures": [],
     "n_failures": 0,
@@ -190,10 +190,10 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 9.866294648999883,
+   "seconds": 16.97346950000008,
    "reference": {
     "status": "pass",
-    "worst_ratio": 0.6194861480073018,
+    "worst_ratio": 0.6194861480072958,
     "summary": "3 values, worst fan at 0.62 of its tolerance"
    },
    "n_points": 1,
@@ -202,8 +202,8 @@
     "status": "pass",
     "points": 1,
     "values": 2,
-    "max_rel": 0.0,
-    "worst": "fan:wall_p_ratio",
+    "max_rel": 1.8646486349361088e-16,
+    "worst": "fan:wall_mach",
     "failures": [],
     "n_failures": 0,
     "new_points": [],
@@ -217,10 +217,10 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 6.907500211999832,
+   "seconds": 13.07005730000003,
    "reference": {
     "status": "pass",
-    "worst_ratio": 0.04452211395492012,
+    "worst_ratio": 0.044522113954914566,
     "summary": "2 values, worst pressure on the cone at 0.04 of its tolerance"
    },
    "n_points": 1,
@@ -229,8 +229,8 @@
     "status": "pass",
     "points": 1,
     "values": 2,
-    "max_rel": 0.0,
-    "worst": "cone:surface_p_ratio",
+    "max_rel": 3.1391340626380903e-15,
+    "worst": "cone:shock_angle_deg",
     "failures": [],
     "n_failures": 0,
     "new_points": [],
@@ -244,10 +244,10 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 16.52141114799997,
+   "seconds": 29.841674499999954,
    "reference": {
     "status": "pass",
-    "worst_ratio": 0.4001614538815498,
+    "worst_ratio": 0.4001614538776307,
     "summary": "3 values, worst pressure drop at 0.40 of its tolerance"
    },
    "n_points": 1,
@@ -256,7 +256,7 @@
     "status": "pass",
     "points": 1,
     "values": 1,
-    "max_rel": 0.0,
+    "max_rel": 1.5059974065308707e-16,
     "worst": "port:centre_mach",
     "failures": [],
     "n_failures": 0,
@@ -271,10 +271,10 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 5.97326745700002,
+   "seconds": 11.430508900000063,
    "reference": {
     "status": "pass",
-    "worst_ratio": 0.13846936887447647,
+    "worst_ratio": 0.1384693688746319,
     "summary": "1 values, worst drag of the nose at 0.14 of its tolerance"
    },
    "n_points": 1,
@@ -283,7 +283,7 @@
     "status": "pass",
     "points": 1,
     "values": 1,
-    "max_rel": 0.0,
+    "max_rel": 7.715402014384488e-15,
     "worst": "ogive:cd",
     "failures": [],
     "n_failures": 0,
@@ -402,7 +402,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 2.57265796899992,
+   "seconds": 4.67114939999999,
    "reference": {
     "status": "pass",
     "compared": 9,
@@ -430,11 +430,11 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 12.477483250000205,
+   "seconds": 21.98653909999996,
    "reference": {
     "status": "pass",
     "compared": 12,
-    "worst_ratio": 0.017644046465701935,
+    "worst_ratio": 0.01764404646581393,
     "summary": "12 values, worst n2o_blowdown ox_rel 0.0018% of 0.100% allowed"
    },
    "n_points": 4,
@@ -443,8 +443,8 @@
     "status": "pass",
     "points": 4,
     "values": 8,
-    "max_rel": 8.723394881709927e-11,
-    "worst": "n2o_pressurant:oxidizer_used_kg",
+    "max_rel": 1.4206948246980662e-16,
+    "worst": "gox_regulated:fuel_used_kg",
     "failures": [],
     "n_failures": 0,
     "new_points": [],
@@ -458,7 +458,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.06115827799976614,
+   "seconds": 0.12107660000003762,
    "reference": {
     "status": "pass",
     "compared": 36,
@@ -486,7 +486,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.00026961799994751345,
+   "seconds": 0.0004024999999501233,
    "reference": {
     "status": "pass",
     "compared": 50,
@@ -511,9 +511,29 @@
    "id": "V-HYB-05",
    "kind": "hybrid_blowdown_test",
    "title": "N2O self-pressurising blowdown vs Zilliac and Karabeyoglu 2005 test 1 (inputs and data via Fernandez 2009)",
-   "runner": false,
-   "ran": false,
-   "error": null
+   "runner": true,
+   "ran": true,
+   "error": null,
+   "seconds": 8.75158399999998,
+   "reference": {
+    "status": "pass",
+    "compared": 51,
+    "worst_ratio": 0.9646052431479224,
+    "summary": "51 values, worst t 5.75 s 9.6461% of 10.000% allowed"
+   },
+   "n_points": 1,
+   "engines": {},
+   "golden": {
+    "status": "pass",
+    "points": 1,
+    "values": 1,
+    "max_rel": 0.0,
+    "worst": "runout:model_s",
+    "failures": [],
+    "n_failures": 0,
+    "new_points": [],
+    "seeded_from": "seeded by `rocketstudio golden run --seed-missing` on 2027-01-01T12:13:11.364Z"
+   }
   },
   {
    "id": "V-HYB-06",
@@ -522,7 +542,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 7.464599957529572e-05,
+   "seconds": 0.00013010000009217038,
    "reference": {
     "status": "pass",
     "compared": 42,
@@ -550,11 +570,11 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 21.760988891000125,
+   "seconds": 44.1723164,
    "reference": {
     "status": "pass",
     "compared": 20,
-    "worst_ratio": 0.5087383124950939,
+    "worst_ratio": 0.5087383122494016,
     "summary": "20 values, worst N2O/ABS Cf_vac 0.1017% of 0.200% allowed"
    },
    "n_points": 4,
@@ -578,11 +598,11 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.004381220000141184,
+   "seconds": 0.01238819999991847,
    "reference": {
     "status": "pass",
     "compared": 8,
-    "worst_ratio": 0.7766476375338227,
+    "worst_ratio": 0.7766476375343853,
     "summary": "8 values, worst mdot_fuel_kg_s 2.3299% of 3.000% allowed"
    },
    "n_points": 1,
@@ -591,8 +611,8 @@
     "status": "pass",
     "points": 1,
     "values": 10,
-    "max_rel": 0.0,
-    "worst": "V-LIQ-01:isp_vac_s",
+    "max_rel": 4.4146697068632016e-13,
+    "worst": "V-LIQ-01:throat_area_m2",
     "failures": [],
     "n_failures": 0,
     "new_points": [],
@@ -606,7 +626,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 4.506400000536814e-05,
+   "seconds": 0.00010350000002290471,
    "reference": {
     "status": "pass",
     "compared": 18,
@@ -634,11 +654,11 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.9886963369999648,
+   "seconds": 2.122908300000063,
    "reference": {
     "status": "pass",
     "compared": 3,
-    "worst_ratio": 0.7731142989414235,
+    "worst_ratio": 0.7731142989423042,
     "summary": "3 values, worst coolant_rise_K 11.5967% of 15.000% allowed"
    },
    "n_points": 1,
@@ -647,8 +667,8 @@
     "status": "pass",
     "points": 1,
     "values": 9,
-    "max_rel": 0.0,
-    "worst": "V-LIQ-03:coolant_rise_K",
+    "max_rel": 1.379236573973101e-11,
+    "worst": "V-LIQ-03:pressure_drop_Pa",
     "failures": [],
     "n_failures": 0,
     "new_points": [],
@@ -662,11 +682,11 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.07704907999959687,
+   "seconds": 0.32840780000003633,
    "reference": {
     "status": "pass",
     "compared": 2,
-    "worst_ratio": 0.5157118453429488,
+    "worst_ratio": 0.5157118453429771,
     "summary": "2 values, worst flux_W_m2 10.3142% of 20.000% allowed"
    },
    "n_points": 1,
@@ -675,8 +695,8 @@
     "status": "pass",
     "points": 1,
     "values": 4,
-    "max_rel": 0.0,
-    "worst": "V-LIQ-04:wall_K",
+    "max_rel": 8.729002558910533e-15,
+    "worst": "V-LIQ-04:wall_cold_K",
     "failures": [],
     "n_failures": 0,
     "new_points": [],
@@ -690,11 +710,11 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.03705848600020545,
+   "seconds": 0.063817800000038,
    "reference": {
     "status": "pass",
     "compared": 10,
-    "worst_ratio": 0.9530880419871757,
+    "worst_ratio": 0.9530880337327119,
     "summary": "10 values, worst RL10 fuel_pump_2_W 4.7654% of 5.000% allowed"
    },
    "n_points": 2,
@@ -703,8 +723,8 @@
     "status": "pass",
     "points": 2,
     "values": 10,
-    "max_rel": 0.0,
-    "worst": "MIT example:injector_pressure_max_Pa",
+    "max_rel": 4.3337548638732396e-10,
+    "worst": "RL10A-3-3A:fuel_pump_2_W",
     "failures": [],
     "n_failures": 0,
     "new_points": [],
@@ -718,11 +738,11 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.2234635879999587,
+   "seconds": 0.4085331999999653,
    "reference": {
     "status": "pass",
     "compared": 21,
-    "worst_ratio": 0.777209463750983,
+    "worst_ratio": 0.7772094637498217,
     "summary": "21 values, worst J-2 oxidizer_pump_W 3.8860% of 5.000% allowed"
    },
    "n_points": 7,
@@ -731,8 +751,8 @@
     "status": "pass",
     "points": 7,
     "values": 26,
-    "max_rel": 0.0,
-    "worst": "F-1:fuel_pump_W",
+    "max_rel": 4.314904131910642e-11,
+    "worst": "RL10 TP5:turbine_inlet_Pa",
     "failures": [],
     "n_failures": 0,
     "new_points": [],
@@ -746,11 +766,11 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.008381504999761091,
+   "seconds": 0.016890900000021247,
    "reference": {
     "status": "pass",
     "compared": 12,
-    "worst_ratio": 3.1186164761720647e-10,
+    "worst_ratio": 3.120836922221315e-10,
     "summary": "12 values, worst chug 1.5 0.0000% of 0.100% allowed"
    },
    "n_points": 8,
@@ -782,7 +802,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.8082649520001723,
+   "seconds": 1.6619021000000203,
    "reference": {
     "status": "pass",
     "compared": 54,
@@ -795,8 +815,8 @@
     "status": "pass",
     "points": 30,
     "values": 102,
-    "max_rel": 0.0,
-    "worst": "round gamma 1.4 M 4.4:area_ratio",
+    "max_rel": 3.080231878819826e-14,
+    "worst": "round gamma 1.25 M 3.6:cf_vac",
     "failures": [],
     "n_failures": 0,
     "new_points": [],
@@ -810,11 +830,11 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.04124465099994268,
+   "seconds": 0.1078860000000077,
    "reference": {
     "status": "pass",
     "compared": 3,
-    "worst_ratio": 0.67717735660342,
+    "worst_ratio": 0.6771773566034089,
     "summary": "3 values, worst wall Mach number at the exit 1.354% of 2.00% allowed; not judged: opening_angle_deg 17.3 published, 20.1 here"
    },
    "n_points": 1,
@@ -823,8 +843,8 @@
     "status": "pass",
     "points": 1,
     "values": 5,
-    "max_rel": 0.0,
-    "worst": "exit:exit_radius_m",
+    "max_rel": 3.703298191591388e-15,
+    "worst": "exit:opening_angle_deg",
     "failures": [],
     "n_failures": 0,
     "new_points": [],
@@ -838,7 +858,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.044285473999934766,
+   "seconds": 0.08762420000005022,
    "reference": {
     "status": "pass",
     "compared": 1,
@@ -851,8 +871,8 @@
     "status": "pass",
     "points": 1,
     "values": 5,
-    "max_rel": 0.0,
-    "worst": "exit:exit_radius_m",
+    "max_rel": 1.8416204201011488e-14,
+    "worst": "exit:exit_angle_deg",
     "failures": [],
     "n_failures": 0,
     "new_points": [],
@@ -866,7 +886,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 5.761200009146705e-05,
+   "seconds": 0.00011159999996834813,
    "reference": {
     "status": "pass",
     "compared": 10,
@@ -894,7 +914,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.0009692519997770432,
+   "seconds": 0.0018205999999736378,
    "reference": {
     "status": "pass",
     "compared": 20,
@@ -907,8 +927,8 @@
     "status": "pass",
     "points": 6,
     "values": 18,
-    "max_rel": 2.6235424089606422e-15,
-    "worst": "60% eps 10:theta_n_deg",
+    "max_rel": 0.0,
+    "worst": "60% eps 50:length_over_rt",
     "failures": [],
     "n_failures": 0,
     "new_points": [],
@@ -922,7 +942,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.00010342800032958621,
+   "seconds": 0.0002520000000458822,
    "reference": {
     "status": "pass",
     "compared": 13,
@@ -950,11 +970,11 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.20720871000003172,
+   "seconds": 0.5097316999999748,
    "reference": {
     "status": "pass",
     "compared": 6,
-    "worst_ratio": 0.0022939975530267276,
+    "worst_ratio": 0.002293997397595504,
     "summary": "6 optima, worst HS35 gradient 2.3e-08 of 1e-05 allowed"
    },
    "n_points": 6,
@@ -963,8 +983,8 @@
     "status": "pass",
     "points": 6,
     "values": 6,
-    "max_rel": 0.0,
-    "worst": "HS71 derivative_free:optimum",
+    "max_rel": 1.3924160984224492e-06,
+    "worst": "HS35 derivative_free:optimum",
     "failures": [],
     "n_failures": 0,
     "new_points": [],
@@ -978,11 +998,11 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.1121939999998176,
+   "seconds": 0.23363900000003923,
    "reference": {
     "status": "pass",
     "compared": 12,
-    "worst_ratio": 0.7097724219532919,
+    "worst_ratio": 0.70977242193269,
     "summary": "12 values, worst H2(L) vacuum of 2.129% of 3.0% allowed"
    },
    "n_points": 6,
@@ -991,8 +1011,8 @@
     "status": "pass",
     "points": 6,
     "values": 12,
-    "max_rel": 0.0,
-    "worst": "RP-1 vacuum:of",
+    "max_rel": 3.743393768548428e-12,
+    "worst": "H2(L) 1 atm:of",
     "failures": [],
     "n_failures": 0,
     "new_points": [],
@@ -1030,11 +1050,11 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.5404412869997941,
+   "seconds": 0.9268464000000449,
    "reference": {
     "status": "pass",
     "compared": 3,
-    "worst_ratio": 0.1609242095090541,
+    "worst_ratio": 0.1609242095090295,
     "summary": "3 values, worst Rod and tube 75/50/30 0.080% of 0.50% allowed"
    },
    "n_points": 3,
@@ -1058,7 +1078,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.0170173070000601,
+   "seconds": 0.030748099999982514,
    "reference": {
     "status": "pass",
     "compared": 10,
@@ -1086,7 +1106,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.2961975830003212,
+   "seconds": 0.6243991999999707,
    "reference": {
     "status": "pass",
     "compared": 8,
@@ -1114,7 +1134,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.14621569199971418,
+   "seconds": 0.325850599999967,
    "reference": {
     "status": "pass",
     "compared": 3,
@@ -1142,7 +1162,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 1.3223467029997664,
+   "seconds": 2.8949007999999594,
    "reference": {
     "status": "pass",
     "compared": 31,
@@ -1155,8 +1175,8 @@
     "status": "pass",
     "points": 5,
     "values": 47,
-    "max_rel": 0.0,
-    "worst": "pressure_ranges:pc_max_Pa",
+    "max_rel": 1.6871504857201574e-16,
+    "worst": "equal_exponent:impulse_fraction[0]",
     "failures": [],
     "n_failures": 0,
     "new_points": [],
@@ -1170,7 +1190,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.012814468999749806,
+   "seconds": 0.024708600000053593,
    "reference": {
     "status": "pass",
     "compared": 8,
@@ -1206,48 +1226,48 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.11521990199980792,
+   "seconds": 0.15634590000001936,
    "reference": {
     "status": "pass",
     "summary": "136 values, 0 over tolerance; worst col8:p_Pa rel 1.7e-05 vs 0.0005",
     "compared": 136,
-    "worst_ratio": 0.03391738160086984,
+    "worst_ratio": 0.033917381331198,
     "fails": [],
     "errors": [],
     "worst": [
      {
       "where": "col8:p_Pa",
-      "ours": 4748.537466431013,
+      "ours": 4748.537466431653,
       "ref": 4748.61799677535,
-      "rel": 1.695869080043492e-05,
+      "rel": 1.6958690665599e-05,
       "tol": 0.0005
      },
      {
       "where": "col6:eps",
-      "ours": 25.000421769441942,
+      "ours": 25.00042176944249,
       "ref": 25.0,
-      "rel": 1.6870777677695515e-05,
+      "rel": 1.687077769958023e-05,
       "tol": 0.0005
      },
      {
       "where": "col7:p_Pa",
-      "ours": 8146.559351768414,
+      "ours": 8146.559351770288,
       "ref": 8146.44076157253,
-      "rel": 1.4557301692141594e-05,
+      "rel": 1.4557301922238226e-05,
       "tol": 0.0005
      },
      {
       "where": "col7:eps",
-      "ours": 49.99929436447548,
+      "ours": 49.99929436447652,
       "ref": 50.0,
-      "rel": 1.4112710490365998e-05,
+      "rel": 1.4112710469618151e-05,
       "tol": 0.0005
      },
      {
       "where": "col8:rho_kg_m3",
-      "ours": 0.006928657355347177,
+      "ours": 0.006928657355348269,
       "ref": 0.0069287498277751,
-      "rel": 1.334619234652676e-05,
+      "rel": 1.3346192188921354e-05,
       "tol": 0.0005
      }
     ]
@@ -1260,8 +1280,8 @@
     "status": "pass",
     "points": 6,
     "values": 475,
-    "max_rel": 1.2679155467072565e-12,
-    "worst": "col=6:stations.exit.mole_fractions.H",
+    "max_rel": 0.0,
+    "worst": "col=8:Tc_K",
     "failures": [],
     "n_failures": 0,
     "new_points": [],
@@ -1275,48 +1295,48 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.006103291000272293,
+   "seconds": 0.009868999999980588,
    "reference": {
     "status": "pass",
     "summary": "136 values, 0 over tolerance; worst col5:p_Pa rel 8.84e-06 vs 0.0005",
     "compared": 136,
-    "worst_ratio": 0.017679153895189436,
+    "worst_ratio": 0.017679153630476906,
     "fails": [],
     "errors": [],
     "worst": [
      {
       "where": "col5:p_Pa",
-      "ours": 36831.263518290005,
+      "ours": 36831.26351829488,
       "ref": 36831.5890939559,
-      "rel": 8.839576947594718e-06,
+      "rel": 8.839576815238453e-06,
       "tol": 0.0005
      },
      {
       "where": "col5:rho_kg_m3",
-      "ours": 0.038252620295305254,
+      "ours": 0.038252620295311665,
       "ref": 0.0382528872754543,
-      "rel": 6.979346346369522e-06,
+      "rel": 6.979346178760266e-06,
       "tol": 0.0005
      },
      {
       "where": "col2:Pr_eq",
-      "ours": 0.6616942696845359,
+      "ours": 0.6616942696845545,
       "ref": 0.661690062591856,
-      "rel": 6.358101651728488e-06,
+      "rel": 6.358101679748742e-06,
       "tol": 0.0005
      },
      {
       "where": "col2:k_W_mK_eq",
-      "ours": 0.4320524850567939,
+      "ours": 0.4320524850565939,
       "ref": 0.43205520912683704,
-      "rel": 6.304911931631767e-06,
+      "rel": 6.304912394551027e-06,
       "tol": 0.0005
      },
      {
       "where": "col2:eps",
-      "ours": 9.468526994326618,
+      "ours": 9.468526994327547,
       "ref": 9.46846739353859,
-      "rel": 6.294660534845692e-06,
+      "rel": 6.294660632964489e-06,
       "tol": 0.0005
      }
     ]
@@ -1329,8 +1349,8 @@
     "status": "pass",
     "points": 4,
     "values": 428,
-    "max_rel": 2.735479338175239e-12,
-    "worst": "col=4:stations.exit.mole_fractions.e-",
+    "max_rel": 0.0,
+    "worst": "col=6:Tc_K",
     "failures": [],
     "n_failures": 0,
     "new_points": [],
@@ -1344,48 +1364,48 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.008908476999749837,
+   "seconds": 0.01821979999999712,
    "reference": {
     "status": "pass",
     "summary": "155 values, 0 over tolerance; worst col5:p_Pa rel 1.5e-05 vs 0.0005",
     "compared": 155,
-    "worst_ratio": 0.029972515924244058,
+    "worst_ratio": 0.02997251574124212,
     "fails": [],
     "errors": [],
     "worst": [
      {
       "where": "col5:p_Pa",
-      "ours": 22781.514454862783,
+      "ours": 22781.514454864868,
       "ref": 22781.8558696317,
-      "rel": 1.498625796212203e-05,
+      "rel": 1.4986257870621061e-05,
       "tol": 0.0005
      },
      {
       "where": "col5:rho_kg_m3",
-      "ours": 0.05497924041595746,
+      "ours": 0.05497924041596162,
       "ref": 0.0549798911507316,
-      "rel": 1.1835868724279622e-05,
+      "rel": 1.183586864868112e-05,
       "tol": 0.0005
      },
      {
       "where": "col5:eps",
-      "ours": 25.000279173839346,
+      "ours": 25.000279173839424,
       "ref": 25.0,
-      "rel": 1.1166953573820137e-05,
+      "rel": 1.1166953576946526e-05,
       "tol": 0.0005
      },
      {
       "where": "col10:p_Pa",
-      "ours": 1378.2685776996464,
+      "ours": 1378.2685776997907,
       "ref": 1378.26367988452,
-      "rel": 3.5536125619152296e-06,
+      "rel": 3.553612666671878e-06,
       "tol": 0.0005
      },
      {
       "where": "col5:T_K",
-      "ours": 1202.2883918853763,
+      "ours": 1202.2883918854168,
       "ref": 1202.29217976358,
-      "rel": 3.1505471526759294e-06,
+      "rel": 3.1505471190131355e-06,
       "tol": 0.0005
      }
     ]
@@ -1398,8 +1418,8 @@
     "status": "pass",
     "points": 9,
     "values": 945,
-    "max_rel": 5.219252084221736e-13,
-    "worst": "col=10:stations.throat.h_J_kg",
+    "max_rel": 0.0,
+    "worst": "col=10:Tc_K",
     "failures": [],
     "n_failures": 0,
     "new_points": [],
@@ -1413,48 +1433,48 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.0070890540000618785,
+   "seconds": 0.014876200000003337,
    "reference": {
     "status": "pass",
     "summary": "116 values, 0 over tolerance; worst col5:eps rel 1.96e-06 vs 0.0005",
     "compared": 116,
-    "worst_ratio": 0.003916584961449208,
+    "worst_ratio": 0.003916585443895327,
     "fails": [],
     "errors": [],
     "worst": [
      {
       "where": "col5:eps",
-      "ours": 30.000712263679407,
+      "ours": 30.00071226367217,
       "ref": 30.0007710139637,
-      "rel": 1.9582924807246043e-06,
+      "rel": 1.9582927219476636e-06,
       "tol": 0.0005
      },
      {
       "where": "col4:eps",
-      "ours": 5.3385961720105914,
+      "ours": 5.338596172008909,
       "ref": 5.33860653924752,
-      "rel": 1.9419368803959887e-06,
+      "rel": 1.9419371954988e-06,
       "tol": 0.0005
      },
      {
       "where": "col3:eps",
-      "ours": 2.48565676038734,
+      "ours": 2.485656760386781,
       "ref": 2.48566153759785,
-      "rel": 1.921907081083912e-06,
+      "rel": 1.9219073058386574e-06,
       "tol": 0.0005
      },
      {
       "where": "col2:eps",
-      "ours": 1.2363034465243232,
+      "ours": 1.2363034465242144,
       "ref": 1.23630573482301,
-      "rel": 1.8509165025320725e-06,
+      "rel": 1.8509165905376954e-06,
       "tol": 0.0005
      },
      {
       "where": "throat:X[BeO(b)]",
-      "ours": 0.02020860020858369,
+      "ours": 0.020208600208649813,
       "ref": 0.0202085317184004,
-      "rel": 3.3891716747700203e-06,
+      "rel": 3.3891749468627374e-06,
       "tol": 0.001
      }
     ]
@@ -1467,8 +1487,8 @@
     "status": "pass",
     "points": 4,
     "values": 379,
-    "max_rel": 3.272081627354924e-12,
-    "worst": "col=5:stations.throat.mole_fractions.BeO(b)",
+    "max_rel": 0.0,
+    "worst": "col=5:Tc_K",
     "failures": [],
     "n_failures": 0,
     "new_points": [],
@@ -1482,48 +1502,48 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.006905421999817918,
+   "seconds": 0.013480599999979859,
    "reference": {
     "status": "pass",
     "summary": "101 values, 0 over tolerance; worst col0:X[H2S] rel 5.11e-06 vs 0.001",
     "compared": 101,
-    "worst_ratio": 0.005108032418193644,
+    "worst_ratio": 0.005108032438218046,
     "fails": [],
     "errors": [],
     "worst": [
      {
       "where": "col0:X[H2S]",
-      "ours": 0.001396909327195953,
+      "ours": 0.001396909327195925,
       "ref": 0.00139691646269053,
-      "rel": 5.108032418193644e-06,
+      "rel": 5.108032438218046e-06,
       "tol": 0.001
      },
      {
       "where": "col1:cp_J_kgK",
-      "ours": 2550.1030691374144,
+      "ours": 2550.103069137436,
       "ref": 2550.097554942016,
-      "rel": 2.1623468434892393e-06,
+      "rel": 2.1623468518705367e-06,
       "tol": 0.0005
      },
      {
       "where": "col2:cp_J_kgK",
-      "ours": 2714.683605384646,
+      "ours": 2714.683605384613,
       "ref": 2714.6781551233007,
-      "rel": 2.007700741594489e-06,
+      "rel": 2.007700729533461e-06,
       "tol": 0.0005
      },
      {
       "where": "col0:cp_J_kgK",
-      "ours": 2418.718494682986,
+      "ours": 2418.7184946830043,
       "ref": 2418.714658837163,
-      "rel": 1.5859025822733972e-06,
+      "rel": 1.5859025897938767e-06,
       "tol": 0.0005
      },
      {
       "where": "col3:cp_J_kgK",
-      "ours": 2989.7549802525277,
+      "ours": 2989.7549802525455,
       "ref": 2989.7526930269273,
-      "rel": 7.650216707711674e-07,
+      "rel": 7.650216767031453e-07,
       "tol": 0.0005
      }
     ]
@@ -1536,8 +1556,8 @@
     "status": "pass",
     "points": 5,
     "values": 244,
-    "max_rel": 3.1618162179140856e-13,
-    "worst": "col=1:state.mole_fractions.O",
+    "max_rel": 0.0,
+    "worst": "col=4:state.p_Pa",
     "failures": [],
     "n_failures": 0,
     "new_points": [],
@@ -1551,48 +1571,48 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.0019814719998976216,
+   "seconds": 0.004492000000027474,
    "reference": {
     "status": "pass",
     "summary": "100 values, 0 over tolerance; worst col0:cp_J_kgK rel 2.99e-07 vs 0.0005",
     "compared": 100,
-    "worst_ratio": 0.0005989928828982244,
+    "worst_ratio": 0.0005989930224994274,
     "fails": [],
     "errors": [],
     "worst": [
      {
       "where": "col0:cp_J_kgK",
-      "ours": 2110.8440705948583,
+      "ours": 2110.8440705950056,
       "ref": 2110.84343840476,
-      "rel": 2.994964414491122e-07,
+      "rel": 2.994965112497137e-07,
       "tol": 0.0005
      },
      {
       "where": "col0:gamma_s",
-      "ours": 1.2566523234912177,
+      "ours": 1.256652323491194,
       "ref": 1.25665241016565,
-      "rel": 6.897247926068452e-08,
+      "rel": 6.89724981670842e-08,
       "tol": 0.0005
      },
      {
       "where": "col0:a_m_s",
-      "ours": 736.0361201871306,
+      "ours": 736.0361201871218,
       "ref": 736.036145570251,
-      "rel": 3.448624179674076e-08,
+      "rel": 3.44862536900242e-08,
       "tol": 0.0005
      },
      {
       "where": "col0:s_J_kgK",
-      "ours": 13535.615026905141,
+      "ours": 13535.615026905132,
       "ref": 13535.6149771243,
-      "rel": 3.6777672474222887e-09,
+      "rel": 3.677766575495152e-09,
       "tol": 0.0005
      },
      {
       "where": "col5:X[H2O(L)]",
-      "ours": 0.1807315287785203,
+      "ours": 0.18073152877843715,
       "ref": 0.180731527825129,
-      "rel": 5.275179830636397e-09,
+      "rel": 5.274719724391819e-09,
       "tol": 0.001
      }
     ]
@@ -1605,8 +1625,8 @@
     "status": "pass",
     "points": 8,
     "values": 132,
-    "max_rel": 7.182593612422823e-13,
-    "worst": "col=3:state.cv_eq_J_kgK",
+    "max_rel": 0.0,
+    "worst": "col=7:state.p_Pa",
     "failures": [],
     "n_failures": 0,
     "new_points": [],
@@ -1620,24 +1640,24 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.04561323400002948,
+   "seconds": 0.0996240999999145,
    "reference": {
     "status": "pass",
-    "summary": "90 values, 0 over tolerance; worst of=2.0|pc=2e+06|shifting:Tc_K rel 0.000881 vs 0.005",
+    "summary": "90 values, 0 over tolerance; worst of=2.0|pc=2e+06|frozen_chamber:Tc_K rel 0.000881 vs 0.005",
     "compared": 90,
     "worst_ratio": 0.17612958027107548,
     "fails": [],
     "errors": [],
     "worst": [
      {
-      "where": "of=2.0|pc=2e+06|shifting:Tc_K",
+      "where": "of=2.0|pc=2e+06|frozen_chamber:Tc_K",
       "ours": 3241.500308805005,
       "ref": 3244.357445380526,
       "rel": 0.0008806479013553774,
       "tol": 0.005
      },
      {
-      "where": "of=2.0|pc=2e+06|frozen_chamber:Tc_K",
+      "where": "of=2.0|pc=2e+06|shifting:Tc_K",
       "ours": 3241.500308805022,
       "ref": 3244.357445380526,
       "rel": 0.0008806479013500512,
@@ -1645,23 +1665,23 @@
      },
      {
       "where": "of=2.6|pc=2e+07|shifting:Tc_K",
-      "ours": 3822.70247930642,
+      "ours": 3822.702479306427,
       "ref": 3825.9755076258684,
-      "rel": 0.0008554755023717518,
+      "rel": 0.0008554755023699689,
       "tol": 0.005
      },
      {
       "where": "of=2.6|pc=2e+07|frozen_chamber:Tc_K",
-      "ours": 3822.70247931228,
+      "ours": 3822.7024793122937,
       "ref": 3825.9755076258684,
-      "rel": 0.0008554755008401492,
+      "rel": 0.0008554755008365834,
       "tol": 0.005
      },
      {
       "where": "of=2.6|pc=7e+06|shifting:Tc_K",
-      "ours": 3672.3315789070343,
+      "ours": 3672.331578907021,
       "ref": 3675.2580262869415,
-      "rel": 0.0007962563060813657,
+      "rel": 0.000796256306084954,
       "tol": 0.005
      }
     ],
@@ -1675,8 +1695,8 @@
     "status": "pass",
     "points": 18,
     "values": 360,
-    "max_rel": 5.39945071011652e-13,
-    "worst": "of=2.6|pc_Pa=7000000.0|model=shifting:pe_Pa",
+    "max_rel": 0.0,
+    "worst": "of=3.0|pc_Pa=20000000.0|model=frozen_chamber:Tc_K",
     "failures": [],
     "n_failures": 0,
     "new_points": [],
@@ -1690,27 +1710,27 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.020557072999963566,
+   "seconds": 0.040914000000043416,
    "reference": {
     "status": "pass",
     "summary": "90 values, 0 over tolerance; worst of=6.0|pc=7e+06|shifting:Tc_K rel 0.00135 vs 0.005",
     "compared": 90,
-    "worst_ratio": 0.27031170141423994,
+    "worst_ratio": 0.2703117014146048,
     "fails": [],
     "errors": [],
     "worst": [
      {
       "where": "of=6.0|pc=7e+06|shifting:Tc_K",
-      "ours": 3485.023295680124,
+      "ours": 3485.023295680118,
       "ref": 3489.7398833068733,
-      "rel": 0.0013515585070711998,
+      "rel": 0.001351558507073024,
       "tol": 0.005
      },
      {
       "where": "of=6.0|pc=7e+06|frozen_chamber:Tc_K",
-      "ours": 3485.023295680124,
+      "ours": 3485.023295680118,
       "ref": 3489.7398833068733,
-      "rel": 0.0013515585070711998,
+      "rel": 0.001351558507073024,
       "tol": 0.005
      },
      {
@@ -1729,9 +1749,9 @@
      },
      {
       "where": "of=6.0|pc=2e+07|shifting:Tc_K",
-      "ours": 3595.425302374608,
+      "ours": 3595.4253023746205,
       "ref": 3600.0726252949444,
-      "rel": 0.0012908969912671828,
+      "rel": 0.001290896991263646,
       "tol": 0.005
      }
     ],
@@ -1745,8 +1765,8 @@
     "status": "pass",
     "points": 18,
     "values": 360,
-    "max_rel": 6.795730517896787e-13,
-    "worst": "of=6.0|pc_Pa=2000000.0|model=shifting:pe_Pa",
+    "max_rel": 0.0,
+    "worst": "of=8.0|pc_Pa=20000000.0|model=frozen_chamber:Tc_K",
     "failures": [],
     "n_failures": 0,
     "new_points": [],
@@ -1760,7 +1780,7 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.045894453000073554,
+   "seconds": 0.08160850000001574,
    "reference": {
     "status": "pass",
     "summary": "90 values, 0 over tolerance; worst of=2.8|pc=2e+06|shifting:Tc_K rel 0.0012 vs 0.005",
@@ -1778,9 +1798,9 @@
      },
      {
       "where": "of=2.8|pc=2e+06|frozen_chamber:Tc_K",
-      "ours": 3261.729066644122,
+      "ours": 3261.729066644134,
       "ref": 3265.6456373812402,
-      "rel": 0.0011993250866798825,
+      "rel": 0.0011993250866762619,
       "tol": 0.005
      },
      {
@@ -1792,9 +1812,9 @@
      },
      {
       "where": "of=2.8|pc=7e+06|frozen_chamber:Tc_K",
-      "ours": 3380.2222829568364,
+      "ours": 3380.2222829568304,
       "ref": 3384.1824066717018,
-      "rel": 0.0011701862485480304,
+      "rel": 0.0011701862485497773,
       "tol": 0.005
      },
      {
@@ -1815,8 +1835,8 @@
     "status": "pass",
     "points": 18,
     "values": 360,
-    "max_rel": 5.587927108060572e-13,
-    "worst": "of=2.8|pc_Pa=7000000.0|model=shifting:pe_Pa",
+    "max_rel": 0.0,
+    "worst": "of=4.0|pc_Pa=20000000.0|model=frozen_chamber:Tc_K",
     "failures": [],
     "n_failures": 0,
     "new_points": [],
@@ -1830,48 +1850,48 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.06911290900006861,
+   "seconds": 0.11307329999999638,
    "reference": {
     "status": "pass",
     "summary": "90 values, 0 over tolerance; worst of=5.0|pc=1e+06|shifting:Tc_K rel 0.0005 vs 0.005",
     "compared": 90,
-    "worst_ratio": 0.09999172622112419,
+    "worst_ratio": 0.09999172622181642,
     "fails": [],
     "errors": [],
     "worst": [
      {
       "where": "of=5.0|pc=1e+06|shifting:Tc_K",
-      "ours": 3151.704644801663,
+      "ours": 3151.704644801652,
       "ref": 3153.2811549313737,
-      "rel": 0.000499958631105621,
+      "rel": 0.0004999586311090821,
       "tol": 0.005
      },
      {
       "where": "of=5.0|pc=1e+06|frozen_chamber:Tc_K",
-      "ours": 3151.7046448017754,
+      "ours": 3151.704644801764,
       "ref": 3153.2811549313737,
-      "rel": 0.0004999586310700001,
+      "rel": 0.0004999586310736055,
       "tol": 0.005
      },
      {
       "where": "of=5.0|pc=3e+06|shifting:Tc_K",
-      "ours": 3230.622997945082,
+      "ours": 3230.6229979450877,
       "ref": 3232.1125788970294,
-      "rel": 0.00046086914226728404,
+      "rel": 0.000460869142265455,
       "tol": 0.005
      },
      {
       "where": "of=5.0|pc=3e+06|frozen_chamber:Tc_K",
-      "ours": 3230.622997945105,
+      "ours": 3230.622997945111,
       "ref": 3232.1125788970294,
-      "rel": 0.0004608691422601085,
+      "rel": 0.00046086914225827946,
       "tol": 0.005
      },
      {
       "where": "of=5.0|pc=6e+06|shifting:Tc_K",
-      "ours": 3273.1051789409685,
+      "ours": 3273.1051789409744,
       "ref": 3274.453440146205,
-      "rel": 0.00041175152735610965,
+      "rel": 0.00041175152735430424,
       "tol": 0.005
      }
     ],
@@ -1885,8 +1905,8 @@
     "status": "pass",
     "points": 18,
     "values": 360,
-    "max_rel": 1.0142921614667306e-12,
-    "worst": "of=9.0|pc_Pa=3000000.0|model=shifting:pe_Pa",
+    "max_rel": 0.0,
+    "worst": "of=9.0|pc_Pa=6000000.0|model=frozen_chamber:Tc_K",
     "failures": [],
     "n_failures": 0,
     "new_points": [],
@@ -1900,41 +1920,41 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.06729430999985198,
+   "seconds": 0.13072879999992892,
    "reference": {
     "status": "pass",
     "summary": "90 values, 0 over tolerance; worst of=6.0|pc=1e+06|shifting:Tc_K rel 0.000612 vs 0.005",
     "compared": 90,
-    "worst_ratio": 0.12249859668801602,
+    "worst_ratio": 0.1224985966887179,
     "fails": [],
     "errors": [],
     "worst": [
      {
       "where": "of=6.0|pc=1e+06|shifting:Tc_K",
-      "ours": 3107.941674331329,
+      "ours": 3107.941674331318,
       "ref": 3109.846433451394,
-      "rel": 0.0006124929834400801,
+      "rel": 0.0006124929834435895,
       "tol": 0.005
      },
      {
       "where": "of=6.0|pc=1e+06|frozen_chamber:Tc_K",
-      "ours": 3107.941674331434,
+      "ours": 3107.9416743314173,
       "ref": 3109.846433451394,
-      "rel": 0.0006124929834063013,
+      "rel": 0.0006124929834117117,
       "tol": 0.005
      },
      {
       "where": "of=6.0|pc=3e+06|shifting:Tc_K",
-      "ours": 3185.3790166723784,
+      "ours": 3185.379016672367,
       "ref": 3187.179075276652,
-      "rel": 0.0005647811314515791,
+      "rel": 0.000564781131455146,
       "tol": 0.005
      },
      {
       "where": "of=6.0|pc=3e+06|frozen_chamber:Tc_K",
-      "ours": 3185.3790166724066,
+      "ours": 3185.3790166723784,
       "ref": 3187.179075276652,
-      "rel": 0.0005647811314427329,
+      "rel": 0.0005647811314515791,
       "tol": 0.005
      },
      {
@@ -1955,8 +1975,8 @@
     "status": "pass",
     "points": 18,
     "values": 360,
-    "max_rel": 1.525130137035184e-12,
-    "worst": "of=8.0|pc_Pa=6000000.0|model=shifting:pe_Pa",
+    "max_rel": 0.0,
+    "worst": "of=10.0|pc_Pa=6000000.0|model=frozen_chamber:Tc_K",
     "failures": [],
     "n_failures": 0,
     "new_points": [],
@@ -1970,48 +1990,48 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.07036725399984789,
+   "seconds": 0.11750770000003286,
    "reference": {
     "status": "pass",
     "summary": "45 values, 0 over tolerance; worst of=2.3333333333333335|pc=1e+06|shifting:M_kg_mol rel 0.0017 vs 0.005",
     "compared": 45,
-    "worst_ratio": 0.33984713232345143,
+    "worst_ratio": 0.33984713232197106,
     "fails": [],
     "errors": [],
     "worst": [
      {
       "where": "of=2.3333333333333335|pc=1e+06|shifting:M_kg_mol",
-      "ours": 0.04319716252363082,
+      "ours": 0.0431971625236305,
       "ref": 0.04312388488057427,
-      "rel": 0.0016992356616172572,
+      "rel": 0.0016992356616098553,
       "tol": 0.005
      },
      {
       "where": "of=1.5|pc=3e+06|shifting:Tc_K",
-      "ours": 1332.3433587147574,
+      "ours": 1332.3433587147717,
       "ref": 1334.001806609706,
-      "rel": 0.0012432126303961696,
+      "rel": 0.0012432126303854314,
       "tol": 0.005
      },
      {
       "where": "of=1.5|pc=1e+06|shifting:Tc_K",
-      "ours": 1328.393781337442,
+      "ours": 1328.3937813375387,
       "ref": 1329.9868048578105,
-      "rel": 0.00119777392869604,
+      "rel": 0.0011977739286233825,
       "tol": 0.005
      },
      {
       "where": "of=2.3333333333333335|pc=1e+06|shifting:Tc_K",
-      "ours": 1705.3027762362517,
+      "ours": 1705.3027762362472,
       "ref": 1703.4714645158715,
-      "rel": 0.001075046901886707,
+      "rel": 0.0010750469018840376,
       "tol": 0.005
      },
      {
       "where": "of=1.5|pc=6e+06|shifting:Tc_K",
-      "ours": 1337.7744811170105,
+      "ours": 1337.7744811169714,
       "ref": 1339.203154631889,
-      "rel": 0.001066808654039638,
+      "rel": 0.0010668086540688408,
       "tol": 0.005
      }
     ],
@@ -2025,8 +2045,8 @@
     "status": "pass",
     "points": 18,
     "values": 180,
-    "max_rel": 7.399669393233108e-13,
-    "worst": "of=2.3333333333333335|pc_Pa=3000000.0|model=shifting:Cf_vac",
+    "max_rel": 0.0,
+    "worst": "of=2.3333333333333335|pc_Pa=6000000.0|model=shifting:Tc_K",
     "failures": [],
     "n_failures": 0,
     "new_points": [],
@@ -2040,48 +2060,48 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.010182588000134274,
+   "seconds": 0.018161999999961154,
    "reference": {
     "status": "pass",
     "summary": "18 values, 0 over tolerance; worst of=2.0:Isp_amb_s rel 0.0138 vs 0.015",
     "compared": 18,
-    "worst_ratio": 0.9213251987816339,
+    "worst_ratio": 0.9213251987819303,
     "fails": [],
     "errors": [],
     "worst": [
      {
       "where": "of=2.0:Isp_amb_s",
-      "ours": 289.936955873373,
+      "ours": 289.9369558733717,
       "ref": 294,
-      "rel": 0.013819877981724508,
+      "rel": 0.013819877981728955,
       "tol": 0.015
      },
      {
       "where": "of=2.0:M_kg_mol",
-      "ours": 0.020831154661533284,
+      "ours": 0.0208311546615333,
       "ref": 0.0211,
-      "rel": 0.012741485235389415,
+      "rel": 0.012741485235388593,
       "tol": 0.015
      },
      {
       "where": "of=2.0:Cf_amb",
-      "ours": 1.5881614202044974,
+      "ours": 1.58816142020489,
       "ref": 1.605,
-      "rel": 0.010491326975391046,
+      "rel": 0.01049132697514645,
       "tol": 0.015
      },
      {
       "where": "of=2.4:Tc_K",
-      "ours": 3616.5554931427464,
+      "ours": 3616.5554931427528,
       "ref": 3644.261111111111,
-      "rel": 0.0076025337163388084,
+      "rel": 0.007602533716337062,
       "tol": 0.015
      },
      {
       "where": "of=2.4:cstar_m_s",
-      "ours": 1804.8994493796324,
+      "ours": 1804.899449379304,
       "ref": 1814.4744,
-      "rel": 0.005276983031762611,
+      "rel": 0.00527698303194356,
       "tol": 0.015
      }
     ]
@@ -2094,8 +2114,8 @@
     "status": "pass",
     "points": 4,
     "values": 80,
-    "max_rel": 4.2802956907751445e-13,
-    "worst": "of=2.0:eps",
+    "max_rel": 0.0,
+    "worst": "of=2.73:Tc_K",
     "failures": [],
     "n_failures": 0,
     "new_points": [],
@@ -2109,48 +2129,48 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.0018175150003116869,
+   "seconds": 0.002955599999950209,
    "reference": {
     "status": "pass",
     "summary": "5 values, 0 over tolerance; worst of=4.02:Tc_K rel 0.0143 vs 0.015",
     "compared": 5,
-    "worst_ratio": 0.9500607740213792,
+    "worst_ratio": 0.9500607740211466,
     "fails": [],
     "errors": [],
     "worst": [
      {
       "where": "of=4.02:Tc_K",
-      "ours": 2954.3283525906395,
+      "ours": 2954.32835259065,
       "ref": 2997.038888888889,
-      "rel": 0.014250911610320688,
+      "rel": 0.0142509116103172,
       "tol": 0.015
      },
      {
       "where": "of=4.02:cstar_m_s",
-      "ours": 2416.683839006879,
+      "ours": 2416.6838390064495,
       "ref": 2432.304,
-      "rel": 0.006421960821147711,
+      "rel": 0.00642196082132439,
       "tol": 0.015
      },
      {
       "where": "of=4.02:Isp_amb_s",
-      "ours": 389.1654254075275,
+      "ours": 389.1654254075463,
       "ref": 391,
-      "rel": 0.004692006630364467,
+      "rel": 0.004692006630316346,
       "tol": 0.015
      },
      {
       "where": "of=4.02:M_kg_mol",
-      "ours": 0.010039903914849962,
+      "ours": 0.010039903914850054,
       "ref": 0.01,
-      "rel": 0.003990391484996227,
+      "rel": 0.003990391485005421,
       "tol": 0.015
      },
      {
       "where": "of=4.02:Cf_amb",
-      "ours": 1.579192551989365,
+      "ours": 1.579192551989722,
       "ref": 1.578,
-      "rel": 0.0007557363684188625,
+      "rel": 0.0007557363686451284,
       "tol": 0.015
      }
     ]
@@ -2163,8 +2183,8 @@
     "status": "pass",
     "points": 1,
     "values": 20,
-    "max_rel": 3.1739008657999787e-13,
-    "worst": "of=4.02:eps",
+    "max_rel": 0.0,
+    "worst": "of=4.02:Tc_K",
     "failures": [],
     "n_failures": 0,
     "new_points": [],
@@ -2178,48 +2198,48 @@
    "runner": true,
    "ran": true,
    "error": null,
-   "seconds": 0.018101079000189202,
+   "seconds": 0.033093800000074225,
    "reference": {
     "status": "pass",
     "summary": "6 values, 0 over tolerance; worst shifting:Tc_K rel 3.92e-09 vs 0.0001",
     "compared": 6,
-    "worst_ratio": 3.9199586748120944e-05,
+    "worst_ratio": 3.9199069549084064e-05,
     "fails": [],
     "errors": [],
     "worst": [
      {
       "where": "shifting:Tc_K",
-      "ours": 1587.0465809300733,
-      "ref": 1587.0465871512304,
-      "rel": 3.9199586748120945e-09,
+      "ours": 1587.0465809301045,
+      "ref": 1587.0465871511794,
+      "rel": 3.919906954908407e-09,
       "tol": 0.0001
      },
      {
       "where": "shifting:cstar_m_s",
-      "ours": 910.1943664843442,
-      "ref": 910.1943686180252,
-      "rel": 2.34420374820454e-09,
+      "ours": 910.194366484415,
+      "ref": 910.1943686180023,
+      "rel": 2.344100702476836e-09,
       "tol": 0.0001
      },
      {
       "where": "shifting:Isp_vac_s",
-      "ours": 163.43803924560632,
-      "ref": 163.4380396082468,
-      "rel": 2.2188255116555382e-09,
+      "ours": 163.438039245606,
+      "ref": 163.4380396082497,
+      "rel": 2.2188451622409646e-09,
       "tol": 0.0001
      },
      {
       "where": "shifting:M_kg_mol",
-      "ours": 0.03967861965204123,
-      "ref": 0.03967861962779877,
-      "rel": 6.109704024923736e-10,
+      "ours": 0.03967861965204169,
+      "ref": 0.03967861962779902,
+      "rel": 6.109756488144211e-10,
       "tol": 0.0001
      },
      {
       "where": "shifting:gamma",
-      "ours": 1.1249209911184639,
-      "ref": 1.1249209909218896,
-      "rel": 1.7474499451041023e-10,
+      "ours": 1.124920991118462,
+      "ref": 1.1249209909218956,
+      "rel": 1.747380859708451e-10,
       "tol": 0.0001
      }
     ]
@@ -2232,8 +2252,8 @@
     "status": "pass",
     "points": 4,
     "values": 40,
-    "max_rel": 2.771321265232689e-13,
-    "worst": "model=shifting|def=custom:pe_Pa",
+    "max_rel": 0.0,
+    "worst": "model=shifting|def=database:Tc_K",
     "failures": [],
     "n_failures": 0,
     "new_points": [],
@@ -2251,7 +2271,7 @@
  ],
  "summary": {
   "cases": 76,
-  "ran": 51,
+  "ran": 52,
   "no_runner": [
    "V-AERO-01",
    "V-AERO-02",
@@ -2271,7 +2291,6 @@
    "V-FLT-26",
    "V-FLT-27",
    "V-FLT-30",
-   "V-HYB-05",
    "V-MC-01",
    "V-REC-01",
    "V-REC-02",
@@ -2286,5 +2305,17 @@
   "missing_golden": []
  },
  "pass": true,
- "via_cli": true
+ "via_cli": true,
+ "ci": {
+  "run_id": "53161085753",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "f5bf85c6404e860f39c269ec3d35173d9b56880f",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
 }

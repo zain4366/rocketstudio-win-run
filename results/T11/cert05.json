@@ -1,7 +1,7 @@
 {
  "source": "github-windows",
- "date": "2026-12-25T04:04:54",
- "code_hash": "415976a0ef655664d0143e79a0bc3456b3bb2a87e13d02443c70d9f1f9bd0c91",
+ "date": "2027-01-01T15:51:32",
+ "code_hash": "0d012a3fc3e5e00691c9f3d2ddbb19d3454d97466a3791ee613ad7d0c43d871e",
  "rows": [
   {
    "file": "3D printable nose cone and fins.ork",
@@ -282,20 +282,20 @@
    "file": "Pods--powered with recovery deployment.ork",
    "sha256": "7bd35ad89a4c55ca3b5398290020558b07af98ac68dd009bc26f635f49d18fa6",
    "structure": {
-    "ours_mass_kg": 0.08914509379460647,
+    "ours_mass_kg": 0.08938490498504591,
     "or_mass_kg": 0.0893845604992015,
-    "mass_rel": -0.0026790611628858215,
-    "ours_cg_m": 0.4589808127937966,
+    "mass_rel": 3.853974808197383e-06,
+    "ours_cg_m": 0.4597532725625442,
     "or_cg_m": 0.4597566465580661,
-    "cg_rel_length": -0.0009626266531871938
+    "cg_rel_length": -4.186332390592964e-06
    },
    "launch": {
-    "ours_mass_kg": 0.11786509379460647,
+    "ours_mass_kg": 0.11810490498504592,
     "or_mass_kg": 0.11810456049920151,
-    "mass_rel": -0.002027582199898722,
-    "ours_cg_m": 0.5372073713084776,
+    "mass_rel": 2.9167869805336307e-06,
+    "ours_cg_m": 0.5376331507366838,
     "or_cg_m": 0.5376359314220448,
-    "cg_rel_length": -0.0005317419875392274
+    "cg_rel_length": -3.450174465038624e-06
    },
    "length_m": {
     "ours": 0.8053453999999997,
@@ -431,10 +431,10 @@
  ],
  "configuration": "OpenRocket's default configuration; OpenRocket's motor masses, lengths and CGs as data",
  "ci": {
-  "run_id": "51721134318",
+  "run_id": "53161085753",
   "run_attempt": "1",
   "job": "measure",
-  "commit": "1794e1d097a6f49abc3966c1401af4e7e4af9e4e",
+  "commit": "f5bf85c6404e860f39c269ec3d35173d9b56880f",
   "image": "win25-vs2026",
   "image_version": "20261213.340.1",
   "os": "Windows-2025Server-10.0.26100-SP0",

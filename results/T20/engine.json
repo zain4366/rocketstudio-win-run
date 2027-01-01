@@ -1,7 +1,7 @@
 {
- "source": "laptop",
- "code_hash": "f8c718c18870c3e45e521dc84aaf797221f3838f8df7624bd3a75729af5c3ebb",
- "date": "2026-12-25T09:07:39",
+ "source": "github-windows",
+ "code_hash": "5eb767ff3860ca3a992e798a098815458472b54c0d50576dafbd51cc14a15531",
+ "date": "2027-01-01T15:49:42",
  "calibration": {
   "level": 0.95,
   "noise_rel": 0.005,
@@ -92,7 +92,7 @@
      "eta_cstar": 0.95,
      "eta_cf": 0.97
     },
-    "seconds_per_fit": 0.06289760300016496
+    "seconds_per_fit": 0.05081458800000007
    },
    "hybrid_single_port": {
     "realisations": 100,
@@ -180,7 +180,7 @@
      "eta_cstar": 0.93,
      "eta_cf": 0.96
     },
-    "seconds_per_fit": 0.03506960400001844
+    "seconds_per_fit": 0.025570117000000038
    }
   }
  },
@@ -532,7 +532,7 @@
  "fuzz": {
   "inputs": 2500,
   "crashes": [],
-  "max_seconds": 0.005221500003244728,
+  "max_seconds": 0.002337199999999484,
   "counts": {
    "ok": 174,
    "refused": 2326
@@ -714,9 +714,9 @@
    "all_say_hybrid": true,
    "none_say_solid": true,
    "heads": [
-    "; rocketstudio 0.5.0 hybrid motor, estimate (predicted, not a certified motor)",
+    "; rocketstudio 1.0.0 hybrid motor, estimate (predicted, not a certified motor)",
     "<?xml version=\"1.0\" encoding=\"utf-8\"?>",
-    "# rocketstudio 0.5.0 hybrid motor, estimate (predicted, not a certified motor)",
+    "# rocketstudio 1.0.0 hybrid motor, estimate (predicted, not a certified motor)",
     "999",
     "999"
    ]
@@ -738,119 +738,13 @@
    "points": 33
   },
   "head": [
-   "; <APP_NAME> 0.5.0 measured thrust curve (static fire, reduced: TST-05); MEASURED, not a prediction",
+   "; <APP_NAME> 1.0.0 measured thrust curve (static fire, reduced: TST-05); MEASURED, not a prediction",
    "; record: static fire planted",
    "; total impulse 3221.7 N s, burn time 2.968 s, class L 1086"
   ]
  },
  "trim_reduction": {
-  "snapshot": {
-   "dir": "build/thrustcurve_bundle",
-   "snapshot_utc": "2026-12-23T15:59:41Z",
-   "files": 1944
-  },
-  "rule": "3 cert RASP files with the most points; trim at 5 % of the peak; 32 points (TST-09, PLAN 8.4)",
-  "curves": [
-   {
-    "simfile_id": "66266b86f307ea0002dca9a7",
-    "file": "66266b86f307ea0002dca9a7.eng",
-    "sha256": "d0eddb290a4569917ed41b5283b61c1a82931ac121e3a8abe282362a33a43d8d",
-    "points_raw": 147,
-    "max_points": 32,
-    "trim_start_s": 0.023513430649452063,
-    "trim_end_s": 1.1700114400064063,
-    "points_trimmed": 146,
-    "cut_before": 3,
-    "cut_after": 2,
-    "points_reduced": 32,
-    "impulse_trimmed_Ns": 3143.9466066658574,
-    "impulse_reduced_Ns": 3143.946606665857,
-    "peak_trimmed_N": 3081.7441,
-    "peak_reduced_N": 3081.7441,
-    "scale": 0.9999440215500761,
-    "shape_error_N": 80.4590058977401,
-    "eng": {
-     "points": 32,
-     "last_thrust_zero": true,
-     "impulse_rel": 1.586012435352213e-05
-    },
-    "rse": {
-     "well_formed": true,
-     "impulse_rel": 1.586012435352213e-05,
-     "points": 33,
-     "cg_every_point": true,
-     "cg_values": 1,
-     "auto_calc_cg": "0",
-     "mass_not_increasing": true
-    }
-   },
-   {
-    "simfile_id": "65cb418f3d44850002b80b04",
-    "file": "65cb418f3d44850002b80b04.eng",
-    "sha256": "25eba70efb8e9709824dda02265d86dc669c9e07f1d0e84864deff09e19611d1",
-    "points_raw": 73,
-    "max_points": 32,
-    "trim_start_s": 0.00030000000000000003,
-    "trim_end_s": 4.073926118153057,
-    "points_trimmed": 71,
-    "cut_before": 1,
-    "cut_after": 5,
-    "points_reduced": 32,
-    "impulse_trimmed_Ns": 7731.413291595329,
-    "impulse_reduced_Ns": 7731.4132915953305,
-    "peak_trimmed_N": 4485.5,
-    "peak_reduced_N": 4485.5,
-    "scale": 1.0008528765963438,
-    "shape_error_N": 282.9744620253166,
-    "eng": {
-     "points": 32,
-     "last_thrust_zero": true,
-     "impulse_rel": 1.0640092591164509e-06
-    },
-    "rse": {
-     "well_formed": true,
-     "impulse_rel": 1.0640092591164509e-06,
-     "points": 33,
-     "cg_every_point": true,
-     "cg_values": 1,
-     "auto_calc_cg": "0",
-     "mass_not_increasing": true
-    }
-   },
-   {
-    "simfile_id": "66229756f873440002ab2cbc",
-    "file": "66229756f873440002ab2cbc.eng",
-    "sha256": "61da7470d54b1fc4c25771972da81a9b6405850663af9d5e7d7d812a7b36ee99",
-    "points_raw": 64,
-    "max_points": 32,
-    "trim_start_s": 0.02107498824407985,
-    "trim_end_s": 1.8995396840418506,
-    "points_trimmed": 64,
-    "cut_before": 2,
-    "cut_after": 2,
-    "points_reduced": 32,
-    "impulse_trimmed_Ns": 1266.594558841467,
-    "impulse_reduced_Ns": 1266.594558841467,
-    "peak_trimmed_N": 797.10778,
-    "peak_reduced_N": 797.10778,
-    "scale": 1.0001645935567998,
-    "shape_error_N": 9.998961914520407,
-    "eng": {
-     "points": 32,
-     "last_thrust_zero": true,
-     "impulse_rel": 9.48575726081258e-06
-    },
-    "rse": {
-     "well_formed": true,
-     "impulse_rel": 9.48575726081258e-06,
-     "points": 33,
-     "cg_every_point": true,
-     "cg_values": 1,
-     "auto_calc_cg": "0",
-     "mass_not_increasing": true
-    }
-   }
-  ]
+  "error": "build/thrustcurve_bundle/manifest.json missing: the MOT-07 snapshot (run_T18 tcbundle) is needed"
  },
  "module": {
   "pipeline_solved": true,
@@ -861,7 +755,7 @@
   "stale_on_record_change": true,
   "stale_on_mapping_change": true,
   "cli_solved": true,
-  "cli_tail": "{\n \"outcomes\": [\n  {\n   \"module\": \"test_data\",\n   \"status\": \"solved\",\n   \"cache_hit\": false,\n   \"run_id\": null,\n   \"error\": null,\n   \"duration_s\": 1.5458073999907356\n  }\n ],\n \"states\": {\n  \"test_data\": \"solved\"\n },\n \"written\": \"~\\\\AppData\\\\Local\\\\Temp\\\\tmp482kxrz4\\\\t.rocketstudio\"\n}\n",
+  "cli_tail": " \"outcomes\": [\n  {\n   \"module\": \"test_data\",\n   \"status\": \"solved\",\n   \"cache_hit\": false,\n   \"run_id\": null,\n   \"error\": null,\n   \"duration_s\": 0.9482665999999824\n  }\n ],\n \"states\": {\n  \"test_data\": \"solved\"\n },\n \"written\": \"C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\tmpnjcgpfsc\\\\t.rocketstudio\"\n}\n",
   "apply_status": 200,
   "apply_body": {
    "target": "hybrid",
@@ -919,5 +813,17 @@
     "class": "M 870"
    }
   ]
+ },
+ "ci": {
+  "run_id": "53161085753",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "f5bf85c6404e860f39c269ec3d35173d9b56880f",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
  }
 }
