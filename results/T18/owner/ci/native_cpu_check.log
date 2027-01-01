@@ -1,0 +1,7 @@
+l1-generic-h: {"flight":"done","recovery":"done"} 214 values, max rel 1.03e-4, equal false
+l2-generic-j: {"flight":"done","recovery":"done"} 218 values, max rel 4.37e-4, equal false
+l3-generic-m: {"flight":"done","recovery":"done"} 218 values, max rel 6.15e-4, equal false
+knsb-dual-deploy: {"solid":"done","flight":"done","recovery":"done"} 325 values, max rel 5.64e-4, equal false
+rocketpy-valetudo: {"flight":"done","recovery":"done"} 214 values, max rel 6.94e-9, equal false
+bundled motors: no snapshot in this build, listed 0, ok undefined
+clean_check: 0 of 5 examples equal their goldens; PDF yes; errors 0
