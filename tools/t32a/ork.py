@@ -9,6 +9,7 @@ fins is another method's, 5.3 % of the length in front of OpenRocket's (ADR-012 
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -48,7 +49,7 @@ def openrocket(files: list[Path], folder: Path) -> dict:
     jar = T.find_or_jar()
     java = T.find_java(jar)
     out = folder / "or.json"
-    subprocess.run([str(java), "-Djava.awt.headless=true", "-cp", f"{jar}:{ROOT / 'tools/or_reference/dist/or_reference.jar'}", "ORReference", str(out), "cloud", *map(str, files)], check=True, capture_output=True, timeout=600)
+    subprocess.run([str(java), "-Djava.awt.headless=true", "-cp", f"{jar}{os.pathsep}{ROOT / 'tools/or_reference/dist/or_reference.jar'}", "ORReference", str(out), "cloud", *map(str, files)], check=True, capture_output=True, timeout=600)
     d = json.loads(out.read_text(encoding="utf-8"))
     got = {}
     for f in d["files"]:

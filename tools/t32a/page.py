@@ -1,4 +1,4 @@
-"""The page run of T32a (verify_T32a U2): python tools/t32a/page.py [--only section,section]
+"""The page run of T32a (verify_T32a U2): python tools/t32a/page.py [--only section,section]; python tools/t32a/page.py --data FILE only writes the projects, for a run in the installed app
 Solves the projects the run needs (kept in a temporary folder between runs with --keep DIR), starts the development sidecar with a data folder of its own and lets this machine's Chromium walk the pages
 (tools/t32a/e2e_T32a.cjs). Writes results/T32a/ui.json and results/T32a/ui/*.png; with --only it writes to --out DIR instead, so that a part never stands for the whole."""
 
@@ -48,7 +48,12 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--only")
     ap.add_argument("--out", type=Path, default=ROOT / "results" / "T32a")
     ap.add_argument("--keep", type=Path)
+    ap.add_argument("--data", type=Path)
     a = ap.parse_args(argv)
+    if a.data:
+        a.data.parent.mkdir(parents=True, exist_ok=True)
+        a.data.write_text(json.dumps({"projects": {name: made() if callable(made) else solved(*made) for name, made in PROJECTS.items()}}), encoding="utf-8")
+        return 0
     if a.only and a.out == ROOT / "results" / "T32a":
         a.out = Path(tempfile.gettempdir()) / "t32a_ui"
     (a.out / "ui").mkdir(parents=True, exist_ok=True)

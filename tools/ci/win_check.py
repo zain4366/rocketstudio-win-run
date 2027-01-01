@@ -46,7 +46,7 @@ STAGES = {"3": ("env", "analytic", "validation", "set", "timing", "report"), "5"
           "9": ("env", "engine"), "10": ("env", "engine"), "11": ("env", "engine", "compare"), "12": ("env", "engine", "compare"), "13": ("env", "engine"),
           "14": ("env", "engine"), "15": ("env", "engine"), "16": ("env", "engine"), "17": ("env", "fixtures", "engine"), "18": ("env", "engine", "upstream"),
           "19": ("env", "golden", "engine"), "20": ("env", "engine"), "21": ("env", "golden", "engine"), "22": ("env", "engine"), "23": ("env",), "24": ("env",), "25": ("env",),
-          "21a": ("env",), "23a": ("env",), "24a": ("env",), "26": ("env",), "27": ("env",), "28": ("env",), "28n": ("env",), "29": ("env",), "29p": ("env",), "30": ("env",), "30a": ("env",), "31": ("env",), "32": ("env",), "32g": (), "32s": ()}
+          "21a": ("env",), "23a": ("env",), "24a": ("env",), "26": ("env",), "27": ("env",), "28": ("env",), "28n": ("env",), "29": ("env",), "29p": ("env",), "30": ("env",), "30a": ("env",), "31": ("env",), "32": ("env",), "32g": (), "32s": (), "32a": ()}
 T2_FOLDER = Path(r"D:\rocket\install\T2")          # where run_T2.ps1's own stages install the app and look for it
 T24_PARTS = ("roundtrip", "fidelity", "hostile", "meshes", "scene3d", "fin_files", "templates", "aids", "clusters", "budgets", "bom", "stale", "api")
 NOTEBOOK = "engine/requirements-notebook.txt"          # T25 (API-02): pandas, for the tests and T25's measurement; never in the build's environment
@@ -56,6 +56,7 @@ MINUTES = {"timing": 40, "engine": 60, "upstream": 40}
 DAWN = "webgpu@0.6.2"
 T28_FLOWS = ("sod", "nozzle_q1d", "normal_shock", "wedge", "conical15", "as_t4", "f32_f64", "couette", "flat_plate", "pipe", "plumes", "sudden_start", "memory", "time_estimate", "engines")
 T29_FLOWS = ("prandtl_meyer", "cones", "culick", "ogives", "subsonic", "f32_f64", "sweep", "memory", "rockets")          # all but "ports" and "time_estimate", which have a machine of their own
+T32A_PARTS = ("drag", "own_engines", "rocketpy", "burn_rates", "bench", "plugins", "tank", "turbulence", "igniter", "ork", "unchanged", "api")
 WEBGPU = "--enable-unsafe-webgpu --ignore-gpu-blocklist"
 
 
@@ -85,7 +86,7 @@ def port_pair(j: C.Job) -> dict:
 
 def label(j: C.Job) -> None:
     """This machine's own label for every task, and T21 at the laptop's sizes."""
-    j.env.update({f"ROCKET_T{n}_SOURCE": M.GITHUB["laptop"] for n in (*range(8, 33), "21A", "23A", "24A", "30A")}, ROCKET_T21_FULL="1",
+    j.env.update({f"ROCKET_T{n}_SOURCE": M.GITHUB["laptop"] for n in (*range(8, 33), "21A", "23A", "24A", "30A", "32A")}, ROCKET_T21_FULL="1",
                  PYTHONFAULTHANDLER="1")          # a crash of Python itself names its place in the step's log
 
 
@@ -217,6 +218,9 @@ def measure(j: C.Job, tasks: list[str]) -> None:
                 if f.stat().st_mtime >= START:
                     shutil.copyfile(f, new / f.name)
             j.python("T32_goldens", ["tools/t32/goldens.py", "compare"], 15, ("pip", "T32_replace"))
+        if t == "32a":          # every part but signing and mac, which use Linux tools; then the signing step with Windows' own signtool
+            j.python("T32a_engine", ["tools/run_T32a.py", *T32A_PARTS], 30, env=dawn(j) | {"ROCKET_OR_JAR": str(openrocket(j))})
+            j.python("T32a_signing", ["tools/t32a/signing_windows.py"], 5)
         if t == "30a":          # real-time streams: the pace and the serial ports are measured alone, after the rest
             j.python("T30a_engine", ["tools/run_T30a.py", "engine"], 45, env=pymavlink(j) | port_pair(j) | {"ROCKET_BEFORE_ENGINE": str(ROOT / "before" / "T30a.tar")})
         if t == "29p":          # the motors' ports two at a time, then the time estimates with nothing beside them
@@ -324,7 +328,9 @@ def pages(j: C.Job, tasks: list[str]) -> None:
         if t.startswith("31"):          # "31.explorer+matrix": groups of its page run (tools/run_T31.py GROUPS), each in a newly started app with an empty history
             t31_pages(j, t.partition(".")[2])
             continue
-        if t.startswith("32"):          # "32.a": one part of its page run (tools/run_T32.py SHARES), in a newly started app with an empty user folder
+        if t == "32a":
+            j.python("e2edata_T32a", ["tools/t32a/page.py", "--data", "results/T32a/logs/e2e_inputs.json"], 10)
+        if t.startswith("32") and t != "32a":          # "32.a": one part of its page run (tools/run_T32.py SHARES), in a newly started app with an empty user folder
             t32_pages(j, t.partition(".")[2])
             continue
         if t in ("21", "22", "23", "24", "25", "21a", "24a", "27"):
@@ -343,7 +349,7 @@ def pages(j: C.Job, tasks: list[str]) -> None:
             j.python("T10_motors", ["tools/ci/win_library.py", env["ROCKETSTUDIO_USER_DATA"]], 20)
             user_data(j, "T10")          # and Online data off again
         with libraries_choose(j, t == "21"):
-            j.ps(f"page_T{t}", "tools/run_T6.ps1", ["-Stage", "e2e", "-Venv", j.venv, "-E2EScript", f"tools\\t{t}\\e2e_T{t}.cjs", "-E2EOutDir", f"results\\T{t}", *(("-E2EBrowserArgs", WEBGPU) if t in ("28", "29") else ())],
+            j.ps(f"page_T{t}", "tools/run_T6.ps1", ["-Stage", "e2e", "-Venv", j.venv, "-E2EScript", f"tools\\t{t}\\e2e_T{t}.cjs", "-E2EOutDir", f"results\\T{t}", *(("-E2EBrowserArgs", WEBGPU) if t in ("28", "29", "32a") else ())],
                  {"28": 60, "29": 90}.get(t, 35), ("pip", "install"), env=env)
         app_logs(j, f"T{t}")
 
