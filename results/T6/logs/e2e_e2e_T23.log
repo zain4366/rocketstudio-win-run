@@ -1,0 +1,7 @@
+launch_T6 e2e: app pid 5920, CDP port 9333
+18:28:05 contrast dark: 625 texts, worst text 4.82 (designer/Rocket: span.rd-motor-tag "C 6"), worst line 3.41
+18:28:10 contrast light: 625 texts, worst text 5.17 (flight/Summary: button.seg "Full"), worst line 3.33
+18:28:16 contrast hc-dark: 625 texts, worst text 7.54 (designer/Rocket: span.rd-motor-tag "C 6"), worst line 19.80
+18:28:22 contrast hc-light: 625 texts, worst text 8.23 (flight/Summary: button.seg "Full"), worst line 21.00
+18:29:10 e2e_T23: 27 assertions, 0 failed; features failed: none; 0 console errors
+launch_T6 e2e: node exit 0, 13 app processes seen

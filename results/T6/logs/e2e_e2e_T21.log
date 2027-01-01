@@ -1,0 +1,8 @@
+launch_T6 e2e: app pid 4028, CDP port 9333
+18:20:39 MC run: 500 runs, sensitivity 448 flights, 50 s
+18:21:54 contrast dark: 505 texts, worst text 5.21 (monte-carlo/Landing: button.seg "Full"), worst line 3.17
+18:22:00 contrast light: 505 texts, worst text 5.17 (monte-carlo/Landing: button.seg "Full"), worst line 3.18
+18:22:06 contrast hc-dark: 505 texts, worst text 8.00 (monte-carlo/Landing: button.seg "Full"), worst line 18.42
+18:22:13 contrast hc-light: 505 texts, worst text 8.23 (monte-carlo/Landing: button.seg "Full"), worst line 18.76
+18:22:33 e2e_T21: 27 assertions, 0 failed; features failed: none; 0 console errors
+launch_T6 e2e: node exit 0, 18 app processes seen
