@@ -1,0 +1,30 @@
+{
+ "source": "github-windows",
+ "code_hash": "f226eb33e0402cecac9176a82114347f22266496e2655ef9ea176d12cff749f5",
+ "date": "2027-01-01T04:13:01",
+ "method": "ETW Kernel-Network/Kernel-Process/DNS-Client per process; pktmon whole machine as context; the installed app",
+ "control_packet_seen": true,
+ "packets_off_machine": 0,
+ "named_exceptions": [],
+ "first": [],
+ "packets_seen": 3566,
+ "pages": 26,
+ "seconds": 81,
+ "plugin_tried_to_connect": true,
+ "mcp_server_on": true,
+ "reports_written": true,
+ "tour_errors": [],
+ "external_requests_of_the_page": [],
+ "ci": {
+  "run_id": "53081598753",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "334ec61f51f48486eac8bd38af8db26787cb9d6c",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}

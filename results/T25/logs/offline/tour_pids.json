@@ -1,0 +1,123 @@
+{
+ "root_pid": 3480,
+ "start_epoch_ms": 1798776681885,
+ "pids": [
+  {
+   "pid": 8088,
+   "name": "rocketstudio-sidecar.exe",
+   "type": ""
+  },
+  {
+   "pid": 1772,
+   "name": "msedgewebview2.exe",
+   "type": "utility:storage.mojom.StorageService"
+  },
+  {
+   "pid": 8428,
+   "name": "conhost.exe",
+   "type": ""
+  },
+  {
+   "pid": 9204,
+   "name": "conhost.exe",
+   "type": ""
+  },
+  {
+   "pid": 2024,
+   "name": "msedgewebview2.exe",
+   "type": "utility:network.mojom.NetworkService"
+  },
+  {
+   "pid": 876,
+   "name": "rocketstudio-sidecar.exe",
+   "type": ""
+  },
+  {
+   "pid": 4912,
+   "name": "rocketstudio-sidecar.exe",
+   "type": ""
+  },
+  {
+   "pid": 2320,
+   "name": "msedgewebview2.exe",
+   "type": "renderer"
+  },
+  {
+   "pid": 2068,
+   "name": "conhost.exe",
+   "type": ""
+  },
+  {
+   "pid": 7936,
+   "name": "conhost.exe",
+   "type": ""
+  },
+  {
+   "pid": 2200,
+   "name": "msedgewebview2.exe",
+   "type": "browser"
+  },
+  {
+   "pid": 4388,
+   "name": "conhost.exe",
+   "type": ""
+  },
+  {
+   "pid": 2008,
+   "name": "msedgewebview2.exe",
+   "type": "gpu-process"
+  },
+  {
+   "pid": 6484,
+   "name": "msedgewebview2.exe",
+   "type": "crashpad-handler"
+  },
+  {
+   "pid": 1116,
+   "name": "conhost.exe",
+   "type": ""
+  },
+  {
+   "pid": 2116,
+   "name": "rocketstudio-sidecar.exe",
+   "type": ""
+  },
+  {
+   "pid": 9108,
+   "name": "rocketstudio-sidecar.exe",
+   "type": ""
+  },
+  {
+   "pid": 8552,
+   "name": "conhost.exe",
+   "type": ""
+  },
+  {
+   "pid": 6220,
+   "name": "rocketstudio-sidecar.exe",
+   "type": ""
+  },
+  {
+   "pid": 3000,
+   "name": "rocketstudio-sidecar.exe",
+   "type": ""
+  },
+  {
+   "pid": 3480,
+   "name": "rocketstudio.exe",
+   "type": ""
+  }
+ ],
+ "ci": {
+  "run_id": "53081598753",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "334ec61f51f48486eac8bd38af8db26787cb9d6c",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
