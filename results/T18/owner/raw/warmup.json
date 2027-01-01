@@ -1,0 +1,48 @@
+{
+ "ran_at": "install",
+ "date_utc": "2027-01-01T18:15:58Z",
+ "imports": {
+  "numpy": 0.063,
+  "scipy": 0.01,
+  "scipy.integrate": 0.409,
+  "scipy.interpolate": 0.038,
+  "pydantic": 0.028,
+  "matplotlib": 0.093,
+  "matplotlib.font_manager": 3.331,
+  "matplotlib.pyplot": 0.294,
+  "netCDF4": 0.022,
+  "cftime": 0.0,
+  "rocketpy": 0.512,
+  "cea": 0.005,
+  "reportlab.platypus": 0.082,
+  "reportlab.pdfbase.ttfonts": 0.0,
+  "yaml": 0.016,
+  "skfmm": 0.003,
+  "rocketstudio.flight.module": 0.089,
+  "rocketstudio.solid.motor": 0.017,
+  "rocketstudio.reports.pdf": 0.014,
+  "rocketstudio.aero.barrowman": 0.012
+ },
+ "failed": [],
+ "frozen": true,
+ "executable": "C:\\Users\\runneradmin\\AppData\\Local\\Programs\\rocketstudio-T18-clean\\sidecar\\rocketstudio-sidecar.exe",
+ "mplconfigdir": "C:\\Users\\runneradmin\\AppData\\Local\\dev.rocketstudio.desktop\\mplconfig",
+ "font_cache_s": 0.002,
+ "font_cache_files": [
+  "fontlist-v3.11.0.json"
+ ],
+ "font_cache_dir": "C:\\Users\\runneradmin\\AppData\\Local\\dev.rocketstudio.desktop\\mplconfig",
+ "seconds": 5.04,
+ "ci": {
+  "run_id": "53172552629",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "6ced9145195da19935679e92798870565379719f",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
