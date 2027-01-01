@@ -1,0 +1,26 @@
+{
+ "source": "github-windows",
+ "code_hash": "f226eb33e0402cecac9176a82114347f22266496e2655ef9ea176d12cff749f5",
+ "date": "2027-01-01T04:10:00",
+ "sidecar_bytes": 269885353,
+ "installer_bytes": 85820348,
+ "help_in_build": true,
+ "examples_in_build": true,
+ "version_in_build": "1.0.0",
+ "packages_as_before": true,
+ "added": [],
+ "gone": [],
+ "left_out": [],
+ "ci": {
+  "run_id": "53081598753",
+  "run_attempt": "1",
+  "job": "build",
+  "commit": "334ec61f51f48486eac8bd38af8db26787cb9d6c",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "Intel64 Family 6 Model 207 Stepping 2, GenuineIntel",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
