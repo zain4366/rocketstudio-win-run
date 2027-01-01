@@ -1,0 +1,128 @@
+{
+ "root_pid": 4224,
+ "start_epoch_ms": 1798778196780,
+ "pids": [
+  {
+   "pid": 1976,
+   "name": "msedgewebview2.exe",
+   "type": "renderer"
+  },
+  {
+   "pid": 7064,
+   "name": "rocketstudio-sidecar.exe",
+   "type": ""
+  },
+  {
+   "pid": 5620,
+   "name": "msedgewebview2.exe",
+   "type": "crashpad-handler"
+  },
+  {
+   "pid": 4172,
+   "name": "msedgewebview2.exe",
+   "type": "utility:network.mojom.NetworkService"
+  },
+  {
+   "pid": 5428,
+   "name": "msedgewebview2.exe",
+   "type": "gpu-process"
+  },
+  {
+   "pid": 6980,
+   "name": "msedgewebview2.exe",
+   "type": "utility:storage.mojom.StorageService"
+  },
+  {
+   "pid": 3464,
+   "name": "rocketstudio-sidecar.exe",
+   "type": ""
+  },
+  {
+   "pid": 4980,
+   "name": "conhost.exe",
+   "type": ""
+  },
+  {
+   "pid": 7416,
+   "name": "msedgewebview2.exe",
+   "type": "browser"
+  },
+  {
+   "pid": 3900,
+   "name": "conhost.exe",
+   "type": ""
+  },
+  {
+   "pid": 5416,
+   "name": "rocketstudio-sidecar.exe",
+   "type": ""
+  },
+  {
+   "pid": 6524,
+   "name": "conhost.exe",
+   "type": ""
+  },
+  {
+   "pid": 9112,
+   "name": "rocketstudio-sidecar.exe",
+   "type": ""
+  },
+  {
+   "pid": 4560,
+   "name": "conhost.exe",
+   "type": ""
+  },
+  {
+   "pid": 6372,
+   "name": "conhost.exe",
+   "type": ""
+  },
+  {
+   "pid": 2856,
+   "name": "rocketstudio-sidecar.exe",
+   "type": ""
+  },
+  {
+   "pid": 4224,
+   "name": "rocketstudio.exe",
+   "type": ""
+  },
+  {
+   "pid": 5888,
+   "name": "rocketstudio-sidecar.exe",
+   "type": ""
+  },
+  {
+   "pid": 3000,
+   "name": "rocketstudio-sidecar.exe",
+   "type": ""
+  },
+  {
+   "pid": 7736,
+   "name": "conhost.exe",
+   "type": ""
+  },
+  {
+   "pid": 2628,
+   "name": "conhost.exe",
+   "type": ""
+  },
+  {
+   "pid": 3548,
+   "name": "msedgewebview2.exe",
+   "type": "renderer"
+  }
+ ],
+ "ci": {
+  "run_id": "53089241184",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "7ed311cc1850955052e220dab09a55a3249123ed",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 26 Model 2 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}

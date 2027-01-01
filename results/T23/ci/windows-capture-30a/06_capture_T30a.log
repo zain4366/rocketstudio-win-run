@@ -1,0 +1,36 @@
+Running tour: tools\t25\tour_T25.ps1
+tour_T25 (t25): app pid 4224
+tour_T25 (t25): report yes after 84 s, 22 app processes seen
+Whole machine (pktmon): 2085 non-loopback packets of 2098
+App (22 processes): 0 non-loopback events, 0 non-local DNS queries, 3451 loopback events (control)
+Details: D:\a\rocketstudio-win-run\rocketstudio-win-run\results\T25\logs\offline\offline_check_app.json
+offline_check: PASS
+{
+ "method": "ETW Kernel-Network/Kernel-Process/DNS-Client per process; pktmon whole machine as context; the installed app",
+ "control_packet_seen": true,
+ "packets_off_machine": 0,
+ "first": [],
+ "packets_seen": 3451,
+ "named_exceptions": [],
+ "pages": 26,
+ "seconds": 71,
+ "plugin_refused": [
+  "connect to anything",
+  "connect to anything",
+  "connect to anything",
+  "connect to anything",
+  "start a program"
+ ],
+ "plugin_tried_to_connect": true,
+ "mcp_server_on": true,
+ "bench": {
+  "state": "finished",
+  "lines": 1939,
+  "events": [
+   "on_time"
+  ]
+ },
+ "reports_written": true,
+ "tour_errors": [],
+ "external_requests_of_the_page": []
+}
