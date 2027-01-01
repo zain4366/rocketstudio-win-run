@@ -1,0 +1,1972 @@
+{
+ "source": "github-windows-webview2",
+ "code_hash": "75ab85c714126f327e3f16e3c231304a81a44f8c58125bc6db155b046a4f292e",
+ "date": "2027-01-01T18:17:37.690Z",
+ "ids": {
+  "UX-CF1": [
+   {
+    "name": "the page opens and changes its tabs within the time (P2 has the numbers)",
+    "ok": true
+   },
+   {
+    "name": "the cases to choose from, the project's nozzle chosen",
+    "ok": true,
+    "detail": [
+     {
+      "name": "The project's nozzle",
+      "off": false,
+      "on": true,
+      "why": ""
+     },
+     {
+      "name": "Port flow in the grain",
+      "off": true,
+      "on": false,
+      "why": "The project has no solid motor yet: set one up on the Solid Motor page."
+     },
+     {
+      "name": "Outside of the rocket",
+      "off": true,
+      "on": false,
+      "why": "The project has no rocket yet: build or import one on the Rocket Designer page."
+     }
+    ]
+   },
+   {
+    "name": "a case that is not built says so",
+    "ok": true,
+    "detail": [
+     {
+      "name": "The project's nozzle",
+      "off": false,
+      "on": true,
+      "why": ""
+     },
+     {
+      "name": "Port flow in the grain",
+      "off": true,
+      "on": false,
+      "why": "The project has no solid motor yet: set one up on the Solid Motor page."
+     },
+     {
+      "name": "Outside of the rocket",
+      "off": true,
+      "on": false,
+      "why": "The project has no rocket yet: build or import one on the Rocket Designer page."
+     }
+    ]
+   },
+   {
+    "name": "without a nozzle the page says what is missing and leads there",
+    "ok": true,
+    "detail": {
+     "none": "A flow field starts from the project's nozzle, and there is none yet.\n\nOpen the Nozzle page",
+     "but": {
+      "off": false,
+      "title": ""
+     }
+    }
+   },
+   {
+    "name": "where contour and gas come from, with a link",
+    "ok": true,
+    "detail": "Cone, the gas entered on the Nozzle page. Open the Nozzle page"
+   },
+   {
+    "name": "each preset at once with its cells",
+    "ok": true,
+    "detail": [
+     {
+      "key": "draft",
+      "stored": "draft",
+      "preset": 6000,
+      "shown": "5,998 (201 × 38)",
+      "cells": "5,998 (201 × 38)",
+      "memory": "1.1 MB",
+      "limit": "1.5 GB (70 %)",
+      "time": "35 s to 2 min",
+      "iterations": "about 29,000"
+     },
+     {
+      "key": "coarse",
+      "stored": "coarse",
+      "preset": 25000,
+      "shown": "25,020 (440 × 69)",
+      "cells": "25,020 (440 × 69)",
+      "memory": "4.4 MB",
+      "limit": "1.5 GB (70 %)",
+      "time": "4 to 15 min",
+      "iterations": "about 60,000"
+     },
+     {
+      "key": "medium",
+      "stored": "medium",
+      "preset": 100000,
+      "shown": "100,040 (938 × 123)",
+      "cells": "100,040 (938 × 123)",
+      "memory": "16.7 MB",
+      "limit": "1.5 GB (70 %)",
+      "time": "30 min to 2.0 h",
+      "iterations": "about 120,000"
+     },
+     {
+      "key": "fine",
+      "stored": "fine",
+      "preset": 200000,
+      "shown": "200,073 (1359 × 166)",
+      "cells": "200,073 (1359 × 166)",
+      "memory": "32.6 MB",
+      "limit": "1.5 GB (70 %)",
+      "time": "84 min to 5.6 h",
+      "iterations": "about 170,000"
+     }
+    ]
+   },
+   {
+    "name": "memory of the mesh beside the limit",
+    "ok": true,
+    "detail": [
+     {
+      "key": "draft",
+      "stored": "draft",
+      "preset": 6000,
+      "shown": "5,998 (201 × 38)",
+      "cells": "5,998 (201 × 38)",
+      "memory": "1.1 MB",
+      "limit": "1.5 GB (70 %)",
+      "time": "35 s to 2 min",
+      "iterations": "about 29,000"
+     },
+     {
+      "key": "coarse",
+      "stored": "coarse",
+      "preset": 25000,
+      "shown": "25,020 (440 × 69)",
+      "cells": "25,020 (440 × 69)",
+      "memory": "4.4 MB",
+      "limit": "1.5 GB (70 %)",
+      "time": "4 to 15 min",
+      "iterations": "about 60,000"
+     },
+     {
+      "key": "medium",
+      "stored": "medium",
+      "preset": 100000,
+      "shown": "100,040 (938 × 123)",
+      "cells": "100,040 (938 × 123)",
+      "memory": "16.7 MB",
+      "limit": "1.5 GB (70 %)",
+      "time": "30 min to 2.0 h",
+      "iterations": "about 120,000"
+     },
+     {
+      "key": "fine",
+      "stored": "fine",
+      "preset": 200000,
+      "shown": "200,073 (1359 × 166)",
+      "cells": "200,073 (1359 × 166)",
+      "memory": "32.6 MB",
+      "limit": "1.5 GB (70 %)",
+      "time": "84 min to 5.6 h",
+      "iterations": "about 170,000"
+     }
+    ]
+   },
+   {
+    "name": "an own number of cells",
+    "ok": true,
+    "detail": {
+     "e": {
+      "cells": "12,019 (294 × 51)",
+      "memory": "2.2 MB",
+      "limit": "1.5 GB (70 %)",
+      "time": "85 s to 6 min",
+      "iterations": "about 42,000"
+     },
+     "i": {
+      "geometry_source": "nozzle",
+      "domain": "nozzle_plume",
+      "model": "euler",
+      "start": "steady",
+      "mesh": "custom",
+      "chamber": "average",
+      "ambient": "engine",
+      "ambient_T_K": 288.15,
+      "gas": "engine",
+      "max_iterations": 200000,
+      "orders": 4,
+      "cells": 12000
+     }
+    }
+   },
+   {
+    "name": "too few cells are refused beside the field",
+    "ok": true,
+    "detail": {
+     "wrong": "Cells\nOut of range: allowed 2,000 to 400,000 1",
+     "cells": 12000
+    }
+   },
+   {
+    "name": "how long the run will take, from a short measurement on this card",
+    "ok": true,
+    "detail": {
+     "cells": "5,998 (201 × 38)",
+     "memory": "1.1 MB",
+     "limit": "1.5 GB (70 %)",
+     "time": "35 s to 2 min",
+     "iterations": "about 29,000"
+    }
+   },
+   {
+    "name": "the graphics card before the run",
+    "ok": true,
+    "detail": {
+     "card": "microsoft warp",
+     "info": {
+      "vendor": "microsoft",
+      "description": "",
+      "device": "",
+      "architecture": "warp"
+     }
+    }
+   },
+   {
+    "name": "how to choose the other graphics card in Windows, and that the app never does it",
+    "ok": true,
+    "detail": "How to choose another graphics card\n\nWindows decides which card this app gets. On a computer with two cards it is often the slower, power-saving one. To change that:\n\nOpen Windows Settings, System, Display, Graphics.\nChoose Microsoft Edge WebView2 in the list. If it is not there, add the desktop app msedgewebview2.exe from C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application, in the folder of its version.\nOptions: High performance. Save.\nStart this app again. The name above then shows the other card.\n\nThe app never changes this setting itself. Memory limit: Settings, GPU."
+   },
+   {
+    "name": "inviscid or laminar",
+    "ok": true,
+    "detail": {
+     "lam": "laminar"
+    }
+   },
+   {
+    "name": "steady, or a sudden start with its time",
+    "ok": true,
+    "detail": {
+     "geometry_source": "nozzle",
+     "domain": "nozzle_plume",
+     "model": "euler",
+     "start": "sudden",
+     "mesh": "draft",
+     "chamber": "average",
+     "ambient": "engine",
+     "ambient_T_K": 288.15,
+     "gas": "engine",
+     "max_iterations": 200000,
+     "orders": 4,
+     "cells": 12000,
+     "t_end_s": 0.0005
+    }
+   },
+   {
+    "name": "most iterations and how far the residual has to fall",
+    "ok": true,
+    "detail": {
+     "geometry_source": "nozzle",
+     "domain": "nozzle_plume",
+     "model": "euler",
+     "start": "steady",
+     "mesh": "draft",
+     "chamber": "average",
+     "ambient": "engine",
+     "ambient_T_K": 288.15,
+     "gas": "engine",
+     "max_iterations": 9000,
+     "orders": 5,
+     "cells": 12000,
+     "t_end_s": 0.0005
+    }
+   },
+   {
+    "name": "Ctrl and Z takes the last change back",
+    "ok": true,
+    "detail": {
+     "geometry_source": "nozzle",
+     "domain": "nozzle_plume",
+     "model": "euler",
+     "start": "steady",
+     "mesh": "draft",
+     "chamber": "average",
+     "ambient": "engine",
+     "ambient_T_K": 288.15,
+     "gas": "engine",
+     "max_iterations": 9000,
+     "orders": 4,
+     "cells": 12000,
+     "t_end_s": 0.0005
+    }
+   },
+   {
+    "name": "a plume into a vacuum is refused with the reason",
+    "ok": true,
+    "detail": "a plume in a vacuum has no edge. Take the nozzle alone, or a lower altitude"
+   },
+   {
+    "name": "the memory limit of Settings, GPU holds at once",
+    "ok": true,
+    "detail": {
+     "l0": "1.5 GB (70 %)",
+     "l1": "859 MB (40 %)"
+    }
+   },
+   {
+    "name": "without a graphics card the page says so and offers the processor",
+    "ok": true,
+    "detail": {
+     "said": "No graphics card answered (WebGPU found no adapter that it supports). Fix: Update the graphics driver, or let the processor work out a coarse mesh\nLook again",
+     "where": "Processor"
+    }
+   },
+   {
+    "name": "the picture changes while the flow is worked out; the nozzle was solved first",
+    "ok": true,
+    "detail": {
+     "p1": {
+      "colours": 196,
+      "h": 187381229
+     },
+     "p2": {
+      "colours": 196,
+      "h": 871447981
+     }
+    }
+   },
+   {
+    "name": "iteration, how far the residual fell, a progress bar and the top bar's percentage",
+    "ok": true,
+    "detail": {
+     "t1": "iteration 500, residual down 0.7 powers of ten",
+     "t2": "iteration 1,800, residual down 1.2 powers of ten, about 2 min left",
+     "f1": 1
+    }
+   },
+   {
+    "name": "other pages and tabs open during the run, the residual is drawn as it falls",
+    "ok": true,
+    "detail": {
+     "sw": [
+      50,
+      61,
+      30,
+      60,
+      56,
+      50,
+      25,
+      39,
+      57,
+      37,
+      57,
+      65
+     ],
+     "curve": 1
+    }
+   },
+   {
+    "name": "Cancel ends the run and leaves nothing",
+    "ok": true,
+    "detail": {
+     "status": "unsolved"
+    }
+   },
+   {
+    "name": "at its end the engine has the flow field and the page its numbers",
+    "ok": true,
+    "detail": {
+     "status": "solved",
+     "k": "CELLS\n5,998\nRESIDUAL DROP, POWERS OF TEN\n0.517\nEXIT MACH NUMBER\n3.19\nEstimate\nTHRUST\n1,286 N\nEstimate\nSPECIFIC IMPULSE\n213.3 s\nEstimate"
+    }
+   },
+   {
+    "name": "after a change the old picture is marked as old",
+    "ok": true
+   },
+   {
+    "name": "without a graphics card the engine works a small mesh out itself",
+    "ok": true,
+    "detail": {
+     "status": "solved",
+     "solver": {
+      "id": "numpy",
+      "name": "the engine's own solver, 64-bit",
+      "adapter": null,
+      "seconds": 0.7222110999999813,
+      "ms_per_iteration": 4.814740666666542,
+      "bytes": null
+     },
+     "e": {
+      "cells": "1,995 (95 × 21)",
+      "memory": "0.3 MB",
+      "limit": "1.5 GB (70 %)",
+      "time": "under a second to 2 s",
+      "iterations": "about 150"
+     }
+    }
+   },
+   {
+    "name": "nothing is cut off or wider than its box in three window sizes",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "every new page is walked with Tab",
+    "ok": true
+   },
+   {
+    "name": "no page shows a bare 'null', 'undefined' or 'NaN'",
+    "ok": true,
+    "detail": []
+   }
+  ],
+  "CFD-01": [
+   {
+    "name": "the cases to choose from, the project's nozzle chosen",
+    "ok": true,
+    "detail": [
+     {
+      "name": "The project's nozzle",
+      "off": false,
+      "on": true,
+      "why": ""
+     },
+     {
+      "name": "Port flow in the grain",
+      "off": true,
+      "on": false,
+      "why": "The project has no solid motor yet: set one up on the Solid Motor page."
+     },
+     {
+      "name": "Outside of the rocket",
+      "off": true,
+      "on": false,
+      "why": "The project has no rocket yet: build or import one on the Rocket Designer page."
+     }
+    ]
+   },
+   {
+    "name": "steady, or a sudden start with its time",
+    "ok": true,
+    "detail": {
+     "geometry_source": "nozzle",
+     "domain": "nozzle_plume",
+     "model": "euler",
+     "start": "sudden",
+     "mesh": "draft",
+     "chamber": "average",
+     "ambient": "engine",
+     "ambient_T_K": 288.15,
+     "gas": "engine",
+     "max_iterations": 200000,
+     "orders": 4,
+     "cells": 12000,
+     "t_end_s": 0.0005
+    }
+   },
+   {
+    "name": "a plume into a vacuum is refused with the reason",
+    "ok": true,
+    "detail": "a plume in a vacuum has no edge. Take the nozzle alone, or a lower altitude"
+   },
+   {
+    "name": "the picture changes while the flow is worked out; the nozzle was solved first",
+    "ok": true,
+    "detail": {
+     "p1": {
+      "colours": 196,
+      "h": 187381229
+     },
+     "p2": {
+      "colours": 196,
+      "h": 871447981
+     }
+    }
+   },
+   {
+    "name": "at its end the engine has the flow field and the page its numbers",
+    "ok": true,
+    "detail": {
+     "status": "solved",
+     "k": "CELLS\n5,998\nRESIDUAL DROP, POWERS OF TEN\n0.517\nEXIT MACH NUMBER\n3.19\nEstimate\nTHRUST\n1,286 N\nEstimate\nSPECIFIC IMPULSE\n213.3 s\nEstimate"
+    }
+   },
+   {
+    "name": "a sudden start is followed in time; Stop keeps what there is and says so",
+    "ok": true,
+    "detail": {
+     "words": "Following the start\niteration 800, 0.114 ms, about 51 s left\nStop and keep",
+     "c": "not_ended"
+    }
+   }
+  ],
+  "CFD-08": [
+   {
+    "name": "each preset at once with its cells",
+    "ok": true,
+    "detail": [
+     {
+      "key": "draft",
+      "stored": "draft",
+      "preset": 6000,
+      "shown": "5,998 (201 × 38)",
+      "cells": "5,998 (201 × 38)",
+      "memory": "1.1 MB",
+      "limit": "1.5 GB (70 %)",
+      "time": "35 s to 2 min",
+      "iterations": "about 29,000"
+     },
+     {
+      "key": "coarse",
+      "stored": "coarse",
+      "preset": 25000,
+      "shown": "25,020 (440 × 69)",
+      "cells": "25,020 (440 × 69)",
+      "memory": "4.4 MB",
+      "limit": "1.5 GB (70 %)",
+      "time": "4 to 15 min",
+      "iterations": "about 60,000"
+     },
+     {
+      "key": "medium",
+      "stored": "medium",
+      "preset": 100000,
+      "shown": "100,040 (938 × 123)",
+      "cells": "100,040 (938 × 123)",
+      "memory": "16.7 MB",
+      "limit": "1.5 GB (70 %)",
+      "time": "30 min to 2.0 h",
+      "iterations": "about 120,000"
+     },
+     {
+      "key": "fine",
+      "stored": "fine",
+      "preset": 200000,
+      "shown": "200,073 (1359 × 166)",
+      "cells": "200,073 (1359 × 166)",
+      "memory": "32.6 MB",
+      "limit": "1.5 GB (70 %)",
+      "time": "84 min to 5.6 h",
+      "iterations": "about 170,000"
+     }
+    ]
+   },
+   {
+    "name": "memory of the mesh beside the limit",
+    "ok": true,
+    "detail": [
+     {
+      "key": "draft",
+      "stored": "draft",
+      "preset": 6000,
+      "shown": "5,998 (201 × 38)",
+      "cells": "5,998 (201 × 38)",
+      "memory": "1.1 MB",
+      "limit": "1.5 GB (70 %)",
+      "time": "35 s to 2 min",
+      "iterations": "about 29,000"
+     },
+     {
+      "key": "coarse",
+      "stored": "coarse",
+      "preset": 25000,
+      "shown": "25,020 (440 × 69)",
+      "cells": "25,020 (440 × 69)",
+      "memory": "4.4 MB",
+      "limit": "1.5 GB (70 %)",
+      "time": "4 to 15 min",
+      "iterations": "about 60,000"
+     },
+     {
+      "key": "medium",
+      "stored": "medium",
+      "preset": 100000,
+      "shown": "100,040 (938 × 123)",
+      "cells": "100,040 (938 × 123)",
+      "memory": "16.7 MB",
+      "limit": "1.5 GB (70 %)",
+      "time": "30 min to 2.0 h",
+      "iterations": "about 120,000"
+     },
+     {
+      "key": "fine",
+      "stored": "fine",
+      "preset": 200000,
+      "shown": "200,073 (1359 × 166)",
+      "cells": "200,073 (1359 × 166)",
+      "memory": "32.6 MB",
+      "limit": "1.5 GB (70 %)",
+      "time": "84 min to 5.6 h",
+      "iterations": "about 170,000"
+     }
+    ]
+   },
+   {
+    "name": "an own number of cells",
+    "ok": true,
+    "detail": {
+     "e": {
+      "cells": "12,019 (294 × 51)",
+      "memory": "2.2 MB",
+      "limit": "1.5 GB (70 %)",
+      "time": "85 s to 6 min",
+      "iterations": "about 42,000"
+     },
+     "i": {
+      "geometry_source": "nozzle",
+      "domain": "nozzle_plume",
+      "model": "euler",
+      "start": "steady",
+      "mesh": "custom",
+      "chamber": "average",
+      "ambient": "engine",
+      "ambient_T_K": 288.15,
+      "gas": "engine",
+      "max_iterations": 200000,
+      "orders": 4,
+      "cells": 12000
+     }
+    }
+   },
+   {
+    "name": "the mesh over the picture",
+    "ok": true,
+    "detail": {
+     "q0": {
+      "colours": 208,
+      "h": 948371993
+     },
+     "q2": {
+      "colours": 706,
+      "h": 764334645
+     },
+     "q3": {
+      "colours": 208,
+      "h": 948371993
+     }
+    }
+   },
+   {
+    "name": "without a graphics card the engine works a small mesh out itself",
+    "ok": true,
+    "detail": {
+     "status": "solved",
+     "solver": {
+      "id": "numpy",
+      "name": "the engine's own solver, 64-bit",
+      "adapter": null,
+      "seconds": 0.7222110999999813,
+      "ms_per_iteration": 4.814740666666542,
+      "bytes": null
+     },
+     "e": {
+      "cells": "1,995 (95 × 21)",
+      "memory": "0.3 MB",
+      "limit": "1.5 GB (70 %)",
+      "time": "under a second to 2 s",
+      "iterations": "about 150"
+     }
+    }
+   },
+   {
+    "name": "a mesh too large for the processor is refused",
+    "ok": true,
+    "detail": "Cells\n100,048 (676 × 148)\nMemory\n12.9 MB\nLimit\n1.5 GB (70 %)\nTime\ntoo large for the processor\nIterations\nabout 150\nThe processor takes meshes up to 26,250 cells: choose Coarse or Draft."
+   }
+  ],
+  "SET-07": [
+   {
+    "name": "memory of the mesh beside the limit",
+    "ok": true,
+    "detail": [
+     {
+      "key": "draft",
+      "stored": "draft",
+      "preset": 6000,
+      "shown": "5,998 (201 × 38)",
+      "cells": "5,998 (201 × 38)",
+      "memory": "1.1 MB",
+      "limit": "1.5 GB (70 %)",
+      "time": "35 s to 2 min",
+      "iterations": "about 29,000"
+     },
+     {
+      "key": "coarse",
+      "stored": "coarse",
+      "preset": 25000,
+      "shown": "25,020 (440 × 69)",
+      "cells": "25,020 (440 × 69)",
+      "memory": "4.4 MB",
+      "limit": "1.5 GB (70 %)",
+      "time": "4 to 15 min",
+      "iterations": "about 60,000"
+     },
+     {
+      "key": "medium",
+      "stored": "medium",
+      "preset": 100000,
+      "shown": "100,040 (938 × 123)",
+      "cells": "100,040 (938 × 123)",
+      "memory": "16.7 MB",
+      "limit": "1.5 GB (70 %)",
+      "time": "30 min to 2.0 h",
+      "iterations": "about 120,000"
+     },
+     {
+      "key": "fine",
+      "stored": "fine",
+      "preset": 200000,
+      "shown": "200,073 (1359 × 166)",
+      "cells": "200,073 (1359 × 166)",
+      "memory": "32.6 MB",
+      "limit": "1.5 GB (70 %)",
+      "time": "84 min to 5.6 h",
+      "iterations": "about 170,000"
+     }
+    ]
+   },
+   {
+    "name": "how long the run will take, from a short measurement on this card",
+    "ok": true,
+    "detail": {
+     "cells": "5,998 (201 × 38)",
+     "memory": "1.1 MB",
+     "limit": "1.5 GB (70 %)",
+     "time": "35 s to 2 min",
+     "iterations": "about 29,000"
+    }
+   },
+   {
+    "name": "the graphics card before the run",
+    "ok": true,
+    "detail": {
+     "card": "microsoft warp",
+     "info": {
+      "vendor": "microsoft",
+      "description": "",
+      "device": "",
+      "architecture": "warp"
+     }
+    }
+   },
+   {
+    "name": "how to choose the other graphics card in Windows, and that the app never does it",
+    "ok": true,
+    "detail": "How to choose another graphics card\n\nWindows decides which card this app gets. On a computer with two cards it is often the slower, power-saving one. To change that:\n\nOpen Windows Settings, System, Display, Graphics.\nChoose Microsoft Edge WebView2 in the list. If it is not there, add the desktop app msedgewebview2.exe from C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application, in the folder of its version.\nOptions: High performance. Save.\nStart this app again. The name above then shows the other card.\n\nThe app never changes this setting itself. Memory limit: Settings, GPU."
+   },
+   {
+    "name": "the memory limit of Settings, GPU holds at once",
+    "ok": true,
+    "detail": {
+     "l0": "1.5 GB (70 %)",
+     "l1": "859 MB (40 %)"
+    }
+   },
+   {
+    "name": "without a graphics card the page says so and offers the processor",
+    "ok": true,
+    "detail": {
+     "said": "No graphics card answered (WebGPU found no adapter that it supports). Fix: Update the graphics driver, or let the processor work out a coarse mesh\nLook again",
+     "where": "Processor"
+    }
+   },
+   {
+    "name": "looking again finds the card",
+    "ok": true
+   }
+  ],
+  "CFD-02": [
+   {
+    "name": "inviscid or laminar",
+    "ok": true,
+    "detail": {
+     "lam": "laminar"
+    }
+   }
+  ],
+  "CFD-07": [
+   {
+    "name": "most iterations and how far the residual has to fall",
+    "ok": true,
+    "detail": {
+     "geometry_source": "nozzle",
+     "domain": "nozzle_plume",
+     "model": "euler",
+     "start": "steady",
+     "mesh": "draft",
+     "chamber": "average",
+     "ambient": "engine",
+     "ambient_T_K": 288.15,
+     "gas": "engine",
+     "max_iterations": 9000,
+     "orders": 5,
+     "cells": 12000,
+     "t_end_s": 0.0005
+    }
+   },
+   {
+    "name": "iteration, how far the residual fell, a progress bar and the top bar's percentage",
+    "ok": true,
+    "detail": {
+     "t1": "iteration 500, residual down 0.7 powers of ten",
+     "t2": "iteration 1,800, residual down 1.2 powers of ten, about 2 min left",
+     "f1": 1
+    }
+   },
+   {
+    "name": "a run that ended too early says so everywhere",
+    "ok": true,
+    "detail": {
+     "badge": {
+      "v": "not_converged",
+      "t": "Not converged"
+     },
+     "w": [
+      "The run ended after 300 iterations with the residual 0.5 orders down: not converged. The picture and the numbers may still change.",
+      "Flow separation likely: at a Mach number of 3.26 on the wall the pressure is 0.38 of ambient, below Summerfield's limit. This picture shows the nozzle flowing full, which it would not.",
+      "The gas's molar mass is assumed (24 g/mol). It changes temperatures, not pressures, Mach numbers or thrust.",
+      "A mesh this small is for a first look: shocks are smeared over a larger part of the plume."
+     ]
+    }
+   },
+   {
+    "name": "a sudden start is followed in time; Stop keeps what there is and says so",
+    "ok": true,
+    "detail": {
+     "words": "Following the start\niteration 800, 0.114 ms, about 51 s left\nStop and keep",
+     "c": "not_ended"
+    }
+   },
+   {
+    "name": "the residual on a logarithmic scale",
+    "ok": true
+   },
+   {
+    "name": "thrust and Mach number along the run",
+    "ok": true
+   },
+   {
+    "name": "converged, with iterations, fall of the residual, flow balance, cells and the card",
+    "ok": true,
+    "detail": {
+     "v": "converged",
+     "t": "Converged",
+     "facts": "Convergence\nConverged\nEstimate\nNonreacting, preliminary\nIterations\n17,400\nResidual fell by, powers of ten\n4.00\nRun time\n63.9 s\nCells\n5,998\nFlow out less flow in\n-0.0086 %\nForces on the walls less thrust at the exit\n0.0032 %\nWorked out by\ngraphics card, 32-bit: microsoft microsoft-basic-render-driver D3D12 driver version 10.0.26100.33648"
+    }
+   },
+   {
+    "name": "flow separation judged at the throat, in the expansion section and at the exit",
+    "ok": true,
+    "detail": [
+     "Throat 1.12 14.50 Attached",
+     "Expansion section, where the wall pressure first falls below a limit 3.26 0.3849 Separation likely",
+     "Exit 3.26 0.3849 Separation likely"
+    ]
+   },
+   {
+    "name": "the warnings of the flow field, also counted at the top",
+    "ok": true,
+    "detail": "Warnings\nFlow separation likely: at a Mach number of 3.26 on the wall the pressure is 0.38 of ambient, below Summerfield's limit. This picture shows the nozzle flowing full, which it would not.\nThe gas's molar mass is assumed (24 g/mol). It changes temperatures, not pressures, Mach numbers or thrust.\nA mesh this small is for a first look: shocks are smeared over a larger part of the plume."
+   }
+  ],
+  "UX-CF4": [
+   {
+    "name": "other pages and tabs open during the run, the residual is drawn as it falls",
+    "ok": true,
+    "detail": {
+     "sw": [
+      50,
+      61,
+      30,
+      60,
+      56,
+      50,
+      25,
+      39,
+      57,
+      37,
+      57,
+      65
+     ],
+     "curve": 1
+    }
+   },
+   {
+    "name": "a run that ended too early says so everywhere",
+    "ok": true,
+    "detail": {
+     "badge": {
+      "v": "not_converged",
+      "t": "Not converged"
+     },
+     "w": [
+      "The run ended after 300 iterations with the residual 0.5 orders down: not converged. The picture and the numbers may still change.",
+      "Flow separation likely: at a Mach number of 3.26 on the wall the pressure is 0.38 of ambient, below Summerfield's limit. This picture shows the nozzle flowing full, which it would not.",
+      "The gas's molar mass is assumed (24 g/mol). It changes temperatures, not pressures, Mach numbers or thrust.",
+      "A mesh this small is for a first look: shocks are smeared over a larger part of the plume."
+     ]
+    }
+   },
+   {
+    "name": "the residual on a logarithmic scale",
+    "ok": true
+   },
+   {
+    "name": "thrust and Mach number along the run",
+    "ok": true
+   },
+   {
+    "name": "converged, with iterations, fall of the residual, flow balance, cells and the card",
+    "ok": true,
+    "detail": {
+     "v": "converged",
+     "t": "Converged",
+     "facts": "Convergence\nConverged\nEstimate\nNonreacting, preliminary\nIterations\n17,400\nResidual fell by, powers of ten\n4.00\nRun time\n63.9 s\nCells\n5,998\nFlow out less flow in\n-0.0086 %\nForces on the walls less thrust at the exit\n0.0032 %\nWorked out by\ngraphics card, 32-bit: microsoft microsoft-basic-render-driver D3D12 driver version 10.0.26100.33648"
+    }
+   },
+   {
+    "name": "axial and normal force and pitching moment of every part, pitch damping, and the parts add up",
+    "ok": true,
+    "detail": [
+     "Chamber end (injector or grain) 8,505 N 0 N 0 N·m",
+     "Convergent part, pressure -7,340 N 0 N 0 N·m",
+     "Divergent part, pressure 423.4 N 0 N 0 N·m",
+     "Ambient pressure on the outside -286.5 N 0 N 0 N·m",
+     "Thrust 1,301 N 0 N 0 N·m"
+    ]
+   },
+   {
+    "name": "flow separation judged at the throat, in the expansion section and at the exit",
+    "ok": true,
+    "detail": [
+     "Throat 1.12 14.50 Attached",
+     "Expansion section, where the wall pressure first falls below a limit 3.26 0.3849 Separation likely",
+     "Exit 3.26 0.3849 Separation likely"
+    ]
+   },
+   {
+    "name": "the warnings of the flow field, also counted at the top",
+    "ok": true,
+    "detail": "Warnings\nFlow separation likely: at a Mach number of 3.26 on the wall the pressure is 0.38 of ambient, below Summerfield's limit. This picture shows the nozzle flowing full, which it would not.\nThe gas's molar mass is assumed (24 g/mol). It changes temperatures, not pressures, Mach numbers or thrust.\nA mesh this small is for a first look: shocks are smeared over a larger part of the plume."
+   },
+   {
+    "name": "beside one-dimensional flow",
+    "ok": true
+   }
+  ],
+  "UX-CF2": [
+   {
+    "name": "pressure, Mach number, density, temperature, pressure coefficient, velocities and the density gradient",
+    "ok": true,
+    "detail": [
+     {
+      "id": "mach",
+      "colours": 208,
+      "h": 948371993,
+      "bar": "Colour bar: Mach number from 0.003368 to 3.636"
+     },
+     {
+      "id": "pressure_Pa",
+      "colours": 176,
+      "h": 1616822158,
+      "bar": "Colour bar: Static pressure (MPa) from 0.01815 to 2.994"
+     },
+     {
+      "id": "density_kg_m3",
+      "colours": 68,
+      "h": 3338040405,
+      "bar": "Colour bar: Density (kg/m³) from 0.04322 to 3.164"
+     },
+     {
+      "id": "temperature_K",
+      "colours": 190,
+      "h": 3261635204,
+      "bar": "Colour bar: Temperature (K) from 287.8 to 2731"
+     },
+     {
+      "id": "speed_m_s",
+      "colours": 190,
+      "h": 1771260569,
+      "bar": "Colour bar: Speed (m/s) from 1.166 to 2543"
+     },
+     {
+      "id": "axial_velocity_m_s",
+      "colours": 148,
+      "h": 3046247608,
+      "bar": "Colour bar: Axial velocity (m/s) from -2541 to 2541"
+     },
+     {
+      "id": "radial_velocity_m_s",
+      "colours": 166,
+      "h": 4085237133,
+      "bar": "Colour bar: Radial velocity (m/s) from -546.7 to 546.7"
+     },
+     {
+      "id": "pressure_coefficient",
+      "colours": 84,
+      "h": 962785031,
+      "bar": "Colour bar: Pressure coefficient from -10.85 to 10.85"
+     },
+     {
+      "id": "density_gradient",
+      "colours": 314,
+      "h": 887461193,
+      "bar": "Colour bar: Density gradient (schlieren) from 0.0002267 to 9.163"
+     }
+    ]
+   },
+   {
+    "name": "a colour bar with name, unit and range for each",
+    "ok": true,
+    "detail": [
+     "Colour bar: Mach number from 0.003368 to 3.636",
+     "Colour bar: Static pressure (MPa) from 0.01815 to 2.994",
+     "Colour bar: Density (kg/m³) from 0.04322 to 3.164",
+     "Colour bar: Temperature (K) from 287.8 to 2731",
+     "Colour bar: Speed (m/s) from 1.166 to 2543",
+     "Colour bar: Axial velocity (m/s) from -2541 to 2541",
+     "Colour bar: Radial velocity (m/s) from -546.7 to 546.7",
+     "Colour bar: Pressure coefficient from -10.85 to 10.85",
+     "Colour bar: Density gradient (schlieren) from 0.0002267 to 9.163"
+    ]
+   },
+   {
+    "name": "picture, colour bar and scales in the units of Settings",
+    "ok": true,
+    "detail": {
+     "bar": "Colour bar: Static pressure (psi) from 2.632 to 434.2",
+     "kpi": "CELLS\n5,998\nRESIDUAL DROP, POWERS OF TEN\n4.00\nEXIT MACH NUMBER\n3.17\nEstimate\nTHRUST\n292.5 lbf\nEstimate\nSPECIFIC IMPULSE\n212.8 s\nEstimate",
+     "len": "in"
+    }
+   },
+   {
+    "name": "other colours at once",
+    "ok": true,
+    "detail": [
+     "viridis",
+     "magma",
+     "cividis",
+     "diverging",
+     "grey",
+     "contrail"
+    ]
+   },
+   {
+    "name": "the app's own colours for shock waves, by name",
+    "ok": true,
+    "detail": [
+     "viridis",
+     "magma",
+     "cividis",
+     "diverging",
+     "grey",
+     "contrail"
+    ]
+   },
+   {
+    "name": "a locked range stays when the picture changes, and lets go again",
+    "ok": true,
+    "detail": {
+     "r0": [
+      0.0033679119523062247,
+      3.6359331123927707
+     ],
+     "r1": [
+      1,
+      2
+     ],
+     "r2": [
+      1,
+      2
+     ],
+     "r3": [
+      0.0033679119523062247,
+      3.6359331123927707
+     ]
+    }
+   },
+   {
+    "name": "streamlines on and off",
+    "ok": true,
+    "detail": {
+     "ns": 8
+    }
+   },
+   {
+    "name": "the mesh over the picture",
+    "ok": true,
+    "detail": {
+     "q0": {
+      "colours": 208,
+      "h": 948371993
+     },
+     "q2": {
+      "colours": 706,
+      "h": 764334645
+     },
+     "q3": {
+      "colours": 208,
+      "h": 948371993
+     }
+    }
+   },
+   {
+    "name": "the mirror image on and off",
+    "ok": true,
+    "detail": {
+     "q0": {
+      "colours": 208,
+      "h": 948371993
+     },
+     "q4": {
+      "colours": 131,
+      "h": 2996865002
+     },
+     "q5": {
+      "colours": 208,
+      "h": 948371993
+     }
+    }
+   },
+   {
+    "name": "wheel, drag, buttons and keys move the picture",
+    "ok": true,
+    "detail": {
+     "v0": {
+      "x": 0.19696535728871822,
+      "r": 0,
+      "scale": 1361.4652971512999
+     },
+     "v1": {
+      "x": 0.19696535728871822,
+      "r": 4.882570492838568e-05,
+      "scale": 2581.992903884674
+     },
+     "v2": {
+      "x": 0.17372749326913528,
+      "r": 0.007794780378122681,
+      "scale": 2581.992903884674
+     },
+     "v3": {
+      "x": 0.17372749326913528,
+      "r": 0.007794780378122681,
+      "scale": 1844.28064563191
+     },
+     "v4": {
+      "x": 0.2099475773209918,
+      "r": 0.007794780378122681,
+      "scale": 2305.3508070398875
+     }
+    }
+   },
+   {
+    "name": "0 or the button shows everything again",
+    "ok": true,
+    "detail": {
+     "v0": {
+      "x": 0.19696535728871822,
+      "r": 0,
+      "scale": 1361.4652971512999
+     },
+     "v5": {
+      "x": 0.19696535728871822,
+      "r": 0,
+      "scale": 1361.4652971512999
+     }
+    }
+   },
+   {
+    "name": "the page says nonreacting and preliminary beside the picture",
+    "ok": true,
+    "detail": "Nonreacting, preliminary"
+   },
+   {
+    "name": "the wall is drawn where the engine's contour is (to a pixel or two)",
+    "ok": true,
+    "detail": {
+     "wall": [
+      {
+       "mid": 169,
+       "axis": 183
+      },
+      {
+       "mid": 153,
+       "axis": 183
+      }
+     ],
+     "px_per_m": 1361.4652971512999,
+     "at6": 0.021938471123576164
+    }
+   },
+   {
+    "name": "a click reads every quantity at that point; a place can be typed too",
+    "ok": true,
+    "detail": {
+     "shown": "Mach number\n0.922\nStatic pressure\n1.836 MPa\nDensity\n2.105 kg/m³\nTemperature\n2,518 K\nSpeed\n943.1 m/s\nAxial velocity\n942.6 m/s\nRadial velocity\n-30.26 m/s\nPressure coefficient\n6.510\nDensity gradient (schlieren)\n1.923",
+     "probes": [
+      {
+       "what": "Mach number at x 37.6 mm, r 2.0 mm",
+       "page": 2.5306246280670166,
+       "engine": 2.530624554674689
+      },
+      {
+       "what": "Mach number at x 112.7 mm, r 9.0 mm",
+       "page": 3.5877673625946045,
+       "engine": 3.587767336764146
+      },
+      {
+       "what": "Mach number at x -10.0 mm, r 3.0 mm",
+       "page": 0.4043908715248108,
+       "engine": 0.40439088499296694
+      },
+      {
+       "what": "Mach number at x -0.0 mm, r 5.0 mm",
+       "page": 0.9218014478683472,
+       "engine": 0.9218014530778685
+      }
+     ]
+    }
+   },
+   {
+    "name": "a typed place is read",
+    "ok": true
+   },
+   {
+    "name": "a line drawn across the flow gives its plot",
+    "ok": true,
+    "detail": {
+     "a": [
+      0.06762952842534561,
+      0
+     ],
+     "b": [
+      0.22543182176395488,
+      0
+     ],
+     "n": 300,
+     "ok": 300
+    }
+   }
+  ],
+  "CFD-06": [
+   {
+    "name": "pressure, Mach number, density, temperature, pressure coefficient, velocities and the density gradient",
+    "ok": true,
+    "detail": [
+     {
+      "id": "mach",
+      "colours": 208,
+      "h": 948371993,
+      "bar": "Colour bar: Mach number from 0.003368 to 3.636"
+     },
+     {
+      "id": "pressure_Pa",
+      "colours": 176,
+      "h": 1616822158,
+      "bar": "Colour bar: Static pressure (MPa) from 0.01815 to 2.994"
+     },
+     {
+      "id": "density_kg_m3",
+      "colours": 68,
+      "h": 3338040405,
+      "bar": "Colour bar: Density (kg/m³) from 0.04322 to 3.164"
+     },
+     {
+      "id": "temperature_K",
+      "colours": 190,
+      "h": 3261635204,
+      "bar": "Colour bar: Temperature (K) from 287.8 to 2731"
+     },
+     {
+      "id": "speed_m_s",
+      "colours": 190,
+      "h": 1771260569,
+      "bar": "Colour bar: Speed (m/s) from 1.166 to 2543"
+     },
+     {
+      "id": "axial_velocity_m_s",
+      "colours": 148,
+      "h": 3046247608,
+      "bar": "Colour bar: Axial velocity (m/s) from -2541 to 2541"
+     },
+     {
+      "id": "radial_velocity_m_s",
+      "colours": 166,
+      "h": 4085237133,
+      "bar": "Colour bar: Radial velocity (m/s) from -546.7 to 546.7"
+     },
+     {
+      "id": "pressure_coefficient",
+      "colours": 84,
+      "h": 962785031,
+      "bar": "Colour bar: Pressure coefficient from -10.85 to 10.85"
+     },
+     {
+      "id": "density_gradient",
+      "colours": 314,
+      "h": 887461193,
+      "bar": "Colour bar: Density gradient (schlieren) from 0.0002267 to 9.163"
+     }
+    ]
+   },
+   {
+    "name": "a colour bar with name, unit and range for each",
+    "ok": true,
+    "detail": [
+     "Colour bar: Mach number from 0.003368 to 3.636",
+     "Colour bar: Static pressure (MPa) from 0.01815 to 2.994",
+     "Colour bar: Density (kg/m³) from 0.04322 to 3.164",
+     "Colour bar: Temperature (K) from 287.8 to 2731",
+     "Colour bar: Speed (m/s) from 1.166 to 2543",
+     "Colour bar: Axial velocity (m/s) from -2541 to 2541",
+     "Colour bar: Radial velocity (m/s) from -546.7 to 546.7",
+     "Colour bar: Pressure coefficient from -10.85 to 10.85",
+     "Colour bar: Density gradient (schlieren) from 0.0002267 to 9.163"
+    ]
+   },
+   {
+    "name": "picture, colour bar and scales in the units of Settings",
+    "ok": true,
+    "detail": {
+     "bar": "Colour bar: Static pressure (psi) from 2.632 to 434.2",
+     "kpi": "CELLS\n5,998\nRESIDUAL DROP, POWERS OF TEN\n4.00\nEXIT MACH NUMBER\n3.17\nEstimate\nTHRUST\n292.5 lbf\nEstimate\nSPECIFIC IMPULSE\n212.8 s\nEstimate",
+     "len": "in"
+    }
+   },
+   {
+    "name": "other colours at once",
+    "ok": true,
+    "detail": [
+     "viridis",
+     "magma",
+     "cividis",
+     "diverging",
+     "grey",
+     "contrail"
+    ]
+   },
+   {
+    "name": "the app's own colours for shock waves, by name",
+    "ok": true,
+    "detail": [
+     "viridis",
+     "magma",
+     "cividis",
+     "diverging",
+     "grey",
+     "contrail"
+    ]
+   },
+   {
+    "name": "a locked range stays when the picture changes, and lets go again",
+    "ok": true,
+    "detail": {
+     "r0": [
+      0.0033679119523062247,
+      3.6359331123927707
+     ],
+     "r1": [
+      1,
+      2
+     ],
+     "r2": [
+      1,
+      2
+     ],
+     "r3": [
+      0.0033679119523062247,
+      3.6359331123927707
+     ]
+    }
+   },
+   {
+    "name": "streamlines on and off",
+    "ok": true,
+    "detail": {
+     "ns": 8
+    }
+   },
+   {
+    "name": "the wall is drawn where the engine's contour is (to a pixel or two)",
+    "ok": true,
+    "detail": {
+     "wall": [
+      {
+       "mid": 169,
+       "axis": 183
+      },
+      {
+       "mid": 153,
+       "axis": 183
+      }
+     ],
+     "px_per_m": 1361.4652971512999,
+     "at6": 0.021938471123576164
+    }
+   },
+   {
+    "name": "a click reads every quantity at that point; a place can be typed too",
+    "ok": true,
+    "detail": {
+     "shown": "Mach number\n0.922\nStatic pressure\n1.836 MPa\nDensity\n2.105 kg/m³\nTemperature\n2,518 K\nSpeed\n943.1 m/s\nAxial velocity\n942.6 m/s\nRadial velocity\n-30.26 m/s\nPressure coefficient\n6.510\nDensity gradient (schlieren)\n1.923",
+     "probes": [
+      {
+       "what": "Mach number at x 37.6 mm, r 2.0 mm",
+       "page": 2.5306246280670166,
+       "engine": 2.530624554674689
+      },
+      {
+       "what": "Mach number at x 112.7 mm, r 9.0 mm",
+       "page": 3.5877673625946045,
+       "engine": 3.587767336764146
+      },
+      {
+       "what": "Mach number at x -10.0 mm, r 3.0 mm",
+       "page": 0.4043908715248108,
+       "engine": 0.40439088499296694
+      },
+      {
+       "what": "Mach number at x -0.0 mm, r 5.0 mm",
+       "page": 0.9218014478683472,
+       "engine": 0.9218014530778685
+      }
+     ]
+    }
+   },
+   {
+    "name": "above it: case, solver, model, cells, iterations",
+    "ok": true,
+    "detail": {
+     "case": "Nozzle and plume, conical contour",
+     "solver": "2-D flow solver on the graphics card",
+     "model": "Inviscid (Euler)",
+     "cells": "5,998 cells",
+     "iterations": "17,400 iterations, converged"
+    }
+   }
+  ],
+  "CFD-11": [
+   {
+    "name": "the page says nonreacting and preliminary beside the picture",
+    "ok": true,
+    "detail": "Nonreacting, preliminary"
+   },
+   {
+    "name": "above it: case, solver, model, cells, iterations",
+    "ok": true,
+    "detail": {
+     "case": "Nozzle and plume, conical contour",
+     "solver": "2-D flow solver on the graphics card",
+     "model": "Inviscid (Euler)",
+     "cells": "5,998 cells",
+     "iterations": "17,400 iterations, converged"
+    }
+   },
+   {
+    "name": "below it: nonreacting, preliminary",
+    "ok": true,
+    "detail": "Nonreacting, preliminary: not combustion CFD, not conjugate heat transfer."
+   }
+  ],
+  "CFD-10": [
+   {
+    "name": "axial and normal force and pitching moment of every part, pitch damping, and the parts add up",
+    "ok": true,
+    "detail": [
+     "Chamber end (injector or grain) 8,505 N 0 N 0 N·m",
+     "Convergent part, pressure -7,340 N 0 N 0 N·m",
+     "Divergent part, pressure 423.4 N 0 N 0 N·m",
+     "Ambient pressure on the outside -286.5 N 0 N 0 N·m",
+     "Thrust 1,301 N 0 N 0 N·m"
+    ]
+   },
+   {
+    "name": "beside one-dimensional flow",
+    "ok": true
+   }
+  ],
+  "UX-CF6": [
+   {
+    "name": "the picture is saved",
+    "ok": true,
+    "detail": {
+     "name": "Flow example flow field mach number.png",
+     "paint": {
+      "w": 1920,
+      "h": 1276,
+      "header": {
+       "dark": 8758,
+       "colours": 104
+      },
+      "footer": {
+       "dark": 3990,
+       "colours": 101
+      },
+      "colour_bar": {
+       "dark": 28742,
+       "colours": 218
+      },
+      "field": {
+       "dark": 796661,
+       "colours": 516
+      }
+     }
+    }
+   },
+   {
+    "name": "the flow field as a VTK file",
+    "ok": true,
+    "detail": {
+     "name": "Flow example flow field.vtk",
+     "bytes": 534277
+    }
+   },
+   {
+    "name": "the values along a line as CSV",
+    "ok": true,
+    "detail": {
+     "name": "Flow example flow field line.csv",
+     "lines": 501,
+     "head": [
+      "distance_m,x_m,r_m,mach,pressure_Pa,density_kg_m3,temperature_K,speed_m_s,axial_velocity_m_s,radial_velocity_m_s,pressure_coefficient,density_gradient",
+      "0,0.0676295284,0,2.99776478,63735.6341,0.127860282,1438.87713,2318.5235,2318.44222,19.4137555,-0.141038377,0.736515044",
+      "0.000316237061,0.0679457655,0,2.99776478,63735.6341,0.127860282,1438.87713,2318.5235,2318.44222,19.4137555,-0.141038377,0.736515044"
+     ]
+    }
+   }
+  ],
+  "UX-CF3": [
+   {
+    "name": "the picture is saved",
+    "ok": true,
+    "detail": {
+     "name": "Flow example flow field mach number.png",
+     "paint": {
+      "w": 1920,
+      "h": 1276,
+      "header": {
+       "dark": 8758,
+       "colours": 104
+      },
+      "footer": {
+       "dark": 3990,
+       "colours": 101
+      },
+      "colour_bar": {
+       "dark": 28742,
+       "colours": 218
+      },
+      "field": {
+       "dark": 796661,
+       "colours": 516
+      }
+     }
+    }
+   },
+   {
+    "name": "above it: case, solver, model, cells, iterations",
+    "ok": true,
+    "detail": {
+     "case": "Nozzle and plume, conical contour",
+     "solver": "2-D flow solver on the graphics card",
+     "model": "Inviscid (Euler)",
+     "cells": "5,998 cells",
+     "iterations": "17,400 iterations, converged"
+    }
+   },
+   {
+    "name": "below it: nonreacting, preliminary",
+    "ok": true,
+    "detail": "Nonreacting, preliminary: not combustion CFD, not conjugate heat transfer."
+   }
+  ],
+  "CFD-09": [
+   {
+    "name": "the picture is saved",
+    "ok": true,
+    "detail": {
+     "name": "Flow example flow field mach number.png",
+     "paint": {
+      "w": 1920,
+      "h": 1276,
+      "header": {
+       "dark": 8758,
+       "colours": 104
+      },
+      "footer": {
+       "dark": 3990,
+       "colours": 101
+      },
+      "colour_bar": {
+       "dark": 28742,
+       "colours": 218
+      },
+      "field": {
+       "dark": 796661,
+       "colours": 516
+      }
+     }
+    }
+   },
+   {
+    "name": "the flow field as a VTK file",
+    "ok": true,
+    "detail": {
+     "name": "Flow example flow field.vtk",
+     "bytes": 534277
+    }
+   }
+  ]
+ },
+ "features": {
+  "case_picker": true,
+  "unavailable_cases_say_why": true,
+  "source_shown": true,
+  "mesh_presets_live": true,
+  "memory_estimate": true,
+  "mesh_custom": true,
+  "wrong_input_said": true,
+  "time_estimate": true,
+  "adapter_shown": true,
+  "adapter_help": true,
+  "model_picker": true,
+  "start_picker": true,
+  "limits": true,
+  "undo": true,
+  "settings_live": true,
+  "no_adapter_said": true,
+  "run_live": true,
+  "run_progress": true,
+  "page_usable_while_running": true,
+  "run_cancel": true,
+  "run_finishes": true,
+  "badge_not_converged": true,
+  "stale_flag": true,
+  "field_every": true,
+  "colour_bar": true,
+  "field_units": true,
+  "units": true,
+  "colormap_picker": true,
+  "shock_colormap": true,
+  "range_lock": true,
+  "streamlines": true,
+  "mesh_overlay": true,
+  "mirror": true,
+  "zoom_pan": true,
+  "reset_view": true,
+  "label_preliminary": true,
+  "probe": true,
+  "line_probe": true,
+  "residual_plot": true,
+  "integral_plot": true,
+  "badge_converged": true,
+  "forces_table": true,
+  "screening": true,
+  "warnings": true,
+  "png": true,
+  "png_header": true,
+  "png_footer": true,
+  "vtk": true,
+  "csv": true,
+  "cpu_run": true
+ },
+ "page_switch": {
+  "flowfield/Field": {
+   "first_ms": 48.40000000002328,
+   "later_ms": [
+    32.20000000006985,
+    32.09999999997672,
+    31.199999999953434,
+    32,
+    31.5,
+    36.10000000009313
+   ]
+  },
+  "flowfield/Residuals": {
+   "first_ms": 27.5,
+   "later_ms": [
+    26.29999999993015,
+    23.400000000023283,
+    18.600000000093132,
+    25.20000000006985,
+    28.199999999953434,
+    20
+   ]
+  },
+  "flowfield/Export": {
+   "first_ms": 25,
+   "later_ms": [
+    22,
+    46.59999999997672,
+    37.800000000046566,
+    17.79999999993015,
+    16.5,
+    38
+   ]
+  }
+ },
+ "contrast": {
+  "dark": {
+   "samples": 330,
+   "lines": 8,
+   "worst_text": 5.214736118699698,
+   "worst_line": 3.412359123981078,
+   "worst_text_where": "flowfield/Field: button.seg \"Full\"",
+   "worst_line_where": "flowfield/Field: button.btn.small \"Guide\"",
+   "tabs": [
+    "flowfield/Field",
+    "flowfield/Residuals",
+    "flowfield/Export"
+   ],
+   "fails": []
+  },
+  "light": {
+   "samples": 330,
+   "lines": 8,
+   "worst_text": 5.168555560022562,
+   "worst_line": 3.4711512094635015,
+   "worst_text_where": "flowfield/Field: button.seg \"Full\"",
+   "worst_line_where": "flowfield/Field: select#cfd-field.text-field \"Mach numberStatic pressureDens\"",
+   "tabs": [
+    "flowfield/Field",
+    "flowfield/Residuals",
+    "flowfield/Export"
+   ],
+   "fails": []
+  },
+  "hc-dark": {
+   "samples": 330,
+   "lines": 8,
+   "worst_text": 7.998433220198195,
+   "worst_line": 19.79814571052481,
+   "worst_text_where": "flowfield/Field: button.seg \"Full\"",
+   "worst_line_where": "flowfield/Field: button.btn.small \"Guide\"",
+   "tabs": [
+    "flowfield/Field",
+    "flowfield/Residuals",
+    "flowfield/Export"
+   ],
+   "fails": []
+  },
+  "hc-light": {
+   "samples": 330,
+   "lines": 8,
+   "worst_text": 8.228098684296217,
+   "worst_line": 21,
+   "worst_text_where": "flowfield/Field: button.seg \"Full\"",
+   "worst_line_where": "flowfield/Field: button.btn.small \"Guide\"",
+   "tabs": [
+    "flowfield/Field",
+    "flowfield/Residuals",
+    "flowfield/Export"
+   ],
+   "fails": []
+  }
+ },
+ "keyboard": {
+  "tabs": {
+   "flowfield/Field": {
+    "focusable": 65,
+    "reached": 65,
+    "missed": []
+   },
+   "flowfield/Residuals": {
+    "focusable": 38,
+    "reached": 38,
+    "missed": []
+   },
+   "flowfield/Export": {
+    "focusable": 30,
+    "reached": 30,
+    "missed": []
+   }
+  }
+ },
+ "screenshots": [
+  "T28_no_nozzle.png",
+  "T28_graphics_card.png",
+  "T28_no_graphics_card.png",
+  "T28_running.png",
+  "T28_running_residuals.png",
+  "T28_not_converged.png",
+  "T28_sudden_start.png",
+  "T28_field_pressure_pa.png",
+  "T28_field_temperature_k.png",
+  "T28_field_density_gradient.png",
+  "T28_imperial.png",
+  "T28_streamlines.png",
+  "T28_mesh.png",
+  "T28_half.png",
+  "T28_probe.png",
+  "T28_line_probe.png",
+  "T28_residuals.png",
+  "T28_forces.png",
+  "T28_screening.png",
+  "T28_export.png",
+  "T28_saved_picture.png",
+  "T28_processor.png",
+  "T28_light_flowfield_field.png",
+  "T28_light_flowfield_residuals.png",
+  "T28_light_flowfield_export.png",
+  "T28_hc-dark_flowfield_field.png"
+ ],
+ "notes": [],
+ "inputs": {
+  "code_hash": "75ab85c714126f327e3f16e3c231304a81a44f8c58125bc6db155b046a4f292e"
+ },
+ "adapter": "microsoft warp",
+ "while_running": {
+  "switch_ms": [
+   50.40000000002328,
+   61,
+   30.199999999953434,
+   60.199999999953434,
+   56.29999999993015,
+   49.800000000046566,
+   24.900000000023283,
+   38.5,
+   57.10000000009313,
+   36.90000000002328,
+   57.09999999997672,
+   64.89999999990687
+  ]
+ },
+ "scale": {
+  "px_per_m": 1361.4652971512999,
+  "rows": [
+   {
+    "what": "throat radius",
+    "size_m": 0.01,
+    "drawn_px": 13.61465297151301
+   },
+   {
+    "what": "exit radius",
+    "size_m": 0.03,
+    "drawn_px": 40.843958914539
+   },
+   {
+    "what": "throat to exit",
+    "size_m": 0.075143929,
+    "drawn_px": 102.30585162510121
+   },
+   {
+    "what": "exit diameter",
+    "size_m": 0.06,
+    "drawn_px": 81.687917829078
+   }
+  ],
+  "wall_drawn": [
+   {
+    "mid": 169,
+    "axis": 183
+   },
+   {
+    "mid": 153,
+    "axis": 183
+   }
+  ],
+  "probes": [
+   {
+    "what": "Mach number at x 37.6 mm, r 2.0 mm",
+    "page": 2.5306246280670166,
+    "engine": 2.530624554674689
+   },
+   {
+    "what": "Mach number at x 112.7 mm, r 9.0 mm",
+    "page": 3.5877673625946045,
+    "engine": 3.587767336764146
+   },
+   {
+    "what": "Mach number at x -10.0 mm, r 3.0 mm",
+    "page": 0.4043908715248108,
+    "engine": 0.40439088499296694
+   },
+   {
+    "what": "Mach number at x -0.0 mm, r 5.0 mm",
+    "page": 0.9218014478683472,
+    "engine": 0.9218014530778685
+   }
+  ]
+ },
+ "picture": {
+  "width": 1920,
+  "height": 1276,
+  "header": {
+   "case": "Nozzle and plume, conical contour",
+   "solver": "2-D flow solver on the graphics card",
+   "model": "Inviscid (Euler)",
+   "cells": "5,998 cells",
+   "iterations": "17,400 iterations, converged"
+  },
+  "footer": "Nonreacting, preliminary: not combustion CFD, not conjugate heat transfer.",
+  "colour_bar_unit": "no unit",
+  "colour_bar_ticks": 7,
+  "bytes": 504762,
+  "header_painted": true,
+  "footer_painted": true,
+  "colour_bar_painted": true
+ },
+ "windows": {
+  "1280x720": {
+   "flowfield/Field": {
+    "sideways_px": 0,
+    "cut_off": []
+   },
+   "flowfield/Residuals": {
+    "sideways_px": 0,
+    "cut_off": []
+   },
+   "flowfield/Export": {
+    "sideways_px": 0,
+    "cut_off": []
+   }
+  },
+  "1536x864": {
+   "flowfield/Field": {
+    "sideways_px": 0,
+    "cut_off": []
+   },
+   "flowfield/Residuals": {
+    "sideways_px": 0,
+    "cut_off": []
+   },
+   "flowfield/Export": {
+    "sideways_px": 0,
+    "cut_off": []
+   }
+  },
+  "1920x1080": {
+   "flowfield/Field": {
+    "sideways_px": 0,
+    "cut_off": []
+   },
+   "flowfield/Residuals": {
+    "sideways_px": 0,
+    "cut_off": []
+   },
+   "flowfield/Export": {
+    "sideways_px": 0,
+    "cut_off": []
+   }
+  }
+ },
+ "stray_words": 0,
+ "strays": [],
+ "all_console_errors": [],
+ "console_errors": 0,
+ "external_requests": 0,
+ "external_urls": [],
+ "ci": {
+  "run_id": "53172552629",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "6ced9145195da19935679e92798870565379719f",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
