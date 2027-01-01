@@ -313,6 +313,8 @@ async function shareA() {
         for (const s of TOUR) {
           await waitFor(async (id) => { const t = (await import("/static/js/guided.js")).tourState(); return t && t.step === id && !t.ring.hidden; }, s.id, 6000, 60);
           await sleep(260);
+          // the sidebar and the bars are drawn anew now and then, and the tour looks for its target again every 200 ms: a look in between would measure an element that is gone
+          await waitFor(async () => { const t = (await import("/static/js/guided.js")).tourState(); return t && t.target && t.target.isConnected; }, null, 1000, 20);
           row[s.id] = await ev(async (min) => {
             const t = (await import("/static/js/guided.js")).tourState(), P = window.__probe;
             if (!t || !t.target) return { target_shown: false };
