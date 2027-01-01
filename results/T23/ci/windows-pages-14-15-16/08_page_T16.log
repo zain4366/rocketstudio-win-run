@@ -1,0 +1,8 @@
+node: C:\Program Files\nodejs\node.exe; playwright-core: D:\a\_temp\node\node_modules\playwright-core
+== e2e_e2e_T16 ==  (powershell -NoProfile -ExecutionPolicy Bypass -File D:\a\rocketstudio-win-run\rocketstudio-win-run\tools\t6\launch_T6.ps1 -Mode e2e -Port 9333 -Script D:\a\rocketstudio-win-run\rocketstudio-win-run\tools\t16\e2e_T16.cjs -OutDir D:\a\rocketstudio-win-run\rocketstudio-win-run\results\T16)
+launch_T6 e2e: app pid 7352, CDP port 9333
+04:14:06 page switch: first 24.0 ms, later 24.6, 27.1, 31.0, 20.9
+04:15:00 Monte Carlo: 100 runs ok, 15 reused, 31.2 s on 2 workers
+04:15:40 e2e_T16: 17 screenshots, 37 assertions, 0 failed; 0 console errors
+launch_T6 e2e: node exit 0, 24 app processes seen
+run_T6 e2e: done
