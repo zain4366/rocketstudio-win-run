@@ -1,0 +1,25 @@
+{
+ "source": "github-windows",
+ "date": "2027-01-01T18:16:47",
+ "code_hash": "66b358501c09fed06b19eb0d2afd46bfdae128c82b6a01cbdf613644d65bf831",
+ "issue": "https://github.com/RocketPy-Team/RocketPy/issues/1186",
+ "pull_request": "https://github.com/RocketPy-Team/RocketPy/pull/1196",
+ "b1_tolerance": 0.05,
+ "gated": false,
+ "note": "measurement only: verify_T15 B1 with RocketPy PR #1196 applied to a temporary copy of the installed RocketPy; the app and every check keep RocketPy 1.13.0 unmodified (ADR-006)",
+ "runs": {},
+ "applied": false,
+ "why": "the installed RocketPy (?) does not have the 1.13.0 text the PR edits",
+ "ci": {
+  "run_id": "53172552629",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "6ced9145195da19935679e92798870565379719f",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
