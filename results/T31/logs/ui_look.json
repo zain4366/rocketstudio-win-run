@@ -1,0 +1,221 @@
+{
+ "source": "github-windows-webview2",
+ "code_hash": "942526821b97f3ba6c0289356884fc73315b625d8caa6a87156433d763bf86ca",
+ "date": "2027-01-01T18:17:25.198Z",
+ "ids": {
+  "UX-F5": [
+   {
+    "name": "nothing is cut off or wider than its box in three window sizes",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "every new page is walked with Tab",
+    "ok": true
+   },
+   {
+    "name": "no page shows a bare 'null', 'undefined' or 'NaN'",
+    "ok": true,
+    "detail": []
+   }
+  ]
+ },
+ "features": {},
+ "page_switch": {},
+ "contrast": {
+  "dark": {
+   "samples": 531,
+   "lines": 36,
+   "worst_text": 5.214736118699698,
+   "worst_line": 3.412359123981078,
+   "worst_text_where": "explorer/Runs: button.seg \"Full\"",
+   "worst_line_where": "explorer/Runs: button.btn.small \"Guide\"",
+   "tabs": [
+    "explorer/Runs",
+    "explorer/Correlogram",
+    "flight/Replay",
+    "solid/Burnback",
+    "flowfield/Field"
+   ],
+   "fails": []
+  },
+  "light": {
+   "samples": 531,
+   "lines": 36,
+   "worst_text": 5.168555560022562,
+   "worst_line": 3.329562845734628,
+   "worst_text_where": "explorer/Runs: button.seg \"Full\"",
+   "worst_line_where": "flight/Replay: button#rpl-cut.btn.small \"Motor cut open\"",
+   "tabs": [
+    "explorer/Runs",
+    "explorer/Correlogram",
+    "flight/Replay",
+    "solid/Burnback",
+    "flowfield/Field"
+   ],
+   "fails": []
+  },
+  "hc-dark": {
+   "samples": 531,
+   "lines": 36,
+   "worst_text": 7.998433220198195,
+   "worst_line": 7.998433220198195,
+   "worst_text_where": "explorer/Runs: button.seg \"Full\"",
+   "worst_line_where": "flight/Replay: button#rpl-hud.btn.small \"Numbers\"",
+   "tabs": [
+    "explorer/Runs",
+    "explorer/Correlogram",
+    "flight/Replay",
+    "solid/Burnback",
+    "flowfield/Field"
+   ],
+   "fails": []
+  },
+  "hc-light": {
+   "samples": 531,
+   "lines": 36,
+   "worst_text": 8.228098684296217,
+   "worst_line": 8.228098684296217,
+   "worst_text_where": "explorer/Runs: button.seg \"Full\"",
+   "worst_line_where": "flight/Replay: button#rpl-hud.btn.small \"Numbers\"",
+   "tabs": [
+    "explorer/Runs",
+    "explorer/Correlogram",
+    "flight/Replay",
+    "solid/Burnback",
+    "flowfield/Field"
+   ],
+   "fails": []
+  }
+ },
+ "keyboard": {
+  "tabs": {
+   "explorer/Runs": {
+    "focusable": 117,
+    "reached": 117,
+    "missed": []
+   },
+   "explorer/Correlogram": {
+    "focusable": 19,
+    "reached": 19,
+    "missed": []
+   },
+   "flight/Replay": {
+    "focusable": 70,
+    "reached": 70,
+    "missed": []
+   },
+   "solid/Burnback": {
+    "focusable": 87,
+    "reached": 87,
+    "missed": []
+   },
+   "flowfield/Field": {
+    "focusable": 69,
+    "reached": 69,
+    "missed": []
+   }
+  }
+ },
+ "screenshots": [
+  "T31_light_explorer_runs.png",
+  "T31_light_explorer_correlogram.png",
+  "T31_light_flight_replay.png",
+  "T31_light_solid_burnback.png",
+  "T31_light_flowfield_field.png",
+  "T31_hc-dark_explorer_runs.png",
+  "T31_hc-dark_explorer_correlogram.png",
+  "T31_hc-dark_flight_replay.png",
+  "T31_hc-dark_solid_burnback.png"
+ ],
+ "notes": [],
+ "webview": "Microsoft Edge 158.0.4370.61, Chromium 158.0.8127.108, Microsoft Edge WebView2 158.0.4370.61",
+ "videos": [],
+ "sequences": [],
+ "windows": {
+  "1280x720": {
+   "explorer/Runs": {
+    "sideways_px": 0,
+    "cut_off": []
+   },
+   "explorer/Correlogram": {
+    "sideways_px": 0,
+    "cut_off": []
+   },
+   "flight/Replay": {
+    "sideways_px": 0,
+    "cut_off": []
+   },
+   "solid/Burnback": {
+    "sideways_px": 0,
+    "cut_off": []
+   },
+   "flowfield/Field": {
+    "sideways_px": 0,
+    "cut_off": []
+   }
+  },
+  "1536x864": {
+   "explorer/Runs": {
+    "sideways_px": 0,
+    "cut_off": []
+   },
+   "explorer/Correlogram": {
+    "sideways_px": 0,
+    "cut_off": []
+   },
+   "flight/Replay": {
+    "sideways_px": 0,
+    "cut_off": []
+   },
+   "solid/Burnback": {
+    "sideways_px": 0,
+    "cut_off": []
+   },
+   "flowfield/Field": {
+    "sideways_px": 0,
+    "cut_off": []
+   }
+  },
+  "1920x1080": {
+   "explorer/Runs": {
+    "sideways_px": 0,
+    "cut_off": []
+   },
+   "explorer/Correlogram": {
+    "sideways_px": 0,
+    "cut_off": []
+   },
+   "flight/Replay": {
+    "sideways_px": 0,
+    "cut_off": []
+   },
+   "solid/Burnback": {
+    "sideways_px": 0,
+    "cut_off": []
+   },
+   "flowfield/Field": {
+    "sideways_px": 0,
+    "cut_off": []
+   }
+  }
+ },
+ "stray_words": 0,
+ "strays": [],
+ "all_console_errors": [],
+ "console_errors": 0,
+ "external_requests": 0,
+ "external_urls": [],
+ "ci": {
+  "run_id": "53172552629",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "6ced9145195da19935679e92798870565379719f",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}

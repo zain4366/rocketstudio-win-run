@@ -1,0 +1,11 @@
+launch_T6 e2e: app pid 6928, CDP port 9333
+18:17:26 -- windows
+18:18:05 history: 68 runs
+18:18:32 -- contrast
+18:18:39 contrast dark: 531 texts, worst text 5.21 (explorer/Runs: button.seg "Full"), worst line 3.41 (explorer/Runs: button.btn.small "Guide")
+18:18:48 contrast light: 531 texts, worst text 5.17 (explorer/Runs: button.seg "Full"), worst line 3.33 (flight/Replay: button#rpl-cut.btn.small "Motor cut open")
+18:19:00 contrast hc-dark: 531 texts, worst text 8.00 (explorer/Runs: button.seg "Full"), worst line 8.00 (flight/Replay: button#rpl-hud.btn.small "Numbers")
+18:19:07 contrast hc-light: 531 texts, worst text 8.23 (explorer/Runs: button.seg "Full"), worst line 8.23 (flight/Replay: button#rpl-hud.btn.small "Numbers")
+18:19:08 -- keyboard
+18:19:21 e2e_T31: 3 assertions, 0 failed; features failed: none; 0 console errors, 0 stray words, 0 external requests
+launch_T6 e2e: node exit 0, 14 app processes seen
