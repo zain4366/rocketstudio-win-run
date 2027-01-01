@@ -1,0 +1,3297 @@
+{
+ "api": {
+  "bench_loop": true,
+  "code": "8707c3102c39bc5ef4bbebcada7319eff27f227cb05cdc750c19c9d9c57516a8",
+  "igniter": true,
+  "igniter_bad_input_said": true,
+  "liquid_eng": true,
+  "liquid_rse": true,
+  "mc_plugins": true,
+  "ork_export": true,
+  "own_hybrid": true,
+  "own_liquid": true,
+  "seconds": 53.9,
+  "source": "cloud"
+ },
+ "bench": {
+  "code": "401a31e3ce76e67141492df12fa64b9919dd8ec404b222bfa08c741e858c987f",
+  "perfect": [
+   {
+    "ballistic_said": false,
+    "board": "perfect",
+    "opened": [
+     [
+      "Drogue",
+      17.32
+     ],
+     [
+      "Main parachute",
+      94.32
+     ]
+    ],
+    "place_off_m": 3.892077696985004,
+    "project": "l2-generic-j",
+    "ref_drift_m": 576.9618609864954,
+    "ref_speed_m_s": 6.564511058459816,
+    "ref_time_s": 127.61279247439856,
+    "speed_m_s": 6.564351856110345,
+    "time_s": 127.06441451705993
+   },
+   {
+    "ballistic_said": false,
+    "board": "perfect",
+    "opened": [
+     [
+      "Drogue",
+      22.43
+     ],
+     [
+      "Main parachute",
+      126.54
+     ]
+    ],
+    "place_off_m": 4.7007138474542876,
+    "project": "l3-generic-m",
+    "ref_drift_m": 870.8681721378636,
+    "ref_speed_m_s": 7.317541983861088,
+    "ref_time_s": 170.21176821819634,
+    "speed_m_s": 7.317476847651784,
+    "time_s": 169.6751167255038
+   },
+   {
+    "ballistic_said": false,
+    "board": "perfect",
+    "opened": [
+     [
+      "Drogue",
+      16.65
+     ],
+     [
+      "Main parachute",
+      87.06
+     ]
+    ],
+    "place_off_m": 3.5902628976535955,
+    "project": "knsb-dual-deploy",
+    "ref_drift_m": 541.8088732153863,
+    "ref_speed_m_s": 6.626335184994417,
+    "ref_time_s": 119.93679238864284,
+    "speed_m_s": 6.625953397308708,
+    "time_s": 119.3852978264185
+   }
+  ],
+  "seconds": 76.3,
+  "source": "cloud",
+  "stream": {
+   "jump_m": 0.0011632949018117317,
+   "jump_m_s": 1.7572276359147684e-07,
+   "landing": {
+    "distance_m": 1817.563381824601,
+    "speed_m_s": 6.5643519342439,
+    "t_s": 303.2867503951462,
+    "x_m": 1726.6960606384284,
+    "y_m": 567.5009789642776
+   },
+   "late_99_ms": 0.2964309999811121,
+   "late_max_ms": 0.7090830000038295,
+   "late_swaps": 0,
+   "lines": 2118,
+   "opened": [
+    {
+     "event": "main",
+     "height_m": 1733.4617878864037,
+     "name": "Main parachute",
+     "open_s": 17.671108151,
+     "signal_s": 17.421108151,
+     "speed_m_s": 8.507912533139041,
+     "what": "opened"
+    },
+    {
+     "event": "drogue",
+     "height_m": 1733.4617878864037,
+     "name": "Drogue",
+     "open_s": 17.671108151,
+     "signal_s": 17.421108151,
+     "speed_m_s": 8.507912533139041,
+     "what": "opened"
+    }
+   ],
+   "out_of_order": 0,
+   "reaction_ms": 32.16857899997194,
+   "received": 2118
+  },
+  "wrong": [
+   {
+    "ballistic_said": false,
+    "board": "main at apogee",
+    "opened": [
+     [
+      "Main parachute",
+      17.57
+     ]
+    ],
+    "place_off_m": 6.065151880995088,
+    "project": "l2-generic-j",
+    "ref_drift_m": 1824.4392357016225,
+    "ref_speed_m_s": 6.564369785588753,
+    "ref_time_s": 303.4522282951209,
+    "speed_m_s": 6.56434850858107,
+    "time_s": 303.3435247363807
+   },
+   {
+    "ballistic_said": false,
+    "board": "drogue only",
+    "opened": [
+     [
+      "Drogue",
+      17.57
+     ]
+    ],
+    "place_off_m": 3.446120349593341,
+    "project": "l2-generic-j",
+    "ref_drift_m": 503.862526374661,
+    "ref_speed_m_s": 19.697014556014143,
+    "ref_time_s": 104.31317098317209,
+    "speed_m_s": 19.69673284039601,
+    "time_s": 104.32167760576681
+   },
+   {
+    "ballistic_said": true,
+    "board": "nothing",
+    "opened": [],
+    "place_off_m": 0.0,
+    "project": "l2-generic-j",
+    "ref_drift_m": 241.5549665220487,
+    "ref_speed_m_s": 119.99315377036436,
+    "ref_time_s": 39.07776751879584,
+    "speed_m_s": 119.99315377036436,
+    "time_s": 39.07776751879584
+   },
+   {
+    "ballistic_said": false,
+    "board": "main at apogee",
+    "opened": [
+     [
+      "Main parachute",
+      22.83
+     ]
+    ],
+    "place_off_m": 10.310511892874759,
+    "project": "l3-generic-m",
+    "ref_drift_m": 2849.4381392287823,
+    "ref_speed_m_s": 7.31749387180058,
+    "ref_time_s": 408.77083114292924,
+    "speed_m_s": 7.3174791402777215,
+    "time_s": 408.58543621001724
+   },
+   {
+    "ballistic_said": false,
+    "board": "drogue only",
+    "opened": [
+     [
+      "Drogue",
+      22.83
+     ]
+    ],
+    "place_off_m": 6.037001080297124,
+    "project": "l3-generic-m",
+    "ref_drift_m": 771.9933997970469,
+    "ref_speed_m_s": 22.452130743493413,
+    "ref_time_s": 139.69837777045834,
+    "speed_m_s": 22.452039789725713,
+    "time_s": 139.71260254653055
+   },
+   {
+    "ballistic_said": true,
+    "board": "nothing",
+    "opened": [],
+    "place_off_m": 0.0,
+    "project": "l3-generic-m",
+    "ref_drift_m": 448.0822529658914,
+    "ref_speed_m_s": 147.92716600044315,
+    "ref_time_s": 49.94387319894754,
+    "speed_m_s": 147.92716600044315,
+    "time_s": 49.94387319894754
+   },
+   {
+    "ballistic_said": false,
+    "board": "main at apogee",
+    "opened": [
+     [
+      "Main parachute",
+      16.99
+     ]
+    ],
+    "place_off_m": 6.598346764673688,
+    "project": "knsb-dual-deploy",
+    "ref_drift_m": 1654.5149190743339,
+    "ref_speed_m_s": 6.626401004603923,
+    "ref_time_s": 280.42135916653564,
+    "speed_m_s": 6.625955116437074,
+    "time_s": 280.2518265179667
+   },
+   {
+    "ballistic_said": false,
+    "board": "drogue only",
+    "opened": [
+     [
+      "Drogue",
+      16.99
+     ]
+    ],
+    "place_off_m": 3.3980164670681745,
+    "project": "knsb-dual-deploy",
+    "ref_drift_m": 468.81021602876353,
+    "ref_speed_m_s": 19.92541074024948,
+    "ref_time_s": 96.92934840224082,
+    "speed_m_s": 19.925405176847843,
+    "time_s": 96.9347242298806
+   },
+   {
+    "ballistic_said": true,
+    "board": "nothing",
+    "opened": [],
+    "place_off_m": 0.0,
+    "project": "knsb-dual-deploy",
+    "ref_drift_m": 206.80517201869066,
+    "ref_speed_m_s": 118.52680402219337,
+    "ref_time_s": 37.44022348869453,
+    "speed_m_s": 118.52680402219337,
+    "time_s": 37.44022348869453
+   }
+  ]
+ },
+ "burn_rates": {
+  "KNDX": [
+   {
+    "a_ours_in_s": 0.01604640998054792,
+    "a_ours_mm_s": 8.875,
+    "a_printed_in_s": 0.016,
+    "a_printed_mm_s": 8.88,
+    "left_half_agrees": true,
+    "limits_rel": 0.0,
+    "n_ours": 0.619,
+    "n_printed": 0.619,
+    "range": "0.103 to 0.779 MPa",
+    "rate_rel": 0.0005630630630634181,
+    "verified": true,
+    "worst_rel": 0.0005630630630634181
+   },
+   {
+    "a_ours_in_s": 0.3109847533534602,
+    "a_ours_mm_s": 7.553,
+    "a_printed_in_s": 0.311,
+    "a_printed_mm_s": 7.55,
+    "left_half_agrees": true,
+    "limits_rel": 9.940295928201337e-05,
+    "n_ours": -0.009,
+    "n_printed": -0.009,
+    "range": "0.779 to 2.57 MPa",
+    "rate_rel": 0.00039735099337767643,
+    "verified": true,
+    "worst_rel": 0.00039735099337767643
+   },
+   {
+    "a_ours_in_s": 0.004926195442223684,
+    "a_ours_mm_s": 3.841,
+    "a_printed_in_s": 0.005,
+    "a_printed_mm_s": 3.84,
+    "left_half_agrees": true,
+    "limits_rel": 9.940295928201337e-05,
+    "n_ours": 0.688,
+    "n_printed": 0.688,
+    "range": "2.57 to 5.93 MPa",
+    "rate_rel": 0.00026041666666709595,
+    "verified": true,
+    "worst_rel": 0.00026041666666709595
+   },
+   {
+    "a_ours_in_s": 1.4144705952637655,
+    "a_ours_mm_s": 17.200000000000003,
+    "a_printed_in_s": 1.416,
+    "a_printed_mm_s": 17.2,
+    "left_half_agrees": true,
+    "limits_rel": 8.994210438051375e-05,
+    "n_ours": -0.148,
+    "n_printed": -0.148,
+    "range": "5.93 to 8.50 MPa",
+    "rate_rel": 2.220446049250313e-16,
+    "verified": true,
+    "worst_rel": 8.994210438051375e-05
+   },
+   {
+    "a_ours_in_s": 0.02083363454023957,
+    "a_ours_mm_s": 4.775,
+    "a_printed_in_s": 0.021,
+    "a_printed_mm_s": 4.78,
+    "left_half_agrees": true,
+    "limits_rel": 8.994210438051375e-05,
+    "n_ours": 0.442,
+    "n_printed": 0.442,
+    "range": "8.50 to 11.20 MPa",
+    "rate_rel": 0.0010460251046027214,
+    "verified": true,
+    "worst_rel": 0.0010460251046027214
+   }
+  ],
+  "KNSB": [
+   {
+    "a_ours_in_s": 0.01879096132353923,
+    "a_ours_mm_s": 10.708,
+    "a_printed_in_s": 0.019,
+    "a_printed_mm_s": 10.71,
+    "left_half_agrees": true,
+    "limits_rel": 0.0,
+    "n_ours": 0.625,
+    "n_printed": 0.625,
+    "range": "0.103 to 0.807 MPa",
+    "rate_rel": 0.00018674136321228385,
+    "verified": true,
+    "worst_rel": 0.00018674136321228385
+   },
+   {
+    "a_ours_in_s": 1.6463574764999687,
+    "a_ours_mm_s": 8.763,
+    "a_printed_in_s": 1.648,
+    "a_printed_mm_s": 8.763,
+    "left_half_agrees": true,
+    "limits_rel": 3.7940010933268375e-05,
+    "n_ours": -0.314,
+    "n_printed": -0.314,
+    "range": "0.807 to 1.50 MPa",
+    "rate_rel": 2.220446049250313e-16,
+    "verified": true,
+    "worst_rel": 3.7940010933268375e-05
+   },
+   {
+    "a_ours_in_s": 0.32979633706138617,
+    "a_ours_mm_s": 7.852000000000001,
+    "a_printed_in_s": 0.33,
+    "a_printed_mm_s": 7.852,
+    "left_half_agrees": true,
+    "limits_rel": 3.7940010933268375e-05,
+    "n_ours": -0.013,
+    "n_printed": -0.013,
+    "range": "1.50 to 3.79 MPa",
+    "rate_rel": 2.220446049250313e-16,
+    "verified": true,
+    "worst_rel": 3.7940010933268375e-05
+   },
+   {
+    "a_ours_in_s": 0.010730435307215827,
+    "a_ours_mm_s": 3.907,
+    "a_printed_in_s": 0.011,
+    "a_printed_mm_s": 3.907,
+    "left_half_agrees": true,
+    "limits_rel": 4.94635584236125e-05,
+    "n_ours": 0.535,
+    "n_printed": 0.535,
+    "range": "3.79 to 7.03 MPa",
+    "rate_rel": 4.440892098500626e-16,
+    "verified": true,
+    "worst_rel": 4.94635584236125e-05
+   },
+   {
+    "a_ours_in_s": 0.27637184849286905,
+    "a_ours_mm_s": 9.652999999999999,
+    "a_printed_in_s": 0.277,
+    "a_printed_mm_s": 9.653,
+    "left_half_agrees": true,
+    "limits_rel": 4.94635584236125e-05,
+    "n_ours": 0.064,
+    "n_printed": 0.064,
+    "range": "7.03 to 10.67 MPa",
+    "rate_rel": 3.3306690738754696e-16,
+    "verified": true,
+    "worst_rel": 4.94635584236125e-05
+   }
+  ],
+  "code": "d4d65908fa1285138c27a2a04f2f909f7d2e0a001536731aea749fc8ef09de32",
+  "examples": [
+   {
+    "ours_in_s": 0.0847124640414665,
+    "printed_in_s": 0.084,
+    "propellant": "KNDX",
+    "psi": 14.7,
+    "rel": 0.008481714779362992
+   },
+   {
+    "ours_in_s": 0.5088548562434867,
+    "printed_in_s": 0.509,
+    "propellant": "KNDX",
+    "psi": 1000.0,
+    "rel": -0.00028515472792400853
+   },
+   {
+    "ours_in_s": 0.10081434501578401,
+    "printed_in_s": 0.102,
+    "propellant": "KNSB",
+    "psi": 14.7,
+    "rel": -0.011624068472705695
+   },
+   {
+    "ours_in_s": 0.4321329083943156,
+    "printed_in_s": 0.443,
+    "propellant": "KNSB",
+    "psi": 1000.0,
+    "rel": -0.024530680825472606
+   }
+  ],
+  "read_on": "2027-01-01",
+  "seconds": 0.0,
+  "source": "cloud"
+ },
+ "drag": {
+  "arcas": [
+   {
+    "mach": 1.19,
+    "ours": 0.625489370823943,
+    "tunnel": 0.594
+   },
+   {
+    "mach": 1.49,
+    "ours": 0.47072117586951756,
+    "tunnel": 0.531
+   },
+   {
+    "mach": 1.8,
+    "ours": 0.4007442462632482,
+    "tunnel": 0.47
+   },
+   {
+    "mach": 2.29,
+    "ours": 0.3389463347400861,
+    "tunnel": 0.375
+   },
+   {
+    "mach": 2.96,
+    "ours": 0.2850277613480814,
+    "tunnel": 0.299
+   },
+   {
+    "mach": 3.95,
+    "ours": 0.23408871452104835,
+    "tunnel": 0.224
+   },
+   {
+    "mach": 4.66,
+    "ours": 0.20740273114435026,
+    "tunnel": 0.199
+   }
+  ],
+  "code": "d65b0faa6b93cb52cbb5b4bdc71a63fba98abd039c0f2592b3d2089fa5f72f8a",
+  "seconds": 1.5,
+  "source": "cloud",
+  "step": {
+   "airfoil": 0.002904731535253724,
+   "bevelled": 0.004577204075439711,
+   "rounded": 0.0029787485350185605,
+   "square": 0.002748902475786741
+  },
+  "unchanged": [
+   {
+    "before": "83b82f83f13d74a94cdceb7bcf85fe9f1a6f6978d3d4077124251fed2cf7f6d3",
+    "now": "83b82f83f13d74a94cdceb7bcf85fe9f1a6f6978d3d4077124251fed2cf7f6d3",
+    "what": "knsb-dual-deploy rounded motor off"
+   },
+   {
+    "before": "83b82f83f13d74a94cdceb7bcf85fe9f1a6f6978d3d4077124251fed2cf7f6d3",
+    "now": "83b82f83f13d74a94cdceb7bcf85fe9f1a6f6978d3d4077124251fed2cf7f6d3",
+    "what": "knsb-dual-deploy rounded motor on"
+   },
+   {
+    "before": "0b9f3e300d7484a1f859d1466c4c0c0a52c3ae83dcc8bba277e1a7d4378bb308",
+    "now": "0b9f3e300d7484a1f859d1466c4c0c0a52c3ae83dcc8bba277e1a7d4378bb308",
+    "what": "knsb-dual-deploy square motor off"
+   },
+   {
+    "before": "0b9f3e300d7484a1f859d1466c4c0c0a52c3ae83dcc8bba277e1a7d4378bb308",
+    "now": "0b9f3e300d7484a1f859d1466c4c0c0a52c3ae83dcc8bba277e1a7d4378bb308",
+    "what": "knsb-dual-deploy square motor on"
+   },
+   {
+    "before": "503dfc4f6ec85150717194ebe6e8808d7485fb04d16ba56a6ac439d8871d2ca1",
+    "now": "503dfc4f6ec85150717194ebe6e8808d7485fb04d16ba56a6ac439d8871d2ca1",
+    "what": "l1-generic-h rounded motor off"
+   },
+   {
+    "before": "503dfc4f6ec85150717194ebe6e8808d7485fb04d16ba56a6ac439d8871d2ca1",
+    "now": "503dfc4f6ec85150717194ebe6e8808d7485fb04d16ba56a6ac439d8871d2ca1",
+    "what": "l1-generic-h rounded motor on"
+   },
+   {
+    "before": "f54901a7f7bb61113e5c8ca7a21472d8a36a2682620adf1d862623cfba03c099",
+    "now": "f54901a7f7bb61113e5c8ca7a21472d8a36a2682620adf1d862623cfba03c099",
+    "what": "l1-generic-h square motor off"
+   },
+   {
+    "before": "f54901a7f7bb61113e5c8ca7a21472d8a36a2682620adf1d862623cfba03c099",
+    "now": "f54901a7f7bb61113e5c8ca7a21472d8a36a2682620adf1d862623cfba03c099",
+    "what": "l1-generic-h square motor on"
+   },
+   {
+    "before": "0f45eaa8f21712006f614366145b98764db9f6d7d2bd82818d9d0320356e98a8",
+    "now": "0f45eaa8f21712006f614366145b98764db9f6d7d2bd82818d9d0320356e98a8",
+    "what": "l2-generic-j rounded motor off"
+   },
+   {
+    "before": "0f45eaa8f21712006f614366145b98764db9f6d7d2bd82818d9d0320356e98a8",
+    "now": "0f45eaa8f21712006f614366145b98764db9f6d7d2bd82818d9d0320356e98a8",
+    "what": "l2-generic-j rounded motor on"
+   },
+   {
+    "before": "b5de54a9e49b2b7ae12d9492ed632a0b9d1640f9d743e76c79247472d0554783",
+    "now": "b5de54a9e49b2b7ae12d9492ed632a0b9d1640f9d743e76c79247472d0554783",
+    "what": "l2-generic-j square motor off"
+   },
+   {
+    "before": "b5de54a9e49b2b7ae12d9492ed632a0b9d1640f9d743e76c79247472d0554783",
+    "now": "b5de54a9e49b2b7ae12d9492ed632a0b9d1640f9d743e76c79247472d0554783",
+    "what": "l2-generic-j square motor on"
+   },
+   {
+    "before": "c68132192dcd507ece3b48cf3b08de1e8dedb403b8f08d469dec114bd7bdc4d4",
+    "now": "c68132192dcd507ece3b48cf3b08de1e8dedb403b8f08d469dec114bd7bdc4d4",
+    "what": "l3-generic-m rounded motor off"
+   },
+   {
+    "before": "c68132192dcd507ece3b48cf3b08de1e8dedb403b8f08d469dec114bd7bdc4d4",
+    "now": "c68132192dcd507ece3b48cf3b08de1e8dedb403b8f08d469dec114bd7bdc4d4",
+    "what": "l3-generic-m rounded motor on"
+   },
+   {
+    "before": "c8f1039070eec02862eff90f519786897d25044488974cc0e4297a92c0d7d266",
+    "now": "c8f1039070eec02862eff90f519786897d25044488974cc0e4297a92c0d7d266",
+    "what": "l3-generic-m square motor off"
+   },
+   {
+    "before": "c8f1039070eec02862eff90f519786897d25044488974cc0e4297a92c0d7d266",
+    "now": "c8f1039070eec02862eff90f519786897d25044488974cc0e4297a92c0d7d266",
+    "what": "l3-generic-m square motor on"
+   },
+   {
+    "before": "4fa7d34d29aae67eb0a1849919a86fc680d09af6b0441a76a8130c10d68ede2d",
+    "now": "4fa7d34d29aae67eb0a1849919a86fc680d09af6b0441a76a8130c10d68ede2d",
+    "what": "rocketpy-valetudo rounded motor off"
+   },
+   {
+    "before": "4fa7d34d29aae67eb0a1849919a86fc680d09af6b0441a76a8130c10d68ede2d",
+    "now": "4fa7d34d29aae67eb0a1849919a86fc680d09af6b0441a76a8130c10d68ede2d",
+    "what": "rocketpy-valetudo rounded motor on"
+   },
+   {
+    "before": "4fa7d34d29aae67eb0a1849919a86fc680d09af6b0441a76a8130c10d68ede2d",
+    "now": "4fa7d34d29aae67eb0a1849919a86fc680d09af6b0441a76a8130c10d68ede2d",
+    "what": "rocketpy-valetudo square motor off"
+   },
+   {
+    "before": "4fa7d34d29aae67eb0a1849919a86fc680d09af6b0441a76a8130c10d68ede2d",
+    "now": "4fa7d34d29aae67eb0a1849919a86fc680d09af6b0441a76a8130c10d68ede2d",
+    "what": "rocketpy-valetudo square motor on"
+   },
+   {
+    "before": "e416f30ee7e70b1e257a66d544d37657adc7d426554aee0746af269fe9f1aaee",
+    "now": "e416f30ee7e70b1e257a66d544d37657adc7d426554aee0746af269fe9f1aaee",
+    "what": "test rounded motor off"
+   },
+   {
+    "before": "e416f30ee7e70b1e257a66d544d37657adc7d426554aee0746af269fe9f1aaee",
+    "now": "e416f30ee7e70b1e257a66d544d37657adc7d426554aee0746af269fe9f1aaee",
+    "what": "test rounded motor on"
+   },
+   {
+    "before": "82d1c969bbe88b0e3bd45c1a830e33f8d2908059137c3aab7531fffc5de97cdb",
+    "now": "82d1c969bbe88b0e3bd45c1a830e33f8d2908059137c3aab7531fffc5de97cdb",
+    "what": "test square motor off"
+   },
+   {
+    "before": "82d1c969bbe88b0e3bd45c1a830e33f8d2908059137c3aab7531fffc5de97cdb",
+    "now": "82d1c969bbe88b0e3bd45c1a830e33f8d2908059137c3aab7531fffc5de97cdb",
+    "what": "test square motor on"
+   },
+   {
+    "before": "24d88c78d302d27f2ec8371b08195334c0f5130175e37e81047e2752a4bdf002",
+    "now": "24d88c78d302d27f2ec8371b08195334c0f5130175e37e81047e2752a4bdf002",
+    "what": "three-stage-model rounded motor off"
+   },
+   {
+    "before": "24d88c78d302d27f2ec8371b08195334c0f5130175e37e81047e2752a4bdf002",
+    "now": "24d88c78d302d27f2ec8371b08195334c0f5130175e37e81047e2752a4bdf002",
+    "what": "three-stage-model rounded motor on"
+   },
+   {
+    "before": "44158f7b4616519466fe6f0a54bf0818e814209fbf4dc8da7fe957d0208ca12e",
+    "now": "44158f7b4616519466fe6f0a54bf0818e814209fbf4dc8da7fe957d0208ca12e",
+    "what": "three-stage-model square motor off"
+   },
+   {
+    "before": "44158f7b4616519466fe6f0a54bf0818e814209fbf4dc8da7fe957d0208ca12e",
+    "now": "44158f7b4616519466fe6f0a54bf0818e814209fbf4dc8da7fe957d0208ca12e",
+    "what": "three-stage-model square motor on"
+   }
+  ],
+  "wave": [
+   {
+    "exact": 0.003223982722561557,
+    "mach": 1.5,
+    "ours": 0.003219937887599697,
+    "section": "double wedge",
+    "t_c": 0.03
+   },
+   {
+    "exact": 0.004306556343820306,
+    "mach": 1.5,
+    "ours": 0.004293250516799595,
+    "section": "biconvex",
+    "t_c": 0.03
+   },
+   {
+    "exact": 0.008117025109712427,
+    "mach": 1.5,
+    "ours": 0.008049844718999243,
+    "section": "bevelled",
+    "t_c": 0.03
+   },
+   {
+    "exact": 0.002079322830658741,
+    "mach": 2.0,
+    "ours": 0.002078460969082653,
+    "section": "double wedge",
+    "t_c": 0.03
+   },
+   {
+    "exact": 0.0027738519835223486,
+    "mach": 2.0,
+    "ours": 0.0027712812921102032,
+    "section": "biconvex",
+    "t_c": 0.03
+   },
+   {
+    "exact": 0.005209172377053242,
+    "mach": 2.0,
+    "ours": 0.005196152422706633,
+    "section": "bevelled",
+    "t_c": 0.03
+   },
+   {
+    "exact": 0.0012741480743456793,
+    "mach": 3.0,
+    "ours": 0.0012727922061357853,
+    "section": "double wedge",
+    "t_c": 0.03
+   },
+   {
+    "exact": 0.0017009811910432676,
+    "mach": 3.0,
+    "ours": 0.0016970562748477136,
+    "section": "biconvex",
+    "t_c": 0.03
+   },
+   {
+    "exact": 0.0032019093574619777,
+    "mach": 3.0,
+    "ours": 0.0031819805153394634,
+    "section": "bevelled",
+    "t_c": 0.03
+   },
+   {
+    "exact": 0.0009315856320121248,
+    "mach": 4.0,
+    "ours": 0.00092951600308978,
+    "section": "double wedge",
+    "t_c": 0.03
+   },
+   {
+    "exact": 0.0012453191652374745,
+    "mach": 4.0,
+    "ours": 0.0012393546707863729,
+    "section": "biconvex",
+    "t_c": 0.03
+   },
+   {
+    "exact": 0.002354121946068226,
+    "mach": 4.0,
+    "ours": 0.0023237900077244496,
+    "section": "bevelled",
+    "t_c": 0.03
+   },
+   {
+    "exact": 0.00726563816311758,
+    "mach": 1.5,
+    "ours": 0.007244860247099318,
+    "section": "double wedge",
+    "t_c": 0.045
+   },
+   {
+    "exact": 0.009730479781942152,
+    "mach": 1.5,
+    "ours": 0.00965981366279909,
+    "section": "biconvex",
+    "t_c": 0.045
+   },
+   {
+    "exact": 0.01848713471021289,
+    "mach": 1.5,
+    "ours": 0.018112150617748294,
+    "section": "bevelled",
+    "t_c": 0.045
+   },
+   {
+    "exact": 0.004680843550334301,
+    "mach": 2.0,
+    "ours": 0.004676537180435969,
+    "section": "double wedge",
+    "t_c": 0.045
+   },
+   {
+    "exact": 0.006248054947084768,
+    "mach": 2.0,
+    "ours": 0.0062353829072479584,
+    "section": "biconvex",
+    "t_c": 0.045
+   },
+   {
+    "exact": 0.01175627215315698,
+    "mach": 2.0,
+    "ours": 0.011691342951089922,
+    "section": "bevelled",
+    "t_c": 0.045
+   },
+   {
+    "exact": 0.002870502281309922,
+    "mach": 3.0,
+    "ours": 0.002863782463805517,
+    "section": "double wedge",
+    "t_c": 0.045
+   },
+   {
+    "exact": 0.00383711781767747,
+    "mach": 3.0,
+    "ours": 0.0038183766184073558,
+    "section": "biconvex",
+    "t_c": 0.045
+   },
+   {
+    "exact": 0.0072558076966022685,
+    "mach": 3.0,
+    "ours": 0.007159456159513792,
+    "section": "bevelled",
+    "t_c": 0.045
+   },
+   {
+    "exact": 0.002101656808929344,
+    "mach": 4.0,
+    "ours": 0.002091411006952005,
+    "section": "double wedge",
+    "t_c": 0.045
+   },
+   {
+    "exact": 0.002816942195203049,
+    "mach": 4.0,
+    "ours": 0.0027885480092693397,
+    "section": "biconvex",
+    "t_c": 0.045
+   },
+   {
+    "exact": 0.0053748824652857345,
+    "mach": 4.0,
+    "ours": 0.005228527517380011,
+    "section": "bevelled",
+    "t_c": 0.045
+   },
+   {
+    "exact": 0.012946759247210095,
+    "mach": 1.5,
+    "ours": 0.012879751550398787,
+    "section": "double wedge",
+    "t_c": 0.06
+   },
+   {
+    "exact": 0.017411808064133987,
+    "mach": 1.5,
+    "ours": 0.01717300206719838,
+    "section": "biconvex",
+    "t_c": 0.06
+   },
+   {
+    "exact": 0.03359375438450152,
+    "mach": 1.5,
+    "ours": 0.03219937887599697,
+    "section": "bevelled",
+    "t_c": 0.06
+   },
+   {
+    "exact": 0.008327301858225321,
+    "mach": 2.0,
+    "ours": 0.008313843876330612,
+    "section": "double wedge",
+    "t_c": 0.06
+   },
+   {
+    "exact": 0.01112451311899539,
+    "mach": 2.0,
+    "ours": 0.011085125168440813,
+    "section": "biconvex",
+    "t_c": 0.06
+   },
+   {
+    "exact": 0.02098927299350551,
+    "mach": 2.0,
+    "ours": 0.02078460969082653,
+    "section": "bevelled",
+    "t_c": 0.06
+   },
+   {
+    "exact": 0.005111978925015408,
+    "mach": 3.0,
+    "ours": 0.005091168824543141,
+    "section": "double wedge",
+    "t_c": 0.06
+   },
+   {
+    "exact": 0.006844479105690221,
+    "mach": 3.0,
+    "ours": 0.006788225099390854,
+    "section": "biconvex",
+    "t_c": 0.06
+   },
+   {
+    "exact": 0.013019590834726369,
+    "mach": 3.0,
+    "ours": 0.012727922061357854,
+    "section": "bevelled",
+    "t_c": 0.06
+   },
+   {
+    "exact": 0.0037497635850694704,
+    "mach": 4.0,
+    "ours": 0.00371806401235912,
+    "section": "double wedge",
+    "t_c": 0.06
+   },
+   {
+    "exact": 0.005042505902250721,
+    "mach": 4.0,
+    "ours": 0.0049574186831454915,
+    "section": "biconvex",
+    "t_c": 0.06
+   },
+   {
+    "exact": 0.009737064501864413,
+    "mach": 4.0,
+    "ours": 0.009295160030897798,
+    "section": "bevelled",
+    "t_c": 0.06
+   }
+  ]
+ },
+ "igniter": {
+  "charge_rel": 9.992007221626409e-16,
+  "code": "a064b05a2c1ee92c32316ad810495e63eaa6c25b078ba24e850a6124a6e5faa9",
+  "example": {
+   "R_J_kgK": 192.3,
+   "T_K": 1725.0,
+   "charge_kg": 0.000604555880068069,
+   "diameter_m": 0.0348,
+   "length_m": 0.22,
+   "mass_kg": 0.0006,
+   "pressure_Pa": 958371.263750352,
+   "source": "R. Nakka, Appendix E"
+  },
+  "example_rel": 0.007593133446781808,
+  "free_volume_rel": 8.881784197001252e-16,
+  "no_recipe": true,
+  "rows": [
+   {
+    "by_hand_g": 1.8380904270023475,
+    "charge_g": 1.8380904270023475,
+    "charge_rel": 0.0,
+    "free_volume_rel": 0.0,
+    "material": "black_powder",
+    "motor": "three grains, no head space",
+    "rule_g": 0.4666271345191198,
+    "target_MPa": 3.63193677
+   },
+   {
+    "by_hand_g": 1.205479961601618,
+    "charge_g": 1.205479961601618,
+    "charge_rel": 0.0,
+    "free_volume_rel": 0.0,
+    "material": "bkno3",
+    "motor": "three grains, no head space",
+    "rule_g": 0.4666271345191198,
+    "target_MPa": 3.63193677
+   },
+   {
+    "by_hand_g": 0.7858577856228527,
+    "charge_g": 0.7858577856228527,
+    "charge_rel": 0.0,
+    "free_volume_rel": 0.0,
+    "material": "own",
+    "motor": "three grains, no head space",
+    "rule_g": 0.4666271345191198,
+    "target_MPa": 3.63193677
+   },
+   {
+    "by_hand_g": 2.712803936768659,
+    "charge_g": 2.712803936768658,
+    "charge_rel": 6.661338147750939e-16,
+    "free_volume_rel": 4.440892098500626e-16,
+    "material": "black_powder",
+    "motor": "three grains, 50 cm3",
+    "rule_g": 0.601859233395146,
+    "target_MPa": 3.7238278
+   },
+   {
+    "by_hand_g": 1.7791457577317689,
+    "charge_g": 1.779145757731768,
+    "charge_rel": 4.440892098500626e-16,
+    "free_volume_rel": 4.440892098500626e-16,
+    "material": "bkno3",
+    "motor": "three grains, 50 cm3",
+    "rule_g": 0.601859233395146,
+    "target_MPa": 3.7238278
+   },
+   {
+    "by_hand_g": 1.159833087240845,
+    "charge_g": 1.1598330872408444,
+    "charge_rel": 5.551115123125783e-16,
+    "free_volume_rel": 4.440892098500626e-16,
+    "material": "own",
+    "motor": "three grains, 50 cm3",
+    "rule_g": 0.601859233395146,
+    "target_MPa": 3.7238278
+   },
+   {
+    "by_hand_g": 14.945711273541276,
+    "charge_g": 14.945711273541262,
+    "charge_rel": 9.992007221626409e-16,
+    "free_volume_rel": 8.881784197001252e-16,
+    "material": "black_powder",
+    "motor": "five grains, 200 cm3",
+    "rule_g": 2.0146753606068177,
+    "target_MPa": 3.6537178399999997
+   },
+   {
+    "by_hand_g": 9.801887430271895,
+    "charge_g": 9.801887430271886,
+    "charge_rel": 8.881784197001252e-16,
+    "free_volume_rel": 8.881784197001252e-16,
+    "material": "bkno3",
+    "motor": "five grains, 200 cm3",
+    "rule_g": 2.0146753606068177,
+    "target_MPa": 3.6537178399999997
+   },
+   {
+    "by_hand_g": 6.389894312837664,
+    "charge_g": 6.389894312837658,
+    "charge_rel": 9.992007221626409e-16,
+    "free_volume_rel": 8.881784197001252e-16,
+    "material": "own",
+    "motor": "five grains, 200 cm3",
+    "rule_g": 2.0146753606068177,
+    "target_MPa": 3.6537178399999997
+   }
+  ],
+  "says_estimate": true,
+  "seconds": 0.6,
+  "source": "cloud",
+  "source_named": true
+ },
+ "mac": {
+  "bundle_config": true,
+  "bundle_config_found": {
+   "http": {
+    "NSAllowsLocalNetworking": true
+   },
+   "icon_px": [
+    16,
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024
+   ],
+   "macos": "15.0",
+   "signed_with": "-",
+   "targets": [
+    "app",
+    "dmg"
+   ]
+  },
+  "check": {
+   "aarch64-apple-darwin": "ok",
+   "x86_64-apple-darwin": "ok"
+  },
+  "code": "02e70fdbf036ba1d9f1bf3c77c386617951ab4935c9a23df92b87a629ece6b83",
+  "engine_ends_with_app": true,
+  "engine_ends_with_app_found": {
+   "left": 0,
+   "processes": 3,
+   "seconds": 0.27
+  },
+  "engine_paths": true,
+  "engine_paths_found": {
+   "cores": 2,
+   "folder": "Library/Application Support/rocketstudio"
+  },
+  "seconds": 33.8,
+  "source": "cloud",
+  "workflow_ready": true,
+  "workflow_ready_found": {
+   "branches": [
+    "t32a/mac-*",
+    "claude/project-thread-*"
+   ],
+   "runners": [
+    "macos-15",
+    "macos-15-intel"
+   ],
+   "steps": [
+    "actions/checkout@v5",
+    "actions/setup-python@v6",
+    "Libraries and Tauri",
+    "Certificate",
+    "Engine",
+    "App",
+    "Check",
+    "actions/upload-artifact@v4",
+    "Records to their own branch"
+   ]
+  }
+ },
+ "ork": {
+  "back": [
+   {
+    "case": "knsb-dual-deploy",
+    "cg_rel": 0.0,
+    "cp_rel": 0.0,
+    "length_rel": 0.0,
+    "mass_rel": 0.0
+   },
+   {
+    "case": "l1-generic-h",
+    "cg_rel": 0.0,
+    "cp_rel": 0.0,
+    "length_rel": 0.0,
+    "mass_rel": 0.0
+   },
+   {
+    "case": "l2-generic-j",
+    "cg_rel": 0.0,
+    "cp_rel": 0.0,
+    "length_rel": 0.0,
+    "mass_rel": 0.0
+   },
+   {
+    "case": "l3-generic-m",
+    "cg_rel": 0.0,
+    "cp_rel": 0.0,
+    "length_rel": 0.0,
+    "mass_rel": 0.0
+   },
+   {
+    "case": "rocketpy-valetudo",
+    "cg_rel": 0.0,
+    "cp_rel": 0.0,
+    "length_rel": 0.0,
+    "mass_rel": 0.0
+   },
+   {
+    "case": "three-stage-model",
+    "cg_rel": 0.0,
+    "cp_rel": 0.0,
+    "length_rel": 0.0,
+    "mass_rel": 0.0
+   },
+   {
+    "case": "Parallel booster staging",
+    "cg_rel": 0.0,
+    "cp_rel": 0.0,
+    "length_rel": 0.0,
+    "mass_rel": 0.0
+   },
+   {
+    "case": "Pods--powered with recovery deployment",
+    "cg_rel": 0.0,
+    "cp_rel": 0.0,
+    "length_rel": 0.0,
+    "mass_rel": 0.0
+   },
+   {
+    "case": "Clustered motors",
+    "cg_rel": 0.0,
+    "cp_rel": 0.0,
+    "length_rel": 0.0,
+    "mass_rel": 0.0
+   },
+   {
+    "case": "Airstart timing",
+    "cg_rel": 0.0,
+    "cp_rel": 0.0,
+    "length_rel": 0.0,
+    "mass_rel": 0.0
+   }
+  ],
+  "code": "7d3e4b6e9512adb0c29e21f983b850566399e97c1cd39863b8a7e6760ce5315a",
+  "openrocket": [
+   {
+    "case": "knsb-dual-deploy",
+    "cg_of_length": 5.544625855094241e-07,
+    "cp_of_length": 0.00015577950490011503,
+    "mass_rel": 1.2245495934207997e-06,
+    "motors": [],
+    "openrocket": {
+     "cg_m": 0.9482268712180372,
+     "cp_m": 1.3888018230185768,
+     "length_m": 1.69,
+     "mass_kg": 2.302118446793817
+    },
+    "ours": {
+     "cg_m": 0.9482259341762677,
+     "cp_m": 1.389065090381858,
+     "length_m": 1.6800000000000002,
+     "mass_kg": 2.3021212658554773
+    },
+    "warnings": "Messages[]"
+   },
+   {
+    "case": "l1-generic-h",
+    "cg_of_length": 6.733200571934908e-07,
+    "cp_of_length": 0.0001526532758901361,
+    "mass_rel": 1.4777472723344188e-06,
+    "motors": [],
+    "openrocket": {
+     "cg_m": 0.6738487395354207,
+     "cp_m": 1.027653065389408,
+     "length_m": 1.21,
+     "mass_kg": 0.564290458875473
+    },
+    "ours": {
+     "cg_m": 0.6738479248181515,
+     "cp_m": 1.027837775853235,
+     "length_m": 1.21,
+     "mass_kg": 0.5642912927553917
+    },
+    "warnings": "Messages[]"
+   },
+   {
+    "case": "l2-generic-j",
+    "cg_of_length": 5.783909850715679e-07,
+    "cp_of_length": 0.00016557695803890598,
+    "mass_rel": 1.291181142063244e-06,
+    "motors": [],
+    "openrocket": {
+     "cg_m": 0.8952618336311574,
+     "cp_m": 1.3019663385639317,
+     "length_m": 1.59,
+     "mass_kg": 2.1833172199347626
+    },
+    "ours": {
+     "cg_m": 0.8952609139894911,
+     "cp_m": 1.3022296059272136,
+     "length_m": 1.58,
+     "mass_kg": 2.183320038996424
+    },
+    "warnings": "Messages[]"
+   },
+   {
+    "case": "l3-generic-m",
+    "cg_of_length": 7.630601224457817e-07,
+    "cp_of_length": 0.0001957585890526663,
+    "mass_rel": 1.6599683443047459e-06,
+    "motors": [],
+    "openrocket": {
+     "cg_m": 1.7166856630707954,
+     "cp_m": 2.435912729797182,
+     "length_m": 2.9600000000000004,
+     "mass_kg": 11.058077703735023
+    },
+    "ours": {
+     "cg_m": 1.716683404412833,
+     "cp_m": 2.4364921752207778,
+     "length_m": 2.96,
+     "mass_kg": 11.05809605982443
+    },
+    "warnings": "Messages[]"
+   },
+   {
+    "case": "rocketpy-valetudo",
+    "cg_of_length": 0.0,
+    "cp_of_length": 3.311371152342324e-05,
+    "mass_rel": 0.0,
+    "motors": [],
+    "openrocket": {
+     "cg_m": 1.134,
+     "cp_m": 1.4717130116997987,
+     "length_m": 2.3099429127454445,
+     "mass_kg": 8.257
+    },
+    "ours": {
+     "cg_m": 1.134,
+     "cp_m": 1.471789502483047,
+     "length_m": 2.098,
+     "mass_kg": 8.257
+    },
+    "warnings": "Messages[]"
+   },
+   {
+    "case": "three-stage-model",
+    "cg_of_length": 2.9875812270047563e-07,
+    "cp_of_length": 7.499246138514942e-05,
+    "mass_rel": 5.785284683815925e-07,
+    "motors": [],
+    "openrocket": {
+     "cg_m": 0.3122263607057307,
+     "cp_m": 0.42992884475795057,
+     "length_m": 0.5312,
+     "mass_kg": 0.025901672536742387
+    },
+    "ours": {
+     "cg_m": 0.3122262020054159,
+     "cp_m": 0.42996868075343836,
+     "length_m": 0.525,
+     "mass_kg": 0.025901687521605998
+    },
+    "warnings": "Messages[]"
+   },
+   {
+    "case": "Parallel booster staging",
+    "cg_of_length": 8.975451535881071e-07,
+    "cp_of_length": 1.8878163741778618e-05,
+    "mass_rel": 2.3906974105069344e-06,
+    "motors": [
+     "I115W"
+    ],
+    "openrocket": {
+     "cg_m": 0.5636650609507842,
+     "cp_m": 0.9785687542281717,
+     "length_m": 1.143,
+     "mass_kg": 0.6083230595726581
+    },
+    "ours": {
+     "cg_m": 0.5636640350566736,
+     "cp_m": 0.9785903319693285,
+     "length_m": 1.143,
+     "mass_kg": 0.6083245138924982
+    },
+    "warnings": "Messages[]"
+   },
+   {
+    "case": "Pods--powered with recovery deployment",
+    "cg_of_length": 4.186332390592964e-06,
+    "cp_of_length": 0.00020846704104922283,
+    "mass_rel": 3.853959955132804e-06,
+    "motors": [
+     "B6",
+     "A10",
+     "A10"
+    ],
+    "openrocket": {
+     "cg_m": 0.4597566465580661,
+     "cp_m": 0.6668818456959559,
+     "length_m": 0.8059549999999998,
+     "mass_kg": 0.0893845604992015
+    },
+    "ours": {
+     "cg_m": 0.4597532725625442,
+     "cp_m": 0.6670498607500247,
+     "length_m": 0.8053453999999997,
+     "mass_kg": 0.08938490498504591
+    },
+    "warnings": "Messages[]"
+   },
+   {
+    "case": "Clustered motors",
+    "cg_of_length": 6.538334014819727e-05,
+    "cp_of_length": 0.00013138129112103998,
+    "mass_rel": 0.00022427479274545733,
+    "motors": [
+     "C6"
+    ],
+    "openrocket": {
+     "cg_m": 0.35039881451113297,
+     "cp_m": 0.5229075080364362,
+     "length_m": 0.705,
+     "mass_kg": 0.1699557596477526
+    },
+    "ours": {
+     "cg_m": 0.35044490976593745,
+     "cp_m": 0.5230001318466765,
+     "length_m": 0.7,
+     "mass_kg": 0.16999388499107698
+    },
+    "warnings": "Messages[]"
+   },
+   {
+    "case": "Airstart timing",
+    "cg_of_length": 4.3003975714514457e-07,
+    "cp_of_length": 9.749872414319106e-05,
+    "mass_rel": 1.5998623133936068e-06,
+    "motors": [
+     "I211W",
+     "K550W"
+    ],
+    "openrocket": {
+     "cg_m": 0.9202629356859501,
+     "cp_m": 1.542627668209391,
+     "length_m": 2.5662027857806846,
+     "mass_kg": 9.859292435836437
+    },
+    "ours": {
+     "cg_m": 0.9202618321167273,
+     "cp_m": 1.5428778697068972,
+     "length_m": 2.5653999999999995,
+     "mass_kg": 9.859308209372077
+    },
+    "warnings": "Messages[]"
+   }
+  ],
+  "openrocket_version": "24.12",
+  "others": {
+   "back": [
+    {
+     "case": "3D printable nose cone and fins",
+     "cg_rel": 0.0,
+     "cp_rel": 0.0,
+     "length_rel": 0.0,
+     "mass_rel": 0.0
+    },
+    {
+     "case": "A simple model rocket",
+     "cg_rel": 0.0,
+     "cp_rel": 0.0,
+     "length_rel": 0.0,
+     "mass_rel": 0.0
+    },
+    {
+     "case": "ARC payload rocket",
+     "cg_rel": 0.0,
+     "cp_rel": 0.0,
+     "length_rel": 0.0,
+     "mass_rel": 0.0
+    },
+    {
+     "case": "Base drag hack (short-wide)",
+     "cg_rel": 0.0,
+     "cp_rel": 0.0,
+     "length_rel": 0.0,
+     "mass_rel": 0.0
+    },
+    {
+     "case": "Chute release",
+     "cg_rel": 0.0,
+     "cp_rel": 0.0,
+     "length_rel": 0.0,
+     "mass_rel": 0.0
+    },
+    {
+     "case": "Deployable payload",
+     "cg_rel": 0.0,
+     "cp_rel": 0.0,
+     "length_rel": 0.0,
+     "mass_rel": 0.0
+    },
+    {
+     "case": "Dual parachute deployment",
+     "cg_rel": 0.0,
+     "cp_rel": 0.0,
+     "length_rel": 0.0,
+     "mass_rel": 0.0
+    },
+    {
+     "case": "Pods--airframes and winglets",
+     "cg_rel": 0.0,
+     "cp_rel": 0.0,
+     "length_rel": 0.0,
+     "mass_rel": 0.0
+    },
+    {
+     "case": "Simulation extensions",
+     "cg_rel": 0.0,
+     "cp_rel": 0.0,
+     "length_rel": 0.0,
+     "mass_rel": 0.0
+    },
+    {
+     "case": "Simulation scripting",
+     "cg_rel": 0.0,
+     "cp_rel": 0.0,
+     "length_rel": 0.0,
+     "mass_rel": 0.0
+    },
+    {
+     "case": "Three stage low power rocket",
+     "cg_rel": 0.0,
+     "cp_rel": 0.0,
+     "length_rel": 0.0,
+     "mass_rel": 0.0
+    },
+    {
+     "case": "Tube fin rocket",
+     "cg_rel": 0.0,
+     "cp_rel": 0.0,
+     "length_rel": 0.0,
+     "mass_rel": 0.0
+    },
+    {
+     "case": "Two stage high power rocket",
+     "cg_rel": 0.0,
+     "cp_rel": 0.0,
+     "length_rel": 0.0,
+     "mass_rel": 0.0
+    }
+   ],
+   "openrocket": [
+    {
+     "case": "3D printable nose cone and fins",
+     "cg_of_length": 8.685150663871327e-05,
+     "cp_of_length": 6.313604932333456e-07,
+     "mass_rel": 0.0003119213586514744,
+     "motors": [
+      "B6"
+     ],
+     "openrocket": {
+      "cg_m": 0.21456120495743233,
+      "cp_m": 0.2608497500776432,
+      "length_m": 0.3539999999999999,
+      "mass_kg": 0.05741960425393523
+     },
+     "ours": {
+      "cg_m": 0.21459195039078244,
+      "cp_m": 0.2608495265760286,
+      "length_m": 0.32859999999999995,
+      "mass_kg": 0.05743752024328709
+     },
+     "warnings": "Messages[]"
+    },
+    {
+     "case": "A simple model rocket",
+     "cg_of_length": 8.433185230885853e-05,
+     "cp_of_length": 5.322789049098378e-07,
+     "mass_rel": 0.0002036019571876569,
+     "motors": [
+      "C6"
+     ],
+     "openrocket": {
+      "cg_m": 0.20552072625714848,
+      "cp_m": 0.3197688053381357,
+      "length_m": 0.42539999999999994,
+      "mass_kg": 0.04815913050521777
+     },
+     "ours": {
+      "cg_m": 0.20555660102712067,
+      "cp_m": 0.3197685789066895,
+      "length_m": 0.4,
+      "mass_kg": 0.04816893779522853
+     },
+     "warnings": "Messages[]"
+    },
+    {
+     "case": "ARC payload rocket",
+     "cg_of_length": 9.223685099458239e-07,
+     "cp_of_length": 3.101644821556712e-05,
+     "mass_rel": 2.4614603438983656e-06,
+     "motors": [
+      "F50T"
+     ],
+     "openrocket": {
+      "cg_m": 0.509532877419258,
+      "cp_m": 0.7863417400186605,
+      "length_m": 1.066799999999999,
+      "mass_kg": 0.26751214523066746
+     },
+     "ours": {
+      "cg_m": 0.5095318934365316,
+      "cp_m": 0.7863748283656169,
+      "length_m": 1.066799999999999,
+      "mass_kg": 0.26751280370282526
+     },
+     "warnings": "Messages[]"
+    },
+    {
+     "case": "Base drag hack (short-wide)",
+     "cg_of_length": 0.00010240395868978103,
+     "cp_of_length": 0.0004015072415092276,
+     "mass_rel": 0.0003183488150201767,
+     "motors": [
+      "C11"
+     ],
+     "openrocket": {
+      "cg_m": 0.07054932843435878,
+      "cp_m": 0.1662250014799451,
+      "length_m": 0.41402488461538456,
+      "mass_kg": 0.12295132651212569
+     },
+     "ours": {
+      "cg_m": 0.07050693064717808,
+      "cp_m": 0.1663912354692832,
+      "length_m": 0.41402488461538456,
+      "mass_kg": 0.12291219755968104
+     },
+     "warnings": "Messages[]"
+    },
+    {
+     "case": "Chute release",
+     "cg_of_length": 0.0013009144805023155,
+     "cp_of_length": 4.790857465757827e-07,
+     "mass_rel": 0.003396978931403002,
+     "motors": [
+      "G80T"
+     ],
+     "openrocket": {
+      "cg_m": 0.42126593812385915,
+      "cp_m": 0.8337965328595104,
+      "length_m": 1.10214664,
+      "mass_kg": 0.9107515635216936
+     },
+     "ours": {
+      "cg_m": 0.4226997366474721,
+      "cp_m": 0.8337960048367645,
+      "length_m": 1.03505,
+      "mass_kg": 0.9138559128038263
+     },
+     "warnings": "Messages[]"
+    },
+    {
+     "case": "Deployable payload",
+     "cg_of_length": 0.00010328026754804222,
+     "cp_of_length": 0.00010964485282386854,
+     "mass_rel": 0.0002067337573743637,
+     "motors": [
+      "C6"
+     ],
+     "openrocket": {
+      "cg_m": 0.23080271336485597,
+      "cp_m": 0.3960064330714629,
+      "length_m": 0.5065999999999999,
+      "mass_kg": 0.0653628276064079
+     },
+     "ours": {
+      "cg_m": 0.23075039158131613,
+      "cp_m": 0.39606197915390345,
+      "length_m": 0.5016,
+      "mass_kg": 0.06534931769641866
+     },
+     "warnings": "Messages[]"
+    },
+    {
+     "case": "Dual parachute deployment",
+     "cg_of_length": 4.997906064682224e-06,
+     "cp_of_length": 3.0349358315183853e-05,
+     "mass_rel": 0.0,
+     "motors": [
+      "H999N"
+     ],
+     "openrocket": {
+      "cg_m": 0.8784464812860964,
+      "cp_m": 1.2046628616558455,
+      "length_m": 1.4770100000000002,
+      "mass_kg": 1.3607771088
+     },
+     "ours": {
+      "cg_m": 0.878453863243333,
+      "cp_m": 1.2047076879615706,
+      "length_m": 1.4770100000000002,
+      "mass_kg": 1.3607771088
+     },
+     "warnings": "Messages[]"
+    },
+    {
+     "case": "Pods--airframes and winglets",
+     "cg_of_length": 5.341859087204856e-05,
+     "cp_of_length": 0.002873342228975274,
+     "mass_rel": 0.00046189515324231335,
+     "motors": [
+      "C6"
+     ],
+     "openrocket": {
+      "cg_m": 0.21223704498020743,
+      "cp_m": 0.3423797988920419,
+      "length_m": 0.44132499999999997,
+      "mass_kg": 0.05870924927041521
+     },
+     "ours": {
+      "cg_m": 0.21221347002059082,
+      "cp_m": 0.3436478766512444,
+      "length_m": 0.44132499999999997,
+      "mass_kg": 0.058736379319341815
+     },
+     "warnings": "Messages[]"
+    },
+    {
+     "case": "Simulation extensions",
+     "cg_of_length": 0.0002542676098896027,
+     "cp_of_length": 0.00020114975734864763,
+     "mass_rel": 0.0012955573470390068,
+     "motors": [
+      "2800CC172L-L540"
+     ],
+     "openrocket": {
+      "cg_m": 1.3598849952163328,
+      "cp_m": 1.8197417599004624,
+      "length_m": 2.705,
+      "mass_kg": 7.003644846890664
+     },
+     "ours": {
+      "cg_m": 1.3605727891010841,
+      "cp_m": 1.8202858699940905,
+      "length_m": 2.705,
+      "mass_kg": 6.994582963542772
+     },
+     "warnings": "Messages[]"
+    },
+    {
+     "case": "Simulation scripting",
+     "cg_of_length": 0.0002541738503068802,
+     "cp_of_length": 0.00020281044294384853,
+     "mass_rel": 0.00129507353033601,
+     "motors": [
+      "2800CC172L-L540"
+     ],
+     "openrocket": {
+      "cg_m": 1.359885248836004,
+      "cp_m": 1.8197372677459274,
+      "length_m": 2.705,
+      "mass_kg": 7.0036414627945955
+     },
+     "ours": {
+      "cg_m": 1.3605727891010841,
+      "cp_m": 1.8202858699940905,
+      "length_m": 2.705,
+      "mass_kg": 6.994582963542772
+     },
+     "warnings": "Messages[]"
+    },
+    {
+     "case": "Three stage low power rocket",
+     "cg_of_length": 0.00022366074897813994,
+     "cp_of_length": 0.0001643203756770961,
+     "mass_rel": 0.0008459697766797373,
+     "motors": [
+      "B6",
+      "C6",
+      "B6"
+     ],
+     "openrocket": {
+      "cg_m": 0.31586645932617974,
+      "cp_m": 0.4315805343263098,
+      "length_m": 0.56,
+      "mass_kg": 0.07989008889308456
+     },
+     "ours": {
+      "cg_m": 0.3159917093456075,
+      "cp_m": 0.43167255373668895,
+      "length_m": 0.56,
+      "mass_kg": 0.07995773071668277
+     },
+     "warnings": "Messages[]"
+    },
+    {
+     "case": "Tube fin rocket",
+     "cg_of_length": 1.657515828012853e-06,
+     "cp_of_length": 0.05273074609485578,
+     "mass_rel": 3.4879355684146408e-06,
+     "motors": [
+      "D12"
+     ],
+     "openrocket": {
+      "cg_m": 0.3323283660259133,
+      "cp_m": 0.4966396436201798,
+      "length_m": 0.577088,
+      "mass_kg": 0.033801428201606386
+     },
+     "ours": {
+      "cg_m": 0.33232740949341916,
+      "cp_m": 0.4662093628177917,
+      "length_m": 0.577088,
+      "mass_kg": 0.03380154609922129
+     },
+     "warnings": "Messages[]"
+    },
+    {
+     "case": "Two stage high power rocket",
+     "cg_of_length": 4.0805348173758616e-07,
+     "cp_of_length": 2.0737149774155306e-05,
+     "mass_rel": 7.825657821164989e-07,
+     "motors": [
+      "H148R",
+      "H148R"
+     ],
+     "openrocket": {
+      "cg_m": 1.2267990289011053,
+      "cp_m": 1.542289952473054,
+      "length_m": 2.05105,
+      "mass_kg": 1.956061854035005
+     },
+     "ours": {
+      "cg_m": 1.2267981919630115,
+      "cp_m": 1.5423324854040983,
+      "length_m": 2.05105,
+      "mass_kg": 1.9560633847832776
+     },
+     "warnings": "Messages[]"
+    }
+   ]
+  },
+  "report": {
+   "Airstart timing": [
+    "Simulations, the launch site and every result stay in the project"
+   ],
+   "Clustered motors": [
+    "Simulations, the launch site and every result stay in the project"
+   ],
+   "Parallel booster staging": [
+    "Simulations, the launch site and every result stay in the project"
+   ],
+   "Pods--powered with recovery deployment": [
+    "Simulations, the launch site and every result stay in the project"
+   ],
+   "knsb-dual-deploy": [
+    "A material without a name is called Custom",
+    "Simulations, the launch site and every result stay in the project"
+   ],
+   "l1-generic-h": [
+    "A material without a name is called Custom",
+    "Simulations, the launch site and every result stay in the project"
+   ],
+   "l2-generic-j": [
+    "A material without a name is called Custom",
+    "Simulations, the launch site and every result stay in the project"
+   ],
+   "l3-generic-m": [
+    "A material without a name is called Custom",
+    "Simulations, the launch site and every result stay in the project"
+   ],
+   "rocketpy-valetudo": [
+    "A material without a name is called Custom",
+    "Simulations, the launch site and every result stay in the project"
+   ],
+   "three-stage-model": [
+    "A material without a name is called Custom",
+    "Simulations, the launch site and every result stay in the project"
+   ]
+  },
+  "same": [
+   {
+    "case": "3D printable nose cone and fins",
+    "cg_of_length": 0.0,
+    "cna_rel": 0.0,
+    "configurations": true,
+    "cp_of_length": 0.0,
+    "length_rel": 0.0,
+    "mass_rel": 0.0,
+    "motors": true
+   },
+   {
+    "case": "A simple model rocket",
+    "cg_of_length": 0.0,
+    "cna_rel": 0.0,
+    "configurations": true,
+    "cp_of_length": 0.0,
+    "length_rel": 0.0,
+    "mass_rel": 0.0,
+    "motors": true
+   },
+   {
+    "case": "ARC payload rocket",
+    "cg_of_length": 0.0,
+    "cna_rel": 0.0,
+    "configurations": true,
+    "cp_of_length": 0.0,
+    "length_rel": 0.0,
+    "mass_rel": 0.0,
+    "motors": true
+   },
+   {
+    "case": "Airstart timing",
+    "cg_of_length": 0.0,
+    "cna_rel": 0.0,
+    "configurations": true,
+    "cp_of_length": 0.0,
+    "length_rel": 0.0,
+    "mass_rel": 0.0,
+    "motors": true
+   },
+   {
+    "case": "Base drag hack (short-wide)",
+    "cg_of_length": 0.0,
+    "cna_rel": 0.0,
+    "configurations": false,
+    "cp_of_length": 0.0,
+    "length_rel": 0.0,
+    "mass_rel": 0.0,
+    "motors": false
+   },
+   {
+    "case": "Chute release",
+    "cg_of_length": 0.0,
+    "cna_rel": 0.0,
+    "configurations": true,
+    "cp_of_length": 0.0,
+    "length_rel": 0.0,
+    "mass_rel": 0.0,
+    "motors": true
+   },
+   {
+    "case": "Clustered motors",
+    "cg_of_length": 0.0,
+    "cna_rel": 0.0,
+    "configurations": true,
+    "cp_of_length": 0.0,
+    "length_rel": 0.0,
+    "mass_rel": 0.0,
+    "motors": true
+   },
+   {
+    "case": "Deployable payload",
+    "cg_of_length": 0.0,
+    "cna_rel": 0.0,
+    "configurations": true,
+    "cp_of_length": 0.0,
+    "length_rel": 0.0,
+    "mass_rel": 0.0,
+    "motors": true
+   },
+   {
+    "case": "Dual parachute deployment",
+    "cg_of_length": 0.0,
+    "cna_rel": 0.0,
+    "configurations": true,
+    "cp_of_length": 0.0,
+    "length_rel": 0.0,
+    "mass_rel": 0.0,
+    "motors": true
+   },
+   {
+    "case": "Parallel booster staging",
+    "cg_of_length": 0.0,
+    "cna_rel": 0.0,
+    "configurations": true,
+    "cp_of_length": 0.0,
+    "length_rel": 0.0,
+    "mass_rel": 0.0,
+    "motors": true
+   },
+   {
+    "case": "Pods--airframes and winglets",
+    "cg_of_length": 0.0,
+    "cna_rel": 0.0,
+    "configurations": true,
+    "cp_of_length": 0.0,
+    "length_rel": 0.0,
+    "mass_rel": 0.0,
+    "motors": true
+   },
+   {
+    "case": "Pods--powered with recovery deployment",
+    "cg_of_length": 0.0,
+    "cna_rel": 0.0,
+    "configurations": true,
+    "cp_of_length": 0.0,
+    "length_rel": 0.0,
+    "mass_rel": 0.0,
+    "motors": true
+   },
+   {
+    "case": "Simulation extensions",
+    "cg_of_length": 0.0,
+    "cna_rel": 0.0,
+    "configurations": true,
+    "cp_of_length": 0.0,
+    "length_rel": 0.0,
+    "mass_rel": 0.0,
+    "motors": true
+   },
+   {
+    "case": "Simulation scripting",
+    "cg_of_length": 0.0,
+    "cna_rel": 0.0,
+    "configurations": true,
+    "cp_of_length": 0.0,
+    "length_rel": 0.0,
+    "mass_rel": 0.0,
+    "motors": true
+   },
+   {
+    "case": "Three stage low power rocket",
+    "cg_of_length": 0.0,
+    "cna_rel": 0.0,
+    "configurations": true,
+    "cp_of_length": 0.0,
+    "length_rel": 0.0,
+    "mass_rel": 0.0,
+    "motors": true
+   },
+   {
+    "case": "Tube fin rocket",
+    "cg_of_length": 0.0,
+    "cna_rel": 0.0,
+    "configurations": true,
+    "cp_of_length": 0.0,
+    "length_rel": 0.0,
+    "mass_rel": 0.0,
+    "motors": true
+   },
+   {
+    "case": "Two stage high power rocket",
+    "cg_of_length": 0.0,
+    "cna_rel": 0.0,
+    "configurations": true,
+    "cp_of_length": 0.0,
+    "length_rel": 0.0,
+    "mass_rel": 0.0,
+    "motors": true
+   }
+  ],
+  "seconds": 32.0,
+  "source": "cloud"
+ },
+ "own_engines": {
+  "code": "00036eb8dca9ed45134b9eb2d4d8cb344f164ee9ddd47898ff99e1833c44099f",
+  "hybrid": {
+   "apogee_3dof_m": 4408.664512218611,
+   "apogee_direct_m": 4412.988937119315,
+   "apogee_eng_m": 4413.23046089278,
+   "cg_empty_hand_m": 0.8543133339802643,
+   "cg_empty_m": 0.8543133339802647,
+   "cg_full_hand_m": 0.7277861250621879,
+   "cg_full_m": 0.7277861250621879,
+   "curve_points": 1705,
+   "curve_worst_rel": 0.0,
+   "dry_mass_engine_kg": 8.564108484487068,
+   "dry_mass_flown_kg": 8.564108484487068,
+   "flies_3dof": true,
+   "flies_6dof": true,
+   "impulse_engine_Ns": 9591.222927109162,
+   "impulse_flown_Ns": 9589.857554158885,
+   "length_m": 1.6,
+   "outdated_after_change": true,
+   "propellant_mass_engine_kg": 4.814910080689124,
+   "propellant_mass_flown_kg": 4.814910080689124,
+   "rail_direct_m_s": 30.87799101509878,
+   "rail_eng_m_s": 30.879735001819437
+  },
+  "liquid": {
+   "apogee_3dof_m": 7232.4107683384245,
+   "apogee_direct_m": 7243.22816902318,
+   "apogee_eng_m": 7243.185078223578,
+   "cg_empty_hand_m": 0.8677149291414271,
+   "cg_empty_m": 0.8677149291414274,
+   "cg_full_hand_m": 0.7323656516415737,
+   "cg_full_m": 0.7323656516415737,
+   "curve_points": 43,
+   "curve_worst_rel": 0.0,
+   "dry_mass_engine_kg": 15.022477922365297,
+   "dry_mass_flown_kg": 15.022477922365294,
+   "flies_3dof": true,
+   "flies_6dof": true,
+   "impulse_engine_Ns": 44504.46708460475,
+   "impulse_flown_Ns": 44504.46708460472,
+   "length_m": 1.5524515468935363,
+   "outdated_after_change": true,
+   "propellant_mass_engine_kg": 18.921719355816535,
+   "propellant_mass_flown_kg": 18.92171935581653,
+   "rail_direct_m_s": 33.62120549506072,
+   "rail_eng_m_s": 33.621205597557505
+  },
+  "seconds": 35.7,
+  "source": "cloud"
+ },
+ "plugins": {
+  "app_workers_never_load": true,
+  "code": "4f51e74755d1e2d230680055a6537b1c945006d31f29a229d30ec7457a3779ec",
+  "differs_from_without": true,
+  "digests": {
+   "1": "c062bbcd227c2d6f41f1e2264cfb59586e4e91b2957937263bbc975b49fb081b",
+   "3": "c062bbcd227c2d6f41f1e2264cfb59586e4e91b2957937263bbc975b49fb081b",
+   "again": "c062bbcd227c2d6f41f1e2264cfb59586e4e91b2957937263bbc975b49fb081b"
+  },
+  "files_thrown_away": true,
+  "hang_named": true,
+  "hang_named_says": "plugin sometimes.py took more than 1 s in one call of drag; the flight was stopped",
+  "marked": true,
+  "network_named": true,
+  "network_named_says": "plugin sometimes.py, drag: a plugin may not connect to anything (socket.getaddrinfo ('127.0.0.1', 9, 0, 1, 0))",
+  "ok": 12,
+  "others_go_on": true,
+  "random_plugin_repeats": true,
+  "refused": {
+   "changed": "PLUGIN_CHANGED",
+   "not trusted": "PLUGIN_NOT_TRUSTED",
+   "off": "PLUGINS_OFF"
+  },
+  "runs": 12,
+  "seconds": 43.9,
+  "source": "cloud",
+  "unchanged": [
+   {
+    "before": "2346c0c32c4edb2516148082dd1cf75e8167f42d4bdf3d86e4fef49803d68928",
+    "now": "2346c0c32c4edb2516148082dd1cf75e8167f42d4bdf3d86e4fef49803d68928",
+    "what": "Latin hypercube"
+   },
+   {
+    "before": "f1c94a8b83a72bdc6f84409d25403a07fdadd9501850148170e31cd5689bcb2c",
+    "now": "f1c94a8b83a72bdc6f84409d25403a07fdadd9501850148170e31cd5689bcb2c",
+    "what": "independent draws"
+   }
+  ],
+  "zero_scatter": [
+   {
+    "flight": 707.4383996750574,
+    "mc": 707.4383996750574,
+    "what": "apogee_agl_m"
+   },
+   {
+    "flight": 9.816188068435565,
+    "mc": 9.816188068435565,
+    "what": "apogee_t_s"
+   },
+   {
+    "flight": 238.70755592567835,
+    "mc": 238.70755592567835,
+    "what": "max_speed_m_s"
+   },
+   {
+    "flight": 0.7058148120753885,
+    "mc": 0.7058148120753885,
+    "what": "max_mach"
+   },
+   {
+    "flight": 27.238425823990767,
+    "mc": 27.238425823990767,
+    "what": "rail_exit_speed_m_s"
+   },
+   {
+    "flight": 565.5948049938212,
+    "mc": 565.5948049938212,
+    "what": "landing_x_m"
+   },
+   {
+    "flight": 122.06835064232816,
+    "mc": 122.06835064232816,
+    "what": "landing_y_m"
+   },
+   {
+    "flight": 8.952427256990111,
+    "mc": 8.952427256990111,
+    "what": "impact_speed_m_s"
+   },
+   {
+    "flight": 92.83872798415392,
+    "mc": 92.83872798415392,
+    "what": "flight_time_s"
+   },
+   {
+    "flight": 1.362836251265617,
+    "mc": 1.362836251265617,
+    "what": "min_stability_margin_cal"
+   }
+  ]
+ },
+ "rocketpy": {
+  "ballistic": [
+   {
+    "case": "V-FLT-21",
+    "distance_6dof_m": 869.0336361460568,
+    "impact_3dof_m": [
+     -202.71857899723275,
+     840.5543965918605
+    ],
+    "impact_6dof_m": [
+     -205.56225778176696,
+     844.3717302994572
+    ],
+    "rel": 0.005477462707436059
+   },
+   {
+    "case": "V-FLT-01",
+    "distance_6dof_m": 33.83783303380775,
+    "impact_3dof_m": [
+     -12.192404671510085,
+     -32.237081861088306
+    ],
+    "impact_6dof_m": [
+     -12.360798168330492,
+     -31.499358931026652
+    ],
+    "rel": 0.022362476743391948
+   }
+  ],
+  "code": "4b21ae0b272c4546c891ba19993f7f98a29565ba25f871198140cdd9961e5034",
+  "rail": [
+   {
+    "case": "Calisto (RocketPy example rocket) (rebuilt)",
+    "quick": 0.014486265030073036,
+    "quick_t_s": 0.3934278035087704,
+    "rocketpy": 0.014396627405473325,
+    "rocketpy_t_s": 0.3932772177753731,
+    "speed_quick_m_s": 26.20273050276913,
+    "speed_rocketpy_m_s": 26.198293155607153,
+    "tip_off_s": 0.025576931488154986
+   },
+   {
+    "case": "Bella Lui (EPFL Rocket Team, 2020) (rebuilt)",
+    "quick": 0.010614104484984305,
+    "quick_t_s": 0.3940312147359005,
+    "rocketpy": 0.010531828481336622,
+    "rocketpy_t_s": 0.39397925076115337,
+    "speed_quick_m_s": 16.18471711863106,
+    "speed_rocketpy_m_s": 16.184242938702074,
+    "tip_off_s": 0.035377129727662826
+   },
+   {
+    "case": "l2-generic-j, 6 m/s across an 85 deg rail",
+    "quick": 0.023318574098703262,
+    "quick_t_s": 0.20299567777386085,
+    "rocketpy": 0.02343770637029088,
+    "rocketpy_t_s": 0.20292812670407923,
+    "speed_quick_m_s": 22.18537702507293,
+    "speed_rocketpy_m_s": 22.174698468383934,
+    "tip_off_s": 0.01616284075897481
+   }
+  ],
+  "seconds": 7.1,
+  "source": "cloud",
+  "version": "1.14.0"
+ },
+ "signing": {
+  "bad_certificate_stops": true,
+  "code": "dfd487d0ef74b4094c27a3fbe108b5b067df982685e6d759799d7b2d9bbe3eae",
+  "files": [
+   {
+    "by": "T32a",
+    "bytes": 13300656,
+    "expired": false,
+    "intact": true,
+    "signed": true,
+    "stamped": false,
+    "until": "2027-01-02",
+    "what": "program"
+   },
+   {
+    "by": "T32a",
+    "bytes": 16304,
+    "expired": false,
+    "intact": true,
+    "signed": true,
+    "stamped": false,
+    "until": "2027-01-02",
+    "what": "engine"
+   },
+   {
+    "by": "T32a",
+    "bytes": 3489648,
+    "expired": false,
+    "intact": true,
+    "signed": true,
+    "stamped": false,
+    "until": "2027-01-02",
+    "what": "installer"
+   },
+   {
+    "by": "T32a",
+    "bytes": 150848,
+    "expired": false,
+    "intact": true,
+    "signed": true,
+    "stamped": false,
+    "until": "2027-01-02",
+    "what": "uninstaller"
+   }
+  ],
+  "no_secret_in_log": true,
+  "no_secret_in_repo": true,
+  "seconds": 85.6,
+  "secret_files": [],
+  "signs_all_three": true,
+  "source": "cloud",
+  "tool": "osslsigncode 2.8, using:",
+  "unsigned_said": true,
+  "verifies_after": true
+ },
+ "tank": {
+  "burn_time": {
+   "measured_s": 4.8415,
+   "model_s": 5.025149414062168,
+   "read_error_rel": 0.00746
+  },
+  "case": "V-HYB-05",
+  "code": "844b9f91259234566c636974716ea2aed4991abbc700a46fd7ff99d403775d64",
+  "constants": {
+   "cd_vapour": 0.84,
+   "evaporation_factor": 572.0,
+   "from": {
+    "Prince, flight": 1000.0,
+    "Prince, ground": 530.0,
+    "Van Pelt": 240.0,
+    "Zimmerman, fast": 750.0,
+    "Zimmerman, slow": 340.0
+   },
+   "surface": [
+    0.15,
+    0.3333333333333333
+   ],
+   "wall": [
+    0.021,
+    0.4
+   ]
+  },
+  "energy_balance_rel": 3.337997981693127e-15,
+  "equilibrium": {
+   "burn_time": {
+    "measured_s": 4.8415,
+    "model_s": 4.5801696777342995,
+    "read_error_rel": 0.00746
+   },
+   "points": [
+    {
+     "p_meas_Pa": 4396444.7,
+     "p_model_Pa": 4332439.886556319,
+     "read_error_rel": 0.00148,
+     "t_s": 0.0
+    },
+    {
+     "p_meas_Pa": 4185383.7,
+     "p_model_Pa": 4270017.751683459,
+     "read_error_rel": 0.00155,
+     "t_s": 0.25
+    },
+    {
+     "p_meas_Pa": 3952595.9,
+     "p_model_Pa": 4207557.154476164,
+     "read_error_rel": 0.00164,
+     "t_s": 0.5
+    },
+    {
+     "p_meas_Pa": 3778781.0,
+     "p_model_Pa": 4145056.822835674,
+     "read_error_rel": 0.00172,
+     "t_s": 0.75
+    },
+    {
+     "p_meas_Pa": 3561512.4,
+     "p_model_Pa": 4082346.5213105204,
+     "read_error_rel": 0.00182,
+     "t_s": 1.0
+    },
+    {
+     "p_meas_Pa": 3431151.2,
+     "p_model_Pa": 4019452.1495743217,
+     "read_error_rel": 0.00189,
+     "t_s": 1.25
+    },
+    {
+     "p_meas_Pa": 3387697.5,
+     "p_model_Pa": 3956486.5956153343,
+     "read_error_rel": 0.00192,
+     "t_s": 1.5
+    },
+    {
+     "p_meas_Pa": 3451326.2,
+     "p_model_Pa": 3893575.005234011,
+     "read_error_rel": 0.00188,
+     "t_s": 1.75
+    },
+    {
+     "p_meas_Pa": 3518058.7,
+     "p_model_Pa": 3830808.2931347317,
+     "read_error_rel": 0.00184,
+     "t_s": 2.0
+    },
+    {
+     "p_meas_Pa": 3459085.8,
+     "p_model_Pa": 3768219.0501121576,
+     "read_error_rel": 0.00188,
+     "t_s": 2.25
+    },
+    {
+     "p_meas_Pa": 3415632.1,
+     "p_model_Pa": 3705775.438706161,
+     "read_error_rel": 0.0019,
+     "t_s": 2.5
+    },
+    {
+     "p_meas_Pa": 3372178.3,
+     "p_model_Pa": 3643389.539078513,
+     "read_error_rel": 0.00192,
+     "t_s": 2.75
+    },
+    {
+     "p_meas_Pa": 3313205.4,
+     "p_model_Pa": 3580936.4995173663,
+     "read_error_rel": 0.00196,
+     "t_s": 3.0
+    },
+    {
+     "p_meas_Pa": 3269751.7,
+     "p_model_Pa": 3518279.9898886923,
+     "read_error_rel": 0.00198,
+     "t_s": 3.25
+    },
+    {
+     "p_meas_Pa": 3210778.8,
+     "p_model_Pa": 3455298.351018049,
+     "read_error_rel": 0.00202,
+     "t_s": 3.5
+    },
+    {
+     "p_meas_Pa": 3147150.1,
+     "p_model_Pa": 3391904.884477247,
+     "read_error_rel": 0.00206,
+     "t_s": 3.75
+    },
+    {
+     "p_meas_Pa": 3111456.0,
+     "p_model_Pa": 3328054.9041159027,
+     "read_error_rel": 0.00209,
+     "t_s": 4.0
+    },
+    {
+     "p_meas_Pa": 3036963.9,
+     "p_model_Pa": 3263730.8962866124,
+     "read_error_rel": 0.00214,
+     "t_s": 4.25
+    },
+    {
+     "p_meas_Pa": 2965575.6,
+     "p_model_Pa": 3198894.5749114654,
+     "read_error_rel": 0.00219,
+     "t_s": 4.5
+    },
+    {
+     "p_meas_Pa": 2894187.4,
+     "p_model_Pa": 3085890.7850588304,
+     "read_error_rel": 0.00224,
+     "t_s": 4.75
+    },
+    {
+     "p_meas_Pa": 2717268.6,
+     "p_model_Pa": 2954886.896112685,
+     "read_error_rel": 0.00239,
+     "t_s": 5.0
+    },
+    {
+     "p_meas_Pa": 2456546.3,
+     "p_model_Pa": 2829048.196120363,
+     "read_error_rel": 0.00264,
+     "t_s": 5.25
+    },
+    {
+     "p_meas_Pa": 2223758.5,
+     "p_model_Pa": 2708122.0266924812,
+     "read_error_rel": 0.00292,
+     "t_s": 5.5
+    },
+    {
+     "p_meas_Pa": 1984763.0,
+     "p_model_Pa": 2591883.5860736426,
+     "read_error_rel": 0.00327,
+     "t_s": 5.75
+    },
+    {
+     "p_meas_Pa": 1832674.9,
+     "p_model_Pa": 2480131.303493547,
+     "read_error_rel": 0.00354,
+     "t_s": 6.0
+    }
+   ]
+  },
+  "fitted": [],
+  "half_step_rel": 5.5097985729446464e-08,
+  "mass_balance_rel": 1.6541920029925772e-15,
+  "p0_measured_Pa": 4396444.7,
+  "points": [
+   {
+    "p_meas_Pa": 4396444.7,
+    "p_model_Pa": 4332949.849587555,
+    "read_error_rel": 0.00148,
+    "t_s": 0.0
+   },
+   {
+    "p_meas_Pa": 4185383.7,
+    "p_model_Pa": 4055936.351126542,
+    "read_error_rel": 0.00155,
+    "t_s": 0.25
+   },
+   {
+    "p_meas_Pa": 3952595.9,
+    "p_model_Pa": 3876148.7028466086,
+    "read_error_rel": 0.00164,
+    "t_s": 0.5
+   },
+   {
+    "p_meas_Pa": 3778781.0,
+    "p_model_Pa": 3756650.0956405606,
+    "read_error_rel": 0.00172,
+    "t_s": 0.75
+   },
+   {
+    "p_meas_Pa": 3561512.4,
+    "p_model_Pa": 3671228.886719142,
+    "read_error_rel": 0.00182,
+    "t_s": 1.0
+   },
+   {
+    "p_meas_Pa": 3431151.2,
+    "p_model_Pa": 3604646.0762469643,
+    "read_error_rel": 0.00189,
+    "t_s": 1.25
+   },
+   {
+    "p_meas_Pa": 3387697.5,
+    "p_model_Pa": 3548481.1321407203,
+    "read_error_rel": 0.00192,
+    "t_s": 1.5
+   },
+   {
+    "p_meas_Pa": 3451326.2,
+    "p_model_Pa": 3498119.5476270425,
+    "read_error_rel": 0.00188,
+    "t_s": 1.75
+   },
+   {
+    "p_meas_Pa": 3518058.7,
+    "p_model_Pa": 3450928.6277579684,
+    "read_error_rel": 0.00184,
+    "t_s": 2.0
+   },
+   {
+    "p_meas_Pa": 3459085.8,
+    "p_model_Pa": 3405301.769840743,
+    "read_error_rel": 0.00188,
+    "t_s": 2.25
+   },
+   {
+    "p_meas_Pa": 3415632.1,
+    "p_model_Pa": 3360180.047517155,
+    "read_error_rel": 0.0019,
+    "t_s": 2.5
+   },
+   {
+    "p_meas_Pa": 3372178.3,
+    "p_model_Pa": 3314820.5458382685,
+    "read_error_rel": 0.00192,
+    "t_s": 2.75
+   },
+   {
+    "p_meas_Pa": 3313205.4,
+    "p_model_Pa": 3268686.081049308,
+    "read_error_rel": 0.00196,
+    "t_s": 3.0
+   },
+   {
+    "p_meas_Pa": 3269751.7,
+    "p_model_Pa": 3221390.5746199978,
+    "read_error_rel": 0.00198,
+    "t_s": 3.25
+   },
+   {
+    "p_meas_Pa": 3210778.8,
+    "p_model_Pa": 3172663.468324599,
+    "read_error_rel": 0.00202,
+    "t_s": 3.5
+   },
+   {
+    "p_meas_Pa": 3147150.1,
+    "p_model_Pa": 3122313.5614009923,
+    "read_error_rel": 0.00206,
+    "t_s": 3.75
+   },
+   {
+    "p_meas_Pa": 3111456.0,
+    "p_model_Pa": 3070180.5292561445,
+    "read_error_rel": 0.00209,
+    "t_s": 4.0
+   },
+   {
+    "p_meas_Pa": 3036963.9,
+    "p_model_Pa": 3016064.9575070566,
+    "read_error_rel": 0.00214,
+    "t_s": 4.25
+   },
+   {
+    "p_meas_Pa": 2965575.6,
+    "p_model_Pa": 2959621.6704559103,
+    "read_error_rel": 0.00219,
+    "t_s": 4.5
+   },
+   {
+    "p_meas_Pa": 2894187.4,
+    "p_model_Pa": 2900172.561391331,
+    "read_error_rel": 0.00224,
+    "t_s": 4.75
+   },
+   {
+    "p_meas_Pa": 2717268.6,
+    "p_model_Pa": 2836193.3010660973,
+    "read_error_rel": 0.00239,
+    "t_s": 5.0
+   },
+   {
+    "p_meas_Pa": 2456546.3,
+    "p_model_Pa": 2609406.330471828,
+    "read_error_rel": 0.00264,
+    "t_s": 5.25
+   },
+   {
+    "p_meas_Pa": 2223758.5,
+    "p_model_Pa": 2383501.3272369415,
+    "read_error_rel": 0.00292,
+    "t_s": 5.5
+   },
+   {
+    "p_meas_Pa": 1984763.0,
+    "p_model_Pa": 2176214.3977137865,
+    "read_error_rel": 0.00327,
+    "t_s": 5.75
+   },
+   {
+    "p_meas_Pa": 1832674.9,
+    "p_model_Pa": 1986262.0085442474,
+    "read_error_rel": 0.00354,
+    "t_s": 6.0
+   }
+  ],
+  "seconds": 17.4,
+  "source": "cloud",
+  "steps_s": [
+   0.002,
+   0.001
+  ],
+  "unchanged": [
+   {
+    "before": "9f89ba599962c6d5e6b740d5265f27300691e1049fad6239fe649ac4aca384a1",
+    "now": "9f89ba599962c6d5e6b740d5265f27300691e1049fad6239fe649ac4aca384a1",
+    "what": "helium on top"
+   },
+   {
+    "before": "766d143b6b1ca1ba018d4996fa7f74457fed561d357925c4fa5abf95372f8a98",
+    "now": "766d143b6b1ca1ba018d4996fa7f74457fed561d357925c4fa5abf95372f8a98",
+    "what": "regulated oxygen"
+   },
+   {
+    "before": "2278ca0b12df4de26dd7b695666d4a244d8896a579a1866e9976e2d5ee3a80a6",
+    "now": "2278ca0b12df4de26dd7b695666d4a244d8896a579a1866e9976e2d5ee3a80a6",
+    "what": "self-pressurised, Dyer"
+   },
+   {
+    "before": "82b3b0f6b23756420dad8094d8bbddeb6bafa105ef565fa0cecb1f9d53df8b52",
+    "now": "82b3b0f6b23756420dad8094d8bbddeb6bafa105ef565fa0cecb1f9d53df8b52",
+    "what": "self-pressurised, aluminium wall, SPI"
+   }
+  ]
+ },
+ "turbulence": {
+  "code": "ab2545f02056c3fc5f4e88730da8ea39afd8d3026cfa18fd18542eb1fdbf7b54",
+  "f32_f64": [
+   {
+    "iterations": 300,
+    "rel": 1.825799541133044e-05,
+    "what": "nozzle: density and pressure"
+   },
+   {
+    "iterations": 300,
+    "rel": 0.0002871972032386115,
+    "what": "nozzle: turbulence of the model"
+   },
+   {
+    "iterations": 300,
+    "rel": 2.3987684318549363e-05,
+    "what": "nozzle and plume: density and pressure"
+   },
+   {
+    "iterations": 300,
+    "rel": 0.0002413517616781882,
+    "what": "nozzle and plume: turbulence of the model"
+   },
+   {
+    "iterations": 300,
+    "rel": 2.274429663373656e-05,
+    "what": "plate, supersonic: density and pressure"
+   },
+   {
+    "iterations": 300,
+    "rel": 0.00016014121144435065,
+    "what": "plate, supersonic: turbulence of the model"
+   }
+  ],
+  "jet": {
+   "axis": [
+    [
+     0.03,
+     0.9813
+    ],
+    [
+     0.42,
+     0.9734
+    ],
+    [
+     0.81,
+     0.9785
+    ],
+    [
+     1.2,
+     0.9967
+    ],
+    [
+     1.59,
+     0.9997
+    ],
+    [
+     1.99,
+     0.9985
+    ],
+    [
+     2.39,
+     0.9973
+    ],
+    [
+     2.78,
+     0.989
+    ],
+    [
+     3.19,
+     0.9796
+    ],
+    [
+     3.59,
+     0.9806
+    ],
+    [
+     3.99,
+     0.9876
+    ],
+    [
+     4.4,
+     0.9942
+    ],
+    [
+     4.81,
+     0.9981
+    ],
+    [
+     5.22,
+     0.9965
+    ],
+    [
+     5.63,
+     0.9893
+    ],
+    [
+     6.05,
+     0.9836
+    ],
+    [
+     6.47,
+     0.9807
+    ],
+    [
+     6.89,
+     0.9775
+    ],
+    [
+     7.31,
+     0.9659
+    ],
+    [
+     7.73,
+     0.9419
+    ],
+    [
+     8.16,
+     0.9064
+    ],
+    [
+     8.58,
+     0.8648
+    ],
+    [
+     9.01,
+     0.8232
+    ],
+    [
+     9.45,
+     0.7834
+    ],
+    [
+     9.88,
+     0.7441
+    ],
+    [
+     10.32,
+     0.7045
+    ],
+    [
+     10.76,
+     0.6661
+    ],
+    [
+     11.2,
+     0.6308
+    ],
+    [
+     11.64,
+     0.5986
+    ],
+    [
+     12.08,
+     0.5687
+    ],
+    [
+     12.53,
+     0.541
+    ],
+    [
+     12.98,
+     0.5158
+    ],
+    [
+     13.43,
+     0.4931
+    ],
+    [
+     13.89,
+     0.4728
+    ],
+    [
+     14.34,
+     0.4546
+    ],
+    [
+     14.8,
+     0.4386
+    ],
+    [
+     15.26,
+     0.4245
+    ],
+    [
+     15.72,
+     0.4122
+    ],
+    [
+     16.19,
+     0.4015
+    ],
+    [
+     16.66,
+     0.3924
+    ],
+    [
+     17.13,
+     0.3846
+    ],
+    [
+     17.6,
+     0.3779
+    ],
+    [
+     18.07,
+     0.3724
+    ],
+    [
+     18.55,
+     0.3677
+    ],
+    [
+     19.03,
+     0.3639
+    ],
+    [
+     19.51,
+     0.3607
+    ],
+    [
+     20.0,
+     0.358
+    ],
+    [
+     20.48,
+     0.3559
+    ],
+    [
+     20.97,
+     0.3541
+    ],
+    [
+     21.46,
+     0.3526
+    ],
+    [
+     21.96,
+     0.3515
+    ],
+    [
+     22.45,
+     0.3505
+    ],
+    [
+     22.95,
+     0.3498
+    ],
+    [
+     23.45,
+     0.3493
+    ],
+    [
+     23.96,
+     0.3494
+    ]
+   ],
+   "core_diameters": 7.660291641491757,
+   "end_of_mesh_diameters": 23.957916941527998,
+   "exit_mach": 2.6194467766658,
+   "iterations": 20000,
+   "measured_by_lau": 11.747651557363337,
+   "verdict": "not_converged"
+  },
+  "low": {
+   "adapter": "mesa llvmpipe-llvm-20-1-2-256-bits- llvmpipe: Mesa 26.2.4-1ubuntu1~26.04.1 (LLVM 20.1.2)",
+   "cells": 2560,
+   "cf": [
+    {
+     "mach": 0.49998804183824036,
+     "ours": 0.002844637781673359,
+     "re_x": 2965369.3760764897,
+     "van_driest_2": 0.002910993054060473,
+     "x": 0.2965424125757837
+    },
+    {
+     "mach": 0.5000175155864442,
+     "ours": 0.0027162477805300483,
+     "re_x": 4076940.3514940795,
+     "van_driest_2": 0.00276593424224633,
+     "x": 0.407682920207276
+    },
+    {
+     "mach": 0.5000292898435003,
+     "ours": 0.0026323938966847623,
+     "re_x": 5076084.117777128,
+     "van_driest_2": 0.0026719134203433185,
+     "x": 0.5075853002173427
+    },
+    {
+     "mach": 0.5000327833124572,
+     "ours": 0.002575664551770483,
+     "re_x": 5918675.134300561,
+     "van_driest_2": 0.002608705891608198,
+     "x": 0.5918372459996559
+    },
+    {
+     "mach": 0.5000328833477956,
+     "ours": 0.002514444495532764,
+     "re_x": 7021981.7214826755,
+     "van_driest_2": 0.0025408082818571967,
+     "x": 0.7021627522662192
+    },
+    {
+     "mach": 0.5000288909882237,
+     "ours": 0.0024716021718857624,
+     "re_x": 7942192.7576855775,
+     "van_driest_2": 0.0024934314892034667,
+     "x": 0.7941842856672193
+    },
+    {
+     "mach": 0.5000201545090105,
+     "ours": 0.0024332251472264396,
+     "re_x": 8893890.832398752,
+     "van_driest_2": 0.002450984668388787,
+     "x": 0.8893615406408469
+    }
+   ],
+   "first_y_plus": 33.29493161753914,
+   "iterations": 24000,
+   "law": [
+    16.34362410071909,
+    17.750127313980382,
+    18.741206305025997,
+    19.530283683138336,
+    20.20038920429531
+   ],
+   "law_points": 5,
+   "law_worst_rel": 0.015752993503093338,
+   "layer": 0.011419883972009498,
+   "mach": 0.5,
+   "residual": [
+    0.311747853983996,
+    0.00018826664334614714
+   ],
+   "reynolds": 10000000.0,
+   "u_plus": [
+    16.439934843933102,
+    17.85796390090303,
+    18.893795063756446,
+    19.753165835682054,
+    20.51860580419053
+   ],
+   "y_plus": [
+    104.67767651007667,
+    186.33613100864798,
+    279.749507044182,
+    386.6099524927122,
+    508.8532037923434
+   ]
+  },
+  "nozzle": {
+   "converged": true,
+   "friction_loss": 0.009472476742920732,
+   "laminar_loss": 0.004927239670811212,
+   "reason": "floor",
+   "runs": {
+    "euler": {
+     "force_balance": 1.8352610787308876e-05,
+     "friction_N": null,
+     "iterations": 11600,
+     "orders": 3.7871849308878804,
+     "thrust_N": 1360.306675173002,
+     "verdict": "floor"
+    },
+    "laminar": {
+     "force_balance": -1.8148705152820632e-05,
+     "friction_N": -8.960664016909787,
+     "iterations": 13800,
+     "orders": 3.826525043102246,
+     "thrust_N": 1353.6041181586204,
+     "verdict": "floor"
+    },
+    "turbulent": {
+     "boundary_layer": {
+      "cells": 12,
+      "thickness_over_throat_radius": 0.07425511176985274,
+      "throat_reynolds": 633265.0337179704,
+      "y_plus": {
+       "exit": 8.716514049913831,
+       "least": 1.1710514595387411,
+       "most": 28.481357204848447,
+       "throat": 27.106559553377803
+      }
+     },
+     "force_balance": 1.0612607773019533e-05,
+     "friction_N": -15.986862890071201,
+     "iterations": 17400,
+     "orders": 3.8729273024583892,
+     "thrust_N": 1347.421201829186,
+     "verdict": "floor"
+    }
+   },
+   "throat_reynolds": 633265.0337179704
+  },
+  "seconds": 145.4,
+  "source": "cloud",
+  "supersonic": {
+   "adapter": "mesa llvmpipe-llvm-20-1-2-256-bits- llvmpipe: Mesa 26.2.4-1ubuntu1~26.04.1 (LLVM 20.1.2)",
+   "cells": 3072,
+   "cf": [
+    {
+     "mach": 2.9834784840461626,
+     "ours": 0.0018927516192669548,
+     "re_x": 2997168.9761950984,
+     "van_driest_2": 0.0019024866959849063,
+     "x": 0.29654241257578373
+    },
+    {
+     "mach": 2.98495616585056,
+     "ours": 0.0018018496467653066,
+     "re_x": 4116549.661692054,
+     "van_driest_2": 0.001799282031796553,
+     "x": 0.4076829202072755
+    },
+    {
+     "mach": 2.985966855066884,
+     "ours": 0.0017421284912546673,
+     "re_x": 5121917.417412849,
+     "van_driest_2": 0.001732705246224305,
+     "x": 0.5075853002173422
+    },
+    {
+     "mach": 2.9866648435804883,
+     "ours": 0.0017015268321898215,
+     "re_x": 5969374.6672055675,
+     "van_driest_2": 0.0016880893700923377,
+     "x": 0.5918372459996535
+    },
+    {
+     "mach": 2.9871528722308924,
+     "ours": 0.0016562846424768816,
+     "re_x": 7079907.108084025,
+     "van_driest_2": 0.0016403382846443225,
+     "x": 0.7021627522662192
+    },
+    {
+     "mach": 2.9876900999352225,
+     "ours": 0.0016250247866765636,
+     "re_x": 8004960.370526206,
+     "van_driest_2": 0.0016070704210665093,
+     "x": 0.794184285667219
+    },
+    {
+     "mach": 2.9881249721694334,
+     "ours": 0.0015973034608630342,
+     "re_x": 8961761.505367726,
+     "van_driest_2": 0.0015773294172305846,
+     "x": 0.8893615406408488
+    }
+   ],
+   "first_y_plus": 6.772988783711374,
+   "iterations": 7000,
+   "law": [
+    13.77321577029765,
+    14.706002573458147,
+    15.434133071473536,
+    16.041023757320268,
+    16.567905256203492,
+    17.03820229078996,
+    17.4665053820819
+   ],
+   "law_points": 7,
+   "law_worst_rel": 0.03285196211624508,
+   "layer": 0.012954409318685932,
+   "mach": 3.0,
+   "residual": [
+    5.630271279143864,
+    0.0006258971319134817
+   ],
+   "reynolds": 10000000.0,
+   "u_plus": [
+    13.320738607592963,
+    14.301422718211848,
+    15.083694244633204,
+    15.756110030415273,
+    16.36013052114473,
+    16.919001891820894,
+    17.44728225779108
+   ],
+   "y_plus": [
+    36.489278066127206,
+    53.48819926671111,
+    72.0957112600141,
+    92.4640333726572,
+    114.75978929283096,
+    139.16537014052363,
+    165.8804265237112
+   ]
+  },
+  "unchanged": [
+   {
+    "before": "d2188c8a03a3900ae229ac3c6c2a5e7a8455b269e8dcb3eb3a9b02e2e0fba015",
+    "now": "d2188c8a03a3900ae229ac3c6c2a5e7a8455b269e8dcb3eb3a9b02e2e0fba015",
+    "what": "engine: flat plate, laminar"
+   },
+   {
+    "before": "d0bd86f4a4f87951ae32c92b019f39356af7c98fda08e33a4e0d3d53f9a1474b",
+    "now": "d0bd86f4a4f87951ae32c92b019f39356af7c98fda08e33a4e0d3d53f9a1474b",
+    "what": "engine: nozzle and plume, laminar"
+   },
+   {
+    "before": "7961398b3210b06c506e89588ffbb7fba83192f0a5d476bec9979f1b92a6b7b2",
+    "now": "7961398b3210b06c506e89588ffbb7fba83192f0a5d476bec9979f1b92a6b7b2",
+    "what": "engine: nozzle and plume, no friction"
+   },
+   {
+    "before": "089e697de2df9882db97b66f3588926ec00782117c1f602d50f7d50cc94681cf",
+    "now": "089e697de2df9882db97b66f3588926ec00782117c1f602d50f7d50cc94681cf",
+    "what": "engine: nozzle, laminar"
+   },
+   {
+    "before": "85f84175218c0f0f014529b92a964bb33c9fac3a001eb923e600a2683b66af3c",
+    "now": "85f84175218c0f0f014529b92a964bb33c9fac3a001eb923e600a2683b66af3c",
+    "what": "engine: sudden start, laminar"
+   },
+   {
+    "before": "f321c0a681c5b6c2962a47ec5bfebf29a350b6997a2e7958f22ebeb2906b0987",
+    "now": "f321c0a681c5b6c2962a47ec5bfebf29a350b6997a2e7958f22ebeb2906b0987",
+    "what": "graphics card: flat plate, laminar"
+   },
+   {
+    "before": "9358bab5ebd3f176100ec2d79421b88a58f0ee5f953d4a9a77cfabcf2f4c0a27",
+    "now": "9358bab5ebd3f176100ec2d79421b88a58f0ee5f953d4a9a77cfabcf2f4c0a27",
+    "what": "graphics card: nozzle and plume, laminar"
+   },
+   {
+    "before": "12d8defc5aeb2d034cdc042b153020835d26753e40c2851934807da711603a9d",
+    "now": "12d8defc5aeb2d034cdc042b153020835d26753e40c2851934807da711603a9d",
+    "what": "graphics card: nozzle and plume, no friction"
+   },
+   {
+    "before": "1cd4fcea6cdaaec73757e1330196fb153c8e5cd55a867dcf4f32a6e7ebf2bf1e",
+    "now": "1cd4fcea6cdaaec73757e1330196fb153c8e5cd55a867dcf4f32a6e7ebf2bf1e",
+    "what": "graphics card: nozzle, laminar"
+   },
+   {
+    "before": "44ea15736b78ffca9b81ac5d54e329bafaa44f7b333a29a14e6e34c220c181a6",
+    "now": "44ea15736b78ffca9b81ac5d54e329bafaa44f7b333a29a14e6e34c220c181a6",
+    "what": "graphics card: sudden start, laminar"
+   }
+  ]
+ },
+ "unchanged": {
+  "before_commit": "a2701f26632101c8f93ab0be1acaccaf289db124",
+  "code": "fee1b08d0c7a5d1c1546a2b25b1aa4445d8c47b8e32c2bf8433b8feafd8ba62c",
+  "rows": [
+   {
+    "before": "3d6ef5e2e7bb526de7a15cd46665b6a8bee130e6fe0a1e783c8bf5166a1f6947",
+    "now": "3d6ef5e2e7bb526de7a15cd46665b6a8bee130e6fe0a1e783c8bf5166a1f6947",
+    "what": "BATES x3: results of this solid motor"
+   },
+   {
+    "before": "f48b3d547bc7d7be5f191cc10742c781e91fd0ae745d5137ddf01cdddbe0f5b4",
+    "now": "f48b3d547bc7d7be5f191cc10742c781e91fd0ae745d5137ddf01cdddbe0f5b4",
+    "what": "End burner: results of this solid motor"
+   },
+   {
+    "before": "e0f2576acf013138361a91912a56ba80cc4be1fc95d6ef27a224b9e99de8909b",
+    "now": "e0f2576acf013138361a91912a56ba80cc4be1fc95d6ef27a224b9e99de8909b",
+    "what": "Finocyl: results of this solid motor"
+   },
+   {
+    "before": "60692c90cec30e82cf420307afb701f0e5e4603b2c20a693fbb8f597c0055da8",
+    "now": "60692c90cec30e82cf420307afb701f0e5e4603b2c20a693fbb8f597c0055da8",
+    "what": "Moon: results of this solid motor"
+   },
+   {
+    "before": "5833c44ac9bdc53ab7701056816188f5d968e1cdc803acb6124de4119d5506fb",
+    "now": "5833c44ac9bdc53ab7701056816188f5d968e1cdc803acb6124de4119d5506fb",
+    "what": "Rod and tube: results of this solid motor"
+   },
+   {
+    "before": "abd32215e056402a72a64907ef8dfd1d433fbc762fab04ddf8db3c0917ae6679",
+    "now": "abd32215e056402a72a64907ef8dfd1d433fbc762fab04ddf8db3c0917ae6679",
+    "what": "Star: results of this solid motor"
+   },
+   {
+    "before": "d6d85a6e1e83b51da232334bff6de24419a3870fa4c2302c8d797d0b8b9f747f",
+    "now": "d6d85a6e1e83b51da232334bff6de24419a3870fa4c2302c8d797d0b8b9f747f",
+    "what": "Tubular: results of this solid motor"
+   },
+   {
+    "before": "8142950e99e0034a4be8d049efd9e2e21fd277d2b1696e7d547dc6e2b185882b",
+    "now": "8142950e99e0034a4be8d049efd9e2e21fd277d2b1696e7d547dc6e2b185882b",
+    "what": "hybrid-gox-htpb-regulated: the file as it is saved"
+   },
+   {
+    "before": "68c7777776041c705e57f5b90e22168f32a02871a5cf501d5ce6f80fe249f741",
+    "now": "68c7777776041c705e57f5b90e22168f32a02871a5cf501d5ce6f80fe249f741",
+    "what": "hybrid-gox-htpb-regulated: the hybrid motor's results"
+   },
+   {
+    "before": "85d847d6d34c2bbf512afae12b7773d8703cfaaa6519dbdc749bf881ff77fce3",
+    "now": "85d847d6d34c2bbf512afae12b7773d8703cfaaa6519dbdc749bf881ff77fce3",
+    "what": "hybrid-gox-htpb-regulated: the inputs of its 2 modules"
+   },
+   {
+    "before": "e385b06754104c5f6c09cd54d3ca0555018b4d2b9d588a690d800a3c817990db",
+    "now": "e385b06754104c5f6c09cd54d3ca0555018b4d2b9d588a690d800a3c817990db",
+    "what": "hybrid-n2o-htpb-blowdown: the file as it is saved"
+   },
+   {
+    "before": "7bbdb00e5d1dee386dbd3451e787d9145078966d6896edbd22ff5dd2d6b37a04",
+    "now": "7bbdb00e5d1dee386dbd3451e787d9145078966d6896edbd22ff5dd2d6b37a04",
+    "what": "hybrid-n2o-htpb-blowdown: the hybrid motor's results"
+   },
+   {
+    "before": "56325f27fc4ec8999a002cf6f19241dd61a4522cac587ff5d61d1ca4ddbc03ff",
+    "now": "56325f27fc4ec8999a002cf6f19241dd61a4522cac587ff5d61d1ca4ddbc03ff",
+    "what": "hybrid-n2o-htpb-blowdown: the inputs of its 2 modules"
+   },
+   {
+    "before": "221e6aea5819b97e552bac1caa4d4afdd498e30b96aec3f23c0e24f2427b9485",
+    "now": "221e6aea5819b97e552bac1caa4d4afdd498e30b96aec3f23c0e24f2427b9485",
+    "what": "knsb-dual-deploy: the file as it is saved"
+   },
+   {
+    "before": "b95e2aed72f9959a89050ea3d7d176ceafed58d9d6ecc188871253298ae994d1",
+    "now": "b95e2aed72f9959a89050ea3d7d176ceafed58d9d6ecc188871253298ae994d1",
+    "what": "knsb-dual-deploy: the inputs of its 7 modules"
+   },
+   {
+    "before": "a5ef6196d65da5e4a62f12c91784a7f71ad5a6f62e439eef8ba395ee7598ada0",
+    "now": "a5ef6196d65da5e4a62f12c91784a7f71ad5a6f62e439eef8ba395ee7598ada0",
+    "what": "knsb-dual-deploy: the solid motor's results"
+   },
+   {
+    "before": "94cc91af86cbc5efca49b6e01eee74d7f59516f66abdba16f7502a1d0c07abaf",
+    "now": "94cc91af86cbc5efca49b6e01eee74d7f59516f66abdba16f7502a1d0c07abaf",
+    "what": "l1-generic-h: the file as it is saved"
+   },
+   {
+    "before": "3d2c3a4036291cbf217828e6768f0b9120c81cb5a17065cf1f34cac814148109",
+    "now": "3d2c3a4036291cbf217828e6768f0b9120c81cb5a17065cf1f34cac814148109",
+    "what": "l1-generic-h: the inputs of its 6 modules"
+   },
+   {
+    "before": "735227983de04173d4c44735a0d81b4903bdb3e44a3b9d52f169b1e4081bc01d",
+    "now": "735227983de04173d4c44735a0d81b4903bdb3e44a3b9d52f169b1e4081bc01d",
+    "what": "l2-generic-j: the file as it is saved"
+   },
+   {
+    "before": "5199ae5452136f498b06577620f39102cb7ee52e2edf4118591d7a1c49412149",
+    "now": "5199ae5452136f498b06577620f39102cb7ee52e2edf4118591d7a1c49412149",
+    "what": "l2-generic-j: the inputs of its 6 modules"
+   },
+   {
+    "before": "4181821ad04bb77c59f7ffbbc68f9cbf00f51c0cb40daf9a50b6b0b5390bbdb6",
+    "now": "4181821ad04bb77c59f7ffbbc68f9cbf00f51c0cb40daf9a50b6b0b5390bbdb6",
+    "what": "l3-generic-m: the file as it is saved"
+   },
+   {
+    "before": "6c0471db0ed12284e68b6dfd8e48c1e7bc8bf255e427f503976eed89d4d1124b",
+    "now": "6c0471db0ed12284e68b6dfd8e48c1e7bc8bf255e427f503976eed89d4d1124b",
+    "what": "l3-generic-m: the inputs of its 6 modules"
+   },
+   {
+    "before": "e3037dd010b1106b6398261251a80d5733f5671f0b99e6df7cc8be845caf909b",
+    "now": "e3037dd010b1106b6398261251a80d5733f5671f0b99e6df7cc8be845caf909b",
+    "what": "liquid-lm-ascent-class: the file as it is saved"
+   },
+   {
+    "before": "0b5fc428f3d73de384ba608dd3484b6881426ec2ed6ac8f40b0b98161f29f7df",
+    "now": "0b5fc428f3d73de384ba608dd3484b6881426ec2ed6ac8f40b0b98161f29f7df",
+    "what": "liquid-lm-ascent-class: the inputs of its 2 modules"
+   },
+   {
+    "before": "c1d7e999b65fd094bf7a19e335902875d91876d4fa7b789f625cd10ca577648f",
+    "now": "c1d7e999b65fd094bf7a19e335902875d91876d4fa7b789f625cd10ca577648f",
+    "what": "liquid-lm-ascent-class: the liquid motor's results"
+   },
+   {
+    "before": "6f294d09c4560c6f59a873439ed7d4bbbb62ddf976e56fb9563287d8616097e2",
+    "now": "6f294d09c4560c6f59a873439ed7d4bbbb62ddf976e56fb9563287d8616097e2",
+    "what": "liquid-lox-rp1-pressure-fed: the file as it is saved"
+   },
+   {
+    "before": "dbdf673438ea2820ec91d958431e5a0f1d78f7d3cea965f9992190b72859b93c",
+    "now": "dbdf673438ea2820ec91d958431e5a0f1d78f7d3cea965f9992190b72859b93c",
+    "what": "liquid-lox-rp1-pressure-fed: the inputs of its 2 modules"
+   },
+   {
+    "before": "b86bb6786496ac05748b4e27fd438777fcc0a2f97e831f85be0b07611dd4c5e0",
+    "now": "b86bb6786496ac05748b4e27fd438777fcc0a2f97e831f85be0b07611dd4c5e0",
+    "what": "liquid-lox-rp1-pressure-fed: the liquid motor's results"
+   },
+   {
+    "before": "7580faac02921c858b933fe23a0c8fbc2f96a50e40e495d937aa7aee20efd5b9",
+    "now": "7580faac02921c858b933fe23a0c8fbc2f96a50e40e495d937aa7aee20efd5b9",
+    "what": "rocketpy-valetudo: the file as it is saved"
+   },
+   {
+    "before": "a2a9e358b9b2c8b0c3e71d8502491fbe2f717cfb25e14e2aa25d8f90809365b7",
+    "now": "a2a9e358b9b2c8b0c3e71d8502491fbe2f717cfb25e14e2aa25d8f90809365b7",
+    "what": "rocketpy-valetudo: the inputs of its 6 modules"
+   },
+   {
+    "before": "a4f6713243a11fe9e38b32b5b98cca085f56c0db1368d3f5eab2c312657999d5",
+    "now": "a4f6713243a11fe9e38b32b5b98cca085f56c0db1368d3f5eab2c312657999d5",
+    "what": "three-stage-model: the file as it is saved"
+   },
+   {
+    "before": "683c3eb0936f9290c8313478f69d63b4d496f64c79e8dceb520743cb38427c71",
+    "now": "683c3eb0936f9290c8313478f69d63b4d496f64c79e8dceb520743cb38427c71",
+    "what": "three-stage-model: the inputs of its 6 modules"
+   }
+  ],
+  "seconds": 19.6,
+  "source": "cloud"
+ }
+}
