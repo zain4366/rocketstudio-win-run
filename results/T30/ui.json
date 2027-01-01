@@ -1,0 +1,1472 @@
+{
+ "source": "github-windows-webview2",
+ "code_hash": "581e4e81c3fc88f8aea845cc8dca4b1b4eaca2a623769725ce6218367c2e0cd7",
+ "date": "2027-01-01T04:30:14.836Z",
+ "ids": {
+  "UX-OP1": [
+   {
+    "name": "the new tabs open within the time (P2 has the numbers)",
+    "ok": true
+   },
+   {
+    "name": "without a rocket the page says what is missing and leads to the Rocket Designer",
+    "ok": true,
+    "detail": "the project has no rocket to optimise. To go on: build one in the Rocket Designer, or open an example.\n\nOpen the Rocket Designer\nMotor Library"
+   },
+   {
+    "name": "the table lists the suggested inputs, each with its part, its present value and its range",
+    "ok": true,
+    "detail": [
+     {
+      "id": "design:b7c8c8fa-33dd-42d4-bea2-f8784e544b15:span_m",
+      "on": true,
+      "now": 0.095,
+      "text": " Fins Span now 95.00 mm Fins: Span, smallest Fins: Span, largest "
+     },
+     {
+      "id": "design:b7c8c8fa-33dd-42d4-bea2-f8784e544b15:root_chord_m",
+      "on": true,
+      "now": 0.15,
+      "text": " Fins Root chord now 150.0 mm Fins: Root chord, smallest Fins: Root chord, largest "
+     },
+     {
+      "id": "design:b7c8c8fa-33dd-42d4-bea2-f8784e544b15:tip_chord_m",
+      "on": false,
+      "now": 0.06,
+      "text": " Fins Tip chord now 60.00 mm Fins: Tip chord, smallest Fins: Tip chord, largest "
+     },
+     {
+      "id": "design:b7c8c8fa-33dd-42d4-bea2-f8784e544b15:sweep_m",
+      "on": false,
+      "now": 0.09,
+      "text": " Fins Sweep now 90.00 mm Fins: Sweep, smallest Fins: Sweep, largest "
+     },
+     {
+      "id": "design:1c0d3512-9d41-4c5c-b81b-d81da5d8d2d9:length_m",
+      "on": false,
+      "now": 0.26,
+      "text": " Nose cone Length now 260.0 mm Nose cone: Length, smallest Nose cone: Length, largest "
+     },
+     {
+      "id": "design:32765fad-575c-4e7d-80a1-baf33b9d2b76:length_m",
+      "on": false,
+      "now": 0.95,
+      "text": " Airframe Length now 950.0 mm Airframe: Length, smallest Airframe: Length, largest "
+     },
+     {
+      "id": "ballast",
+      "on": false,
+      "now": 0,
+      "text": " Nose cone Ballast (new mass component) now 0 kg Nose cone: Ballast (new mass component), smallest Nose cone: Ballast (new mass component), largest "
+     }
+    ]
+   },
+   {
+    "name": "a tick lets an input change, and it is kept in the project",
+    "ok": true,
+    "detail": {
+     "id": "design:b7c8c8fa-33dd-42d4-bea2-f8784e544b15:tip_chord_m",
+     "on": true,
+     "min": 0.03,
+     "max": 0.09
+    }
+   },
+   {
+    "name": "a range is typed with its unit and kept in metres",
+    "ok": true,
+    "detail": {
+     "max": 0.12,
+     "shown": "120.0"
+    }
+   },
+   {
+    "name": "a smallest value above the largest is refused at the field in plain words, and nothing changes",
+    "ok": true,
+    "detail": {
+     "bad": true,
+     "text": "the largest value must be above the smallest one"
+    }
+   },
+   {
+    "name": "an input is taken off the list",
+    "ok": true,
+    "detail": 6
+   },
+   {
+    "name": "Undo brings it back",
+    "ok": true,
+    "detail": 7
+   },
+   {
+    "name": "an input is found by its name and added with a range",
+    "ok": true,
+    "detail": {
+     "id": "environment:rail.length_m",
+     "on": true,
+     "min": 0.915,
+     "max": 2.745
+    }
+   },
+   {
+    "name": "the page follows the units: 120 mm is 4.72 in, and 5 typed there is 5 inches",
+    "ok": true,
+    "detail": {
+     "row": " Fins Span now 3.740 in Fins: Span, smallest Fins: Span, largest ",
+     "max": "4.724",
+     "stored": 0.127
+    }
+   },
+   {
+    "name": "any number of the flight can be the goal, as high or as low as possible",
+    "ok": true,
+    "detail": {
+     "listed": [
+      "apogee_m",
+      "max_speed_m_s",
+      "max_mach",
+      "max_acceleration_m_s2",
+      "rail_exit_speed_m_s",
+      "stability_cal",
+      "landing_distance_m",
+      "landing_speed_m_s",
+      "total_impulse_Ns",
+      "liftoff_mass_kg",
+      "length_m",
+      "max_pressure_Pa"
+     ],
+     "goal": {
+      "key": "max_mach",
+      "kind": "min",
+      "target": null
+     }
+    }
+   },
+   {
+    "name": "a wanted apogee is typed and kept",
+    "ok": true,
+    "detail": {
+     "key": "apogee_m",
+     "kind": "target",
+     "target": 700
+    }
+   },
+   {
+    "name": "limits are switched on, changed, added and removed",
+    "ok": true,
+    "detail": {
+     "q": [
+      {
+       "key": "stability_cal",
+       "on": true,
+       "min": 1.5,
+       "max": 3
+      },
+      {
+       "key": "rail_exit_speed_m_s",
+       "on": true,
+       "min": 15,
+       "max": null
+      },
+      {
+       "key": "max_mach",
+       "on": true,
+       "min": null,
+       "max": 0.8
+      },
+      {
+       "key": "max_acceleration_m_s2",
+       "on": false,
+       "min": null,
+       "max": 150
+      },
+      {
+       "key": "landing_distance_m",
+       "on": true,
+       "min": null,
+       "max": 900
+      }
+     ],
+     "left": [
+      "stability_cal",
+      "rail_exit_speed_m_s",
+      "max_mach",
+      "landing_distance_m"
+     ]
+    }
+   },
+   {
+    "name": "the page says what each method costs",
+    "ok": true,
+    "detail": {
+     "by": "Flies one rocket after the other and compares them (COBYQA). Works with every goal and limit.",
+     "gr": "Also works out how the flight answers to each input and follows the slope (SLSQP). Needs far fewer rockets, but each takes 20 to 30 times as long as a plain flight, so it pays with many inputs."
+    }
+   },
+   {
+    "name": "the most flights are kept",
+    "ok": true
+   },
+   {
+    "name": "three motors are ticked, each is tried, and the table names the best",
+    "ok": true,
+    "detail": [
+     {
+      "motor": "default",
+      "best": false,
+      "goal": 885.693567670985
+     },
+     {
+      "motor": "weak",
+      "best": false,
+      "goal": 700.8542043624357
+     },
+     {
+      "motor": "strong",
+      "best": true,
+      "goal": 1021.1500351191635
+     }
+    ]
+   },
+   {
+    "name": "a study is started with Tab and Enter",
+    "ok": true,
+    "detail": {
+     "there": true,
+     "began": true,
+     "flights": 12
+    }
+   },
+   {
+    "name": "nothing is cut off or wider than its box in three window sizes",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "the page itself does not scroll beside its two columns",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "every new page is walked with Tab",
+    "ok": true
+   },
+   {
+    "name": "no page shows a bare 'null', 'undefined' or 'NaN'",
+    "ok": true,
+    "detail": []
+   }
+  ],
+  "OPT-03": [
+   {
+    "name": "without an engine the Engine tab says so and leads to the engine pages",
+    "ok": true,
+    "detail": "The project has no liquid or hybrid engine to optimise. To go on: define one on the Liquid Engine or the Hybrid Motor page; a solid motor's throat and exit are variables of the Rocket tab.\n\nOpen the L"
+   },
+   {
+    "name": "the Engine tab names the engine and lists mixture ratio, expansion ratio and chamber pressure with their present values",
+    "ok": true,
+    "detail": [
+     {
+      "id": "of",
+      "now": 1.2
+     },
+     {
+      "id": "eps",
+      "now": 4
+     },
+     {
+      "id": "pc_Pa",
+      "now": 2400000
+     }
+    ]
+   },
+   {
+    "name": "another goal is chosen, and what may change",
+    "ok": true,
+    "detail": {
+     "engine": "liquid",
+     "goal": "isp_vac_s",
+     "variables": [
+      {
+       "id": "of",
+       "on": true,
+       "min": 0.6,
+       "max": 2.4
+      },
+      {
+       "id": "eps",
+       "on": false,
+       "min": 1.6,
+       "max": 10
+      },
+      {
+       "id": "pc_Pa",
+       "on": true,
+       "min": 1200000,
+       "max": 4800000
+      }
+     ]
+    }
+   },
+   {
+    "name": "the page says how long it takes and runs the study",
+    "ok": true,
+    "detail": {
+     "cost": "A second or two.",
+     "status": "done"
+    }
+   },
+   {
+    "name": "the cards and the before/after table show the engine's own numbers, and the best is better than before",
+    "ok": true,
+    "detail": {
+     "c": {
+      "best": 232.11511360724967,
+      "of": 1.64,
+      "eps": 4.33,
+      "pc": 2400000
+     },
+     "t": {
+      "of": [
+       1.2,
+       1.64
+      ],
+      "eps": [
+       4,
+       4.33
+      ],
+      "pc_Pa": [
+       2400000,
+       2400000
+      ],
+      "isp_s": [
+       220.98378210684115,
+       232.11511360724967
+      ],
+      "isp_vac_s": [
+       248.58360585593786,
+       262.88402581329984
+      ],
+      "thrust_N": [
+       1600.1489978499824,
+       1589.3213868756554
+      ],
+      "burn_time_s": [
+       5,
+       5
+      ],
+      "total_impulse_Ns": [
+       8000.744989249912,
+       7946.606934378277
+      ],
+      "propellant_kg": [
+       3.6918950810134987,
+       3.4910626039024417
+      ],
+      "dry_mass_kg": [
+       4.750147674248155,
+       4.605403180647946
+      ],
+      "throat_diameter_m": [
+       0.025056472067721727,
+       0.024726521826645385
+      ],
+      "exit_diameter_m": [
+       0.050112944135443455,
+       0.051452558901542114
+      ],
+      "exit_pressure_Pa": [
+       100710.96267982187,
+       106490.11963292383
+      ]
+     }
+    }
+   },
+   {
+    "name": "specific impulse against the mixture ratio, with the engine before and the best one, and the search",
+    "ok": true,
+    "detail": {
+     "of": 21
+    }
+   },
+   {
+    "name": "Apply puts the engine into its page in one step of Undo",
+    "ok": true,
+    "detail": {
+     "of": 1.64,
+     "want": 1.64,
+     "status": "applied"
+    }
+   }
+  ],
+  "OPT-05": [
+   {
+    "name": "without a rocket the Sensitivity tab says so",
+    "ok": true,
+    "detail": "The project has no rocket to optimise. To go on: build one in the Rocket Designer, or open an example.\n\nOpen the Rocket Designer"
+   },
+   {
+    "name": "the search can go by trying or with exact gradients",
+    "ok": true,
+    "detail": "gradient"
+   },
+   {
+    "name": "the table is worked out for every input at once",
+    "ok": true,
+    "detail": 79
+   },
+   {
+    "name": "the inputs are ranked by what a small step of each does to the apogee",
+    "ok": true,
+    "detail": [
+     {
+      "id": "spread:thrust_scale",
+      "effect": 6.935867203725219,
+      "bar": 100,
+      "up": true,
+      "text": "1 Whole flight Thrust (total impulse) 1.000 +1 % +6.94 m +0.92 %"
+     },
+     {
+      "id": "design:32765fad-575c-4e7d-80a1-baf33b9d2b76:outer_radius_m",
+      "effect": -4.124993907179471,
+      "bar": 59.5,
+      "up": false,
+      "text": "2 Nose cone + Airframe Outer radius 27.50 mm +1 % −4.12 m −0.55 %"
+     },
+     {
+      "id": "spread:drag_scale",
+      "effect": -3.987434605829641,
+      "bar": 57.5,
+      "up": false,
+      "text": "3 Whole flight Drag 1.000 +1 % −3.99 m −0.53 %"
+     }
+    ]
+   },
+   {
+    "name": "each row has a bar of its size that shows the direction",
+    "ok": true,
+    "detail": [
+     [
+      6.935867203725219,
+      100,
+      true
+     ],
+     [
+      -4.124993907179471,
+      59.5,
+      false
+     ],
+     [
+      -3.987434605829641,
+      57.5,
+      false
+     ],
+     [
+      -2.9776141410761183,
+      42.9,
+      false
+     ]
+    ]
+   },
+   {
+    "name": "another number of the flight has its own ranking",
+    "ok": true,
+    "detail": [
+     {
+      "id": "design:32765fad-575c-4e7d-80a1-baf33b9d2b76:outer_radius_m",
+      "effect": -0.04694763708315328,
+      "bar": 100,
+      "up": false,
+      "text": "1 Nose cone + Airframe Outer radius 27.50 mm +1 % −0.0469 cal −1.5 %"
+     },
+     {
+      "id": "design:32765fad-575c-4e7d-80a1-baf33b9d2b76:length_m",
+      "effect": 0.04508143870658249,
+      "bar": 96,
+      "up": true,
+      "text": "2 Airframe Length 950.0 mm +1 % +0.0451 cal +1.5 %"
+     },
+     {
+      "id": "spread:structure_mass",
+      "effect": 0.03493467685956449,
+      "bar": 74.4,
+      "up": true,
+      "text": "3 Whole flight Mass (without motors) 0 kg +10 g +0.0349 cal —"
+     }
+    ]
+   },
+   {
+    "name": "a part is found by its name, and all inputs can be shown",
+    "ok": true,
+    "detail": {
+     "fins": 8,
+     "none": "No input matches \"zzzz\".",
+     "all": 58
+    }
+   },
+   {
+    "name": "the whole table is saved",
+    "ok": true,
+    "detail": {
+     "lines": 80,
+     "head": "Part,Input,Value,Unit,Step,Apogee change for the step [m],Max Mach change for the step [1],Rail-exit speed change for the step [m/s],Stability margin change for the step [cal],Landing distance change "
+    }
+   },
+   {
+    "name": "after a change of the project the table is marked outdated",
+    "ok": true,
+    "detail": [
+     "Outdated: the project has changed since this run, so its numbers are not those of the present design. Run again"
+    ]
+   },
+   {
+    "name": "the local shares stand beside the Monte Carlo's own numbers, and the Monte Carlo page has the local table",
+    "ok": true,
+    "detail": {
+     "t": [
+      {
+       "id": "thrust_scale",
+       "text": "Thrust (total impulse) 96.6 % 102 % 99.5 %"
+      },
+      {
+       "id": "structure_mass",
+       "text": "Mass (without motors) 3.3 % 8.5 % 8.4 %"
+      },
+      {
+       "id": "rail_inclination",
+       "text": "Rail inclination 0.15 % 3.3 % 0.28 %"
+      }
+     ],
+     "m": [
+      22.566360636140725,
+      -17.2543923470427,
+      -13.719568045187037
+     ]
+    }
+   },
+   {
+    "name": "the short table leads to the whole one",
+    "ok": true
+   }
+  ],
+  "OPT-01": [
+   {
+    "name": "the table lists the suggested inputs, each with its part, its present value and its range",
+    "ok": true,
+    "detail": [
+     {
+      "id": "design:b7c8c8fa-33dd-42d4-bea2-f8784e544b15:span_m",
+      "on": true,
+      "now": 0.095,
+      "text": " Fins Span now 95.00 mm Fins: Span, smallest Fins: Span, largest "
+     },
+     {
+      "id": "design:b7c8c8fa-33dd-42d4-bea2-f8784e544b15:root_chord_m",
+      "on": true,
+      "now": 0.15,
+      "text": " Fins Root chord now 150.0 mm Fins: Root chord, smallest Fins: Root chord, largest "
+     },
+     {
+      "id": "design:b7c8c8fa-33dd-42d4-bea2-f8784e544b15:tip_chord_m",
+      "on": false,
+      "now": 0.06,
+      "text": " Fins Tip chord now 60.00 mm Fins: Tip chord, smallest Fins: Tip chord, largest "
+     },
+     {
+      "id": "design:b7c8c8fa-33dd-42d4-bea2-f8784e544b15:sweep_m",
+      "on": false,
+      "now": 0.09,
+      "text": " Fins Sweep now 90.00 mm Fins: Sweep, smallest Fins: Sweep, largest "
+     },
+     {
+      "id": "design:1c0d3512-9d41-4c5c-b81b-d81da5d8d2d9:length_m",
+      "on": false,
+      "now": 0.26,
+      "text": " Nose cone Length now 260.0 mm Nose cone: Length, smallest Nose cone: Length, largest "
+     },
+     {
+      "id": "design:32765fad-575c-4e7d-80a1-baf33b9d2b76:length_m",
+      "on": false,
+      "now": 0.95,
+      "text": " Airframe Length now 950.0 mm Airframe: Length, smallest Airframe: Length, largest "
+     },
+     {
+      "id": "ballast",
+      "on": false,
+      "now": 0,
+      "text": " Nose cone Ballast (new mass component) now 0 kg Nose cone: Ballast (new mass component), smallest Nose cone: Ballast (new mass component), largest "
+     }
+    ]
+   },
+   {
+    "name": "any number of the flight can be the goal, as high or as low as possible",
+    "ok": true,
+    "detail": {
+     "listed": [
+      "apogee_m",
+      "max_speed_m_s",
+      "max_mach",
+      "max_acceleration_m_s2",
+      "rail_exit_speed_m_s",
+      "stability_cal",
+      "landing_distance_m",
+      "landing_speed_m_s",
+      "total_impulse_Ns",
+      "liftoff_mass_kg",
+      "length_m",
+      "max_pressure_Pa"
+     ],
+     "goal": {
+      "key": "max_mach",
+      "kind": "min",
+      "target": null
+     }
+    }
+   },
+   {
+    "name": "a wanted apogee is typed and kept",
+    "ok": true,
+    "detail": {
+     "key": "apogee_m",
+     "kind": "target",
+     "target": 700
+    }
+   },
+   {
+    "name": "limits are switched on, changed, added and removed",
+    "ok": true,
+    "detail": {
+     "q": [
+      {
+       "key": "stability_cal",
+       "on": true,
+       "min": 1.5,
+       "max": 3
+      },
+      {
+       "key": "rail_exit_speed_m_s",
+       "on": true,
+       "min": 15,
+       "max": null
+      },
+      {
+       "key": "max_mach",
+       "on": true,
+       "min": null,
+       "max": 0.8
+      },
+      {
+       "key": "max_acceleration_m_s2",
+       "on": false,
+       "min": null,
+       "max": 150
+      },
+      {
+       "key": "landing_distance_m",
+       "on": true,
+       "min": null,
+       "max": 900
+      }
+     ],
+     "left": [
+      "stability_cal",
+      "rail_exit_speed_m_s",
+      "max_mach",
+      "landing_distance_m"
+     ]
+    }
+   },
+   {
+    "name": "the search can go by trying or with exact gradients",
+    "ok": true,
+    "detail": "gradient"
+   },
+   {
+    "name": "the run ends with a rocket that keeps every limit",
+    "ok": true
+   },
+   {
+    "name": "three motors are ticked, each is tried, and the table names the best",
+    "ok": true,
+    "detail": [
+     {
+      "motor": "default",
+      "best": false,
+      "goal": 885.693567670985
+     },
+     {
+      "motor": "weak",
+      "best": false,
+      "goal": 700.8542043624357
+     },
+     {
+      "motor": "strong",
+      "best": true,
+      "goal": 1021.1500351191635
+     }
+    ]
+   }
+  ],
+  "UX-OP2": [
+   {
+    "name": "the run shows how far it is, how many rockets it has tried and Cancel",
+    "ok": true,
+    "detail": {
+     "text": "71 % ETA — Cancel 15 rockets tried · 15 rockets flown",
+     "pct": 70.8
+    }
+   },
+   {
+    "name": "the plot and the best rocket so far are there while it runs",
+    "ok": true,
+    "detail": {
+     "live": 1,
+     "best": "Apogee\n885.7 m\nFins: Span\n53.63 mm\nFins: Root chord\n102.5 mm\nStability margin\nat least 1.00 cal at most 3.00 cal\n1.12 cal\nRail-exit speed\nat least 15.00 m/s\n22.26 m/s",
+     "busy": "Solving"
+    }
+   },
+   {
+    "name": "the goal of every rocket flown is drawn against its number",
+    "ok": true,
+    "detail": {
+     "canvases": 1,
+     "colours": 62,
+     "rows": 28
+    }
+   },
+   {
+    "name": "the best rocket: its goal, each input and each limit",
+    "ok": true,
+    "detail": [
+     894.3421321322116,
+     0.05303,
+     0.075,
+     1.0076496503828287,
+     22.288033155915297
+    ]
+   },
+   {
+    "name": "the other pages open while a study runs, and it goes on",
+    "ok": true,
+    "detail": [
+     29,
+     15,
+     17,
+     14,
+     24,
+     28,
+     12,
+     28,
+     22,
+     30,
+     13,
+     30
+    ]
+   },
+   {
+    "name": "Cancel stops the study",
+    "ok": true,
+    "detail": {
+     "took": 1875,
+     "status": "cancelled"
+    }
+   },
+   {
+    "name": "the best rocket until then is kept and can be applied",
+    "ok": true,
+    "detail": {
+     "rows": 55,
+     "best": 929.4418401868913
+    }
+   },
+   {
+    "name": "a study is started with Tab and Enter",
+    "ok": true,
+    "detail": {
+     "there": true,
+     "began": true,
+     "flights": 12
+    }
+   }
+  ],
+  "OPT-02": [
+   {
+    "name": "the run shows how far it is, how many rockets it has tried and Cancel",
+    "ok": true,
+    "detail": {
+     "text": "71 % ETA — Cancel 15 rockets tried · 15 rockets flown",
+     "pct": 70.8
+    }
+   },
+   {
+    "name": "the cards show the engine's own numbers",
+    "ok": true,
+    "detail": {
+     "best": 894.3421321322116,
+     "before": 754.9612024210946,
+     "flights": 30,
+     "limits": 2
+    }
+   },
+   {
+    "name": "the goal of every rocket flown is drawn against its number",
+    "ok": true,
+    "detail": {
+     "canvases": 1,
+     "colours": 62,
+     "rows": 28
+    }
+   },
+   {
+    "name": "the best rocket: its goal, each input and each limit",
+    "ok": true,
+    "detail": [
+     894.3421321322116,
+     0.05303,
+     0.075,
+     1.0076496503828287,
+     22.288033155915297
+    ]
+   },
+   {
+    "name": "the history is saved as a table with one line per rocket",
+    "ok": true,
+    "detail": {
+     "lines": 29,
+     "head": "Flight,Motor configuration,Limits kept,Best so far,Fins Span [m],Fins Root chord [m],Apogee [m],Rail-exit speed [m/s],Stability margin [cal],Why it did not fly"
+    }
+   },
+   {
+    "name": "Apply puts the numbers into the design, and the page says that it is done",
+    "ok": true,
+    "detail": {
+     "now": 0.05303,
+     "want": 0.05303,
+     "status": "applied"
+    }
+   },
+   {
+    "name": "one Undo takes everything back",
+    "ok": true,
+    "detail": "current"
+   },
+   {
+    "name": "Cancel stops the study",
+    "ok": true,
+    "detail": {
+     "took": 1875,
+     "status": "cancelled"
+    }
+   },
+   {
+    "name": "the best rocket until then is kept and can be applied",
+    "ok": true,
+    "detail": {
+     "rows": 55,
+     "best": 929.4418401868913
+    }
+   }
+  ],
+  "UX-OP3": [
+   {
+    "name": "the cards show the engine's own numbers",
+    "ok": true,
+    "detail": {
+     "best": 894.3421321322116,
+     "before": 754.9612024210946,
+     "flights": 30,
+     "limits": 2
+    }
+   },
+   {
+    "name": "before and after of every input that changed and of every number of the flight",
+    "ok": true,
+    "detail": {
+     "vs": {
+      "design:b7c8c8fa-33dd-42d4-bea2-f8784e544b15:span_m": [
+       0.095,
+       0.05303
+      ],
+      "design:b7c8c8fa-33dd-42d4-bea2-f8784e544b15:root_chord_m": [
+       0.15,
+       0.075
+      ]
+     },
+     "os_": {
+      "apogee_m": [
+       754.9612024210946,
+       894.3421321322116
+      ],
+      "max_mach": [
+       0.5501252406765572,
+       0.5762128337732838
+      ],
+      "max_speed_m_s": [
+       185.83026987523832,
+       194.76699765702472
+      ],
+      "max_acceleration_m_s2": [
+       155.86661554050906,
+       162.0987972449113
+      ],
+      "rail_exit_speed_m_s": [
+       22.046014996391918,
+       22.288033155915297
+      ],
+      "stability_cal": [
+       3.0580262758865806,
+       1.0076496503828287
+      ],
+      "landing_distance_m": [
+       689.748300723424,
+       912.1185432721915
+      ],
+      "landing_speed_m_s": [
+       5.160247808499276,
+       5.098314838282237
+      ],
+      "total_impulse_Ns": [
+       193.58215705,
+       193.58215705
+      ],
+      "liftoff_mass_kg": [
+       0.9669912927553916,
+       0.9475650374428917
+      ],
+      "length_m": [
+       1.21,
+       1.21
+      ]
+     }
+    }
+   },
+   {
+    "name": "the best rocket is flown again as the Flight page does",
+    "ok": true,
+    "detail": {
+     "apogee_m": [
+      754.3458316356309,
+      893.4519060929015
+     ],
+     "max_mach": [
+      0.5504547898450692,
+      0.5766115241631509
+     ],
+     "max_speed_m_s": [
+      185.82601745874052,
+      194.75726062678137
+     ],
+     "max_acceleration_m_s2": [
+      155.85767158318578,
+      162.37756870864663
+     ],
+     "rail_exit_speed_m_s": [
+      22.037951155850255,
+      22.279396259707603
+     ],
+     "landing_distance_m": [
+      680.3976680526331,
+      891.1314950113098
+     ]
+    }
+   },
+   {
+    "name": "the limits and the ends of the ranges that hold it back are named",
+    "ok": true,
+    "detail": "What holds it back: Stability margin is at the smallest value allowed; Fins: root chord is at the end of its range. A wider range or a looser limit would change the result."
+   },
+   {
+    "name": "both rockets are drawn to one scale, the changed fins with their new size",
+    "ok": true,
+    "detail": [
+     [
+      "before",
+      "nose length",
+      0.26,
+      0.26000000110278
+     ],
+     [
+      "before",
+      "airframe length",
+      0.95,
+      0.9499999167087774
+     ],
+     [
+      "before",
+      "airframe diameter",
+      0.055,
+      0.05500002206343316
+     ],
+     [
+      "before",
+      "fin tip from the axis",
+      0.1225,
+      0.12250000270259431
+     ],
+     [
+      "before",
+      "root chord",
+      0.15,
+      0.14999995697591367
+     ],
+     [
+      "after",
+      "nose length",
+      0.26,
+      0.26000000110278
+     ],
+     [
+      "after",
+      "airframe length",
+      0.95,
+      0.9499999167087774
+     ],
+     [
+      "after",
+      "airframe diameter",
+      0.055,
+      0.05500002206343316
+     ],
+     [
+      "after",
+      "fin tip from the axis",
+      0.08053,
+      0.0805300058864237
+     ],
+     [
+      "after",
+      "root chord",
+      0.15,
+      0.14999995697591367
+     ]
+    ]
+   },
+   {
+    "name": "the result carries how far it can be trusted",
+    "ok": true,
+    "detail": "Solved Estimate"
+   },
+   {
+    "name": "Apply puts the numbers into the design, and the page says that it is done",
+    "ok": true,
+    "detail": {
+     "now": 0.05303,
+     "want": 0.05303,
+     "status": "applied"
+    }
+   },
+   {
+    "name": "one Undo takes everything back",
+    "ok": true,
+    "detail": "current"
+   },
+   {
+    "name": "after a change of the project the result is marked outdated and cannot be applied",
+    "ok": true,
+    "detail": [
+     "Outdated: the project has changed since this run, so its numbers are not those of the present design. Run again"
+    ]
+   },
+   {
+    "name": "the result counts again when the change is undone",
+    "ok": true
+   }
+  ]
+ },
+ "features": {
+  "no_rocket_said": true,
+  "engine_none_said": true,
+  "variables_table": true,
+  "variable_on_off": true,
+  "variable_bounds": true,
+  "wrong_bounds_said": true,
+  "variable_remove": true,
+  "undo": true,
+  "variable_add": true,
+  "units": true,
+  "goal_picker": true,
+  "target_goal": true,
+  "constraints_table": true,
+  "method_choice": true,
+  "method_cost_said": true,
+  "run_progress": true,
+  "run": true,
+  "goal_plot": true,
+  "best_card": true,
+  "before_after_table": true,
+  "six_dof_shown": true,
+  "limits_named": true,
+  "before_after_picture": true,
+  "badge": true,
+  "csv_history": true,
+  "apply": true,
+  "apply_undo": true,
+  "outdated_said": true,
+  "page_usable_while_running": true,
+  "cancel": true,
+  "cancel_keeps_best": true,
+  "motor_choice": true,
+  "keyboard_run": true,
+  "engine_page": true,
+  "engine_goal": true,
+  "engine_run": true,
+  "engine_result": true,
+  "engine_plot": true,
+  "engine_apply": true,
+  "sensitivity_run": true,
+  "sensitivity_table": true,
+  "sensitivity_bars": true,
+  "sensitivity_output_choice": true,
+  "sensitivity_filter": true,
+  "csv_sensitivity": true,
+  "sensitivity_outdated": true,
+  "sensitivity_beside_mc": true
+ },
+ "page_switch": {
+  "optimize/Rocket": {
+   "first_ms": 29.600000000093132,
+   "later_ms": [
+    23.199999999953434,
+    26.300000000046566,
+    23.399999999906868,
+    25.300000000046566,
+    42.199999999953434,
+    25.100000000093132
+   ]
+  },
+  "optimize/Engine": {
+   "first_ms": 15,
+   "later_ms": [
+    29.4000000001397,
+    29.800000000046566,
+    13.5,
+    14,
+    17.699999999953434,
+    15.300000000046566
+   ]
+  },
+  "optimize/Sensitivity": {
+   "first_ms": 18,
+   "later_ms": [
+    14.099999999860302,
+    15.300000000046566,
+    14.699999999953434,
+    16.199999999953434,
+    13.5,
+    15.700000000186265
+   ]
+  },
+  "mc/Sensitivity": {
+   "first_ms": 17.9000000001397,
+   "later_ms": [
+    13.5,
+    13.199999999953434,
+    13.899999999906868,
+    14.699999999953434,
+    13.5,
+    13.5
+   ]
+  }
+ },
+ "contrast": {
+  "dark": {
+   "samples": 638,
+   "lines": 8,
+   "worst_text": 5.214736118699698,
+   "worst_line": 3.1737362257104644,
+   "worst_text_where": "optimize/Rocket: button.seg \"Full\"",
+   "worst_line_where": "mc/Sensitivity: select#mc-p-thrust_scale-dist.text-field.mc-dist \"NormalUniformCustom\"",
+   "tabs": [
+    "optimize/Rocket",
+    "optimize/Engine",
+    "optimize/Sensitivity",
+    "mc/Sensitivity"
+   ],
+   "fails": []
+  },
+  "light": {
+   "samples": 638,
+   "lines": 8,
+   "worst_text": 5.168555560022562,
+   "worst_line": 3.179905398260312,
+   "worst_text_where": "optimize/Rocket: button.seg \"Full\"",
+   "worst_line_where": "mc/Sensitivity: select#mc-p-thrust_scale-dist.text-field.mc-dist \"NormalUniformCustom\"",
+   "tabs": [
+    "optimize/Rocket",
+    "optimize/Engine",
+    "optimize/Sensitivity",
+    "mc/Sensitivity"
+   ],
+   "fails": []
+  },
+  "hc-dark": {
+   "samples": 638,
+   "lines": 8,
+   "worst_text": 7.998433220198195,
+   "worst_line": 18.422536070011546,
+   "worst_text_where": "optimize/Rocket: button.seg \"Full\"",
+   "worst_line_where": "mc/Sensitivity: select#mc-p-thrust_scale-dist.text-field.mc-dist \"NormalUniformCustom\"",
+   "tabs": [
+    "optimize/Rocket",
+    "optimize/Engine",
+    "optimize/Sensitivity",
+    "mc/Sensitivity"
+   ],
+   "fails": []
+  },
+  "hc-light": {
+   "samples": 638,
+   "lines": 8,
+   "worst_text": 6.628103938980884,
+   "worst_line": 18.758462357639324,
+   "worst_text_where": "optimize/Rocket: span \"Solved\"",
+   "worst_line_where": "mc/Sensitivity: select#mc-p-thrust_scale-dist.text-field.mc-dist \"NormalUniformCustom\"",
+   "tabs": [
+    "optimize/Rocket",
+    "optimize/Engine",
+    "optimize/Sensitivity",
+    "mc/Sensitivity"
+   ],
+   "fails": []
+  }
+ },
+ "keyboard": {
+  "tabs": {
+   "optimize/Rocket": {
+    "focusable": 70,
+    "reached": 70,
+    "missed": []
+   },
+   "optimize/Engine": {
+    "focusable": 30,
+    "reached": 30,
+    "missed": []
+   },
+   "optimize/Sensitivity": {
+    "focusable": 15,
+    "reached": 15,
+    "missed": []
+   },
+   "mc/Sensitivity": {
+    "focusable": 67,
+    "reached": 67,
+    "missed": []
+   }
+  }
+ },
+ "screenshots": [
+  "T30_no_rocket.png",
+  "T30_no_engine.png",
+  "T30_inputs.png",
+  "T30_wrong_range.png",
+  "T30_imperial.png",
+  "T30_target.png",
+  "T30_limits.png",
+  "T30_running.png",
+  "T30_result.png",
+  "T30_before_after.png",
+  "T30_picture.png",
+  "T30_applied.png",
+  "T30_outdated.png",
+  "T30_cancelled.png",
+  "T30_motor_choice.png",
+  "T30_motors_tried.png",
+  "T30_engine.png",
+  "T30_engine_applied.png",
+  "T30_sensitivity_running.png",
+  "T30_sensitivity.png",
+  "T30_sensitivity_stability.png",
+  "T30_sensitivity_outdated.png",
+  "T30_beside_monte_carlo.png",
+  "T30_monte_carlo_local.png",
+  "T30_light_optimize_rocket.png",
+  "T30_light_optimize_engine.png",
+  "T30_light_optimize_sensitivity.png",
+  "T30_light_mc_sensitivity.png",
+  "T30_hc-dark_optimize_rocket.png",
+  "T30_hc-dark_optimize_engine.png",
+  "T30_hc-dark_optimize_sensitivity.png"
+ ],
+ "notes": [],
+ "inputs": {
+  "code_hash": "581e4e81c3fc88f8aea845cc8dca4b1b4eaca2a623769725ce6218367c2e0cd7"
+ },
+ "scale": {
+  "px_per_m": 537.675121667789,
+  "rows": [
+   {
+    "which": "before",
+    "what": "nose length",
+    "size_m": 0.26,
+    "drawn_px": 139.7955322265625,
+    "changed": false
+   },
+   {
+    "which": "before",
+    "what": "airframe length",
+    "size_m": 0.95,
+    "drawn_px": 510.79132080078125,
+    "changed": false
+   },
+   {
+    "which": "before",
+    "what": "airframe diameter",
+    "size_m": 0.055,
+    "drawn_px": 29.5721435546875,
+    "changed": false
+   },
+   {
+    "which": "before",
+    "what": "fin tip from the axis",
+    "size_m": 0.1225,
+    "drawn_px": 65.86520385742188,
+    "changed": false
+   },
+   {
+    "which": "before",
+    "what": "root chord",
+    "size_m": 0.15,
+    "drawn_px": 80.6512451171875,
+    "changed": false
+   },
+   {
+    "which": "after",
+    "what": "nose length",
+    "size_m": 0.26,
+    "drawn_px": 139.7955322265625,
+    "changed": false
+   },
+   {
+    "which": "after",
+    "what": "airframe length",
+    "size_m": 0.95,
+    "drawn_px": 510.79132080078125,
+    "changed": false
+   },
+   {
+    "which": "after",
+    "what": "airframe diameter",
+    "size_m": 0.055,
+    "drawn_px": 29.5721435546875,
+    "changed": false
+   },
+   {
+    "which": "after",
+    "what": "fin tip from the axis",
+    "size_m": 0.08053,
+    "drawn_px": 43.298980712890625,
+    "changed": true
+   },
+   {
+    "which": "after",
+    "what": "root chord",
+    "size_m": 0.15,
+    "drawn_px": 80.6512451171875,
+    "changed": true
+   }
+  ]
+ },
+ "while_running": {
+  "switch_ms": [
+   29.300000000046566,
+   15.399999999906868,
+   17.300000000046566,
+   14,
+   24.100000000093132,
+   27.600000000093132,
+   11.5,
+   27.699999999953434,
+   21.5,
+   30,
+   12.600000000093132,
+   30
+  ],
+  "running": true
+ },
+ "windows": {
+  "1280x720": {
+   "optimize/Rocket": {
+    "sideways_px": 0,
+    "cut_off": [],
+    "longer": []
+   },
+   "optimize/Engine": {
+    "sideways_px": 0,
+    "cut_off": [],
+    "longer": []
+   },
+   "optimize/Sensitivity": {
+    "sideways_px": 0,
+    "cut_off": [],
+    "longer": []
+   },
+   "mc/Sensitivity": {
+    "sideways_px": 0,
+    "cut_off": [],
+    "longer": []
+   }
+  },
+  "1536x864": {
+   "optimize/Rocket": {
+    "sideways_px": 0,
+    "cut_off": [],
+    "longer": []
+   },
+   "optimize/Engine": {
+    "sideways_px": 0,
+    "cut_off": [],
+    "longer": []
+   },
+   "optimize/Sensitivity": {
+    "sideways_px": 0,
+    "cut_off": [],
+    "longer": []
+   },
+   "mc/Sensitivity": {
+    "sideways_px": 0,
+    "cut_off": [],
+    "longer": []
+   }
+  },
+  "1920x1080": {
+   "optimize/Rocket": {
+    "sideways_px": 0,
+    "cut_off": [],
+    "longer": []
+   },
+   "optimize/Engine": {
+    "sideways_px": 0,
+    "cut_off": [],
+    "longer": []
+   },
+   "optimize/Sensitivity": {
+    "sideways_px": 0,
+    "cut_off": [],
+    "longer": []
+   },
+   "mc/Sensitivity": {
+    "sideways_px": 0,
+    "cut_off": [],
+    "longer": []
+   }
+  }
+ },
+ "stray_words": 0,
+ "strays": [],
+ "all_console_errors": [],
+ "console_errors": 0,
+ "external_requests": 0,
+ "external_urls": [],
+ "ci": {
+  "run_id": "53085901597",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "b93a7658573ec27739778f8efbcb8402508b5e49",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 26 Model 2 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
