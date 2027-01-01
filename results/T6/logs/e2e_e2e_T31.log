@@ -1,0 +1,8 @@
+launch_T6 e2e: app pid 1872, CDP port 9333
+04:32:03 -- flowvideo
+04:32:27   a sudden start: 238 frames in 21 s
+04:32:44   flow_mp4_wide: 60 frames, avc1.64001f, 0.88 MB in 11.5 s
+04:32:55   flow_webm_tall: 60 frames, vp09.00.31.08, 0.14 MB in 10.7 s
+04:33:03   flow: 24 PNG files
+04:33:03 e2e_T31: 5 assertions, 0 failed; features failed: none; 0 console errors, 0 stray words, 0 external requests
+launch_T6 e2e: node exit 0, 14 app processes seen

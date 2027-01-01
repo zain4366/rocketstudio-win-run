@@ -1,0 +1,16 @@
+node: C:\Program Files\nodejs\node.exe; playwright-core: D:\a\_temp\node\node_modules\playwright-core
+== e2e_e2e_T31 ==  (powershell -NoProfile -ExecutionPolicy Bypass -File D:\a\rocketstudio-win-run\rocketstudio-win-run\tools\t6\launch_T6.ps1 -Mode e2e -Port 9333 -Script D:\a\rocketstudio-win-run\rocketstudio-win-run\tools\t31\e2e_T31.cjs -OutDir D:\a\rocketstudio-win-run\rocketstudio-win-run\results\T31 -ExtraArgs --enable-unsafe-webgpu --ignore-gpu-blocklist)
+launch_T6 e2e: app pid 4216, CDP port 9333
+04:29:39 -- video
+04:30:25   replay_mp4_wide: 90 frames, avc1.64001f, 1.82 MB in 17.2 s
+04:30:35   replay_webm_tall: 60 frames, vp09.00.31.08, 0.23 MB in 10.9 s
+04:30:46   replay: 30 PNG files
+04:30:46 -- cancel
+04:30:50 -- burn
+04:31:12   burn_mp4_tall: 60 frames, avc1.64001f, 1.03 MB in 10.7 s
+04:31:22   burn_webm_wide: 60 frames, vp09.00.31.08, 0.84 MB in 10.4 s
+04:31:30   burn: 24 PNG files
+04:31:30 -- noencoder
+04:31:51 e2e_T31: 14 assertions, 0 failed; features failed: none; 0 console errors, 0 stray words, 0 external requests
+launch_T6 e2e: node exit 0, 13 app processes seen
+run_T6 e2e: done

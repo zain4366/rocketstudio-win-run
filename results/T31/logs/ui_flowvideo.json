@@ -1,0 +1,214 @@
+{
+ "source": "github-windows-webview2",
+ "code_hash": "d7bc8004d281132eefb27d9b3c92feabaef5d995020d61d1e7f748c1de85882b",
+ "date": "2027-01-01T04:32:01.050Z",
+ "ids": {
+  "CFD-09": [
+   {
+    "name": "a video of the start, wide with a moving camera and tall with a fixed one",
+    "ok": true,
+    "detail": [
+     "avc1.64001f",
+     "vp09.00.31.08"
+    ]
+   },
+   {
+    "name": "and as numbered pictures",
+    "ok": true,
+    "detail": [
+     "sudden start start mach number_0001.png",
+     "sudden start start mach number_0002.png"
+    ]
+   }
+  ],
+  "RPT-03": [
+   {
+    "name": "a video of the start, wide with a moving camera and tall with a fixed one",
+    "ok": true,
+    "detail": [
+     "avc1.64001f",
+     "vp09.00.31.08"
+    ]
+   },
+   {
+    "name": "and as numbered pictures",
+    "ok": true,
+    "detail": [
+     "sudden start start mach number_0001.png",
+     "sudden start start mach number_0002.png"
+    ]
+   }
+  ],
+  "UX-F5": [
+   {
+    "name": "no page shows a bare 'null', 'undefined' or 'NaN'",
+    "ok": true,
+    "detail": []
+   }
+  ]
+ },
+ "features": {
+  "flow_video": true,
+  "flow_image_sequence": true
+ },
+ "page_switch": {},
+ "contrast": {},
+ "keyboard": {
+  "tabs": {}
+ },
+ "screenshots": [
+  "T31_record_start.png"
+ ],
+ "notes": [],
+ "webview": "Microsoft Edge 158.0.4370.61, Chromium 158.0.8127.108, Microsoft Edge WebView2 158.0.4370.61",
+ "videos": [
+  {
+   "what": "flow",
+   "container": "mp4",
+   "shape": "wide",
+   "camera": "moving",
+   "view": "moving",
+   "codec": "avc1.64001f",
+   "fps": 30,
+   "asked_seconds": 2,
+   "asked_frames": 60,
+   "told_frames": 60,
+   "asked_size": [
+    1280,
+    720
+   ],
+   "bytes": 883302,
+   "file": "flow_mp4_wide.mp4",
+   "drawn": {
+    "1": "flow_mp4_wide_00001.png",
+    "2": "flow_mp4_wide_00002.png",
+    "3": "flow_mp4_wide_00003.png",
+    "20": "flow_mp4_wide_00020.png",
+    "21": "flow_mp4_wide_00021.png",
+    "22": "flow_mp4_wide_00022.png",
+    "37": "flow_mp4_wide_00037.png",
+    "38": "flow_mp4_wide_00038.png",
+    "39": "flow_mp4_wide_00039.png",
+    "57": "flow_mp4_wide_00057.png",
+    "58": "flow_mp4_wide_00058.png",
+    "59": "flow_mp4_wide_00059.png"
+   },
+   "seconds_taken": 10.74079999999993
+  },
+  {
+   "what": "flow",
+   "container": "webm",
+   "shape": "tall",
+   "camera": "fixed",
+   "view": "whole",
+   "codec": "vp09.00.31.08",
+   "fps": 30,
+   "asked_seconds": 2,
+   "asked_frames": 60,
+   "told_frames": 60,
+   "asked_size": [
+    720,
+    1280
+   ],
+   "bytes": 135826,
+   "file": "flow_webm_tall.webm",
+   "drawn": {
+    "1": "flow_webm_tall_00001.png",
+    "2": "flow_webm_tall_00002.png",
+    "3": "flow_webm_tall_00003.png",
+    "20": "flow_webm_tall_00020.png",
+    "21": "flow_webm_tall_00021.png",
+    "22": "flow_webm_tall_00022.png",
+    "37": "flow_webm_tall_00037.png",
+    "38": "flow_webm_tall_00038.png",
+    "39": "flow_webm_tall_00039.png",
+    "57": "flow_webm_tall_00057.png",
+    "58": "flow_webm_tall_00058.png",
+    "59": "flow_webm_tall_00059.png"
+   },
+   "seconds_taken": 10.348099999999977
+  }
+ ],
+ "sequences": [
+  {
+   "what": "flow",
+   "asked_frames": 24,
+   "told_files": 24,
+   "size": [
+    1280,
+    720
+   ],
+   "folder": "flow_png",
+   "names": [
+    "sudden start start mach number_0001.png",
+    "sudden start start mach number_0002.png",
+    "sudden start start mach number_0003.png",
+    "sudden start start mach number_0004.png",
+    "sudden start start mach number_0005.png",
+    "sudden start start mach number_0006.png",
+    "sudden start start mach number_0007.png",
+    "sudden start start mach number_0008.png",
+    "sudden start start mach number_0009.png",
+    "sudden start start mach number_0010.png",
+    "sudden start start mach number_0011.png",
+    "sudden start start mach number_0012.png",
+    "sudden start start mach number_0013.png",
+    "sudden start start mach number_0014.png",
+    "sudden start start mach number_0015.png",
+    "sudden start start mach number_0016.png",
+    "sudden start start mach number_0017.png",
+    "sudden start start mach number_0018.png",
+    "sudden start start mach number_0019.png",
+    "sudden start start mach number_0020.png",
+    "sudden start start mach number_0021.png",
+    "sudden start start mach number_0022.png",
+    "sudden start start mach number_0023.png",
+    "sudden start start mach number_0024.png"
+   ],
+   "sums": [
+    "9c3af383d9d8b6360263538aade5a3c7c3ad04ab08d57e70c760ca8a700f3373",
+    "46cdcbc4f80e00e3e074b06ebd6781c7775469122597b9b160799c8b95db5ff7",
+    "4eb8f0e43231835234e211faa2c562d01103d70771d0a2eb2f1085d3400aca38",
+    "203083914818f86dcf392617ccb63622371f3fdc1534c877499b7881db5fe0bd",
+    "ca86585dba217f00ee0009412bea85fb3e07b0ea198e6f739bd45746670f61fc",
+    "5d848116802ba8f939cefbd799527153f4ba839f7d4508693660f68097e70f1b",
+    "e9316ae831355dc41b4c3691c5a40fd44d127d05864b9b8500431da4999d0265",
+    "8d929f62430bf33be1f61b128e6c9fc584b45ccc6848eeeb4febfa06e287b715",
+    "062bd116e2a2b4343ac2f5b8a93bbdff52ea76528db23fa726f8fbbd73d2593b",
+    "13897dd374e90b21014a0e412dfd93842c53cd4bb6ed79ff07ec52a997db8d20",
+    "b10a07a95c193e1898b8cb9b231b8af845ffe76b37e64974aaff95364afe2bf5",
+    "35700aa8cfb52704f6d8b1c865a84607acd4d6f6adb3aa7a77392416099aeb88",
+    "7437298e37a9574bf5a31914554c8e3cc11a6ef168a3f77abb2977ff903951a3",
+    "0d17668324e5ffdb40f197125041bc4d2d9a109720e989fee458784e85644087",
+    "4286a0a708891a76ac3d86d8676f9bc4e5b69e4a92440f9430d6c1e929b556c0",
+    "278a79ae77abedf33eeee58d7d586ed3514bc2d876da5cf53c0ce5fd81c6060b",
+    "909d73afd9d5eef9151dd161eb6ec209d9257a72c551dede7113c5f28f0ef7d4",
+    "254598fde8028e24b55e49570f1ebdd7ccb5aaf85d095538b14b2323391942c9",
+    "81ee794255992fc8175eb12273760e8fab1b25a32acb278818a862bfb627d70b",
+    "316cae3c1376fffe45d728a1c2fbb517a7e43aa65e279f72cc9708d48d49ef16",
+    "54d0b9ed61fda4e2137fe72b2139f29742ca61962592ca3f25595b06f1a684ff",
+    "b7a12e1d44385fb121be38171c7021c6b87f9bd78af6483336f1d59aff18b4a0",
+    "fde94810510d62c1b2f084eb60cfc5903605234d8d1db350039f84d88892d357",
+    "c98581781233b6884ebbcd21a57bafc58f360c510a9a0588cc9c9234879d5978"
+   ]
+  }
+ ],
+ "stray_words": 0,
+ "strays": [],
+ "all_console_errors": [],
+ "console_errors": 0,
+ "external_requests": 0,
+ "external_urls": [],
+ "ci": {
+  "run_id": "53085901597",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "b93a7658573ec27739778f8efbcb8402508b5e49",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
