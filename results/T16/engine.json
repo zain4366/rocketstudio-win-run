@@ -1,0 +1,451 @@
+{
+ "source": "github-windows",
+ "date": "2027-01-01T17:22:58",
+ "code_hash": "811483d98eda45f40fe4705212a8326bafd422d0fcebeff66ce37965c3aee3d6",
+ "physical_cores": 2,
+ "quick": false,
+ "ellipse": {
+  "n": 100000,
+  "cov": [
+   [
+    400.0,
+    150.0
+   ],
+   [
+    150.0,
+    100.0
+   ]
+  ],
+  "mean": [
+   1200.0,
+   -300.0
+  ],
+  "seed": 20261118,
+  "rows": [
+   {
+    "label": "1sigma",
+    "r": 1.0,
+    "fraction": 0.39239,
+    "theory": 0.3934693402873666
+   },
+   {
+    "label": "2sigma",
+    "r": 2.0,
+    "fraction": 0.86471,
+    "theory": 0.8646647167633873
+   },
+   {
+    "label": "3sigma",
+    "r": 3.0,
+    "fraction": 0.98884,
+    "theory": 0.9888910034617577
+   },
+   {
+    "label": "95",
+    "r": 2.4477,
+    "fraction": 0.95054,
+    "theory": 0.9499942682437953
+   }
+  ],
+  "sample_cov": [
+   [
+    399.03427324410626,
+    148.89059046091216
+   ],
+   [
+    148.89059046091216,
+    99.41611710419285
+   ]
+  ]
+ },
+ "repro": {
+  "rocket": "T14 dual-deployment rocket, every parameter on (wind per layer, fin cant on)",
+  "n_runs": 24,
+  "physical_cores": 2,
+  "seed": 42,
+  "variants": [
+   {
+    "name": "serial",
+    "workers": 0,
+    "digest": "e9d77480210547849f06f01d01f046a8bdc6fbbb7f6ffb1ef3d6375474ab1d2c",
+    "n_ok": 24
+   },
+   {
+    "name": "pool_1",
+    "workers": 1,
+    "digest": "e9d77480210547849f06f01d01f046a8bdc6fbbb7f6ffb1ef3d6375474ab1d2c",
+    "n_ok": 24,
+    "lost": [],
+    "first_diff": null
+   },
+   {
+    "name": "pool_2",
+    "workers": 2,
+    "digest": "e9d77480210547849f06f01d01f046a8bdc6fbbb7f6ffb1ef3d6375474ab1d2c",
+    "n_ok": 24,
+    "lost": [],
+    "first_diff": null
+   }
+  ],
+  "repeat_digest_equal": true,
+  "other_seed_digest_differs": true
+ },
+ "walltime": {
+  "n_runs": 1000,
+  "ok": 1000,
+  "failed": 0,
+  "lost": 0,
+  "workers": 2,
+  "physical_cores": 2,
+  "pool": "app",
+  "wall_s": 356.49996139999996,
+  "pool_start_s": 1.2366680000000088,
+  "per_run_median_s": 0.7087179000000106,
+  "per_run_p95_s": 0.7779011000000082,
+  "rocket": "V-FLT-21 Calisto rebuilt, default dispersion table",
+  "digest": "680c1aad87766b8b7b72ddd880a7808bef5b11b494b6b703828685ecec0a39f0",
+  "estimate_min": [
+   15,
+   40
+  ]
+ },
+ "cancel": {
+  "n": 60,
+  "kept": 16,
+  "complete_after_cancel": false,
+  "cancelled_flag": true,
+  "kept_equal_uninterrupted": true,
+  "resumed_equal_uninterrupted": true,
+  "stats_equal": true,
+  "resumed_flew": 44,
+  "extend_from": 60,
+  "extend_to": 80,
+  "extend_reused": true,
+  "extended_equal": true
+ },
+ "watchdog": {
+  "hang_index": 3,
+  "watchdog_s": 30.0,
+  "hung_reported": true,
+  "reason": "stopped by the watchdog after 30 s (the worker was restarted)",
+  "others_finished": true,
+  "pool_alive_after": true,
+  "elapsed_s": 30.403572199999985,
+  "watchdog_stops": 1,
+  "physical_cores": 2,
+  "default_workers": 2
+ },
+ "crosscheck": {
+  "rocketpy_version": "1.14.0",
+  "rocket": "V-FLT-21 Calisto rebuilt in our model, as our adapter gives it to RocketPy",
+  "n_ours": 500,
+  "n_rocketpy": 500,
+  "failed_ours": 0,
+  "failed_rocketpy": 0,
+  "parameters": [
+   "structure_mass",
+   "structure_cg",
+   "thrust_scale",
+   "rail_inclination",
+   "rail_heading",
+   "chute_cd",
+   "chute_delay"
+  ],
+  "settings": {
+   "structure_mass": {
+    "sd": 0.5
+   },
+   "structure_cg": {
+    "sd": 0.01
+   },
+   "thrust_scale": {
+    "sd": 0.01
+   },
+   "rail_inclination": {
+    "sd": 1.0
+   },
+   "rail_heading": {
+    "sd": 2.0
+   },
+   "chute_cd": {
+    "sd": 0.05
+   },
+   "chute_delay": {
+    "sd": 0.1
+   }
+  },
+  "plots_called": 0,
+  "network_attempts": 0,
+  "quantities": {
+   "apogee_agl_m": {
+    "ours": {
+     "mean": 3309.32430359606,
+     "sd": 99.4873199299142,
+     "n": 500
+    },
+    "rocketpy": {
+     "mean": 3307.223338868197,
+     "sd": 99.79560654127474,
+     "n": 500
+    },
+    "z": 0.3333866072498763,
+    "sd_ratio_sq": 0.9938311826425744
+   },
+   "landing_x_m": {
+    "ours": {
+     "mean": 1287.4133075588004,
+     "sd": 81.10501036027348,
+     "n": 500
+    },
+    "rocketpy": {
+     "mean": 1283.2292804330057,
+     "sd": 82.78783275986703,
+     "n": 500
+    },
+    "z": 0.8072566104687071,
+    "sd_ratio_sq": 0.9597593260184341
+   },
+   "landing_y_m": {
+    "ours": {
+     "mean": 1155.5378224311733,
+     "sd": 137.39029908460284,
+     "n": 500
+    },
+    "rocketpy": {
+     "mean": 1154.36084579314,
+     "sd": 141.46502400022464,
+     "n": 500
+    },
+    "z": 0.13345736414092352,
+    "sd_ratio_sq": 0.9432221322523127
+   },
+   "rail_exit_speed_m_s": {
+    "ours": {
+     "mean": 26.196885890594867,
+     "sd": 0.4011262831220794,
+     "n": 500
+    },
+    "rocketpy": {
+     "mean": 26.18960743839495,
+     "sd": 0.40029054190511043,
+     "n": 500
+    },
+    "z": 0.28719729307511954,
+    "sd_ratio_sq": 1.0041800321262122
+   },
+   "max_mach": {
+    "ours": {
+     "mean": 0.8595188230568274,
+     "sd": 0.025083925637776606,
+     "n": 500
+    },
+    "rocketpy": {
+     "mean": 0.859071476386336,
+     "sd": 0.025012768916677742,
+     "n": 500
+    },
+    "z": 0.2823804979582326,
+    "sd_ratio_sq": 1.0056977246477368
+   }
+  },
+  "zero_dispersion": {
+   "apogee_ours_m": 3314.2000528928065,
+   "apogee_rocketpy_m": 3314.2000528928065,
+   "apogee_rel": 0.0,
+   "landing_apart_m": 0.0,
+   "rail_exit_ours_m_s": 26.198293155607153,
+   "rail_exit_rocketpy_m_s": 26.198293155607153
+  },
+  "wall_s": {
+   "ours": 193.09954570000002,
+   "rocketpy": 277.1718918
+  },
+  "rocketpy_seed": 1616,
+  "tolerance": "means within 3 SE of the difference; (s_ours/s_rocketpy)^2 inside the two-sided 99 % F band (n1-1, n2-1)"
+ },
+ "stale": {
+  "stale": {
+   "flight_inputs": true,
+   "design": true,
+   "motor": true,
+   "environment": true,
+   "recovery": true,
+   "mc_inputs": true
+  },
+  "not_stale": {
+   "workers": true,
+   "ceiling": true,
+   "field": true,
+   "limit": true
+  },
+  "undo_restores": true,
+  "undo_each": {
+   "flight_inputs": true,
+   "design": true,
+   "motor": true,
+   "environment": true,
+   "recovery": true,
+   "mc_inputs": true,
+   "workers": true,
+   "ceiling": true,
+   "field": true,
+   "limit": true
+  }
+ },
+ "byte_identity": {
+  "files": 5,
+  "identical": 5,
+  "failed": [],
+  "mc_reset_identical": true,
+  "mc_result_roundtrip": true
+ },
+ "carry": {
+  "mc_in_providers": true,
+  "input_model": "McInputs",
+  "input_model_is_asgiven": true,
+  "mc_deps": [
+   "design",
+   "motor_library",
+   "aero",
+   "environment",
+   "recovery",
+   "flight"
+  ],
+  "pipeline_solved": [
+   "aero",
+   "design",
+   "environment",
+   "flight",
+   "mc",
+   "motor_library",
+   "recovery"
+  ]
+ },
+ "outputs": {
+  "n": 30,
+  "stats_fields": [
+   "max",
+   "mean",
+   "min",
+   "p5",
+   "p50",
+   "p95",
+   "sd"
+  ],
+  "stats_max_rel": 0.0,
+  "axes_max_rel": 2.1547544816480125e-16,
+  "field": {
+   "inside_pass": true,
+   "cut_warn": true,
+   "exact_vs_dense": true,
+   "cases": 16
+  },
+  "convergence_last_equal": true,
+  "hist_sum_ok": true,
+  "failure_points": 5,
+  "nominal_track_points": 215,
+  "stored_bytes": 63561,
+  "stored_bytes_per_run": 2118.7
+ },
+ "kpi": {
+  "cards": [
+   {
+    "id": "apogee",
+    "sigma": 25.221593913226243,
+    "expected": 25.221593913226243,
+    "rel": 0.0,
+    "samples": 40
+   },
+   {
+    "id": "vmax",
+    "sigma": 5.229326037841967,
+    "expected": 5.229326037841967,
+    "rel": 0.0,
+    "samples": 40
+   },
+   {
+    "id": "accel",
+    "sigma": 10.806256716040489,
+    "expected": 10.806256716040489,
+    "rel": 0.0,
+    "samples": 40
+   },
+   {
+    "id": "rail",
+    "sigma": 0.4656732141589361,
+    "expected": 0.4656732141589361,
+    "rel": 0.0,
+    "samples": 40
+   },
+   {
+    "id": "margin",
+    "sigma": 0.05472216701339212,
+    "expected": 0.05472216701339212,
+    "rel": 0.0,
+    "samples": 40
+   },
+   {
+    "id": "maxq",
+    "sigma": 1622.182248116505,
+    "expected": 1622.182248116505,
+    "rel": 0.0,
+    "samples": 40
+   },
+   {
+    "id": "landing",
+    "sigma": 16.205165901015892,
+    "expected": 16.205165901015892,
+    "rel": 0.0,
+    "samples": 40
+   },
+   {
+    "id": "time",
+    "sigma": 0.4314275644772713,
+    "expected": 0.4314275644772713,
+    "rel": 0.0,
+    "samples": 40
+   }
+  ],
+  "hidden_when_stale": true,
+  "ceiling": {
+   "mc_3sigma_m": 851.8701856634356,
+   "expected_m": 851.8701856634356,
+   "rel": 0.0,
+   "verdict_flips": true,
+   "no_solve": true,
+   "stale_text": "n/a until Monte Carlo runs again: its result is stale (the flight or something it reads changed)",
+   "text_fresh": "852 m (mean 776 m + 3 x 25.2 m, 40 runs): above the site ceiling 813 m"
+  }
+ },
+ "network": {
+  "flights": 2508,
+  "attempts": 0,
+  "examples": []
+ },
+ "errors": {},
+ "timing_s": {
+  "ellipse": 0.068,
+  "repro": 37.801,
+  "walltime": 357.409,
+  "cancel": 36.123,
+  "watchdog": 33.459,
+  "crosscheck": 472.927,
+  "stale": 3.774,
+  "byte_identity": 3.648,
+  "carry": 3.718,
+  "outputs": 13.777,
+  "kpi": 11.059
+ },
+ "ci": {
+  "run_id": "53172552629",
+  "run_attempt": "1",
+  "job": "measure",
+  "commit": "6ced9145195da19935679e92798870565379719f",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 26 Model 2 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
