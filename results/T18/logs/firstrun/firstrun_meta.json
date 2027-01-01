@@ -1,0 +1,21 @@
+{
+ "install_dir": "D:\\a\\_temp\\w\\fresh",
+ "fresh_folder": true,
+ "app_data_absent_before_install": true,
+ "install_seconds": 15.148853899999999,
+ "installer_sha256": "cc75c9c7259fd8fc1ebc4145aee7da681424cb57685c8d5dad3d9fc9ec8da8f2",
+ "exe": "D:\\a\\_temp\\w\\fresh\\rocketstudio.exe",
+ "date": "2027-01-01T18:16:20",
+ "ci": {
+  "run_id": "53172552629",
+  "run_attempt": "1",
+  "job": "installed",
+  "commit": "6ced9145195da19935679e92798870565379719f",
+  "image": "win25-vs2026",
+  "image_version": "20261213.340.1",
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+  "cpus": 4,
+  "maths_code_path": "Haswell"
+ }
+}
